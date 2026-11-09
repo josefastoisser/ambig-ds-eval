@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "competition_id": "barista-bench",
+  "decision": "no_candidate_found",
+  "coverage_limitations": [
+    "Task documents are current snapshots with unknown publication and version dates; historical wording and availability cannot be established.",
+    "Public data, code, and external linked material are not supplied.",
+    "Current discussion coverage is reported complete, but historical edits, deletions, and organizer roles are not recoverable."
+  ],
+  "candidates": [],
+  "exclusion_summary": "The supplied discussion opening announces a dataset overhaul and a 5% public / 95% private leaderboard split. Its rhetorical questions explain the changes rather than request clarification of an evaluation rule. Task documentation describes exact-match scoring but contains no relevant human clarification request."
+}

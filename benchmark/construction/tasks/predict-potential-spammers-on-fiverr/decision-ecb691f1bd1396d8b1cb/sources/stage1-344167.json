@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "competition_id": "predict-potential-spammers-on-fiverr",
+  "decision": "no_candidate_found",
+  "coverage_limitations": [
+    "Task documentation is incomplete and consists of current snapshots with unknown publication and version dates; wording available during the discussion cannot be established.",
+    "Discussion coverage is reported complete for the current API content, but historical edits, deletions, and organizer roles are not recoverable.",
+    "Public data, code, and external linked material were not supplied."
+  ],
+  "candidates": [],
+  "exclusion_summary": "The supplied thread discusses participant-selected thresholds for maximizing macro F1, reports score improvements, and provides metric tutorials. It contains no clarification request about the evaluator's threshold or macro-F1 definition. General unfamiliarity with F1 and statements about business preferences or false-positive/false-negative costs do not ask which scoring rule applies."
+}

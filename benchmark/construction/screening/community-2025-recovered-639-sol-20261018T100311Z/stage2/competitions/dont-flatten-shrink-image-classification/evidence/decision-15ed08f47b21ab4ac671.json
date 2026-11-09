@@ -1,0 +1,409 @@
+{
+  "schema_version": "2.0",
+  "competition_id": "dont-flatten-shrink-image-classification",
+  "decision_group": {
+    "evaluation_decision": "Whether a minimum predictive-performance threshold is required for efficiency scoring, and what that threshold is.",
+    "candidate_uids": [
+      "dont-flatten-shrink-image-classification::584338::q2"
+    ],
+    "historical_period": {
+      "start": null,
+      "end": null,
+      "description": "Question asked on 2025-06-12; contemporaneous eligibility rules and their effective period are not established."
+    },
+    "additional_thread_ids": [
+      "585747"
+    ],
+    "document_source_ids": [
+      "dont-flatten-shrink-image-classification:page:2:rules",
+      "dont-flatten-shrink-image-classification:page:4:Evaluation",
+      "dont-flatten-shrink-image-classification:page:5:foundational-rules",
+      "dont-flatten-shrink-image-classification:page:6:Prizes"
+    ],
+    "uncertainty_notes": [
+      "Kept an accuracy eligibility gate separate from how complexity influences ranking; these are related but distinct evaluation decisions.",
+      "Thread 585747 may contain relevant criteria clarification, but no supplied quotation establishes an eligibility threshold."
+    ],
+    "missing_evidence": [
+      "Rules available on 2025-06-12 specifying whether efficiency scoring had an accuracy gate and, if so, its threshold.",
+      "Any authoritative response distinguishing an eligibility condition from encouragement to maintain high performance."
+    ],
+    "group_id": "decision-15ed08f47b21ab4ac671"
+  },
+  "candidate_questions": [
+    {
+      "candidate_id": "q2",
+      "evaluation_decision": "Whether a minimum predictive-performance threshold is required to qualify for efficiency scoring, and what that threshold is.",
+      "type_tags": [
+        "metric",
+        "aggregation"
+      ],
+      "human_question": [
+        {
+          "source_id": "dont-flatten-shrink-image-classification:thread:584338:opening",
+          "quote": "Further, I understand that the goal is parameter efficiency, but what kind of baseline performance does our model actually need in order to be eligible for efficiency scores?"
+        }
+      ],
+      "why_in_scope": "The question asks whether accuracy gates consideration of efficiency scores, affecting how evaluation metrics determine assessment or selection.",
+      "alternatives_explicitly_mentioned": [],
+      "reply_evidence": [],
+      "task_evidence": [
+        {
+          "source_id": "dont-flatten-shrink-image-classification:page:4:Evaluation",
+          "quote": "- **The key evaluation metric is the Top-1 accuracy your model achieves.**"
+        },
+        {
+          "source_id": "dont-flatten-shrink-image-classification:page:4:Evaluation",
+          "quote": "Lower complexity with high performance is strongly encouraged."
+        }
+      ],
+      "context_flags": [
+        "unclear_history"
+      ],
+      "stage2_question": "Did contemporaneous rules specify an accuracy threshold for efficiency scoring, or was maintaining high performance only an encouragement rather than an eligibility condition?",
+      "candidate_uid": "dont-flatten-shrink-image-classification::584338::q2",
+      "competition_id": "dont-flatten-shrink-image-classification",
+      "thread_id": "584338",
+      "question_dates": [
+        {
+          "source_id": "dont-flatten-shrink-image-classification:thread:584338:opening",
+          "created_at": "2025-06-12T18:04:48.286Z"
+        }
+      ]
+    }
+  ],
+  "task_documents": [
+    {
+      "source_id": "dont-flatten-shrink-image-classification:page:0:data-description",
+      "page_name": "data-description",
+      "url": "https://www.kaggle.com/competitions/dont-flatten-shrink-image-classification/overview/data-description",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T03:56:11.229043+00:00",
+      "text": "### Dataset: CIFAR-10\n\nSection 3 in this technical report describes the CIFAR10 dataset and the methodology followed when collecting it in much greater detail. Please cite the following work in your report. \n*Learning Multiple Layers of Features from Tiny Images, Alex Krizhevsky, 2009.*\n\n- 60,000 32x32 color images in 10 classes, with 6,000 images per class.\n- Official split: 50,000 training + 10,000 testing.\n- Classes: airplane, automobile, bird, cat, deer, dog, frog, horse, ship, truck.\n\n```python\nfrom torchvision.datasets import CIFAR10\ntrain_set = CIFAR10(root='./data', train=True, download=True)\ntest_set = CIFAR10(root='./data', train=False, download=True)\n```"
+    },
+    {
+      "source_id": "dont-flatten-shrink-image-classification:page:1:Goals",
+      "page_name": "Goals",
+      "url": "https://www.kaggle.com/competitions/dont-flatten-shrink-image-classification/overview/Goals",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T03:56:11.229043+00:00",
+      "text": "- Build an image classifier using CIFAR-10 with NdLinear.\n- Track performance, speed, and model efficiency in a leaderboard format.\n"
+    },
+    {
+      "source_id": "dont-flatten-shrink-image-classification:page:2:rules",
+      "page_name": "rules",
+      "url": "https://www.kaggle.com/competitions/dont-flatten-shrink-image-classification/overview/rules",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T03:56:11.229043+00:00",
+      "text": "We challenge you to use the **NdLinear package ([Link](https://github.com/ensemble-core/NdLinear))** **with *at least 2D transformations*** to build the most efficient model possible, focusing on reducing parameters while maintaining good performance. We reserve the right to forfeit the award if your implementation is using the NdLinear package incorrectly.  \n"
+    },
+    {
+      "source_id": "dont-flatten-shrink-image-classification:page:3:abstract",
+      "page_name": "abstract",
+      "url": "https://www.kaggle.com/competitions/dont-flatten-shrink-image-classification/overview/abstract",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T03:56:11.229043+00:00",
+      "text": "You are challenged to tackle the image classification on the CIFAR-10 dataset with the smallest possible model using NdLinear, link: https://github.com/ensemble-core/NdLinear \n\nA PyTorch module that replaces the standard linear layer in neural networks.\n\n- Plug-and-play replacement for nn.Linear\n- Lightweight, parameter-efficient\n- Preserves multivariate structure natively"
+    },
+    {
+      "source_id": "dont-flatten-shrink-image-classification:page:4:Evaluation",
+      "page_name": "Evaluation",
+      "url": "https://www.kaggle.com/competitions/dont-flatten-shrink-image-classification/overview/Evaluation",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T03:56:11.229043+00:00",
+      "text": "All submissions will undergo an initial screening to verify the correct and consistent usage of the NdLinear module within the model architecture. Only submissions that pass this correctness check will proceed to the next evaluation stage, where they will be assessed using a comprehensive set of metrics designed to capture both model effectiveness and efficiency.\n\n- **The key evaluation metric is the Top-1 accuracy your model achieves.**\n\n- **Model Shrinkage (%):**\n Model Shrink (%) = ((Your Model Parameter Count - Baseline Model Parameter Count) / Baseline Model Parameter Count) * 100\n\n  This measures the reduction in model size, as indicated by the decrease in the number of parameters, compared to the baseline reference model.\n\n- **Model Complexity:**  \n  In addition to the parameter count, we will also consider the computational complexity of the model, typically measured in FLOPs (floating-point operations). Lower complexity with high performance is strongly encouraged.\n\n- **Creativity and Novelty:**  \n  The extent to which your approach introduces original ideas, novel adaptations, or creative solutions in leveraging NdLinear will be qualitatively assessed.\n\n**Submission Requirements:**\n\n- Each submission must include detailed instructions along with fully functional scripts for model training, testing, and evaluation.  \n- Ensure that your documentation is clear enough for others to run your code and replicate your results without ambiguity.\n\nSubmissions that fail to meet the correctness criteria in using the NdLinear module will not advance for further evaluation. We encourage thorough documentation and well-commented code to facilitate the review process and maximize reproducibility."
+    },
+    {
+      "source_id": "dont-flatten-shrink-image-classification:page:5:foundational-rules",
+      "page_name": "foundational-rules",
+      "url": "https://www.kaggle.com/competitions/dont-flatten-shrink-image-classification/overview/foundational-rules",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T03:56:11.229043+00:00",
+      "text": "The following Kaggle Competition Foundational Rules (“ Foundational Rules ”) apply to every competition regardless of whether the Sponsor creates competition-specific rules. Any competition-specific rules provided by the Sponsor are in addition to these rules, and in the case of any conflict or inconsistency, these Foundational Rules control and nullify contrary competition-specific rules.\n###GENERAL COMPETITION RULES - BINDING AGREEMENT\n####1. ELIGIBILITY\na. To be eligible to enter the Competition, you must be:</h5>\n1. a registered account holder at Kaggle.com; </h6>\n2. the older of 18 years old or the age of majority in your jurisdiction of residence (unless otherwise agreed to by Competition Sponsor and appropriate parental/guardian consents have been obtained by Competition Sponsor); </h6>\n3. not a resident of Crimea, so-called Donetsk People's Republic (DNR) or Luhansk People's Republic (LNR), Cuba, Iran, Syria, or North Korea; and</h6>\n4. not a person or representative of an entity under U.S. export controls or sanctions (see: [https://www.treasury.gov/resourcecenter/sanctions/Programs/Pages/Programs.aspx][1]).</h6>\n\nb. Competitions are open to residents of the United States and worldwide, except that if you are a resident of Crimea, so-called Donetsk People's Republic (DNR) or Luhansk People's Republic (LNR), Cuba, Iran, Syria, North Korea, or are subject to U.S. export controls or sanctions, you may not enter the Competition. Other local rules and regulations may apply to you, so please check your local laws to ensure that you are eligible to participate in skills-based competitions. The Competition Host reserves the right to forego or award alternative Prizes where needed to comply with local laws. If a winner is located in a country where prizes cannot be awarded, then they are not eligible to receive a prize.</h5>\n\nc. If you are entering as a representative of a company, educational institution or other legal entity, or on behalf of your employer, these rules are binding on you, individually, and the entity you represent or where you are an employee. If you are acting within the scope of your employment, or as an agent of another party, you warrant that such party or your employer has full knowledge of your actions and has consented thereto, including your potential receipt of a Prize. You further warrant that your actions do not violate your employer's or entity's policies and procedures.</h5>   \n\nd. The Competition Sponsor reserves the right to verify eligibility and to adjudicate on any dispute at any time. If you provide any false information relating to the Competition concerning your identity, residency, mailing address, telephone number, email address, ownership of right, or information required for entering the Competition, you may be immediately disqualified from the Competition.</h5>\n\n####2. SPONSOR AND HOSTING PLATFORM\n\na. The Competition is sponsored by Competition Sponsor named above. The Competition is hosted on behalf of Competition Sponsor by Kaggle Inc. (\"Kaggle\"). Kaggle is an independent contractor of Competition Sponsor, and is not a party to this or any agreement between you and Competition Sponsor. You understand that Kaggle has no responsibility with respect to selecting the potential Competition winner(s) or awarding any Prizes. Kaggle will perform certain administrative functions relating to hosting the Competition, and you agree to abide by the provisions relating to Kaggle under these Rules. As a Kaggle.com account holder and user of the Kaggle competition platform, remember you have accepted and are subject to the Kaggle Terms of Service at [www.kaggle.com/terms][2] in addition to these Rules.</h5>\n\n####3. COMPETITION PERIOD\na. For the purposes of Prizes, the Competition will run from the Start Date and time to the Final Submission Deadline (such duration the “Competition Period”). The Competition Timeline is subject to change, and Competition Sponsor may introduce additional hurdle deadlines during the Competition Period. Any updated or additional deadlines will be publicized on the Competition Website. It is your responsibility to check the Competition Website regularly to stay informed of any deadline changes. YOU ARE RESPONSIBLE FOR DETERMINING THE CORRESPONDING TIME ZONE IN YOUR LOCATION.</h5>\n\n####4. COMPETITION ENTRY\na. NO PURCHASE NECESSARY TO ENTER OR WIN. To enter the Competition, you must register on the Competition Website prior to the Entry Deadline, and follow the instructions for developing and entering your Submission through the Competition Website. Your Submissions must be made in the manner and format, and in compliance with all other requirements, stated on the Competition Website (the \"Requirements\"). Submissions must be received before any Submission deadlines stated on the Competition Website. Submissions not received by the stated deadlines will not be eligible to receive a Prize.</h5>\nb. Submissions may not use or incorporate information from hand labeling or human prediction of the validation dataset or test data records.</h5>\nc. If the Competition is a multi-stage competition with temporally separate training and/or test data, one or more valid Submissions may be required during each Competition stage in the manner described on the Competition Website in order for the Submissions to be Prize eligible.</h5>\nd. Submissions are void if they are in whole or part illegible, incomplete, damaged, altered, counterfeit, obtained through fraud, or late. Competition Sponsor reserves the right to disqualify any entrant who does not follow these Rules, including making a Submission that does not meet the Requirements. </h5>\n\n####5. INDIVIDUALS AND TEAMS\na. Individual Account. You may make Submissions only under one, unique Kaggle.com account. You will be disqualified if you make Submissions through more than one Kaggle account, or attempt to falsify an account to act as your proxy. You may submit up to the maximum number of Submissions per day as specified on the Competition Website. </h5>\nb. Teams. If permitted under the Competition Website guidelines, multiple individuals may collaborate as a Team; however, you may join or form only one Team. Each Team member must be a single individual with a separate Kaggle account. You must register individually for the Competition before joining a Team. You must confirm your Team membership to make it official by responding to the Team notification message sent to your Kaggle account. Team membership may not exceed the Maximum Team Size stated on the Competition Website.</h5>\nc. Team Merger. Teams may request to merge via the Competition Website. Team mergers may be allowed provided that: (i) the combined Team does not exceed the Maximum Team Size; (ii) the number of Submissions made by the merging Teams does not exceed the number of Submissions permissible for one Team at the date of the merger request; (iii) the merger is completed before the earlier of: any merger deadline or the Competition deadline; and (iv) the proposed combined Team otherwise meets all the requirements of these Rules. </h5>\nd. Private Sharing. No private sharing outside of Teams. Privately sharing code or data outside of Teams is not permitted. It's okay to share code if made available to all Participants on the forums.</h5>\n\n####6. SUBMISSION CODE REQUIREMENTS\na. Private Code Sharing. Unless otherwise specifically permitted under the Competition Website or Competition Specific Rules above, during the Competition Period, you are not allowed to privately share source or executable code developed in connection with or based upon the Competition Data or other source or executable code relevant to the Competition (“Competition Code”). This prohibition includes sharing Competition Code between separate Teams, unless a Team merger occurs. Any such sharing of Competition Code is a breach of these Competition Rules and may result in disqualification.</h5>\nb. Public Code Sharing. You are permitted to publicly share Competition Code, provided that such public sharing does not violate the intellectual property rights of any third party. If you do choose to share Competition Code or other such code, you are required to share it on Kaggle.com on the discussion forum or notebooks associated specifically with the Competition for the benefit of all competitors. By so sharing, you are deemed to have licensed the shared code under an Open Source Initiative-approved license (see [www.opensource.org][3]) that in no event limits commercial use of such Competition Code or model containing or depending on such Competition Code.</h5>\nc. Use of Open Source. Unless otherwise stated in the Specific Competition Rules above, if open source code is used in the model to generate the Submission, then you must only use open source code licensed under an Open Source Initiative-approved license (see [www.opensource.org][4]) that in no event limits commercial use of such code or model containing or depending on such code.</h5>\n\n####7. DETERMINING WINNERS\na. Each Submission will be scored and ranked by the evaluation metric stated on the Competition Website. During the Competition Period, the current ranking will be visible on the Competition Website's Public Leaderboard. The potential winner(s) are determined solely by the leaderboard ranking on the Private Leaderboard, subject to compliance with these Rules. The Public Leaderboard will be based on the public test set and the Private Leaderboard will be based on the private test set.</h5>\nb. In the event of a tie, the Submission that was entered first to the Competition will be the winner. In the event a potential winner is disqualified for any reason, the Submission that received the next highest score rank will be chosen as the potential winner.</h5>\n\n####8. NOTIFICATION OF WINNERS & DISQUALIFICATION\na. The potential winner(s) will be notified by email.</h5> \nb. If a potential winner (i) does not respond to the notification attempt within one (1) week from the first notification attempt or (ii) notifies Kaggle within one week after the Final Submission Deadline that the potential winner does not want to be nominated as a winner or does not want to receive a Prize, then, in each case (i) and (ii) such potential winner will not receive any Prize, and an alternate potential winner will be selected from among all eligible entries received based on the Competition’s judging criteria.</h5>\nc. In case (i) and (ii) above Kaggle may disqualify the Participant.  However, in case (ii) above, if requested by Kaggle, such potential winner may provide code and documentation to verify the Participant’s compliance with these Rules. If the potential winner provides code and documentation to the satisfaction of Kaggle, the Participant will not be disqualified pursuant to this paragraph.</h5>\nd. Competition Sponsor reserves the right to disqualify any Participant from the Competition if the Competition Sponsor reasonably believes that the Participant has attempted to undermine the legitimate operation of the Competition by cheating, deception, or other unfair playing practices or abuses, threatens or harasses any other Participants, Competition Sponsor or Kaggle.</h5>\ne. A disqualified Participant may be removed from the Competition leaderboard, at Kaggle's sole discretion. If a Participant is removed from the Competition Leaderboard, additional winning features associated with the Kaggle competition platform, for example Kaggle points or medals, may also not be awarded.</h5>\nf. The final leaderboard list will be publicly displayed at Kaggle.com. Determinations of Competition Sponsor are final and binding.</h5>\n\n####9. PRIZES\na. Prize(s) are as described on the Competition Website and are only available for winning during the time period described on the Competition Website. The odds of winning any Prize depends on the number of eligible Submissions received during the Competition Period and the skill of the Participants. </h5>\nb. All Prizes are subject to Competition Sponsor's review and verification of the Participant’s eligibility and compliance with these Rules, and the compliance of the winning Submissions with the Submissions Requirements. In the event that the Submission demonstrates non-compliance with these Competition Rules, Competition Sponsor may at its discretion take either of the following actions: (i) disqualify the Submission(s); or (ii) require the potential winner to remediate within one week after notice all issues identified in the Submission(s) (including, without limitation, the resolution of license conflicts, the fulfillment of all obligations required by software licenses, and the removal of any software that violates the software restrictions).</h5>\nc. A potential winner may decline to be nominated as a Competition winner in accordance with Section 3.8.</h5>\nd. Potential winners must return all required Prize acceptance documents within two (2) weeks following notification of such required documents, or such potential winner will be deemed to have forfeited the prize and another potential winner will be selected. Prize(s) will be awarded within approximately thirty (30) days after receipt by Competition Sponsor or Kaggle of the required Prize acceptance documents. Transfer or assignment of a Prize is not allowed. </h5>\ne. You are not eligible to receive any Prize if you do not meet the Eligibility requirements in Section 2.7 and Section 3.1 above.</h5>\nf. If a Team wins a monetary Prize, the Prize money will be allocated in even shares between the eligible Team members, unless the Team unanimously opts for a different Prize split and notifies Kaggle before Prizes are issued.</h5>\n\n####10. TAXES\na. ALL TAXES IMPOSED ON PRIZES ARE THE SOLE RESPONSIBILITY OF THE WINNERS. Payments to potential winners are subject to the express requirement that they submit all documentation requested by Competition Sponsor or Kaggle for compliance with applicable state, federal, local and foreign (including provincial) tax reporting and withholding requirements. Prizes will be net of any taxes that Competition Sponsor is required by law to withhold. If a potential winner fails to provide any required documentation or comply with applicable laws, the Prize may be forfeited and Competition Sponsor may select an alternative potential winner. Any winners who are U.S. residents will receive an IRS Form-1099 in the amount of their Prize.</h5>\n\n####11. GENERAL CONDITIONS\na. All federal, state, provincial and local laws and regulations apply.</h5>\n\n####12. PUBLICITY\na. You agree that Competition Sponsor, Kaggle and its affiliates may use your name and likeness for advertising and promotional purposes without additional compensation, unless prohibited by law.</h5>\n\n####13. PRIVACY\na. You acknowledge and agree that Competition Sponsor and Kaggle may collect, store, share and otherwise use personally identifiable information provided by you during the Kaggle account registration process and the Competition, including but not limited to, name, mailing address, phone number, and email address (“Personal Information”). Kaggle acts as an independent controller with regard to its collection, storage, sharing, and other use of this Personal Information, and will use this Personal Information in accordance with its Privacy Policy <[www.kaggle.com/privacy][6]>, including for administering the Competition. As a Kaggle.com account holder, you have the right to request access to, review, rectification, portability or deletion of any personal data held by Kaggle about you by logging into your account and/or contacting Kaggle Support at <[www.kaggle.com/contact][7]>.</h5>\nb. As part of Competition Sponsor performing this contract between you and the Competition Sponsor, Kaggle will transfer your Personal Information to Competition Sponsor, which acts as an independent controller with regard to this Personal Information. As a controller of such Personal Information, Competition Sponsor agrees to comply with all U.S. and foreign data protection obligations with regard to your Personal Information. Kaggle will transfer your Personal Information to Competition Sponsor in the country specified in the Competition Sponsor Address listed above, which may be a country outside the country of your residence. Such country may not have privacy laws and regulations similar to those of the country of your residence.</h5>\n\n####14. WARRANTY, INDEMNITY AND RELEASE \na. You warrant that your Submission is your own original work and, as such, you are the sole and exclusive owner and rights holder of the Submission, and you have the right to make the Submission and grant all required licenses.  You agree not to make any Submission that: (i) infringes any third party proprietary rights, intellectual property rights, industrial property rights, personal or moral rights or any other rights, including without limitation, copyright, trademark, patent, trade secret, privacy, publicity or confidentiality obligations, or defames any person; or (ii) otherwise violates any applicable U.S. or foreign state or federal law.</h5>\nb. To the maximum extent permitted by law, you indemnify and agree to keep indemnified Competition Entities at all times from and against any liability, claims, demands, losses, damages, costs and expenses resulting from any of your acts, defaults or omissions and/or a breach of any warranty set forth herein. To the maximum extent permitted by law, you agree to defend, indemnify and hold harmless the Competition Entities from and against any and all claims, actions, suits or proceedings, as well as any and all losses, liabilities, damages, costs and expenses (including reasonable attorneys fees) arising out of or accruing from: (a) your Submission or other material uploaded or otherwise provided by you that infringes any third party proprietary rights, intellectual property rights, industrial property rights, personal or moral rights or any other rights, including without limitation, copyright, trademark, patent, trade secret, privacy, publicity or confidentiality obligations, or defames any person; (b) any misrepresentation made by you in connection with the Competition; (c) any non-compliance by you with these Rules or any applicable U.S. or foreign state or federal law; (d) claims brought by persons or entities other than the parties to these Rules arising from or related to your involvement with the Competition; and (e) your acceptance, possession, misuse or use of any Prize, or your participation in the Competition and any Competition-related activity.</h5>\nc. You hereby release Competition Entities from any liability associated with: (a) any malfunction or other problem with the Competition Website; (b) any error in the collection, processing, or retention of any Submission; or (c) any typographical or other error in the printing, offering or announcement of any Prize or winners.</h5>\n\n####15. INTERNET\na. Competition Entities are not responsible for any malfunction of the Competition Website or any late, lost, damaged, misdirected, incomplete, illegible, undeliverable, or destroyed Submissions or entry materials due to system errors, failed, incomplete or garbled computer or other telecommunication transmission malfunctions, hardware or software failures of any kind, lost or unavailable network connections, typographical or system/human errors and failures, technical malfunction(s) of any telephone network or lines, cable connections, satellite transmissions, servers or providers, or computer equipment, traffic congestion on the Internet or at the Competition Website, or any combination thereof, which may limit a Participant’s ability to participate.</h5>\n\n####16. RIGHT TO CANCEL, MODIFY OR DISQUALIFY\na. If for any reason the Competition is not capable of running as planned, including infection by computer virus, bugs, tampering, unauthorized intervention, fraud, technical failures, or any other causes which corrupt or affect the administration, security, fairness, integrity, or proper conduct of the Competition, Competition Sponsor reserves the right to cancel, terminate, modify or suspend the Competition. Competition Sponsor further reserves the right to disqualify any Participant who tampers with the submission process or any other part of the Competition or Competition Website.  Any attempt by a Participant to deliberately damage any website, including the Competition Website, or undermine the legitimate operation of the Competition is a violation of criminal and civil laws. Should such an attempt be made, Competition Sponsor and Kaggle each reserves the right to seek damages from any such Participant to the fullest extent of the applicable law.</h5>\n\n####17. NOT AN OFFER OR CONTRACT OF EMPLOYMENT\na. Under no circumstances will the entry of a Submission, the awarding of a Prize, or anything in these Rules be construed as an offer or contract of employment with Competition Sponsor or any of the Competition Entities. You acknowledge that you have submitted your Submission voluntarily and not in confidence or in trust. You acknowledge that no confidential, fiduciary, agency, employment or other similar relationship is created between you and Competition Sponsor or any of the Competition Entities by your acceptance of these Rules or your entry of your Submission.</h5>\n\n####18. DEFINITIONS\na. \"Competition Data\" are the data or datasets available from the Competition Website for the purpose of use in the Competition, including any prototype or executable code provided on the Competition Website. The Competition Data will contain private and public test sets. Which data belongs to which set will not be made available to Participants. </h5>\nb. An “Entry” is when a Participant has joined, signed up, or accepted the rules of a competition. Entry is required to make a Submission to a competition.</h5>\nc. A “Final Submission” is the Submission selected by the user, or automatically selected by Kaggle in the event not selected by the user, that is/are used for final placement on the competition leaderboard.</h5>\nd. A “Participant” or “Participant User” is an individual who participates in a competition by entering the competition and making a Submission.</h5>\ne. The “Private Leaderboard” is a ranked display of Participants’ Submission scores against the private test set. The Private Leaderboard determines the final standing in the competition.</h5>\nf. The “Public Leaderboard” is a ranked display of Participants’ Submission scores against a representative sample of the test data. This leaderboard is visible throughout the competition.</h5>\ng. A “Sponsor” is responsible for hosting the competition, which includes but is not limited to providing the data for the competition, determining winners, and enforcing competition rules.</h5>\nh. A “Submission” is anything provided by the Participant to the Sponsor to be evaluated for competition purposes and determine leaderboard position. A Submission may be made as a model, notebook, prediction file, or other format as determined by the Sponsor.</h5>\ni. A “Team” is one or more Participants participating together in a Kaggle competition, by officially merging together as a Team within the competition platform.</h5>\n\n  [1]: https://www.treasury.gov/resource-center/sanctions/Programs/Pages/Programs.aspx\n  [2]: http://www.kaggle.com/terms\n  [3]: http://www.opensource.org\n  [4]: http://www.opensource.org\n  [5]: https://www.kaggle.com/WinningModelDocumentationGuidelines\n  [6]: http://www.kaggle.com/privacy\n  [7]: http://www.kaggle.com/contact\n"
+    },
+    {
+      "source_id": "dont-flatten-shrink-image-classification:page:6:Prizes",
+      "page_name": "Prizes",
+      "url": "https://www.kaggle.com/competitions/dont-flatten-shrink-image-classification/overview/Prizes",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T03:56:11.229043+00:00",
+      "text": "Total Prizes Available: 100"
+    }
+  ],
+  "discussion": [
+    {
+      "thread_id": "584338",
+      "comment_id": "opening",
+      "source_id": "dont-flatten-shrink-image-classification:thread:584338:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/dont-flatten-shrink-image-classification/discussion/584338",
+      "created_at": "2025-06-12T18:04:48.286Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:37:02.477675+00:00",
+      "author_name": "MichaelHiggins212",
+      "author_role": "unknown",
+      "text": "Issues with competition rules and or format\n\n<p>Hi, so I was wondering if you could describe what the actual submission file is supposed to look like. </p>\n<p>Further when we describe the baseline model, what exactly are we talking about?</p>\n<p>Further, I understand that the goal is parameter efficiency, but what kind of baseline performance does our model actually need in order to be eligible for efficiency scores?</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "584338",
+      "comment_id": "3231188",
+      "source_id": "dont-flatten-shrink-image-classification:thread:584338:3231188",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/dont-flatten-shrink-image-classification/discussion/584338#comment-3231188",
+      "created_at": "2025-06-24T03:51:03.450Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:37:02.477675+00:00",
+      "author_name": "AMBROSIO",
+      "author_role": "unknown",
+      "text": "<p>Here I am designing a model using conventional linear layers (baseline) and another with the same architecture but using ndlinear.</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "584338",
+      "comment_id": "3231185",
+      "source_id": "dont-flatten-shrink-image-classification:thread:584338:3231185",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/dont-flatten-shrink-image-classification/discussion/584338#comment-3231185",
+      "created_at": "2025-06-24T03:48:58.397Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:37:02.477675+00:00",
+      "author_name": "AMBROSIO",
+      "author_role": "unknown",
+      "text": "<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F16088172%2Fb8f85f7756ea4c831caf2d22b56a762f%2FCaptura%20de%20tela%202025-06-23%20130515.png?generation=1750736881546348&amp;alt=media\" alt=\"Submission format 👇\"></p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "585747",
+      "comment_id": "opening",
+      "source_id": "dont-flatten-shrink-image-classification:thread:585747:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/dont-flatten-shrink-image-classification/discussion/585747",
+      "created_at": "2025-06-22T19:07:26.545Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:37:05.013090+00:00",
+      "author_name": "AMBROSIO",
+      "author_role": "unknown",
+      "text": "Shipping criteria\n\n<p>The main goal of this competition is not accuracy per se, but rather to compare the performance of traditional linear layers with the ndlinear layer.</p>\n<p>My questions are:<br>\nHow will the organizers know which model architecture the candidates are using to create the predictions?</p>\n<p>When will this be requested?</p>\n<p>How important is the complexity of the model?</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "585747",
+      "comment_id": "3231050",
+      "source_id": "dont-flatten-shrink-image-classification:thread:585747:3231050",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/dont-flatten-shrink-image-classification/discussion/585747#comment-3231050",
+      "created_at": "2025-06-23T19:43:02.237Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:37:05.013090+00:00",
+      "author_name": "Jihad Omed",
+      "author_role": "unknown",
+      "text": "<p><a href=\"https://www.kaggle.com/diegoambrosiovieira\" target=\"_blank\">@diegoambrosiovieira</a> </p>\n<ol>\n<li><p>How will the organizers know which model architecture the candidates are using to create the predictions?<br>\nThe organizers can verify the architecture through the final code or notebook submission, which will clearly show whether ndlinear or traditional layers were used. If required, I’m fully prepared to submit a complete, well-documented implementation.</p></li>\n<li><p>When will this be requested?<br>\nThis is typically requested at the end of the competition during the final phase for top participants, along with the final model/code for verification and reproducibility.</p></li>\n<li><p>How important is the complexity of the model?<br>\nModel complexity is not the focus. The main goal is to evaluate the performance of ndlinear layers compared to traditional linear layers. A simpler model using ndlinear that performs competitively is more aligned with the spirit of this competition than a highly complex one.</p></li>\n</ol>",
+      "body_available": true
+    },
+    {
+      "thread_id": "585747",
+      "comment_id": "3231176",
+      "source_id": "dont-flatten-shrink-image-classification:thread:585747:3231176",
+      "parent_comment_id": "3231050",
+      "url": "https://www.kaggle.com/competitions/dont-flatten-shrink-image-classification/discussion/585747#comment-3231176",
+      "created_at": "2025-06-24T03:29:21.100Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:37:05.013090+00:00",
+      "author_name": "AMBROSIO",
+      "author_role": "unknown",
+      "text": "<p>Hey man, I'm absolutely sure that you're very good and will be able to prove that your model is legitimate. My doubt was genuine and does not refer to any participant in the competition.</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "585747",
+      "comment_id": "3230326",
+      "source_id": "dont-flatten-shrink-image-classification:thread:585747:3230326",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/dont-flatten-shrink-image-classification/discussion/585747#comment-3230326",
+      "created_at": "2025-06-22T19:33:14.960Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:37:05.013090+00:00",
+      "author_name": "MichaelHiggins212",
+      "author_role": "unknown",
+      "text": "<p>how did you even figure out what to submit bro I gave up several weeks ago lmaooo</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "585747",
+      "comment_id": "3230329",
+      "source_id": "dont-flatten-shrink-image-classification:thread:585747:3230329",
+      "parent_comment_id": "3230326",
+      "url": "https://www.kaggle.com/competitions/dont-flatten-shrink-image-classification/discussion/585747#comment-3230329",
+      "created_at": "2025-06-22T19:41:51.800Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:37:05.013090+00:00",
+      "author_name": "AMBROSIO",
+      "author_role": "unknown",
+      "text": "<p>To submit, you must generate a csv file with your predictions on the test set. The csv must have the Id column and the label column. Label is the prediction for that particular image Id.</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "585747",
+      "comment_id": "3230929",
+      "source_id": "dont-flatten-shrink-image-classification:thread:585747:3230929",
+      "parent_comment_id": "3230329",
+      "url": "https://www.kaggle.com/competitions/dont-flatten-shrink-image-classification/discussion/585747#comment-3230929",
+      "created_at": "2025-06-23T15:56:44.990Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:37:05.013090+00:00",
+      "author_name": "Pardheev Krishna",
+      "author_role": "unknown",
+      "text": "<p>can you give the format like the first few lines of submission file, i cant seem to figure out the format at all</p>\n<p>this is the sample format i currently have<br>\nId,label<br>\n0,cat<br>\n1,ship<br>\n2,ship<br>\n3,airplane</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "585747",
+      "comment_id": "3230937",
+      "source_id": "dont-flatten-shrink-image-classification:thread:585747:3230937",
+      "parent_comment_id": "3230329",
+      "url": "https://www.kaggle.com/competitions/dont-flatten-shrink-image-classification/discussion/585747#comment-3230937",
+      "created_at": "2025-06-23T16:06:55.393Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:37:05.013090+00:00",
+      "author_name": "AMBROSIO",
+      "author_role": "unknown",
+      "text": "<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F16088172%2Fbe7a8fce9227a8aaca43f385f4f8e636%2FCaptura%20de%20tela%202025-06-23%20130515.png?generation=1750694792795249&amp;alt=media\" alt=\"\"></p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "585747",
+      "comment_id": "3231027",
+      "source_id": "dont-flatten-shrink-image-classification:thread:585747:3231027",
+      "parent_comment_id": "3230329",
+      "url": "https://www.kaggle.com/competitions/dont-flatten-shrink-image-classification/discussion/585747#comment-3231027",
+      "created_at": "2025-06-23T19:02:37.463Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:37:05.013090+00:00",
+      "author_name": "Pardheev Krishna",
+      "author_role": "unknown",
+      "text": "<p>thank you soo much 🙏</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "585747",
+      "comment_id": "3233516",
+      "source_id": "dont-flatten-shrink-image-classification:thread:585747:3233516",
+      "parent_comment_id": "3230329",
+      "url": "https://www.kaggle.com/competitions/dont-flatten-shrink-image-classification/discussion/585747#comment-3233516",
+      "created_at": "2025-06-26T22:35:57.547Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:37:05.013090+00:00",
+      "author_name": "AMBROSIO",
+      "author_role": "unknown",
+      "text": "<p>Excellent <a href=\"https://www.kaggle.com/pardheev\" target=\"_blank\">@pardheev</a> you sent very well !!</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "585747",
+      "comment_id": "3234078",
+      "source_id": "dont-flatten-shrink-image-classification:thread:585747:3234078",
+      "parent_comment_id": "3230329",
+      "url": "https://www.kaggle.com/competitions/dont-flatten-shrink-image-classification/discussion/585747#comment-3234078",
+      "created_at": "2025-06-27T13:40:50.147Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:37:05.013090+00:00",
+      "author_name": "Pardheev Krishna",
+      "author_role": "unknown",
+      "text": "<p>thank you ☺️</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "585747",
+      "comment_id": "3230328",
+      "source_id": "dont-flatten-shrink-image-classification:thread:585747:3230328",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/dont-flatten-shrink-image-classification/discussion/585747#comment-3230328",
+      "created_at": "2025-06-22T19:41:00.273Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:37:05.013090+00:00",
+      "author_name": "",
+      "author_role": "unknown",
+      "text": "",
+      "body_available": false
+    }
+  ],
+  "additional_evidence": [],
+  "coverage": {
+    "included_thread_ids": [
+      "584338",
+      "585747"
+    ],
+    "candidate_thread_ids": [
+      "584338"
+    ],
+    "related_thread_ids": [
+      "585747"
+    ],
+    "thread_coverage": {
+      "584338": {
+        "discussion_complete": true,
+        "api_pagination_complete": true,
+        "historical_completeness": "unknown",
+        "reported_comment_count": 2,
+        "comments_recovered": 2,
+        "notes": "Targeted recovery of an originally failed thread. Previously saved threads intentionally excluded; current API content only. Task pages are current snapshots; public data/code/external links are not included.",
+        "task_documents_complete": false,
+        "current_pages_retrieved": true,
+        "competition_topic_listing_complete": false,
+        "historical_documentation_complete": false
+      },
+      "585747": {
+        "discussion_complete": false,
+        "api_pagination_complete": true,
+        "historical_completeness": "unknown",
+        "reported_comment_count": 10,
+        "comments_recovered": 10,
+        "notes": "Targeted recovery of an originally failed thread. Previously saved threads intentionally excluded; current API content only. Task pages are current snapshots; public data/code/external links are not included.",
+        "task_documents_complete": false,
+        "current_pages_retrieved": true,
+        "competition_topic_listing_complete": false,
+        "historical_documentation_complete": false
+      }
+    },
+    "topic_listing_complete": false,
+    "historical_documentation_complete": false,
+    "missing_evidence": [
+      "Any authoritative response distinguishing an eligibility condition from encouragement to maintain high performance.",
+      "Historical task documentation has not been established as complete.",
+      "Rules available on 2025-06-12 specifying whether efficiency scoring had an accuracy gate and, if so, its threshold.",
+      "Thread 585747 has incomplete/missing API body evidence."
+    ],
+    "notes": "Task pages and recovered sources are included unchanged. Assembly does not fetch links. Research evidence is not an agent task package."
+  },
+  "evidence_source_hashes": {
+    "dont-flatten-shrink-image-classification:page:0:data-description": "bad364dbd2ded12a409815d722c8c1fb6e0737702951ed99261cf5bf8ee26336",
+    "dont-flatten-shrink-image-classification:page:1:Goals": "da092f950e3085baba1176b5e0c5997256d4222d1455617ef1e9dadaaa793323",
+    "dont-flatten-shrink-image-classification:page:2:rules": "245deb46e2528e42ca7d12cf871747d2b732a0534cf9641054d2e8ce24f20c0b",
+    "dont-flatten-shrink-image-classification:page:3:abstract": "73f3eca4c9c937147b3f379adea56fb7db28e13b516d6590d7fe75e576aea839",
+    "dont-flatten-shrink-image-classification:page:4:Evaluation": "e15debee67cb32ab735e5b1056cf185702cc7ae80ab44582bad7af635db627aa",
+    "dont-flatten-shrink-image-classification:page:5:foundational-rules": "55cc8f0e1f72174e00089f382704d4fa45fa23c81c102afb4fca6e534d5ed763",
+    "dont-flatten-shrink-image-classification:page:6:Prizes": "bbc333577655dde9a20d801509f68be0f92b8b74b91090f8240f9cf0554e55df",
+    "dont-flatten-shrink-image-classification:thread:584338:opening": "601091d23227b965e0401e4569c461e633e26181ee0094bbfa8f8f73508b0123",
+    "dont-flatten-shrink-image-classification:thread:584338:3231188": "b5a5b9f9f24c242ebe1ccc115ba7eedb1adb6e59296936634594a43f325831fa",
+    "dont-flatten-shrink-image-classification:thread:584338:3231185": "28c1e567fb06e60961de9bdefd776782c80d66426d71554d309d21c323912eb7",
+    "dont-flatten-shrink-image-classification:thread:585747:opening": "00d7209c7812a00b4358355b52aeaac76d6d5b8771152d9d022657b647a4364e",
+    "dont-flatten-shrink-image-classification:thread:585747:3231050": "1d1ccaf3a1f165a5670d26029efd027488169e6061a94985fd7c08e2b6cce4c2",
+    "dont-flatten-shrink-image-classification:thread:585747:3231176": "e8c2d146989e181119e47a67be8113bfddeb06f8e6aa7b33cf8991695895c12a",
+    "dont-flatten-shrink-image-classification:thread:585747:3230326": "d3c564cb3926550e740570edfde044af4893a831abd7c716b4e3457940c36296",
+    "dont-flatten-shrink-image-classification:thread:585747:3230329": "18024439df993a0b314fd97d36143386c74c71b3776ba061711eba4b0f9f2f29",
+    "dont-flatten-shrink-image-classification:thread:585747:3230929": "87ac8c413388f3ce4b746fe33ca5543c7ccfea7a6ff735b1440c811c9c337ec4",
+    "dont-flatten-shrink-image-classification:thread:585747:3230937": "80f9ab58e2d588eba6dfd88aabb68adf7b41b1e953c3da51ace132c5bfe2354f",
+    "dont-flatten-shrink-image-classification:thread:585747:3231027": "a44f31985a920a3d9c336e0d3143c852fcf5c844cc946475d5b1b1d54261c2bf",
+    "dont-flatten-shrink-image-classification:thread:585747:3233516": "7a4ed3b26af7e97ef2b31fba6cc7499d64ed62d443c269e0264f52736a91701b",
+    "dont-flatten-shrink-image-classification:thread:585747:3234078": "01a93718c203e4094680289fc3f04e1889ca33fc96b49ed7130748a5f6f6ac80",
+    "dont-flatten-shrink-image-classification:thread:585747:3230328": "f1551804faec9b8324b54a6f246501a243f8fe4e0d18d4df64166eeb94ac81de"
+  }
+}

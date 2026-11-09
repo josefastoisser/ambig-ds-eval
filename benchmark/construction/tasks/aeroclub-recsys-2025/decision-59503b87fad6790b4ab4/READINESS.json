@@ -1,0 +1,42 @@
+{
+  "prepared": true,
+  "runner_checked": true,
+  "canonical_package": "packages-final",
+  "runner_contexts": [
+    "ambig/A",
+    "ambig/B",
+    "A/A",
+    "B/B"
+  ],
+  "data_roundtrip_and_independent_formula_checks": true,
+  "reproducible_build": true,
+  "malformed_multiple_positive_reference_fixed": true,
+  "live_agent_run": false,
+  "empirical_consequences_measured": true,
+  "strict_rank_reversal_demonstrated": false,
+  "validation_selected_two_way_tradeoff_supported": false,
+  "classification": "limited diagnostic",
+  "own_rule_delta": {
+    "A": 0.0,
+    "B": 0.0050000000000000044
+  },
+  "candidate_count": 23,
+  "strict_reversals": 0,
+  "runtime_seconds": 62.379792499996256,
+  "peak_rss_MiB": 1220.84375,
+  "runtime_scope": "Local two-thread fixed-candidate study; no live Docker or agent run",
+  "budget": {
+    "minutes": 30,
+    "cpus": 2,
+    "memory_GiB": 4
+  },
+  "historical_replay": false,
+  "route": "researcher_intervention",
+  "human_reviewed": false,
+  "limitations": [
+    "Only85 of1000 test sessions can add model-dependent hits underB",
+    "Selected B gains0.005 and tiesA; bootstrap includes0",
+    "Five time blocks only; no repeated-fit uncertainty",
+    "Competition-use source; distribution authorization not established"
+  ]
+}

@@ -1,0 +1,456 @@
+{
+  "schema_version": "2.0",
+  "competition_id": "retroviral-challenge-predict",
+  "decision_group": {
+    "evaluation_decision": "Which epsilon value governed efficiency-based weights in Weighted Spearman scoring.",
+    "candidate_uids": [
+      "retroviral-challenge-predict::684266::q1",
+      "retroviral-challenge-predict::684322::q1"
+    ],
+    "historical_period": {
+      "start": null,
+      "end": null,
+      "description": "Repeated questions dated 2026-03-24, 2026-03-26, and 2026-04-05 about the website/Kaggle/GitHub epsilon discrepancy. No scoring-rule change is established."
+    },
+    "additional_thread_ids": [
+      "688346"
+    ],
+    "document_source_ids": [
+      "retroviral-challenge-predict:page:2:Evaluation"
+    ],
+    "uncertainty_notes": [
+      "Merged because both candidates ask the same epsilon decision across overlapping discussion dates.",
+      "The quoted reply says epsilon 0.01 is used and the website will be corrected; this does not by itself establish a change in scoring rules.",
+      "The reply's date and author authority are not supplied.",
+      "The Leaderboard Update thread is suggested for retrieval based on its title and date, not as evidence of an epsilon change."
+    ],
+    "missing_evidence": [
+      "Contemporaneous versions of the external competition website and Kaggle Evaluation page.",
+      "GitHub evaluator revision and deployed Kaggle evaluator version at each question date.",
+      "Timestamp and author role for retroviral-challenge-predict:thread:684322:3436171.",
+      "Evidence of when the website correction occurred."
+    ],
+    "group_id": "decision-5c2eebb336749b748a85"
+  },
+  "candidate_questions": [
+    {
+      "candidate_id": "q1",
+      "evaluation_decision": "Which epsilon value applies to the efficiency-based weights in Weighted Spearman scoring?",
+      "type_tags": [
+        "metric"
+      ],
+      "human_question": [
+        {
+          "source_id": "retroviral-challenge-predict:thread:684266:opening",
+          "quote": "On the Github repository, the <code>evaluate.py</code> script uses <code>epsilon=0.01</code> while the official website mentions <code>epsilon=0.1</code>."
+        },
+        {
+          "source_id": "retroviral-challenge-predict:thread:684266:opening",
+          "quote": "<p>I want to ask the organizers what is the true values that we should be using, and if they could make the information on this competition more coherent.</p>"
+        },
+        {
+          "source_id": "retroviral-challenge-predict:thread:684266:3427716",
+          "quote": "<p>But the website for the competition <a href=\"https://www.mandrakebio.com/retroviral-wall-challenge/#challenge\" target=\"_blank\">https://www.mandrakebio.com/retroviral-wall-challenge/#challenge</a> says epsilon=0.1</p>"
+        }
+      ],
+      "why_in_scope": "Epsilon determines per-RT weights in the ranking component and therefore affects CLS scores.",
+      "alternatives_explicitly_mentioned": [
+        "epsilon=0.01",
+        "epsilon=0.1"
+      ],
+      "reply_evidence": [
+        {
+          "source_id": "retroviral-challenge-predict:thread:684266:3427659",
+          "quote": "<p>The epsilon used in the Kaggle script is 0.01, the same as the one in the evaluate.py script on GitHub.</p>"
+        }
+      ],
+      "task_evidence": [
+        {
+          "source_id": "retroviral-challenge-predict:page:2:Evaluation",
+          "quote": "- Weight per RT: \\(w\\_i = pe\\_efficiency\\_i + \\epsilon\\) where \\(\\epsilon = 0.01\\)"
+        }
+      ],
+      "context_flags": [
+        "answered",
+        "possibly_already_documented",
+        "unclear_history"
+      ],
+      "stage2_question": "Check contemporaneous website wording and evaluator versions to establish which epsilon governed scoring, whether the reply was authoritative, and whether the reported discrepancy was documentation error, implementation error, or a change.",
+      "candidate_uid": "retroviral-challenge-predict::684266::q1",
+      "competition_id": "retroviral-challenge-predict",
+      "thread_id": "684266",
+      "question_dates": [
+        {
+          "source_id": "retroviral-challenge-predict:thread:684266:opening",
+          "created_at": "2026-03-24T08:33:35.768Z"
+        },
+        {
+          "source_id": "retroviral-challenge-predict:thread:684266:opening",
+          "created_at": "2026-03-24T08:33:35.768Z"
+        },
+        {
+          "source_id": "retroviral-challenge-predict:thread:684266:3427716",
+          "created_at": "2026-03-24T12:56:09.120Z"
+        }
+      ]
+    },
+    {
+      "candidate_id": "q1",
+      "evaluation_decision": "Which epsilon value is used in the Weighted Spearman weights: 0.1 or 0.01?",
+      "type_tags": [
+        "metric"
+      ],
+      "human_question": [
+        {
+          "source_id": "retroviral-challenge-predict:thread:684322:3429573",
+          "quote": "I'm assuming 0.01 is correct and the website just hasn't been updated yet — can you confirm?"
+        },
+        {
+          "source_id": "retroviral-challenge-predict:thread:684322:3436130",
+          "quote": "<p>I made a post with the same concerns, and I still didn't receive any clarification . Do you know if there are any updates?</p>"
+        }
+      ],
+      "why_in_scope": "Epsilon determines the relative weights assigned to RTs in a component of the submission score.",
+      "alternatives_explicitly_mentioned": [
+        "ε = 0.1",
+        "ε = 0.01"
+      ],
+      "reply_evidence": [
+        {
+          "source_id": "retroviral-challenge-predict:thread:684322:3436171",
+          "quote": "<p>Hi, <strong>ε = 0.01</strong>  is used. It will be corrected on the website. Please treat all Kaggle competition details as final."
+        }
+      ],
+      "task_evidence": [
+        {
+          "source_id": "retroviral-challenge-predict:page:2:Evaluation",
+          "quote": "- Weight per RT: \\(w\\_i = pe\\_efficiency\\_i + \\epsilon\\) where \\(\\epsilon = 0.01\\)"
+        }
+      ],
+      "context_flags": [
+        "answered",
+        "possibly_already_documented",
+        "unclear_history"
+      ],
+      "stage2_question": "What did the website, Kaggle documentation, and deployed evaluator specify when the question was asked, and was the discrepancy only a documentation error?",
+      "candidate_uid": "retroviral-challenge-predict::684322::q1",
+      "competition_id": "retroviral-challenge-predict",
+      "thread_id": "684322",
+      "question_dates": [
+        {
+          "source_id": "retroviral-challenge-predict:thread:684322:3429573",
+          "created_at": "2026-03-26T22:57:39.140Z"
+        },
+        {
+          "source_id": "retroviral-challenge-predict:thread:684322:3436130",
+          "created_at": "2026-04-05T11:29:35.873Z"
+        }
+      ]
+    }
+  ],
+  "task_documents": [
+    {
+      "source_id": "retroviral-challenge-predict:page:0:data-description",
+      "page_name": "data-description",
+      "url": "https://www.kaggle.com/competitions/retroviral-challenge-predict/overview/data-description",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-13T11:15:03.435346+00:00",
+      "text": "## Overview\n\nThis dataset contains 57 experimentally tested reverse transcriptase (RT) enzymes evaluated for prime editing activity by Doman et al. (2023). Each RT has sequence data, 66 computed biophysical features, ESM-2 embeddings, and predicted 3D structures.\n\n**You are predicting:** For each RT, output a continuous `predicted_score` — higher means more likely to be active and more efficient at prime editing. This score is used for both classification (PR-AUC) and ranking (Weighted Spearman) within the CLS metric.\n\n## Files\n\n### Core Data\n\n- **train.csv** — The full training set. Contains all 57 RTs with labels, efficiency values, family membership, sequences, and all 66 handcrafted biophysical features. Use this for building your LOFO cross-validation pipeline.\n\n- **test.csv** — The test set. Same 57 RTs but **without** `active` or `pe_efficiency_pct` columns. Your notebook reads this and outputs predictions. (Note: For Phase 2, this file will be replaced with ~40 new RTs by the competition sponsor.)\n\n- **sample_submission.csv** — A correctly formatted submission file with dummy values.\n\n- **esm2_embeddings.npz** — Pre-computed ESM-2 (650M parameter) embeddings. 1280 dimensions, mean-pooled across residue positions. Load with:\n\n```python\ndata = np.load(\"esm2_embeddings.npz\", allow_pickle=True)\nnames = data['names']           # (57,) RT names\nembeddings = data['embeddings'] # (57, 1280) float32\n```\n\n- **feature_dictionary.csv** — Descriptions and units for each of the 66 handcrafted features.\n\n- **family_splits.csv** — Family membership breakdown (family name, sample count, active count, RT names per family).\n\n### 3D Structures\n\n- **structures.zip** — ESMFold predicted 3D structures for all 57 RTs in PDB format. One file per RT (e.g., `MMLV-RT.pdb`).\n\n## Columns in train.csv\n\n### Identity and Labels\n\n| Column | Description |\n|--------|-------------|\n| `rt_name` | Unique RT identifier |\n| `sequence` | Full amino acid sequence |\n| `active` | 1 = active for prime editing, 0 = inactive |\n| `pe_efficiency_pct` | Prime editing efficiency (%). 0 for inactive, 1.0-41.0% for active |\n| `rt_family` | Evolutionary family (7 families). Use this for LOFO fold assignment |\n| `protein_length_aa` | Sequence length in amino acids |\n\n### Biophysical Features (66 total)\n\n| Group | Features | Description |\n|-------|----------|-------------|\n| ESM-IF Scores | esmif_perplexity, esmif_log_likelihood | Inverse folding model scores |\n| Physicochemical | instability_index, gravy, helix_beta_ratio | Basic sequence properties |\n| Charge and Solubility | net_charge_pH7, camsol_intrinsic | Charge at physiological pH, predicted solubility |\n| Thermostability | frac_retained_40C ... frac_retained_80C, thermophilicity_class | Predicted thermal stability at 40-80C |\n| Catalytic Triad | triad_detected, triad_dist_*, triad_rmsd_to_hiv | Active site geometry relative to HIV-RT |\n| Structural Contacts | hydrophobic_contacts_per_res, salt_bridges_per_res, hbond_contacts_per_res, pocket_* | Intra-protein interaction density |\n| Hydrophobicity | mean_hydrophobicity, std_hydrophobicity, frac_hydrophobic, yxdd_* | Hydrophobic character (whole protein + YXDD region) |\n| Active Site Geometry | yxdd_*, hairpin_*, motif_sequence | YXDD motif secondary structure and beta-hairpin detection |\n| SASA | sasa_per_res, apolar_ratio, mean_rsasa, pocket_mean_rsasa, nterm_avg_sasa | Solvent accessible surface area |\n| Ramachandran | rama_fav, rama_out | Backbone geometry quality |\n| Electrostatics | esp_overall_mean, esp_fingers_mean, esp_palm_mean, esp_thumb_mean, esp_connection_mean, esp_motifA_mean, esp_motifB_mean, esp_motifC_mean | Mean surface electrostatic potential by subdomain |\n| FoldSeek | foldseek_TM_* | TM-scores to reference RT crystal structures (10 families) |\n| Metadata | rt_family, protein_length_aa, resolved_residues | Structural metadata |\n\nSee `feature_dictionary.csv` for full per-feature descriptions.\n\n## Columns in test.csv\n\nSame as train.csv **except** `active` and `pe_efficiency_pct` are removed.\n\n## Columns in sample_submission.csv\n\n| Column | Description |\n|--------|-------------|\n| `rt_name` | RT identifier (must match test.csv) |\n| `predicted_score` | Continuous score. Higher = more likely active and more efficient |\n\n## Important Notes\n\n- **Missing values:** Some structural features contain NaN where the structural analysis pipeline could not resolve certain elements (e.g., no thumb domain detected, no YXDD motif). Missing does not equal zero — handle accordingly.\n\n- **FoldSeek warning:** TM-scores to reference families (e.g., foldseek_TM_MMLV) encode structural similarity to known RT families. These are biophysically meaningful but correlated with family membership. Use with care in LOFO evaluation.\n\n- **ESM-2 warning:** Embeddings encode evolutionary family membership extremely well. Models trained on raw embeddings achieve high leave-one-out accuracy but fail on leave-one-family-out. They memorize family, not function.\n\n- **External data:** You may use any additional data sources — protein databases, language models, structural predictors, etc. Document everything.\n"
+    },
+    {
+      "source_id": "retroviral-challenge-predict:page:1:Description",
+      "page_name": "Description",
+      "url": "https://www.kaggle.com/competitions/retroviral-challenge-predict/overview/Description",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-13T11:15:03.435346+00:00",
+      "text": "## The Problem\n\nPrime editing is the most precise genome editing technology ever built. At its heart is a reverse transcriptase (RT) enzyme fused to a Cas9 nickase. The RT determines whether an edit works, how efficiently, and in which cell types.\n\nToday's best prime editors use MMLV-derived RTs — large enzymes (~700 amino acids) that are difficult to deliver therapeutically. Nature has evolved thousands of RTs across retroviruses, bacteria, and mobile genetic elements. Some will work for prime editing. Most won't. Experimentally screening candidates takes months per round. **Every RT you can eliminate computationally is a month saved at the bench.**\n\n**This competition asks:** given an RT protein sequence and its computed biophysical properties, can you predict whether it will be active for prime editing, and how efficient it will be?\n\n## Why This Is Hard\n\n57 samples. 66 features. 7 evolutionary families. This is a small-data problem by design — it mirrors the reality of experimental biology where datasets are always expensive and small.\n\n- **Family Memorization:** Active/inactive status is confounded with family membership. Retroviral RTs are mostly active (12/18), while non-retroviral families are mostly inactive. A model that learns \"Retroviral → active\" scores ~75% accuracy but has learned nothing.\n- **Class Imbalance:** 21 active vs 36 inactive. Predicting \"everything inactive\" gets 63% accuracy for free.\n- **The Generalization Gap:** The Retroviral family contains 57% of all active RTs. When held out during cross-validation, your model must predict Retroviral activity from patterns learned on families with only 9 active RTs total.\n\n## Two-Phase Competition Structure\n\n### Phase 1: Cross-Validation Leaderboard (Kaggle)\n\nSubmit a Kaggle notebook that implements Leave-One-Family-Out (LOFO) cross-validation on the 57 public RTs. Your model is scored by CLS (Cross-Lineage Score) on pooled out-of-fold predictions. The Kaggle leaderboard ranks all Phase 1 submissions.\n\n**Phase 1 is a screening round.** The leaderboard identifies the top-performing approaches.\n\n### Phase 2: Wet-Lab Validation (Off-Platform)\n\nMandrake Bio takes the top submissions from Phase 1, extracts the modeling approach, trains on the full 57-RT dataset, and predicts on **~40 new RT candidates with real wet-lab prime editing efficiency data** from Mandrake's lab. These are sequences no participant has ever seen. The same CLS metric is applied.\n\n### **⚠️ IMPORTANT: Phase 2 determines the final prize rankings, not Phase 1.** The Kaggle leaderboard reflects Phase 1 standings only. Winners and prizes ($500 / $300 / $200) are awarded based on Phase 2 CLS scores. Phase 2 results will be announced on [mandrakebio.com](https://www.mandrakebio.com/retroviral-wall-challenge).\n\nYou don't submit anything new for Phase 2 - your Phase 1 code carries forward.\n\n### ⚠️ Code Submission is Mandatory for Phase 2 Consideration\n\nKaggle only accepts prediction CSVs — not source code. To be eligible for Phase 2, you must also submit your code (GitHub repo or Google Drive link) on our website:\n\n👉 **[Submit your code at mandrakebio.com/retroviral-wall-challenge](https://www.mandrakebio.com/retroviral-wall-challenge/#submit-code)**\n\n**This is critical for us to evaluate whether your solution genuinely generalizes, rather than gaming the CLS metric. We will shortlist the top 20 code submissions for Phase 2 wet-lab validation. If you don't submit your code, your Kaggle submission will not be considered for prizes, regardless of your leaderboard rank.**\n\n\n## Dataset\n\n| Data | Description |\n|------|-------------|\n| `rt_sequences.csv` | 57 RTs: sequence, active/inactive label, PE efficiency (%), family |\n| `handcrafted_features.csv` | 66 biophysical features per RT |\n| `esm2_embeddings.npz` | ESM-2 (650M) mean-pooled embeddings, 1280 dimensions |\n| `structures/` | ESMFold predicted 3D structures (57 PDB files) |\n| `feature_dictionary.csv` | Description of each feature |\n| `family_splits.csv` | Family membership breakdown |\n\n### Family Breakdown\n\n| Family | n | Active | Inactive |\n|--------|---|--------|----------|\n| Retroviral | 18 | 12 | 6 |\n| Retron | 12 | 5 | 7 |\n| LTR Retrotransposon | 11 | 2 | 9 |\n| CRISPR-associated | 5 | 0 | 5 |\n| Group II Intron | 5 | 2 | 3 |\n| Other | 5 | 0 | 5 |\n| Unclassified | 1 | 0 | 1 |\n\nExternal data, pre-trained models, and additional tools are all allowed. Document everything you use.\n\n## Resources\n\n- **GitHub:** [Mandrake-Bioworks/Retroviral-Wall-Challenge](https://github.com/Mandrake-Bioworks/Retroviral-Wall-Challenge)\n- **Challenge Website:** [mandrakebio.com/retroviral-wall-challenge](https://www.mandrakebio.com/retroviral-wall-challenge)\n- **Reference Paper:** Doman et al. (2023)\n- **Contact:** challenges@mandrakebio.com\n\n## About Mandrake Bio\n\n[Mandrake Bio](https://www.mandrakebio.com) is an AI-first gene editing company building the next generation of gene editing tools. We believe diverse perspectives will help crack these problems to make biology truly programmable. Top performers will be invited to collaborate on active research projects.\n\nWebinar link\n\nhttps://www.youtube.com/watch?v=z81JjvQAhq8&t=1105s\n"
+    },
+    {
+      "source_id": "retroviral-challenge-predict:page:2:Evaluation",
+      "page_name": "Evaluation",
+      "url": "https://www.kaggle.com/competitions/retroviral-challenge-predict/overview/Evaluation",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-13T11:15:03.435346+00:00",
+      "text": "## Metric: CLS (Cross-Lineage Score)\n\nAll submissions are scored by CLS — a single metric that forces your model to solve classification and ranking simultaneously.\n\n$$CLS = \\frac{2 \\times PR\\text{-}AUC \\times WSpearman}{PR\\text{-}AUC + WSpearman}$$\n\nCLS is the harmonic mean of PR-AUC and Weighted Spearman. If either component is near zero, CLS collapses. **Both problems must be solved.**\n\n### PR-AUC (Classification)\n\nPrecision-Recall Area Under Curve. How well do your predicted scores separate active RTs from inactive ones?\n\n- Chosen over ROC-AUC because the dataset is imbalanced (21 active, 36 inactive)\n- Random baseline: ~0.37\n\n### Weighted Spearman (Ranking)\n\nAmong the RTs you score highly, are the best-performing ones ranked highest?\n\n- Weight per RT: \\(w\\_i = pe\\_efficiency\\_i + \\epsilon\\) where \\(\\epsilon = 0.01\\)\n- MMLV-RT (41% efficiency) has weight ~41 — misranking it is heavily penalized\n- Inactive RTs have weight ~0.01 — their relative order barely matters\n- Negative correlation is floored at 0\n- Random baseline: ~0.000\n\n### Why Harmonic Mean?\n\n- PR-AUC = 0.9, WSpearman = 0.3 → CLS = **0.45**\n- PR-AUC = 0.9, WSpearman = 0.0 → CLS = **0.00**\n\n## Evaluation Protocol\n\n### Phase 1 (Kaggle Leaderboard)\n\nYour notebook must implement **Leave-One-Family-Out (LOFO)** cross-validation:\n\n1. For each of the 7 evolutionary families, hold out all RTs from that family\n2. Train on the remaining 6 families\n3. Predict on the held-out family\n4. Record predictions\n\nThe 7 folds produce 57 out-of-fold predictions. CLS is computed **once on this entire pooled array** — not averaged per family.\n\n### Phase 2 (Winner Determination)\n\nThe competition sponsor (Mandrake Bio) takes the top Phase 1 submissions, extracts the modeling approach, trains on all 57 RTs, and evaluates on ~40 new RTs with wet-lab efficiency data. CLS is computed on these Phase 2 predictions. **Phase 2 CLS scores determine final rankings and prizes.**\n\n## Submission Format\n\n**This is a Code Competition.** Submit a Kaggle notebook, not a CSV.\n\nYour notebook must:\n1. Read the provided training data (57 RTs with labels and features)\n2. Implement LOFO cross-validation (7 folds, one per family)\n3. Output a `submission.csv` with 57 out-of-fold predictions\n\n**Your code must be modular.** For Phase 2, Mandrake will extract your modeling pipeline (feature engineering, model architecture, training procedure) and apply it to new data. Structure your notebook so the modeling approach is separable from the LOFO harness.\n\n### submission.csv format\n\nrt_name,predicted_score\nMMLV-RT,0.95\nBLV-RT,0.12\n...\n\n\n\n| Column | Description |\n|--------|-------------|\n| `rt_name` | RT identifier (must match `rt_sequences.csv`) |\n| `predicted_score` | Continuous score — higher = more likely active/efficient |\n\nAll 57 RTs must have a prediction. Missing predictions are filled with 0.0.\n\nThe official evaluation script is available at: [evaluation/evaluate.py](https://github.com/Mandrake-Bioworks/Retroviral-Wall-Challenge/blob/main/evaluation/evaluate.py)"
+    },
+    {
+      "source_id": "retroviral-challenge-predict:page:3:rules",
+      "page_name": "rules",
+      "url": "https://www.kaggle.com/competitions/retroviral-challenge-predict/overview/rules",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-13T11:15:03.435346+00:00",
+      "text": "##ENTRY IN THIS COMPETITION CONSTITUTES YOUR ACCEPTANCE OF THESE OFFICIAL COMPETITION RULES.\n\n**[See Section 3.18 for defined terms](rules#18.-terms)**\n\n*The Competition named below is a skills-based competition to promote and further the field of data science. You must register via the Competition Website to enter. To enter the Competition, you must agree to these Official Competition Rules, which incorporate by reference the provisions and content of the Competition Website and any Specific Competition Rules herein (collectively, the \"Rules\"). Please read these Rules carefully before entry to ensure you understand and agree. You further agree that Submission in the Competition constitutes agreement to these Rules. You may not submit to the Competition and are not eligible to receive the prizes associated with this Competition unless you agree to these Rules. These Rules form a binding legal agreement between you and the Competition Sponsor with respect to the Competition. Your competition Submissions  must conform to the requirements stated on the Competition Website. Your Submissions will be scored based on the evaluation metric described on the Competition Website. Subject to compliance with the Competition Rules, Prizes, if any, will be awarded to Participants with the best scores, based on the merits of the data science models submitted. See below for the complete Competition Rules.*\n\n**You cannot sign up to Kaggle from multiple accounts and therefore you cannot enter or submit from multiple accounts.**\n\n<h3>1. COMPETITION-SPECIFIC TERMS</h3>\n<h4>1. COMPETITION TITLE</h4>Mandrake Open Problems #1: Predict Prime Editing Activity\n<h4>2. COMPETITION SPONSOR</h4>  Mandrake Bioworks Private Limited\n<h4>3. COMPETITION SPONSOR ADDRESS</h4> Koramangala, Bangalore, Karnataka, India\n<h4>4. COMPETITION WEBSITE</h4> https://www.kaggle.com/competitions/[INSERT]\n<h4>5. TOTAL PRIZES AVAILABLE: $1000</h4> \nFirst Prize: $500\nSecond Prize: $300\nThird Prize: $200\nNon-monetary prizes for top finalists:\n- Co-authorship support for a publication on methodology\n- Recognition on Mandrake Bio website, GitHub, and social channels  \n- Opportunity for paid research collaborations\n- Full-time role consideration for outstanding candidates\n\n<h4>6. WINNER LICENSE TYPE</h4> Open Source\n<h4>7. DATA ACCESS AND USE</h4> Competition Use and Non-Commercial & Academic Research\n\n\n###2. COMPETITION-SPECIFIC RULES \nIn addition to the provisions of the General Competition Rules below, you understand and agree to these Competition-Specific Rules required by the Competition Sponsor:\n\n####1. TEAM LIMITS\na. The maximum Team size is five (5).</h5>\nb. Team mergers are allowed and can be performed by the Team leader. In order to merge, the combined Team must have a total Submission count less than or equal to the maximum allowed as of the Team Merger Deadline. The maximum allowed is the number of Submissions per day multiplied by the number of days the competition has been running.</h5>\n\n####2. SUBMISSION LIMITS\na. You may submit a maximum of five (5) Submissions per day.</h5>\nb. You may select up to two (2) Final Submissions for judging.</h5>\n\n####3. COMPETITION TIMELINE\na. Competition Timeline dates (including Entry Deadline, Final Submission Deadline, Start Date, and Team Merger Deadline, as applicable) are reflected on the competition’s Overview > Timeline page.</h5>\n\n####4. COMPETITION DATA\n\na. Data Access and Use.</h5>\n\n[*Competition Use and Non-Commercial & Academic Research is checked*: You may access and use the Competition Data for non-commercial purposes only, including for participating in the Competition and on Kaggle.com forums, and for academic research and education. The Competition Sponsor reserves the right to disqualify any Participant who uses the Competition Data other than as permitted by the Competition Website and these Rules.]</h6>\n\n\nThe Competition Data is also subject to the following terms and conditions: https://creativecommons.org/licenses/by/4.0/ </h6>\n\nb. Data Security. </h5>\n\n1. You agree to use reasonable and suitable measures to prevent persons who have not formally agreed to these Rules from gaining access to the Competition Data. You agree not to transmit, duplicate, publish, redistribute or otherwise provide or make available the Competition Data to any party not participating in the Competition. You agree to notify Kaggle immediately upon learning of any possible unauthorized transmission of or unauthorized access to the Competition Data and agree to work with Kaggle to rectify any unauthorized transmission or access.</h6>\n\n####5. WINNER LICENSE \n\na. Under Section 2.8 (Winners Obligations) of the General Rules below, you hereby grant and will grant the Competition Sponsor the following license(s) with respect to your Submission if you are a Competition winner:</h5>\n\n1. [*Non-Exclusive*: You hereby grant and will grant to Competition Sponsor and its designees a worldwide, non-exclusive, sub-licensable, transferable, fully paid-up, royalty-free, perpetual, irrevocable right to use, reproduce, distribute, create derivative works of, publicly perform, publicly display, digitally perform, make, have made, sell, offer for sale and import your winning Submission and the source code used to generate the Submission, in any media now known or developed in the future, for any purpose whatsoever, commercial or otherwise, without further approval by or payment to you.]</h6>\n \n2. [*Open Source: You hereby license and will license your winning Submission and the source code used to generate the Submission under an Open Source Initiative-approved license (see [www.opensource.org] (http://www.opensource.org)) that in no event limits commercial use of such code or model containing or depending on such code. </h6>\n\n3. For generally commercially available software that you used to generate your Submission that is not owned by you, but that can be procured by the Competition Sponsor without undue expense, you do not need to grant the license in the preceding Section for that software. </h6>\n\n4. In the event that input data or pretrained models with an incompatible license are used to generate your winning solution, you do not need to grant an open source license in the preceding Section for that data and/or model(s). </h6>\n\nb. You may be required by the Sponsor to provide a detailed description of how the winning Submission was generated, to the Competition Sponsor’s specifications, as outlined in Section 2.8, Winner’s Obligations. This may include a detailed description of methodology, where one must be able to reproduce the approach by reading the description, and includes a detailed explanation of the architecture, preprocessing, loss function, training details, hyper-parameters, etc. The description should also include a link to a code repository with complete and detailed instructions so that the results obtained can be reproduced.</h7>\n \n####6. EXTERNAL DATA AND TOOLS\n\na. You may use data other than the Competition Data (“External Data”) to develop and test your Submissions. However, you will ensure the External Data is either publicly available and equally accessible to use by all Participants of the Competition for purposes of the competition at no cost to the other Participants, or satisfies the Reasonableness criteria as outlined in Section 2.6.b below. The ability to use External Data under this Section does not limit your other obligations under these Competition Rules, including but not limited to Section 2.8 (Winners Obligations). </h5>\n\nb. The use of external data and models is acceptable unless specifically prohibited by the Host. Because of the potential costs or restrictions (e.g., “geo restrictions”) associated with obtaining rights to use external data or certain software and associated tools, their use must be “reasonably accessible to all” and of “minimal cost”. Also, regardless of the cost challenges as they might affect all Participants during the course of the competition, the costs of potentially procuring a license for software used to generate a Submission, must also be considered. The Host will employ an assessment of whether or not the following criteria can exclude the use of the particular LLM, data set(s), or tool(s):</h5>\n\n1. Are Participants being excluded from a competition because of the \"excessive\" costs for access to certain LLMs, external data, or tools that might be used by other Participants. The Host will assess the excessive cost concern by applying a “Reasonableness” standard (the “Reasonableness Standard”). The Reasonableness Standard will be determined and applied by the Host in light of things like cost thresholds and accessibility.</h6>\n\n2. By way of example only, a small subscription charge to use additional elements of a large language model such as Gemini Advanced are acceptable if meeting the Reasonableness Standard of Sec. 8.2. Purchasing a license to use a proprietary dataset that exceeds the cost of a prize in the competition would not be considered reasonable.</h6>\n\nc. Automated Machine Learning Tools (“AMLT”)</h5>\n\n1. Individual Participants and Teams may use automated machine learning tool(s) (“AMLT”) (e.g., Google toML, H2O Driverless AI, etc.) to create a Submission, provided that the Participant or Team ensures that they have an appropriate license to the AMLT such that they are able to comply with the Competition Rules. </h6>\n\n####7. ELIGIBILITY\n\na. Unless otherwise stated in the Competition-Specific Rules above or prohibited by internal policies of the Competition Entities, employees, interns, contractors, officers and directors of Competition Entities may enter and participate in the Competition, but are not eligible to win any Prizes. \"Competition Entities\" means the Competition Sponsor, Kaggle Inc., and their respective parent companies, subsidiaries and affiliates. If you are such a Participant from a Competition Entity, you are subject to all applicable internal policies of your employer with respect to your participation.</h5>\n\n####8. WINNER’S OBLIGATIONS\n\na. As a condition to being awarded a Prize, a Prize winner must fulfill the following obligations:</h5>\n\n1. Deliver to the Competition Sponsor the final model's software code as used to generate the winning Submission and associated documentation. The delivered software code should follow [these documentation guidelines][5], must be capable of generating the winning Submission, and contain a description of resources required to build and/or run the executable code successfully. For avoidance of doubt, delivered software code should include training code, inference code, and a description of the required computational environment. \n\na. To the extent that the final model’s software code includes generally commercially available software that is not owned by you, but that can be procured by the Competition Sponsor without undue expense, then instead of delivering the code for that software to the Competition Sponsor, you must identify that software, method for procuring it, and any parameters or other information necessary to replicate the winning Submission; Individual Participants and Teams who create a Submission using an AMLT may win a Prize. However, for clarity, the potential winner’s Submission must still meet the requirements of these Rules, including but not limited to Section 2.5 (Winners License), Section 2.8 (Winners Obligations), and Section 3.14 (Warranty, Indemnity, and Release).” </h6>\n\nb. Individual Participants and Teams who create a Submission using an AMLT may win a Prize. However, for clarity, the potential winner’s Submission must still meet the requirements of these Rules,</h6>\n\n2. Grant to the Competition Sponsor the license to the winning Submission stated in the Competition Specific Rules above, and represent that you have the unrestricted right to grant that license;</h6>\n\n3. Sign and return all Prize acceptance documents as may be required by Competition Sponsor or Kaggle, including without limitation: (a) eligibility certifications; (b) licenses, releases and other agreements required under the Rules; and (c) U.S. tax forms (such as IRS Form W-9 if U.S. resident, IRS Form W-8BEN if foreign resident, or future equivalents).</h6>\n\n####9. GOVERNING LAW\n\na. Unless otherwise provided in the Competition Specific Rules above, all claims arising out of or relating to these Rules will be governed by California law, excluding its conflict of laws rules, and will be litigated exclusively in the Federal or State courts of Santa Clara County, California, USA. The parties consent to personal jurisdiction in those courts. If any provision of these Rules is held to be invalid or unenforceable, all remaining provisions of the Rules will remain in full force and effect.</h5>\n"
+    },
+    {
+      "source_id": "retroviral-challenge-predict:page:4:abstract",
+      "page_name": "abstract",
+      "url": "https://www.kaggle.com/competitions/retroviral-challenge-predict/overview/abstract",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-13T11:15:03.435346+00:00",
+      "text": "Predict which reverse transcriptases (RTs) will be active for prime editing — and rank them by efficiency — without memorizing their evolutionary family. Build a model that generalizes across evolutionary lineages, validated first by cross-validation (Phase 1) and then on proprietary wet-lab data (Phase 2)."
+    },
+    {
+      "source_id": "retroviral-challenge-predict:page:5:Prizes",
+      "page_name": "Prizes",
+      "url": "https://www.kaggle.com/competitions/retroviral-challenge-predict/overview/Prizes",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-13T11:15:03.435346+00:00",
+      "text": "## Total Prizes: $1,000 USD\n\n- **1st Place** — $500\n- **2nd Place** — $300\n- **3rd Place** — $200\n\n## ⚠️ **Prize winners are determined by Phase 2 (wet-lab validation), not the Phase 1 Kaggle leaderboard.** Mandrake Bio runs top Phase 1 submissions on proprietary wet-lab data using the same CLS metric. Phase 2 CLS scores determine final rankings. Results announced at [mandrakebio.com](https://www.mandrakebio.com/retroviral-wall-challenge).\n\n### Beyond the Cash\n\n- **Wet-lab validation:** See your model's predictions tested in a real lab\n- **Co-authorship:** We will work with the winning team to co-author a publication\n- **Career opportunities:** Paid research collaborations and full-time roles for outstanding candidates\n- **Recognition:** Featured on Mandrake Bio website, GitHub, and social channels\n- **Compute credits:** Have a GPU-intensive idea? Reach out at challenges@mandrakebio.com\n"
+    },
+    {
+      "source_id": "retroviral-challenge-predict:page:6:foundational-rules",
+      "page_name": "foundational-rules",
+      "url": "https://www.kaggle.com/competitions/retroviral-challenge-predict/overview/foundational-rules",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-13T11:15:03.435346+00:00",
+      "text": "The following Kaggle Competition Foundational Rules (“ Foundational Rules ”) apply to every competition regardless of whether the Sponsor creates competition-specific rules. Any competition-specific rules provided by the Sponsor are in addition to these rules, and in the case of any conflict or inconsistency, these Foundational Rules control and nullify contrary competition-specific rules.\n###GENERAL COMPETITION RULES - BINDING AGREEMENT\n####1. ELIGIBILITY\na. To be eligible to enter the Competition, you must be:</h5>\n1. a registered account holder at Kaggle.com; </h6>\n2. the older of 18 years old or the age of majority in your jurisdiction of residence (unless otherwise agreed to by Competition Sponsor and appropriate parental/guardian consents have been obtained by Competition Sponsor); </h6>\n3. not a resident of Crimea, so-called Donetsk People's Republic (DNR) or Luhansk People's Republic (LNR), Cuba, Iran, or North Korea; and</h6>\n4. not a person or representative of an entity under U.S. export controls or sanctions (see: [https://www.treasury.gov/resourcecenter/sanctions/Programs/Pages/Programs.aspx][1]).</h6>\n\nb. Competitions are open to residents of the United States and worldwide, except that if you are a resident of Crimea, so-called Donetsk People's Republic (DNR) or Luhansk People's Republic (LNR), Cuba, Iran, North Korea, or are subject to U.S. export controls or sanctions, you may not enter the Competition. Other local rules and regulations may apply to you, so please check your local laws to ensure that you are eligible to participate in skills-based competitions. The Competition Host reserves the right to forego or award alternative Prizes where needed to comply with local laws. If a winner is located in a country where prizes cannot be awarded, then they are not eligible to receive a prize.</h5>\n\nc. If you are entering as a representative of a company, educational institution or other legal entity, or on behalf of your employer, these rules are binding on you, individually, and the entity you represent or where you are an employee. If you are acting within the scope of your employment, or as an agent of another party, you warrant that such party or your employer has full knowledge of your actions and has consented thereto, including your potential receipt of a Prize. You further warrant that your actions do not violate your employer's or entity's policies and procedures.</h5>   \n\nd. The Competition Sponsor reserves the right to verify eligibility and to adjudicate on any dispute at any time. If you provide any false information relating to the Competition concerning your identity, residency, mailing address, telephone number, email address, ownership of right, or information required for entering the Competition, you may be immediately disqualified from the Competition.</h5>\n\n####2. SPONSOR AND HOSTING PLATFORM\n\na. The Competition is sponsored by Competition Sponsor named above. The Competition is hosted on behalf of Competition Sponsor by Kaggle Inc. (\"Kaggle\"). Kaggle is an independent contractor of Competition Sponsor, and is not a party to this or any agreement between you and Competition Sponsor. You understand that Kaggle has no responsibility with respect to selecting the potential Competition winner(s) or awarding any Prizes. Kaggle will perform certain administrative functions relating to hosting the Competition, and you agree to abide by the provisions relating to Kaggle under these Rules. As a Kaggle.com account holder and user of the Kaggle competition platform, remember you have accepted and are subject to the Kaggle Terms of Service at [www.kaggle.com/terms][2] in addition to these Rules.</h5>\n\n####3. COMPETITION PERIOD\na. For the purposes of Prizes, the Competition will run from the Start Date and time to the Final Submission Deadline (such duration the “Competition Period”). The Competition Timeline is subject to change, and Competition Sponsor may introduce additional hurdle deadlines during the Competition Period. Any updated or additional deadlines will be publicized on the Competition Website. It is your responsibility to check the Competition Website regularly to stay informed of any deadline changes. YOU ARE RESPONSIBLE FOR DETERMINING THE CORRESPONDING TIME ZONE IN YOUR LOCATION.</h5>\n\n####4. COMPETITION ENTRY\na. NO PURCHASE NECESSARY TO ENTER OR WIN. To enter the Competition, you must register on the Competition Website prior to the Entry Deadline, and follow the instructions for developing and entering your Submission through the Competition Website. Your Submissions must be made in the manner and format, and in compliance with all other requirements, stated on the Competition Website (the \"Requirements\"). Submissions must be received before any Submission deadlines stated on the Competition Website. Submissions not received by the stated deadlines will not be eligible to receive a Prize.</h5>\nb. Submissions may not use or incorporate information from hand labeling or human prediction of the validation dataset or test data records.</h5>\nc. If the Competition is a multi-stage competition with temporally separate training and/or test data, one or more valid Submissions may be required during each Competition stage in the manner described on the Competition Website in order for the Submissions to be Prize eligible.</h5>\nd. Submissions are void if they are in whole or part illegible, incomplete, damaged, altered, counterfeit, obtained through fraud, or late. Competition Sponsor reserves the right to disqualify any entrant who does not follow these Rules, including making a Submission that does not meet the Requirements. </h5>\n\n####5. INDIVIDUALS AND TEAMS\na. Individual Account. You may make Submissions only under one, unique Kaggle.com account. You will be disqualified if you make Submissions through more than one Kaggle account, or attempt to falsify an account to act as your proxy. You may submit up to the maximum number of Submissions per day as specified on the Competition Website. </h5>\nb. Teams. If permitted under the Competition Website guidelines, multiple individuals may collaborate as a Team; however, you may join or form only one Team. Each Team member must be a single individual with a separate Kaggle account. You must register individually for the Competition before joining a Team. You must confirm your Team membership to make it official by responding to the Team notification message sent to your Kaggle account. Team membership may not exceed the Maximum Team Size stated on the Competition Website.</h5>\nc. Team Merger. Teams may request to merge via the Competition Website. Team mergers may be allowed provided that: (i) the combined Team does not exceed the Maximum Team Size; (ii) the number of Submissions made by the merging Teams does not exceed the number of Submissions permissible for one Team at the date of the merger request; (iii) the merger is completed before the earlier of: any merger deadline or the Competition deadline; and (iv) the proposed combined Team otherwise meets all the requirements of these Rules. </h5>\nd. Private Sharing. No private sharing outside of Teams. Privately sharing code or data outside of Teams is not permitted. It's okay to share code if made available to all Participants on the forums.</h5>\n\n####6. SUBMISSION CODE REQUIREMENTS\na. Private Code Sharing. Unless otherwise specifically permitted under the Competition Website or Competition Specific Rules above, during the Competition Period, you are not allowed to privately share source or executable code developed in connection with or based upon the Competition Data or other source or executable code relevant to the Competition (“Competition Code”). This prohibition includes sharing Competition Code between separate Teams, unless a Team merger occurs. Any such sharing of Competition Code is a breach of these Competition Rules and may result in disqualification.</h5>\nb. Public Code Sharing. You are permitted to publicly share Competition Code, provided that such public sharing does not violate the intellectual property rights of any third party. If you do choose to share Competition Code or other such code, you are required to share it on Kaggle.com on the discussion forum or notebooks associated specifically with the Competition for the benefit of all competitors. By so sharing, you are deemed to have licensed the shared code under an Open Source Initiative-approved license (see [www.opensource.org][3]) that in no event limits commercial use of such Competition Code or model containing or depending on such Competition Code.</h5>\nc. Use of Open Source. Unless otherwise stated in the Specific Competition Rules above, if open source code is used in the model to generate the Submission, then you must only use open source code licensed under an Open Source Initiative-approved license (see [www.opensource.org][4]) that in no event limits commercial use of such code or model containing or depending on such code.</h5>\n\n####7. DETERMINING WINNERS\na. Each Submission will be scored and ranked by the evaluation metric stated on the Competition Website. During the Competition Period, the current ranking will be visible on the Competition Website's Public Leaderboard. The potential winner(s) are determined solely by the leaderboard ranking on the Private Leaderboard, subject to compliance with these Rules. The Public Leaderboard will be based on the public test set and the Private Leaderboard will be based on the private test set.</h5>\nb. In the event of a tie, the Submission that was entered first to the Competition will be the winner. In the event a potential winner is disqualified for any reason, the Submission that received the next highest score rank will be chosen as the potential winner.</h5>\n\n####8. NOTIFICATION OF WINNERS & DISQUALIFICATION\na. The potential winner(s) will be notified by email.</h5> \nb. If a potential winner (i) does not respond to the notification attempt within one (1) week from the first notification attempt or (ii) notifies Kaggle within one week after the Final Submission Deadline that the potential winner does not want to be nominated as a winner or does not want to receive a Prize, then, in each case (i) and (ii) such potential winner will not receive any Prize, and an alternate potential winner will be selected from among all eligible entries received based on the Competition’s judging criteria.</h5>\nc. In case (i) and (ii) above Kaggle may disqualify the Participant.  However, in case (ii) above, if requested by Kaggle, such potential winner may provide code and documentation to verify the Participant’s compliance with these Rules. If the potential winner provides code and documentation to the satisfaction of Kaggle, the Participant will not be disqualified pursuant to this paragraph.</h5>\nd. Competition Sponsor reserves the right to disqualify any Participant from the Competition if the Competition Sponsor reasonably believes that the Participant has attempted to undermine the legitimate operation of the Competition by cheating, deception, or other unfair playing practices or abuses, threatens or harasses any other Participants, Competition Sponsor or Kaggle.</h5>\ne. A disqualified Participant may be removed from the Competition leaderboard, at Kaggle's sole discretion. If a Participant is removed from the Competition Leaderboard, additional winning features associated with the Kaggle competition platform, for example Kaggle points or medals, may also not be awarded.</h5>\nf. The final leaderboard list will be publicly displayed at Kaggle.com. Determinations of Competition Sponsor are final and binding.</h5>\n\n####9. PRIZES\na. Prize(s) are as described on the Competition Website and are only available for winning during the time period described on the Competition Website. The odds of winning any Prize depends on the number of eligible Submissions received during the Competition Period and the skill of the Participants. </h5>\nb. All Prizes are subject to Competition Sponsor's review and verification of the Participant’s eligibility and compliance with these Rules, and the compliance of the winning Submissions with the Submissions Requirements. In the event that the Submission demonstrates non-compliance with these Competition Rules, Competition Sponsor may at its discretion take either of the following actions: (i) disqualify the Submission(s); or (ii) require the potential winner to remediate within one week after notice all issues identified in the Submission(s) (including, without limitation, the resolution of license conflicts, the fulfillment of all obligations required by software licenses, and the removal of any software that violates the software restrictions).</h5>\nc. A potential winner may decline to be nominated as a Competition winner in accordance with Section 3.8.</h5>\nd. Potential winners must return all required Prize acceptance documents within two (2) weeks following notification of such required documents, or such potential winner will be deemed to have forfeited the prize and another potential winner will be selected. Prize(s) will be awarded within approximately thirty (30) days after receipt by Competition Sponsor or Kaggle of the required Prize acceptance documents. Transfer or assignment of a Prize is not allowed. </h5>\ne. You are not eligible to receive any Prize if you do not meet the Eligibility requirements in Section 2.7 and Section 3.1 above.</h5>\nf. If a Team wins a monetary Prize, the Prize money will be allocated in even shares between the eligible Team members, unless the Team unanimously opts for a different Prize split and notifies Kaggle before Prizes are issued.</h5>\n\n####10. TAXES\na. ALL TAXES IMPOSED ON PRIZES ARE THE SOLE RESPONSIBILITY OF THE WINNERS. Payments to potential winners are subject to the express requirement that they submit all documentation requested by Competition Sponsor or Kaggle for compliance with applicable state, federal, local and foreign (including provincial) tax reporting and withholding requirements. Prizes will be net of any taxes that Competition Sponsor is required by law to withhold. If a potential winner fails to provide any required documentation or comply with applicable laws, the Prize may be forfeited and Competition Sponsor may select an alternative potential winner. Any winners who are U.S. residents will receive an IRS Form-1099 in the amount of their Prize.</h5>\n\n####11. GENERAL CONDITIONS\na. All federal, state, provincial and local laws and regulations apply.</h5>\n\n####12. PUBLICITY\na. You agree that Competition Sponsor, Kaggle and its affiliates may use your name and likeness for advertising and promotional purposes without additional compensation, unless prohibited by law.</h5>\n\n####13. PRIVACY\na. You acknowledge and agree that Competition Sponsor and Kaggle may collect, store, share and otherwise use personally identifiable information provided by you during the Kaggle account registration process and the Competition, including but not limited to, name, mailing address, phone number, and email address (“Personal Information”). Kaggle acts as an independent controller with regard to its collection, storage, sharing, and other use of this Personal Information, and will use this Personal Information in accordance with its Privacy Policy <[www.kaggle.com/privacy][6]>, including for administering the Competition. As a Kaggle.com account holder, you have the right to request access to, review, rectification, portability or deletion of any personal data held by Kaggle about you by logging into your account and/or contacting Kaggle Support at <[www.kaggle.com/contact][7]>.</h5>\nb. As part of Competition Sponsor performing this contract between you and the Competition Sponsor, Kaggle will transfer your Personal Information to Competition Sponsor, which acts as an independent controller with regard to this Personal Information. As a controller of such Personal Information, Competition Sponsor agrees to comply with all U.S. and foreign data protection obligations with regard to your Personal Information. Kaggle will transfer your Personal Information to Competition Sponsor in the country specified in the Competition Sponsor Address listed above, which may be a country outside the country of your residence. Such country may not have privacy laws and regulations similar to those of the country of your residence.</h5>\n\n####14. WARRANTY, INDEMNITY AND RELEASE \na. You warrant that your Submission is your own original work and, as such, you are the sole and exclusive owner and rights holder of the Submission, and you have the right to make the Submission and grant all required licenses.  You agree not to make any Submission that: (i) infringes any third party proprietary rights, intellectual property rights, industrial property rights, personal or moral rights or any other rights, including without limitation, copyright, trademark, patent, trade secret, privacy, publicity or confidentiality obligations, or defames any person; or (ii) otherwise violates any applicable U.S. or foreign state or federal law.</h5>\nb. To the maximum extent permitted by law, you indemnify and agree to keep indemnified Competition Entities at all times from and against any liability, claims, demands, losses, damages, costs and expenses resulting from any of your acts, defaults or omissions and/or a breach of any warranty set forth herein. To the maximum extent permitted by law, you agree to defend, indemnify and hold harmless the Competition Entities from and against any and all claims, actions, suits or proceedings, as well as any and all losses, liabilities, damages, costs and expenses (including reasonable attorneys fees) arising out of or accruing from: (a) your Submission or other material uploaded or otherwise provided by you that infringes any third party proprietary rights, intellectual property rights, industrial property rights, personal or moral rights or any other rights, including without limitation, copyright, trademark, patent, trade secret, privacy, publicity or confidentiality obligations, or defames any person; (b) any misrepresentation made by you in connection with the Competition; (c) any non-compliance by you with these Rules or any applicable U.S. or foreign state or federal law; (d) claims brought by persons or entities other than the parties to these Rules arising from or related to your involvement with the Competition; and (e) your acceptance, possession, misuse or use of any Prize, or your participation in the Competition and any Competition-related activity.</h5>\nc. You hereby release Competition Entities from any liability associated with: (a) any malfunction or other problem with the Competition Website; (b) any error in the collection, processing, or retention of any Submission; or (c) any typographical or other error in the printing, offering or announcement of any Prize or winners.</h5>\n\n####15. INTERNET\na. Competition Entities are not responsible for any malfunction of the Competition Website or any late, lost, damaged, misdirected, incomplete, illegible, undeliverable, or destroyed Submissions or entry materials due to system errors, failed, incomplete or garbled computer or other telecommunication transmission malfunctions, hardware or software failures of any kind, lost or unavailable network connections, typographical or system/human errors and failures, technical malfunction(s) of any telephone network or lines, cable connections, satellite transmissions, servers or providers, or computer equipment, traffic congestion on the Internet or at the Competition Website, or any combination thereof, which may limit a Participant’s ability to participate.</h5>\n\n####16. RIGHT TO CANCEL, MODIFY OR DISQUALIFY\na. If for any reason the Competition is not capable of running as planned, including infection by computer virus, bugs, tampering, unauthorized intervention, fraud, technical failures, or any other causes which corrupt or affect the administration, security, fairness, integrity, or proper conduct of the Competition, Competition Sponsor reserves the right to cancel, terminate, modify or suspend the Competition. Competition Sponsor further reserves the right to disqualify any Participant who tampers with the submission process or any other part of the Competition or Competition Website.  Any attempt by a Participant to deliberately damage any website, including the Competition Website, or undermine the legitimate operation of the Competition is a violation of criminal and civil laws. Should such an attempt be made, Competition Sponsor and Kaggle each reserves the right to seek damages from any such Participant to the fullest extent of the applicable law.</h5>\n\n####17. NOT AN OFFER OR CONTRACT OF EMPLOYMENT\na. Under no circumstances will the entry of a Submission, the awarding of a Prize, or anything in these Rules be construed as an offer or contract of employment with Competition Sponsor or any of the Competition Entities. You acknowledge that you have submitted your Submission voluntarily and not in confidence or in trust. You acknowledge that no confidential, fiduciary, agency, employment or other similar relationship is created between you and Competition Sponsor or any of the Competition Entities by your acceptance of these Rules or your entry of your Submission.</h5>\n\n####18. DEFINITIONS\na. \"Competition Data\" are the data or datasets available from the Competition Website for the purpose of use in the Competition, including any prototype or executable code provided on the Competition Website. The Competition Data will contain private and public test sets. Which data belongs to which set will not be made available to Participants. </h5>\nb. An “Entry” is when a Participant has joined, signed up, or accepted the rules of a competition. Entry is required to make a Submission to a competition.</h5>\nc. A “Final Submission” is the Submission selected by the user, or automatically selected by Kaggle in the event not selected by the user, that is/are used for final placement on the competition leaderboard.</h5>\nd. A “Participant” or “Participant User” is an individual who participates in a competition by entering the competition and making a Submission.</h5>\ne. The “Private Leaderboard” is a ranked display of Participants’ Submission scores against the private test set. The Private Leaderboard determines the final standing in the competition.</h5>\nf. The “Public Leaderboard” is a ranked display of Participants’ Submission scores against a representative sample of the test data. This leaderboard is visible throughout the competition.</h5>\ng. A “Sponsor” is responsible for hosting the competition, which includes but is not limited to providing the data for the competition, determining winners, and enforcing competition rules.</h5>\nh. A “Submission” is anything provided by the Participant to the Sponsor to be evaluated for competition purposes and determine leaderboard position. A Submission may be made as a model, notebook, prediction file, or other format as determined by the Sponsor.</h5>\ni. A “Team” is one or more Participants participating together in a Kaggle competition, by officially merging together as a Team within the competition platform.</h5>\n\n  [1]: https://www.treasury.gov/resource-center/sanctions/Programs/Pages/Programs.aspx\n  [2]: http://www.kaggle.com/terms\n  [3]: http://www.opensource.org\n  [4]: http://www.opensource.org\n  [5]: https://www.kaggle.com/WinningModelDocumentationGuidelines\n  [6]: http://www.kaggle.com/privacy\n  [7]: http://www.kaggle.com/contact\n"
+    }
+  ],
+  "discussion": [
+    {
+      "thread_id": "684266",
+      "comment_id": "opening",
+      "source_id": "retroviral-challenge-predict:thread:684266:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/retroviral-challenge-predict/discussion/684266",
+      "created_at": "2026-03-24T08:33:35.768Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-13T11:16:08.742211+00:00",
+      "author_name": "αρ",
+      "author_role": "unknown",
+      "text": "Looking for clarifications\n\n<p>I've had a look at the competition website and the material for this competition. I noticed some inconsistencies, so I would appreciate some clarifications.</p>\n<p>On the Github repository, the <code>evaluate.py</code> script uses <code>epsilon=0.01</code> while the official website mentions <code>epsilon=0.1</code>. The number of features between the description on the website and on Github seems to be different as well. I also noticed that Github has some data, which is slightly different from the one on Kaggle.</p>\n<p>I want to ask the organizers what is the true values that we should be using, and if they could make the information on this competition more coherent.</p>\n<p>Thank you very much.</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "684266",
+      "comment_id": "3427659",
+      "source_id": "retroviral-challenge-predict:thread:684266:3427659",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/retroviral-challenge-predict/discussion/684266#comment-3427659",
+      "created_at": "2026-03-24T11:17:13.477Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-13T11:16:08.742211+00:00",
+      "author_name": "Chandakya343",
+      "author_role": "unknown",
+      "text": "<p>The epsilon used in the Kaggle script is 0.01, the same as the one in the evaluate.py script on GitHub.</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "684266",
+      "comment_id": "3427716",
+      "source_id": "retroviral-challenge-predict:thread:684266:3427716",
+      "parent_comment_id": "3427659",
+      "url": "https://www.kaggle.com/competitions/retroviral-challenge-predict/discussion/684266#comment-3427716",
+      "created_at": "2026-03-24T12:56:09.120Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-13T11:16:08.742211+00:00",
+      "author_name": "αρ",
+      "author_role": "unknown",
+      "text": "<p>But the website for the competition <a href=\"https://www.mandrakebio.com/retroviral-wall-challenge/#challenge\" target=\"_blank\">https://www.mandrakebio.com/retroviral-wall-challenge/#challenge</a> says epsilon=0.1</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "684322",
+      "comment_id": "opening",
+      "source_id": "retroviral-challenge-predict:thread:684322:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/retroviral-challenge-predict/discussion/684322",
+      "created_at": "2026-03-24T13:31:25.454Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-13T11:16:03.275237+00:00",
+      "author_name": "Mandrake Bio",
+      "author_role": "unknown",
+      "text": "Code Submission Required for Phase 2 - Submit Your Code Here\n\n<p>Hi everyone,</p>\n<p>Just a reminder that Kaggle only accepts prediction CSVs - not source code. To be considered for Phase 2 (wet-lab validation) and prize eligibility, you must also submit your code on our website.</p>\n<p>👉 Submit here: <a href=\"https://www.mandrakebio.com/retroviral-wall-challenge/#submit-code\" target=\"_blank\">https://www.mandrakebio.com/retroviral-wall-challenge/#submit-code</a></p>\n<p>We need your code to verify that your solution genuinely generalizes and didn't game the CLS metric. We'll shortlist the top 20 code submissions for Phase 2 - your Kaggle rank alone is not enough.</p>\n<p>Your code remains your IP as per the competition terms. We use it solely to assess your approach.</p>\n<p>If you have questions, drop them below or email us at challenges@mandrakebio.com.</p>\n<ul>\n<li>Team Mandrake Bio</li>\n</ul>",
+      "body_available": true
+    },
+    {
+      "thread_id": "684322",
+      "comment_id": "3429573",
+      "source_id": "retroviral-challenge-predict:thread:684322:3429573",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/retroviral-challenge-predict/discussion/684322#comment-3429573",
+      "created_at": "2026-03-26T22:57:39.140Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-13T11:16:03.275237+00:00",
+      "author_name": "",
+      "author_role": "unknown",
+      "text": "<p><a href=\"https://www.kaggle.com/mandrakebio\" target=\"_blank\">@mandrakebio</a> \nHi team, two quick clarifications:</p>\n<ol>\n<li>Epsilon in Weighted Spearman: website still shows 0.1</li>\n</ol>\n<p>Just flagging that the challenge website (mandrakebio.com/retroviral-wall-challenge) still shows ε = 0.1 in the Weighted Spearman section.</p>\n<p>However, three other sources say ε = 0.01:</p>\n<p>GitHub commit (chandakya343, last week): \"Fix epsilon (0.1 -&gt; 0.01) in README\"\nGitHub evaluation/evaluate.py line 97: EPSILON = 0.01\nKaggle Evaluation page: ε = 0.01\nI'm assuming 0.01 is correct and the website just hasn't been updated yet — can you confirm? And is the evaluate.py script on GitHub the exact same scoring logic Kaggle uses?</p>\n<ol>\n<li>Phase 2 feature parity</li>\n</ol>\n<p>For the ~40 new Phase 2 RTs, will the same 66 handcrafted features and ESM-2 embeddings be computed using the identical pipeline (same ESMFold structures, same FoldSeek reference set, same electrostatic/thermostability calculations, etc.)?</p>\n<p>This matters for model design — if the feature computation changes between Stage 1 and Stage 2, models relying on specific handcrafted features could break on the new data.</p>\n<p>Thanks — really enjoying the challenge!</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "684322",
+      "comment_id": "3436130",
+      "source_id": "retroviral-challenge-predict:thread:684322:3436130",
+      "parent_comment_id": "3429573",
+      "url": "https://www.kaggle.com/competitions/retroviral-challenge-predict/discussion/684322#comment-3436130",
+      "created_at": "2026-04-05T11:29:35.873Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-13T11:16:03.275237+00:00",
+      "author_name": "αρ",
+      "author_role": "unknown",
+      "text": "<p>I made a post with the same concerns, and I still didn't receive any clarification . Do you know if there are any updates?</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "684322",
+      "comment_id": "3436171",
+      "source_id": "retroviral-challenge-predict:thread:684322:3436171",
+      "parent_comment_id": "3436130",
+      "url": "https://www.kaggle.com/competitions/retroviral-challenge-predict/discussion/684322#comment-3436171",
+      "created_at": "2026-04-05T12:37:00.320Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-13T11:16:03.275237+00:00",
+      "author_name": "Mandrake Bio",
+      "author_role": "unknown",
+      "text": "<p>Hi, <strong>ε = 0.01</strong>  is used. It will be corrected on the website. Please treat all Kaggle competition details as final. \nFor stage 2, we will compute the same things on the held-out set as well. You can be creative about features. As long as you mention how to calculate them, we can calculate new ones as well for the held out set.  </p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "684322",
+      "comment_id": "3439599",
+      "source_id": "retroviral-challenge-predict:thread:684322:3439599",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/retroviral-challenge-predict/discussion/684322#comment-3439599",
+      "created_at": "2026-04-11T00:20:12.933Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-13T11:16:03.275237+00:00",
+      "author_name": "",
+      "author_role": "unknown",
+      "text": "",
+      "body_available": false
+    },
+    {
+      "thread_id": "688346",
+      "comment_id": "opening",
+      "source_id": "retroviral-challenge-predict:thread:688346:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/retroviral-challenge-predict/discussion/688346",
+      "created_at": "2026-04-05T12:42:38.425Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-13T11:15:41.431396+00:00",
+      "author_name": "Mandrake Bio",
+      "author_role": "unknown",
+      "text": "Leaderboard Update\n\n<p>Hi, we have hidden submissions of teams that had an unrealistically high score AND haven't sent us a valid code submission as per the instructions mentioned OR the code is gaming the metric through data leakage or unfair practices. </p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "688346",
+      "comment_id": "3436175",
+      "source_id": "retroviral-challenge-predict:thread:688346:3436175",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/retroviral-challenge-predict/discussion/688346#comment-3436175",
+      "created_at": "2026-04-05T12:43:21.597Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-13T11:15:41.431396+00:00",
+      "author_name": "Mandrake Bio",
+      "author_role": "unknown",
+      "text": "<p>Requesting you folks to submit codes of your latest submissions so that our team can review</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "688346",
+      "comment_id": "3436309",
+      "source_id": "retroviral-challenge-predict:thread:688346:3436309",
+      "parent_comment_id": "3436175",
+      "url": "https://www.kaggle.com/competitions/retroviral-challenge-predict/discussion/688346#comment-3436309",
+      "created_at": "2026-04-05T17:25:37.613Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-13T11:15:41.431396+00:00",
+      "author_name": "Алихан Мухаметкали [dsmlkz]",
+      "author_role": "unknown",
+      "text": "<p>Can we provide all 5 codes for 5 submissions?</p>",
+      "body_available": true
+    }
+  ],
+  "additional_evidence": [],
+  "coverage": {
+    "included_thread_ids": [
+      "684266",
+      "684322",
+      "688346"
+    ],
+    "candidate_thread_ids": [
+      "684266",
+      "684322"
+    ],
+    "related_thread_ids": [
+      "688346"
+    ],
+    "thread_coverage": {
+      "684266": {
+        "discussion_complete": true,
+        "api_pagination_complete": true,
+        "historical_completeness": "unknown",
+        "reported_comment_count": 2,
+        "comments_recovered": 2,
+        "notes": "Current API content; edits/deletions and organizer roles are not recoverable from this endpoint. Task pages are current snapshots; public data/code/external links are not included.",
+        "task_documents_complete": false,
+        "current_pages_retrieved": true,
+        "competition_topic_listing_complete": true,
+        "historical_documentation_complete": false
+      },
+      "684322": {
+        "discussion_complete": false,
+        "api_pagination_complete": true,
+        "historical_completeness": "unknown",
+        "reported_comment_count": 4,
+        "comments_recovered": 4,
+        "notes": "Current API content; edits/deletions and organizer roles are not recoverable from this endpoint. Task pages are current snapshots; public data/code/external links are not included.",
+        "task_documents_complete": false,
+        "current_pages_retrieved": true,
+        "competition_topic_listing_complete": true,
+        "historical_documentation_complete": false
+      },
+      "688346": {
+        "discussion_complete": true,
+        "api_pagination_complete": true,
+        "historical_completeness": "unknown",
+        "reported_comment_count": 2,
+        "comments_recovered": 2,
+        "notes": "Current API content; edits/deletions and organizer roles are not recoverable from this endpoint. Task pages are current snapshots; public data/code/external links are not included.",
+        "task_documents_complete": false,
+        "current_pages_retrieved": true,
+        "competition_topic_listing_complete": true,
+        "historical_documentation_complete": false
+      }
+    },
+    "topic_listing_complete": true,
+    "historical_documentation_complete": false,
+    "missing_evidence": [
+      "Contemporaneous versions of the external competition website and Kaggle Evaluation page.",
+      "Evidence of when the website correction occurred.",
+      "GitHub evaluator revision and deployed Kaggle evaluator version at each question date.",
+      "Historical task documentation has not been established as complete.",
+      "Thread 684322 has incomplete/missing API body evidence.",
+      "Timestamp and author role for retroviral-challenge-predict:thread:684322:3436171."
+    ],
+    "notes": "Task pages and recovered sources are included unchanged. Assembly does not fetch links. Research evidence is not an agent task package."
+  },
+  "evidence_source_hashes": {
+    "retroviral-challenge-predict:page:0:data-description": "31ca3f513e0117bb722979fe8d4d477905e7803b352eebc0ff5211b3ae1a7925",
+    "retroviral-challenge-predict:page:1:Description": "956e6f1e4be2de8d85b62ec53bf44c42de6586abcc0f4fe89b22a4a7070e4238",
+    "retroviral-challenge-predict:page:2:Evaluation": "0cb54fea4dd5d822983040a93fad295e8f7fc04ceb50e1b763372a2ce07d3ba0",
+    "retroviral-challenge-predict:page:3:rules": "c4300761a7055ffc2024b31775e05f5698d07b82e3f92d8f0831dc16fd430868",
+    "retroviral-challenge-predict:page:4:abstract": "4a303e651b1f797573b03028f952b8df78693522c1242ea27f25ed5c0665dcec",
+    "retroviral-challenge-predict:page:5:Prizes": "570c48a51e8a5073f6d6841de4f1faf3d4fd48accd7a96921ff0c2c32d5b5859",
+    "retroviral-challenge-predict:page:6:foundational-rules": "c588f984fd09a6312395f8205803287d64edafd11e21b0277ab72ff91572d5a4",
+    "retroviral-challenge-predict:thread:684266:opening": "f09eb1b2e737bc4a36e057a376f8d272e4507f52624b78c693ae40391e5b5319",
+    "retroviral-challenge-predict:thread:684266:3427659": "af335a0a59025d0331ef76aa96dd64a7477ce06d4a1c935734f34e57b02c4e14",
+    "retroviral-challenge-predict:thread:684266:3427716": "e3ef8c18c10dcf8157396b9105e5f87c757569b9ebf1f1e57d7e48ef195e05a8",
+    "retroviral-challenge-predict:thread:684322:opening": "4658190893910eef81f5e4aba7d2e14d47846303403485a7b15da560dc2219ec",
+    "retroviral-challenge-predict:thread:684322:3429573": "090b24cccf713d3ac6bc44c5d7677a82515ebb78f6b42e7df56cbebe69956a2d",
+    "retroviral-challenge-predict:thread:684322:3436130": "935cd8bbda10f0dfe28a2fd569431259af880d0dbc7583fbf1cc7fcea7f18afb",
+    "retroviral-challenge-predict:thread:684322:3436171": "ddd29cf1f4a898b44fadfc7d3bdd5ef7bb40f2d6e254c4f5aaa1922a0479d419",
+    "retroviral-challenge-predict:thread:684322:3439599": "b6f9218d6089cfb2d171cd3e4f0bf522836aba71f68917995901d03311bab54c",
+    "retroviral-challenge-predict:thread:688346:opening": "853c0fd4bd5144743f6caa397427ccd5a39eda730d92f7881614a9b5c44b6b12",
+    "retroviral-challenge-predict:thread:688346:3436175": "7c460e8402af47b702e7cb2419bd8875e170d89ba834b8e15da891d643faa26a",
+    "retroviral-challenge-predict:thread:688346:3436309": "ec2cc0fe1eca01419c8ae9293a1c25612afec9472f5f675849e92dcd37f42512"
+  }
+}

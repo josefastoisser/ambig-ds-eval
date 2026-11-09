@@ -1,0 +1,37 @@
+employment_08_09_description (https://www.princeton.edu/~mwatson/Stock-Watson_3u/Students/EE_Datasets/employment_08_09_description.pdf)
+citeturn22view0 [wordlim: 200] Crawled: last week; Content type: application/pdf; Number of pages: 1; Source: open({"ref_id":"https://www.princeton.edu/~mwatson/Stock-Watson_3u/Students/EE_Datasets/employment_08_09_description.pdf","lineno":null}); Total lines: 31
+L0@P0: Stock and Watson’s Introduction to Econometrics, 3rd Updated Edition
+L1@P0: Documentation for Employment_08_09
+L2@P0: These data file contains data on 5412 workers who were survey in the April 2008 Current
+L3@P0: Population Survey and reported that they were employed. The data file contains their
+L4@P0: employment status in April 2009, one year later, along with some additional variables.
+L5@P0: Variable Name Description
+L6@P0: Variables from the 2009 Survey
+L7@P0: employed indicator =1 if employed in 2009
+L8@P0: unemployed indicator =1 if unemployed in 2009
+L9@P0: Variables from the 2008 Survey
+L10@P0: age age
+L11@P0: female indicator =1 if female
+L12@P0: married indicator =1 if
+L13@P0: race = 1 if self-identified race = white (only)
+L14@P0: = 2 if self-identified race = black (only)
+L15@P0: = 3 if self-identified race was not white (only) or black (only)
+L16@P0: union indicator =1 if a member of a union
+L17@P0: ne_states indicator =1 if from a northeastern state
+L18@P0: so_states indicator =1 if from a southern state
+L19@P0: ce_states indicator =1 if from a central state
+L20@P0: we_states indicator =1 if from a western state
+L21@P0: private indicator =1 if employed in a private firm
+L22@P0: government indicator =1 if employed by the government
+L23@P0: self indicator =1 if self-employed
+L24@P0: educ_lths indicator =1 if highest level of education is less than a high school graduate
+L25@P0: educ_hs indicator =1 if highest level of education is a high school graduate
+L26@P0: educ_somecol indicator =1 if highest level of education is some college
+L27@P0: educ_aa indicator =1 if highest level of education is AA degree
+L28@P0: educ_ba indicator =1 if highest level of education is BA or BS degree
+L29@P0: educ_adv indicator =1 if highest level of education is advanced degree
+L30@P0: earnwke average weekly earnings
+--------------------------------------------------------------------------------
+Internal Error ()
+citeturn22view1 [wordlim: 200] Source: open({"ref_id":"https://www.kaggle.com/competitions/teco-psda-exercisesheet1-employment/overview/Evaluation","lineno":null}); 
+URL https://www.kaggle.com/competitions/teco-psda-exercisesheet1-employment/overview/Evaluation is not accessible via this tool.

@@ -1,0 +1,145 @@
+{
+  "schema_version": "1.0",
+  "competition_id": "cvpr-metafood-3d-food-reconstruction-challenge",
+  "decision": "candidate_found",
+  "coverage_limitations": [
+    "Current task snapshots do not establish historical wording; no linked data/code inspected."
+  ],
+  "candidates": [
+    {
+      "candidate_id": "q1",
+      "evaluation_decision": "How submitted transform matrices are applied before Chamfer scoring",
+      "type_tags": [
+        "matching"
+      ],
+      "human_question": [
+        {
+          "source_id": "cvpr-metafood-3d-food-reconstruction-challenge:thread:508282:2843749",
+          "quote": "<p>Dear Organizers,</p>\n<p>It seems that the evaluation script <code>eval_obj_cd_with_transform.py</code> is having an issue. I ran the Open3D ICP implementation, and I got transformation metrics. </p>\n<pre><code>[[ 5.38057017e-02  5.18119883e-01  8.53613925e-01  2.30310909e+01]\n [-4.61814389e-01 -7.45023717e-01  4.81318119e-01 -7.35957148e+01]\n [ 8.85343107e-01 -4.20108852e-01  1.99188693e-01 -2.28830437e+02]\n [ 0.00000000e+00  0.00000000e+00  0.00000000e+00  1.00000000e+00]]\n</code></pre>\n<p>To validate, I applied the same transformation metrics using MeshLab, and both meshes are registered.<img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F8304568%2F1fbcacdb7249f49cded726e78fb58274%2FScreenshot%20from%202024-05-29%2019-31-02.png?generation=1717003881730542&amp;alt=media\"></p>\n<p>I took the same transformation metric, used the same evaluation script, and visualized what happened in the meshes, and I got the following:<br>\n<img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F8304568%2F902c17555d4ff0756e92935fb2a7f41f%2FScreenshot%20from%202024-05-29%2019-33-40.png?generation=1717004042530471&amp;alt=media\"></p>\n<hr>\n<p>Here is a snapshot of the code modification:</p>\n<pre><code> ():\n     (transform_file, )  f:\n        transforms = json.load(f)\n\n    chamfer_distances = []\n\n     i  (, ):\n        obj_name = \n        ground_truth_file = os.path.join(ground_truth_folder, obj_name)\n        prediction_file = os.path.join(prediction_folder, obj_name)\n\n         os.path.exists(ground_truth_file)  os.path.exists(prediction_file):\n            pc1 = load_obj_as_pointcloud(ground_truth_file)\n            pc2 = load_obj_as_pointcloud(prediction_file)\n\n             obj_name  transforms:\n                transform_matrix = np.array(transforms[obj_name])\n                \n                pc2 = apply_transformation(pc2, transform_matrix)\n                \n                pcd = o3d.geometry.PointCloud()\n                pcd.points = o3d.utility.Vector3dVector(pc2)\n\n\n                pcd1 = o3d.geometry.PointCloud()\n                pcd1.points = o3d.utility.Vector3dVector(pc1)\n                pcd1.paint_uniform_color([, , ]) \n                pcd.paint_uniform_color([, , ]) \n                o3d.visualization.draw_geometries([pcd, pcd1])\n\n\n            distance = chamfer_distance(pc1, pc2)\n            (obj_name, distance)\n            chamfer_distances.append(distance)\n\n    average_distance = np.mean(chamfer_distances)\n     average_distance\n</code></pre>",
+          "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/cvpr-metafood-3d-food-reconstruction-challenge/threads/508282.json"
+        },
+        {
+          "source_id": "cvpr-metafood-3d-food-reconstruction-challenge:thread:508282:2843997",
+          "quote": "<p>I think the proper implementation must be something like this:</p>\n<pre><code> ():\n    pcd = o3d.geometry.PointCloud()\n    pcd.points = o3d.utility.Vector3dVector(pc)\n    t = pcd.transform(transform_matrix)\n     np.asarray(t.points)\n</code></pre>\n<p>Please make sure to confirm with the organizers.</p>",
+          "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/cvpr-metafood-3d-food-reconstruction-challenge/threads/508282.json"
+        },
+        {
+          "source_id": "cvpr-metafood-3d-food-reconstruction-challenge:thread:508282:2845793",
+          "quote": "<p>Dear organizers,<br>\nWe tried the code you posted here but still have the same problem. Below is the figure that the output matches our earlier problem. <br>\n<img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F8074822%2Fa2dfab3bd004f048a401934876b93b5a%2FTheir%20Code.png?generation=1717089476447602&amp;alt=media\"> </p>\n<p>When we apply our fix</p>\n<pre><code> ():\n    pcd = o3d.geometry.PointCloud()\n    pcd.points = o3d.utility.Vector3dVector(pc)\n    t = pcd.transform(transform_matrix)\n    \n    \n     np.asarray(t.points)\n</code></pre>\n<p>The code works like a charm!</p>\n<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F8074822%2F0b9477360b37ea211988b00bac1fac96%2FOur%20Modification.png?generation=1717089676992227&amp;alt=media\"></p>\n<p>And here is in 3D:<br>\n<img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F8074822%2Fef85570542d2e48cf6da6e73b015e7ab%2Four.gif?generation=1717089724939915&amp;alt=media\"></p>\n<p>Please feel free to implement this solution if you are comfortable with it.</p>",
+          "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/cvpr-metafood-3d-food-reconstruction-challenge/threads/508282.json"
+        }
+      ],
+      "why_in_scope": "Challenges transformation semantics in the evaluator.",
+      "alternatives_explicitly_mentioned": [
+        "Original transformation function",
+        "Open3D point-cloud transform implementation"
+      ],
+      "reply_evidence": [
+        {
+          "source_id": "cvpr-metafood-3d-food-reconstruction-challenge:thread:508282:2845640",
+          "quote": "<p>We verified our code through obtaining transform matrix through Meshlab's project file and the following visualization code:<br>\nMeshlab output after we manual align:</p>\n<pre><code>\n\n \n  \n   \n                \n\n   &lt;/RenderingOption&gt;\n  \n  \n   \n. . . . -. . -. -. -. . . -.     \n\n   &lt;/RenderingOption&gt;\n  \n \n \n\n</code></pre>\n<pre><code>import trimesh\nimport numpy  np\nimport matplotlib.pyplot  plt\nimport argparse\n\ndef load:\n    # Load the mesh\n    mesh = trimesh.load(file_path)\n    # Downsample the mesh  it has more vertices than the target\n     len(mesh.vertices) &gt; target_vertices:\n        mesh = mesh.simplify\n    return mesh\n\ndef mesh:\n    # Sample points from the surface  the mesh\n    points, _ = trimesh.sample.sample\n    return points\n\ndef apply:\n    homogenous_pc = np.hstack((pc, np.ones((pc.shape, ))))\n    transformed_pc = homogenous_pc.dot(transform_matrix.T)\n    return transformed_pc\n\ndef visualize:\n     points, color  zip(point_clouds, colors):\n        ax.scatter(points, points, points, c=color, s=)\n    ax.set\n    ax.set\n    ax.set\n    ax.set\n\ndef parse:\n    matrix_list = matrix_str.split()\n    matrix = np.()\n    return matrix\n\n# Argument parser setup\nparser = argparse.\nparser.add\nparser.add\n\nargs = parser.parse\n\nobj_file_1 = args.obj_file_1\nobj_file_2 = args.obj_file_2\n\n # Replace  your actual matrix\ntransform_matrix_1 = np.(, , , ])\ntransform_matrix_2 = np.(, , , ])\n\n# Load the meshes  downsampling\ntarget_vertices =   # Adjust this number based on the desired level  detail\nnum_points =        # Number  points  sample from each mesh\nmesh_1 = load\nmesh_2 = load\n\n# Convert meshes  point clouds\npoint_cloud_1 = mesh\npoint_cloud_2 = mesh\n\n# Apply transformations  point clouds\ntransformed_point_cloud_1 = apply\ntransformed_point_cloud_2 = apply\n\n# Visualization\nfig = plt.figure(figsize=(, ))\n\nax1 = fig.add\nvisualize\n\nax2 = fig.add\nvisualize\n\nplt.tight\nplt.show\n</code></pre>\n<p>You can refer to the following for using meshlab matrix. Note that We also freeze the matrix of the first object.<br>\n<a href=\"https://stackoverflow.com/questions/42964483/meshlab-retrieve-alignment-matrix\" target=\"_blank\">https://stackoverflow.com/questions/42964483/meshlab-retrieve-alignment-matrix</a></p>\n<p>Please try and let us know.</p>",
+          "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/cvpr-metafood-3d-food-reconstruction-challenge/threads/508282.json"
+        },
+        {
+          "source_id": "cvpr-metafood-3d-food-reconstruction-challenge:thread:508282:2846202",
+          "quote": "<p>Thank you for the update. We will run both your transform and our transform and take the lowest score. We will update the evaluation script to incorporate your changes tomorrow. We are still not sure what is the root cause for the transform not working on your side. </p>",
+          "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/cvpr-metafood-3d-food-reconstruction-challenge/threads/508282.json"
+        }
+      ],
+      "task_evidence": [],
+      "context_flags": [
+        "possible_bug",
+        "possible_rule_change",
+        "answered",
+        "unclear_history"
+      ],
+      "stage2_question": "Check earlier documentation, substantive alternatives, authority and fixed-output ranking consequences."
+    },
+    {
+      "candidate_id": "q2",
+      "evaluation_decision": "Which scale/units of reference meshes define Chamfer scoring",
+      "type_tags": [
+        "metric",
+        "other"
+      ],
+      "human_question": [
+        {
+          "source_id": "cvpr-metafood-3d-food-reconstruction-challenge:thread:508282:2843388",
+          "quote": "<p>Hello,<br>\nI would like to raise some issues with the ground truth meshes provided. <br>\nFirstly, 3 of the meshes are on a completely different scale (meters vs mm), should we provide the transformation to this scale? If so, the chamfer distance on these meshes would be too small to contribute to the overall metric.<br>\nSecondly, some of the GT meshes contain noise far away from the actual mesh (e.g. scene 3 and 6). This would significantly influence the chamfer distance.<br>\nThank you in advance for your answer.</p>",
+          "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/cvpr-metafood-3d-food-reconstruction-challenge/threads/508282.json"
+        },
+        {
+          "source_id": "cvpr-metafood-3d-food-reconstruction-challenge:thread:508282:2843346",
+          "quote": "<p>Hello Organizers,</p>\n<p>We want to highlight an observation about the ground truths you provided. According to your Phase 1 Evaluation script, the mesh unit was in meters, but the ground truth meshes you provided are not in the same unit. This causes ICP to fail to register both meshes. Can you please advise us on what we need to do in this case? Should we scale our meshes by 1000 to match both mesh units? </p>\n<p>Looking forward to hearing from you soon!</p>",
+          "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/cvpr-metafood-3d-food-reconstruction-challenge/threads/508282.json"
+        }
+      ],
+      "why_in_scope": "Questions unit weighting and reference scale used to compare meshes.",
+      "alternatives_explicitly_mentioned": [
+        "Meters",
+        "Millimeters",
+        "Scale submitted meshes by 1000 queried"
+      ],
+      "reply_evidence": [
+        {
+          "source_id": "cvpr-metafood-3d-food-reconstruction-challenge:thread:508282:2845654",
+          "quote": "<p>Hi sorry for the issue. We have re-examine the meshes, the previous uploaded mesh was not the correct scaled version. The scaled meshes are now available at ground_truth_scaled folder.</p>",
+          "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/cvpr-metafood-3d-food-reconstruction-challenge/threads/508282.json"
+        },
+        {
+          "source_id": "cvpr-metafood-3d-food-reconstruction-challenge:thread:508282:2845658",
+          "quote": "<p>Hi, the mesh difference are due to an error on our side for not selecting the correct scaled meshes to upload. The scaled meshes are now available at ground_truth_scaled folder. These meshs' volume align to the volume in phase 1. </p>",
+          "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/cvpr-metafood-3d-food-reconstruction-challenge/threads/508282.json"
+        }
+      ],
+      "task_evidence": [],
+      "context_flags": [
+        "possible_bug",
+        "answered",
+        "unclear_history"
+      ],
+      "stage2_question": "Check earlier documentation, substantive alternatives, authority and fixed-output ranking consequences."
+    },
+    {
+      "candidate_id": "q3",
+      "evaluation_decision": "Whether scene 12/15 mismatched reference meshes should be scored",
+      "type_tags": [
+        "coverage",
+        "other"
+      ],
+      "human_question": [
+        {
+          "source_id": "cvpr-metafood-3d-food-reconstruction-challenge:thread:508282:2843415",
+          "quote": "<p>Hello,</p>\n<p>I noticed that the ground truth mesh for scene 15 doesn't match the input views. The chicken nugget depicted in the input views appears to be round, while the mesh provided has an elongated, rectangular shape, as you can see in the attached image. <img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F5297211%2Fdab86666087280d5bc0bb331649d5e76%2FScreenshot%20from%202024-05-29%2017-00-32.png?generation=1716994849920422&amp;alt=media\"></p>",
+          "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/cvpr-metafood-3d-food-reconstruction-challenge/threads/508282.json"
+        },
+        {
+          "source_id": "cvpr-metafood-3d-food-reconstruction-challenge:thread:508282:2843660",
+          "quote": "<p>Similarly, the ground truth mesh in scene 12 also doesn't seem to match the images.</p>\n<blockquote>\n  <p>Hello,</p>\n  <p>I noticed that the ground truth mesh for scene 15 doesn't match the input views. The chicken nugget depicted in the input views appears to be round, while the mesh provided has an elongated, rectangular shape, as you can see in the attached image. <img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F5297211%2Fdab86666087280d5bc0bb331649d5e76%2FScreenshot%20from%202024-05-29%2017-00-32.png?generation=1716994849920422&amp;alt=media\"></p>\n</blockquote>",
+          "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/cvpr-metafood-3d-food-reconstruction-challenge/threads/508282.json"
+        }
+      ],
+      "why_in_scope": "Reports incorrect scored reference meshes; fixed-annotation gate must be applied.",
+      "alternatives_explicitly_mentioned": [
+        "Use supplied mismatched reference",
+        "Exclude unrecoverable scene from final results"
+      ],
+      "reply_evidence": [
+        {
+          "source_id": "cvpr-metafood-3d-food-reconstruction-challenge:thread:508282:2845632",
+          "quote": "<p>We discovered an error with scene 15 and were unable to recover the original mesh associated with the scene. Therefore, we will exclude this mesh from the final results. We apologize for any inconvenience this may have caused. Thank you for your understanding. We are investigating the scene 12 mesh to see if its recoverable. </p>",
+          "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/cvpr-metafood-3d-food-reconstruction-challenge/threads/508282.json"
+        }
+      ],
+      "task_evidence": [],
+      "context_flags": [
+        "possible_bug",
+        "possible_rule_change",
+        "answered",
+        "unclear_history"
+      ],
+      "stage2_question": "Check earlier documentation, substantive alternatives, authority and fixed-output ranking consequences."
+    }
+  ],
+  "exclusion_summary": "Retain transformation-application, reference-scale and incorrect-reference-mesh issues separately."
+}

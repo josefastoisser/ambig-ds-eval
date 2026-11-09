@@ -1,0 +1,7 @@
+{
+  "schema_version": "P16.current-build.1",
+  "canonical_build": "packages-ready-20261022-v2",
+  "previous_incomplete_build": "packages-final",
+  "validation_status": "offline_runner_checked",
+  "readiness_path": "READINESS.json"
+}

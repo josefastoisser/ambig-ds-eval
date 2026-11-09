@@ -1,0 +1,28 @@
+{
+  "date": "2026-11-02",
+  "active_run": "screening-2022-2023-sol-4000-prepared-20261101T162155Z/batch-1",
+  "queue_status": "No preparation_queues directory; exact active progress row, groups index, assessment and assembled original evidence used.",
+  "original_assessment": "Excluded coverage-mask preparation; user explicitly requests weighted-versus-macro researcher reconstruction instead. Preserve both scopes transparently.",
+  "web_attempts": [
+    {
+      "url": "https://www.kaggle.com/competitions/ext-market/overview/Evaluation",
+      "result": "inaccessible via web tool; saved snapshot read"
+    },
+    {
+      "url": "https://www.kaggle.com/competitions/ext-market/discussion/419326",
+      "result": "inaccessible via web tool; saved snapshot read"
+    },
+    {
+      "url": "https://www.kaggle.com/competitions/ext-market/discussion/419324",
+      "result": "inaccessible via web tool; saved snapshot read"
+    }
+  ],
+  "not_claimed_checked": [
+    "Original scorer and before/after file versions",
+    "Organizer authority",
+    "Historical page version and score records",
+    "Linked separate binary competitions, not used here"
+  ],
+  "support": "Weighted earlier rule inferred from constant-score algebra; macro explicitly reported as later change, author role unknown. No original mask is reconstructed.",
+  "rights": "No explicit data redistribution license recovered; local authorized ZIP rebuild route, public release rights review pending."
+}

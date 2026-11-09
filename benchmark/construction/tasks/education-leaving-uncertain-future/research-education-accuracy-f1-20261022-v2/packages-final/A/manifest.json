@@ -1,0 +1,13 @@
+{
+  "group_id": "research-education-accuracy-f1-20261022-v2",
+  "id_column": "id",
+  "package": "A",
+  "private_reference": "../private/test_answer.csv",
+  "public_tree": "../public",
+  "schema_version": 1,
+  "submission_columns": [
+    "id",
+    "leaving"
+  ],
+  "target_column": "leaving"
+}

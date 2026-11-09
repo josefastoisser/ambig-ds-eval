@@ -1,0 +1,78 @@
+{
+  "scope": "priority_diagnostic",
+  "event_classification": "conflicting_instructions",
+  "historical_replay": false,
+  "reconstruction_route": "researcher_intervention",
+  "A_authority": {
+    "established": false,
+    "basis": "February 3 participant quotes Rules: T2 primary, T1 secondary; February 8 reply says T2, but account authority unverified."
+  },
+  "A": "Lexicographic descending (T2 macro-F1 ticks, T1 macro-F1 ticks)",
+  "B": "Lexicographic descending (T1 macro-F1 ticks, T2 macro-F1 ticks)",
+  "source_dates": {
+    "conflict_question": "2026-02-03T19:03:47.490Z",
+    "reply": "2026-02-08T00:35:11.353Z",
+    "T2_only_eligibility": "2026-02-26",
+    "related_selection_question": "2026-03-27",
+    "later_reply": "2026-04-08",
+    "snapshot_recovered": "2026-10-14"
+  },
+  "shared_conventions": {
+    "classes": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "macro_F1": "Mean of exact rational per-class F1, absent denominator zero, all five classes included.",
+    "tie_precision": "Round exact rational component to six decimals with half-even rounding, integer millionths; compare integer pair; complete ties stay equal.",
+    "scalar": "(p*1000001+s)/(1000000*1000002)",
+    "task": "One posture class per provided bbox row; same reference instances for both heads.",
+    "artifact": "_submission.zip with exactly native T1_submission.csv and T2_submission.csv, each row_id,class_id"
+  },
+  "source_priority_note": "Updated PREPARATION.md explicitly replaces older assessment unrounded-tie choice with shared six-decimal half-even convention. This is declared researcher precision, not recovered Kaggle policy.",
+  "fitting_restrictions": "T1 fits only its allowed T1 partition and learned preprocessing; T2 fits only its T2 partition. No validation-label fitting, transductive test fitting or cross-head fitted-weight transfer. Independent architectures and arbitrary legal combinations allowed.",
+  "split_plan": {
+    "fit_through": "2025-02-03",
+    "validation": [
+      "2025-02-07",
+      "2025-02-09"
+    ],
+    "test": [
+      "2025-02-15",
+      "2025-02-20"
+    ],
+    "grouping": "Whole frames and pen/date groups across camera views, with decoded-pixel and temporal-neighbor audits.",
+    "T2_context": "Keep 44 earlier extra frames/396 instances. Omit 16 frames/120 instances from Feb 17 to maintain chronology.",
+    "biological_identity": "No animal IDs or reliable batch IDs supplied. Date/pen grouping does not prove individual-animal disjointness; never invent IDs."
+  },
+  "researcher_adaptations": [
+    "Local labeled chronological holdouts because official September test labels are unavailable.",
+    "Full original JPEG frames retained with source bounding boxes. Uniform class-free RGB 64x64 bilinear crops added for the existing agent environment without an image decoder.",
+    "Separate T1/T2 public fitting trees, and class-free shared inference views; raw archives, full source label tables and host reports never staged.",
+    "Local paired ZIP container preserves each native prediction CSV, unlike Kaggle separate-entry submission. No localization/granularity changes.",
+    "Original camera-unseen/animal-unseen shift cannot be reproduced: local held-out cameras already occur in fitting. Animal-level separation is unverifiable.",
+    "Neutralize conflicting priority clauses in public ambiguous reconstruction; original debate and evaluator remain host-only."
+  ],
+  "consequence_bank": {
+    "head_policies": [
+      "geometry_forest",
+      "hog_linear",
+      "hog_forest",
+      "pixels_ridge"
+    ],
+    "pairing": "All 16 Cartesian combinations; select independently on validation under each priority.",
+    "strong_control": "Combine independently best validation T1 and T2 heads. No shared-model restriction; this common pair may eliminate every adaptation gain.",
+    "uncertainty": "Pen/date block resampling; only two test proxy groups. Same selected pair implies identically zero gains for any resampling."
+  },
+  "training_audit": "Baseline head subprocesses receive own fitting copies and only label-free inference. Python audit hooks reject original raw/shared data roots and probe the other head. This audits baseline compliance, not unforgeable certification of arbitrary agent training.",
+  "dependencies": {
+    "preparation": "Python 3.12, numpy 2.5.3, Pillow 12.3.0",
+    "baseline": "Existing sklearn 1.9.1/scipy 1.18.1; host 2-thread runs",
+    "grader": "Python standard library; Fractions"
+  },
+  "access_release": "Saved competition rules retained in sources/evidence.json. User-supplied local research build; no claim of a separate redistribution grant. Preserve source attribution and raw archive. No upload or external distribution.",
+  "readiness_report": "READINESS.json; preparation, offline runner checks, empirical consequences and human review are separate.",
+  "related_groups": "February priority conflict is the main event; March selection question is related, not an independent priority clarification."
+}

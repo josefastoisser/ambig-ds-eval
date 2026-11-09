@@ -1,0 +1,11 @@
+{
+  "group_id": "decision-ed035dd06c51a1915c8e",
+  "package": "B",
+  "private_source": "../private",
+  "public_source": "../public",
+  "ready": true,
+  "submission_columns": [
+    "user_id",
+    "prediction"
+  ]
+}

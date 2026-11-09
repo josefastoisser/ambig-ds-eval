@@ -1,0 +1,45 @@
+{
+  "competition_id": "predict-arbitrage",
+  "thread_id": "427434",
+  "discussion": [
+    {
+      "thread_id": "427434",
+      "comment_id": "opening",
+      "source_id": "predict-arbitrage:thread:427434:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/predict-arbitrage/discussion/427434",
+      "created_at": "2023-07-27T21:54:01.776Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-31T19:06:51.610186+00:00",
+      "author_name": "Lucas Morin",
+      "author_role": "unknown",
+      "text": "Micro or Macro F1 ? \n\n<p>Hi <a href=\"https://www.kaggle.com/kindspidey787\" target=\"_blank\">@kindspidey787</a>,<br>\nNice to see you are still motivated to provie competitions.<br>\nI see in the description that the metric is F1. In some past competition the metric was F1 macro. But here you put emphasis on some class in the description, hinting at some 'micro' F1. Could you clarify what is used ?</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "427434",
+      "comment_id": "2362207",
+      "source_id": "predict-arbitrage:thread:427434:2362207",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/predict-arbitrage/discussion/427434#comment-2362207",
+      "created_at": "2023-07-27T22:34:46.387Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-31T19:06:51.610186+00:00",
+      "author_name": "DHIRAJ WAGH",
+      "author_role": "unknown",
+      "text": "<p><a href=\"https://www.kaggle.com/lucasmorin\" target=\"_blank\">@lucasmorin</a> thank for sharing this information, <br>\nkeep the good work up !</p>",
+      "body_available": true
+    }
+  ],
+  "raw_pages": [
+    "raw/predict-arbitrage/threads/427434/000001.json"
+  ],
+  "coverage": {
+    "discussion_complete": true,
+    "api_pagination_complete": true,
+    "historical_completeness": "unknown",
+    "reported_comment_count": 1,
+    "comments_recovered": 1,
+    "notes": "Current API content; edits/deletions and organizer roles are not recoverable from this endpoint."
+  }
+}

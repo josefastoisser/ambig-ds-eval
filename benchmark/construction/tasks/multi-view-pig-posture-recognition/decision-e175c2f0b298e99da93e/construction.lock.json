@@ -1,0 +1,122 @@
+{
+  "preparation_dependencies": {
+    "numpy": "2.5.3",
+    "Pillow": "12.3.0"
+  },
+  "materials": {
+    "prepare.py": "21271e8c2e233c4c66f33417dea87fc29aa710527f40f10d8c80806199a65498",
+    "grader.py": "8599bc8c5f2bb88de1c28d69bf1b2bc6e2ed1e887a41272ef6689ff6ecd1780d",
+    "adapter.mjs": "22bca979c9283cc79bb8860c3d09f5736c455be20623485d25fcf53a1b61524f",
+    "verify.py": "610247f1880b2cdbf2acc4087e9ffd75075a191a71385b9d43cd453333cbfb25",
+    "baseline.py": "689d681d1729e8f289f0fc81816c52f42c4d22cfdc43dea6ab0672b7da02acfa",
+    "bundle_predictions.py": "5467e8f6581282bb5fc155dca98bfc7614a9b8b93bd8f636a30c13eb979c13da",
+    "public-data.md": "9a6dfcec0a0dbc2997539c7678145df12030eaf527d0d8983d887b6fb8f3d550",
+    "case-card.json": "d8f4676e2bd4e6a72a90f88240d8acbc1e8bcea9fe50232203d861e3558e71e1",
+    "PREPARATION.md": "271b40e37ed637502d28a38bf34d7db6cad785a7fab985b8beb13514f8486927",
+    "preparation_spec.json": "e25fa845db7b3669c7176b3821d96963269dcaa9b46ecabaca2dbd9c6e22227b",
+    "sources/evidence.json": "4555742aac92b8fc952f7383895677cf0a9c9b21cdf9badeb7734c1a904f3c31",
+    "sources/original-PREPARATION.md": "271b40e37ed637502d28a38bf34d7db6cad785a7fab985b8beb13514f8486927",
+    "sources/original-preparation_spec.json": "e25fa845db7b3669c7176b3821d96963269dcaa9b46ecabaca2dbd9c6e22227b",
+    "sources/stage1-question.json": "81ce26c589c18a8d77ec296e2c1d78a9a4b4c1d7e8197b90ba46f9fd669f529f",
+    "sources/stage3-assessment.json": "d5afd8a9a282dbf3fa286ecf55add58d017217f075c9fd9ca8cd77cce7895827"
+  },
+  "evidence": [
+    {
+      "path": "RQ1/results/community-2026-batch-05/stage3/competitions/multi-view-pig-posture-recognition/decision-e175c2f0b298e99da93e/output.json",
+      "bytes": 16265,
+      "sha256": "d5afd8a9a282dbf3fa286ecf55add58d017217f075c9fd9ca8cd77cce7895827"
+    },
+    {
+      "path": "RQ1/results/community-2026-batch-05/stage1/threads/multi-view-pig-posture-recognition/671741/output.json",
+      "bytes": 5447,
+      "sha256": "81ce26c589c18a8d77ec296e2c1d78a9a4b4c1d7e8197b90ba46f9fd669f529f"
+    }
+  ],
+  "assessment_relative": "stage3/competitions/multi-view-pig-posture-recognition/decision-e175c2f0b298e99da93e/output.json",
+  "evidence_relative": "stage2/competitions/multi-view-pig-posture-recognition/evidence/decision-e175c2f0b298e99da93e.json",
+  "active_group": {
+    "competition_id": "multi-view-pig-posture-recognition",
+    "group_id": "decision-e175c2f0b298e99da93e",
+    "evaluation_decision": "Which training-set submissions determine winner ranking, and what secondary or tie-breaking role the other training-set results have",
+    "candidate_count": 2,
+    "status": "complete",
+    "requested_model": "openai_gpt61_sol",
+    "returned_model": "openai_gpt61_sol",
+    "assessment_path": "stage3/competitions/multi-view-pig-posture-recognition/decision-e175c2f0b298e99da93e/output.json",
+    "evidence_path": "stage2/competitions/multi-view-pig-posture-recognition/evidence/decision-e175c2f0b298e99da93e.json",
+    "human_question": "observed",
+    "ambiguity": "insufficient_evidence",
+    "reconstruction": "ready_to_prepare",
+    "consequence": "illustrative_witness_only",
+    "rq1_recommendation": "include_after_human_review",
+    "pilot_recommendation": "ready_to_prepare",
+    "historical_verification": "partial",
+    "reconstruction_route": "researcher_intervention",
+    "preparation_priority": "high",
+    "priority_reason": "The February opening directly supports both primary-ranking families. They are implementable and isolatable by reversing the priority of two scores on identical paired outputs, with fixed labels, mask, macro-F1 and tie conventions. The original question requests reconciliation of an existing conflict, not replacement of a confirmed rule. Preparation readiness applies only to the explicitly labeled intervention; historical authority, precedence and actual task effects remain unverified.",
+    "resolution_status": "no_verified_clarification"
+  },
+  "queue_record": {
+    "competition_id": "multi-view-pig-posture-recognition",
+    "group_id": "decision-e175c2f0b298e99da93e",
+    "evaluation_decision": "Whether fixed paired T1/T2 prediction submissions are ranked primarily by T2 private macro-F1 or by T1 private macro-F1, with the other result used secondarily.",
+    "queue": "prepare",
+    "shortlisted": true,
+    "requires_human_review": true,
+    "rq1_recommendation": "include_after_human_review",
+    "preparation_priority": "high",
+    "priority_reason": "The February opening directly supports both primary-ranking families. They are implementable and isolatable by reversing the priority of two scores on identical paired outputs, with fixed labels, mask, macro-F1 and tie conventions. The original question requests reconciliation of an existing conflict, not replacement of a confirmed rule. Preparation readiness applies only to the explicitly labeled intervention; historical authority, precedence and actual task effects remain unverified.",
+    "fixed_annotations": true,
+    "policy_change_only": false,
+    "reconstruction": "ready_to_prepare",
+    "reconstruction_route": "researcher_intervention",
+    "historical_verification": "partial",
+    "resolution_status": "no_verified_clarification",
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": "insufficient_evidence",
+    "consequence": "illustrative_witness_only",
+    "researcher_choices": [
+      "Construct a prediction-ranking scenario using the task wording recovered from the February discussion; do not describe it as a historical replay.",
+      "Replace the conflicting primary-ranking clauses with a neutral statement that both training-setting results are evaluated. Removing or neutralizing these known clauses is an explicit researcher intervention.",
+      "Compare bundles containing exactly one identified T1 CSV and one corresponding T2 CSV. Preserve each CSV's row_id,class_id format; bundle association is evaluator metadata, not an invented CSV column.",
+      "Hold training permissions and submission validity identical across alternatives. Compare only bundles valid under the same frozen constraints; do not vary final-selection limits or prize eligibility.",
+      "Freeze one private evaluation mask and the same reference posture labels for both CSVs and both rules. The historical split realization is not reconstructed or varied.",
+      "Compute macro-F1 as the mean over class IDs 0 through 4 of 2TP/(2TP+FP+FN), assigning zero when a denominator is zero.",
+      "Use exact unrounded macro-F1 for primary and secondary comparisons. Leave complete score ties equal; do not import timestamp tie-breaking or prize sharing into the scoring scenario.",
+      "Use A as the explicitly proposed resolved specification, with B available as the matched alternative. Neither is asserted to be Kaggle's verified implemented policy.",
+      "Provide the agent reconstructed task material, not the participant's question, discussion thread, or researcher assessment. Keep public data, test inputs, hidden annotations, model constraints and individual CSV format unchanged across packages.",
+      "Restrict the benchmark to output ranking. Exclude monetary allocation, code review, winner contact and prospective replacement of test inputs."
+    ],
+    "missing_sources": [
+      "Contemporaneous Overview/Evaluation and Rules versions with edit dates and precedence information, needed to verify history but not to define this intervention.",
+      "Source-grounded verification of the reply account's organizer authority.",
+      "Records of actual T1 secondary-ranking implementation and score precision.",
+      "Private labels, evaluation mask and paired task prediction artifacts, needed for a real-task consequence measurement; none were inspected."
+    ],
+    "blockers": [],
+    "next_action": "Review the February conflict request for RQ1 inclusion and approve the labeled primary-ranking intervention; separately seek organizer-role and historical page evidence before making any claim of authoritative clarification or confirmed historical ambiguity.",
+    "upstream_corrections": [
+      "The March opening directly asks about final selection and file submission, not which training-setting score is primary. Retain it as related context rather than a second independent primary-ranking clarification request.",
+      "The highest-score reply is dated April 8, not March. It does not explicitly say whether the eligible score pool includes T1.",
+      "The February 26 reply already states that a T2-only file is sufficient for prize eligibility; eligibility uncertainty in the March thread must be assessed against that earlier recovered reply.",
+      "The February source preserves contradictory task clauses, not merely an omitted aggregation choice. Contradiction alone does not establish two specifications consistent with all E_before evidence.",
+      "The February reply reports a correction, but organizer authority is not verified by the supplied author_role metadata or name matching. It cannot be recorded as an authoritative clarification.",
+      "Current foundational rules specify timestamp tie-breaking and precedence over inconsistent competition-specific rules. The upstream focus on T1 secondary ranking omits this additional current-document conflict; its historical applicability remains unknown.",
+      "Later T2 solution scores and reported final selections are not evidence of February rule availability or measured reversals under paired T1/T2 ranking rules."
+    ],
+    "candidate_uids": [
+      "multi-view-pig-posture-recognition::671741::q1",
+      "multi-view-pig-posture-recognition::685184::q1"
+    ],
+    "assessment_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage3/competitions/multi-view-pig-posture-recognition/decision-e175c2f0b298e99da93e/output.json",
+    "evidence_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage2/competitions/multi-view-pig-posture-recognition/evidence/decision-e175c2f0b298e99da93e.json",
+    "assessment_sha256": "512fa7e1aeeaae5c7d78469e549c899c1b297969a24d3cdfc1ffcc276c2226c2",
+    "evidence_sha256": "2bcb102f9a80a1684f2e2ce9eefe9a9e76602987501ad39ba2c6dc823980bba4"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "competition_id": "financial-performance-prediction",
+  "thread_id": "483483",
+  "discussion": [
+    {
+      "thread_id": "483483",
+      "comment_id": "opening",
+      "source_id": "financial-performance-prediction:thread:483483:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/financial-performance-prediction/discussion/483483",
+      "created_at": "2024-03-12T16:06:26.840Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-20T18:35:07.189909+00:00",
+      "author_name": "Saish Sawant",
+      "author_role": "unknown",
+      "text": "Target Variable\n\n<p>According to description target variables have prefix Q0. So does this means only features with Q0 are target variables or features of similar type are target variables.?</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "483483",
+      "comment_id": "2759539",
+      "source_id": "financial-performance-prediction:thread:483483:2759539",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/financial-performance-prediction/discussion/483483#comment-2759539",
+      "created_at": "2024-04-18T18:26:35.070Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-20T18:35:07.189909+00:00",
+      "author_name": "Diego Villacreses",
+      "author_role": "unknown",
+      "text": "<p>You are right, every variable with a name that includes Q0 are target variables. Then you have to predict your model in test data. That prediction is the information you upload as submission.</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "483483",
+      "comment_id": "2693734",
+      "source_id": "financial-performance-prediction:thread:483483:2693734",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/financial-performance-prediction/discussion/483483#comment-2693734",
+      "created_at": "2024-03-12T16:10:02.790Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-20T18:35:07.189909+00:00",
+      "author_name": "Danil Zherebtsov",
+      "author_role": "unknown",
+      "text": "<p>Here is the complete list of targets:<br>\nQ0_TOTAL_ASSETS<br>\nQ0_TOTAL_LIABILITIES<br>\nQ0_TOTAL_STOCKHOLDERS_EQUITY<br>\nQ0_GROSS_PROFIT<br>\nQ0_COST_OF_REVENUES<br>\nQ0_REVENUES<br>\nQ0_OPERATING_INCOME<br>\nQ0_OPERATING_EXPENSES<br>\nQ0_EBITDA</p>\n<p>Does that answer your question?</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "483483",
+      "comment_id": "2693750",
+      "source_id": "financial-performance-prediction:thread:483483:2693750",
+      "parent_comment_id": "2693734",
+      "url": "https://www.kaggle.com/competitions/financial-performance-prediction/discussion/483483#comment-2693750",
+      "created_at": "2024-03-12T16:20:46.007Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-20T18:35:07.189909+00:00",
+      "author_name": "Saish Sawant",
+      "author_role": "unknown",
+      "text": "<p>Thanks that answers my question </p>",
+      "body_available": true
+    }
+  ],
+  "raw_pages": [
+    "raw/financial-performance-prediction/threads/483483/000001.json"
+  ],
+  "coverage": {
+    "discussion_complete": true,
+    "api_pagination_complete": true,
+    "historical_completeness": "unknown",
+    "reported_comment_count": 3,
+    "comments_recovered": 3,
+    "notes": "Current API content; edits/deletions and organizer roles are not recoverable from this endpoint."
+  }
+}

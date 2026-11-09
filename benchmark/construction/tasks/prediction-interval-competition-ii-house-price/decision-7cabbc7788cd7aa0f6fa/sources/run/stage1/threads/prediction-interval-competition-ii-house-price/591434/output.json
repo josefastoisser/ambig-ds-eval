@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "competition_id": "prediction-interval-competition-ii-house-price",
+  "decision": "no_candidate_found",
+  "coverage_limitations": [
+    "Task documents are incomplete current snapshots with unknown publication and version dates; historical wording cannot be established.",
+    "Linked discussions, notebooks, external data, and the metric formula image are not included as source text.",
+    "Although supplied discussion coverage is marked complete, historical edits and deletions are unknown, and organizer roles are not recoverable."
+  ],
+  "candidates": [],
+  "exclusion_summary": "The supplied discussion opening describes an external-data experiment, feature engineering, and CV/leaderboard results. It does not request clarification of any scoring or ranking rule. Metric documentation and general competition rules alone do not constitute human clarification requests."
+}

@@ -1,0 +1,16 @@
+{
+  "competition_id": "cvpr-metafood-3d-food-reconstruction-challenge",
+  "group_id": "decision-4096bca8c7bd8895dde9",
+  "native_variant": "Full",
+  "package": "B",
+  "public": "../public",
+  "ready": false,
+  "reference": "../private/references.json",
+  "reference_sha256": "f6f6109b49d12f5c1fe84c01139fd5a05134ed47ef3a231007d30d924df76c22",
+  "status": "blocked_missing_candidate_meshes_and_transforms",
+  "submission_columns": [
+    "id",
+    "mesh_path",
+    "transform_path"
+  ]
+}

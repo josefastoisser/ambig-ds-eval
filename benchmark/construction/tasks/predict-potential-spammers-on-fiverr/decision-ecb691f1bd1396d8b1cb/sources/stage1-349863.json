@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "competition_id": "predict-potential-spammers-on-fiverr",
+  "decision": "no_candidate_found",
+  "coverage_limitations": [
+    "Task documents are current snapshots with unknown publication and version dates; historical wording and availability cannot be established.",
+    "Supplied discussion coverage is marked complete, but historical edits, deletions, and organizer roles are not recoverable.",
+    "Public data, code, and external linked content are not supplied."
+  ],
+  "candidates": [],
+  "exclusion_summary": "The discussion concerns model performance, probability calibration, participant-selected classification thresholds, feature distributions, and user_id patterns. Questions about chronological user IDs and potentially different spam-labeling criteria across dataset sections are framed as data-generation hypotheses for modeling, not requests to clarify the evaluation rule. Mentions of macro-F1 and leaderboard scores do not question the scoring definition."
+}

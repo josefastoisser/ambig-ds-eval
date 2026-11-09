@@ -1,0 +1,142 @@
+{
+  "competition_id": "flares-subtask-1-5w1hs-identification",
+  "task_documents": [
+    {
+      "source_id": "flares-subtask-1-5w1hs-identification:page:0:data-description",
+      "page_name": "data-description",
+      "url": "https://www.kaggle.com/competitions/flares-subtask-1-5w1hs-identification/overview/data-description",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-20T16:12:01.322501+00:00",
+      "text": "The dataset contains approximately 9,034 5W1H annotations distributed in 190 news items. The 5W1H dataset has been splitted into a proportion of 70% (6,934 5W1H annotation) for training and 30% (2,100 5W1H annotation) for testing. The corpus contains text in Spanish manually annotated with an extraction technique known as 5W1H, which is a journalistic technique consisting of annotating all the entities present in a text related to the questions What, Who, Where, When, Why and How. It was annotated by three expert annotators (2 linguistics and 1 sociologist), all three specialized in NLP and with knowledge in the annotation guideline created for this purpose.\nThe language chosen is Spanish because, although it is the fourth most widely spoken language in the world and the second mother tongue in the world in terms of number of speakers, there are few corpora built in Spanish to address the automatic reliability detection task in NLP. \n\nWith regard to the domain, the topics covered in this dataset include economy, sports, science, education, health, society, entertainment, politics and security.\n\nRegarding the collection procedure, 190 news was collected manually and via web crawling. The news was collected from digital newspapers such as ABC, BBC News, CNN Spanish, El Espectador, El Financiero, El Mundo, El País, Huffpost, Marca, La Jornada, El Diestro, Eje21, Periodista Digital, Ok Diario, 20 Minutos, la Vanguardia, among others. For the construction of the dataset, news that did not follow the language, format, extension, or other semantic characteristics desired in the corpus was filtered out.\n\n## Files\n\n*   **5w1h_subtask_1_train.json** - the training set\n*   **5w1h_subtask_1_test.json** - the test set"
+    },
+    {
+      "source_id": "flares-subtask-1-5w1hs-identification:page:1:Description",
+      "page_name": "Description",
+      "url": "https://www.kaggle.com/competitions/flares-subtask-1-5w1hs-identification/overview/Description",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-20T16:12:01.322501+00:00",
+      "text": "Target community: \nTargeting researchers, media professionals, journalists, and policymakers, since the initiative offers tools to enhance content quality and accuracy.\n\n**Subtask 1: 5W1Hs identification** (approx 9,034 annotations): Participants will be provided with a text, and they will have to determine the essential content of it by annotating the answers to the 5W1H questions of the document.\n\n\nThe RUN-AS annotation guideline enables the detection of the essential parts of a news item together with the reliability of its semantic elements, as well as other linguistic elements of interest that allow to find linguistic patterns of reliability in text, without using external knowledge. The goal of this annotation proposal is to analyze content on the basis of a purely  linguistic analysis to find out whether the way in which a news item is structured or written influences its reliability. To find out whether a news item presents objective information and follows journalistic standards, this proposal enables a three-level annotation: Structure (Inverted Pyramid hypothesis), Content (5W1H technique) and Elements of Interest (key expressions, orthotypography, quotes, etc.). For the present task, only the second level will be used, that is the use of the 5W1H, to detect the most important information in a text along with its reliability. \nThe labels proposed for annotating this task are WHAT (fact), WHO (subject), WHEN (time), WHERE (place), WHY (cause) and HOW (manner). \n\nUsing the 5W1H technique, we can break down the sentence “The arrest of the Italian scientist took place by force yesterday in Milan for selling an unauthorized vaccine” as follows:\n\n     - What: The arrest \n     - Who: Italian scientist \n     - How: by force\n     - When: yesterday\n     - Where:  in Milan\n     - Why: for selling an unauthorized vaccine\n\n---------\nSchedule:\n- February 5, 2024: Call for Participation and participant's subscription\n- March 20, 2024: Kaggle competitions open and Training Set Available\n- May 3, 2024: Testing Set Available\n- May 17, 2024: Submission of Run\n- May 24, 2024: Notification of Results\n- June 14, 2024: Submission of Working Notes by Participants\n- June 28, 2024: Reviews to Participants\n- July 11, 2024: Camera-ready Submissions Due\n\n----------\nParticipant's subscription:\n \nTo participate and receive notifications fill the following Google form ([FLARES Registration](https://docs.google.com/forms/d/e/1FAIpQLSeDE8tPqJtEJI4zM4wVFK06oZ8HYnHNVnj0k1A-74DRrIHQgw/viewform))\n\n"
+    },
+    {
+      "source_id": "flares-subtask-1-5w1hs-identification:page:2:Evaluation",
+      "page_name": "Evaluation",
+      "url": "https://www.kaggle.com/competitions/flares-subtask-1-5w1hs-identification/overview/Evaluation",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-20T16:12:01.322501+00:00",
+      "text": "**For Subtask 1**, we will use the metrics proposed by Piad-Morffis et al. (2020). This work defines correct, partial, missing, incorrect, and spurious matches to be applied in the span classification task. \n- Correct matches are reported when a text in the predicted file matches exactly with a corresponding text span in the gold file for start and end index, and also the 5W1H label. Only one correct match per entry in the gold file can be matched. \n- Incorrect matches are reported when the start and end index match, but not the type.\n- Partial matches are reported when two intervals [start, end] have a non-empty intersection, such as the case of “scientists” and “scientists specialised in biophysics” in the previous example (and matching the 5W1H label). Notice that a partial phrase will only be matched against a single correct phrase. For example, “researchers from the GPLSI Group” could be a partial match for both “researchers” and “the GPLSI Group”, but it is only counted once as a partial match with the word “researchers”. The words “the GPLSI Group” are counted then as Missing. This aims to discourage a few large text spans that cover most of the document from getting a very high score. \n- Missing matches are those that appear in the gold file but not in the predicted file. \n- Spurious matches are those that appear in the predicted file but not in the gold file.\nFrom these definitions, we compute precision, recall, and a standard F1-Score as follows: \n\n![](https://www.googleapis.com/download/storage/v1/b/kaggle-user-content/o/inbox%2F3216324%2F7eee21e2e17591ddef569c4adcdb468d%2FScreenshot%202024-02-05%20at%2019.07.10.png?generation=1707210587317872&alt=media)\n\n**Submission File**\nYou have to create a CSV file where each row represents an example. For each line in the test set, you must add an array where each element contains the \"TAGS\" 5W1H labels and its start and end index. Below we show three lines examples:\n\nId,Tags\n0,\"[{'Tag_Start': 24, 'Tag_End': 45, '5W1H_Label': 'WHAT'}]\"\n1,\"[{'Tag_Start': 0, 'Tag_End': 5, '5W1H_Label': 'WHO'}]\"\n2,\"[{'Tag_Start': 0, 'Tag_End': 27, '5W1H_Label': 'WHERE'}, {'Tag_Start': 29, 'Tag_End': 40, '5W1H_Label': 'WHAT'}, {'Tag_Start': 44, 'Tag_End': 66, '5W1H_Label': 'WHAT'}]\""
+    },
+    {
+      "source_id": "flares-subtask-1-5w1hs-identification:page:3:rules",
+      "page_name": "rules",
+      "url": "https://www.kaggle.com/competitions/flares-subtask-1-5w1hs-identification/overview/rules",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-20T16:12:01.322501+00:00",
+      "text": "It is allowed to use any algorithm, model, etc, as well as external data."
+    },
+    {
+      "source_id": "flares-subtask-1-5w1hs-identification:page:4:abstract",
+      "page_name": "abstract",
+      "url": "https://www.kaggle.com/competitions/flares-subtask-1-5w1hs-identification/overview/abstract",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-20T16:12:01.322501+00:00",
+      "text": "FLARES: Fine-Grained Language-based Reliability Detection in Spanish News\n\nDescription of the task:\n\nAssessing the reliability of the language used in news writing is becoming increasingly crucial in today's digital media landscape. Identifying specific segments of a news article to gauge the linguistic credibility offers a more nuanced understanding of the message's truthfulness. This approach not only enhances our grasp of information presentation but also paves the way for the development of more effective techniques in spotting fake or misleading news.\n\nRecent studies have delved into this approach, highlighting the importance of analyzing language style, tone, and structure in identifying deceptive content. Style and language are features that have proven valuable in distinguishing between fake and true articles, and specific linguistic features have proven valuable in indicating potential biases or misrepresentations in online content. These studies underscore the emerging significance of leveraging linguistic analysis to discern trustworthy news in the digital age.\n\nIn this context, we propose harnessing the “5W1H” technique commonly employed by journalists to clearly present the key information of a news item in an explicit way. This method focuses on identifying the What, Who, Why, When, Where, and How elements within a text. By applying this technique, we can systematically evaluate the reliability of the language across these dimensions. Analyzing the presence of these fundamental journalistic questions offers a structured approach to gauge the linguistic integrity and potential biases within the content. Moreover, our challenge will utilize texts in Spanish, aiming to advance techniques of this nature specifically tailored for this language. This integration of journalistic methodology with linguistic analysis not only provides a comprehensive framework but also could pave the way for enhancing the authenticity and trustworthiness of information in the Spanish digital media landscape."
+    }
+  ],
+  "metadata": {
+    "id": 70939,
+    "ref": "https://www.kaggle.com/competitions/flares-subtask-1-5w1hs-identification",
+    "title": "FLARES: Subtask 1 (5W1Hs identification)",
+    "url": "https://www.kaggle.com/competitions/flares-subtask-1-5w1hs-identification",
+    "description": "5W1Hs identification (a technique commonly employed by journalists) ",
+    "organizationName": null,
+    "organizationRef": null,
+    "category": "Community",
+    "reward": "Kudos",
+    "tags": [
+      {
+        "ref": "text",
+        "name": "text",
+        "description": "",
+        "fullPath": "data type > text",
+        "competitionCount": 198,
+        "datasetCount": 11414,
+        "scriptCount": 5118,
+        "totalCount": 16730
+      },
+      {
+        "ref": "binary classification",
+        "name": "binary classification",
+        "description": "",
+        "fullPath": "task > binary-classification",
+        "competitionCount": 11858,
+        "datasetCount": 2185,
+        "scriptCount": 8418,
+        "totalCount": 22461
+      },
+      {
+        "ref": "token classification",
+        "name": "token classification",
+        "description": "",
+        "fullPath": "task > token-classification",
+        "competitionCount": 3,
+        "datasetCount": 66,
+        "scriptCount": 62,
+        "totalCount": 131
+      },
+      {
+        "ref": "question answering",
+        "name": "question answering",
+        "description": "",
+        "fullPath": "task > question-answering",
+        "competitionCount": 10,
+        "datasetCount": 424,
+        "scriptCount": 211,
+        "totalCount": 645
+      },
+      {
+        "ref": "spanish",
+        "name": "spanish",
+        "description": "",
+        "fullPath": "language > spanish",
+        "competitionCount": 5,
+        "datasetCount": 326,
+        "scriptCount": 243,
+        "totalCount": 574
+      },
+      {
+        "ref": "custom metric",
+        "name": "custom metric",
+        "description": "This competition's metric is defined under the 'Evaluation' tab",
+        "fullPath": "",
+        "competitionCount": 0,
+        "datasetCount": 0,
+        "scriptCount": 0,
+        "totalCount": 0
+      }
+    ],
+    "deadline": "2024-05-24T21:59:00.000Z",
+    "kernelCount": 0,
+    "teamCount": 3,
+    "userHasEntered": false,
+    "userRank": null,
+    "mergerDeadline": "2024-05-24T21:59:00.000Z",
+    "newEntrantDeadline": null,
+    "enabledDate": "2024-03-21T11:22:54.890Z",
+    "maxDailySubmissions": 3,
+    "maxTeamSize": 5,
+    "evaluationMetric": "metric_template",
+    "awardsPoints": false,
+    "isKernelsSubmissionsOnly": false,
+    "submissionsDisabled": false,
+    "thumbnailImageUrl": null,
+    "hostName": "",
+    "dateCreated": "2024-02-19T16:23:03.316Z"
+  },
+  "current_pages_retrieved": true,
+  "historical_documentation_complete": false
+}

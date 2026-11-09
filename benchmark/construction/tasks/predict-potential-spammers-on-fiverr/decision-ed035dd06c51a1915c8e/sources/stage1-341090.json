@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "competition_id": "predict-potential-spammers-on-fiverr",
+  "decision": "candidate_found",
+  "coverage_limitations": [
+    "Task documents are current snapshots with unknown publication and version dates; their wording at the time of the discussion is unknown.",
+    "Supplied discussion coverage is marked complete, but historical edits, deletions, and author roles are not recoverable.",
+    "Task-document coverage is incomplete; public data, code, and external linked content are not supplied."
+  ],
+  "candidates": [
+    {
+      "candidate_id": "q1",
+      "evaluation_decision": "Whether leaderboard submissions are scored using accuracy or the advertised F1 metric.",
+      "type_tags": [
+        "metric"
+      ],
+      "human_question": [
+        {
+          "source_id": "predict-potential-spammers-on-fiverr:thread:341090:opening",
+          "quote": "The only answer is that the Leaderboard metric is accuracy and not F1-score. Accuracy is a bad metric for this competition considering the imbalance in the target. Please change metric to F1-score asap."
+        }
+      ],
+      "why_in_scope": "The request challenges which scoring metric actually applies to submitted predictions, in the context of a cross-validation versus leaderboard discrepancy.",
+      "alternatives_explicitly_mentioned": [
+        "Accuracy",
+        "F1-score"
+      ],
+      "reply_evidence": [
+        {
+          "source_id": "predict-potential-spammers-on-fiverr:thread:341090:1879652",
+          "quote": "Hi! Thanks for the heads up - we also noticed this. We're looking into it - stay tuned."
+        }
+      ],
+      "task_evidence": [
+        {
+          "source_id": "predict-potential-spammers-on-fiverr:page:2:Evaluation",
+          "quote": "Submissions are evaluated using the macro F1 score."
+        }
+      ],
+      "context_flags": [
+        "possibly_already_documented",
+        "possible_bug",
+        "possible_rule_change",
+        "unclear_history"
+      ],
+      "stage2_question": "What metric was documented and implemented when this complaint was posted, and did subsequent investigation establish a scoring bug, a metric change, or another cause of the discrepancy?"
+    }
+  ],
+  "exclusion_summary": "General task descriptions, submission formatting, eligibility, prizes, and promotional material contain no additional human requests about evaluation specifications. The reply acknowledges investigation but does not resolve which metric applied."
+}

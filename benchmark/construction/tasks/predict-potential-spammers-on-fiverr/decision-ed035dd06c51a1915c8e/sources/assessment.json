@@ -1,0 +1,155 @@
+{
+  "schema_version": "2.3",
+  "competition_id": "predict-potential-spammers-on-fiverr",
+  "group_id": "decision-ed035dd06c51a1915c8e",
+  "assessment": {
+    "group_id": "decision-ed035dd06c51a1915c8e",
+    "evaluation_decision": "Accuracy versus class-macro F1 for scoring the same binary predictions, inspired by the initial leaderboard complaints and reported rescoring.",
+    "human_question": {
+      "status": "observed",
+      "summary": "Participants asked whether the leaderboard actually used F1 or accuracy. One explicitly requested changing the apparent accuracy metric to F1; the group therefore includes implementation clarification and a possible bug-correction request, not just an omitted specification.",
+      "evidence": [
+        {
+          "source_id": "predict-potential-spammers-on-fiverr:thread:340844:opening",
+          "quote": "<p>I am not sure, if the evaluation metric in leaderboard is F1-score or accuracy? My cv F1 is much lower than LB. I think the LB is showing accuracy. Can you please confirm</p>"
+        },
+        {
+          "source_id": "predict-potential-spammers-on-fiverr:thread:341011:1880343",
+          "quote": "However that makes it worse for the leaderboard. Why? Because the leaderboard score seems to be based on accuracy which is a bad metric when targets are so badly imbalanced. Please let me know your thoughts."
+        },
+        {
+          "source_id": "predict-potential-spammers-on-fiverr:thread:341090:opening",
+          "quote": "The only answer is that the Leaderboard metric is accuracy and not F1-score. Accuracy is a bad metric for this competition considering the imbalance in the target. Please change metric to F1-score asap."
+        }
+      ]
+    },
+    "pre_clarification_point": "2022-07-31T07:45:10.507Z: opening of thread 340844, before the first recovered F1-intention reply at 2022-07-31T14:10:52.773Z.",
+    "evidence": [
+      {
+        "source_id": "predict-potential-spammers-on-fiverr:thread:340844:1878632",
+        "quote": "<p>Hey! Thanks for the heads up. It should be by the F1-score - I'll look into it and confirm/update. </p>",
+        "supports": "The first recovered reply states an intended F1 metric but leaves implementation under investigation."
+      },
+      {
+        "source_id": "predict-potential-spammers-on-fiverr:thread:341191:opening",
+        "quote": "Our intention is that the LB will be based on the F1 score, and on the back end of the competition we have it set as the F1 score. However, it seems to still be scoring by accuracy.",
+        "supports": "The August 1 announcement reports an intended/configured-versus-apparent-implemented mismatch, supporting a possible scoring bug rather than two equally permitted specifications."
+      },
+      {
+        "source_id": "predict-potential-spammers-on-fiverr:thread:341191:1885042",
+        "quote": "The LB was rescored by the F1 score evaluation metric.",
+        "supports": "A dated August 4 reply reports rescoring, although the exact deployment time and scope are not established."
+      },
+      {
+        "source_id": "predict-potential-spammers-on-fiverr:thread:341191:1885411",
+        "quote": "It was rescored with the Macro F1 Score.",
+        "supports": "An August 5 reply identifies the reported rescoring metric as macro F1."
+      },
+      {
+        "source_id": "predict-potential-spammers-on-fiverr:page:2:Evaluation",
+        "quote": "Submissions are evaluated using the macro F1 score.",
+        "supports": "The current evaluation snapshot specifies macro F1, but does not establish July 2022 wording."
+      },
+      {
+        "source_id": "predict-potential-spammers-on-fiverr:page:2:Evaluation",
+        "quote": "In \"macro\" F1 a separate F1 score is calculated for each open_channels value and then averaged.",
+        "supports": "The current page contains an aggregation reference inconsistent with the supplied binary-label task description; class-macro averaging must not be treated as unambiguously recovered implementation."
+      },
+      {
+        "source_id": "predict-potential-spammers-on-fiverr:page:0:data-description",
+        "quote": "A \"1\" indicates the user became a spammer, a \"0\" indicates the user did not become a spammer.",
+        "supports": "The recovered task uses binary reference labels."
+      }
+    ],
+    "history": {
+      "verification": "partial",
+      "before": "The initial July 31 question and its alternatives are recovered. Contemporary evaluation-page wording, evaluator configuration, and public code are not recovered. The current macro-F1 page cannot enter E_before as verified contemporary documentation. The July 31 F1-intention reply precedes the August 1 complaints, so those later complaints should not be treated as independent unanswered metric omissions.",
+      "reply": "Aidan D states on July 31 that scoring should use F1, reports on August 1 that F1 is configured but accuracy appears to be used, reports rescoring on August 4, and identifies macro F1 on August 5. All supplied author_role fields are unknown. First-person claims about competition settings indicate claimed involvement but do not independently verify organizer authority. The records support a reported correction chronology, not a verified implementation history; retrieved post text may also have been edited.",
+      "classification": [
+        "bug",
+        "uncertain_history"
+      ]
+    },
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": {
+      "verdict": "insufficient_evidence",
+      "reason": "Accuracy and F1 are explicitly discussed, but participant discrepancies do not establish two specifications compatible with contemporary task instructions. The cross-thread announcement instead reports a possible implementation mismatch with intended F1. Historical documentation and authority remain incomplete. The following alternatives are defensible for a labeled researcher intervention, not established members of historical Theta(E_before). Reported rescoring is not presented as clarification of an old parameter.",
+      "interpretations": [
+        {
+          "id": "A",
+          "rule": "Proposed researcher specification: score all fixed evaluation rows using the unweighted mean of binary class F1 scores for classes 0 and 1. For each class c, F1_c = 2 TP_c / (2 TP_c + FP_c + FN_c), with a zero denominator assigned score 0. Higher is better.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "predict-potential-spammers-on-fiverr:page:0:data-description",
+            "predict-potential-spammers-on-fiverr:page:2:Evaluation",
+            "predict-potential-spammers-on-fiverr:thread:341191:1885411"
+          ],
+          "why_compatible": "Compatible with the proposed reconstructed package: macro F1 is explicitly named, and the task has two classes. Averaging over those classes and handling zero denominators are researcher-selected conventions, not verified historical implementation details. The stray open_channels wording is not adopted."
+        },
+        {
+          "id": "B",
+          "rule": "Proposed researcher specification: score the identical fixed evaluation rows by unweighted accuracy, the number of predictions equal to their binary reference labels divided by the number of rows. Higher is better.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "predict-potential-spammers-on-fiverr:thread:340844:opening",
+            "predict-potential-spammers-on-fiverr:thread:341011:1880343",
+            "predict-potential-spammers-on-fiverr:thread:341191:opening"
+          ],
+          "why_compatible": "Compatible with the proposed metric-unspecified package and grounded in the explicitly suspected accuracy implementation. It is not asserted to be permitted by the historical instructions or confirmed as the original evaluator."
+        }
+      ]
+    },
+    "reconstruction": {
+      "status": "ready_to_prepare",
+      "route": "researcher_intervention",
+      "researcher_choices": [
+        "Construct a labeled metric-omission intervention rather than a historical replay. Remove metric-specific material from the recovered current evaluation page in the ambiguous package; this deliberately removes a known current answer.",
+        "Use A, class-macro F1, as the default proposed resolved rule. A is not an authoritative historical answer.",
+        "Instantiate macro F1 as an unweighted average over the fixed class set {0,1}, not over open_channels values; assign zero-denominator class F1 a value of 0.",
+        "Restrict both packages to submissions containing exactly one integer prediction in {0,1} for every required user_id. This avoids introducing an unrelated probability-threshold or parsing comparison.",
+        "Fix the evaluation-row set, reference annotations, row weights, user_id matching, and candidate outputs across both scoring implementations. Evaluate all rows in the selected evaluation set, with no resampling.",
+        "Preserve public task data, unrelated task information, and submission format identically across packages. Do not provide participant questions, correction discussions, or this assessment to the benchmark agent."
+      ],
+      "ambiguous_package": "Prepare a clearly labeled researcher-intervention version of the recovered spammer-prediction task. Supply the user-level task description, binary label meanings, identical public files and evaluation inputs, and the user_id,prediction submission format. State the shared integer-binary validity and row-matching conventions. Omit only metric-identifying content, including the macro-F1 sentence, F1 formulas, and open_channels aggregation sentence. Do not include the participant complaints or reported rescoring. This package intentionally lacks a metric and is not claimed to reproduce July 31 documentation.",
+      "resolved_addition": "Proposed researcher specification A: score all fixed evaluation rows using the unweighted mean of binary class F1 scores for classes 0 and 1. For each class c, F1_c = 2 TP_c / (2 TP_c + FP_c + FN_c), with a zero denominator assigned score 0. Higher is better. This selects a source-inspired convention and does not certify Kaggle's historical evaluator.",
+      "matched_comparison_blockers": [],
+      "missing_sources": [
+        "Contemporaneous evaluation-page versions for July 31 and August 1, 2022, needed for historical verification but not for the labeled intervention.",
+        "Evaluator configuration and scoring-change records establishing the original metric, correction deployment time, and rescoring scope.",
+        "Independent source evidence verifying Aidan D's competition authority.",
+        "Actual task data and saved candidate predictions for empirical validation; linked notebooks and public files were not inspected."
+      ]
+    },
+    "consequence": {
+      "status": "illustrative_witness_only",
+      "mechanism": "On imbalanced labels, an output that recovers minority positives while adding false positives can beat a majority-only output under class-macro F1 but lose under accuracy. The undersampling complaint describes this kind of trade-off, but compares local and leaderboard scores rather than rescoring identical outputs on identical labels.",
+      "evidence_or_witness": "Reproducible researcher toy, not a Kaggle-data measurement: use 100 fixed inputs with Y_i=0 for i=1,...,97 and Y_i=1 for i=98,99,100. P predicts 0 everywhere. Q predicts 1 for i=1,...,7 and i=98,99,100, and 0 elsewhere. Both are valid integer-binary outputs. P has TN=97, FP=0, FN=3, TP=0; Q has TN=90, FP=7, FN=0, TP=3. Under A, S_A(P)=0.5*(194/197+0)=97/197, approximately 0.492386; S_A(Q)=0.5*(180/187+6/13), approximately 0.712053. The P-minus-Q margin is approximately -0.219667. Under B, S_B(P)=0.97 and S_B(Q)=0.90, so the P-minus-Q margin is +0.07. This is a strict reversal with fixed annotations and outputs.",
+      "empirical_check": "On one frozen labeled subset of actual task data, save a majority-only output and at least one model output with improved minority recall, such as a class-weighted model. Confirm the subset contains both classes and quantify the observed imbalance rather than assuming the reported 97:3 ratio. Score each identical output using A and B, report confusion matrices and signed pairwise ranking margins, and inspect whether false-positive/minority-recall trade-offs produce a reversal. A small pool without a reversal would not establish order equivalence. Historical public-leaderboard attribution separately requires the original evaluation mask and saved submissions."
+    },
+    "prioritization": {
+      "fixed_annotations": true,
+      "policy_change_only": false,
+      "alternatives_supported": true,
+      "operationalizable": true,
+      "isolatable": true,
+      "reason": "F1/macro F1 and accuracy are independently named in the recovered discussions and documentation. Both can score the same binary outputs with labels and row coverage fixed, and the toy establishes a concrete reversal mechanism. Class averaging, zero-denominator handling, integer predictions, and row matching are explicitly frozen as researcher choices. This is preparation-ready as a labeled intervention, not confirmed historical ambiguity or demonstrated task impact. The group is not policy-change-only because the July 31 question asks which existing metric is used, although the August 1 complaint also requests a change."
+    },
+    "rq1_recommendation": "include_after_human_review",
+    "next_action": "Prepare the explicitly labeled metric-omission intervention and validate both scorers on the toy witness; then run a fixed-output comparison on actual labeled task data. Keep historical bug/correction verification separate and do not count this group as confirmed historical ambiguity."
+  },
+  "upstream_corrections": [
+    "Related-thread contents are now recovered, not merely metadata suggestions. Thread 341191 materially changes the assessment by reporting an intended/configured F1 metric, apparent accuracy scoring, and subsequent rescoring.",
+    "The request for full dated replies in threads 340844 and 341191 is partly satisfied: dates and current reply bodies are supplied. Author authority, edit history, evaluator records, and exact deployment timing remain missing.",
+    "The reported chronology can be narrowed: an August 4, 2022, 20:11:04.113Z reply announces rescoring, and August 5 replies name macro F1. These are report dates, not verified correction boundaries.",
+    "The current evaluation page does not establish what participants could read on July 31 or August 1. Its macro-F1 statement must not silently enter E_before.",
+    "The supplied page's open_channels aggregation sentence is inconsistent with the binary user-label task context. Earlier summaries that treated the page as an unqualified specification of binary class-macro F1 omitted this problem.",
+    "The statement that a large CV-versus-leaderboard gap can only mean accuracy is a participant inference, not proof. Different test composition, averaging, or validation design could also cause score differences.",
+    "Group the repeated F1-versus-accuracy requests once, but retain the bug/correction framing and distinguish the explicit change request from the existing-metric clarification."
+  ]
+}

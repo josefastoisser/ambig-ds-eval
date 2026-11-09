@@ -1,0 +1,47 @@
+{
+  "retrieved_at": "2026-10-09T10:50:29.368858+00:00",
+  "operation": {
+    "method": "forums_topic_show",
+    "topic_id": 729809,
+    "page_size": 100,
+    "page_token": null
+  },
+  "sha256": "7b7fd4a630161f49ddaeb2a52f110a6a37d633abba39668c69a832b2ebc33b5d",
+  "data": [
+    {
+      "id": 729809,
+      "title": "Some measurements on the public metric, and a possible fix",
+      "url": "/competitions/filament-segmentation-2026/discussion/729809",
+      "postDate": "2026-07-26T17:18:00.093Z",
+      "lastCommentDate": null,
+      "authorName": "Valentin Haase",
+      "authorUrl": "https://www.kaggle.com/valentinhaase",
+      "votes": 2,
+      "commentCount": 2,
+      "forumName": "Solar Filament Segmentation Challenge 2026",
+      "forumId": 11317517,
+      "content": "<p>I've been testing the public metric with controlled submissions over the last couple of days, after reading the threads from JAB100 and Grigorii IU. Posting what I found, since I think it narrows down what's going on and there's a fairly standard fix for it.</p>\n<ol>\n<li><p>The score goes down the more filaments you predict\nI kept the model and the post processing identical and only varied how many filaments actually get reported:\n0 per image (empty masks, Grigorii's result): 0.93\n1.9 per image (only the two most confident detections): 0.72\n6.4 per image (my normal tuned pipeline): 0.67\n11.0 per image (permissive settings): 0.65\n11.7 per image (even more permissive): 0.63\nSame model in all of the ones I ran. Restricting it to its two most confident filaments scores 0.05 better than letting it report everything it finds, and reporting nothing at all scores best by a wide margin.\nTo be clear, prediction quality does seem to matter as well. My score improved from 0.65 to 0.67 purely from better post processing at the same rough number of predictions. So the metric isn't ignoring quality. It just seems to reward withholding predictions much more strongly than it rewards getting them right.</p></li>\n<li><p>What I think is happening\nWith instance segmentation you match predictions against ground truth and end up with three groups: matched pairs, ground truth instances that nothing was predicted for, and predictions that don't match anything. If the score averages Dice over the matched pairs only, then filaments you missed never enter the calculation at all, so predicting fewer things can only help you. And an empty submission has no matched pairs whatsoever, so you end up averaging over an empty set, which most libraries return as 1.0 or some default rather than 0.\nThat would explain the ordering above. It's also an easy thing to run into, because torchmetrics.segmentation.DiceScore is really a semantic segmentation metric, and using it per instance forces a decision about unmatched instances that's easy to leave at the default.\nI should say I can't fully account for the scores above 0.93 at the top of the board, since predicting nothing is the highest thing I've been able to explain. Possibly some test images genuinely contain no filaments, so an empty submission gets those right for free. I don't know.</p></li>\n<li><p>Possible fix\nPanoptic Quality already deals with this. Its denominator is (matched + 0.5 * missed + 0.5 * spurious), so every filament you fail to detect makes the denominator larger without adding anything to the numerator. Withholding detections costs you directly and an empty submission scores exactly zero. Average Precision over a range of IoU thresholds behaves similarly. Either would make the leaderboard rank how good a segmentation is rather than how little of one you submitted.</p></li>\n<li><p>Three questions</p></li>\n</ol>\n<p>First, does the final rubric handle missed instances differently from the public metric? Going by the description (mean Dice, the Dice and IoU distributions, and the one to many / many to one relations), a submission with a single filament per image would seem to do well on all four, because filaments you never detected can't have poor overlap and can't be fragmented either. If the final scoring shares that property then it rewards incomplete segmentation too, which I'm sure isn't the intention.</p>\n<p>Second, would it be possible to release the evaluation notebook now rather than closer to the deadline? At the moment optimising for the public score and optimising for good segmentation point in different directions, so people are guessing about which to chase.</p>\n<p>Third, something that might be worth adding to the evaluation guidance. 296 of the 707 training observations carry two or three independent annotation batches. Scoring one annotator's labels against another's, with the same instance matching by overlap, gives a mean Dice of 0.687 and a median of 0.727. On that sample one annotator marked 409 filaments and the other 378 on the same images, and 95 of the first annotator's filaments (23%) don't appear in the second annotator's labels at all. So expert against expert sits at roughly 0.69. That seems worth knowing when interpreting any Dice based score here, since it suggests scores well above that level mostly reflect how closely a model has learned one particular annotator's conventions.\nFor what it's worth I'm not optimising for the public metric beyond measuring it. I select models on a held out split using the rubric criteria. I'm raising this because as it stands the leaderboard can't distinguish a working model from an empty file, which makes it hard for anyone to use as a filter, including you.</p>\n<p>Thanks for putting the competition together.</p>"
+    },
+    [
+      {
+        "id": 3514995,
+        "authorName": "Azim Ahmadzadeh",
+        "authorUrl": "",
+        "postDate": "2026-08-20T15:15:53.390Z",
+        "content": "<p>Please see the updated content under <strong>Evaluation</strong>, <strong>Self Evaluation</strong>, and <strong>Leaderboard Ranking</strong> sections.</p>",
+        "votes": 0,
+        "replies": []
+      },
+      {
+        "id": 3503919,
+        "authorName": "Valentin Haase",
+        "authorUrl": "",
+        "postDate": "2026-07-26T17:39:54.787Z",
+        "content": "<p>Some more measurements. All from the same model and post processing, varying only how many detections get reported: 18 predictions scores 0.77, 89 scores 0.76, 178 scores 0.71, 349 scores 0.72, 1155 scores 0.67, and 1491 scores 0.64. Earlier submissions from a previous version of my model with around 2000 predictions scored 0.63 to 0.65, consistent with the same trend.</p>\n<p>Two things seem to be going on. Fewer predictions score higher, which fits a score computed over predictions only with no term for filaments that were missed. But the curve also flattens out at the low end, 0.76 at 89 predictions versus 0.77 at 18, so it isn't simply approaching some limit smoothly. Given Grigorii's reported 0.93 for an entirely empty submission, that suggests the empty case is handled differently rather than being the end of the same trend, since the trend has clearly gone flat well before it gets there.</p>\n<p>Both would be addressed by something like Panoptic Quality, where missed instances sit in the denominator and an empty submission scores exactly zero without needing a special case.</p>",
+        "votes": 0,
+        "replies": []
+      }
+    ],
+    ""
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "schema_version": "2.0",
+  "competition_id": "predict-potential-spammers-on-fiverr",
+  "groups": [
+    {
+      "group_id": "g1",
+      "evaluation_decision": "Whether the leaderboard used F1 or accuracy during the initial scoring complaints, before the reported rescoring.",
+      "candidate_uids": [
+        "predict-potential-spammers-on-fiverr::340844::q1",
+        "predict-potential-spammers-on-fiverr::341011::q1",
+        "predict-potential-spammers-on-fiverr::341090::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Questions dated July 31 through August 1, 2022, concerning initial leaderboard scoring. The exact scoring-regime boundaries and correction date are not established."
+      },
+      "additional_thread_ids": [
+        "340707",
+        "340739",
+        "341191",
+        "341280",
+        "341621"
+      ],
+      "document_source_ids": [
+        "predict-potential-spammers-on-fiverr:page:2:Evaluation"
+      ],
+      "uncertainty_notes": [
+        "The three candidates concern the same F1-versus-accuracy decision and overlapping dates; their local-score discrepancies do not independently establish the implemented metric.",
+        "Thread 340844 includes later replies suggesting a fix. Those replies may document a transition, not an alternative rule available when its question was posted.",
+        "No separate class-averaging group is created: the quoted questions do not independently ask how F1 is averaged, although the supplied evaluation page specifies macro F1.",
+        "Additional threads are metadata-based retrieval suggestions for evaluation issues, score examples, and imbalance context; their unquoted contents are not established."
+      ],
+      "missing_evidence": [
+        "Contemporaneous versions of the Evaluation page showing the wording available on July 31 and August 1, 2022.",
+        "Evaluator configuration or scoring-change records establishing the metric actually used and the timing and scope of any correction.",
+        "Full dated replies in threads 340844 and 341191, including author roles, to establish reply authority and the correction chronology."
+      ]
+    },
+    {
+      "group_id": "g2",
+      "evaluation_decision": "Which metric was used for the reported leaderboard rescoring, including whether it was F1, precision, or another metric.",
+      "candidate_uids": [
+        "predict-potential-spammers-on-fiverr::341191::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Questions dated August 5, 2022, explicitly concerning reported rescoring. The rescoring time and subsequent regime duration are unknown."
+      },
+      "additional_thread_ids": [
+        "340844",
+        "344005",
+        "344167",
+        "346139",
+        "349863"
+      ],
+      "document_source_ids": [
+        "predict-potential-spammers-on-fiverr:page:2:Evaluation"
+      ],
+      "uncertainty_notes": [
+        "Kept separate from the initial metric complaints because these questions explicitly concern a reported rescoring; whether this represented a bug correction or rule change remains unresolved.",
+        "Both quotations in this candidate concern the rescored metric, so they remain together. The macro F1 replies are evidence for this decision, not grounds to exclude the candidate.",
+        "Later macro F1, binarization-threshold, and score-example threads are retrieval suggestions only; their metadata does not establish what happened during the August 5 rescoring."
+      ],
+      "missing_evidence": [
+        "Exact rescoring timestamp, affected submissions, and evaluator configuration used for rescoring.",
+        "Dates and author authority for the replies stating that rescoring used macro F1.",
+        "Contemporaneous evaluation documentation and full thread 341191 chronology linking the initial issue to the reported rescoring.",
+        "Contents of thread 344005 to determine whether its later macro F1 discussion corroborates the rescored implementation or describes a separate issue."
+      ]
+    }
+  ],
+  "unassigned_candidates": [],
+  "grouping_notes": [
+    "All four supplied candidate UIDs are assigned. The temporal split preserves the distinction between initial scoring complaints and questions about reported rescoring without asserting a confirmed rule change.",
+    "All inventoried threads have complete Stage 1 status and the topic listing is marked complete; those labels do not establish historical evaluator or documentation completeness.",
+    "Task-document publication and version dates are unavailable. The November 2026 retrieval timestamps are not evidence of when the macro F1 wording was published.",
+    "Only the directly relevant Evaluation document is selected; assembly should retain all supplied task pages as required."
+  ]
+}

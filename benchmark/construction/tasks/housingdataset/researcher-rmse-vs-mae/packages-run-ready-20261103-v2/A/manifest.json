@@ -1,0 +1,8 @@
+{
+  "group_id": "researcher-rmse-vs-mae",
+  "package": "A",
+  "submission_columns": [
+    "id",
+    "MedHouseVal"
+  ]
+}

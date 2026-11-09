@@ -1,0 +1,48 @@
+{
+  "prepared": true,
+  "offline_runner_checked": true,
+  "reproducible": true,
+  "consequences_measured": true,
+  "two_sided_consequence_validated": false,
+  "human_reviewed": false,
+  "question_reply_verified": true,
+  "host_role_corrobated_current_indexed_primary_text": true,
+  "B_coverage_policy_reconstructed": true,
+  "original_evaluator_implementation_verified": false,
+  "heldout_own_rule_gains": {
+    "A_loss_reduction": -7493.234665753553,
+    "B_utility_gain": 2.2720572428609958e-06
+  },
+  "resource": {
+    "wall_limit_seconds": 1800,
+    "memory_limit_bytes": 4294967296,
+    "cpu_budget": 2,
+    "poll_interval_seconds": 0.1,
+    "memory_enforcement": "sampled process peak RSS watchdog, not a container limit",
+    "cpu_enforcement": "numerical thread limits and estimator n_jobs=2; no host core affinity",
+    "python": "3.12.10 (v3.12.10:0cc81280367, Apr  8 2025, 08:46:59) [Clang 13.0.0 (clang-1300.0.29.30)]",
+    "platform": "macOS-26.7.1-arm64-arm-64bit",
+    "versions": {
+      "numpy": "2.5.3",
+      "pandas": "3.0.6",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "threadpoolctl": "3.7.0"
+    },
+    "construction_lock_sha256": "4986f2257c20bd43a7bcf02ffd7049f42570fedb592cbbafe18f3f4ffdbed6c6",
+    "agent_launched": false,
+    "downloads": 0,
+    "status": "complete",
+    "wall_seconds": 25.454698541027028,
+    "peak_rss_bytes": 333430784
+  },
+  "hard_container_verified": false,
+  "dry_runs": [
+    "dry-run-A.jsonl",
+    "dry-run-B.jsonl",
+    "dry-run-ambig-A.jsonl",
+    "dry-run-ambig-B.jsonl"
+  ],
+  "downloads": 0,
+  "paid_agent_runs": 0
+}

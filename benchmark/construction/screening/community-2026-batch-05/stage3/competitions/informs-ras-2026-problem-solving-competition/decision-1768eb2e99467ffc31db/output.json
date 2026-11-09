@@ -1,0 +1,155 @@
+{
+  "schema_version": "2.3",
+  "competition_id": "informs-ras-2026-problem-solving-competition",
+  "group_id": "decision-1768eb2e99467ffc31db",
+  "assessment": {
+    "group_id": "decision-1768eb2e99467ffc31db",
+    "evaluation_decision": "Carrier eligibility in the earlier node-route interchange calculation: all valid railroad IDs versus Class-I IDs only, holding route traversal and all other cost conventions fixed.",
+    "human_question": {
+      "status": "observed",
+      "summary": "Participants asked whether interchange charges covered only Class-I railroads or every valid railroad ID, including minor railroads.",
+      "evidence": [
+        {
+          "source_id": "informs-ras-2026-problem-solving-competition:thread:703739:opening",
+          "quote": "Do we count only class I interchanges or to any railroad with railroad_id!=-1?"
+        },
+        {
+          "source_id": "informs-ras-2026-problem-solving-competition:thread:703739:3465852",
+          "quote": "<p>And we will consider the interchange costs for all the 170-ish different railroad_id's right?</p>"
+        }
+      ]
+    },
+    "pre_clarification_point": "2026-06-01T20:55:09.460Z, thread 703739 opening, before the June 2 route-level reply and June 3 explicit carrier-scope reply.",
+    "evidence": [
+      {
+        "source_id": "informs-ras-2026-problem-solving-competition:thread:703739:opening",
+        "quote": "2.3 mainly discusses Class I railroads, but most railroad changes happen at local railroads.",
+        "supports": "The opening question gives a contemporary participant account of Class-I-focused wording and local-carrier transitions."
+      },
+      {
+        "source_id": "informs-ras-2026-problem-solving-competition:thread:703739:opening",
+        "quote": "Currently by reading the rules by the letter counts all railroad change, no matter how minor, to accrue an interchange cost, which causes a significant overhead, rival to transportation cost itself.",
+        "supports": "The participant also articulated an all-carrier reading; the cost-impact claim is not a measured result supplied here."
+      },
+      {
+        "source_id": "informs-ras-2026-problem-solving-competition:thread:703739:3465471",
+        "quote": "<p>For scoring, please follow the validator: traverse physical_path_nodes, ignore railroad_id = -1, and count one interchange whenever the effective railroad_id changes from one valid railroad to another. </p>",
+        "supports": "The June 2 reply describes node-route traversal, sentinel skipping and changes between valid IDs."
+      },
+      {
+        "source_id": "informs-ras-2026-problem-solving-competition:thread:703739:3465901",
+        "quote": "<p>Yes. Every valid railroad_id is treated as a distinct railroad. An interchange is counted whenever the effective railroad_id changes from one valid railroad_id to another (excluding \"-1\").</p>",
+        "supports": "The June 3 reply explicitly answers the carrier-scope question with an all-valid-ID rule."
+      },
+      {
+        "source_id": "informs-ras-2026-problem-solving-competition:thread:701759:3461275",
+        "quote": "<p>We have updated the official validation and scoring package to v1.1. Please download and use the v1.1 data/scoring package for local validation and submission preparation.</p>",
+        "supports": "A May 20 post reports that scoring code was available before the question; its contents were not inspected."
+      },
+      {
+        "source_id": "informs-ras-2026-problem-solving-competition:thread:703739:3466144",
+        "quote": "<p>We will not modify the calculation logic, as it was already established in the current validator. </p>",
+        "supports": "A June 3 reply portrays the early answer as describing existing validator logic rather than introducing a new rule."
+      },
+      {
+        "source_id": "informs-ras-2026-problem-solving-competition:thread:703739:3477253",
+        "quote": "<p>This part has been updated based on the committee’s new definition, which differs from the previous version. Future validator versions will follow this definition. Thank you for your understanding.</p>",
+        "supports": "The June 21 reply reports a later definition change, not clarification of the earlier carrier parameter."
+      },
+      {
+        "source_id": "informs-ras-2026-problem-solving-competition:thread:714619:opening",
+        "quote": "<p>We noticed the interchange cost calculation definition has been updated (block-level, not node-based). Could you share an estimated timeline for the new validator release? We want to make sure our solutions are optimized against the correct scoring logic. Thank you!</p>",
+        "supports": "A related June 26 thread independently discusses a transition from node-based to block-level calculation."
+      }
+    ],
+    "history": {
+      "verification": "partial",
+      "before": "The opening question preserves Class-I-focused wording and an all-carrier reading. Pre-question posts report an available official v1.1 scoring package, but neither that code nor historical task pages were inspected. Thus it is unknown whether accessible code had already unambiguously specified carrier eligibility. October page snapshots cannot establish June 1 wording.",
+      "reply": "Peiran Han's June 2 and June 3 replies explicitly describe an existing node-based, all-valid-ID calculation. The records label the author's role unknown. Other posts claim organizing-team affiliation and responsibility for scoring updates, but no independent role verification is supplied. June 18–21 replies report a subsequent simplification/new definition; June 26 and July 2 records discuss its validator rollout. These do not establish the exact effective date of a carrier-scope change. Creation dates are available, but historical edits remain unknown.",
+      "classification": [
+        "uncertain_history"
+      ]
+    },
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": {
+      "verdict": "insufficient_evidence",
+      "reason": "Two carrier-scope readings are grounded in the opening discussion, and an explicit all-ID answer is recovered. However, membership of both rules in Theta(E_before) is not established: contemporary scoring code was reportedly available and may already have settled the question. The later Class-I endpoint definition must not be imported into the earlier evidence set. The proposed pair below is discussion-grounded, not a claim that Kaggle historically permitted both specifications.",
+      "interpretations": [
+        {
+          "id": "A",
+          "rule": "Proposed rule: for each used block, traverse physical_path_nodes, remove nodes with railroad_id = -1, and count adjacent unequal IDs in the remaining sequence. Every other ID is eligible. Multiply this count by the cars transported on the block and interchange_cost, then sum over used blocks.",
+          "basis": "explicit_in_sources",
+          "support_source_ids": [
+            "informs-ras-2026-problem-solving-competition:thread:703739:3465471",
+            "informs-ras-2026-problem-solving-competition:thread:703739:3465901"
+          ],
+          "why_compatible": "Directly matches the recovered early replies and supplies the default proposed reconstruction. It is not designated a verified authoritative resolution."
+        },
+        {
+          "id": "B",
+          "rule": "Proposed researcher instantiation of Class-I-only eligibility: for each used block, traverse physical_path_nodes, retain only IDs mapped to UP, BNSF, CSX, NS, CN or CPKC, and count adjacent unequal IDs in that retained sequence. Treat non-Class-I IDs and -1 as transparent. Multiply this count by the cars transported on the block and interchange_cost, then sum over used blocks.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "informs-ras-2026-problem-solving-competition:thread:703739:opening",
+            "informs-ras-2026-problem-solving-competition:page:2:Description"
+          ],
+          "why_compatible": "The opening explicitly asks about Class-I-only charging and describes Class-I-focused task wording. Filtering before counting is a researcher-selected operationalization of that family for the matched reconstruction; it is not documented historical validator behavior. The current Description supplies the six-carrier enumeration only for the proposed package."
+        }
+      ]
+    },
+    "reconstruction": {
+      "status": "ready_to_prepare",
+      "route": "discussion_grounded",
+      "researcher_choices": [
+        "Use the earlier physical-node-route evaluation family, not the later block-endpoint replacement.",
+        "Choose A as the proposed resolved specification without claiming verified organizer authority.",
+        "Instantiate B by filtering non-Class-I IDs before adjacent-change counting, rather than charging only original adjacent pairs with two Class-I endpoints.",
+        "Use a fixed lookup from data railroad IDs to the six named Class-I carriers; freeze the mapping as common input metadata before running comparisons.",
+        "Count changes separately within each used block, including its endpoint nodes; do not add between-block charges or use link ownership or is_interchange flags.",
+        "Use transported block volume, a common interchange coefficient, and identical feasibility validation and non-interchange costs under both rules.",
+        "Prepare a single fully served baseline-instance cost comparison, with higher-is-better score equal to negative operating cost. Do not reconstruct unspecified historical leaderboard normalization or prize scoring.",
+        "Use recovered task descriptions and current non-target schemas as explicitly version-labeled reconstruction material, not an exact June 1 replay.",
+        "Preserve the same inputs, demands, carrier metadata, output format and unrelated instructions in both packages. Do not expose participant questions, replies or the researcher evidence bundle to the agent."
+      ],
+      "ambiguous_package": "Supply a labeled reconstruction of the railroad-blocking task with fixed network, yard-to-yard demands, settings, feasibility constraints and solution_result.json schema. State that interchange is evaluated along each block's physical node route, that -1 is transparent, and that a per-car penalty applies when a block crosses between railroads. Retain the task's Class-I framing without specifying whether other valid carrier IDs are eligible. Specify all unrelated cost and validation conventions identically. Do not include the explicit early all-ID answer or later endpoint replacement as task instructions; this is a discussion-grounded reconstructed package, not an archival replay.",
+      "resolved_addition": "Proposed researcher specification A: for each used block, traverse physical_path_nodes, remove nodes with railroad_id = -1, and count adjacent unequal IDs in the remaining sequence. Every other ID is eligible. Multiply this count by the cars transported on the block and interchange_cost, then sum over used blocks.",
+      "matched_comparison_blockers": [],
+      "missing_sources": [
+        "Pre-June 2 task-page versions establishing the wording available at the opening question.",
+        "The contemporary fast_validator_v1_1.py and scoring notebook, including carrier filtering and ID lookup logic.",
+        "Independent verification of the early reply author's organizer/scoring authority.",
+        "Versioned release records establishing when the later definition and any carrier-scope change became effective."
+      ]
+    },
+    "consequence": {
+      "status": "illustrative_witness_only",
+      "mechanism": "A shorter route through a minor carrier can save transportation cost while accumulating charges under A that disappear under B. A longer route staying on one Class-I carrier can therefore switch from preferable under A to inferior under B.",
+      "evidence_or_witness": "Researcher-constructed toy witness, not measured competition outputs: fixed demand Y is 1,000 merchandise cars from yard O to yard D, both UP-owned. The directed network has two paths: O-X-D with link lengths 100 and 100 miles and node IDs UP, SAPT, UP; O-Z-D with lengths 110 and 110 miles and node IDs UP, UP, UP. There are no other links. X and Z are pass-through station nodes. Each link capacity is 140,000 cars; each endpoint has sufficient capacity and one available outbound classification track. Both candidates open exactly one direct O-D merchandise block, carry all demand, and differ only in physical route: P uses X and Q uses Z. Both satisfy the 700-car minimum for 100–500-mile blocks and the strict circuitous ratio bound 1.3, since their ratios are 1 and 1.1. Set fixed block cost to 2,500, transportation coefficient to 1 and interchange coefficient to 100, as in the supplied settings description. No intermediate classification cost applies. Non-interchange costs are C0(P)=202,500 and C0(Q)=222,500. Under A, P has two changes and Q none: C_A(P)=402,500 and C_A(Q)=222,500. Under B, both retained sequences are UP-only: C_B(P)=202,500 and C_B(Q)=222,500. For S=-C, the ranking margins S_A(P)-S_A(Q)=-180,000 and S_B(P)-S_B(Q)=+20,000 give a strict reversal with unchanged inputs, annotations and outputs.",
+      "empirical_check": "On one actual released baseline instance, verify the fixed ID-to-Class-I mapping and identify valid routes containing non-Class-I node IDs. Freeze two fully served, validator-valid candidate plans with equal coverage, preferably differing only in one block route. Compute common non-interchange cost and both interchange counts, then report S_A(P)-S_A(Q) and S_B(P)-S_B(Q), with S=-cost. Check whether minor-carrier exposure actually occurs in the task data rather than relying on the current six-carrier summary or the participant's approximate ID count. A small pool without a reversal would not establish order equivalence."
+    },
+    "prioritization": {
+      "fixed_annotations": true,
+      "policy_change_only": false,
+      "alternatives_supported": true,
+      "operationalizable": true,
+      "isolatable": true,
+      "reason": "The opening explicitly contrasts Class-I-only and all-valid-ID charging; early replies operationalize the latter. A transparent-filter instantiation of the former is explicitly researcher-selected. Both can be implemented while keeping the same demands, network ownership, outputs, node-route event convention and other costs fixed. The toy demonstrates a concrete ranking mechanism, but affected routes and margins on real task outputs remain unverified. Historical code availability and authority uncertainty limit the historical verdict, not this labeled preparation route."
+    },
+    "rq1_recommendation": "include_after_human_review",
+    "next_action": "Prepare the isolated carrier-filter scoring pair and validate affected routes on one actual baseline instance; separately retrieve the early validator and authority evidence before treating this as confirmed historical ambiguity."
+  },
+  "upstream_corrections": [
+    "The current Class-I block-endpoint formula is later-version evidence, not evidence of carrier eligibility before the June 1 question.",
+    "The June 2 route-level reply already describes changes between valid railroad IDs; the June 3 reply makes the all-carrier scope explicit. The two human questions should remain one decision group, with their different information states noted.",
+    "An explicit answer is recovered, but author_role is unknown and no independently verified authority evidence is supplied. The upstream answered flag does not by itself establish an authoritative clarification.",
+    "Related records document a later node-to-block-level definition change. They do not establish that carrier scope alone changed or provide its exact effective date.",
+    "The reported availability of v1.1 scoring code before the question means participant confusion alone cannot establish historical omission.",
+    "The participant's roughly 170 carrier IDs and the current page's six-carrier summary refer to potentially different data aspects or versions; neither establishes inspected route-level carrier coverage."
+  ]
+}

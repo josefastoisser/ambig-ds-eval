@@ -1,0 +1,28 @@
+{
+  "retrieved_at": "2026-10-20T18:49:08.528856+00:00",
+  "operation": {
+    "method": "forums_topic_show",
+    "topic_id": 487756,
+    "page_size": 100,
+    "page_token": null
+  },
+  "sha256": "6e1035c742e81bdbcbc062a76f01fea64327b5aba64b0c5a28f5f9291027b842",
+  "data": [
+    {
+      "id": 487756,
+      "title": "Challenge paper submission portal is open on CMT",
+      "url": "/competitions/event-based-eye-tracking-ais2024/discussion/487756",
+      "postDate": "2024-03-30T13:52:09.518Z",
+      "lastCommentDate": null,
+      "authorName": "Zuowen Wang",
+      "authorUrl": "https://www.kaggle.com/zuowenwang0000",
+      "votes": 0,
+      "commentCount": 0,
+      "forumName": "Event-based Eye Tracking - AIS2024 CVPR Workshop",
+      "forumId": 4434816,
+      "content": "<p>Dear challengers,<br>\nThe challenge <strong>paper</strong> submission portal is accepting submissions on CMT:  <a href=\"https://cmt3.research.microsoft.com/AIS2024\" target=\"_blank\">https://cmt3.research.microsoft.com/AIS2024</a> </p>\n<p>After registration/login -&gt; click on create new submission -&gt; Late &amp; Challenge papers,<br>\nyou will see Event-based Eye Tracking undner the subject areas. </p>\n<p>Looking forward to seeing your work!</p>\n<p>best,<br>\nThe event-based eye-tracking challenge host team</p>"
+    },
+    [],
+    ""
+  ]
+}

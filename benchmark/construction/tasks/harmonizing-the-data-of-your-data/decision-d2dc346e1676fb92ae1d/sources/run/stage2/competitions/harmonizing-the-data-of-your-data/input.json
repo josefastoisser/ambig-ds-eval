@@ -1,0 +1,772 @@
+{
+  "schema_version": "2.0",
+  "competition_id": "harmonizing-the-data-of-your-data",
+  "candidates": [
+    {
+      "candidate_id": "q1",
+      "evaluation_decision": "Whether true negatives, including 'Not Applicable' predictions, should be excluded from scoring.",
+      "type_tags": [
+        "metric",
+        "coverage"
+      ],
+      "human_question": [
+        {
+          "source_id": "harmonizing-the-data-of-your-data:thread:673248:opening",
+          "quote": "<p>Should the metric exclude True Negatives (similar to Precision/Recall) to better evaluate meaningful predictions?</p>"
+        }
+      ],
+      "why_in_scope": "The question explicitly concerns which outcomes contribute to the evaluation metric, prompted by an all-'Not Applicable' submission scoring 0.68438.",
+      "alternatives_explicitly_mentioned": [
+        "Scoring influenced by true negatives",
+        "Exclude true negatives, similar to Precision/Recall"
+      ],
+      "reply_evidence": [
+        {
+          "source_id": "harmonizing-the-data-of-your-data:thread:673248:3405750",
+          "quote": "We investigated the issue and confirmed that the scoring function was indeed being disproportionately influenced by true negatives (TN). To ensure the evaluation metric better reflects meaningful model performance differences, we will update the scoring function to exclude TNs."
+        }
+      ],
+      "task_evidence": [
+        {
+          "source_id": "harmonizing-the-data-of-your-data:page:2:Evaluation",
+          "quote": "* Columns containing only `\"Not Applicable\"` are excluded from scoring."
+        }
+      ],
+      "context_flags": [
+        "answered",
+        "possible_bug",
+        "possible_rule_change",
+        "unclear_history"
+      ],
+      "stage2_question": "What did the contemporaneous documentation and evaluator specify about true negatives and 'Not Applicable', and was their exclusion a bug fix or a metric change? Verify the reply's authority and when the announced update took effect.",
+      "candidate_uid": "harmonizing-the-data-of-your-data::673248::q1",
+      "competition_id": "harmonizing-the-data-of-your-data",
+      "thread_id": "673248",
+      "question_dates": [
+        {
+          "source_id": "harmonizing-the-data-of-your-data:thread:673248:opening",
+          "created_at": "2026-02-13T11:49:39.423Z"
+        }
+      ]
+    },
+    {
+      "candidate_id": "q1",
+      "evaluation_decision": "Whether PXD identifiers are scored as matching entities when predicted annotation fields are all Not Applicable.",
+      "type_tags": [
+        "coverage",
+        "metric"
+      ],
+      "human_question": [
+        {
+          "source_id": "harmonizing-the-data-of-your-data:thread:673487:3406239",
+          "quote": "<p>I noticed a potential loophole / edge case in the evaluation. today I created a submission where all fields are filled with <code>Not Applicable</code> and it unexpectedly received a perfect score (1.0).</p>"
+        },
+        {
+          "source_id": "harmonizing-the-data-of-your-data:thread:673487:3406239",
+          "quote": "<p>If <code>PXD</code> is still included in the fields being compared, the match may be computed based on the identifier itself, leading to an artificially high (even perfect) score.</p>"
+        }
+      ],
+      "why_in_scope": "An implicit request to examine an evaluation edge case questions which fields contribute to correctness, rather than merely reporting a disappointing score.",
+      "alternatives_explicitly_mentioned": [
+        "Include PXD in the fields compared by the evaluator.",
+        "Remove the identifier key from both solution and submission before evaluation."
+      ],
+      "reply_evidence": [
+        {
+          "source_id": "harmonizing-the-data-of-your-data:thread:673487:3406751",
+          "quote": "I have updated the scoring function to correct the issue."
+        }
+      ],
+      "task_evidence": [
+        {
+          "source_id": "harmonizing-the-data-of-your-data:page:2:Evaluation",
+          "quote": "Your submission is compared to the ground-truth SDRF at the level of **unique annotation values per (PXD, column)** — not row-by-row sample alignment."
+        }
+      ],
+      "context_flags": [
+        "answered",
+        "possible_bug",
+        "unclear_history"
+      ],
+      "stage2_question": "Check the contemporaneous evaluator and documentation to determine whether identifier scoring was an implementation bug rather than an underspecified evaluation decision, and verify what the reported correction changed.",
+      "candidate_uid": "harmonizing-the-data-of-your-data::673487::q1",
+      "competition_id": "harmonizing-the-data-of-your-data",
+      "thread_id": "673487",
+      "question_dates": [
+        {
+          "source_id": "harmonizing-the-data-of-your-data:thread:673487:3406239",
+          "created_at": "2026-02-15T04:29:14.600Z"
+        },
+        {
+          "source_id": "harmonizing-the-data-of-your-data:thread:673487:3406239",
+          "created_at": "2026-02-15T04:29:14.600Z"
+        }
+      ]
+    },
+    {
+      "candidate_id": "q2",
+      "evaluation_decision": "Which evaluation-rule version applies to submissions after repeated score changes and scoring updates.",
+      "type_tags": [
+        "metric",
+        "other"
+      ],
+      "human_question": [
+        {
+          "source_id": "harmonizing-the-data-of-your-data:thread:673487:3407059",
+          "quote": "did the evaluation scheme change again? Yesterday after the evaluation scheme update i  made a submission and got 0.721. Today i re-uploaded it  and it got 0.45. Can you clarify?"
+        },
+        {
+          "source_id": "harmonizing-the-data-of-your-data:thread:673487:3409219",
+          "quote": "<p>evaluation again changed? how can i know the real score if metrics keep changing?</p>"
+        }
+      ],
+      "why_in_scope": "These explicitly ask whether the scoring scheme changed and which score reflects the applicable evaluator; they are not generic leaderboard dissatisfaction.",
+      "alternatives_explicitly_mentioned": [
+        "The evaluation scheme changed again.",
+        "The intended F1 evaluation remained unchanged, but a calculation bug was eliminated."
+      ],
+      "reply_evidence": [
+        {
+          "source_id": "harmonizing-the-data-of-your-data:thread:673487:3409379",
+          "quote": "<p>In effect, because only the intersection of columns in both the submission and the solution was used, it was possible to get very high to even perfect scores by only predicting entities that you were very confident on. Thus, this would mostly measure precision and not recall.</p>"
+        },
+        {
+          "source_id": "harmonizing-the-data-of-your-data:thread:673487:3409379",
+          "quote": "There has been no change in the motivation for this evaluation, what has changed is that a bug during its calculation was eliminated."
+        }
+      ],
+      "task_evidence": [
+        {
+          "source_id": "harmonizing-the-data-of-your-data:page:2:Evaluation",
+          "quote": "An F1 score is computed for each (PXD, column) pair.\nThe final leaderboard score is the **mean F1 across all evaluated pairs**."
+        }
+      ],
+      "context_flags": [
+        "answered",
+        "possible_bug",
+        "possible_rule_change",
+        "unclear_history"
+      ],
+      "stage2_question": "Recover dated evaluator versions, rescoring records, and the referenced announcement to distinguish specification changes from implementation fixes and establish which version applied at each reported submission time.",
+      "candidate_uid": "harmonizing-the-data-of-your-data::673487::q2",
+      "competition_id": "harmonizing-the-data-of-your-data",
+      "thread_id": "673487",
+      "question_dates": [
+        {
+          "source_id": "harmonizing-the-data-of-your-data:thread:673487:3407059",
+          "created_at": "2026-02-17T14:12:20.887Z"
+        },
+        {
+          "source_id": "harmonizing-the-data-of-your-data:thread:673487:3409219",
+          "created_at": "2026-02-22T11:09:55.293Z"
+        }
+      ]
+    },
+    {
+      "candidate_id": "q1",
+      "evaluation_decision": "Whether the corrected scoring metric was applied to all prior submissions used for leaderboard ranking.",
+      "type_tags": [
+        "coverage",
+        "other"
+      ],
+      "human_question": [
+        {
+          "source_id": "harmonizing-the-data-of-your-data:thread:674908:3409457",
+          "quote": "<p>My LB score is based on that file, so I guess My LB score should be more lower(sadly).</p>\n<p>Is there any possibility some files weren't re-scored?</p>"
+        }
+      ],
+      "why_in_scope": "The question concerns which existing predictions receive the corrected evaluator for leaderboard ranking, prompted by different scores for the same file.",
+      "alternatives_explicitly_mentioned": [
+        "All leaderboard submissions were re-scored.",
+        "Some files were not re-scored."
+      ],
+      "reply_evidence": [
+        {
+          "source_id": "harmonizing-the-data-of-your-data:thread:674908:3413760",
+          "quote": "<p>I just tried re-scoring all of your submissions so give it 20 min and then check again. </p>"
+        },
+        {
+          "source_id": "harmonizing-the-data-of-your-data:thread:674908:opening",
+          "quote": "<p>Evaluates all columns present in the solution, whether or not they appear in the submission. Missing columns in submissions are now correctly penalized.    </p>"
+        },
+        {
+          "source_id": "harmonizing-the-data-of-your-data:thread:674908:opening",
+          "quote": "<p>We have completed the re-scoring of the leader-board. If you believe there is an issue with your re-score please don't hesitate to reach out 😄</p>"
+        }
+      ],
+      "task_evidence": [],
+      "context_flags": [
+        "answered",
+        "possible_bug",
+        "possible_rule_change",
+        "unclear_history"
+      ],
+      "stage2_question": "Was retrospective application of the corrected metric clearly specified, and was the discrepancy merely an incomplete re-scoring operation rather than uncertainty about the applicable evaluation rule?",
+      "candidate_uid": "harmonizing-the-data-of-your-data::674908::q1",
+      "competition_id": "harmonizing-the-data-of-your-data",
+      "thread_id": "674908",
+      "question_dates": [
+        {
+          "source_id": "harmonizing-the-data-of-your-data:thread:674908:3409457",
+          "created_at": "2026-02-23T01:19:41.673Z"
+        }
+      ]
+    },
+    {
+      "candidate_id": "q1",
+      "evaluation_decision": "Whether test reference SDRFs use the same annotation schema and value conventions as the supplied training references.",
+      "type_tags": [
+        "matching",
+        "other"
+      ],
+      "human_question": [
+        {
+          "source_id": "harmonizing-the-data-of-your-data:thread:680135:opening",
+          "quote": "Are the test solution SDRFs formatted in the same way as the training SDRFs provided in the competition data (i.e., using Characteristics[…] / Comment[…] column wrappers, lowercase organism names, AC=…;NT=… ontology terms for Instrument and CleavageAgent, etc.)?"
+        }
+      ],
+      "why_in_scope": "In context, this asks whether reference representation differences affect comparison and explain a local-versus-leaderboard score gap, rather than merely asking how to upload a file.",
+      "alternatives_explicitly_mentioned": [
+        "Test references formatted like the training SDRFs",
+        "Test references formatted like SampleSubmission.csv"
+      ],
+      "reply_evidence": [
+        {
+          "source_id": "harmonizing-the-data-of-your-data:thread:680135:3419753",
+          "quote": "No. The solutions are formatted in the same way as the SampleSubmission.csv. The training and test sets use the same controlled vocabulary."
+        }
+      ],
+      "task_evidence": [],
+      "context_flags": [
+        "answered",
+        "unclear_history"
+      ],
+      "stage2_question": "Check the contemporaneous reference files and evaluator's column and value normalization to determine whether this was an undocumented scoring distinction or only a submission-schema clarification.",
+      "candidate_uid": "harmonizing-the-data-of-your-data::680135::q1",
+      "competition_id": "harmonizing-the-data-of-your-data",
+      "thread_id": "680135",
+      "question_dates": [
+        {
+          "source_id": "harmonizing-the-data-of-your-data:thread:680135:opening",
+          "created_at": "2026-03-05T23:45:18.676Z"
+        }
+      ]
+    },
+    {
+      "candidate_id": "q2",
+      "evaluation_decision": "Whether ontology-encoded values and plain-text annotation values are accepted as equivalent for scoring.",
+      "type_tags": [
+        "matching"
+      ],
+      "human_question": [
+        {
+          "source_id": "harmonizing-the-data-of-your-data:thread:680135:opening",
+          "quote": "For columns like Comment[Instrument] and Characteristics[CleavageAgent], should submissions use full ontology terms (e.g. AC=MS:1001911;NT=Q Exactive) or plain text spans from the publication?"
+        },
+        {
+          "source_id": "harmonizing-the-data-of-your-data:thread:680135:3420378",
+          "quote": "Also, can you share how to format values for each column?"
+        }
+      ],
+      "why_in_scope": "The requested representation determines which submitted entities match reference annotations; the follow-up is interpreted within that scoring discussion.",
+      "alternatives_explicitly_mentioned": [
+        "Full ontology terms such as AC=MS:1001911;NT=Q Exactive",
+        "Plain text spans from the publication",
+        "The NT= part of an ontology term"
+      ],
+      "reply_evidence": [
+        {
+          "source_id": "harmonizing-the-data-of-your-data:thread:680135:3419753",
+          "quote": "Use the text spans if found in (or inferred from) the publication or if you used an outside publicly available source (that meets the competition standards) to identify the ontology you can supply the NT= part of the ontology as that is what the scoring function will pull)."
+        },
+        {
+          "source_id": "harmonizing-the-data-of-your-data:thread:680135:3419753",
+          "quote": "When the final scoring occurs after the competition ends we will make sure to accept both free text and or ontology terms."
+        }
+      ],
+      "task_evidence": [
+        {
+          "source_id": "harmonizing-the-data-of-your-data:page:2:Evaluation",
+          "quote": "To allow minor wording differences, all unique values from solution and submission are combined and clustered using string similarity (≥ 0.80)."
+        },
+        {
+          "source_id": "harmonizing-the-data-of-your-data:page:4:abstract",
+          "quote": "Both free text and ontology notation were accepted"
+        }
+      ],
+      "context_flags": [
+        "answered",
+        "possible_rule_change",
+        "unclear_history"
+      ],
+      "stage2_question": "Check dated evaluator versions and documentation for ontology parsing and text matching, distinguishing the leaderboard rule from any later final-scoring modification.",
+      "candidate_uid": "harmonizing-the-data-of-your-data::680135::q2",
+      "competition_id": "harmonizing-the-data-of-your-data",
+      "thread_id": "680135",
+      "question_dates": [
+        {
+          "source_id": "harmonizing-the-data-of-your-data:thread:680135:opening",
+          "created_at": "2026-03-05T23:45:18.676Z"
+        },
+        {
+          "source_id": "harmonizing-the-data-of-your-data:thread:680135:3420378",
+          "created_at": "2026-03-13T06:14:38.343Z"
+        }
+      ]
+    },
+    {
+      "candidate_id": "q3",
+      "evaluation_decision": "Whether the public/private test partition is defined by PXDs or by annotation columns.",
+      "type_tags": [
+        "coverage"
+      ],
+      "human_question": [
+        {
+          "source_id": "harmonizing-the-data-of-your-data:thread:680135:3423038",
+          "quote": "<p>Is the test dataset divided by pxds or columns? There are some columns that appear to be correct on manual check but the score does not seem to increase. The Instrument col is one such column.</p>"
+        }
+      ],
+      "why_in_scope": "This asks which predictions are included in the visible evaluation, prompted by apparently correct column predictions not changing the score.",
+      "alternatives_explicitly_mentioned": [
+        "Partition by PXDs",
+        "Partition by columns"
+      ],
+      "reply_evidence": [
+        {
+          "source_id": "harmonizing-the-data-of-your-data:thread:680135:3423327",
+          "quote": "<p>The test data consists of unseen PXDs.</p>"
+        }
+      ],
+      "task_evidence": [
+        {
+          "source_id": "harmonizing-the-data-of-your-data:page:5:foundational-rules",
+          "quote": "The Public Leaderboard will be based on the public test set and the Private Leaderboard will be based on the private test set."
+        }
+      ],
+      "context_flags": [
+        "unclear_history"
+      ],
+      "stage2_question": "Verify the actual partition unit and whether the reply addresses the public/private split or merely the training/test distinction; check contemporaneous documentation before judging ambiguity.",
+      "candidate_uid": "harmonizing-the-data-of-your-data::680135::q3",
+      "competition_id": "harmonizing-the-data-of-your-data",
+      "thread_id": "680135",
+      "question_dates": [
+        {
+          "source_id": "harmonizing-the-data-of-your-data:thread:680135:3423038",
+          "created_at": "2026-03-18T05:33:03.800Z"
+        }
+      ]
+    },
+    {
+      "candidate_id": "q1",
+      "evaluation_decision": "Whether a correct ontology Name Tag alone counts as correct, or a correct Accession Number is also required.",
+      "type_tags": [
+        "matching"
+      ],
+      "human_question": [
+        {
+          "source_id": "harmonizing-the-data-of-your-data:thread:683992:opening",
+          "quote": "Is a proper attribution of the NT argument enough to be classified as correct by the scoring mechanism? Or would we need a correct Accession number attribution as well?"
+        }
+      ],
+      "why_in_scope": "Questions which components of an annotation must match the reference to receive credit.",
+      "alternatives_explicitly_mentioned": [
+        "Correct NT attribution alone is sufficient.",
+        "Correct Accession Number attribution is also required."
+      ],
+      "reply_evidence": [
+        {
+          "source_id": "harmonizing-the-data-of-your-data:thread:683992:3429317",
+          "quote": "Yes the proper attribution of NT is enough."
+        },
+        {
+          "source_id": "harmonizing-the-data-of-your-data:thread:683992:3429317",
+          "quote": "After the competition closes the top leader-board contenders will be re-scored by both the traditional fuzzy matching scheme present in this competition and then followed up by review with our in-house proteomics experts."
+        }
+      ],
+      "task_evidence": [
+        {
+          "source_id": "harmonizing-the-data-of-your-data:page:2:Evaluation",
+          "quote": "* You are evaluated on recovering the correct **annotation entities**, not exact strings."
+        },
+        {
+          "source_id": "harmonizing-the-data-of-your-data:page:4:abstract",
+          "quote": "- Both free text and ontology notation were accepted"
+        }
+      ],
+      "context_flags": [
+        "answered",
+        "possibly_already_documented",
+        "possible_rule_change",
+        "unclear_history"
+      ],
+      "stage2_question": "Check the documentation and evaluator available when the question was asked, the reply's authority, and whether NT-only acceptance applied to automatic leaderboard scoring, later expert review, or both.",
+      "candidate_uid": "harmonizing-the-data-of-your-data::683992::q1",
+      "competition_id": "harmonizing-the-data-of-your-data",
+      "thread_id": "683992",
+      "question_dates": [
+        {
+          "source_id": "harmonizing-the-data-of-your-data:thread:683992:opening",
+          "created_at": "2026-03-23T09:55:14.812Z"
+        }
+      ]
+    },
+    {
+      "candidate_id": "q2",
+      "evaluation_decision": "Whether an approximate numeric guess receives partial credit when the supplied paper text omits the reference value.",
+      "type_tags": [
+        "matching",
+        "metric"
+      ],
+      "human_question": [
+        {
+          "source_id": "harmonizing-the-data-of-your-data:thread:683992:opening",
+          "quote": "When an abstract fails to give us a specific (i.e. age of 80years isn't mentioned in PXD010603 texts) are guesses of 70Y partially scored positively?"
+        }
+      ],
+      "why_in_scope": "Questions the credit assigned to an approximate prediction against a numeric reference annotation.",
+      "alternatives_explicitly_mentioned": [
+        "Approximate guesses receive partial positive credit.",
+        "There is no partial scoring in this context."
+      ],
+      "reply_evidence": [
+        {
+          "source_id": "harmonizing-the-data-of-your-data:thread:683992:3429317",
+          "quote": "In short there is no partial scoring in this context."
+        }
+      ],
+      "task_evidence": [
+        {
+          "source_id": "harmonizing-the-data-of-your-data:page:2:Evaluation",
+          "quote": "To allow minor wording differences, all unique values from solution and submission are combined and clustered using string similarity (≥ 0.80).\nValues that are sufficiently similar are treated as the same entity."
+        }
+      ],
+      "context_flags": [
+        "answered",
+        "possibly_already_documented",
+        "unclear_history"
+      ],
+      "stage2_question": "Check whether the contemporaneous evaluator and documentation clearly distinguished partial numeric credit from binary acceptance through fuzzy matching, and verify the reply's authority.",
+      "candidate_uid": "harmonizing-the-data-of-your-data::683992::q2",
+      "competition_id": "harmonizing-the-data-of-your-data",
+      "thread_id": "683992",
+      "question_dates": [
+        {
+          "source_id": "harmonizing-the-data-of-your-data:thread:683992:opening",
+          "created_at": "2026-03-23T09:55:14.812Z"
+        }
+      ]
+    },
+    {
+      "candidate_id": "q1",
+      "evaluation_decision": "Whether leaderboard evaluation expects raw file names extracted from PubText to match the reference SDRF despite discrepancies between the supplied text and annotations.",
+      "type_tags": [
+        "matching",
+        "coverage"
+      ],
+      "human_question": [
+        {
+          "source_id": "harmonizing-the-data-of-your-data:thread:684167:opening",
+          "quote": "<p>Also, if this is intentional, should we assume that the test data / leaderboard evaluation may follow the same pattern, meaning that\nPubText raw file names and the scored SDRF raw file names are not always expected to match directly?</p>"
+        }
+      ],
+      "why_in_scope": "The question explicitly concerns which raw-file-name predictions are expected to match scored reference annotations. The reply also addresses exclusion of discrepant projects from final scoring.",
+      "alternatives_explicitly_mentioned": [
+        "PubText raw file names match the scored SDRF raw file names directly.",
+        "PubText raw file names and the scored SDRF raw file names are not always expected to match directly."
+      ],
+      "reply_evidence": [
+        {
+          "source_id": "harmonizing-the-data-of-your-data:thread:684167:3429325",
+          "quote": "<p>In the case you mention above there was a legitimate error in the file naming for this PXD and they placed the wrong .sdrf.tsv contents into the wrong PXD file and thus it will be discarded from any final scoring done. </p>"
+        },
+        {
+          "source_id": "harmonizing-the-data-of-your-data:thread:684167:3429325",
+          "quote": "We will discard these 16 below due to this discrepancy during the final scoring:"
+        }
+      ],
+      "task_evidence": [
+        {
+          "source_id": "harmonizing-the-data-of-your-data:page:2:Evaluation",
+          "quote": "Your submission is compared to the ground-truth SDRF at the level of **unique annotation values per (PXD, column)** — not row-by-row sample alignment."
+        }
+      ],
+      "context_flags": [
+        "answered",
+        "possible_bug",
+        "possible_rule_change",
+        "unclear_history"
+      ],
+      "stage2_question": "Check the contemporaneous evaluator's treatment of raw-file-name columns and discrepant projects, whether the reply's exclusions applied to test/leaderboard scoring or only final scoring, and whether this was an annotation error or a change to the specified evaluation coverage.",
+      "candidate_uid": "harmonizing-the-data-of-your-data::684167::q1",
+      "competition_id": "harmonizing-the-data-of-your-data",
+      "thread_id": "684167",
+      "question_dates": [
+        {
+          "source_id": "harmonizing-the-data-of-your-data:thread:684167:opening",
+          "created_at": "2026-03-23T22:16:59.069Z"
+        }
+      ]
+    }
+  ],
+  "thread_inventory": [
+    {
+      "thread_id": "670893",
+      "title": "Accessing information on the SDRF_Proteomics_Specification_v1.0.0.pdf ",
+      "created_at": "2026-01-30T04:14:26.434Z",
+      "last_available_comment_at": "2026-01-30T14:21:00.257Z",
+      "source_ids": [
+        "harmonizing-the-data-of-your-data:thread:670893:opening",
+        "harmonizing-the-data-of-your-data:thread:670893:3399261"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "671063",
+      "title": "Introduction from the Host",
+      "created_at": "2026-01-31T00:45:17.140Z",
+      "last_available_comment_at": "2026-03-10T16:10:42.657Z",
+      "source_ids": [
+        "harmonizing-the-data-of-your-data:thread:671063:opening",
+        "harmonizing-the-data-of-your-data:thread:671063:3401398",
+        "harmonizing-the-data-of-your-data:thread:671063:3419395"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "671877",
+      "title": "Question about row duplication in SampleSubmission.csv",
+      "created_at": "2026-02-04T16:45:06.521Z",
+      "last_available_comment_at": "2026-02-05T13:10:44.820Z",
+      "source_ids": [
+        "harmonizing-the-data-of-your-data:thread:671877:opening",
+        "harmonizing-the-data-of-your-data:thread:671877:3402210"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "672749",
+      "title": "No separate raw file per PuBtext",
+      "created_at": "2026-02-10T09:13:50.379Z",
+      "last_available_comment_at": "2026-02-12T02:18:49.693Z",
+      "source_ids": [
+        "harmonizing-the-data-of-your-data:thread:672749:opening",
+        "harmonizing-the-data-of-your-data:thread:672749:3405067",
+        "harmonizing-the-data-of-your-data:thread:672749:3404740"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "673248",
+      "title": "Predicting \"Not Applicable\" for everything scores 0.68438.",
+      "created_at": "2026-02-13T11:49:39.423Z",
+      "last_available_comment_at": "2026-02-13T19:11:59.923Z",
+      "source_ids": [
+        "harmonizing-the-data-of-your-data:thread:673248:opening",
+        "harmonizing-the-data-of-your-data:thread:673248:3405750"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "673487",
+      "title": "Update: Scoring Metric Revision and Rescoring Request",
+      "created_at": "2026-02-14T19:02:48.399Z",
+      "last_available_comment_at": "2026-02-22T18:36:21.217Z",
+      "source_ids": [
+        "harmonizing-the-data-of-your-data:thread:673487:opening",
+        "harmonizing-the-data-of-your-data:thread:673487:3406239",
+        "harmonizing-the-data-of-your-data:thread:673487:3406320",
+        "harmonizing-the-data-of-your-data:thread:673487:3406751",
+        "harmonizing-the-data-of-your-data:thread:673487:3406772",
+        "harmonizing-the-data-of-your-data:thread:673487:3407059",
+        "harmonizing-the-data-of-your-data:thread:673487:3409219",
+        "harmonizing-the-data-of-your-data:thread:673487:3409229",
+        "harmonizing-the-data-of-your-data:thread:673487:3409379",
+        "harmonizing-the-data-of-your-data:thread:673487:3406750"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "674908",
+      "title": "Scoring Script Update (part 2)",
+      "created_at": "2026-02-22T17:59:56.498Z",
+      "last_available_comment_at": "2026-03-30T12:23:35.940Z",
+      "source_ids": [
+        "harmonizing-the-data-of-your-data:thread:674908:opening",
+        "harmonizing-the-data-of-your-data:thread:674908:3431347",
+        "harmonizing-the-data-of-your-data:thread:674908:3431631",
+        "harmonizing-the-data-of-your-data:thread:674908:3431633",
+        "harmonizing-the-data-of-your-data:thread:674908:3409457",
+        "harmonizing-the-data-of-your-data:thread:674908:3413760"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "680135",
+      "title": "Is there a format difference in test solution SDRFs?",
+      "created_at": "2026-03-05T23:45:18.676Z",
+      "last_available_comment_at": "2026-03-18T12:41:39.147Z",
+      "source_ids": [
+        "harmonizing-the-data-of-your-data:thread:680135:opening",
+        "harmonizing-the-data-of-your-data:thread:680135:3419753",
+        "harmonizing-the-data-of-your-data:thread:680135:3420378",
+        "harmonizing-the-data-of-your-data:thread:680135:3421589",
+        "harmonizing-the-data-of-your-data:thread:680135:3422259",
+        "harmonizing-the-data-of-your-data:thread:680135:3422260",
+        "harmonizing-the-data-of-your-data:thread:680135:3423038",
+        "harmonizing-the-data-of-your-data:thread:680135:3423327"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "681802",
+      "title": "Clarification on paid LLM eligibility",
+      "created_at": "2026-03-17T10:42:05.901Z",
+      "last_available_comment_at": "2026-03-17T11:00:24.620Z",
+      "source_ids": [
+        "harmonizing-the-data-of-your-data:thread:681802:opening",
+        "harmonizing-the-data-of-your-data:thread:681802:3422271"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "683992",
+      "title": "Two Expectation Asks + Deciphering Datasets Competitors Might Need",
+      "created_at": "2026-03-23T09:55:14.812Z",
+      "last_available_comment_at": "2026-03-27T06:38:57.590Z",
+      "source_ids": [
+        "harmonizing-the-data-of-your-data:thread:683992:opening",
+        "harmonizing-the-data-of-your-data:thread:683992:3429317",
+        "harmonizing-the-data-of-your-data:thread:683992:3429721"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "684167",
+      "title": "Are the raw file names intentionally different between PubText and training.csv?",
+      "created_at": "2026-03-23T22:16:59.069Z",
+      "last_available_comment_at": "2026-03-26T16:10:51.277Z",
+      "source_ids": [
+        "harmonizing-the-data-of-your-data:thread:684167:opening",
+        "harmonizing-the-data-of-your-data:thread:684167:3429325"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "686554",
+      "title": "IMPORTANT - FINAL SUBMISSION INFORMATION",
+      "created_at": "2026-03-31T17:49:50.243Z",
+      "last_available_comment_at": "2026-03-31T17:49:50.243Z",
+      "source_ids": [
+        "harmonizing-the-data-of-your-data:thread:686554:opening"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "688827",
+      "title": "IMPORTANT ANNOUNCEMENT REGARDING FINAL RANKING RELEASE",
+      "created_at": "2026-04-07T02:17:46.514Z",
+      "last_available_comment_at": "2026-04-07T02:17:46.514Z",
+      "source_ids": [
+        "harmonizing-the-data-of-your-data:thread:688827:opening"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "694356",
+      "title": "FINAL RANKING RELEASE",
+      "created_at": "2026-04-24T13:35:48.560Z",
+      "last_available_comment_at": "2026-04-24T13:35:48.560Z",
+      "source_ids": [
+        "harmonizing-the-data-of-your-data:thread:694356:opening"
+      ],
+      "stage1_status": "complete"
+    }
+  ],
+  "document_inventory": [
+    {
+      "source_id": "harmonizing-the-data-of-your-data:page:0:data-description",
+      "page_name": "data-description",
+      "url": "https://www.kaggle.com/competitions/harmonizing-the-data-of-your-data/overview/data-description",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-13T13:20:49.116518+00:00"
+    },
+    {
+      "source_id": "harmonizing-the-data-of-your-data:page:1:Description",
+      "page_name": "Description",
+      "url": "https://www.kaggle.com/competitions/harmonizing-the-data-of-your-data/overview/Description",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-13T13:20:49.116518+00:00"
+    },
+    {
+      "source_id": "harmonizing-the-data-of-your-data:page:2:Evaluation",
+      "page_name": "Evaluation",
+      "url": "https://www.kaggle.com/competitions/harmonizing-the-data-of-your-data/overview/Evaluation",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-13T13:20:49.116518+00:00"
+    },
+    {
+      "source_id": "harmonizing-the-data-of-your-data:page:3:rules",
+      "page_name": "rules",
+      "url": "https://www.kaggle.com/competitions/harmonizing-the-data-of-your-data/overview/rules",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-13T13:20:49.116518+00:00"
+    },
+    {
+      "source_id": "harmonizing-the-data-of-your-data:page:4:abstract",
+      "page_name": "abstract",
+      "url": "https://www.kaggle.com/competitions/harmonizing-the-data-of-your-data/overview/abstract",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-13T13:20:49.116518+00:00"
+    },
+    {
+      "source_id": "harmonizing-the-data-of-your-data:page:5:foundational-rules",
+      "page_name": "foundational-rules",
+      "url": "https://www.kaggle.com/competitions/harmonizing-the-data-of-your-data/overview/foundational-rules",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-13T13:20:49.116518+00:00"
+    },
+    {
+      "source_id": "harmonizing-the-data-of-your-data:page:6:Sponsors",
+      "page_name": "Sponsors",
+      "url": "https://www.kaggle.com/competitions/harmonizing-the-data-of-your-data/overview/Sponsors",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-13T13:20:49.116518+00:00"
+    },
+    {
+      "source_id": "harmonizing-the-data-of-your-data:page:7:Prizes",
+      "page_name": "Prizes",
+      "url": "https://www.kaggle.com/competitions/harmonizing-the-data-of-your-data/overview/Prizes",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-13T13:20:49.116518+00:00"
+    }
+  ],
+  "coverage": {
+    "stage1_statuses": {
+      "670893": "complete",
+      "671063": "complete",
+      "671877": "complete",
+      "672749": "complete",
+      "673248": "complete",
+      "673487": "complete",
+      "674908": "complete",
+      "680135": "complete",
+      "681802": "complete",
+      "683992": "complete",
+      "684167": "complete",
+      "686554": "complete",
+      "688827": "complete",
+      "694356": "complete"
+    },
+    "topic_listing_complete": true,
+    "notes": "Inventories provide references; grouping does not validate ambiguity."
+  }
+}

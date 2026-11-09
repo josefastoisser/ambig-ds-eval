@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "competition_id": "fathomnet-2025",
+  "decision": "no_candidate_found",
+  "coverage_limitations": [
+    "Only one targeted discussion thread is supplied; previously saved threads are intentionally excluded and the competition topic listing is incomplete.",
+    "Task documents are current snapshots with unknown publication and version dates; historical wording and availability cannot be established.",
+    "Public data, code, and external linked sources are not included. Task-document coverage is incomplete.",
+    "The supplied thread's opening post and six comments were recovered, but historical completeness is unknown. This negative screen does not establish absence of relevant questions outside the supplied material."
+  ],
+  "candidates": [],
+  "exclusion_summary": "The discussion concerns broken description and repository links, dataset URL updates, download failures, and troubleshooting a runtime error. None requests clarification of how submitted predictions are scored or ranked. Evaluation rules in task documents and ecological questions in the abstract are not human requests for evaluation-specification clarification."
+}

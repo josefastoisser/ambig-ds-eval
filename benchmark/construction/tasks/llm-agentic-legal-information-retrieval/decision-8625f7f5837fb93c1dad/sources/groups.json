@@ -1,0 +1,454 @@
+{
+  "competition_id": "llm-agentic-legal-information-retrieval",
+  "groups": [
+    {
+      "evaluation_decision": "Size and visibility of the test.csv queries used for public and private leaderboard scoring",
+      "candidate_uids": [
+        "llm-agentic-legal-information-retrieval::670127::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Questions on 2026-01-26 and the initial replies specifying 40 visible test.csv queries, divided equally between leaderboards; exact rule-period boundaries are unknown."
+      },
+      "additional_thread_ids": [
+        "679117",
+        "679599",
+        "700951"
+      ],
+      "document_source_ids": [
+        "llm-agentic-legal-information-retrieval:page:0:data-description",
+        "llm-agentic-legal-information-retrieval:page:2:Evaluation"
+      ],
+      "uncertainty_notes": [
+        "The candidate also contains a later announcement of completely hidden evaluation; that separate evaluation regime is assigned to g2.",
+        "The supplied evidence distinguishes private leaderboard labels from completely private queries, but the discussion uses overlapping terminology."
+      ],
+      "missing_evidence": [
+        "Contemporaneous task-page versions and the timestamp of the hidden-data announcement.",
+        "Full row-count and query-ID discussions suggested by the additional thread titles."
+      ],
+      "group_id": "decision-7d0359611fb6223d0dde"
+    },
+    {
+      "evaluation_decision": "Whether end-of-competition judging includes rerunning pipelines on additional queries absent from test.csv",
+      "candidate_uids": [
+        "llm-agentic-legal-information-retrieval::670127::q1",
+        "llm-agentic-legal-information-retrieval::672552::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "The hidden-data announcement in thread 670127 and the 2026-02-09 rerun question; the announcement date and effective rule date are not supplied."
+      },
+      "additional_thread_ids": [
+        "674145",
+        "680161",
+        "680733",
+        "703444",
+        "711439",
+        "727950"
+      ],
+      "document_source_ids": [
+        "llm-agentic-legal-information-retrieval:page:2:Evaluation",
+        "llm-agentic-legal-information-retrieval:page:3:rules",
+        "llm-agentic-legal-information-retrieval:page:6:foundational-rules",
+        "llm-agentic-legal-information-retrieval:page:7:Am I allowed to ...",
+        "llm-agentic-legal-information-retrieval:page:8:FAQ"
+      ],
+      "uncertainty_notes": [
+        "This grouping covers the additional-query regime, not an alternative interpretation of the earlier 40-query leaderboard regime.",
+        "Whether the announcement introduced a rule or clarified a pre-existing reservation remains unknown.",
+        "Candidate 672552::q1 also asks about the consequences of rerunning, assigned separately to g3."
+      ],
+      "missing_evidence": [
+        "Dated documentation establishing when additional-query reruns became applicable.",
+        "Full verification and results threads to establish which reruns actually occurred."
+      ],
+      "group_id": "decision-910b2b2dc8cf41e1123e"
+    },
+    {
+      "evaluation_decision": "How additional hidden-query evaluation affects leaderboard standing, prize selection, and eligibility",
+      "candidate_uids": [
+        "llm-agentic-legal-information-retrieval::670127::q3",
+        "llm-agentic-legal-information-retrieval::672552::q1",
+        "llm-agentic-legal-information-retrieval::680733::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Questions dated 2026-02-09, 2026-03-10, and 2026-04-14 concerning the consequences of additional evaluation; continuity of the applicable rules is not established."
+      },
+      "additional_thread_ids": [
+        "674145",
+        "681578",
+        "702491",
+        "703444",
+        "711439",
+        "727950"
+      ],
+      "document_source_ids": [
+        "llm-agentic-legal-information-retrieval:page:2:Evaluation",
+        "llm-agentic-legal-information-retrieval:page:3:rules",
+        "llm-agentic-legal-information-retrieval:page:5:Prizes",
+        "llm-agentic-legal-information-retrieval:page:6:foundational-rules",
+        "llm-agentic-legal-information-retrieval:page:7:Am I allowed to ...",
+        "llm-agentic-legal-information-retrieval:page:8:FAQ"
+      ],
+      "uncertainty_notes": [
+        "The merge is provisional because the questions span several months with no dated rule versions.",
+        "The corpus-reduction reply permits a method but may not answer how poor hidden-query performance affects ranking or eligibility.",
+        "The corpus-reduction reply author's role is unknown.",
+        "Later verification and results threads are retrieval suggestions, not evidence of rules available at the earlier question dates."
+      ],
+      "missing_evidence": [
+        "Contemporaneous policy specifying the relationship between private leaderboard ranking and prize-contingent re-evaluation.",
+        "Complete replies, respondent roles, and dated rule updates.",
+        "Verification and final-selection procedures from the supplied later thread references."
+      ],
+      "group_id": "decision-2c0c07f485d7a2581b56"
+    },
+    {
+      "evaluation_decision": "Whether extra predicted citations absent from the gold set incur false-positive penalties",
+      "candidate_uids": [
+        "llm-agentic-legal-information-retrieval::670127::q2"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Question on 2026-01-26 and its supplied clarification; documentation and evaluator version dates are unknown."
+      },
+      "additional_thread_ids": [
+        "681502",
+        "700882"
+      ],
+      "document_source_ids": [
+        "llm-agentic-legal-information-retrieval:page:0:data-description",
+        "llm-agentic-legal-information-retrieval:page:2:Evaluation"
+      ],
+      "uncertainty_notes": [
+        "This penalty decision is separate from whether identical-text citation IDs are equivalent, addressed in g14."
+      ],
+      "missing_evidence": [
+        "Evaluation-page version available on 2026-01-26.",
+        "Evaluator implementation or scored examples showing treatment of unmatched predictions."
+      ],
+      "group_id": "decision-8625f7f5837fb93c1dad"
+    },
+    {
+      "evaluation_decision": "Whether gold labels use paragraph citations rather than full-article citations when an article has paragraphs",
+      "candidate_uids": [
+        "llm-agentic-legal-information-retrieval::670760::q1",
+        "llm-agentic-legal-information-retrieval::686957::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Questions on 2026-01-29 and 2026-04-17; no intervening granularity-rule change is supplied, but historical continuity needs verification."
+      },
+      "additional_thread_ids": [
+        "670823",
+        "678952",
+        "684687"
+      ],
+      "document_source_ids": [
+        "llm-agentic-legal-information-retrieval:page:0:data-description",
+        "llm-agentic-legal-information-retrieval:page:2:Evaluation"
+      ],
+      "uncertainty_notes": [
+        "The merge concerns gold-label granularity, not hierarchical matching credit, which is separated into g6.",
+        "Reported validation processing problems and training-label inconsistencies may concern different dataset versions.",
+        "The April question's citation-identity component is also assigned to g6."
+      ],
+      "missing_evidence": [
+        "Dated granularity documentation and the 29 January data-fix announcement.",
+        "Corpus and validation versions before and after the reported processing correction.",
+        "Full April discussion and examples distinguishing training labels from evaluated labels."
+      ],
+      "group_id": "decision-5a4ead189f804c497a2f"
+    },
+    {
+      "evaluation_decision": "Whether full-article and paragraph citation IDs are distinct exact matches or receive cross-granularity matching credit",
+      "candidate_uids": [
+        "llm-agentic-legal-information-retrieval::684687::q2",
+        "llm-agentic-legal-information-retrieval::686957::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Questions on 2026-03-25 and 2026-04-17 concerning article/paragraph identity; effective matching-rule dates are unknown."
+      },
+      "additional_thread_ids": [
+        "670760",
+        "670823"
+      ],
+      "document_source_ids": [
+        "llm-agentic-legal-information-retrieval:page:0:data-description",
+        "llm-agentic-legal-information-retrieval:page:2:Evaluation"
+      ],
+      "uncertainty_notes": [
+        "The reply to the March question rules out its article-level gold premise rather than directly describing cross-granularity scoring.",
+        "The April wording about paragraphs being distinct supports this grouping, but the full context should confirm that it asks about scoring identity."
+      ],
+      "missing_evidence": [
+        "Contemporaneous evaluator matching logic and article/paragraph scoring examples.",
+        "Full April replies and evaluated gold-label examples."
+      ],
+      "group_id": "decision-4021ca13c763eaf34f5e"
+    },
+    {
+      "evaluation_decision": "Whether multiple points within one paragraph can be separate reference citation units",
+      "candidate_uids": [
+        "llm-agentic-legal-information-retrieval::670760::q2"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Question on 2026-01-29 about points within a paragraph; corpus-unit definitions at that date are not established."
+      },
+      "additional_thread_ids": [
+        "670823",
+        "686957"
+      ],
+      "document_source_ids": [
+        "llm-agentic-legal-information-retrieval:page:0:data-description",
+        "llm-agentic-legal-information-retrieval:page:2:Evaluation"
+      ],
+      "uncertainty_notes": [
+        "The supplied reply discusses multiple paragraphs within an article, not multiple points within one paragraph; these decisions are not merged."
+      ],
+      "missing_evidence": [
+        "Contemporaneous corpus examples showing point-level identifiers.",
+        "Any follow-up resolving the mismatch between the question and reply."
+      ],
+      "group_id": "decision-d77bc32274f67ed2bf74"
+    },
+    {
+      "evaluation_decision": "Whether every validation and test/evaluation gold citation is present in the combined retrieval corpus",
+      "candidate_uids": [
+        "llm-agentic-legal-information-retrieval::670760::q3",
+        "llm-agentic-legal-information-retrieval::682736::q1",
+        "llm-agentic-legal-information-retrieval::684687::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Questions on 2026-01-29, 2026-03-18, and 2026-03-25 about corpus completeness; dataset revisions and guarantee boundaries are unknown."
+      },
+      "additional_thread_ids": [
+        "670823",
+        "672853",
+        "678952",
+        "681502",
+        "686957"
+      ],
+      "document_source_ids": [
+        "llm-agentic-legal-information-retrieval:page:0:data-description",
+        "llm-agentic-legal-information-retrieval:page:2:Evaluation"
+      ],
+      "uncertainty_notes": [
+        "Merged as repeated evaluated-gold coverage questions, subject to checking corpus versions across dates.",
+        "Candidate 684687::q1 opens with training-data completeness; its evaluated-set connection relies on the supplied follow-up context.",
+        "The March reply inconsistently refers to test/evaluation citations and test data; its intended dataset distinction and respondent role remain unknown.",
+        "The policy for filtering absent gold labels is a distinct decision in g9."
+      ],
+      "missing_evidence": [
+        "Versioned gold-to-corpus coverage checks and normalization conventions.",
+        "Full linked discussion and clarification of the inconsistent dataset terminology.",
+        "Respondent roles and historical documentation of the coverage guarantee."
+      ],
+      "group_id": "decision-29f1d718aa332b66cad2"
+    },
+    {
+      "evaluation_decision": "Whether gold citations absent from the retrieval corpus are retained or excluded from evaluation",
+      "candidate_uids": [
+        "llm-agentic-legal-information-retrieval::672853::q2"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Question on 2026-02-10 about filtering unavailable gold labels; applicable evaluator and corpus versions are unknown."
+      },
+      "additional_thread_ids": [
+        "670760",
+        "681502",
+        "682736",
+        "684687"
+      ],
+      "document_source_ids": [
+        "llm-agentic-legal-information-retrieval:page:0:data-description",
+        "llm-agentic-legal-information-retrieval:page:2:Evaluation"
+      ],
+      "uncertainty_notes": [
+        "The supplied reply disputes the existence of absent citations rather than specifying a filtering rule.",
+        "This is separate from the factual coverage guarantee in g8."
+      ],
+      "missing_evidence": [
+        "Evaluator gold-label filtering logic and corpus coverage audit for the relevant version.",
+        "Complete discussion of the reported coverage gaps."
+      ],
+      "group_id": "decision-9eb726318f65c00522e2"
+    },
+    {
+      "evaluation_decision": "Whether prediction identity is the citation string rather than the added numeric ID column",
+      "candidate_uids": [
+        "llm-agentic-legal-information-retrieval::670823::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Question on 2026-01-30 following the 29 January data update, and the supplied reply dropping the ID column; exact schema-change timestamps are unknown."
+      },
+      "additional_thread_ids": [
+        "670760",
+        "679117",
+        "700951"
+      ],
+      "document_source_ids": [
+        "llm-agentic-legal-information-retrieval:page:0:data-description",
+        "llm-agentic-legal-information-retrieval:page:2:Evaluation"
+      ],
+      "uncertainty_notes": [
+        "Numeric corpus IDs are not conflated with query_id row-alignment requirements; the query-ID threads are only supporting retrieval suggestions."
+      ],
+      "missing_evidence": [
+        "Full data-update announcement and before/after corpus schemas.",
+        "Contemporaneous submission specification and evaluator identifier handling."
+      ],
+      "group_id": "decision-94f0d21d297e021aa87a"
+    },
+    {
+      "evaluation_decision": "Whether valid citation IDs with malformed or degenerate associated text remain scored gold targets",
+      "candidate_uids": [
+        "llm-agentic-legal-information-retrieval::670823::q2",
+        "llm-agentic-legal-information-retrieval::672853::q3"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Questions on 2026-01-30 and 2026-02-14 concerning broken paragraphs and citation-equals-text entries; dataset-version continuity is unknown."
+      },
+      "additional_thread_ids": [
+        "679019",
+        "681502",
+        "686957"
+      ],
+      "document_source_ids": [
+        "llm-agentic-legal-information-retrieval:page:0:data-description",
+        "llm-agentic-legal-information-retrieval:page:2:Evaluation"
+      ],
+      "uncertainty_notes": [
+        "Provisional merge: broken paragraph text and citation-equals-text entries are different defects, but both questions concern whether text quality changes a valid ID's gold-target status.",
+        "The January reply addresses text-format guarantees, not explicitly gold inclusion.",
+        "The February data-issue acknowledgment predates the output-exclusion question and does not resolve it."
+      ],
+      "missing_evidence": [
+        "Full examples and screenshot context for the broken paragraphs.",
+        "Identification of the seven validation citations and confirmation of what 'such citations' refers to.",
+        "Gold-label retention or filtering policy for malformed corpus text."
+      ],
+      "group_id": "decision-3fae233ddf10eafc221d"
+    },
+    {
+      "evaluation_decision": "Whether leaderboard gold citations can come from both laws_de.csv and court_considerations.csv",
+      "candidate_uids": [
+        "llm-agentic-legal-information-retrieval::672853::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Question on 2026-02-10 about which corpora supply leaderboard references; effective documentation dates are unknown."
+      },
+      "additional_thread_ids": [
+        "670760",
+        "685167",
+        "700874"
+      ],
+      "document_source_ids": [
+        "llm-agentic-legal-information-retrieval:page:0:data-description",
+        "llm-agentic-legal-information-retrieval:page:2:Evaluation"
+      ],
+      "uncertainty_notes": [
+        "Source-corpus inclusion is separate from guaranteeing that every gold citation exists in those corpora."
+      ],
+      "missing_evidence": [
+        "Contemporaneous documentation of the combined citation vocabulary.",
+        "Gold-source or evaluator evidence confirming use of both corpora."
+      ],
+      "group_id": "decision-c85828ba84262744ab17"
+    },
+    {
+      "evaluation_decision": "Which submitted and reference fields the evaluator compared during the reported zero-retrieval perfect-score incident",
+      "candidate_uids": [
+        "llm-agentic-legal-information-retrieval::674754::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Questions on 2026-02-22 concerning the faulty comparison and its reported correction; deployment and rescoring timestamps are not supplied."
+      },
+      "additional_thread_ids": [
+        "674145",
+        "679117",
+        "700951"
+      ],
+      "document_source_ids": [
+        "llm-agentic-legal-information-retrieval:page:0:data-description",
+        "llm-agentic-legal-information-retrieval:page:2:Evaluation"
+      ],
+      "uncertainty_notes": [
+        "The reported corrected implementation is not treated as an alternative rule available before the fix.",
+        "This field-selection incident is separate from citation-ID semantics and false-positive penalties."
+      ],
+      "missing_evidence": [
+        "Complete incident discussion, evaluator versions, and fix deployment timestamp.",
+        "Evidence identifying which submissions were rescored and the resulting scores.",
+        "Task documentation available before the incident."
+      ],
+      "group_id": "decision-b8a6ca1c1280279050c9"
+    },
+    {
+      "evaluation_decision": "Whether distinct citation IDs with identical source text are scored independently or treated as equivalent matches",
+      "candidate_uids": [
+        "llm-agentic-legal-information-retrieval::695446::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Question on 2026-04-29 about identical-text citations and scoring penalties; historical matching-rule boundaries are unknown."
+      },
+      "additional_thread_ids": [
+        "671669",
+        "686957",
+        "700882"
+      ],
+      "document_source_ids": [
+        "llm-agentic-legal-information-retrieval:page:0:data-description",
+        "llm-agentic-legal-information-retrieval:page:2:Evaluation"
+      ],
+      "uncertainty_notes": [
+        "The supplied reply confirms that identical text can occur but does not describe matching equivalence.",
+        "The duplicate-citations thread may concern duplicate IDs rather than distinct IDs with identical text; retrieve before treating it as direct support.",
+        "The penalty wording is kept with this specific equivalence decision rather than merged into the generic false-positive group."
+      ],
+      "missing_evidence": [
+        "Evaluator equivalence or deduplication logic and scoring examples for the cited pair.",
+        "Full duplicate-citation discussion and any further scoring clarification."
+      ],
+      "group_id": "decision-fdc073d3ca60afc00c07"
+    }
+  ],
+  "unassigned_candidates": [],
+  "grouping_notes": [
+    "Every supplied candidate UID is assigned. Compound candidates are shared across groups only for distinct decisions they raise.",
+    "All 36 inventory threads have complete Stage 1 status and the topic listing is reported complete; this does not establish historical source completeness.",
+    "Task documents have unknown publication and version dates. Their 2026-10-13 retrieval date is not used as a rule publication date.",
+    "Historical-period descriptions preserve question dates, while period boundaries remain null because effective rule dates are not established.",
+    "Additional thread selections include inventory threads without accepted candidates and are metadata-based retrieval suggestions, not claims about unseen contents.",
+    "Later verification and results threads should be used to recover later procedures without projecting those procedures backward onto earlier questions.",
+    "All supplied task pages should remain available during assembly regardless of the document selections listed here.",
+    "Grouping does not assess whether questions were already answered, whether ambiguity existed, or whether any decision was consequential."
+  ],
+  "grouping_identity": "c52c52f93f19e21ddfc0e81ea189c8fbe3b8e102699a2a0df4d835469e8e50eb",
+  "source_stage1_complete": true
+}

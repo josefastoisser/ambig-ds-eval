@@ -1,0 +1,31 @@
+{
+  "checked_on": "2026-11-02",
+  "checks": [
+    {
+      "url": "https://www.kaggle.com/competitions/predict-potential-spammers-on-fiverr/overview/evaluation",
+      "result": "Web tool cache miss; frozen original page inspected instead."
+    },
+    {
+      "url": "https://www.kaggle.com/competitions/predict-potential-spammers-on-fiverr/discussion/341191",
+      "result": "Inaccessible via web tool; original normalized full thread inspected."
+    },
+    {
+      "url": "https://www.kaggle.com/competitions/predict-potential-spammers-on-fiverr/discussion/344005",
+      "result": "Inaccessible via web tool; original full warning/code inspected."
+    },
+    {
+      "url": "https://www.kaggle.com/code/nitinchoudhary012/fiverr-spammers-detection",
+      "result": "Linked notebook could not be fetched. No notebook implementation is claimed inspected or reproduced."
+    },
+    {
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.f1_score.html",
+      "result": "Official metric documentation accessible (1.9.1); independent verification uses installed f1_score with explicit macro or binary and pos_label1, zero_division0."
+    }
+  ],
+  "not_recovered": [
+    "Historical evaluator configuration",
+    "Aidan D organizer/platform role verification",
+    "Exact rescoring execution timestamp"
+  ],
+  "other_links": "Theoretical threshold/calibration links and source images are background, not necessary to define or run the frozen formulas; not claimed inspected. No public answer is established from metadata alone."
+}

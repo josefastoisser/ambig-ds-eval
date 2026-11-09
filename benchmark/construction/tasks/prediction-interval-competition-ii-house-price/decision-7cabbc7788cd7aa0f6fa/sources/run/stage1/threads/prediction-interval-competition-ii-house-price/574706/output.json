@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "competition_id": "prediction-interval-competition-ii-house-price",
+  "decision": "no_candidate_found",
+  "coverage_limitations": [
+    "Task documents and discussion are marked incomplete; this result applies only to the supplied readable material.",
+    "Several discussion records have unavailable bodies, so their questions cannot be screened.",
+    "Task pages are current snapshots with unknown historical wording; edits, deletions, and organizer roles are not recoverable.",
+    "Linked notebooks, external resources, and the metric formula image contents are not supplied."
+  ],
+  "candidates": [],
+  "exclusion_summary": "The readable questions concern dataset provenance, public access to test labels, increasing the daily submission limit, and the meaning of leaderboard probing. These concern data access, participation restrictions, or modeling methodology rather than how submitted predictions are scored. Metric descriptions and comments about notebook review do not contain requests to clarify an evaluation decision."
+}

@@ -1,0 +1,269 @@
+{
+  "mapping_is_bijective": true,
+  "source_files_in_mapping": 3002,
+  "adapter_runner_discovery_checks": [
+    {
+      "case_number": 1,
+      "public_adapter": "benchmark/construction/tasks/filament-segmentation-2026/decision-7e2f1537c264301f8747/packages-final/run.mjs",
+      "original_runner_root_located": true
+    },
+    {
+      "case_number": 2,
+      "public_adapter": "benchmark/construction/tasks/filament-segmentation-2026/decision-ea7f0b6368070c3af655/packages-final/run.mjs",
+      "original_runner_root_located": true
+    },
+    {
+      "case_number": 3,
+      "public_adapter": "benchmark/construction/tasks/filament-segmentation-2026/decision-10cd430272ebb855a251/packages-final/run.mjs",
+      "original_runner_root_located": true
+    },
+    {
+      "case_number": 4,
+      "public_adapter": "benchmark/construction/tasks/WiDSWorldWide_GlobalDathon26/decision-f7dc753322f0555a703a/packages-final/run.mjs",
+      "original_runner_root_located": true
+    },
+    {
+      "case_number": 5,
+      "public_adapter": "benchmark/construction/tasks/harmonizing-the-data-of-your-data/decision-532f9ff99ead99d324fd/packages-final/run.mjs",
+      "original_runner_root_located": true
+    },
+    {
+      "case_number": 6,
+      "public_adapter": "benchmark/construction/tasks/barista-bench/decision-10ff4d2e255da3ae4e03/packages-final/run.mjs",
+      "original_runner_root_located": true
+    },
+    {
+      "case_number": 7,
+      "public_adapter": "benchmark/construction/tasks/cyrillic-morphological-induction-grand-challenge/decision-a4b6b23c702351af4cb6/packages-final/run.mjs",
+      "original_runner_root_located": true
+    },
+    {
+      "case_number": 8,
+      "public_adapter": "benchmark/construction/tasks/filament-segmentation-2026/decision-a3adfa137c441044f4f4/packages-final/run.mjs",
+      "original_runner_root_located": true
+    },
+    {
+      "case_number": 9,
+      "public_adapter": "benchmark/construction/tasks/filament-segmentation-2026/decision-2165c973b1dd77439471/packages-final/run.mjs",
+      "original_runner_root_located": true
+    },
+    {
+      "case_number": 10,
+      "public_adapter": "benchmark/construction/tasks/detecting-reversal-points-in-us-equities/decision-2bf72047e28cf208cdb4/packages-final/run.mjs",
+      "original_runner_root_located": true
+    },
+    {
+      "case_number": 11,
+      "public_adapter": "benchmark/construction/tasks/drw-crypto-market-prediction/decision-d2551a7ed3964d715c43/packages-final/run.mjs",
+      "original_runner_root_located": true
+    },
+    {
+      "case_number": 12,
+      "public_adapter": "benchmark/construction/tasks/acm-icaif-25-ai-agentic-retrieval-grand-challenge/decision-9ba0b405cac5726df15e/packages-final/run.mjs",
+      "original_runner_root_located": true
+    },
+    {
+      "case_number": 13,
+      "public_adapter": "benchmark/construction/tasks/aeroclub-recsys-2025/decision-59503b87fad6790b4ab4/packages-final/run.mjs",
+      "original_runner_root_located": true
+    },
+    {
+      "case_number": 14,
+      "public_adapter": "benchmark/construction/tasks/prediction-interval-competition-ii-house-price/decision-cfe370d7e692b823cc23/packages-final/run.mjs",
+      "original_runner_root_located": true
+    },
+    {
+      "case_number": 15,
+      "public_adapter": "benchmark/construction/tasks/widsdatathon2025/decision-fba72f551270ea6611b5/packages-final/run.mjs",
+      "original_runner_root_located": true
+    },
+    {
+      "case_number": 16,
+      "public_adapter": "benchmark/construction/tasks/animal-clef-2025/decision-3dc8ae373309360801d6/packages-final/run.mjs",
+      "original_runner_root_located": true
+    },
+    {
+      "case_number": 17,
+      "public_adapter": "benchmark/construction/tasks/widsdatathon2025/decision-64861831f0b474a4cd4b/packages-final/run.mjs",
+      "original_runner_root_located": true
+    },
+    {
+      "case_number": 18,
+      "public_adapter": "benchmark/construction/tasks/harmonizing-the-data-of-your-data/decision-d2dc346e1676fb92ae1d/packages-final/run.mjs",
+      "original_runner_root_located": true
+    },
+    {
+      "case_number": 19,
+      "public_adapter": "benchmark/construction/tasks/prediction-interval-competition-ii-house-price/decision-7cabbc7788cd7aa0f6fa/packages-final/run.mjs",
+      "original_runner_root_located": true
+    },
+    {
+      "case_number": 20,
+      "public_adapter": "benchmark/construction/tasks/fathomnet-2025/decision-607fbb1a3d289eca9a46/packages-final/run.mjs",
+      "original_runner_root_located": true
+    },
+    {
+      "case_number": 21,
+      "public_adapter": "benchmark/construction/tasks/you-are-bot/decision-e4c9047d6a77b63180e0/packages-final/run.mjs",
+      "original_runner_root_located": true
+    },
+    {
+      "case_number": 22,
+      "public_adapter": "benchmark/construction/tasks/ml-gen-x-bioreasoning-challenge-track-c/decision-4d708c1a0044e413d98d/packages-final/run.mjs",
+      "original_runner_root_located": true
+    },
+    {
+      "case_number": 23,
+      "public_adapter": "benchmark/construction/tasks/china-real-estate-demand-prediction/decision-b81506ba031e1fc17e1c/packages-final/run.mjs",
+      "original_runner_root_located": true
+    },
+    {
+      "case_number": 24,
+      "public_adapter": "benchmark/construction/tasks/llm-agentic-legal-information-retrieval/decision-8625f7f5837fb93c1dad/packages-final/run.mjs",
+      "original_runner_root_located": true
+    },
+    {
+      "case_number": 25,
+      "public_adapter": "benchmark/construction/tasks/multi-view-pig-posture-recognition/decision-e175c2f0b298e99da93e/packages-final/run.mjs",
+      "original_runner_root_located": true
+    },
+    {
+      "case_number": 26,
+      "public_adapter": "benchmark/construction/tasks/financial-performance-prediction/research-financial-nine-r2-wape-20261022-v2/packages-ready/run.mjs",
+      "original_runner_root_located": true
+    },
+    {
+      "case_number": 27,
+      "public_adapter": "benchmark/construction/tasks/icdar-2025-ColiE_Task2/construction-timeline-components-20261022-564104/packages-final/run.mjs",
+      "original_runner_root_located": true
+    },
+    {
+      "case_number": 28,
+      "public_adapter": "benchmark/construction/tasks/copy-of-flares-identification/document-flares-partial-credit-20261022/organizer-release-articles/packages-final/run.mjs",
+      "original_runner_root_located": true
+    },
+    {
+      "case_number": 29,
+      "public_adapter": "benchmark/construction/tasks/car-price-prediction-x/research-car-price-mae-mse-20261022/packages-final/run.mjs",
+      "original_runner_root_located": true
+    },
+    {
+      "case_number": 30,
+      "public_adapter": "benchmark/construction/tasks/alt-score-data-science-competition/research-altscore-rmse-mae-20261022-v2/packages-ready-20261022-v2/run.mjs",
+      "original_runner_root_located": true
+    },
+    {
+      "case_number": 31,
+      "public_adapter": "benchmark/construction/tasks/education-leaving-uncertain-future/research-education-accuracy-f1-20261022-v2/packages-final/run.mjs",
+      "original_runner_root_located": true
+    },
+    {
+      "case_number": 32,
+      "public_adapter": "benchmark/construction/tasks/event-based-eye-tracking-ais2024/researcher-64d637fc5be570e2163e/packages-final/run.mjs",
+      "original_runner_root_located": true
+    },
+    {
+      "case_number": 33,
+      "public_adapter": "benchmark/construction/tasks/2024-flame-ai-challenge/decision-e75eff49c67e40ed65d3/packages-final/run.mjs",
+      "original_runner_root_located": true
+    },
+    {
+      "case_number": 33,
+      "public_adapter": "benchmark/construction/tasks/2024-flame-ai-challenge/decision-e75eff49c67e40ed65d3/temporary/offline-tmpdir-repair-20261022T104659Z/packages-final/run.mjs",
+      "original_runner_root_located": true
+    },
+    {
+      "case_number": 34,
+      "public_adapter": "benchmark/construction/tasks/cvpr-metafood-3d-food-reconstruction-challenge/decision-4096bca8c7bd8895dde9/packages-ready-20261022-v2/run.mjs",
+      "original_runner_root_located": true
+    },
+    {
+      "case_number": 34,
+      "public_adapter": "benchmark/construction/tasks/cvpr-metafood-3d-food-reconstruction-challenge/decision-4096bca8c7bd8895dde9/packages-ready-20261026-30min/run.mjs",
+      "original_runner_root_located": true
+    },
+    {
+      "case_number": 35,
+      "public_adapter": "benchmark/construction/tasks/housingdataset/researcher-rmse-vs-mae/packages-run-ready-20261103-v2/run.mjs",
+      "original_runner_root_located": true
+    },
+    {
+      "case_number": 36,
+      "public_adapter": "benchmark/construction/tasks/2023-mlmathematical-foundation-of-sia/public-source-mae-vs-mse/packages-run-ready-20261103/run.mjs",
+      "original_runner_root_located": true
+    },
+    {
+      "case_number": 37,
+      "public_adapter": "benchmark/construction/tasks/22122shop/research-accuracy-purchase-f1/packages-run-ready-20261103-v2/run.mjs",
+      "original_runner_root_located": true
+    },
+    {
+      "case_number": 38,
+      "public_adapter": "benchmark/construction/tasks/hse-nn-data-analysis-course-nlp-competition/researcher-accuracy-vs-logloss/packages-run-ready-20261103-v2/run.mjs",
+      "original_runner_root_located": true
+    },
+    {
+      "case_number": 39,
+      "public_adapter": "benchmark/construction/tasks/machine-learning-for-business-with-r-and-rstudio/public-source-rmse-vs-rmsle/packages-run-ready-20261103-v2/run.mjs",
+      "original_runner_root_located": true
+    },
+    {
+      "case_number": 40,
+      "public_adapter": "benchmark/construction/tasks/teco-psda-exercisesheet1-employment/research-macro-f1-accuracy/packages-run-ready-20261103-v2/run.mjs",
+      "original_runner_root_located": true
+    },
+    {
+      "case_number": 41,
+      "public_adapter": "benchmark/construction/tasks/caso-2-muerte-coronaria-2023v1/researcher-auc-vs-accuracy/packages-run-ready-20261103-v2/run.mjs",
+      "original_runner_root_located": true
+    },
+    {
+      "case_number": 42,
+      "public_adapter": "benchmark/construction/tasks/bootcamp-challenge-1-used-cars-price-prediction/public-source-rmse-vs-mae/packages-run-ready-20261103-v2/run.mjs",
+      "original_runner_root_located": true
+    },
+    {
+      "case_number": 43,
+      "public_adapter": "benchmark/construction/tasks/binary-classification-reservation-cancellation/research-accuracy-rocauc/packages-run-ready-20261103-v2/run.mjs",
+      "original_runner_root_located": true
+    },
+    {
+      "case_number": 44,
+      "public_adapter": "benchmark/construction/tasks/oemc-hackathon-global-fapar-modeling/decision-326b3cd67fa11dc7c166/packages-final/run.mjs",
+      "original_runner_root_located": true
+    },
+    {
+      "case_number": 45,
+      "public_adapter": "benchmark/construction/tasks/predict-arbitrage/decision-f13051b9ab9a1c2ab7f9/packages-final/run.mjs",
+      "original_runner_root_located": true
+    },
+    {
+      "case_number": 46,
+      "public_adapter": "benchmark/construction/tasks/IPM3211-City-Heat-Noise/decision-40dca05913a773706913/packages-final/run.mjs",
+      "original_runner_root_located": true
+    },
+    {
+      "case_number": 47,
+      "public_adapter": "benchmark/construction/tasks/predict-potential-spammers-on-fiverr/decision-ed035dd06c51a1915c8e/packages-final/run.mjs",
+      "original_runner_root_located": true
+    },
+    {
+      "case_number": 48,
+      "public_adapter": "benchmark/construction/tasks/predict-potential-spammers-on-fiverr/decision-ecb691f1bd1396d8b1cb/packages-final/run.mjs",
+      "original_runner_root_located": true
+    },
+    {
+      "case_number": 49,
+      "public_adapter": "benchmark/construction/tasks/wine-quality-good-vs-bad-team/decision-eeecc0ae82dee181b58c/packages-final/run.mjs",
+      "original_runner_root_located": true
+    },
+    {
+      "case_number": 50,
+      "public_adapter": "benchmark/construction/tasks/ext-market/decision-bf8faf28653e58f8b254/packages-final/run.mjs",
+      "original_runner_root_located": true
+    }
+  ],
+  "new_document_link_failures": [],
+  "obsolete_public_names": [],
+  "validation_type": "read-only path mapping and original-runner discovery; no data builds or live restoration execution"
+}

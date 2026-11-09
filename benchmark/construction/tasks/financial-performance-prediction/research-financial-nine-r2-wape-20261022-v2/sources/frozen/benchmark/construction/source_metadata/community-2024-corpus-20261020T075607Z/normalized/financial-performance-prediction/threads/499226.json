@@ -1,0 +1,101 @@
+{
+  "competition_id": "financial-performance-prediction",
+  "thread_id": "499226",
+  "discussion": [
+    {
+      "thread_id": "499226",
+      "comment_id": "opening",
+      "source_id": "financial-performance-prediction:thread:499226:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/financial-performance-prediction/discussion/499226",
+      "created_at": "2024-05-01T04:51:56.859Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-20T18:34:58.080708+00:00",
+      "author_name": "NILAY R.",
+      "author_role": "unknown",
+      "text": "How to Join Synnax Lab? \n\n<p>My rank stands at 23. Since top 25 Kagglers ought to join Synnax Lab, what is the procedure for the same? Looking forward to working.</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "499226",
+      "comment_id": "2786845",
+      "source_id": "financial-performance-prediction:thread:499226:2786845",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/financial-performance-prediction/discussion/499226#comment-2786845",
+      "created_at": "2024-05-01T13:12:55.753Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-20T18:34:58.080708+00:00",
+      "author_name": "Danil Zherebtsov",
+      "author_role": "unknown",
+      "text": "<p>Hi Gentelman, please await an email with all the clarifications.</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "499226",
+      "comment_id": "2786879",
+      "source_id": "financial-performance-prediction:thread:499226:2786879",
+      "parent_comment_id": "2786845",
+      "url": "https://www.kaggle.com/competitions/financial-performance-prediction/discussion/499226#comment-2786879",
+      "created_at": "2024-05-01T13:29:37.470Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-20T18:34:58.080708+00:00",
+      "author_name": "NILAY R.",
+      "author_role": "unknown",
+      "text": "<p>Hello Danil, <br>\nI have sent you the mail. My email Id : <a href=\"mailto:nilay.raj2011@gmail.com\">nilay.raj2011@gmail.com</a></p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "499226",
+      "comment_id": "2786022",
+      "source_id": "financial-performance-prediction:thread:499226:2786022",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/financial-performance-prediction/discussion/499226#comment-2786022",
+      "created_at": "2024-05-01T05:50:32.237Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-20T18:34:58.080708+00:00",
+      "author_name": "",
+      "author_role": "unknown",
+      "text": "<p><a href=\"https://www.kaggle.com/ashutoshbhaskar\" target=\"_blank\">@ashutoshbhaskar</a> Me too, I also hope to join</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "499226",
+      "comment_id": "2786846",
+      "source_id": "financial-performance-prediction:thread:499226:2786846",
+      "parent_comment_id": "2786022",
+      "url": "https://www.kaggle.com/competitions/financial-performance-prediction/discussion/499226#comment-2786846",
+      "created_at": "2024-05-01T13:13:27.810Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-20T18:34:58.080708+00:00",
+      "author_name": "Danil Zherebtsov",
+      "author_role": "unknown",
+      "text": "<p>I cannot find your email in our database. Could you please message me at <a href=\"mailto:danil@synnax.ai\">danil@synnax.ai</a></p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "499226",
+      "comment_id": "2786858",
+      "source_id": "financial-performance-prediction:thread:499226:2786858",
+      "parent_comment_id": "2786846",
+      "url": "https://www.kaggle.com/competitions/financial-performance-prediction/discussion/499226#comment-2786858",
+      "created_at": "2024-05-01T13:21:36.900Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-20T18:34:58.080708+00:00",
+      "author_name": "",
+      "author_role": "unknown",
+      "text": "<p>Sorry to trouble you, brother, here is my email: <a href=\"mailto:hslingskr@163.com\">hslingskr@163.com</a></p>",
+      "body_available": true
+    }
+  ],
+  "raw_pages": [
+    "raw/financial-performance-prediction/threads/499226/000001.json"
+  ],
+  "coverage": {
+    "discussion_complete": true,
+    "api_pagination_complete": true,
+    "historical_completeness": "unknown",
+    "reported_comment_count": 5,
+    "comments_recovered": 5,
+    "notes": "Current API content; edits/deletions and organizer roles are not recoverable from this endpoint."
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "schema_version": "2.3",
+  "competition_id": "informs-ras-2026-problem-solving-competition",
+  "group_id": "decision-e81157b4e42ddb052248",
+  "assessment": {
+    "group_id": "decision-e81157b4e42ddb052248",
+    "evaluation_decision": "Whether an intermediate yard on a merchandise block's physical path must also be a block boundary, rather than permitting intact passage through that yard.",
+    "human_question": {
+      "status": "observed",
+      "summary": "A participant asked whether passing physically through yard C requires replacing block AB with blocks AC and CB, even without an intended classification operation.",
+      "evidence": [
+        {
+          "source_id": "informs-ras-2026-problem-solving-competition:thread:703544:3466466",
+          "quote": "<p>3) Say if C is another yard, do we need to forcefully consider that the route consists of two blocks AC and CB (even if its just passing through C)?</p>"
+        }
+      ]
+    },
+    "pre_clarification_point": "2026-06-04T06:44:50.557Z, thread:703544:3466466; before the related June 20 reply in thread 704289.",
+    "evidence": [
+      {
+        "source_id": "informs-ras-2026-problem-solving-competition:thread:703544:3466466",
+        "quote": "<p>\"A block defines a service arc from one yard to another, but the physical route on the rail network is a separate decision that depends on link capacity interactions with other blocks.\"</p>",
+        "supports": "The question itself preserves task wording distinguishing service arcs from physical routes. This distinction was not entirely absent from the participant's evidence."
+      },
+      {
+        "source_id": "informs-ras-2026-problem-solving-competition:thread:702510:opening",
+        "quote": "<p>Hi, According to the problem description (Section 1.1 ), commodities of type Intermodal and Automobile are required to have a direct blocking sequence – i.e., a single block from origin to destination. Multi-block sequences are permitted only for Merchandise, Coal, and Grain.</p>",
+        "supports": "A May 24 discussion reports an existing direct-only rule for intermodal and automobile, narrowing the defensible reconstruction to a commodity that permits multiple blocks."
+      },
+      {
+        "source_id": "informs-ras-2026-problem-solving-competition:thread:704289:3475633",
+        "quote": "Commodities are allowed to physically pass through any node type, as long as the submitted physical path is valid. The main distinction is in the blocking sequence: Intermodal and Automobile commodities may physically pass through intermediate nodes or yards, but they cannot be reclassified there. Their blocking sequence must remain a single direct block from origin to destination, while Merchandise, Coal, and Grain may use multi-block sequences with reclassification at intermediate yards.",
+        "supports": "A related June 20 reply explains the traversal/sequence distinction. Its author's organizer authority is not verified in the supplied records."
+      },
+      {
+        "source_id": "informs-ras-2026-problem-solving-competition:thread:704289:3477276",
+        "quote": "It applies to car volume handled at an intermediate yard when a blocking sequence transfers from one block to another.",
+        "supports": "The June 21 reply connects C3 handling to block transfers, not simply to physical presence at a yard."
+      },
+      {
+        "source_id": "informs-ras-2026-problem-solving-competition:page:2:Description",
+        "quote": "The total volume of railcars handled (classified) at each yard must not exceed this capacity. It does not apply to blocks bypassing such a yard.",
+        "supports": "The current task description expressly recognizes yard bypass; this is not evidence of the wording available on June 4."
+      },
+      {
+        "source_id": "informs-ras-2026-problem-solving-competition:page:8:Evaluation",
+        "quote": "A solution that fails any constraint is deemed infeasible.",
+        "supports": "Mandatory block boundaries can affect evaluation through feasibility, independently of changes in operating cost."
+      }
+    ],
+    "history": {
+      "verification": "partial",
+      "before": "The June 4 question quotes the service-arc/physical-route distinction, and the May 24 discussion reports the direct-only commodity restriction. Neither establishes the full contemporary traversal policy for merchandise. Current pages retrieved October 13 cannot establish earlier wording, and contemporary validators, README files and data were not inspected. Discussion timestamps also do not establish that the recovered text was never edited.",
+      "reply": "Peiran Han's June 20 reply in related thread 704289 provides a relevant traversal explanation; the June 21 reply links intermediate handling to block transfers. All supplied discussion roles are unknown. The later update announcement in thread 702510 concerns validator revisions and does not establish a traversal clarification or its implementation.",
+      "classification": [
+        "uncertain_history"
+      ]
+    },
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": {
+      "verdict": "insufficient_evidence",
+      "reason": "The request is verified, but participant uncertainty does not establish two rules compatible with the complete June 4 evidence. The participant already quoted a distinction between service arcs and physical routes, and current documentation expressly permits bypass. Mandatory splitting is a discussion-grounded proposed alternative, not a verified historical rule. The pair below is therefore an intervention scenario, not a confirmed historical ambiguity.",
+      "interpretations": [
+        {
+          "id": "A",
+          "rule": "Proposed merchandise rule: an opened block may contain intermediate yard nodes on its valid physical path without creating block boundaries. Classification handling and C3 usage arise only at intermediate transfers in the submitted blocking sequence; passage alone creates no additional block or handling charge.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "informs-ras-2026-problem-solving-competition:thread:703544:3466466",
+            "informs-ras-2026-problem-solving-competition:thread:704289:3475633",
+            "informs-ras-2026-problem-solving-competition:thread:704289:3477276",
+            "informs-ras-2026-problem-solving-competition:page:2:Description"
+          ],
+          "why_compatible": "Supported for the proposed reconstruction by the service-arc distinction, later traversal explanation and current bypass clause. Historical availability of the complete rule is not verified."
+        },
+        {
+          "id": "B",
+          "rule": "Proposed merchandise rule: every intermediate yard on a physical itinerary must be an explicit boundary between submitted blocks. A submitted block whose physical path contains an internal yard is infeasible; the evaluator does not silently rewrite it. Explicitly submitted split blocks incur the unchanged per-block costs, track usage and intermediate-transfer handling terms.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "informs-ras-2026-problem-solving-competition:thread:703544:3466466",
+            "informs-ras-2026-problem-solving-competition:page:2:Description",
+            "informs-ras-2026-problem-solving-competition:page:8:Evaluation"
+          ],
+          "why_compatible": "The question explicitly proposes forced AC/CB blocks. Rejecting an unsplit submission operationalizes that proposal under the documented feasibility-validation framework. It is compatible with the intervention package, not with all explicit statements in the current full documentation, and is not claimed to be Kaggle policy."
+        }
+      ]
+    },
+    "reconstruction": {
+      "status": "ready_to_prepare",
+      "route": "researcher_intervention",
+      "researcher_choices": [
+        "Restrict the assessed scenario to merchandise. Do not change intermodal or automobile direct-only restrictions or construct reference labels differently.",
+        "Use a fixed single-case merchandise instance and preserve its nodes, links, demands, settings and output schema across packages. Fixed task facts serve as the reference information in this optimization task; there are no classification labels to regenerate.",
+        "Construct an intervention package from recovered task wording rather than claim a historical replay. Omit only statements that explicitly settle intact passage versus mandatory block boundaries, including the current bypass clause; record these omissions in package provenance.",
+        "Retain the distinction between physical paths and service arcs, physical-path connectivity, single commodity type, directional blocks and all unrelated constraints.",
+        "Select A as the proposed resolved rule. B is a researcher operationalization of the forced-splitting question, with rejection rather than automatic splitting or hidden cost imputation.",
+        "Apply ordinary block fixed costs and transfer handling only to explicit submitted blocks and sequence transfers under both rules. B changes block-boundary admissibility, not an independent C3 accounting convention.",
+        "Freeze minimum-volume distance to endpoint shortest-path distance, circuitousness to the displayed strict inequality, and interchange charges to block endpoint carrier ownership.",
+        "For this isolated single-case comparison, order feasible outputs above infeasible outputs and order feasible outputs by negative operating cost. This feasibility-first ordering is a researcher-selected implementation of the two-phase evaluation description, not a reconstruction of the unspecified Kaggle tier normalization.",
+        "Do not give the benchmark agent the participant's question, forum replies or this assessment. Supply a clean task statement and identical public inputs/output format."
+      ],
+      "ambiguous_package": "A labeled intervention task for merchandise blocking, preserving the documented separation of block design, blocking sequence and physical route, the JSON output schema, fixed network and demand facts, objective terms and unrelated constraints. It leaves unspecified whether internal physical yard nodes require block boundaries. Remove only wording that directly answers that decision, with removal documented outside the agent-facing package.",
+      "resolved_addition": "Proposed researcher specification A: A merchandise block may pass intact through an intermediate yard on its physical route. Such passage does not require an additional block and does not itself create classification handling cost or C3 usage. Intermediate classification is determined by transfers between explicit blocks in the submitted blocking sequence.",
+      "matched_comparison_blockers": [],
+      "missing_sources": [
+        "June 4 versions of Introduction, Description and the validator README/code, needed to strengthen historical verification rather than define this intervention.",
+        "Independent role evidence for Peiran Han, needed before treating the related replies as authoritative.",
+        "Actual released network, demand and settings files and candidate solution files, needed for empirical measurement.",
+        "Unavailable body of thread 702510 comment 3464899."
+      ]
+    },
+    "consequence": {
+      "status": "plausible_unverified",
+      "mechanism": "An inexpensive one-block route through an intermediate yard can be feasible under A but infeasible under B. A competing one-block route that avoids internal yards, or an explicitly split itinerary, can remain feasible under both. The former can be preferred under A on operating cost and lose under B on feasibility. Explicit splitting also adds block fixed costs and transfer handling and may bind C2, C3 or minimum-volume constraints. These are mechanisms, not measured Kaggle ranking effects.",
+      "evidence_or_witness": "The forced AC/CB alternative is stated in thread:703544:3466466; current Description defines per-block fixed costs, intermediate-transfer handling and feasibility constraints. No numerical witness or actual-output reversal has been measured.",
+      "empirical_check": "On one fixed released merchandise case, locate an OD with a feasible physical route containing an internal yard and an alternative route or explicit split sequence. Freeze two complete, format-valid outputs P and Q, all reference facts and all unrelated scoring conventions. Evaluate each under A and B without rewriting outputs. Report feasibility transitions and, when both outputs are feasible, the oriented margin S(P)-S(Q) with S=-Operating Cost. If one becomes infeasible, report the categorical feasibility preference separately rather than invent a finite score margin. Current margins are unknown; verify affected routes exist in actual task data before claiming a task consequence."
+    },
+    "prioritization": {
+      "fixed_annotations": true,
+      "policy_change_only": false,
+      "alternatives_supported": true,
+      "operationalizable": true,
+      "isolatable": true,
+      "reason": "The human question explicitly supplies forced splitting, while the quoted service/route distinction and related replies support intact passage. Both can be implemented as merchandise block-boundary admissibility rules with unchanged demand and network facts. Readiness is for a labeled researcher intervention using the specified feasibility-first comparison, not historical replay or exact Kaggle leaderboard reproduction. Actual affected cases and ranking effects remain unmeasured."
+    },
+    "rq1_recommendation": "include_after_human_review",
+    "next_action": "Prepare the provenance-labeled merchandise intervention and run the fixed-output feasibility/cost check on released data; separately seek role evidence and contemporary validator material to improve the historical assessment."
+  },
+  "upstream_corrections": [
+    "The empty candidate reply_evidence misses relevant June 20 traversal wording in thread 704289 and June 21 transfer-based handling wording. These are relevant replies, although their authority is unverified.",
+    "Dated traversal discussion is recovered: thread 704289 comment 3475633 was posted June 20. What remains unknown is the earlier task wording, edit history, authority and validator implementation.",
+    "The June 4 question already quotes the service-arc/physical-route distinction. A reconstruction must not describe that distinction as wholly missing from the participant's evidence.",
+    "Mandatory reblocking does not justify silently splitting submitted blocks and charging extra costs. The proposed operationalization rejects unsplit blocks; costs change only for explicit split outputs.",
+    "Keep the direct-only validator bug and the request to relax intermodal/automobile restrictions separate from this decision. They do not establish historical ambiguity about merchandise pass-through."
+  ]
+}

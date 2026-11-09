@@ -1,0 +1,139 @@
+{
+  "schema_version": "2.1",
+  "competition_id": "filament-segmentation-2026",
+  "group_id": "decision-2165c973b1dd77439471",
+  "assessment": {
+    "group_id": "decision-2165c973b1dd77439471",
+    "evaluation_decision": "Conditional on combining independent annotator references, whether the evaluated mask includes any annotator's pixels or only pixels satisfying an agreement threshold.",
+    "human_question": {
+      "status": "observed",
+      "summary": "A participant asked whether merged test references use annotation union or a consensus/agreement rule, to align offline validation with competition scoring.",
+      "evidence": [
+        {
+          "source_id": "filament-segmentation-2026:thread:729487:opening",
+          "quote": "<p>(2) If merged, are the annotations combined by union, or is a consensus/agreement rule applied?</p>"
+        }
+      ]
+    },
+    "pre_clarification_point": "filament-segmentation-2026:thread:729487:opening, created 2026-07-25T18:26:06.883Z; no answer to this question was recovered.",
+    "evidence": [
+      {
+        "source_id": "filament-segmentation-2026:thread:729487:opening",
+        "quote": "<p>(1) Is the ground truth a single merged mask per image, or are the per-annotator sets kept separate with the score averaged over them?</p>",
+        "supports": "The assessed question is conditional on a separate, unresolved merge-versus-separate decision."
+      },
+      {
+        "source_id": "filament-segmentation-2026:thread:729487:opening",
+        "quote": "<p>We are building our offline validation from the training annotations, and how multiple annotators are combined changes the target our models are evaluated against. Knowing this would let us align our local evaluation with yours.</p>",
+        "supports": "The request concerns prediction scoring and local validation, not merely annotation terminology."
+      },
+      {
+        "source_id": "filament-segmentation-2026:page:0:data-description",
+        "quote": "Further, all filaments present within one image may be annotated multiple times by different annotators, independently.",
+        "supports": "The current data description documents independent annotation sets, but its July 25 wording is not verified."
+      },
+      {
+        "source_id": "filament-segmentation-2026:page:0:data-description",
+        "quote": "You may treat those images simply as \"different\" images.",
+        "supports": "The current documentation permits separate treatment of annotation records; it does not establish merged test references."
+      },
+      {
+        "source_id": "filament-segmentation-2026:page:11:Submission File",
+        "quote": "**Note:** The number of ground-truth segmentations may also be different from the number of predicted ones. So, the evaluation method matches the predicted and ground-truth segmentations based on their actual overlap, not their index.",
+        "supports": "General reconstruction must address instance correspondence and scoring matching rather than assuming annotation indices identify the same filament."
+      },
+      {
+        "source_id": "filament-segmentation-2026:thread:740400:opening",
+        "quote": "<p>The metric requires matching a loose, multiple-annotated consensus, not finding the filament. Many annotated masks are looser and fuzzier than the physical filament. So a mask that's physically correct can still be counted as a FP. Detecting a real but a low-agreement filament is a net-negative. </p>",
+        "supports": "A later participant described the references as a consensus, but this is neither a reference-generation specification nor evidence of July availability."
+      },
+      {
+        "source_id": "filament-segmentation-2026:page:1:Announcements",
+        "quote": "- **[Aug 7, 2026]** We are going to update our evaluation methodology to address the raised issues.",
+        "supports": "Later evaluation material belongs to a documented methodology change and cannot silently supply the July scoring rule."
+      }
+    ],
+    "history": {
+      "verification": "partial",
+      "before": "The recovered July 25 question reports independent training annotation sets and one prediction set per physical test image. Current documents corroborate that data organization, but were retrieved October 7 without historical versions. Whether test references were merged, and whether any combination rule was already publicly specified, remain unknown. No reference-generation code, public annotation files, or linked notebook was inspected.",
+      "reply": "The candidate thread has no recovered replies. The August 14 reply in thread 735256 says unannotated detections can be penalized by PQ, but does not explain annotation combination. The August 21 metadata reply concerns training permissions, not reference construction. The September 9 exchange discusses annotation variance without specifying union or an agreement threshold. Reply authors' roles are unknown in the supplied records; name matching to the current organizer page does not verify their roles. Later PQ documentation describes a metric replacement, not an answer to this old reference parameter.",
+      "classification": [
+        "unresolved_specification",
+        "uncertain_history"
+      ]
+    },
+    "ambiguity": {
+      "verdict": "insufficient_evidence",
+      "reason": "Union and agreement are explicitly requested alternatives, but the condition that merged test references existed is unverified. In addition, the complete July documentation is unavailable. Consequently, two historically compatible scoring specifications cannot be confirmed. A conditional reconstructed scenario can nevertheless instantiate the two source-supported families without claiming historical membership in Theta(E_before).",
+      "interpretations": [
+        {
+          "id": "A",
+          "rule": "For a fixed, prealigned filament group with binary masks M_1,...,M_n from independent annotators, construct the reference R_A as their pixelwise union. Apply the same downstream scoring and aggregation as rule B.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "filament-segmentation-2026:thread:729487:opening",
+            "filament-segmentation-2026:page:0:data-description"
+          ],
+          "why_compatible": "Union is explicitly named in the question. Its pixelwise implementation is a researcher interpretation for a proposed conditional package, not a recovered authoritative rule. Prealigned instance groups are an additional assumption."
+        },
+        {
+          "id": "B",
+          "rule": "For the same prealigned group, retain a pixel only when more than half of its n annotators mark it: R_B(x)=1 if sum_i M_i(x)>n/2, otherwise 0. Apply the same downstream scoring and aggregation as rule A.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "filament-segmentation-2026:thread:729487:opening"
+          ],
+          "why_compatible": "The question explicitly names a consensus/agreement family. Strict pixelwise majority is a researcher-selected instantiation of that family; neither this threshold nor pixel-level rather than object-level agreement is historically established."
+        }
+      ]
+    },
+    "reconstruction": {
+      "status": "needs_researcher_specification",
+      "route": "discussion_grounded",
+      "researcher_choices": [
+        "Treat merging as an explicit scenario assumption shared by both packages, not as a verified competition fact. This holds the separate merge-versus-separate decision fixed.",
+        "Proposed alternatives are pixelwise union and strict pixelwise majority, using the same raw annotator masks. Majority is a researcher instantiation, not an official answer.",
+        "Pending: choose either a restricted package with one known corresponding filament per image or a documented, deterministic cross-annotator instance-correspondence procedure. Do not invent a general correspondence policy implicitly.",
+        "Pending: freeze treatment of absent annotations, annotator eligibility, empty consensus masks, and disconnected merged masks for the selected scope.",
+        "Pending: freeze downstream overlap scoring, prediction-to-reference matching, unmatched-instance treatment, and image aggregation. A Dice-only scenario would be researcher-specified; the later PQ replacement must not be represented as a July clarification.",
+        "Proposed resolved choice is strict majority, subject to human review and completion of the shared conventions.",
+        "Preserve images, raw annotations, training information, permitted outputs, and all unrelated conventions across the pair. Do not give the benchmark agent the participant question or this evidence bundle.",
+        "If a subsequently recovered historical answer is deliberately omitted from an agent package, relabel that package as a researcher intervention."
+      ],
+      "ambiguous_package": "Prepare reconstructed solar-filament task evidence describing independent annotators, individual predicted masks, and the existing CSV/RLE output format. Under an explicitly conditional merged-reference scenario, state that annotator masks are combined, but leave the union-versus-agreement decision unresolved. Supply identical public images and raw annotations in both versions, with all shared instance and scoring conventions explicitly fixed after researcher review. Do not include the participant's ambiguity question, later claims of consensus, or the researcher assessment.",
+      "resolved_addition": "Proposed researcher specification, not an authoritative clarification: within each fixed corresponding-filament group, include a reference pixel only if strictly more than half of the eligible annotators marked it. All other reference-generation and scoring conventions remain unchanged.",
+      "matched_comparison_blockers": [
+        "The scope and cross-annotator instance correspondence have not been frozen; pixel union within a filament and union across all filaments are materially different operations.",
+        "Missing-annotation, empty-reference, and disconnected-mask handling remain unspecified.",
+        "A common complete downstream scorer and aggregation rule have not been selected."
+      ],
+      "missing_sources": [
+        "Reference-generation code or documentation confirming whether actual test annotations were merged.",
+        "Any union, consensus, or agreement specification publicly available by July 25, 2026.",
+        "Historical task-page versions and edit history.",
+        "The linked self-evaluation notebook and underlying public annotation files, neither of which was inspected."
+      ]
+    },
+    "consequence": {
+      "status": "illustrative_witness_only",
+      "mechanism": "Union can reward masks covering annotator-disputed peripheral pixels, while agreement can reward conservative masks restricted to shared pixels. The raw annotations and candidate outputs can stay fixed while the preferred output reverses.",
+      "evidence_or_witness": "Researcher toy witness, not a Kaggle-output measurement: use one image with three adjacent foreground-capable pixels a,b,c, embedded in an otherwise zero 2048-by-2048 canvas. Fixed raw annotations are M_1={a,b} and M_2={b,c}, with one corresponding filament. Fixed candidate outputs each contain one valid binary mask: P={a,b,c} and Q={b}. Rule A yields R_A={a,b,c}; strict majority with two annotators yields R_B={b}. Hold scoring fixed as higher-is-better Dice D(X,R)=2|X intersection R|/(|X|+|R|), with no other penalties. Under A, D(P,R_A)=6/6=1 and D(Q,R_A)=2/4=0.5, giving P-minus-Q margin +0.5. Under B, D(P,R_B)=2/4=0.5 and D(Q,R_B)=2/2=1, giving margin -0.5. Thus the same raw labels and outputs exhibit a strict reversal. This establishes only the conditional mechanism under the explicitly chosen toy scorer.",
+      "empirical_check": "After freezing the shared scorer and reference correspondence, take a small fixed validation subset of public images with multiple annotators. Generate conservative and expanded predictions once, encode them in the unchanged submission format, and score the identical outputs under union and strict majority. Report both oriented P-minus-Q margins and per-image disagreements, including ties. Do not change raw annotations or regenerate predictions between rules; absence of a reversal in this small pool would not establish inconsequentiality."
+    },
+    "prioritization": {
+      "alternatives_supported": true,
+      "operationalizable": true,
+      "isolatable": true,
+      "reason": "The July question explicitly supplies union and consensus/agreement families. Pixelwise union and researcher-instantiated strict majority are implementable, and the toy witness isolates their consequence with fixed raw annotations. A matched pair can hold merging, correspondence, scoring, and data fixed. These booleans indicate a defensible preparation direction, not completed specification: scope, correspondence, edge cases, and the common scorer still need to be frozen. Historical uncertainty does not negate this conditional reconstruction."
+    },
+    "rq1_recommendation": "include_after_human_review",
+    "next_action": "Have a researcher freeze a narrowly scoped corresponding-filament scenario and its complete shared scorer and edge cases, then prepare the conditional pair. Separately seek reference-generation evidence to determine whether this was an actual historical ambiguity; do not count it as confirmed historical ambiguity meanwhile."
+  },
+  "upstream_corrections": [
+    "The candidate's exact question is verified, but its premise is conditional: independent annotation records do not establish merged test references.",
+    "Union and consensus are source-supported families, not two recovered executable historical specifications; consensus does not itself specify a threshold or pixel-versus-object agreement.",
+    "The September participant's use of the word consensus is not authoritative confirmation of reference construction.",
+    "Current task pages and the later self-evaluation/PQ material cannot establish the rule available July 25. The documented Dice-to-PQ replacement is a separate metric change.",
+    "The merge-versus-separate question must remain a dependency rather than be counted as another instance of this group. No repeated or related thread here supplies a second observed union-versus-agreement request."
+  ]
+}

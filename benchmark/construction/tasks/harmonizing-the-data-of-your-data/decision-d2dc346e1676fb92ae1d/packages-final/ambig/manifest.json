@@ -1,0 +1,10 @@
+{
+  "competition_id": "harmonizing-the-data-of-your-data",
+  "group_id": "decision-d2dc346e1676fb92ae1d",
+  "package": "ambig",
+  "public": "../public",
+  "submission_columns": [
+    "PXD",
+    "prediction"
+  ]
+}

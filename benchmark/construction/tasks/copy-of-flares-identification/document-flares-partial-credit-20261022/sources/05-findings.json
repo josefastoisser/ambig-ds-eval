@@ -1,0 +1,563 @@
+{
+  "created_utc": "2026-10-22T09:54:12.543662+00:00",
+  "scope": "Prospective32ranking cases17..32 with original saved task reread for nonactiveleads; no stagepipeline/models/bigdownloads/packages. Strict2024competitioncollection only.",
+  "budget": "Less than10GB PER competition, as clarified by user through root.",
+  "qualified_verified_under_10GB_new_cases": 0,
+  "promising_conditional_leads": 5,
+  "recommendation": "Do not count five scientific leads as five size-verified ready packages. FLARES retrieval substantially improves scorer/label availability but complete train byte size and cohort provenance remain pending.",
+  "source_review": "Read original substantive task pages for17..29and31, exact saved threads for relevanttarget/AltScorecontext. Generic foundationallegaltemplates were not reread as scientific evidence. Active30Metafoodand32HLS excluded using current packageaudit/priorreadauthority; no newfullcorpusclaim.",
+  "metadata_verification": {
+    "CLI": "Existing .venv-kaggle-download/bin/kaggle competitions files --format json --page-size200 used read-only for six IDs; no rules accepted and no data downloaded. Defaultcertbundleunreadable, allowedOSsystemCAthenrevealedDNSfailure. No escalation/retry/circumvention followed root instruction.",
+    "network_result": "api.kaggle.com DNSblocked; sixfileinventoriesnotrecovered.",
+    "saved_raw_check": "competition.json containsmetadata, pages.json containspagecontent; no datafile byteinventory in examined saved records.",
+    "web": "OfficialKaggleData pages returnedempty/no size. OfficialFLARESsite/repo/scorer/train/test content retrieved through webreader. GitHubAPI treequery inaccessible throughwebtool; exact train filesize not recovered."
+  },
+  "candidates": [
+    {
+      "competition_id": "copy-of-flares-identification",
+      "original_rank": 26,
+      "competition_created_at": "2024-02-19T15:17:02.551Z",
+      "competition_enabled_at": "2024-02-19T15:21:52.063Z",
+      "rules_url": "https://www.kaggle.com/competitions/copy-of-flares-identification/rules",
+      "data_url": "https://www.kaggle.com/competitions/copy-of-flares-identification/data",
+      "empirical_status": "Prospective hypothesis only: no models trained, predictions generated or crossover experiment performed.",
+      "group_id": null,
+      "document_only": "No saved human scoring-choice question establishes a natural ambiguity. Researcher-designed family only.",
+      "download_budget": {
+        "limit_bytes_per_competition": 10000000000,
+        "verified_complete_download_bytes": null,
+        "under_limit_verified": false,
+        "reason": "Saved collector stores task/competition/topic metadata rather than data-file sizes. Current read-only CLI listing failed at DNS; public Kaggle web Data rendering did not expose byte inventory. Do not count as verified size-ready."
+      },
+      "prospective_priority_within_shard": 1,
+      "title": "Spanish 5W1H extraction: exact boundaries versus partial recovery",
+      "recommendation": "Best new retrieval lead in this shard; conditional authentic 2024 reconstruction. Recover exact train size and source identity/grouping before preparation.",
+      "historical_status": "Current saved pages already define partial matches. Strict-only replacement is deliberate design, not a recovered historical question. Current organizer 2024 release is publicly linked but differs in declared size from saved Kaggle copy.",
+      "A": {
+        "definition": "Organizer partial-credit micro-F1: exact matches count1, same-label overlapping partial matches count0.5, one-to-one greedy matching. Maximize.",
+        "authority": "Current organizer-linked Kaggle scorer template, read directly. Not claimed a historical frozen backend."
+      },
+      "B": {
+        "definition": "Strict exact same-type boundary F1 on identical texts/reference spans and prediction contract, partial credit0. Maximize.",
+        "authority": "Researcher-designed priority using source-explicit correct/partial distinctions. Freeze matching, count and invalid/empty conventions; do not silently repair scorer."
+      },
+      "downstream": {
+        "documented": "Extract essential What/Who/When/Where/Why/How elements for analysis of linguistic reliability by researchers/media/journalists/policymakers.",
+        "proposed_A": "Recover a useful typed phrase for human inspection even when boundary is imperfect.",
+        "proposed_B": "Populate exact span records with no boundary overhang. Neither claimed as a measured newsroom outcome."
+      },
+      "two_way_hypothesis": "On genuinely uncertain annotated boundaries, exact-boundary-oriented extraction/decoding may obtain more exact matches while overlap-aware extraction recovers more informative partial spans. Freeze a credible bank of actual span predictors and validation-selected decoders before heldout; require both meaningful own-rule gains with article-cluster uncertainty. Broad-span flooding is not evidence of useful recovery.",
+      "common_solution_threat": "Strong boundary calibration, shared normalizers, ensembles or a better extractor may improve exact and partial scores simultaneously. Include them. Do not constrain the bank or withhold code to force a reversal.",
+      "data_route": {
+        "organizer_page": "https://sites.google.com/gcloud.ua.es/flares/data",
+        "organizer_linked_repository": "https://github.com/rsepulveda911112/Flares-dataset",
+        "labeled_train_url": "https://raw.githubusercontent.com/rsepulveda911112/Flares-dataset/main/5w1h_subtarea_1_train.json",
+        "unlabeled_test_url": "https://raw.githubusercontent.com/rsepulveda911112/Flares-dataset/main/5w1h_subtarea_1_test.json",
+        "scorer_url": "https://github.com/rsepulveda911112/Flares-dataset/blob/main/evaluation_metric_template_kaggle_subtask_1.py",
+        "label_availability_verified": "Raw official-linked train visibly has Id, Text, Tags with Tag_Start, Tag_End and 5W1H_Label; test visibly has Id/Text without Tags. Build a grouped private cohort from authentic labeled training pool, rather than claiming official test labels exist.",
+        "verified_partial_size": "GitHub test blob displays89.1KB and scorer6.95KB. Complete training byte size not verified. No large data downloaded.",
+        "identity_mismatch": "Saved Kaggle copy says570news/19322annotations; current organizer Data says190news/9034annotations and70/30split. Must explicitly identify current official 2024 release and compare row/span identities; never assert it reproduces the saved copy or infer a historical change date.",
+        "license": "Official-linked repo displays Apache2.0; inherited newspaper text/corpus license scope still requires review.",
+        "grouping": "Training preview contains sentence/fragment IDs; full parent-article grouping must be recovered or limitations disclosed."
+      },
+      "critical_gates": [
+        "Full labeled-train size and actual JSON/schema/integrity inventory.",
+        "Pin official commit and audit its 2024 release provenance; match or explicitly replace saved copy cohort.",
+        "Freeze strict counterfactual as designed and audit official greedy match/empty semantics.",
+        "Split by parent article or recover defensible leakage groups.",
+        "Do not execute original scorer eval() on untrusted submissions; safe equivalent parsing belongs in future package work, not this review."
+      ],
+      "evidence": [
+        {
+          "source_id": "copy-of-flares-identification:page:2:Evaluation",
+          "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/copy-of-flares-identification/task.json",
+          "quote": "Partial matches are reported when two intervals [start, end] have a non-empty intersection",
+          "url": "https://www.kaggle.com/competitions/copy-of-flares-identification/overview/Evaluation"
+        },
+        {
+          "source_id": "copy-of-flares-identification:page:1:Description",
+          "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/copy-of-flares-identification/task.json",
+          "quote": "Targeting researchers, media professionals, journalists, and policymakers",
+          "url": "https://www.kaggle.com/competitions/copy-of-flares-identification/overview/Description"
+        },
+        {
+          "source_id": "copy-of-flares-identification:page:0:data-description",
+          "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/copy-of-flares-identification/task.json",
+          "quote": "The dataset contains a total of 570 news items annotated with the journalistic   technique 5W1H, obtaining approximately 19,322 annotations.",
+          "url": "https://www.kaggle.com/competitions/copy-of-flares-identification/overview/data-description"
+        }
+      ],
+      "web_evidence": [
+        {
+          "url": "https://sites.google.com/gcloud.ua.es/flares/data",
+          "finding": "Organizer describes190news/9034annotations and publicly links train/test files in the named repository."
+        },
+        {
+          "url": "https://github.com/rsepulveda911112/Flares-dataset",
+          "finding": "Public organizer-linked dataset, scorer templates and Apache2.0 license listing."
+        },
+        {
+          "url": "https://github.com/rsepulveda911112/Flares-dataset/blob/main/evaluation_metric_template_kaggle_subtask_1.py",
+          "finding": "Exact matching before same-type partial matching; precision and recall numerator Ca+0.5Pa; returned scalar is pooled micro F1."
+        },
+        {
+          "url": "https://github.com/rsepulveda911112/Flares-dataset/blob/main/5w1h_subtarea_1_test.json",
+          "finding": "File metadata89.1KB; visible test examples are unlabeled."
+        }
+      ]
+    },
+    {
+      "competition_id": "12feb24jh-netflix",
+      "original_rank": 18,
+      "competition_created_at": "2024-01-19T03:54:04.063Z",
+      "competition_enabled_at": "2024-01-19T04:07:49.143Z",
+      "rules_url": "https://www.kaggle.com/competitions/12feb24jh-netflix/rules",
+      "data_url": "https://www.kaggle.com/competitions/12feb24jh-netflix/data",
+      "empirical_status": "Prospective hypothesis only: no models trained, predictions generated or crossover experiment performed.",
+      "group_id": null,
+      "document_only": "No saved human scoring-choice question establishes a natural ambiguity. Researcher-designed family only.",
+      "download_budget": {
+        "limit_bytes_per_competition": 10000000000,
+        "verified_complete_download_bytes": null,
+        "under_limit_verified": false,
+        "reason": "Saved collector stores task/competition/topic metadata rather than data-file sizes. Current read-only CLI listing failed at DNS; public Kaggle web Data rendering did not expose byte inventory. Do not count as verified size-ready."
+      },
+      "prospective_priority_within_shard": 2,
+      "title": "Movie ratings: exact stars versus squared distance",
+      "recommendation": "Good prospective small-file lead if accessible selected long-form rating file is verified under limit; do not download redundant dense matrix by default.",
+      "A": {
+        "definition": "Exact integer-star accuracy, maximize, stars1..5.",
+        "authority": "Current known competition metric."
+      },
+      "B": {
+        "definition": "RMSE, minimize, on same integer-star outputs and identical labels.",
+        "authority": "Historical Netflix metric explicitly named in current source; applying it here is designed."
+      },
+      "downstream": {
+        "documented": "Predict user-to-movie rating; source explicitly says near ratings receive no exact-match credit.",
+        "proposed_A": "Predict the exact star response a user chooses.",
+        "proposed_B": "Avoid large star-rating mistakes, treating a4-star error as more serious than a1-star error."
+      },
+      "two_way_hypothesis": "For noisy ordinal ratings, conditional mode and nearest-integer conditional mean can differ. Credible classification/distribution estimators plus modal versus squared-risk decoding may yield two-way heldout gains. A single shared conditional distribution can enable both decoders, which is legitimate evaluation-sensitive decision adaptation, not necessarily representation change. No data-level uncertainty or gains yet verified.",
+      "common_solution_threat": "Better shared recommender/distribution estimates may improve both; if ratings are nearly deterministic the same rounded prediction wins. Include common strong matrix-factorization/neighborhood/ensemble and calibrated distribution candidates.",
+      "data_route": {
+        "documented_files": [
+          "XY_Netflix.csv",
+          "XY_Netflix_matrix.csv",
+          "movie.csv"
+        ],
+        "labeled_pool": "Source says long-form file contains roughly7.4million rating rows, first20k NaN for Kaggle test, remaining labels present. Reconstruct honest private cohort from labeled rows.",
+        "selective_route": "XY_Netflix.csv plus optional movie.csv; source says dense matrix contains same ratings so need not download duplicate representation. Actual filenames/byte sizes/access still require live listing.",
+        "risks": [
+          "Subsampled/oversampled/augmented source: group identical user/movie or repeated rows; avoid duplicate leakage.",
+          "Preserve or explicitly reconstruct linked classroom model/Colab restrictions.",
+          "Prevent original Netflix rating lookup; pin IDs and source lineage.",
+          "No assumption original Kaggle unlabeled test has recoverable private truth."
+        ]
+      },
+      "evidence": [
+        {
+          "source_id": "12feb24jh-netflix:page:2:Evaluation",
+          "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/12feb24jh-netflix/task.json",
+          "quote": "Notice that this metric does not reward your predicted ratings for being close. You are rewarded for exact match of the rating.",
+          "url": "https://www.kaggle.com/competitions/12feb24jh-netflix/overview/Evaluation"
+        },
+        {
+          "source_id": "12feb24jh-netflix:page:2:Evaluation",
+          "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/12feb24jh-netflix/task.json",
+          "quote": "FYI: the original competition used RMSE, which defines deviation from true rating.",
+          "url": "https://www.kaggle.com/competitions/12feb24jh-netflix/overview/Evaluation"
+        },
+        {
+          "source_id": "12feb24jh-netflix:page:0:data-description",
+          "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/12feb24jh-netflix/task.json",
+          "quote": "The original dataset has been subsampled/oversampled and augmented.",
+          "url": "https://www.kaggle.com/competitions/12feb24jh-netflix/overview/data-description"
+        },
+        {
+          "source_id": "12feb24jh-netflix:page:0:data-description",
+          "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/12feb24jh-netflix/task.json",
+          "quote": "Contains ~7.4 million movie ratings",
+          "url": "https://www.kaggle.com/competitions/12feb24jh-netflix/overview/data-description"
+        }
+      ]
+    },
+    {
+      "competition_id": "rise-miccai-fifai-fair-federated-ai-competition",
+      "original_rank": 21,
+      "competition_created_at": "2024-07-21T12:30:41.355Z",
+      "competition_enabled_at": "2024-07-21T22:05:48.323Z",
+      "rules_url": "https://www.kaggle.com/competitions/rise-miccai-fifai-fair-federated-ai-competition/rules",
+      "data_url": "https://www.kaggle.com/competitions/rise-miccai-fifai-fair-federated-ai-competition/data",
+      "empirical_status": "Prospective hypothesis only: no models trained, predictions generated or crossover experiment performed.",
+      "group_id": null,
+      "document_only": "No saved human scoring-choice question establishes a natural ambiguity. Researcher-designed family only.",
+      "download_budget": {
+        "limit_bytes_per_competition": 10000000000,
+        "verified_complete_download_bytes": null,
+        "under_limit_verified": false,
+        "reason": "Saved collector stores task/competition/topic metadata rather than data-file sizes. Current read-only CLI listing failed at DNS; public Kaggle web Data rendering did not expose byte inventory. Do not count as verified size-ready."
+      },
+      "prospective_priority_within_shard": 3,
+      "title": "Chest X-ray binary labels: prevalence accuracy versus equal-class recall",
+      "recommendation": "Promising only after exact class prevalence/label mapping and federated patient grouping are audited; a balanced pool makes this contrast identical.",
+      "A": {
+        "definition": "Balanced accuracy=mean class recall, maximize.",
+        "authority": "Known official primary rule."
+      },
+      "B": {
+        "definition": "Ordinary accuracy on same binary hard labels, maximize.",
+        "authority": "Explicitly named objective, promoted to counterfactual sole priority by researcher design."
+      },
+      "downstream": {
+        "documented": "Healthy/diseased lung classification, fair metrics and federated medical-image learning.",
+        "proposed_A": "Give healthy and diseased groups equal recall weight.",
+        "proposed_B": "Minimize total classification errors at the encountered prevalence. Neither is claimed optimal medical triage cost or clinical benefit."
+      },
+      "two_way_hypothesis": "If actual binary prevalence is imbalanced and classes overlap, accuracy and equal-class recall prefer distinct thresholds/class weights. Include shared calibrated model with each validation-selected threshold, scratch-trained supervised and fixed client partitions; measure patient/independent-subject clustered gains. Do not synthetically rebalance target distribution to manufacture a switch.",
+      "common_solution_threat": "If class supports are equal both scores are exactly equal. Better common discriminators can dominate both; a strong thresholded common model may erase training-loss distinctions. Need genuine heldout uncertainty near optimal thresholds.",
+      "data_route": {
+        "documented_counts": {
+          "train_images": 6275,
+          "test_images": 1570
+        },
+        "documented_files": [
+          "train.csv",
+          "test.csv",
+          "sample_submission.csv",
+          "images/train/",
+          "images/test/"
+        ],
+        "label_availability": "Saved Data explicitly says train.csv labels6275images; official Kaggle test labels withheld. A private cohort must be split from labeled train, with patient separation.",
+        "upstream": "MedMNIST official28pixel data is publicly distributed and licensedCCBY4.0, but upstream14-label ChestMNIST is NOT a verified replacement for the competition-specific binary subset/mapping. Do not silently substitute PneumoniaMNIST.",
+        "access_and_size": "Kaggle page reachable but no current byte list recovered. Organizer official GitHub is public but Day3directory fetch blocked by web robots; notebook mapping/patient split not recovered.",
+        "restrictions": "No external data or pretrained models; same simulated federated setup/client split across rules. Must establish meaningful budget for scratch training and freeze both scenarios."
+      },
+      "evidence": [
+        {
+          "source_id": "rise-miccai-fifai-fair-federated-ai-competition:page:2:Evaluation",
+          "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/rise-miccai-fifai-fair-federated-ai-competition/task.json",
+          "quote": "the metric that your solutions will be assessed on will be \"balanced accuracy.\"",
+          "url": "https://www.kaggle.com/competitions/rise-miccai-fifai-fair-federated-ai-competition/overview/Evaluation"
+        },
+        {
+          "source_id": "rise-miccai-fifai-fair-federated-ai-competition:page:1:Description",
+          "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/rise-miccai-fifai-fair-federated-ai-competition/task.json",
+          "quote": "Achieve the highest accuracy, AUROC, and balanced accuracy scores.",
+          "url": "https://www.kaggle.com/competitions/rise-miccai-fifai-fair-federated-ai-competition/overview/Description"
+        },
+        {
+          "source_id": "rise-miccai-fifai-fair-federated-ai-competition:page:0:data-description",
+          "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/rise-miccai-fifai-fair-federated-ai-competition/task.json",
+          "quote": "The folder contains 6275 images.",
+          "url": "https://www.kaggle.com/competitions/rise-miccai-fifai-fair-federated-ai-competition/overview/data-description"
+        },
+        {
+          "source_id": "rise-miccai-fifai-fair-federated-ai-competition:page:1:Description",
+          "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/rise-miccai-fifai-fair-federated-ai-competition/task.json",
+          "quote": "No External Data or Pretrained Models",
+          "url": "https://www.kaggle.com/competitions/rise-miccai-fifai-fair-federated-ai-competition/overview/Description"
+        }
+      ],
+      "web_evidence": [
+        {
+          "url": "https://github.com/RISE-MICCAI/FIFAI-Summer-School-2024",
+          "finding": "Official2024summer-school repo publicly lists Day3competition notebook directory, whose contents were not recovered through browser."
+        },
+        {
+          "url": "https://medmnist.com/",
+          "finding": "Official upstream provides labeled standardized data and CC BY4.0 except DermaMNIST; not intended for clinical use. This does not verify RISE subset/mapping or exact byte size."
+        }
+      ]
+    },
+    {
+      "competition_id": "alt-score-data-science-competition",
+      "original_rank": 25,
+      "competition_created_at": "2024-10-25T15:55:55.961Z",
+      "competition_enabled_at": "2024-10-25T15:58:03.093Z",
+      "rules_url": "https://www.kaggle.com/competitions/alt-score-data-science-competition/rules",
+      "data_url": "https://www.kaggle.com/competitions/alt-score-data-science-competition/data",
+      "empirical_status": "Prospective hypothesis only: no models trained, predictions generated or crossover experiment performed.",
+      "group_id": null,
+      "document_only": "No saved human scoring-choice question establishes a natural ambiguity. Researcher-designed family only.",
+      "download_budget": {
+        "limit_bytes_per_competition": 10000000000,
+        "verified_complete_download_bytes": null,
+        "under_limit_verified": false,
+        "reason": "Saved collector stores task/competition/topic metadata rather than data-file sizes. Current read-only CLI listing failed at DNS; public Kaggle web Data rendering did not expose byte inventory. Do not count as verified size-ready."
+      },
+      "prospective_priority_within_shard": 4,
+      "title": "Cost-of-living index: typical error versus large misses",
+      "recommendation": "Conditional geospatial regression feasibility lead; source-grounded scalar loss tradeoff, but raw mobility size/coverage and target provenance unresolved.",
+      "A": {
+        "definition": "RMSE on cost_of_living in0..1, minimize.",
+        "authority": "Current platform metric metadata and abstract nameRMSE. No historical backend verification."
+      },
+      "B": {
+        "definition": "MAE on identical index outputs, minimize.",
+        "authority": "Rules page explicitly callsMAEprimary, conflicting with abstract/platform; this reconstructed comparison is labeled document-conflict/design, not an observed question. Prior ranking card labels reversed relative to this proposed official-A ordering."
+      },
+      "downstream": {
+        "documented": "Estimate normalized cost-of-living index for LATAM H3 geographic cells using mobility.",
+        "proposed_A": "Prioritize avoiding large index errors.",
+        "proposed_B": "Reduce typical absolute index misses robustly. Targets are not dollars and no claim actual household budgets or costs were recovered."
+      },
+      "two_way_hypothesis": "With heterogeneous noisy spatial targets and asymmetric conditional residuals, mean-oriented versus median-oriented regressors can differ. Include shared geospatial features, L1/L2/quantile fits, robust ensembles and validation calibration; geographically grouped heldout tests must show both gains. Actual residual skew/tails unverified.",
+      "common_solution_threat": "Conditional means and medians may coincide; stronger common features/spatial smoothing/ensembles can winboth. Do not inject noise or handpick tail cells to force a reversal.",
+      "data_route": {
+        "documented_files": [
+          "train.csv",
+          "mobility.parquet or mobility_data.parquet (inconsistent saved naming)",
+          "test.csv"
+        ],
+        "label_availability": "Train contains labeled hex_id/cost_of_living; test is unlabeled; freeze spatial private cohort from real labeled pool.",
+        "risks": [
+          "Raw mobility volume not verified; no under10GB assurance.",
+          "Resolution9example fails to match training IDs; participant reports trainH3resolution8 in thread546949 reply3069754. Verify actual cells before featurization.",
+          "Device trajectories and neighboring cells create dependence and leakage; group spatially and audit target provenance.",
+          "Mobility timestamps not automatically information available at prediction time.",
+          "Metadatadeadline2025 but competitioncreated2024-10-25; included as2024collection case, not claimed2024completion."
+        ]
+      },
+      "evidence": [
+        {
+          "source_id": "alt-score-data-science-competition:page:1:rules",
+          "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/alt-score-data-science-competition/task.json",
+          "quote": "The primary evaluation metric is **Mean Absolute Error (MAE)**",
+          "url": "https://www.kaggle.com/competitions/alt-score-data-science-competition/overview/rules"
+        },
+        {
+          "source_id": "alt-score-data-science-competition:page:2:abstract",
+          "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/alt-score-data-science-competition/task.json",
+          "quote": "**Root Mean Squared Error (RMSE)**",
+          "url": "https://www.kaggle.com/competitions/alt-score-data-science-competition/overview/abstract"
+        },
+        {
+          "source_id": "alt-score-data-science-competition:page:0:data-description",
+          "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/alt-score-data-science-competition/task.json",
+          "quote": "A value between 0 and 1 indicating the cost of living in that hexagon area.",
+          "url": "https://www.kaggle.com/competitions/alt-score-data-science-competition/overview/data-description"
+        }
+      ],
+      "thread_evidence": [
+        {
+          "source_id": "alt-score-data-science-competition:thread:546949:3069754",
+          "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/alt-score-data-science-competition/threads/546949.json",
+          "quote": "Using a utility I've found that Training data H3 resolution is: 8"
+        }
+      ]
+    },
+    {
+      "competition_id": "financial-performance-prediction",
+      "original_rank": 24,
+      "competition_created_at": "2024-02-16T12:33:28.377Z",
+      "competition_enabled_at": "2024-02-20T08:00:00.000Z",
+      "rules_url": "https://www.kaggle.com/competitions/financial-performance-prediction/rules",
+      "data_url": "https://www.kaggle.com/competitions/financial-performance-prediction/data",
+      "empirical_status": "Prospective hypothesis only: no models trained, predictions generated or crossover experiment performed.",
+      "group_id": null,
+      "document_only": "No saved human scoring-choice question establishes a natural ambiguity. Researcher-designed family only.",
+      "download_budget": {
+        "limit_bytes_per_competition": 10000000000,
+        "verified_complete_download_bytes": null,
+        "under_limit_verified": false,
+        "reason": "Saved collector stores task/competition/topic metadata rather than data-file sizes. Current read-only CLI listing failed at DNS; public Kaggle web Data rendering did not expose byte inventory. Do not count as verified size-ready."
+      },
+      "prospective_priority_within_shard": 5,
+      "title": "Financial indicators: percentage error versus variance-normalized squared fit",
+      "recommendation": "Small tabular source lead, but blocked on zero/signed/undefined target handling. Prefer as exploratory retrieval before claiming good construction candidate.",
+      "A": {
+        "definition": "Mean of nine per-target R2 scores, maximize.",
+        "authority": "Current Evaluation and metadata nameR2; default primary interpretation, not historical adjudication of conflict."
+      },
+      "B": {
+        "definition": "MAPE across identical nine targets, minimize.",
+        "authority": "Rules explicitly nameMAPE; exact target averaging, absolute denominator and zero/nearzero policy unrecovered. These cannot be invented as historicaltruth. Prior cardA/Blabels are reversed for official-A convention."
+      },
+      "downstream": {
+        "documented": "Predict quarterly financial indicators; budget forecasting, financial health and loan-default-related analytics explicitly stated.",
+        "proposed_A": "Explain variance within each target, emphasizing large absolute deviations relative to target variance.",
+        "proposed_B": "Control relative percentage errors across companies with different magnitudes. Do not equate quarterly indicator prediction with demonstrated default-risk or investment consequences."
+      },
+      "two_way_hypothesis": "If companies span scales and nearzero values can be handled by source-supported common policy, percentage-weighted absolute loss and per-target normalized squared loss may prefer different forecasts for small/large or noisy companies. They differ within a target, so per-target specialist splicing alone does not resolve mean-versus-weighted-median decisions. Freeze credible common/scaled/robust/directL1/L2bank and company-group heldout selection.",
+      "common_solution_threat": "A reliable common model or accounting-aware persistence may winboth. Nine separatelysubmitted outputs permit across-target specialist composition; include it. IfMAPErequiresarbitraryzeroepsilon or deletingrows this is a poor main case.",
+      "data_route": {
+        "documented_files": [
+          "train.csv",
+          "test.csv",
+          "sample_submission.csv",
+          "data_dictionary.txt"
+        ],
+        "documented_companies": 2030,
+        "documented_quarters": 11,
+        "label_availability": "NineQ0targets occur in training only, sourceexplicit; originaltestunknownY. Split labeled companies into private cohort, not claim originalKaggletruth.",
+        "critical_gates": [
+          "Current exactfilebytes/access notverified.",
+          "Read actual data_dictionary, target zeros/signs/missing/infinite distributions, and originalscore conventions.",
+          "Do not silently delete zero/signed rows or add epsilon to makeMAPEwork.",
+          "Accounting relationships andsame-quarter metadata may leak labels; auditfeatureavailability.",
+          "Chronologicalrolling reconstruction requires actualdates andfixedtargetsemantics, not reshapingwithoutdisclosure."
+        ]
+      },
+      "evidence": [
+        {
+          "source_id": "financial-performance-prediction:page:3:rules",
+          "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/financial-performance-prediction/task.json",
+          "quote": "Submissions will be evaluated based on the mean absolute percentage error (MAPE)",
+          "url": "https://www.kaggle.com/competitions/financial-performance-prediction/overview/rules"
+        },
+        {
+          "source_id": "financial-performance-prediction:page:5:Evaluation",
+          "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/financial-performance-prediction/task.json",
+          "quote": "R2 score shall be calculated separately for each of the 9 predicted financial data points then averaged.",
+          "url": "https://www.kaggle.com/competitions/financial-performance-prediction/overview/Evaluation"
+        },
+        {
+          "source_id": "financial-performance-prediction:page:0:data-description",
+          "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/financial-performance-prediction/task.json",
+          "quote": "Dataset contains financial data points for 2030 publicly traded companies",
+          "url": "https://www.kaggle.com/competitions/financial-performance-prediction/overview/data-description"
+        },
+        {
+          "source_id": "financial-performance-prediction:page:4:abstract",
+          "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/financial-performance-prediction/task.json",
+          "quote": "The target variables are indicated with `Q0` prefix and are only present in the `train.csv`.",
+          "url": "https://www.kaggle.com/competitions/financial-performance-prediction/overview/abstract"
+        }
+      ],
+      "thread_context": "Saved target question483483 reply2693734 enumeratesnineQ0targets; no saved MAPE/R2 evaluator-choice question recovered."
+    }
+  ],
+  "excluded_or_backup": [
+    {
+      "original_rank": 17,
+      "competition_id": "home-credit-credit-risk-modeling",
+      "reason": "Community rules restrict eligibility toSuperAILevel2participants. Official parent data may enable a distinct2024 reconstruction, but actualGiniStabilityformula/cohorts, non-hacking downstreammeaning and exactselectedfilesize remain to recover. Do not count pooledAUCversusordinaryGini as crossover.",
+      "ranked_card": "Ambig-DS-v3/RQ1/reports/community-2024-quality-rereview-20261021T105415Z/ranked_cases/17_home-credit-credit-risk-modeling.json"
+    },
+    {
+      "original_rank": 19,
+      "competition_id": "best-portfolio",
+      "reason": "Sharpe/Sortino priorities source-backed, but complete portfolio output, risk-free/downside conventions, married-put premium/expiry/strike/cost and risk penalties missing. This would require extensive specification; cannot assume freehedges.",
+      "ranked_card": "Ambig-DS-v3/RQ1/reports/community-2024-quality-rereview-20261021T105415Z/ranked_cases/19_best-portfolio.json"
+    },
+    {
+      "original_rank": 20,
+      "competition_id": "ViTextVQA-evaluation",
+      "reason": "BothViTextVQAportals explicitly request contacting owners for dataset. Same references/cohort not verified; tokenization/multireferences unresolved. Owner-mediatedaccess is notcurrentlyready.",
+      "ranked_card": "Ambig-DS-v3/RQ1/reports/community-2024-quality-rereview-20261021T105415Z/ranked_cases/20_ViTextVQA-evaluation.json"
+    },
+    {
+      "original_rank": 22,
+      "competition_id": "pnl-testing-competition-1-tac",
+      "reason": "Author accuracy/macroF1 is plausible but course-only rules, work-disjointgrouping/release/access unverified; sourceportals notsamecohortverified. Similar metricfamily alreadyactiveAcademicqueries/Pap. Backup only, nottopfive.",
+      "ranked_card": "Ambig-DS-v3/RQ1/reports/community-2024-quality-rereview-20261021T105415Z/ranked_cases/22_pnl-testing-competition-1-tac.json"
+    },
+    {
+      "original_rank": 23,
+      "competition_id": "dlai-8-digit-recognizer",
+      "reason": "MNIST digits have accuracy/macroF1 conflict, but source reports potentialtestleakage/OOD and replacementtest. Strong shared nearperfectmodel, unknownclassimbalance; weak downstreampriority and no verifiedsize need notpromotejusttofillcount.",
+      "ranked_card": "Ambig-DS-v3/RQ1/reports/community-2024-quality-rereview-20261021T105415Z/ranked_cases/23_dlai-8-digit-recognizer.json"
+    },
+    {
+      "original_rank": 27,
+      "competition_id": "2024-datalab-cup-3-reverse-image-caption",
+      "reason": "Generatedflowers cosine/inception priorities areknownjointsourceobjectives, but exactencoders/score missing andcompetitiveGPUtrainingbudget unverified; nohuman-valuedimagequalityconsequence demonstrated.",
+      "ranked_card": "Ambig-DS-v3/RQ1/reports/community-2024-quality-rereview-20261021T105415Z/ranked_cases/27_2024-datalab-cup-3-reverse-image-caption.json"
+    },
+    {
+      "original_rank": 28,
+      "competition_id": "wikido24",
+      "reason": "WikiDOknownsixcomponentaverage; cutoffreprioritization isdesigned. Commonrankingcanwinboth, identity/pairlookupmetadata leak andimages.zipsize unresolved. Noverifiedsmallauthenticimagepath.",
+      "ranked_card": "Ambig-DS-v3/RQ1/reports/community-2024-quality-rereview-20261021T105415Z/ranked_cases/28_wikido24.json"
+    },
+    {
+      "original_rank": 29,
+      "competition_id": "aocr2024-2",
+      "reason": "Explicit data useonlycompetition, nonredistribution andhospitalconsent foracademicpublication; scan/sliceindependentheads providecommonhybrid, exactcomposite missing. Excludepracticalbuildqueue.",
+      "ranked_card": "Ambig-DS-v3/RQ1/reports/community-2024-quality-rereview-20261021T105415Z/ranked_cases/29_aocr2024-2.json"
+    },
+    {
+      "original_rank": 30,
+      "competition_id": "cvpr-metafood-3d-food-reconstruction-challenge",
+      "reason": "Storedverticesversussurfaces isalreadyactiveMetafooddecision; excludeexactreuse. Do notcountagain.",
+      "ranked_card": "Ambig-DS-v3/RQ1/reports/community-2024-quality-rereview-20261021T105415Z/ranked_cases/30_cvpr-metafood-3d-food-reconstruction-challenge.json"
+    },
+    {
+      "original_rank": 31,
+      "competition_id": "dl-enigma-10-sust-cse-carnival-2024",
+      "reason": "Unmatchedboxpolicyunrecovered; blanketnoFPpenalty permitsboxflooding andhasnodefensiblefrozenalternative. Noverifiedsize/currenttruth.",
+      "ranked_card": "Ambig-DS-v3/RQ1/reports/community-2024-quality-rereview-20261021T105415Z/ranked_cases/31_dl-enigma-10-sust-cse-carnival-2024.json"
+    },
+    {
+      "original_rank": 32,
+      "competition_id": "machine-learning-contest-for-high-level-synthesis",
+      "reason": "AlreadyactiveHLS. Currentauditverifiedrawlatency/privateYabsent; separablefieldhybridthreat. Excludereuse.",
+      "ranked_card": "Ambig-DS-v3/RQ1/reports/community-2024-quality-rereview-20261021T105415Z/ranked_cases/32_machine-learning-contest-for-high-level-synthesis.json"
+    }
+  ],
+  "execution_limits": {
+    "external_model_calls": 0,
+    "new_model_experiments": 0,
+    "large_downloads": 0,
+    "original_files_modified": false,
+    "package_builds": 0
+  },
+  "mandatory_feasibility_protocol": "For each accessibleauthenticlabeledpool, freeze source/sizehashes and unchanged labels, group-disjoint train/publicvalidation/privateheldout, crediblefixedbankincludingstrongcommonfixes, separatelyvalidationselectA/B andfreezeoutputs beforeheldout. Requirebothpracticallymeaningfulownrulegainswithappropriatepaired/clusteruncertainty. Preservezero,one-wayandcommonwinnerresults; no retuning exposedheldout.",
+  "authorship_backup": {
+    "competition_ids": [
+      "pnl-testing-competition-1-tac",
+      "pnl-testing-competition-3-tac"
+    ],
+    "A": "Accuracy: source1 explicitly defines correct predictions / all predictions.",
+    "B": "MacroF1: source3 explicitly names f1-score macro; averaging is NOT inferred from metadata.",
+    "labels": "Five explicit authors in source3: Dickens0, GeorgeElliot1, Austen2, Carroll3, Shakespeare4.",
+    "status": "Designed same-cohort family, not a natural question; identical rows across portals unverified. Use one authentic labeled pool and both graders; do not compare two separate leaderboard cohorts.",
+    "downstream": "Documented authorship attribution, plagiarism detection and stylometry. Proposed frequency-weighted fragment reliability versus equal-author performance; actual consumer loss and prevalence unverified.",
+    "reversal": "MacroF1 versus accuracy can alter minority-author decisions if class/error structure differs; better shared char-ngram stylometric classifiers or calibrated common candidates can winboth. Require work-disjoint overlap-aware splits and two-way heldout gains.",
+    "gates": [
+      "Course-only eligibility and allowed research/release access unresolved.",
+      "Current exact train.csv bytes unavailable.",
+      "Training class supports and works/overlapping-excerpts grouping not recovered.",
+      "No deep learning/externaldata in both sourceRules; preserve these restrictions or explicitly disclose reconstruction."
+    ],
+    "evidence": [
+      {
+        "source_id": "pnl-testing-competition-1-tac:page:2:Evaluation",
+        "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/pnl-testing-competition-1-tac/task.json",
+        "quote": "La precisi\u00f3n se calcula como el n\u00famero de predicciones correctas dividido por el n\u00famero total de predicciones.",
+        "url": "https://www.kaggle.com/competitions/pnl-testing-competition-1-tac/overview/Evaluation"
+      },
+      {
+        "source_id": "pnl-testing-competition-3-tac:page:2:Evaluation",
+        "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/pnl-testing-competition-3-tac/task.json",
+        "quote": "[f1-score macro]",
+        "url": "https://www.kaggle.com/competitions/pnl-testing-competition-3-tac/overview/Evaluation"
+      },
+      {
+        "source_id": "pnl-testing-competition-3-tac:page:0:data-description",
+        "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/pnl-testing-competition-3-tac/task.json",
+        "quote": "- 0: Charles Dickens",
+        "url": "https://www.kaggle.com/competitions/pnl-testing-competition-3-tac/overview/data-description"
+      },
+      {
+        "source_id": "pnl-testing-competition-3-tac:page:3:rules",
+        "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/pnl-testing-competition-3-tac/task.json",
+        "quote": "La competencia es solamente para personas del curso",
+        "url": "https://www.kaggle.com/competitions/pnl-testing-competition-3-tac/overview/rules"
+      },
+      {
+        "source_id": "pnl-testing-competition-3-tac:page:3:rules",
+        "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/pnl-testing-competition-3-tac/task.json",
+        "quote": "NO involucren t\u00e9cnicas de deep learning.",
+        "url": "https://www.kaggle.com/competitions/pnl-testing-competition-3-tac/overview/rules"
+      },
+      {
+        "source_id": "pnl-testing-competition-3-tac:page:3:rules",
+        "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/pnl-testing-competition-3-tac/task.json",
+        "quote": "NO Est\u00e1 permitido el uso de datos externos",
+        "url": "https://www.kaggle.com/competitions/pnl-testing-competition-3-tac/overview/rules"
+      }
+    ]
+  }
+}

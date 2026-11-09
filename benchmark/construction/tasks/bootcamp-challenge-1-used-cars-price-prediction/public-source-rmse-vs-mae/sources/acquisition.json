@@ -1,0 +1,26 @@
+[
+  {
+    "source": "ames-housing",
+    "requested_file": "train.csv",
+    "dataset_bytes": 957390,
+    "status": "downloaded",
+    "bytes": 460676,
+    "validated": true
+  },
+  {
+    "source": "used-car-prices",
+    "requested_file": "train-data.csv",
+    "dataset_bytes": 791875,
+    "status": "downloaded",
+    "bytes": 662723,
+    "validated": true
+  },
+  {
+    "source": "reservation-cancellation",
+    "requested_file": "train.csv",
+    "dataset_bytes": 3856967,
+    "status": "downloaded",
+    "bytes": 2141217,
+    "validated": true
+  }
+]

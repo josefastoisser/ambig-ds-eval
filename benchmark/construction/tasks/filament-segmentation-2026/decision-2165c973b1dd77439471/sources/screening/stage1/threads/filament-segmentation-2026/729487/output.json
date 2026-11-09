@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "competition_id": "filament-segmentation-2026",
+  "decision": "candidate_found",
+  "coverage_limitations": [
+    "Task documents are current snapshots; historical documentation is incomplete, and undated versions do not establish what was available when the question was posted.",
+    "Discussion coverage is complete for the supplied current API content, but historical edits, deletions, and organizer roles are not recoverable.",
+    "Public data, code, and external-link contents are not supplied."
+  ],
+  "candidates": [
+    {
+      "candidate_id": "q1",
+      "evaluation_decision": "Whether multiple annotators' test-image annotations are merged into one reference or evaluated separately with scores averaged.",
+      "type_tags": [
+        "metric",
+        "aggregation"
+      ],
+      "human_question": [
+        {
+          "source_id": "filament-segmentation-2026:thread:729487:opening",
+          "quote": "<p>(1) Is the ground truth a single merged mask per image, or are the per-annotator sets kept separate with the score averaged over them?</p>"
+        }
+      ],
+      "why_in_scope": "This determines which reference sets submitted predictions are scored against and how resulting scores are aggregated.",
+      "alternatives_explicitly_mentioned": [
+        "A single merged ground-truth mask per image",
+        "Separate per-annotator reference sets with scores averaged over them"
+      ],
+      "reply_evidence": [],
+      "task_evidence": [
+        {
+          "source_id": "filament-segmentation-2026:page:0:data-description",
+          "quote": "The H-alpha observations in MAGFiLO often contain multiple filaments. Further, all filaments present within one image may be annotated multiple times by different annotators, independently."
+        },
+        {
+          "source_id": "filament-segmentation-2026:page:0:data-description",
+          "quote": "You may treat those images simply as \"different\" images."
+        }
+      ],
+      "context_flags": [
+        "unclear_history"
+      ],
+      "stage2_question": "Did documentation available at the time specify how multiple annotator sets were used for test scoring, and did the evaluator merge references or average separate evaluations?"
+    },
+    {
+      "candidate_id": "q2",
+      "evaluation_decision": "If multiple annotators' references are merged, whether the evaluated reference is formed by union or a consensus/agreement rule.",
+      "type_tags": [
+        "matching",
+        "other"
+      ],
+      "human_question": [
+        {
+          "source_id": "filament-segmentation-2026:thread:729487:opening",
+          "quote": "<p>(2) If merged, are the annotations combined by union, or is a consensus/agreement rule applied?</p>"
+        }
+      ],
+      "why_in_scope": "The reference-combination rule changes the ground-truth regions against which predicted masks overlap and are scored.",
+      "alternatives_explicitly_mentioned": [
+        "Union of annotations",
+        "A consensus/agreement rule"
+      ],
+      "reply_evidence": [],
+      "task_evidence": [
+        {
+          "source_id": "filament-segmentation-2026:page:0:data-description",
+          "quote": "Further, all filaments present within one image may be annotated multiple times by different annotators, independently."
+        }
+      ],
+      "context_flags": [
+        "unclear_history"
+      ],
+      "stage2_question": "Were test references actually merged, and, if so, was the combination rule specified in contemporaneous documentation or clarification?"
+    }
+  ],
+  "exclusion_summary": "The offline-validation motivation and submission-ID description provide context rather than separate clarification requests. Task-page metric updates and rubric provisions contain no additional human questions."
+}

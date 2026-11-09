@@ -1,0 +1,377 @@
+{
+  "schema_version": "2.0",
+  "competition_id": "drw-crypto-market-prediction",
+  "groups": [
+    {
+      "group_id": "g1",
+      "evaluation_decision": "Whether predictions must lie between 0 and 1 or may use an unrestricted scale under Pearson scoring",
+      "candidate_uids": [
+        "drw-crypto-market-prediction::580062::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Question asked on 2025-05-22; applicable rule-period boundaries are unknown."
+      },
+      "additional_thread_ids": [
+        "580067",
+        "580170",
+        "580744"
+      ],
+      "document_source_ids": [
+        "drw-crypto-market-prediction:page:2:Evaluation",
+        "drw-crypto-market-prediction:page:5:Submission"
+      ],
+      "uncertainty_notes": [
+        "Kept separate from metric identity and undefined-correlation handling because prediction-range restrictions are a distinct evaluator choice.",
+        "Reply authors' authority is not established."
+      ],
+      "missing_evidence": [
+        "Contemporaneous Evaluation and Submission page versions specifying any prediction-range restriction.",
+        "Dates and author roles for the quoted replies."
+      ]
+    },
+    {
+      "group_id": "g2",
+      "evaluation_decision": "How a displayed score of -1 is interpreted and how undefined correlation from constant predictions is scored and ranked",
+      "candidate_uids": [
+        "drw-crypto-market-prediction::580459::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Question asked on 2025-05-24; the opening-post update's effective date is unknown."
+      },
+      "additional_thread_ids": [
+        "584032",
+        "586271"
+      ],
+      "document_source_ids": [
+        "drw-crypto-market-prediction:page:2:Evaluation"
+      ],
+      "uncertainty_notes": [
+        "Retained score interpretation and NaN fallback together because the supplied replies explain the same displayed -1 score. Human review may split mathematical sign interpretation from invalid-score handling.",
+        "The edited opening and quoted replies do not establish when fallback handling was first explained or implemented."
+      ],
+      "missing_evidence": [
+        "Evaluator implementation or authoritative specification of constant-prediction handling and ranking direction.",
+        "Opening-post edit history and dated replies with verified author roles."
+      ]
+    },
+    {
+      "group_id": "g3",
+      "evaluation_decision": "Whether final rankings use newly introduced recent test data or a private portion of the already supplied test data",
+      "candidate_uids": [
+        "drw-crypto-market-prediction::580459::q2"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Initial final-test-population question asked on 2025-05-24; later dataset or rule changes are not treated as part of this earlier regime."
+      },
+      "additional_thread_ids": [
+        "582966",
+        "582964",
+        "589126",
+        "589164",
+        "591089"
+      ],
+      "document_source_ids": [
+        "drw-crypto-market-prediction:page:0:data-description",
+        "drw-crypto-market-prediction:page:2:Evaluation",
+        "drw-crypto-market-prediction:page:5:Submission"
+      ],
+      "uncertainty_notes": [
+        "The 49%/51% chronological split is explicitly speculative.",
+        "Kept separate from the July request to replace the test set, which concerns a proposed later change.",
+        "Restart and updated-dataset thread titles are retrieval leads, not evidence that a particular change occurred."
+      ],
+      "missing_evidence": [
+        "May 2025 documentation defining the public and private test populations and the meaning of 'more recent data'.",
+        "Dated authoritative clarification of whether new predictions or rerunning code would be required.",
+        "Any dataset-change announcement establishing relevant regime boundaries."
+      ]
+    },
+    {
+      "group_id": "g4",
+      "evaluation_decision": "Which metric scores submitted predictions: R-squared or Pearson correlation",
+      "candidate_uids": [
+        "drw-crypto-market-prediction::580744::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Question asked on 2025-05-26; contemporaneous Evaluation page contents are not version-dated."
+      },
+      "additional_thread_ids": [
+        "580062",
+        "580170",
+        "580067",
+        "590804"
+      ],
+      "document_source_ids": [
+        "drw-crypto-market-prediction:page:2:Evaluation"
+      ],
+      "uncertainty_notes": [
+        "Kept separate from prediction range and requests for calculation code.",
+        "The later R-squared/Pearson thread is a possible explanatory source, not evidence of what was available in May."
+      ],
+      "missing_evidence": [
+        "Evaluation page version accessible on 2025-05-26 and the contents of the page linked in the reply."
+      ]
+    },
+    {
+      "group_id": "g5",
+      "evaluation_decision": "How correlation between predictions and reference labels is calculated for evaluation",
+      "candidate_uids": [
+        "drw-crypto-market-prediction::581201::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Question and resolution discussion occurred on 2025-05-29; rule-period boundaries are unknown."
+      },
+      "additional_thread_ids": [
+        "580170",
+        "580235",
+        "580473",
+        "581075",
+        "582384",
+        "583000"
+      ],
+      "document_source_ids": [
+        "drw-crypto-market-prediction:page:2:Evaluation",
+        "drw-crypto-market-prediction:page:7:Tips"
+      ],
+      "uncertainty_notes": [
+        "The replies focus on chronological validation splitting rather than a distinct evaluator formula. Retained for Stage 3 assessment without merging it into metric identity.",
+        "Validation threads are suggested for calculation examples and contextual measurements, not asserted evaluator decisions."
+      ],
+      "missing_evidence": [
+        "Any supplied or linked calculation code used by the question author.",
+        "Contemporaneous metric documentation or reference implementation distinguishing evaluator calculation from local validation setup."
+      ]
+    },
+    {
+      "group_id": "g6",
+      "evaluation_decision": "Whether private-test inference receives the whole dataframe or test entries one at a time",
+      "candidate_uids": [
+        "drw-crypto-market-prediction::582966::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Question asked on 2025-06-03; the effective date of the quoted test-information restriction is unknown."
+      },
+      "additional_thread_ids": [
+        "587036",
+        "588284",
+        "588445",
+        "588610",
+        "588839",
+        "590101"
+      ],
+      "document_source_ids": [
+        "drw-crypto-market-prediction:page:2:Evaluation",
+        "drw-crypto-market-prediction:page:5:Submission",
+        "drw-crypto-market-prediction:page:8:Prizes",
+        "drw-crypto-market-prediction:page:3:rules",
+        "drw-crypto-market-prediction:page:6:foundational-rules"
+      ],
+      "uncertainty_notes": [
+        "Batch delivery and permission to use other test rows are distinct issues; this group retains the explicit delivery-protocol question.",
+        "Later future-peeking discussions may clarify context but cannot establish the June rule retrospectively."
+      ],
+      "missing_evidence": [
+        "June 2025 submission and inference-protocol instructions.",
+        "Publication or revision date of the quoted test-information restriction.",
+        "Any authoritative reply to the private-test access question."
+      ]
+    },
+    {
+      "group_id": "g7",
+      "evaluation_decision": "Whether compliance review and failure to provide review code affect leaderboard eligibility beyond the five prize-winning teams",
+      "candidate_uids": [
+        "drw-crypto-market-prediction::588839::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Questions asked on 2025-07-08 and 2025-07-09 in the rule-clarification thread; effective review-policy boundaries are unknown."
+      },
+      "additional_thread_ids": [
+        "584133",
+        "588272",
+        "589784",
+        "591186",
+        "591275",
+        "598440",
+        "599017"
+      ],
+      "document_source_ids": [
+        "drw-crypto-market-prediction:page:8:Prizes",
+        "drw-crypto-market-prediction:page:3:rules",
+        "drw-crypto-market-prediction:page:6:foundational-rules",
+        "drw-crypto-market-prediction:page:5:Submission"
+      ],
+      "uncertainty_notes": [
+        "Review scope and consequences of not supplying code are retained together as questions about eligibility across the leaderboard; they may require splitting if recovered rules specify independent gates.",
+        "Kept separate from the substantive criteria used to identify indirect test-information use.",
+        "Later invalidation and results threads are retrieval suggestions, not established outcomes for this policy."
+      ],
+      "missing_evidence": [
+        "Dated rules distinguishing prize eligibility from leaderboard eligibility.",
+        "Code-review obligations and consequences for non-prize teams or failure to provide code.",
+        "Dates and verified authority of the quoted review-scope replies."
+      ]
+    },
+    {
+      "group_id": "g8",
+      "evaluation_decision": "Which review criteria permit rejection for indirect use of test information when submitted code shows no explicit future peeking",
+      "candidate_uids": [
+        "drw-crypto-market-prediction::588839::q2"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Questions asked on 2025-07-08 and 2025-07-09; timing of the quoted conservative-review policy is not established."
+      },
+      "additional_thread_ids": [
+        "588272",
+        "588791",
+        "588802",
+        "589781",
+        "589936",
+        "591186",
+        "598440",
+        "599068"
+      ],
+      "document_source_ids": [
+        "drw-crypto-market-prediction:page:8:Prizes",
+        "drw-crypto-market-prediction:page:3:rules",
+        "drw-crypto-market-prediction:page:6:foundational-rules"
+      ],
+      "uncertainty_notes": [
+        "Detection procedures and substantive rejection criteria may need separating after fuller evidence recovery.",
+        "Kept separate from derivative-model eligibility because that question specifically concerns inherited choices from public models."
+      ],
+      "missing_evidence": [
+        "Contemporaneous review criteria for offline tuning, validation strategies, and unexplained modeling choices.",
+        "Dated authoritative explanation of the 'spirit of the competition' rejection standard.",
+        "Full surrounding replies and any documented review decisions."
+      ]
+    },
+    {
+      "group_id": "g9",
+      "evaluation_decision": "Whether a derivative submission can be rejected for unjustified choices inherited from public models without explicit future leakage",
+      "candidate_uids": [
+        "drw-crypto-market-prediction::588839::q3"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Question asked on 2025-07-09; no applicable policy start or end date is established."
+      },
+      "additional_thread_ids": [
+        "582384",
+        "589936",
+        "591074",
+        "596581",
+        "599068"
+      ],
+      "document_source_ids": [
+        "drw-crypto-market-prediction:page:8:Prizes",
+        "drw-crypto-market-prediction:page:3:rules",
+        "drw-crypto-market-prediction:page:6:foundational-rules"
+      ],
+      "uncertainty_notes": [
+        "This may be a special application of the indirect-test-information review standard, but the supplied evidence does not justify merging inherited-model eligibility into the general criteria group."
+      ],
+      "missing_evidence": [
+        "Any reply addressing derivative submissions and public-model publishers' inability to justify choices.",
+        "Contemporaneous rules or authoritative review examples governing responsibility for inherited modeling choices."
+      ]
+    },
+    {
+      "group_id": "g10",
+      "evaluation_decision": "Whether submitted predictions may cover a participant-created training-data split instead of the supplied competition test rows",
+      "candidate_uids": [
+        "drw-crypto-market-prediction::590239::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Question asked on 2025-07-19; any preceding dataset-update regime must be recovered rather than assumed."
+      },
+      "additional_thread_ids": [
+        "590101",
+        "584777",
+        "588041",
+        "589126",
+        "589164"
+      ],
+      "document_source_ids": [
+        "drw-crypto-market-prediction:page:0:data-description",
+        "drw-crypto-market-prediction:page:2:Evaluation",
+        "drw-crypto-market-prediction:page:5:Submission"
+      ],
+      "uncertainty_notes": [
+        "The quotation mixes local validation with submission coverage; retained as a test-row eligibility question for human assessment.",
+        "Kept separate from whether organizers replace the final test population."
+      ],
+      "missing_evidence": [
+        "Contemporaneous submission instructions and sample-submission row mapping.",
+        "Any reply establishing whether the author intended to submit training-split predictions or merely validate locally.",
+        "Dataset-update history relevant to the July question."
+      ]
+    },
+    {
+      "group_id": "g11",
+      "evaluation_decision": "Whether final evaluation can replace the existing private test set with unseen data while accommodating already submitted CSV predictions",
+      "candidate_uids": [
+        "drw-crypto-market-prediction::591089::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Replacement request and CSV follow-up asked on 2025-07-25; no adoption or effective date of a replacement policy is established."
+      },
+      "additional_thread_ids": [
+        "588896",
+        "589126",
+        "589164",
+        "589522",
+        "590101",
+        "591031",
+        "591074",
+        "598440",
+        "599017"
+      ],
+      "document_source_ids": [
+        "drw-crypto-market-prediction:page:0:data-description",
+        "drw-crypto-market-prediction:page:2:Evaluation",
+        "drw-crypto-market-prediction:page:5:Submission"
+      ],
+      "uncertainty_notes": [
+        "Kept separate from the May question about the originally specified final test population.",
+        "The replacement proposal and CSV compatibility follow-up are retained together because the latter directly concerns implementing that proposed population change; human review may split population selection from obtaining replacement predictions.",
+        "Neither alleged test-set exposure nor adoption of a replacement is established."
+      ],
+      "missing_evidence": [
+        "July 2025 final-test-population and CSV submission instructions.",
+        "Any subsequent authoritative response to the replacement proposal.",
+        "Dated dataset-change announcements and any mechanism for obtaining predictions on newly introduced rows."
+      ]
+    }
+  ],
+  "unassigned_candidates": [],
+  "grouping_notes": [
+    "All 11 supplied candidate UIDs are assigned. No candidate was excluded for appearing answered, documented, or potentially limited to local validation.",
+    "All collected threads are marked complete and the topic listing is reported complete; these statuses do not establish completeness of historical edits, linked material, or evaluator implementation evidence.",
+    "All document publication and version dates are unknown. The 2026-10-17 retrieval date is not used as a rule-publication date.",
+    "Additional thread IDs are retrieval suggestions based on supplied titles, dates, and quoted evidence, including threads with no accepted candidate. Unseen contents are not asserted.",
+    "Threads whose titles mention restarts or updated datasets warrant historical recovery, but no dataset change or rule boundary is inferred from those titles.",
+    "Later enforcement, solution, and results threads may provide retrospective evidence; they are not treated as rules or interpretations available at earlier question dates.",
+    "Document selections identify likely supporting sources only; assembly should retain all supplied task pages."
+  ]
+}

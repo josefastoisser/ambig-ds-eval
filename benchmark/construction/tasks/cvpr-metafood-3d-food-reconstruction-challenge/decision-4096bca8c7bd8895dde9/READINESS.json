@@ -1,0 +1,72 @@
+{
+  "updated_utc": "2026-10-22T11:37:57.280385+00:00",
+  "plan_id": "P16",
+  "group_id": "decision-4096bca8c7bd8895dde9",
+  "canonical_build": "packages-ready-20261022-v2",
+  "previous_incomplete_build_preserved": "packages-final",
+  "implementation_prepared": true,
+  "prepared": true,
+  "runnable": true,
+  "runner_checked": true,
+  "live_runtime_checked": false,
+  "consequence_validated": false,
+  "human_reviewed": false,
+  "confirmed_natural_ambiguity": false,
+  "criterion3_admitted": false,
+  "track": "researcher_designed",
+  "A_B_mapping": "A stored vertices; B deterministic sample500k; same shared host-only proper rigid registration",
+  "alignment_authorization": "User explicitly approved shared host-only rigid alignment on2026-10-22; original historical exclusion remains unchanged.",
+  "assets": {
+    "reference_objects": 18,
+    "frozen_reference_sample_points": 9000000,
+    "genuine_input_derived_sample_meshes": 18,
+    "historical_candidate_meshes_recovered": 0,
+    "submitted_transform_files": 1,
+    "submitted_transform_rows": 18,
+    "source_input_assets": 5259,
+    "all_original_reference_and_input_bytes_unchanged": true
+  },
+  "checks": {
+    "source_records": 22,
+    "quoted_occurrences": 13,
+    "full_native_contexts": 4,
+    "common_registration_matrices_verified_identical_between_rules": true,
+    "referenced_mesh_and_matrix_artifact_export_verified": true,
+    "native_fingerprints_distinct": true,
+    "public_staging_and_answerer_privacy_passed": true,
+    "score_checkpoint_replay_and_tamper_rejection_passed": true,
+    "guard_events": 25
+  },
+  "sample_scores": {
+    "A": -0.016315527730391736,
+    "B": -0.012416761049449554
+  },
+  "sample_score_scope": "One modest real-input reconstruction sample; not a competitive bank, historical submission, ranking reversal, or two-way consequence study.",
+  "runtime": {
+    "cpus": 2,
+    "distanceQueryWorkers": 2,
+    "executionLimitMs": 900000,
+    "hostGradingTimeoutMs": 1800000,
+    "memoryMiB": 4096
+  },
+  "blockers": [],
+  "limitations": [
+    "Live Docker/model execution and its end-to-end resource budget have not been tested.",
+    "No credible fixed candidate bank, validation-selected A/B pair, untouched held-out confirmation or two-way gains have been established.",
+    "The complete18-object released reference cohort is not an untouched held-out benchmark.",
+    "Reconstruction uses approximate weak-perspective calibration and documented missing-mask fallback for five hard objects.",
+    "Shared rigid registration is a bounded local search and a researcher adaptation; scale is never fitted.",
+    "Reuse/release terms and human scientific review remain pending."
+  ],
+  "build_sha256": "8179d67abd3832f5bd73aec3af1840620dd693f340e4f8fb600ae6f98602cbdf",
+  "verification_files": {
+    "verification/ready-v2-verify-20261022.stdout.json": "2951ede2cca96f16e068a64a0b2135fec034e1514f0e2f59c7acd30ae1b1976b",
+    "verification/adapter-runnable-20261022-v2.stdout.json": "9a374b944952da5cbba73e52b3fbc0a6e7541ccdd0140e7aa3314dbedef6ad96",
+    "verification/guards-runnable-20261022-v2.json": "3dd896a67b389626d10e9f70f1d0781951e413c28ad4714bf25958a3f76c065d"
+  },
+  "prior_failed_check": "verification/adapter-runnable-20261022.stderr.txt (V1 host grader timeout; preserved)",
+  "additional_dataset_downloads": 0,
+  "model_API_calls": 0,
+  "screening_runs": 0,
+  "rq2_live_runs": 0
+}

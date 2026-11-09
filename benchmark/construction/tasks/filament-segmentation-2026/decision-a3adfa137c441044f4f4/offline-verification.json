@@ -1,0 +1,64 @@
+{
+  "group_id": "decision-a3adfa137c441044f4f4",
+  "status": "blocked",
+  "evidence_check_passed": true,
+  "byte_identical_report_reproduction": true,
+  "existing_output_refused_without_changes": true,
+  "changed_frozen_review_refused": true,
+  "wrong_seed_and_group_refused": true,
+  "blocked_package_directory_refused": true,
+  "matching_scenario_required": true,
+  "gates": [
+    {
+      "package": "ambig",
+      "scenario": "A",
+      "mode": "--check",
+      "status": "blocked"
+    },
+    {
+      "package": "ambig",
+      "scenario": "A",
+      "mode": "--dry-run",
+      "status": "blocked"
+    },
+    {
+      "package": "ambig",
+      "scenario": "B",
+      "mode": "--check",
+      "status": "blocked"
+    },
+    {
+      "package": "ambig",
+      "scenario": "B",
+      "mode": "--dry-run",
+      "status": "blocked"
+    },
+    {
+      "package": "A",
+      "scenario": "A",
+      "mode": "--check",
+      "status": "blocked"
+    },
+    {
+      "package": "A",
+      "scenario": "A",
+      "mode": "--dry-run",
+      "status": "blocked"
+    },
+    {
+      "package": "B",
+      "scenario": "B",
+      "mode": "--check",
+      "status": "blocked"
+    },
+    {
+      "package": "B",
+      "scenario": "B",
+      "mode": "--dry-run",
+      "status": "blocked"
+    }
+  ],
+  "package_generation_attempted": false,
+  "agent_launched": false,
+  "operational_RQ2_adapter_verified": false
+}

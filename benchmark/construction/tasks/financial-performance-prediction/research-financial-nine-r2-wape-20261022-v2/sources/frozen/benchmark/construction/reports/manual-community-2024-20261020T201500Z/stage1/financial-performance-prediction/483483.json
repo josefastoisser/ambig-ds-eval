@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "competition_id": "financial-performance-prediction",
+  "decision": "candidate_found",
+  "coverage_limitations": [
+    "Current task snapshots do not establish historical wording; no linked data/code inspected."
+  ],
+  "candidates": [
+    {
+      "candidate_id": "q1",
+      "evaluation_decision": "Which financial target columns enter scoring",
+      "type_tags": [
+        "coverage"
+      ],
+      "human_question": [
+        {
+          "source_id": "financial-performance-prediction:thread:483483:opening",
+          "quote": "Target Variable\n\n<p>According to description target variables have prefix Q0. So does this means only features with Q0 are target variables or features of similar type are target variables.?</p>",
+          "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/financial-performance-prediction/threads/483483.json"
+        }
+      ],
+      "why_in_scope": "Requests the evaluated multi-target output scope.",
+      "alternatives_explicitly_mentioned": [
+        "Q0-prefixed targets",
+        "Similar type of features queried"
+      ],
+      "reply_evidence": [
+        {
+          "source_id": "financial-performance-prediction:thread:483483:2693734",
+          "quote": "<p>Here is the complete list of targets:<br>\nQ0_TOTAL_ASSETS<br>\nQ0_TOTAL_LIABILITIES<br>\nQ0_TOTAL_STOCKHOLDERS_EQUITY<br>\nQ0_GROSS_PROFIT<br>\nQ0_COST_OF_REVENUES<br>\nQ0_REVENUES<br>\nQ0_OPERATING_INCOME<br>\nQ0_OPERATING_EXPENSES<br>\nQ0_EBITDA</p>\n<p>Does that answer your question?</p>",
+          "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/financial-performance-prediction/threads/483483.json"
+        }
+      ],
+      "task_evidence": [
+        {
+          "source_id": "financial-performance-prediction:page:5:Evaluation",
+          "quote": "Submissions are evaluated on the [R2 score](https://en.wikipedia.org/wiki/Coefficient_of_determination) (coefficient of determination) between their predicted financial indicators and the actual data. R2 score shall be calculated separately for each of the 9 predicted financial data points then averaged.\n\n\n## Submission File\nFor each `Id` in the test set, you must predict 9 financial data points. The file should contain a header and have the following format:\n\n    Id,Q0_TOTAL_ASSETS,Q0_TOTAL_LIABILITIES,Q0_TOTAL_STOCKHOLDERS_EQUITY,Q0_GROSS_PROFIT,Q0_COST_OF_REVENUES,Q0_REVENUES,Q0_OPERATING_INCOME,Q0_OPERATING_EXPENSES,Q0_EBITDA\n    2,0,0,0,0,0,0,0,0,0\n    5,0,0,0,0,0,0,0,0,0\n    6,0,0,0,0,0,0,0,0,0\n    etc.\n\nPlease check the sample_submission.csv for reference.",
+          "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/financial-performance-prediction/task.json"
+        }
+      ],
+      "context_flags": [
+        "answered",
+        "possibly_already_documented",
+        "unclear_history"
+      ],
+      "stage2_question": "Check earlier documentation, substantive alternatives, authority and fixed-output ranking consequences."
+    }
+  ],
+  "exclusion_summary": "Retain which target columns are judged in a multi-output task; answered by explicit Q0 list."
+}

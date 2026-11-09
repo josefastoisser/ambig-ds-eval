@@ -1,0 +1,7 @@
+{
+  "package": "B",
+  "submission_columns": [
+    "id",
+    "booking_status"
+  ]
+}

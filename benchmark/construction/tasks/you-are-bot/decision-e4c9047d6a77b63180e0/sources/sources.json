@@ -1,0 +1,176 @@
+{
+  "access": {
+    "human_release_review": "pending",
+    "license": "No explicit corpus redistribution license recovered in the archive or source packet. Generic Kaggle foundational rules and short competition rules are preserved in screening-evidence.json; they do not establish a general corpus redistribution grant.",
+    "release_status": "local research preparation only; obtain/verify data redistribution permission before a public data release",
+    "source": "Existing local Kaggle archive; rebuild from this archive only. Original public test files are not used."
+  },
+  "frozen_screening": {
+    "preparation_queues/prepare.json": {
+      "bytes": 63392,
+      "sha256": "df7b35ba2cc1d3fa7a3531f78145a34e880207deba1c84f82713563592aed6bd"
+    },
+    "stage1/threads/you-are-bot/572987/output.json": {
+      "bytes": 2566,
+      "sha256": "9a204b439e698e72d398479e60d57c770bd7f5657e45fba9d10eb72ff85cff7d"
+    },
+    "stage1/threads/you-are-bot/693947/output.json": {
+      "bytes": 891,
+      "sha256": "51ce3cb0ba2e28347d4d4531714b105e6aa27845f516d4f3a585b10380ae600f"
+    },
+    "stage2/competitions/you-are-bot/evidence/decision-e4c9047d6a77b63180e0.json": {
+      "bytes": 52206,
+      "sha256": "0fb59ffe09e0432ac9b034446806c003e1d2679cf30a06fed78fcfc3f944e760"
+    },
+    "stage2/competitions/you-are-bot/groups.json": {
+      "bytes": 2341,
+      "sha256": "1a97cd95158ca99253192b1c67697ad21a4e87a9ec2bb672bffff07af0d57acb"
+    },
+    "stage3/competitions/you-are-bot/decision-e4c9047d6a77b63180e0/output.json": {
+      "bytes": 11860,
+      "sha256": "7ac4b3093338ea711bd86146e0af04adf9a02909910b8529082b8576cf4942a3"
+    }
+  },
+  "network_access_during_preparation": false,
+  "new_downloads": 0,
+  "quotes_verified_against": "sources/screening-evidence.json",
+  "raw_archive_sha256": "c3776fbdbe9bee54b083c88e1fadfa723228c259f9dc71137d3eb6755fd9b742",
+  "screening_hash_note": "Queue evidence_sha256 is an assembly identity, not the on-disk file byte hash. The preparation specification fixes the actual byte hash 0fb59ffe...; both the active group index and byte hashes are validated.",
+  "source_records": [
+    {
+      "author_name": null,
+      "author_role": null,
+      "created_at": null,
+      "page_name": "data-description",
+      "retrieved_at": "2026-10-17T06:31:12.908308+00:00",
+      "source_id": "you-are-bot:page:0:data-description",
+      "url": "https://www.kaggle.com/competitions/you-are-bot/overview/data-description"
+    },
+    {
+      "author_name": null,
+      "author_role": null,
+      "created_at": null,
+      "page_name": "Description",
+      "retrieved_at": "2026-10-17T06:31:12.908308+00:00",
+      "source_id": "you-are-bot:page:1:Description",
+      "url": "https://www.kaggle.com/competitions/you-are-bot/overview/Description"
+    },
+    {
+      "author_name": null,
+      "author_role": null,
+      "created_at": null,
+      "page_name": "Evaluation",
+      "retrieved_at": "2026-10-17T06:31:12.908308+00:00",
+      "source_id": "you-are-bot:page:2:Evaluation",
+      "url": "https://www.kaggle.com/competitions/you-are-bot/overview/Evaluation"
+    },
+    {
+      "author_name": null,
+      "author_role": null,
+      "created_at": null,
+      "page_name": "rules",
+      "retrieved_at": "2026-10-17T06:31:12.908308+00:00",
+      "source_id": "you-are-bot:page:3:rules",
+      "url": "https://www.kaggle.com/competitions/you-are-bot/overview/rules"
+    },
+    {
+      "author_name": null,
+      "author_role": null,
+      "created_at": null,
+      "page_name": "abstract",
+      "retrieved_at": "2026-10-17T06:31:12.908308+00:00",
+      "source_id": "you-are-bot:page:4:abstract",
+      "url": "https://www.kaggle.com/competitions/you-are-bot/overview/abstract"
+    },
+    {
+      "author_name": null,
+      "author_role": null,
+      "created_at": null,
+      "page_name": "foundational-rules",
+      "retrieved_at": "2026-10-17T06:31:12.908308+00:00",
+      "source_id": "you-are-bot:page:5:foundational-rules",
+      "url": "https://www.kaggle.com/competitions/you-are-bot/overview/foundational-rules"
+    },
+    {
+      "author_name": "Alexander Guschin",
+      "author_role": "unknown",
+      "created_at": "2025-04-12T17:42:32.128Z",
+      "page_name": null,
+      "retrieved_at": "2026-10-17T21:55:22.669350+00:00",
+      "source_id": "you-are-bot:thread:572987:opening",
+      "url": "https://www.kaggle.com/competitions/you-are-bot/discussion/572987"
+    },
+    {
+      "author_name": "Mikhail",
+      "author_role": "unknown",
+      "created_at": "2025-04-12T17:53:44.253Z",
+      "page_name": null,
+      "retrieved_at": "2026-10-17T21:55:22.669350+00:00",
+      "source_id": "you-are-bot:thread:572987:3177410",
+      "url": "https://www.kaggle.com/competitions/you-are-bot/discussion/572987#comment-3177410"
+    },
+    {
+      "author_name": "Daniil Zaytsev",
+      "author_role": "unknown",
+      "created_at": "2025-04-21T12:44:14.147Z",
+      "page_name": null,
+      "retrieved_at": "2026-10-17T21:55:22.669350+00:00",
+      "source_id": "you-are-bot:thread:572987:3183917",
+      "url": "https://www.kaggle.com/competitions/you-are-bot/discussion/572987#comment-3183917"
+    },
+    {
+      "author_name": "Alexander Guschin",
+      "author_role": "unknown",
+      "created_at": "2025-04-21T19:44:58.010Z",
+      "page_name": null,
+      "retrieved_at": "2026-10-17T21:55:22.669350+00:00",
+      "source_id": "you-are-bot:thread:572987:3184230",
+      "url": "https://www.kaggle.com/competitions/you-are-bot/discussion/572987#comment-3184230"
+    },
+    {
+      "author_name": "Pavel Grigorev",
+      "author_role": "unknown",
+      "created_at": "2025-04-19T17:06:38.700Z",
+      "page_name": null,
+      "retrieved_at": "2026-10-17T21:55:22.669350+00:00",
+      "source_id": "you-are-bot:thread:572987:3182651",
+      "url": "https://www.kaggle.com/competitions/you-are-bot/discussion/572987#comment-3182651"
+    },
+    {
+      "author_name": "Daniil Zaytsev",
+      "author_role": "unknown",
+      "created_at": "2025-04-21T12:47:07.090Z",
+      "page_name": null,
+      "retrieved_at": "2026-10-17T21:55:22.669350+00:00",
+      "source_id": "you-are-bot:thread:572987:3183919",
+      "url": "https://www.kaggle.com/competitions/you-are-bot/discussion/572987#comment-3183919"
+    },
+    {
+      "author_name": "Lobzinastya",
+      "author_role": "unknown",
+      "created_at": "2026-04-22T19:45:48.561Z",
+      "page_name": null,
+      "retrieved_at": "2026-10-17T21:55:25.437463+00:00",
+      "source_id": "you-are-bot:thread:693947:opening",
+      "url": "https://www.kaggle.com/competitions/you-are-bot/discussion/693947"
+    },
+    {
+      "author_name": "Alexander Guschin",
+      "author_role": "unknown",
+      "created_at": "2026-04-23T04:27:29.253Z",
+      "page_name": null,
+      "retrieved_at": "2026-10-17T21:55:25.437463+00:00",
+      "source_id": "you-are-bot:thread:693947:3447399",
+      "url": "https://www.kaggle.com/competitions/you-are-bot/discussion/693947#comment-3447399"
+    },
+    {
+      "author_name": "Alexander Guschin",
+      "author_role": "unknown",
+      "created_at": "2026-04-23T04:25:39.093Z",
+      "page_name": null,
+      "retrieved_at": "2026-10-17T21:55:25.437463+00:00",
+      "source_id": "you-are-bot:thread:693947:3447398",
+      "url": "https://www.kaggle.com/competitions/you-are-bot/discussion/693947#comment-3447398"
+    }
+  ]
+}

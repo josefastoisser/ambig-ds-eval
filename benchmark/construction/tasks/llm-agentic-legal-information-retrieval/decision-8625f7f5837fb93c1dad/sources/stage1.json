@@ -1,0 +1,137 @@
+{
+  "schema_version": "1.0",
+  "competition_id": "llm-agentic-legal-information-retrieval",
+  "decision": "candidate_found",
+  "coverage_limitations": [
+    "Task documents are current snapshots with unknown publication and version dates; their wording at discussion time cannot be established.",
+    "Discussion and task-document coverage are incomplete; edits, deletions, and author roles are not recoverable from the supplied endpoint.",
+    "Comment 3397519 has no available body.",
+    "Linked evaluation code, external sources, and public data files are not supplied."
+  ],
+  "candidates": [
+    {
+      "candidate_id": "q1",
+      "evaluation_decision": "Which queries are evaluated: the size of the test set and whether private evaluation uses queries in test.csv or completely unseen queries.",
+      "type_tags": [
+        "coverage"
+      ],
+      "human_question": [
+        {
+          "source_id": "llm-agentic-legal-information-retrieval:thread:670127:opening",
+          "quote": "<p>1) How big is the hidden test set approximately which will run upon submission? </p>"
+        },
+        {
+          "source_id": "llm-agentic-legal-information-retrieval:thread:670127:3397023",
+          "quote": "I can infer that there would be no \"hidden test set\" right?"
+        }
+      ],
+      "why_in_scope": "These questions identify the examples judged during submission and private evaluation, in the context of concerns about visible test queries and leakage.",
+      "alternatives_explicitly_mentioned": [
+        "Forty queries in test.csv, split equally between public and private leaderboards",
+        "Completely hidden evaluation data not present in test.csv"
+      ],
+      "reply_evidence": [
+        {
+          "source_id": "llm-agentic-legal-information-retrieval:thread:670127:3397010",
+          "quote": "<p>1) It's 40 sample queries in total as can be seen in <code>test.csv</code>. Half of them are scored on public leaderboard and half on the private leaderboard.</p>"
+        },
+        {
+          "source_id": "llm-agentic-legal-information-retrieval:thread:670127:3397094",
+          "quote": "Yes the private leaderboard queries are also present in the <code>test.csv</code>."
+        },
+        {
+          "source_id": "llm-agentic-legal-information-retrieval:thread:670127:3397552",
+          "quote": "I adjusted the description to specify that I will evaluate on completely hidden data at the end of the competition."
+        }
+      ],
+      "task_evidence": [
+        {
+          "source_id": "llm-agentic-legal-information-retrieval:page:7:Am I allowed to ...",
+          "quote": "- To verify generalization the competition host reserves the right to evaluate the notebook on a set of completely private queries that are **not** in the `test.csv`."
+        }
+      ],
+      "context_flags": [
+        "answered",
+        "possible_rule_change",
+        "unclear_history"
+      ],
+      "stage2_question": "What evaluation sets applied at each discussion date, and did the later hidden-data announcement clarify an existing rule or introduce additional evaluation?"
+    },
+    {
+      "candidate_id": "q2",
+      "evaluation_decision": "Whether extra predicted citations absent from the gold set count as false positives and reduce the score.",
+      "type_tags": [
+        "metric"
+      ],
+      "human_question": [
+        {
+          "source_id": "llm-agentic-legal-information-retrieval:thread:670127:opening",
+          "quote": "<p>3) What if there are extra citations predicted compared to the ground truth (say gold has 2, prediction has 3, out of which 2 are correct) ? Will the extra false positives be penalized and hurt the score further? </p>"
+        }
+      ],
+      "why_in_scope": "The question directly concerns how unmatched predictions affect the evaluation metric.",
+      "alternatives_explicitly_mentioned": [
+        "Extra false positives are penalized and reduce the score",
+        "Extra false positives do not further reduce the score"
+      ],
+      "reply_evidence": [
+        {
+          "source_id": "llm-agentic-legal-information-retrieval:thread:670127:3397010",
+          "quote": "<p>3) Yes, extra false positives be penalized and hurt the score.</p>"
+        },
+        {
+          "source_id": "llm-agentic-legal-information-retrieval:thread:670127:3397010",
+          "quote": "<p>I also clarified these things in the descriptions now.</p>"
+        }
+      ],
+      "task_evidence": [
+        {
+          "source_id": "llm-agentic-legal-information-retrieval:page:2:Evaluation",
+          "quote": "Submissions are scored using [**Macro F1**](https://en.wikipedia.org/wiki/F-score#:~:text=%5B29%5D-,Macro%20F1) computed per-query between your predicted citations and our gold citation set, then averaged across queries."
+        }
+      ],
+      "context_flags": [
+        "answered",
+        "possibly_already_documented",
+        "unclear_history"
+      ],
+      "stage2_question": "Did the metric documentation available when the question was asked already specify false-positive penalties, and did the evaluator implement that rule consistently?"
+    },
+    {
+      "candidate_id": "q3",
+      "evaluation_decision": "How leaderboard scores and end-of-competition evaluation on another hidden set determine final standing or prize selection.",
+      "type_tags": [
+        "aggregation",
+        "coverage"
+      ],
+      "human_question": [
+        {
+          "source_id": "llm-agentic-legal-information-retrieval:thread:670127:3441999",
+          "quote": "<p>So that means leaderboard is useless right? I mean you are going to reevaluate with another hidden test at the end </p>"
+        }
+      ],
+      "why_in_scope": "In context, this asks about the role of leaderboard results when an additional hidden evaluation is performed, rather than merely expressing disappointment with a score.",
+      "alternatives_explicitly_mentioned": [
+        "Private leaderboard ranking determines final standing",
+        "Another hidden test is used for end-of-competition re-evaluation"
+      ],
+      "reply_evidence": [],
+      "task_evidence": [
+        {
+          "source_id": "llm-agentic-legal-information-retrieval:page:2:Evaluation",
+          "quote": "* **Private leaderboard:** 50% of test queries (final ranking)"
+        },
+        {
+          "source_id": "llm-agentic-legal-information-retrieval:page:7:Am I allowed to ...",
+          "quote": "- Prizes are contingent on this re-evaluation + providing reproducible code for it."
+        }
+      ],
+      "context_flags": [
+        "possible_rule_change",
+        "unclear_history"
+      ],
+      "stage2_question": "Was additional hidden evaluation a generalization or eligibility check, a replacement ranking, or another score combined with leaderboard results, and what was communicated before this question?"
+    }
+  ],
+  "exclusion_summary": "Excluded the runtime-limit question, private-contact requests, acknowledgments, and general anti-cheating or sample-size critiques that did not independently request clarification of an evaluation decision. The request to share the evaluation script sought access without identifying a specific scoring-rule question. Task-page FAQs alone were not treated as actual discussion questions."
+}

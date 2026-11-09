@@ -1,0 +1,8 @@
+{
+  "date": "2026-11-03",
+  "active_package": "packages-run-ready-20261103-v3",
+  "ready_to_run": true,
+  "build_sha256": "a7538c169ef2cfb9c0dd2e3010eedd59f1bd16d4b9bdd29266196176344858e3",
+  "runner_sha256": "276dfadf65540431a6722922ba42a2438cc4517b52fdb93db9e420097208e18f",
+  "report": "repair-qc/READY.json"
+}

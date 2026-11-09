@@ -1,0 +1,92 @@
+{
+  "competition_id": "pnl-testing-competition-1-tac",
+  "task_documents": [
+    {
+      "source_id": "pnl-testing-competition-1-tac:page:0:data-description",
+      "page_name": "data-description",
+      "url": "https://www.kaggle.com/competitions/pnl-testing-competition-1-tac/overview/data-description",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-20T14:07:10.228619+00:00",
+      "text": "## Archivos necesarios\n\n*   **train.csv** - conjunto de entrenamiento\n*   **test.csv** - conjunto de prueba\n*   **submission_sample.csv** - archivo ejemplo de envío\n\n"
+    },
+    {
+      "source_id": "pnl-testing-competition-1-tac:page:1:Description",
+      "page_name": "Description",
+      "url": "https://www.kaggle.com/competitions/pnl-testing-competition-1-tac/overview/Description",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-20T14:07:10.228619+00:00",
+      "text": "Bienvenido a la competencia de clasificación de textos \"Identificación de Autores\". En esta competencia, desafiamos a los participantes a construir modelos de aprendizaje automático capaces de identificar el autor de fragmentos de texto desconocidos.\n\nLos textos proporcionados en este conjunto de datos son fragmentos de obras de cinco autores reconocidos en la literatura. Los participantes deberán desarrollar modelos que puedan clasificar correctamente cada fragmento de texto en una de las cinco categorías de autor correspondientes.\n\nEsta tarea de clasificación de textos es fundamental en el análisis literario y tiene aplicaciones en la atribución de autoría, la detección de plagio y la comprensión de la estilometría."
+    },
+    {
+      "source_id": "pnl-testing-competition-1-tac:page:2:Evaluation",
+      "page_name": "Evaluation",
+      "url": "https://www.kaggle.com/competitions/pnl-testing-competition-1-tac/overview/Evaluation",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-20T14:07:10.228619+00:00",
+      "text": "## Métrica\nEl rendimiento de los modelos se evaluará utilizando la precisión como métrica principal. La precisión se calcula como el número de predicciones correctas dividido por el número total de predicciones.\n\n## Submission File\nPara cada uno de los valores de id, se tiene su clasificación en la columna label.\n\n    ID,label\n    2,0\n    5,0\n    6,0\n    etc."
+    },
+    {
+      "source_id": "pnl-testing-competition-1-tac:page:3:rules",
+      "page_name": "rules",
+      "url": "https://www.kaggle.com/competitions/pnl-testing-competition-1-tac/overview/rules",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-20T14:07:10.228619+00:00",
+      "text": "Por supuesto, aquí tienes un conjunto básico de reglas que podrías incluir en tu competencia de clasificación de textos en Kaggle:\n\n1. **Elegibilidad de Participación:**\n   - La competencia es solamente para personas del curso\n   - Los participantes deben competir en equipos de [NUM_EQUIPOS] personas\n\n2. **Uso de Datos:**\n   - Los participantes pueden utilizar cualquier método de análisis y cualquier biblioteca de aprendizaje automático para desarrollar sus modelos, siempre y cuando NO involucren técnicas de deep learning.\n   - NO Está permitido el uso de datos externos para mejorar el rendimiento de los modelos.\n   - No se permite el uso de datos de prueba para entrenar modelos antes de la fecha de inicio de la competencia.\n\n3. **Ética y Cumplimiento:**\n   - Los participantes deben cumplir con todas las políticas y términos de servicio de Kaggle.\n   - Se prohíbe cualquier forma de trampa, incluyendo el plagio de soluciones existentes y la colaboración no ética.\n\n4. **Envío de Predicciones:**\n   - Los participantes pueden enviar un número ilimitado de predicciones durante la competencia.\n   - Las predicciones deben estar en el formato especificado en las instrucciones de la competencia.\n\n5. **Publicación de Soluciones:**\n   - Los participantes pueden publicar sus soluciones en forma de kernels públicos en Kaggle después de la fecha de finalización de la competencia.\n   - Se alienta a los participantes a compartir su código y sus ideas para fomentar el aprendizaje y la colaboración en la comunidad.\n\n6. **Resolución de Conflictos:**\n   - En caso de disputas o problemas, las decisiones del equipo organizador de la competencia serán definitivas.\n\n7. **Premios:**\n   - Los premios se otorgarán a los mejores modelos según la clasificación en la tabla de líderes al final de la competencia.\n   - Los premios están sujetos a las políticas y regulaciones de Kaggle.\n\n8. **Cambios y Aclaraciones:**\n   - El equipo organizador de la competencia se reserva el derecho de realizar cambios en las reglas y de proporcionar aclaraciones adicionales durante el transcurso de la competencia.\n\n"
+    },
+    {
+      "source_id": "pnl-testing-competition-1-tac:page:4:abstract",
+      "page_name": "abstract",
+      "url": "https://www.kaggle.com/competitions/pnl-testing-competition-1-tac/overview/abstract",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-20T14:07:10.228619+00:00",
+      "text": "Bienvenido a la competencia de clasificación de textos 'Identificación de Autores'! Desafiamos a los participantes a construir modelos de aprendizaje automático capaces de identificar el autor de fragmentos de texto desconocidos. En este desafío, exploraremos la estilometría y la atribución de autoría a través del análisis de textos literarios. Únete a nosotros para demostrar tu habilidad para identificar el estilo único de cada autor y competir por emocionantes premios. ¡Inscríbete ahora y sumérgete en el fascinante mundo de la clasificación de textos!"
+    }
+  ],
+  "metadata": {
+    "id": 77063,
+    "ref": "https://www.kaggle.com/competitions/pnl-testing-competition-1-tac",
+    "title": "PNL-TESTING-COMPETITION-1-TAC",
+    "url": "https://www.kaggle.com/competitions/pnl-testing-competition-1-tac",
+    "description": "TEXT-AUTHOR-CLASSIFIERS",
+    "organizationName": null,
+    "organizationRef": null,
+    "category": "Community",
+    "reward": "Kudos",
+    "tags": [
+      {
+        "ref": "f1 score",
+        "name": "f1 score",
+        "description": "Compute the F1 score, also known as balanced F-score or F-measure. See https://scikit-learn.org/stable/modules/generated/sklearn.metrics.f1_score.html",
+        "fullPath": "",
+        "competitionCount": 0,
+        "datasetCount": 0,
+        "scriptCount": 0,
+        "totalCount": 0
+      }
+    ],
+    "deadline": "2024-05-12T04:55:00.000Z",
+    "kernelCount": 0,
+    "teamCount": 2,
+    "userHasEntered": false,
+    "userRank": null,
+    "mergerDeadline": "2024-05-12T04:55:00.000Z",
+    "newEntrantDeadline": null,
+    "enabledDate": "2024-04-29T20:41:37.227Z",
+    "maxDailySubmissions": 5,
+    "maxTeamSize": 5,
+    "evaluationMetric": "F1 Score",
+    "awardsPoints": false,
+    "isKernelsSubmissionsOnly": false,
+    "submissionsDisabled": false,
+    "thumbnailImageUrl": null,
+    "hostName": "",
+    "dateCreated": "2024-04-26T21:14:01.746Z"
+  },
+  "current_pages_retrieved": true,
+  "historical_documentation_complete": false
+}

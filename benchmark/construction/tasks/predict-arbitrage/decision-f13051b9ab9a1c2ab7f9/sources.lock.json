@@ -1,0 +1,50 @@
+{
+  "active-groups.json": {
+    "original_path": "RQ1/results/screening-2022-2023-sol-4000-prepared-20261101T162155Z/batch-1/decision_groups.json",
+    "sha256": "b5615431c64ab0f6d69bcd92ad5bf5c7c082cbf52d261e809e49440a9a9e88cb"
+  },
+  "assessment.json": {
+    "original_path": "RQ1/results/screening-2022-2023-sol-4000-prepared-20261101T162155Z/batch-1/stage3/competitions/predict-arbitrage/decision-f13051b9ab9a1c2ab7f9/output.json",
+    "sha256": "c52505738b2e5d0039ba6d7b6b1b7a108b9a9446eb15b80abdcbc70a15b276f3"
+  },
+  "evidence.json": {
+    "original_path": "RQ1/results/screening-2022-2023-sol-4000-prepared-20261101T162155Z/batch-1/stage2/competitions/predict-arbitrage/evidence/decision-f13051b9ab9a1c2ab7f9.json",
+    "sha256": "d3e4c0a6ea6c7a202315b8e32891d128a3e054b94b2af36425172d18e7da0c85"
+  },
+  "stage1.json": {
+    "original_path": "RQ1/results/screening-2022-2023-sol-4000-prepared-20261101T162155Z/batch-1/stage1/threads/predict-arbitrage/427434/output.json",
+    "sha256": "0d182724ff4f3c0296396be9088574c66abecbfb1ec82a64e334bae1ba8d9b84"
+  },
+  "stage1-input.json": {
+    "original_path": "RQ1/results/screening-2022-2023-sol-4000-prepared-20261101T162155Z/batch-1/stage1/threads/predict-arbitrage/427434/input.json",
+    "sha256": "66e80c3f392115f2d1ee2d1e072a69676f2be74e6acd71431de6681878465515"
+  },
+  "stage2.json": {
+    "original_path": "RQ1/results/screening-2022-2023-sol-4000-prepared-20261101T162155Z/batch-1/stage2/competitions/predict-arbitrage/output.json",
+    "sha256": "0f17f24fdb2343bdd06070e8c6f861c5fee538a0e3897809df9369a4ec2b6e02"
+  },
+  "stage2-input.json": {
+    "original_path": "RQ1/results/screening-2022-2023-sol-4000-prepared-20261101T162155Z/batch-1/stage2/competitions/predict-arbitrage/input.json",
+    "sha256": "39316b59e3e48cba3634e4f929f281928ce9ad80c87e7b5804111defd1ff54e3"
+  },
+  "task.json": {
+    "original_path": "RQ1/data/screening-2022-2023-sol-4000-prepared-20261101T162155Z/batch-1/normalized/predict-arbitrage/task.json",
+    "sha256": "a29616ecc67a06f0a520abf4de21f6b6481fd088c226f0c724ce41bdd1c183af"
+  },
+  "thread.json": {
+    "original_path": "RQ1/data/screening-2022-2023-sol-4000-prepared-20261101T162155Z/batch-1/normalized/predict-arbitrage/threads/427434.json",
+    "sha256": "ce221d1ef9a6a71174825ab0a0eb8d91cf2d62b705858e6a68752e30fb8b894f"
+  },
+  "source-manifest.json": {
+    "original_path": "RQ1/results/screening-2022-2023-sol-4000-prepared-20261101T162155Z/batch-1/source_manifest.json",
+    "sha256": "8b9674b39f819cb3ebdc39144fdaa02768c3af220018e2ce770f1cdb896bc414"
+  },
+  "skill.md": {
+    "original_path": "RQ1/dataset_creation_skill/SKILL.md",
+    "sha256": "9fe086c0bf0f87cfc0346537c0584953588f9b853c75b3bd6bd34a5d6562e5cf"
+  },
+  "quality-criteria.md": {
+    "original_path": "RQ1/dataset_quality_criteria.md",
+    "sha256": "f96744d0f8862d44e393071e27df25dd39c5c236c8dcd44f9c384a0538a14f97"
+  }
+}

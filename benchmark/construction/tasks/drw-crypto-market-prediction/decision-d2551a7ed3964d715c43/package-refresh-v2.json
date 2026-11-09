@@ -1,0 +1,12 @@
+{
+  "preserved": "packages-old/pre-prediction-freeze-v1",
+  "same_public_data": true,
+  "same_prompts": true,
+  "same_splits": true,
+  "changed_files": [
+    "private/metric.py",
+    "researcher-only/construction.lock.json",
+    "researcher-only/BUILD.json"
+  ],
+  "reason": "Freeze prediction artifacts before held-out labels are read; correct stale documentation only. Scientific rules unchanged."
+}

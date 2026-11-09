@@ -1,0 +1,548 @@
+Solar Filament Segmentation Challenge 2026 | Kaggle (https://www.kaggle.com/competitions/filament-segmentation-2026/overview/announcements)
+citeturn12search0 [wordlim: 200] Published: 3 months ago; Crawled: last month; (Updated: Aug 7, 2026) ... Although the dataset includes additional annotations, such as bounding boxes, filament spines, and class labels, this competition focuses exclusively on the segmentation masks of solar filaments. ... Solar Filament Segmentation Challenge 2026. https://kaggle.com/competitions/filament-segmentation-2026, 2026.
+
+Earth-Space AI Research (ESAIR) Lab · Community Prediction Competition · 2 months to go
+
+# Solar Filament Segmentation Challenge 2026
+
+Automatic Segmentation of Solar Filaments using Computer Vision algorithms (with or without fitting) from GONG's H-Alpha Observations
+
+Image
+
+## Solar Filament Segmentation Challenge 2026
+
+Join Competition
+
+[Button: more_horiz]
+
+OverviewDataCodeModelsDiscussionLeaderboardRules
+
+## Overview
+
+(See the Announcement section below for updates.)
+
+# TASK
+
+Participants are invited to develop algorithms for the automated segmentation of solar filaments. Any computational approach may be employed, including traditional image-processing techniques, machine learning methods, and state-of-the-art deep neural network architectures.
+
+The objective of this challenge is to develop an algorithm---whether novel or existing---that generates accurate segmentation masks for individual solar filaments. For each filament, the predicted mask should capture the complete extent of the filament, including its fine-scale structures, while minimizing the inclusion of non-filament regions. The challenge emphasizes robust and precise delineation of filament morphology across a diverse set of solar observations.
+
+# GOAL
+
+(Updated: Aug 7, 2026)
+
+This competition focuses on the pixel-level precision of filament segmentation masks. ~~The primary evaluation criterion is the Dice score, which quantifies the degree of overlap between the predicted and ground-truth segmentation masks (see torchmetrics.segmentation.DiceScore)~~ The primary evaluation criteria is the Panoptic Quality metric (10.1109/CVPR.2019.00963). In addition to segmentation accuracy, the evaluation framework incorporates penalties related to fragmentation and over-merging (e.g., one-to-many and many-to-one correspondences between predicted and ground-truth filament structures), as well as the end-to-end computational efficiency of the proposed method.
+
+Start
+
+2 months ago
+
+Close
+
+2 months to go
+
+### Announcements
+
+[Button: link]
+
+[Button: keyboard_arrow_up]
+
+  * [Aug 12, 2026] Our leaderboard is now re-scored.
+  * [Aug 9, 2026] We added a self-evaluation notebook for participants. Please see the "Self Evaluation" section.
+  * [Aug 7, 2026] We are going to update our evaluation methodology to address the raised issues. The details are explained below. The new scoring metric will be in effect soon; all previous submissions will be updated as well. The exact time the leaderboard is to be updated depends on when Kaggle resets the scoring mechanism.
+  * [Aug 20, 2026] Looking at some submissions, it is clear to us that some participants are spending their time and energy on hacking the system rather tackling the actual problem. We encourage honest participants to continue their work without comparing their scores with others. Any PQ score of greater than 0.35 is of great value to us.
+
+  * July 10, 2026: Competition is launched. Contestants can start working on the challenge.
+  * Nov 15, 2026: Deadline for contest teams to submit final reports and solutions.
+  * Nov 30, 2026: The winning teams will be announced.
+  * Dec 14-17, 2026: (Optional) IEEE BigData conference will take place at Phoenix, AZ. The winners of this BigDataCup competition (as well as all other BigDataCups) will be announced
+
+
+(Added: Aug 7, 2026)
+
+When ready, prepare the following items and submit them through this google form. The items are:
+
+  * A technical report: A 4-page technical report is required. Please use this Overleaf template for your report. More details about the content of this report are provided in the template. The final report should be submitted as a single pdf file.
+  * Code Repository: A publicly accessible link to a Git-based repository such as GitHub, GitLab, or Bitbucket, is required. The organizing committee should access your source code without requiring additional access permissions or approval. Within this repository, a file named `requirements.txt` must include all utilized packages and their corresponding versions. Also, a jupyter notebook should illustrate the entire pipeline. The committee should not require any additional file to reproduce the submitted predictions.
+
+All participants who wish to be considered for the final evaluation must complete the Google form. Please ensure that all information provided is accurate and complete. Any errors or omissions that prevent the judging committee from accessing the required materials or contacting the participant may result in the submission being deemed ineligible for final evaluation.
+
+
+  * Background noise and image quality. Distinguishing filament material (dark regions) from background structures and noise is nontrivial. Since the observations used in this competition originate from ground-based observatories, they are affected by various sources of noise and imaging artifacts. Accurately identifying small-scale filament structures while suppressing background noise remains a significant challenge.
+  * Structural continuity. Existing segmentation algorithms often struggle to identify solar filaments as contiguous physical structures. Instead, they may produce fragmented segmentations or segment clusters of nearby dark regions ("islands"), resulting in incomplete or physically inconsistent representations of the filament morphology.
+
+
+(Updated: Aug 7, 2026)
+
+Although participants may use other external data sources, please note that: (1) for inference of ML models, only the H-alpha images provided in the test directory will be used; and (2) the models may not use any other ground-truth metadata for training.
+
+All submissions are judged based on the following rubric:
+
+  * Quantitative Comparison (70%):
+    * ~~Mean Dice score (using torchmetrics.segmentation.DiceScore)~~ Panoptic Quality metric (see the Leaderboard Ranking section below for more details.)
+    * Distribution of Dice scores
+    * Distribution of IoU scores
+    * Distribution of one-to-many and many-to-one relations between the ground-truth and predicted segmentations.
+  * Qualitative Comparison (30%):
+    * Detailed description of the entire pipeline (from preprocessing to final prediction, including the architecture of the utilized algorithm).
+    * The apparent morphology of predicted segmentations on H-Alpha images.
+    * The quality of code (modularity and documentation)
+
+Note: The evaluation of the above criteria is contingent upon the availability of the source code. Please refer to the Open-Access Policy section below.
+
+
+(Added: Aug 7, 2026)
+
+A self-evaluation notebook containing a few scores and plots is now available. --------------------------------------------------------------------------------
+Solar Filament Segmentation Challenge 2026 | Kaggle (https://www.kaggle.com/competitions/filament-segmentation-2026/overview/final-submission)
+citeturn12search1 [wordlim: 200] Published: 3 months ago; Crawled: 4 days ago; (Updated: Aug 7, 2026) ... Although the dataset includes additional annotations, such as bounding boxes, filament spines, and class labels, this competition focuses exclusively on the segmentation masks of solar filaments. ... Solar Filament Segmentation Challenge 2026. https://www.kaggle.com/competitions/filament-segmentation-2026, 2026.
+The challenge emphasizes robust and precise delineation of filament morphology across a diverse set of solar observations.
+
+# GOAL
+
+(Updated: Aug 7, 2026)
+
+This competition focuses on the pixel-level precision of filament segmentation masks. ~~The primary evaluation criterion is the Dice score, which quantifies the degree of overlap between the predicted and ground-truth segmentation masks (see torchmetrics.segmentation.DiceScore)~~ The primary evaluation criteria is the Panoptic Quality metric (10.1109/CVPR.2019.00963). In addition to segmentation accuracy, the evaluation framework incorporates penalties related to fragmentation and over-merging (e.g., one-to-many and many-to-one correspondences between predicted and ground-truth filament structures), as well as the end-to-end computational efficiency of the proposed method.
+
+Start
+
+3 months ago
+
+Close
+
+a month to go
+
+### Announcements
+
+[Button: link]
+
+[Button: keyboard_arrow_up]
+
+  * [Sep 20, 2026] Reminder: The SABID workshop of IEEE BigData Conference is interested in the topic of this challenge. Please consider submitting your reports to this workshop: https://sites.google.com/view/sabid2026/home .
+  * [Aug 20, 2026] Looking at some submissions, it is clear to us that some participants are spending their time and energy on hacking the system rather tackling the actual problem. We encourage honest participants to continue their work without comparing their scores with others. Any PQ score of greater than 0.35 is of great value to us.
+  * [Aug 12, 2026] Our leaderboard is now re-scored.
+  * [Aug 9, 2026] We added a self-evaluation notebook for participants. Please see the "Self Evaluation" section.
+  * [Aug 7, 2026] We are going to update our evaluation methodology to address the raised issues. The details are explained below. The new scoring metric will be in effect soon; all previous submissions will be updated as well. The exact time the leaderboard is to be updated depends on when Kaggle resets the scoring mechanism.
+
+### Important Dates
+
+[Button: link]
+
+[Button: keyboard_arrow_up]
+
+  * July 10, 2026: Competition is launched. Contestants can start working on the challenge.
+  * Nov 15, 2026: Deadline for contest teams to submit final reports and solutions.
+  * Nov 30, 2026: The winning teams will be announced.
+  * Dec 14-17, 2026: (Optional) IEEE BigData conference will take place at Phoenix, AZ. The winners of this BigDataCup competition (as well as all other BigDataCups) will be announced
+
+### Final Submission
+
+[Button: link]
+
+[Button: keyboard_arrow_up]
+
+(Added: Aug 7, 2026)
+
+When ready, prepare the following items and submit them through this google form. The items are:
+
+  * A technical report: A 4-page technical report is required. Please use this Overleaf template for your report. More details about the content of this report are provided in the template. The final report should be submitted as a single pdf file.
+  * Code Repository: A publicly accessible link to a Git-based repository such as GitHub, GitLab, or Bitbucket, is required. 
+### Evaluation
+
+[Button: link]
+
+[Button: keyboard_arrow_up]
+
+(Updated: Aug 7, 2026)
+
+Although participants may use other external data sources, please note that: (1) for inference of ML models, only the H-alpha images provided in the test directory will be used; and (2) the models may not use any other ground-truth metadata for training.
+
+All submissions are judged based on the following rubric:
+
+  * Quantitative Comparison (70%):
+    * ~~Mean Dice score (using torchmetrics.segmentation.DiceScore)~~ Panoptic Quality metric (see the Leaderboard Ranking section below for more details.)
+    * Distribution of Dice scores
+    * Distribution of IoU scores
+    * Distribution of one-to-many and many-to-one relations between the ground-truth and predicted segmentations.
+  * Qualitative Comparison (30%):
+    * Detailed description of the entire pipeline (from preprocessing to final prediction, including the architecture of the utilized algorithm).
+    * The apparent morphology of predicted segmentations on H-Alpha images.
+    * The quality of code (modularity and documentation)
+
+Note: The evaluation of the above criteria is contingent upon the availability of the source code. Please refer to the Open-Access Policy section below.
+
+--------------------------------------------------------------------------------
+Solar Filament Segmentation Challenge 2026 | Kaggle (https://www.kaggle.com/competitions/filament-segmentation-2026/overview/acknowledgment)
+citeturn12search2 [wordlim: 200] Published: 3 months ago; Crawled: last month; (Updated: Aug 7, 2026)This competition focuses on the pixel-level precision of filament segmentation masks. ... The exact time the leaderboard is to be updated depends on when Kaggle resets the scoring mechanism.
+The challenge emphasizes robust and precise delineation of filament morphology across a diverse set of solar observations.
+
+# GOAL
+
+(Updated: Aug 7, 2026)
+
+This competition focuses on the pixel-level precision of filament segmentation masks. ~~The primary evaluation criterion is the Dice score, which quantifies the degree of overlap between the predicted and ground-truth segmentation masks (see torchmetrics.segmentation.DiceScore)~~ The primary evaluation criteria is the Panoptic Quality metric (10.1109/CVPR.2019.00963). In addition to segmentation accuracy, the evaluation framework incorporates penalties related to fragmentation and over-merging (e.g., one-to-many and many-to-one correspondences between predicted and ground-truth filament structures), as well as the end-to-end computational efficiency of the proposed method.
+
+Start
+
+2 months ago
+
+Close
+
+2 months to go
+
+### Announcements
+
+[Button: link]
+
+[Button: keyboard_arrow_up]
+
+  * [Aug 12, 2026] Our leaderboard is now re-scored.
+  * [Aug 9, 2026] We added a self-evaluation notebook for participants. Please see the "Self Evaluation" section.
+  * [Aug 7, 2026] We are going to update our evaluation methodology to address the raised issues. The details are explained below. The new scoring metric will be in effect soon; all previous submissions will be updated as well. The exact time the leaderboard is to be updated depends on when Kaggle resets the scoring mechanism.
+  * [Aug 20, 2026] Looking at some submissions, it is clear to us that some participants are spending their time and energy on hacking the system rather tackling the actual problem. We encourage honest participants to continue their work without comparing their scores with others. Any PQ score of greater than 0.35 is of great value to us.
+
+--------------------------------------------------------------------------------
+Solar Filament Segmentation Challenge 2026 | Kaggle (https://www.kaggle.com/competitions/filament-segmentation-2026/discussion/727186)
+citeturn12search3 [wordlim: 200] Crawled: last month; # Solar Filament Segmentation Challenge 2026 ... With include_background=True, the background class dominates and the score largely reflects the trivially-correct non-filament pixels rather than segmentation quality — so the same predictions can score very differently depending on the configuration.
+
+Earth-Space AI Research (ESAIR) Lab · Community Prediction Competition · 3 months to go
+
+Join Competition
+
+[Button: more_horiz]
+
+# Solar Filament Segmentation Challenge 2026
+
+Automatic Segmentation of Solar Filaments using Computer Vision algorithms (with or without fitting) from GONG's H-Alpha Observations
+
+
+## Solar Filament Segmentation Challenge 2026
+
+OverviewDataCodeModelsDiscussionLeaderboardRules
+
+Bull · 11th in this Competition · Posted a month ago
+
+arrow_drop_up[Button: 0]
+
+[Button: more_vert]
+
+### About evaluation metrics
+
+Could you please provide further clarification regarding the following section of the evaluation criteria?
+If possible, could you also provide the code used to implement these metrics?
+
+> The primary evaluation criterion is the Dice score, which quantifies the degree of overlap between the predicted and ground-truth segmentation masks (see torchmetrics.segmentation.DiceScore). In addition to segmentation accuracy, the evaluation framework incorporates penalties related to fragmentation and over-segmentation (e.g., one-to-many and many-to-one correspondences between predicted and ground-truth filament structures), as well as the end-to-end computational efficiency of the proposed method.
+For the IoU score, you can use either Jaccard Index or mIoU.
+
+Varad V Choudhari
+
+Posted 24 days ago
+
+· 10th in this Competition
+
+arrow_drop_up[Button: 0]
+
+[Button: more_vert]
+
+Thank you for the earlier clarification on the metrics.
+
+One follow-up on torchmetrics.segmentation.DiceScore: the result depends heavily on the include_background and average arguments, and the effect is unusually large on this dataset because filaments occupy a very small fraction of the pixels in a full-disk image. With include_background=True, the background class dominates and the score largely reflects the trivially-correct non-filament pixels rather than segmentation quality — so the same predictions can score very differently depending on the configuration.
+
+There is also a version consideration: torchmetrics currently warns that the average default changes from micro to macro in v1.9, so an unpinned implementation would give different results across library versions.
+--------------------------------------------------------------------------------
+Solar Filament Segmentation Challenge 2026 | Kaggle (https://www.kaggle.com/competitions/filament-segmentation-2026/overview/leaderboard-ranking)
+citeturn12search4 [wordlim: 200] Published: 3 months ago; Crawled: last month; Solar Filament Segmentation Challenge 2026. https://kaggle.com/competitions/filament-segmentation-2026, 2026.
+--------------------------------------------------------------------------------
+Solar Filament Segmentation Challenge 2026 | Kaggle (https://www.kaggle.com/competitions/filament-segmentation-2026/overview/sponsor)
+citeturn12search5 [wordlim: 200] Published: 3 months ago; Crawled: 3 weeks ago; Solar Filament Segmentation Challenge 2026. https://www.kaggle.com/competitions/filament-segmentation-2026, 2026.
+--------------------------------------------------------------------------------
+Modular Autonomous Agent for General-Purpose Tabular Prediction | Kaggle (https://www.kaggle.com/competitions/autonomous-agent-prediction-beta/writeups/modular-autonomous-agent-for-general-purpose-tabul)
+citeturn12search6 [wordlim: 200] Published: 2 months ago; Crawled: last month; Solution Writeup · 151st place · Aug 7, 2026 ... 🟡 [CHANGED] The primary objective was to maximize leaderboard performance while maintaining a controlled and efficient execution process within the competition constraints. ... Modular Autonomous Agent for General-Purpose Tabular Prediction. https://www.kaggle.com/competitions/autonomous-agent-prediction-beta/writeups/modular-autonomous-agent-for-general-purpose-tabul.
+--------------------------------------------------------------------------------
+Campus Hiring DIT 2027 | Kaggle (https://www.kaggle.com/competitions/campus-hiring-dit-2027/overview)
+citeturn12search7 [wordlim: 200] Crawled: last month; Kaggle Round for Campus Hiring 2027 batch ... Aug 7, 2026
+--------------------------------------------------------------------------------
+AUTONOMOUS AGENT PREDICTION (BETA) | Kaggle (https://www.kaggle.com/competitions/autonomous-agent-prediction-beta/writeups/autonomous-agent-prediction-beta)
+citeturn12search8 [wordlim: 200] Published: 2 months ago; Crawled: 3 weeks ago; Solution Writeup · 378th place · Aug 7, 2026 ... This was my first Kaggle-in-Kaggle competition, and it turned out to be as much about agent engineering as machine learning. ... AUTONOMOUS AGENT PREDICTION (BETA). https://www.kaggle.com/competitions/autonomous-agent-prediction-beta/writeups/autonomous-agent-prediction-beta.
+--------------------------------------------------------------------------------
+Ad Purchase | Kaggle (https://www.kaggle.com/competitions/ad-purchase)
+citeturn12search9 [wordlim: 200] Crawled: yesterday; Overview Data Code Models Discussion Leaderboard Rules ... Aug 7, 2026
+--------------------------------------------------------------------------------
+Build with Gemma: TFUG Prayagraj [AI Prayagraj] (In-person) | Kaggle (https://www.kaggle.com/competitions/build-with-gemma-tfug-prayagraj-ai-prayagraj-in-person)
+citeturn12search10 [wordlim: 200] Crawled: last month; Overview Writeups Data Code Discussion Rules ... Aug 7, 2026
+--------------------------------------------------------------------------------
+BCSE209 Hate Speech Detection | Kaggle (https://www.kaggle.com/competitions/bcse-209-hate-speech-detection/overview/abstract)
+citeturn12search11 [wordlim: 200] Crawled: 2 weeks ago; In this competition, participants are challenged to develop a machine learning model that can accurately classify English social media posts as either Hate Speech or Non-Hate Speech. ... Aug 7, 2026 ... BCSE209 Hate Speech Detection. https://www.kaggle.com/competitions/bcse-209-hate-speech-detection, 2026.
+--------------------------------------------------------------------------------
+torchmetrics/src/torchmetrics/functional/segmentation/dice.py at v1.8.2 · Lightning-AI/torchmetrics · GitHub (https://github.com/Lightning-AI/torchmetrics/blob/v1.8.2/src/torchmetrics/functional/segmentation/dice.py)
+citeturn12view0 [wordlim: 200] Crawled: 6 months ago; Content type: text/html; Source: find({"ref_id":"turn11view1","pattern":"if average == \"macro\""}); Total lines: 921
+L732:  support = torch.sum(support, dim=0) if support is not None else None
+L733: 
+L734:  if average == "micro":
+L735: 
+L736:  numerator = torch.sum(numerator, dim=-1)
+L737: 
+L738:  denominator = torch.sum(denominator, dim=-1)
+L739: 
+L740:  return _safe_divide(numerator, denominator, zero_division="nan")
+L741: 
+L742:  dice = _safe_divide(numerator, denominator, zero_division="nan")
+L743: 
+L744:  if average == "macro":
+L745: 
+L746:  return torch.nanmean(dice, dim=-1)
+L747: 
+L748:  if average == "weighted":
+L749: 
+L750:  if not isinstance(support, torch.Tensor):
+L751:  raise ValueError(f"Expected argument `support` to be a tensor, got: {type(support)}.")
+L752: 
+L753:  weights = _safe_divide(support, torch.sum(support, dim=-1, keepdim=True), zero_division="nan")
+L754: 
+L755:  nan_mask = dice.isnan().all(dim=-1)
+L756: 
+L757:  dice = torch.nansum(dice * weights, dim=-1)
+L758: 
+L759:  dice[nan_mask] = torch.nan
+L760: 
+L761:  return dice
+L762: 
+L763:  if average in ("none", None):
+L764: 
+L765:  return dice
+L766: 
+L767:  raise ValueError(f"Invalid value for `average`: {average}.")
+L768: 
+L769: def dice_score(
+L770: 
+L771:  preds: Tensor,
+L772: 
+L773:  target: Tensor,
+L774: 
+L775:  num_classes: int,
+L838:  [0.4571, 0.4980, 0.5191, 0.4380, 0.5649],
+L839: 
+L840:  [0.5428, 0.4904, 0.5358, 0.4830, 0.4724],
+L841: 
+L842:  [0.4715, 0.4925, 0.4797, 0.5267, 0.4788]])
+L843: 
+L844:  >>> # global dice score over all samples with macro averaging
+L845: 
+L846:  >>> dice_score(preds, target, num_classes=5, average="macro", aggregation_level="global")
+L847: 
+L848:  tensor([0.4942])
+L849: 
+L850:  Example (with index tensors):
+L851: 
+L852:  >>> from torch import randint
+L853: 
+L854:  >>> from torchmetrics.functional.segmentation import dice_score
+L855: 
+L856:  >>> _ = torch.manual_seed(42)
+L857:  >>> preds = randint(0, 5, (4, 16, 16)) # 4 samples, 5 classes, 16x16 prediction
+L858: 
+L859:  >>> target = randint(0, 5, (4, 16, 16)) # 4 samples, 5 classes, 16x16 target
+L860: 
+L861:  >>> # dice score micro averaged over all classes
+L862: 
+L863:  >>> dice_score(preds, target, num_classes=5, average="micro", input_format="index")
+L864: 
+L865:  tensor([0.2031, 0.1914, 0.2266, 0.1641])
+L866: 
+L867:  >>> # dice score per sample and class
+L868: 
+L869:  >>> dice_score(preds, target, num_classes=5, average="none", input_format="index")
+L870:  tensor([[0.1731, 0.1667, 0.2400, 0.2424, 0.1947],
+L871: 
+L872:  [0.2245, 0.2247, 0.2321, 0.1132, 0.1682],
+L873: 
+L874:  [0.2500, 0.2476, 0.1887, 0.1818, 0.2718],
+L875: 
+L876:  [0.1308, 0.1800, 0.1980, 0.1607, 0.1522]])
+L877: 
+L878:  >>> # global dice score over all samples with macro averaging
+L879: 
+L880:  >>> dice_score(preds, target, num_classes=5, average="macro", aggregation_level="global", input_format="index")
+L881: 
+L882:  tensor([0.1965])
+L883: 
+L884:  """
+L885: 
+L886:  if average == "micro":
+L887: 
+L888:  rank_zero_warn(
+L889: 
+L890:  "dice_score metric currently defaults to `average=micro`, but will change to"
+L891:  "`average=macro` in the v1.9 release."
+L892: 
+L893:  " If you've explicitly set this parameter, you can ignore this warning.",
+L894: 
+L895:  UserWarning,
+L896: 
+L897:  )
+L898: 
+L899:  _dice_score_validate_args(num_classes, include_background, average, input_format, aggregation_level)
+L900: 
+L901:  numerator, denominator, support = _dice_score_update(preds, target, num_classes, include_background, input_format)
+L902: 
+L903:  return _dice_score_compute(numerator, denominator, average, aggregation_level=aggregation_level, support=support)
+L904: ## Footer
+L905: 
+L906: cite80†  © 2026 GitHub, Inc.
+L907: 
+L908: ### Footer navigation
+L909: 
+L910:   * cite81†Terms†docs.github.com L911:   * cite82†Privacy†docs.github.com L912:   * cite83†Security L913:   * cite84†Status†www.githubstatus.com L914:   * cite85†Community†github.community L915:   * cite86†Docs†docs.github.com L916:   * cite87†Contact†support.github.com L917:   * Manage cookies
+L918:   * Do not share my personal information
+L919: 
+L920:   You can’t perform that action at this time.
+--------------------------------------------------------------------------------
+torchmetrics/src/torchmetrics/functional/segmentation/dice.py at v1.8.2 · Lightning-AI/torchmetrics · GitHub (https://github.com/Lightning-AI/torchmetrics/blob/v1.8.2/src/torchmetrics/functional/segmentation/dice.py)
+citeturn12view1 [wordlim: 200] Crawled: 6 months ago; Content type: text/html; Source: find({"ref_id":"turn11view1","pattern":"if average == \"micro\""}); Total lines: 921
+L732:  support = torch.sum(support, dim=0) if support is not None else None
+L733: 
+L734:  if average == "micro":
+L735: 
+L736:  numerator = torch.sum(numerator, dim=-1)
+L737: 
+L738:  denominator = torch.sum(denominator, dim=-1)
+L739: 
+L740:  return _safe_divide(numerator, denominator, zero_division="nan")
+L741: 
+L742:  dice = _safe_divide(numerator, denominator, zero_division="nan")
+L743: 
+L744:  if average == "macro":
+L745: 
+L746:  return torch.nanmean(dice, dim=-1)
+L747: 
+L748:  if average == "weighted":
+L749: 
+L750:  if not isinstance(support, torch.Tensor):
+L751:  raise ValueError(f"Expected argument `support` to be a tensor, got: {type(support)}.")
+L752: 
+L753:  weights = _safe_divide(support, torch.sum(support, dim=-1, keepdim=True), zero_division="nan")
+L754: 
+L755:  nan_mask = dice.isnan().all(dim=-1)
+L756: 
+L757:  dice = torch.nansum(dice * weights, dim=-1)
+L758: 
+L759:  dice[nan_mask] = torch.nan
+L760: 
+L761:  return dice
+L762: 
+L763:  if average in ("none", None):
+L764: 
+L765:  return dice
+L766: 
+L767:  raise ValueError(f"Invalid value for `average`: {average}.")
+L768: 
+L769: def dice_score(
+L770: 
+L771:  preds: Tensor,
+L772: 
+L773:  target: Tensor,
+L774: 
+L775:  num_classes: int,
+L776:  include_background: bool = True,
+L777: 
+L778:  average: Optional[Literal["micro", "macro", "weighted", "none"]] = "micro",
+L779: 
+L780:  input_format: Literal["one-hot", "index", "mixed"] = "one-hot",
+L781: 
+L782:  aggregation_level: Optional[Literal["samplewise", "global"]] = "samplewise",
+L783: 
+L784: ) -> Tensor:
+L785: 
+L786:  """Compute the Dice score for semantic segmentation.
+L787: 
+L788:  Args:
+L789: 
+L790:  preds: Predictions from model
+L791: 
+L792:  target: Ground truth values
+L793: 
+L794:  num_classes: Number of classes
+L795: 
+L796:  include_background: Whether to include the background class in the computation
+L823:  >>> preds = randint(0, 2, (4, 5, 16, 16)) # 4 samples, 5 classes, 16x16 prediction
+L824: 
+L825:  >>> target = randint(0, 2, (4, 5, 16, 16)) # 4 samples, 5 classes, 16x16 target
+L826: 
+L827:  >>> # dice score micro averaged over all classes
+L828: 
+L829:  >>> dice_score(preds, target, num_classes=5, average="micro")
+L830: 
+L831:  tensor([0.4842, 0.4968, 0.5053, 0.4902])
+L832: 
+L833:  >>> # dice score per sample and class
+L834: 
+L835:  >>> dice_score(preds, target, num_classes=5, average="none")
+L836: 
+L837:  tensor([[0.4724, 0.5185, 0.4710, 0.5062, 0.4500],
+L838:  [0.4571, 0.4980, 0.5191, 0.4380, 0.5649],
+L839: 
+L840:  [0.5428, 0.4904, 0.5358, 0.4830, 0.4724],
+L841: 
+L842:  [0.4715, 0.4925, 0.4797, 0.5267, 0.4788]])
+L843: 
+L844:  >>> # global dice score over all samples with macro averaging
+L845: 
+L846:  >>> dice_score(preds, target, num_classes=5, average="macro", aggregation_level="global")
+L847: 
+L848:  tensor([0.4942])
+L849: 
+L850:  Example (with index tensors):
+L851: 
+L852:  >>> from torch import randint
+L853: 
+L854:  >>> from torchmetrics.functional.segmentation import dice_score
+L855: 
+L856:  >>> _ = torch.manual_seed(42)
+L857:  >>> preds = randint(0, 5, (4, 16, 16)) # 4 samples, 5 classes, 16x16 prediction
+L858: 
+L859:  >>> target = randint(0, 5, (4, 16, 16)) # 4 samples, 5 classes, 16x16 target
+L860: 
+L861:  >>> # dice score micro averaged over all classes
+L862: 
+L863:  >>> dice_score(preds, target, num_classes=5, average="micro", input_format="index")
+L864: 
+L865:  tensor([0.2031, 0.1914, 0.2266, 0.1641])
+L866: 
+L867:  >>> # dice score per sample and class
+L868: 
+L869:  >>> dice_score(preds, target, num_classes=5, average="none", input_format="index")
+L870:  tensor([[0.1731, 0.1667, 0.2400, 0.2424, 0.1947],
+L871: 
+L872:  [0.2245, 0.2247, 0.2321, 0.1132, 0.1682],
+L873: 
+L874:  [0.2500, 0.2476, 0.1887, 0.1818, 0.2718],
+L875: 
+L876:  [0.1308, 0.1800, 0.1980, 0.1607, 0.1522]])
+L877: 
+L878:  >>> # global dice score over all samples with macro averaging
+L879: 
+L880:  >>> dice_score(preds, target, num_classes=5, average="macro", aggregation_level="global", input_format="index")
+L881: 
+L882:  tensor([0.1965])
+L883: 
+L884:  """
+L885: 
+L886:  if average == "micro":
+L887: 
+L888:  rank_zero_warn(
+L889: 
+L890:  "dice_score metric currently defaults to `average=micro`, but will change to"
+L891:  "`average=macro` in the v1.9 release."
+L892: 
+L893:  " If you've explicitly set this parameter, you can ignore this warning.",
+L894: 
+L895:  UserWarning,
+L896: 
+L897:  )
+L898: 
+L899:  _dice_score_validate_args(num_classes, include_background, average, input_format, aggregation_level)
+L900: 
+L901:  numerator, denominator, support = _dice_score_update(preds, target, num_classes, include_background, input_format)
+L902: 
+L903:  return _dice_score_compute(numerator, denominator, average, aggregation_level=aggregation_level, support=support)
+

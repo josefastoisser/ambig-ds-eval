@@ -1,0 +1,231 @@
+{
+  "competition_id": "widsdatathon2025",
+  "groups": [
+    {
+      "evaluation_decision": "Whether test entries with missing values may be omitted from predictions submitted for evaluation",
+      "candidate_uids": [
+        "widsdatathon2025::562271::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Question posted on 2025-02-10; applicable submission-rule period is not established."
+      },
+      "additional_thread_ids": [
+        "558181"
+      ],
+      "document_source_ids": [
+        "widsdatathon2025:page:0:data-description",
+        "widsdatathon2025:page:6:Evaluation",
+        "widsdatathon2025:page:7:Tutorials & Resources"
+      ],
+      "uncertainty_notes": [
+        "The phrase 'remove the NA' does not establish whether the author means removing test rows, features, or values. Retain this provisional coverage grouping for human review."
+      ],
+      "missing_evidence": [
+        "Full preprocessing context clarifying what would be removed.",
+        "Contemporaneous submission-format guidance and validation behavior for omitted test rows."
+      ],
+      "group_id": "decision-a5224adce5eb77ce51f7"
+    },
+    {
+      "evaluation_decision": "Which F1 variant and class-averaging convention are used within each prediction column",
+      "candidate_uids": [
+        "widsdatathon2025::568480::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Question posted on 2025-03-16; supplied thread continues through 2025-03-28. Metric-rule version dates are unknown."
+      },
+      "additional_thread_ids": [
+        "555810",
+        "562937",
+        "575444",
+        "576579"
+      ],
+      "document_source_ids": [
+        "widsdatathon2025:page:6:Evaluation",
+        "widsdatathon2025:page:7:Tutorials & Resources"
+      ],
+      "uncertainty_notes": [
+        "Keep F1 variant selection separate from customized case weighting in g3, despite their shared thread and terminology.",
+        "The quoted replies mention both binary and weighted F1; their authority and precise implementation meanings are not established.",
+        "Averaging the two target-column scores appears in supporting evidence, not as a separate explicit candidate question."
+      ],
+      "missing_evidence": [
+        "Referenced code image and actual evaluator implementation, including F1 averaging arguments.",
+        "Dated metric documentation available when the question was posted.",
+        "Reply-author roles and any authoritative clarification."
+      ],
+      "group_id": "decision-64861831f0b474a4cd4b"
+    },
+    {
+      "evaluation_decision": "Whether and how customized female-ADHD case weights enter the F1 calculation",
+      "candidate_uids": [
+        "widsdatathon2025::568480::q2"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Follow-up posted on 2025-03-28; the effective date of the documented female-ADHD weighting rule is unknown."
+      },
+      "additional_thread_ids": [
+        "575444",
+        "576579"
+      ],
+      "document_source_ids": [
+        "widsdatathon2025:page:6:Evaluation",
+        "widsdatathon2025:page:7:Tutorials & Resources"
+      ],
+      "uncertainty_notes": [
+        "The referenced implementation is not supplied, so the follow-up's intended meaning of 'weights' remains uncertain.",
+        "Separate from g2 because customized case contributions and F1 class averaging are distinct semantic choices."
+      ],
+      "missing_evidence": [
+        "Code image referenced by the follow-up.",
+        "Evaluator code showing how the 2x female-ADHD weight is applied to each target score.",
+        "Contemporaneous weighting documentation and any authoritative response to the follow-up."
+      ],
+      "group_id": "decision-fba72f551270ea6611b5"
+    },
+    {
+      "evaluation_decision": "Whether training on TRAIN_OLD rather than TRAIN_NEW changes leaderboard scoring",
+      "candidate_uids": [
+        "widsdatathon2025::575336::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Questions posted on 2025-04-27 and 2025-04-28 in the TRAIN_NEW context; the update's publication and effective dates are not established."
+      },
+      "additional_thread_ids": [
+        "555579",
+        "567714",
+        "573511"
+      ],
+      "document_source_ids": [
+        "widsdatathon2025:page:0:data-description",
+        "widsdatathon2025:page:10:Timeline",
+        "widsdatathon2025:page:6:Evaluation"
+      ],
+      "uncertainty_notes": [
+        "Provisionally split from award eligibility in g5 because the candidate explicitly asks about evaluation while its supporting evidence discusses winner consideration.",
+        "The supplied evidence does not establish a numeric scoring change or its timing; do not treat a later update as an earlier alternative rule."
+      ],
+      "missing_evidence": [
+        "Dated TRAIN_NEW update announcement and effective rules.",
+        "Evaluator or submission-processing evidence distinguishing training-data provenance from prediction scoring."
+      ],
+      "group_id": "decision-7e1c04f4365a74d8fee6"
+    },
+    {
+      "evaluation_decision": "Whether use of TRAIN_NEW is required for final award or winner eligibility",
+      "candidate_uids": [
+        "widsdatathon2025::575336::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Questions posted on 2025-04-27 and 2025-04-28; the TRAIN_NEW eligibility requirement's effective period is unknown."
+      },
+      "additional_thread_ids": [
+        "561426",
+        "568458",
+        "568854",
+        "575841",
+        "576112",
+        "578280"
+      ],
+      "document_source_ids": [
+        "widsdatathon2025:page:10:Timeline",
+        "widsdatathon2025:page:3:rules",
+        "widsdatathon2025:page:5:foundational-rules",
+        "widsdatathon2025:page:6:Evaluation",
+        "widsdatathon2025:page:9:Awards & Recognition"
+      ],
+      "uncertainty_notes": [
+        "Shares the compound candidate with g4; human review should confirm that scoring and eligibility warrant separate assessment.",
+        "The supplied reply is tentative, and its author's role is unknown."
+      ],
+      "missing_evidence": [
+        "Dated TRAIN_NEW announcement specifying eligibility requirements and when they became applicable.",
+        "Authoritative clarification of TRAIN_OLD eligibility and any required model verification."
+      ],
+      "group_id": "decision-f4c346aa40ac36c53a78"
+    },
+    {
+      "evaluation_decision": "Whether the best score or the average score of two selected final submissions determines the final competition score",
+      "candidate_uids": [
+        "widsdatathon2025::575352::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Question posted on 2025-04-28 during final-submission selection; authoritative rule-version dates are unknown."
+      },
+      "additional_thread_ids": [
+        "558181",
+        "576088"
+      ],
+      "document_source_ids": [
+        "widsdatathon2025:page:3:rules",
+        "widsdatathon2025:page:5:foundational-rules",
+        "widsdatathon2025:page:6:Evaluation"
+      ],
+      "uncertainty_notes": [
+        "Keep submission-score selection separate from the test-subset decision in g7.",
+        "The quoted reply states best-of-two, but its authority is not established."
+      ],
+      "missing_evidence": [
+        "Authoritative final-selection rule available on 2025-04-28 specifying how the two submission scores are used.",
+        "Reply-author role."
+      ],
+      "group_id": "decision-f9c2630642f1135fdab5"
+    },
+    {
+      "evaluation_decision": "Whether final rankings use only the private test subset or are recomputed on the entire test set",
+      "candidate_uids": [
+        "widsdatathon2025::576049::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Question posted on 2025-05-02 about final leaderboard rankings; publication dates of the supplied private-subset rules are unknown."
+      },
+      "additional_thread_ids": [
+        "556343",
+        "575841",
+        "575914",
+        "576088",
+        "578280"
+      ],
+      "document_source_ids": [
+        "widsdatathon2025:page:10:Timeline",
+        "widsdatathon2025:page:3:rules",
+        "widsdatathon2025:page:5:foundational-rules",
+        "widsdatathon2025:page:6:Evaluation"
+      ],
+      "uncertainty_notes": [
+        "The candidate concerns test coverage for ranking, not general eligibility checks or every possible reason a leaderboard could change.",
+        "The supplied reply's authority and the contemporaneous availability of the quoted rules are unknown."
+      ],
+      "missing_evidence": [
+        "Dated evaluation and final-ranking rules available when the question was posted.",
+        "Reply-author role and any authoritative post-competition ranking clarification."
+      ],
+      "group_id": "decision-32cfb03a1b74ba2728d0"
+    }
+  ],
+  "unassigned_candidates": [],
+  "grouping_notes": [
+    "All six supplied candidate UIDs are assigned; the TRAIN_NEW candidate is provisionally split across scoring and award-eligibility decisions.",
+    "Additional thread selections are metadata-based retrieval suggestions, including screened threads without accepted candidates; no claims are made about their unseen contents.",
+    "All inventory threads are marked complete and the topic listing is reported complete, but these statuses do not establish historical document completeness or reply authority.",
+    "Task documents have unknown publication and version dates. Their 2026-10-17 retrieval date is not evidence of availability during the 2025 questions.",
+    "Historical-period boundaries remain null because question dates do not establish rule-regime boundaries.",
+    "Document selections identify likely supporting sources; all supplied task pages should remain available during assembly."
+  ],
+  "grouping_identity": "b709049fb7db4354fa4a7ce58e49bd042aa2a4fd3e666f481c5f189b8b7678f9",
+  "source_stage1_complete": true
+}

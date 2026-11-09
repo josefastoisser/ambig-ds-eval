@@ -1,0 +1,13 @@
+{
+  "A_evidence": "Reply3207460 dated2025-05-22T18:50:48.183Z corroborates79 labels and12 penalty. Metadata role unknown; source author matches notebook creator. Historical deployed code version unverified.",
+  "B_evidence": "Same discussion proposes more flexible hierarchy credit; B ancestor eligibility is proposed, not official.",
+  "assets": "Previously retrieved local evaluator notebook, frozen taxonomy maps and498 cached PNGs; no downloads.",
+  "date": "2026-10-18",
+  "historical_ambiguity": false,
+  "image_terms": "Full original COCO license and attribution preserved privately, public local-use notice; redistribution not established.",
+  "network_requests": 0,
+  "question_url": "https://www.kaggle.com/competitions/fathomnet-2025/discussion/580144",
+  "queue_correction": "Active retrieve queue predates recovered evaluator/images/maps; saved evidence hashes and original limitations retained.",
+  "source_lookup_bug": "Notebook tests reference membership then indexes submission directly; shared prediction-key membership repair.",
+  "source_notebook_url": "https://www.kaggle.com/code/lauravchrobak/taxonomic-hierarchical-distance"
+}

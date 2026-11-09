@@ -1,0 +1,12 @@
+Solar Filament Segmentation Challenge 2026 | Kaggle (https://www.kaggle.com/competitions/filament-segmentation-2026/discussion/729809)
+citeturn9view0 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://www.kaggle.com/competitions/filament-segmentation-2026/discussion/729809","lineno":null}); Total lines: 0
+--------------------------------------------------------------------------------
+Solar Filament Segmentation Challenge 2026 | Kaggle (https://www.kaggle.com/competitions/filament-segmentation-2026/discussion/728474)
+citeturn9view1 [wordlim: 200] Crawled: last week; Content type: text/html; Source: open({"ref_id":"https://www.kaggle.com/competitions/filament-segmentation-2026/discussion/728474","lineno":null}); Total lines: 0
+--------------------------------------------------------------------------------
+Solar Filament Segmentation Challenge 2026 | Kaggle (https://www.kaggle.com/competitions/filament-segmentation-2026/overview)
+citeturn9view2 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://www.kaggle.com/competitions/filament-segmentation-2026/overview","lineno":null}); Total lines: 0
+--------------------------------------------------------------------------------
+Self_Evaluation_Notebook | Kaggle (https://www.kaggle.com/code/azimahmadzadeh/self-evaluation-notebook)
+citeturn9view3 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://www.kaggle.com/code/azimahmadzadeh/self-evaluation-notebook","lineno":null}); Total lines: 0
+

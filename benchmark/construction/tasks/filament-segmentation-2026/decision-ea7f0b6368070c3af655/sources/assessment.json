@@ -1,0 +1,154 @@
+{
+  "schema_version": "2.3",
+  "competition_id": "filament-segmentation-2026",
+  "group_id": "decision-ea7f0b6368070c3af655",
+  "assessment": {
+    "group_id": "decision-ea7f0b6368070c3af655",
+    "evaluation_decision": "Whether the original Dice evaluator pooled class counts (micro averaging) or averaged class-specific Dice scores (macro averaging), holding background inclusion and all instance-processing conventions fixed.",
+    "human_question": {
+      "status": "observed",
+      "summary": "A participant asked which Dice configuration and pinned torchmetrics version the official evaluator used, explicitly identifying micro versus macro defaults as a concern.",
+      "evidence": [
+        {
+          "source_id": "filament-segmentation-2026:thread:727186:3509357",
+          "quote": "There is also a version consideration: torchmetrics currently warns that the average default changes from micro to macro in v1.9, so an unpinned implementation would give different results across library versions."
+        },
+        {
+          "source_id": "filament-segmentation-2026:thread:727186:3509357",
+          "quote": "Could you confirm which configuration the official evaluation uses, and ideally the pinned torchmetrics version?"
+        }
+      ]
+    },
+    "pre_clarification_point": "2026-08-06T08:45:47.947Z, filament-segmentation-2026:thread:727186:3509357; before the same-day reply announcing a metric modification, not before a recovered clarification of averaging.",
+    "evidence": [
+      {
+        "source_id": "filament-segmentation-2026:thread:727186:opening",
+        "quote": "Mean Dice score, calculated using <code>torchmetrics.segmentation.DiceScore</code>",
+        "supports": "The July 18 question preserves task wording naming the Dice implementation, but not its averaging arguments or dependency version."
+      },
+      {
+        "source_id": "filament-segmentation-2026:thread:727186:3500099",
+        "quote": "For the Dice score we use the implementation given in <a href=\"https://lightning.ai/docs/torchmetrics/stable/segmentation/dice.html\" target=\"_blank\">torchmetrics.segmentation.DiceScore</a>.",
+        "supports": "An earlier reply identified the library implementation without stating the averaging configuration. The linked documentation itself was not inspected."
+      },
+      {
+        "source_id": "filament-segmentation-2026:thread:727186:3509357",
+        "quote": "the result depends heavily on the include_background and average arguments",
+        "supports": "The question connects averaging to background configuration; isolating averaging requires fixing the latter."
+      },
+      {
+        "source_id": "filament-segmentation-2026:thread:727186:3509520",
+        "quote": "We are modifying our evaluation metric which will soon go into effect. We will provide details on how it is calculated.",
+        "supports": "The response announces a change rather than answering which configuration the original Dice evaluator used."
+      },
+      {
+        "source_id": "filament-segmentation-2026:thread:727186:3512248",
+        "quote": "Yes. Please find the Self Evaluation notebook in the Code tab. It uas the exact implementation of PQ.",
+        "supports": "The later notebook response concerns PQ, not the original Dice averaging parameter."
+      },
+      {
+        "source_id": "filament-segmentation-2026:thread:729809:opening",
+        "quote": "If the score averages Dice over the matched pairs only, then filaments you missed never enter the calculation at all",
+        "supports": "The related thread proposes an unmatched-instance explanation conditionally; it does not establish the actual evaluator's matching or averaging policy."
+      },
+      {
+        "source_id": "filament-segmentation-2026:page:1:Announcements",
+        "quote": "- **[Aug 12, 2026]** Our leaderboard is now re-scored.",
+        "supports": "The current announcement snapshot documents subsequent rescoring, not an answer about the original averaging arguments."
+      }
+    ],
+    "history": {
+      "verification": "partial",
+      "before": "Recovered July discussion quotes establish that task wording named mean Dice and torchmetrics.segmentation.DiceScore. The July reply repeats the implementation name, but supplies no explicit average argument, include_background setting, version pin, class representation, or instance-processing algorithm. The participant's claim about a v1.9 default change has not been independently verified. Current pages and stable documentation links cannot establish the complete documentation available on August 6; discussion edits and missing bodies are also unknown.",
+      "reply": "The August 6 reply announces a metric modification. Later pages and replies identify PQ and rescoring. None recovers the original Dice averaging configuration. Reply authors have author_role=unknown; the Organizers page contains a matching name, but this alone does not verify the discussion account's authority. Even verified authority for these replies would not turn the PQ replacement into a clarification of the old Dice parameter. The Git-repository thread supplies no averaging answer.",
+      "classification": [
+        "unresolved_specification",
+        "uncertain_history"
+      ]
+    },
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": {
+      "verdict": "insufficient_evidence",
+      "reason": "Micro and macro are explicitly raised as substantive alternatives, but historical membership of both in Theta(E_before) is not established. The missing evaluator configuration could have been documented elsewhere, and the library-default claim remains unverified. Moreover, with only one included class, micro and macro coincide. The recovered evidence supports a proposed averaging comparison conditional on multiple included classes, not a confirmed historical ambiguity.",
+      "interpretations": [
+        {
+          "id": "A",
+          "rule": "Proposed micro Dice: for each fixed evaluation unit, compute 2*sum_c(TP_c)/(sum_c(2*TP_c+FP_c+FN_c)) over the same included classes C; then take the arithmetic mean over evaluation units. Use the same input-to-unit transformation and empty-denominator convention as B.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "filament-segmentation-2026:thread:727186:3509357",
+            "filament-segmentation-2026:thread:727186:opening"
+          ],
+          "why_compatible": "The question explicitly mentions micro averaging and the task wording mentions mean Dice. This is a mathematical researcher instantiation for a proposed package, not a recovered official configuration. The evaluation-unit and class transformation still need to be frozen."
+        },
+        {
+          "id": "B",
+          "rule": "Proposed macro Dice: for each identical evaluation unit, compute the arithmetic mean over C of 2*TP_c/(2*TP_c+FP_c+FN_c); then take the same arithmetic mean over evaluation units. Use the same input-to-unit transformation and empty-denominator convention as A.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "filament-segmentation-2026:thread:727186:3509357",
+            "filament-segmentation-2026:thread:727186:opening"
+          ],
+          "why_compatible": "The question explicitly mentions macro averaging. This is a substantive alternative to A when multiple classes contribute, but it is only a proposed reconstruction; no supplied evidence establishes that it was compatible with the complete historical specification."
+        }
+      ]
+    },
+    "reconstruction": {
+      "status": "needs_researcher_specification",
+      "route": "discussion_grounded",
+      "researcher_choices": [
+        "Use explicit count-based Dice formulas rather than rely on an unverified library default or version difference.",
+        "Select A, micro averaging, as the proposed resolved rule; do not represent it as Kaggle's historical answer.",
+        "Hold background inclusion fixed across A and B. A substantive comparison requires multiple included classes; foreground-only binary Dice would collapse the proposed pair.",
+        "Pending: justify and freeze the included classes and their construction from class-free submitted filament masks. A binary foreground/background representation is suggested by the participant's background concern, but is not established as the original evaluator's representation.",
+        "Pending: justify and freeze whether the evaluation units are images, matched instance pairs, or another source-supported construction, including overlap matching and treatment of unmatched instances. Do not adopt the related thread's conditional explanation as fact.",
+        "Pending: freeze outer averaging, repeated annotation-batch handling, and empty-denominator behavior identically across the pair.",
+        "Preserve the same public data, reference annotations, test inputs, RLE submission format, and unrelated task information across packages. Any use of current data or wording must be labeled as reconstruction rather than historical availability."
+      ],
+      "ambiguous_package": "Proposed package scaffold: retain the solar-filament segmentation task, fixed reference masks, public image and annotation information, and single-CSV filament_id/segmentation_rle output format. Use the recovered mean-Dice wording as discussion-grounded task evidence, with explicit common preprocessing and aggregation conventions once frozen, but leave micro versus macro unspecified. Do not give the agent the participant's configuration question, this evidence bundle, or the later PQ replacement as an answer. This scaffold is not yet a complete matched package.",
+      "resolved_addition": "Proposed researcher specification, not an authoritative historical clarification: use A, pooling TP, FP, and FN across the fixed included classes before forming each evaluation unit's Dice score, then apply the common outer mean.",
+      "matched_comparison_blockers": [
+        "The class representation and evaluation-unit transformation from instance-mask submissions have not been frozen.",
+        "Background inclusion must be justified and fixed so the pair is substantive rather than equivalent.",
+        "Matching, unmatched-instance treatment, empty-denominator handling, and annotation-batch aggregation require explicit common choices."
+      ],
+      "missing_sources": [
+        "Contemporaneous original Dice evaluator code and dependency/environment specification.",
+        "Historical versions of the linked torchmetrics documentation establishing the claimed default change and its applicability.",
+        "Complete historical task wording and missing discussion bodies; these are historical-verification gaps, not by themselves barriers to a labeled reconstruction.",
+        "The linked Self Evaluation notebook was not inspected and should not be presumed to recover the old Dice evaluator."
+      ]
+    },
+    "consequence": {
+      "status": "illustrative_witness_only",
+      "mechanism": "With foreground and background both included, pooled micro Dice can favor a prediction with more correct background pixels, while equal class weighting can favor greater foreground recovery. This mechanism disappears for a single included class.",
+      "evidence_or_witness": "Conditional mathematical toy, not a measurement of Kaggle outputs: use one fixed 100-pixel image, with ground-truth foreground Y={1,...,10} and background its complement. P predicts foreground {1}; Q predicts foreground {1,...,30}. Both are nonempty single-instance binary masks, encodable in the supplied RLE output format; the small grid can be embedded in a 2048x2048 image with all other pixels held outside the toy coverage. For this toy, freeze full 100-pixel coverage, binary foreground/background classes, and one evaluation unit. P has foreground TP=1, FP=0, FN=9 and background TP=90, FP=9, FN=0. Q has foreground TP=10, FP=20, FN=0 and background TP=70, FP=0, FN=20. A(P)=182/200=0.91; A(Q)=160/200=0.80; margin A(P)-A(Q)=+0.11. B(P)=(2/11+180/189)/2=131/231 approximately 0.567100; B(Q)=(20/40+140/160)/2=0.6875; margin B(P)-B(Q) approximately -0.120400. Thus the same labels and outputs produce a strict reversal. The toy's coverage and binary representation are illustrative assumptions, not established competition conventions.",
+      "empirical_check": "After freezing the common instance-to-class transformation, score the same two or more saved valid submissions on a fixed annotated subset under A and B. Include outputs trading foreground recall against background accuracy, check that multiple included classes actually contribute, and report both signed pairwise margins and class-level counts. Use identical reference batches, matching, coverage, and empty-case handling. The detection-count measurements in thread 729809 do not isolate micro versus macro and cannot substitute for this check."
+    },
+    "prioritization": {
+      "fixed_annotations": true,
+      "policy_change_only": false,
+      "alternatives_supported": true,
+      "operationalizable": false,
+      "isolatable": true,
+      "reason": "The August 6 question explicitly supplies micro and macro alternative families, and their count-based distinction can be isolated with fixed annotations and outputs. However, source-grounded choices for included classes and the instance-to-evaluation-unit transformation remain necessary to define a complete evaluator without inventing a broad scoring policy. The toy establishes a conditional preference reversal, not an effect on actual task outputs. The observed request seeks the existing configuration; the later PQ replacement does not make it a policy-change-only question."
+    },
+    "rq1_recommendation": "include_after_human_review",
+    "next_action": "Freeze and justify a common class representation and instance-processing pipeline for the discussion-grounded pair, ensuring at least two included classes. Prefer recovering the original evaluator if available, but keep historical verification separate from preparation of an explicitly labeled researcher scenario."
+  },
+  "upstream_corrections": [
+    "The claimed v1.9 micro-to-macro default change is a participant assertion, not independently verified library evidence.",
+    "The August 6 response does not clarify the original averaging configuration; it announces a metric replacement. The later PQ notebook response must not be assigned as resolution A for this group.",
+    "The earlier July reply names DiceScore but does not pin its arguments or version; naming an implementation does not establish use of its defaults.",
+    "Micro and macro are not necessarily substantive alternatives here: they coincide if only one class is included. Background inclusion and class construction are dependencies, not details that can be silently assumed.",
+    "Related-thread measurements concern withholding detections and speculate about matching and empty cases; they do not demonstrate an averaging-mode consequence.",
+    "Current organizer-name listings do not by themselves verify the authority of discussion accounts whose recovered role is unknown.",
+    "Current pages retain both replaced Dice wording and newer PQ wording. These snapshots do not establish the complete wording available before August 6."
+  ]
+}

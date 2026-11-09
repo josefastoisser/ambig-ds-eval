@@ -1,0 +1,8 @@
+{
+  "algorithm": "SHA256 of canonical JSON inventories plus adapter hash",
+  "packages": {
+    "A": "fddada88589ba38f53378817dd586bbb5b38e33aa47f6296bcc95ef4ece8b759",
+    "B": "8bdeea94622af2193b81ab5e0870c160287ef8cfaee2f49c5458dfc33ef3b31f",
+    "ambig": "1c967ddec363c906c174026ab0d7d141048277146254788d788cd4dc434f09ce"
+  }
+}

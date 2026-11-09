@@ -1,0 +1,8107 @@
+{
+  "selection": "All 498 already cached images, fixed before predictions; not a representative/full competition sample.",
+  "counts": {
+    "train": {
+      "images": 288,
+      "acquisitions": 136,
+      "annotations": 678,
+      "classes": 72
+    },
+    "validation": {
+      "images": 88,
+      "acquisitions": 49,
+      "annotations": 267,
+      "classes": 49
+    },
+    "test": {
+      "images": 122,
+      "acquisitions": 56,
+      "annotations": 401,
+      "classes": 60
+    }
+  },
+  "rows": [
+    {
+      "annotation_id": 6069,
+      "image_id": 1656,
+      "group": 1656,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6070,
+      "image_id": 1657,
+      "group": 1657,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6071,
+      "image_id": 1658,
+      "group": 1658,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6072,
+      "image_id": 1659,
+      "group": 1659,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6073,
+      "image_id": 1660,
+      "group": 1660,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 6074,
+      "image_id": 1660,
+      "group": 1660,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 6075,
+      "image_id": 1660,
+      "group": 1660,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 6076,
+      "image_id": 1661,
+      "group": 1661,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6077,
+      "image_id": 1661,
+      "group": 1661,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6078,
+      "image_id": 1662,
+      "group": 1662,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 6079,
+      "image_id": 1663,
+      "group": 1663,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6080,
+      "image_id": 1664,
+      "group": 1664,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6081,
+      "image_id": 1665,
+      "group": 1665,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6082,
+      "image_id": 1665,
+      "group": 1665,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6083,
+      "image_id": 1665,
+      "group": 1665,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6084,
+      "image_id": 1665,
+      "group": 1665,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6085,
+      "image_id": 1665,
+      "group": 1665,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6086,
+      "image_id": 1666,
+      "group": 1666,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6087,
+      "image_id": 1666,
+      "group": 1666,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6088,
+      "image_id": 1666,
+      "group": 1666,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6089,
+      "image_id": 1667,
+      "group": 1667,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6090,
+      "image_id": 1667,
+      "group": 1667,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6091,
+      "image_id": 1667,
+      "group": 1667,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6092,
+      "image_id": 1667,
+      "group": 1667,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6093,
+      "image_id": 1667,
+      "group": 1667,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6094,
+      "image_id": 1667,
+      "group": 1667,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6095,
+      "image_id": 1667,
+      "group": 1667,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6096,
+      "image_id": 1667,
+      "group": 1667,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6097,
+      "image_id": 1667,
+      "group": 1667,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6098,
+      "image_id": 1667,
+      "group": 1667,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6099,
+      "image_id": 1667,
+      "group": 1667,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6100,
+      "image_id": 1667,
+      "group": 1667,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6101,
+      "image_id": 1667,
+      "group": 1667,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6102,
+      "image_id": 1667,
+      "group": 1667,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6103,
+      "image_id": 1668,
+      "group": 1668,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6104,
+      "image_id": 1668,
+      "group": 1668,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6105,
+      "image_id": 1668,
+      "group": 1668,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6106,
+      "image_id": 1668,
+      "group": 1668,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6107,
+      "image_id": 1668,
+      "group": 1668,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6108,
+      "image_id": 1669,
+      "group": 1669,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6109,
+      "image_id": 1670,
+      "group": 1670,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 6110,
+      "image_id": 1670,
+      "group": 1670,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 6111,
+      "image_id": 1671,
+      "group": 1671,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6112,
+      "image_id": 1672,
+      "group": 1672,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6113,
+      "image_id": 1673,
+      "group": 1673,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6114,
+      "image_id": 1673,
+      "group": 1673,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6115,
+      "image_id": 1674,
+      "group": 1674,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6116,
+      "image_id": 1674,
+      "group": 1674,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6117,
+      "image_id": 1674,
+      "group": 1674,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6118,
+      "image_id": 1674,
+      "group": 1674,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6119,
+      "image_id": 1674,
+      "group": 1674,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6120,
+      "image_id": 1675,
+      "group": 1662,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 6121,
+      "image_id": 1675,
+      "group": 1662,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 6122,
+      "image_id": 1675,
+      "group": 1662,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 6123,
+      "image_id": 1676,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6124,
+      "image_id": 1677,
+      "group": 1677,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6125,
+      "image_id": 1677,
+      "group": 1677,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6126,
+      "image_id": 1678,
+      "group": 1678,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6127,
+      "image_id": 1679,
+      "group": 1679,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6128,
+      "image_id": 1680,
+      "group": 1680,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6129,
+      "image_id": 1681,
+      "group": 1669,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6130,
+      "image_id": 1682,
+      "group": 1682,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6131,
+      "image_id": 1683,
+      "group": 1683,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 6132,
+      "image_id": 1684,
+      "group": 1684,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 6133,
+      "image_id": 1685,
+      "group": 1685,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6134,
+      "image_id": 1685,
+      "group": 1685,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6135,
+      "image_id": 1685,
+      "group": 1685,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6136,
+      "image_id": 1685,
+      "group": 1685,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6137,
+      "image_id": 1686,
+      "group": 1667,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6138,
+      "image_id": 1686,
+      "group": 1667,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6139,
+      "image_id": 1687,
+      "group": 1687,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6140,
+      "image_id": 1688,
+      "group": 1688,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 6141,
+      "image_id": 1689,
+      "group": 1689,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6142,
+      "image_id": 1690,
+      "group": 1690,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6143,
+      "image_id": 1691,
+      "group": 1663,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6144,
+      "image_id": 1691,
+      "group": 1663,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6145,
+      "image_id": 1692,
+      "group": 1692,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6146,
+      "image_id": 1692,
+      "group": 1692,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6147,
+      "image_id": 1693,
+      "group": 1693,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6148,
+      "image_id": 1693,
+      "group": 1693,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6149,
+      "image_id": 1694,
+      "group": 1678,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6150,
+      "image_id": 1695,
+      "group": 1695,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6151,
+      "image_id": 1696,
+      "group": 1696,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6152,
+      "image_id": 1697,
+      "group": 1697,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6153,
+      "image_id": 1698,
+      "group": 1698,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6154,
+      "image_id": 1699,
+      "group": 1699,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6155,
+      "image_id": 1700,
+      "group": 1700,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6156,
+      "image_id": 1700,
+      "group": 1700,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6157,
+      "image_id": 1701,
+      "group": 1665,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6158,
+      "image_id": 1702,
+      "group": 1696,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6159,
+      "image_id": 1703,
+      "group": 1703,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6160,
+      "image_id": 1703,
+      "group": 1703,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6161,
+      "image_id": 1704,
+      "group": 1667,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6162,
+      "image_id": 1704,
+      "group": 1667,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6163,
+      "image_id": 1704,
+      "group": 1667,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6164,
+      "image_id": 1704,
+      "group": 1667,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6165,
+      "image_id": 1704,
+      "group": 1667,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6166,
+      "image_id": 1704,
+      "group": 1667,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6167,
+      "image_id": 1704,
+      "group": 1667,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6168,
+      "image_id": 1704,
+      "group": 1667,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6169,
+      "image_id": 1704,
+      "group": 1667,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6170,
+      "image_id": 1705,
+      "group": 1705,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6171,
+      "image_id": 1705,
+      "group": 1705,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6172,
+      "image_id": 1705,
+      "group": 1705,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6173,
+      "image_id": 1705,
+      "group": 1705,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6174,
+      "image_id": 1705,
+      "group": 1705,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6175,
+      "image_id": 1705,
+      "group": 1705,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6176,
+      "image_id": 1706,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6177,
+      "image_id": 1707,
+      "group": 1692,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6178,
+      "image_id": 1707,
+      "group": 1692,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6179,
+      "image_id": 1708,
+      "group": 1708,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6180,
+      "image_id": 1708,
+      "group": 1708,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6181,
+      "image_id": 1709,
+      "group": 1665,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6182,
+      "image_id": 1710,
+      "group": 1710,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 6183,
+      "image_id": 1711,
+      "group": 1711,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6184,
+      "image_id": 1711,
+      "group": 1711,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6185,
+      "image_id": 1712,
+      "group": 1712,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6186,
+      "image_id": 1712,
+      "group": 1712,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6187,
+      "image_id": 1712,
+      "group": 1712,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6188,
+      "image_id": 1713,
+      "group": 1713,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 6189,
+      "image_id": 1713,
+      "group": 1713,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 6190,
+      "image_id": 1713,
+      "group": 1713,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 6191,
+      "image_id": 1714,
+      "group": 1696,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6192,
+      "image_id": 1715,
+      "group": 1715,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6193,
+      "image_id": 1716,
+      "group": 1716,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6194,
+      "image_id": 1717,
+      "group": 1717,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6195,
+      "image_id": 1718,
+      "group": 1665,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6196,
+      "image_id": 1719,
+      "group": 1719,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6197,
+      "image_id": 1720,
+      "group": 1720,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 6198,
+      "image_id": 1721,
+      "group": 1721,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6199,
+      "image_id": 1722,
+      "group": 1667,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6200,
+      "image_id": 1722,
+      "group": 1667,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6201,
+      "image_id": 1723,
+      "group": 1677,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6202,
+      "image_id": 1724,
+      "group": 1724,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6203,
+      "image_id": 1725,
+      "group": 1664,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6204,
+      "image_id": 1725,
+      "group": 1664,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6205,
+      "image_id": 1726,
+      "group": 1668,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6206,
+      "image_id": 1727,
+      "group": 1711,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6207,
+      "image_id": 1728,
+      "group": 1667,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6208,
+      "image_id": 1729,
+      "group": 1729,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6209,
+      "image_id": 1730,
+      "group": 1662,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 6210,
+      "image_id": 1731,
+      "group": 1658,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6211,
+      "image_id": 1732,
+      "group": 1732,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6212,
+      "image_id": 1733,
+      "group": 1682,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6213,
+      "image_id": 1733,
+      "group": 1682,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6214,
+      "image_id": 1734,
+      "group": 1734,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6215,
+      "image_id": 1734,
+      "group": 1734,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6216,
+      "image_id": 1734,
+      "group": 1734,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6217,
+      "image_id": 1735,
+      "group": 1662,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 6218,
+      "image_id": 1735,
+      "group": 1662,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 6219,
+      "image_id": 1736,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6220,
+      "image_id": 1737,
+      "group": 1737,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6221,
+      "image_id": 1737,
+      "group": 1737,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6222,
+      "image_id": 1737,
+      "group": 1737,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6223,
+      "image_id": 1737,
+      "group": 1737,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6224,
+      "image_id": 1737,
+      "group": 1737,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6225,
+      "image_id": 1737,
+      "group": 1737,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6226,
+      "image_id": 1737,
+      "group": 1737,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6227,
+      "image_id": 1737,
+      "group": 1737,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6228,
+      "image_id": 1737,
+      "group": 1737,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6229,
+      "image_id": 1737,
+      "group": 1737,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6230,
+      "image_id": 1737,
+      "group": 1737,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6231,
+      "image_id": 1738,
+      "group": 1738,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6232,
+      "image_id": 1738,
+      "group": 1738,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6233,
+      "image_id": 1738,
+      "group": 1738,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6234,
+      "image_id": 1738,
+      "group": 1738,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6235,
+      "image_id": 1738,
+      "group": 1738,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6236,
+      "image_id": 1738,
+      "group": 1738,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6237,
+      "image_id": 1738,
+      "group": 1738,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6238,
+      "image_id": 1739,
+      "group": 1739,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6239,
+      "image_id": 1740,
+      "group": 1740,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 6240,
+      "image_id": 1740,
+      "group": 1740,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 6241,
+      "image_id": 1740,
+      "group": 1740,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 6242,
+      "image_id": 1740,
+      "group": 1740,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 6243,
+      "image_id": 1741,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6244,
+      "image_id": 1741,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6245,
+      "image_id": 1741,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6246,
+      "image_id": 1741,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6247,
+      "image_id": 1741,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6248,
+      "image_id": 1741,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6249,
+      "image_id": 1741,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6250,
+      "image_id": 1741,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6251,
+      "image_id": 1741,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6252,
+      "image_id": 1741,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6253,
+      "image_id": 1741,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6254,
+      "image_id": 1741,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6255,
+      "image_id": 1741,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6256,
+      "image_id": 1741,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6257,
+      "image_id": 1741,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6258,
+      "image_id": 1741,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6259,
+      "image_id": 1741,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6260,
+      "image_id": 1741,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6261,
+      "image_id": 1741,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6262,
+      "image_id": 1741,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6263,
+      "image_id": 1741,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6264,
+      "image_id": 1741,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6265,
+      "image_id": 1741,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6266,
+      "image_id": 1741,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6267,
+      "image_id": 1741,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6268,
+      "image_id": 1742,
+      "group": 1742,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6269,
+      "image_id": 1742,
+      "group": 1742,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6270,
+      "image_id": 1742,
+      "group": 1742,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6271,
+      "image_id": 1742,
+      "group": 1742,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6272,
+      "image_id": 1742,
+      "group": 1742,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6273,
+      "image_id": 1742,
+      "group": 1742,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6274,
+      "image_id": 1742,
+      "group": 1742,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6275,
+      "image_id": 1742,
+      "group": 1742,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6276,
+      "image_id": 1742,
+      "group": 1742,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6277,
+      "image_id": 1742,
+      "group": 1742,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6278,
+      "image_id": 1742,
+      "group": 1742,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6279,
+      "image_id": 1742,
+      "group": 1742,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6280,
+      "image_id": 1742,
+      "group": 1742,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6281,
+      "image_id": 1742,
+      "group": 1742,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6282,
+      "image_id": 1742,
+      "group": 1742,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6283,
+      "image_id": 1742,
+      "group": 1742,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6284,
+      "image_id": 1742,
+      "group": 1742,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6285,
+      "image_id": 1742,
+      "group": 1742,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6286,
+      "image_id": 1742,
+      "group": 1742,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6287,
+      "image_id": 1742,
+      "group": 1742,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6288,
+      "image_id": 1742,
+      "group": 1742,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6289,
+      "image_id": 1742,
+      "group": 1742,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6290,
+      "image_id": 1742,
+      "group": 1742,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6291,
+      "image_id": 1742,
+      "group": 1742,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6292,
+      "image_id": 1742,
+      "group": 1742,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6293,
+      "image_id": 1742,
+      "group": 1742,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6294,
+      "image_id": 1742,
+      "group": 1742,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6295,
+      "image_id": 1742,
+      "group": 1742,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6296,
+      "image_id": 1742,
+      "group": 1742,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6297,
+      "image_id": 1743,
+      "group": 1719,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6298,
+      "image_id": 1744,
+      "group": 1669,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6299,
+      "image_id": 1745,
+      "group": 1745,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6300,
+      "image_id": 1746,
+      "group": 1746,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6301,
+      "image_id": 1747,
+      "group": 1747,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6302,
+      "image_id": 1748,
+      "group": 1692,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6303,
+      "image_id": 1748,
+      "group": 1692,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6304,
+      "image_id": 1749,
+      "group": 1677,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6305,
+      "image_id": 1749,
+      "group": 1677,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6306,
+      "image_id": 1749,
+      "group": 1677,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6307,
+      "image_id": 1749,
+      "group": 1677,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6308,
+      "image_id": 1749,
+      "group": 1677,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6309,
+      "image_id": 1749,
+      "group": 1677,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6310,
+      "image_id": 1749,
+      "group": 1677,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6311,
+      "image_id": 1750,
+      "group": 1656,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6312,
+      "image_id": 1751,
+      "group": 1742,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6313,
+      "image_id": 1751,
+      "group": 1742,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6314,
+      "image_id": 1751,
+      "group": 1742,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6315,
+      "image_id": 1751,
+      "group": 1742,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6316,
+      "image_id": 1751,
+      "group": 1742,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6317,
+      "image_id": 1751,
+      "group": 1742,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6318,
+      "image_id": 1751,
+      "group": 1742,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6319,
+      "image_id": 1751,
+      "group": 1742,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6320,
+      "image_id": 1751,
+      "group": 1742,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6321,
+      "image_id": 1751,
+      "group": 1742,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6322,
+      "image_id": 1751,
+      "group": 1742,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6323,
+      "image_id": 1751,
+      "group": 1742,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6324,
+      "image_id": 1751,
+      "group": 1742,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6325,
+      "image_id": 1751,
+      "group": 1742,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6326,
+      "image_id": 1751,
+      "group": 1742,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6327,
+      "image_id": 1751,
+      "group": 1742,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6328,
+      "image_id": 1751,
+      "group": 1742,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6329,
+      "image_id": 1751,
+      "group": 1742,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6330,
+      "image_id": 1751,
+      "group": 1742,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6331,
+      "image_id": 1751,
+      "group": 1742,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6332,
+      "image_id": 1752,
+      "group": 1752,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 6333,
+      "image_id": 1753,
+      "group": 1753,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 6334,
+      "image_id": 1753,
+      "group": 1753,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 6335,
+      "image_id": 1753,
+      "group": 1753,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 6336,
+      "image_id": 1754,
+      "group": 1667,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6337,
+      "image_id": 1754,
+      "group": 1667,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6338,
+      "image_id": 1754,
+      "group": 1667,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6339,
+      "image_id": 1754,
+      "group": 1667,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6340,
+      "image_id": 1754,
+      "group": 1667,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6341,
+      "image_id": 1754,
+      "group": 1667,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6342,
+      "image_id": 1754,
+      "group": 1667,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 6343,
+      "image_id": 1755,
+      "group": 1755,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 6344,
+      "image_id": 1755,
+      "group": 1755,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 6345,
+      "image_id": 1756,
+      "group": 1756,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6346,
+      "image_id": 1757,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 6347,
+      "image_id": 1758,
+      "group": 1758,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 6348,
+      "image_id": 1758,
+      "group": 1758,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 6349,
+      "image_id": 1758,
+      "group": 1758,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 6350,
+      "image_id": 1758,
+      "group": 1758,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 6351,
+      "image_id": 1758,
+      "group": 1758,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 6352,
+      "image_id": 1758,
+      "group": 1758,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 6353,
+      "image_id": 1758,
+      "group": 1758,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 6354,
+      "image_id": 1758,
+      "group": 1758,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 6355,
+      "image_id": 1759,
+      "group": 1759,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9513,
+      "image_id": 2853,
+      "group": 2853,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9514,
+      "image_id": 2854,
+      "group": 2854,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9515,
+      "image_id": 2854,
+      "group": 2854,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9516,
+      "image_id": 2854,
+      "group": 2854,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9517,
+      "image_id": 2854,
+      "group": 2854,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9518,
+      "image_id": 2855,
+      "group": 2855,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9519,
+      "image_id": 2856,
+      "group": 2856,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9520,
+      "image_id": 2857,
+      "group": 2857,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9521,
+      "image_id": 2857,
+      "group": 2857,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9522,
+      "image_id": 2857,
+      "group": 2857,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9523,
+      "image_id": 2857,
+      "group": 2857,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9524,
+      "image_id": 2857,
+      "group": 2857,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9525,
+      "image_id": 2857,
+      "group": 2857,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9526,
+      "image_id": 2857,
+      "group": 2857,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9527,
+      "image_id": 2857,
+      "group": 2857,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9528,
+      "image_id": 2857,
+      "group": 2857,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9529,
+      "image_id": 2858,
+      "group": 2858,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9530,
+      "image_id": 2859,
+      "group": 2859,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9531,
+      "image_id": 2860,
+      "group": 1712,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9532,
+      "image_id": 2860,
+      "group": 1712,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9533,
+      "image_id": 2860,
+      "group": 1712,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9534,
+      "image_id": 2860,
+      "group": 1712,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9535,
+      "image_id": 2861,
+      "group": 1662,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9536,
+      "image_id": 2861,
+      "group": 1662,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9537,
+      "image_id": 2861,
+      "group": 1662,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9538,
+      "image_id": 2861,
+      "group": 1662,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9539,
+      "image_id": 2861,
+      "group": 1662,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9540,
+      "image_id": 2862,
+      "group": 2862,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9541,
+      "image_id": 2863,
+      "group": 2863,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9542,
+      "image_id": 2864,
+      "group": 2864,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9543,
+      "image_id": 2865,
+      "group": 2862,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9544,
+      "image_id": 2865,
+      "group": 2862,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9545,
+      "image_id": 2865,
+      "group": 2862,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9546,
+      "image_id": 2865,
+      "group": 2862,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9547,
+      "image_id": 2866,
+      "group": 2866,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9548,
+      "image_id": 2866,
+      "group": 2866,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9549,
+      "image_id": 2866,
+      "group": 2866,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9550,
+      "image_id": 2866,
+      "group": 2866,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9551,
+      "image_id": 2867,
+      "group": 1664,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9552,
+      "image_id": 2868,
+      "group": 2868,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9553,
+      "image_id": 2869,
+      "group": 1711,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9554,
+      "image_id": 2870,
+      "group": 1696,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9555,
+      "image_id": 2870,
+      "group": 1696,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9556,
+      "image_id": 2870,
+      "group": 1696,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9557,
+      "image_id": 2870,
+      "group": 1696,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9558,
+      "image_id": 2870,
+      "group": 1696,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9559,
+      "image_id": 2871,
+      "group": 2871,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9560,
+      "image_id": 2872,
+      "group": 1677,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9561,
+      "image_id": 2873,
+      "group": 1703,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9562,
+      "image_id": 2873,
+      "group": 1703,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9563,
+      "image_id": 2873,
+      "group": 1703,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9564,
+      "image_id": 2874,
+      "group": 2874,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9565,
+      "image_id": 2874,
+      "group": 2874,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9566,
+      "image_id": 2874,
+      "group": 2874,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9567,
+      "image_id": 2874,
+      "group": 2874,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9568,
+      "image_id": 2874,
+      "group": 2874,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9569,
+      "image_id": 2874,
+      "group": 2874,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9570,
+      "image_id": 2874,
+      "group": 2874,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9571,
+      "image_id": 2874,
+      "group": 2874,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9572,
+      "image_id": 2874,
+      "group": 2874,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9573,
+      "image_id": 2874,
+      "group": 2874,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9574,
+      "image_id": 2874,
+      "group": 2874,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9575,
+      "image_id": 2874,
+      "group": 2874,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9576,
+      "image_id": 2874,
+      "group": 2874,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9577,
+      "image_id": 2874,
+      "group": 2874,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9578,
+      "image_id": 2874,
+      "group": 2874,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9579,
+      "image_id": 2874,
+      "group": 2874,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9580,
+      "image_id": 2874,
+      "group": 2874,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9581,
+      "image_id": 2875,
+      "group": 2875,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9582,
+      "image_id": 2875,
+      "group": 2875,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9583,
+      "image_id": 2875,
+      "group": 2875,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9584,
+      "image_id": 2875,
+      "group": 2875,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9585,
+      "image_id": 2875,
+      "group": 2875,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9586,
+      "image_id": 2876,
+      "group": 2876,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9587,
+      "image_id": 2876,
+      "group": 2876,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9588,
+      "image_id": 2876,
+      "group": 2876,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9589,
+      "image_id": 2876,
+      "group": 2876,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9590,
+      "image_id": 2876,
+      "group": 2876,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9591,
+      "image_id": 2877,
+      "group": 2877,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9592,
+      "image_id": 2877,
+      "group": 2877,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9593,
+      "image_id": 2877,
+      "group": 2877,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9594,
+      "image_id": 2878,
+      "group": 2878,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9595,
+      "image_id": 2878,
+      "group": 2878,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9596,
+      "image_id": 2878,
+      "group": 2878,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9597,
+      "image_id": 2878,
+      "group": 2878,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9598,
+      "image_id": 2878,
+      "group": 2878,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9599,
+      "image_id": 2879,
+      "group": 2879,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9600,
+      "image_id": 2880,
+      "group": 1664,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9601,
+      "image_id": 2880,
+      "group": 1664,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9602,
+      "image_id": 2880,
+      "group": 1664,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9603,
+      "image_id": 2881,
+      "group": 1737,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9604,
+      "image_id": 2882,
+      "group": 2882,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9605,
+      "image_id": 2883,
+      "group": 1669,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9606,
+      "image_id": 2883,
+      "group": 1669,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9607,
+      "image_id": 2883,
+      "group": 1669,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9608,
+      "image_id": 2883,
+      "group": 1669,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9609,
+      "image_id": 2883,
+      "group": 1669,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9610,
+      "image_id": 2883,
+      "group": 1669,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9611,
+      "image_id": 2883,
+      "group": 1669,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9612,
+      "image_id": 2883,
+      "group": 1669,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9613,
+      "image_id": 2884,
+      "group": 2884,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9614,
+      "image_id": 2885,
+      "group": 1656,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9615,
+      "image_id": 2886,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9616,
+      "image_id": 2886,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9617,
+      "image_id": 2886,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9618,
+      "image_id": 2887,
+      "group": 2887,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9619,
+      "image_id": 2888,
+      "group": 2888,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9620,
+      "image_id": 2888,
+      "group": 2888,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9621,
+      "image_id": 2889,
+      "group": 1692,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9622,
+      "image_id": 2889,
+      "group": 1692,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9623,
+      "image_id": 2890,
+      "group": 1662,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9624,
+      "image_id": 2890,
+      "group": 1662,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9625,
+      "image_id": 2891,
+      "group": 2891,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9626,
+      "image_id": 2892,
+      "group": 1667,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9627,
+      "image_id": 2892,
+      "group": 1667,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9628,
+      "image_id": 2892,
+      "group": 1667,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9629,
+      "image_id": 2893,
+      "group": 2893,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9630,
+      "image_id": 2893,
+      "group": 2893,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9631,
+      "image_id": 2893,
+      "group": 2893,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9632,
+      "image_id": 2894,
+      "group": 1668,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9633,
+      "image_id": 2894,
+      "group": 1668,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9634,
+      "image_id": 2894,
+      "group": 1668,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9635,
+      "image_id": 2894,
+      "group": 1668,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9636,
+      "image_id": 2895,
+      "group": 2895,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9637,
+      "image_id": 2895,
+      "group": 2895,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9638,
+      "image_id": 2895,
+      "group": 2895,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9639,
+      "image_id": 2896,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9640,
+      "image_id": 2896,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9641,
+      "image_id": 2896,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9642,
+      "image_id": 2896,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9643,
+      "image_id": 2896,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9644,
+      "image_id": 2896,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9645,
+      "image_id": 2896,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9646,
+      "image_id": 2896,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9647,
+      "image_id": 2896,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9648,
+      "image_id": 2896,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9649,
+      "image_id": 2896,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9650,
+      "image_id": 2896,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9651,
+      "image_id": 2897,
+      "group": 2897,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9652,
+      "image_id": 2898,
+      "group": 1712,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9653,
+      "image_id": 2899,
+      "group": 1696,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9654,
+      "image_id": 2899,
+      "group": 1696,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9655,
+      "image_id": 2899,
+      "group": 1696,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9656,
+      "image_id": 2899,
+      "group": 1696,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9657,
+      "image_id": 2899,
+      "group": 1696,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9658,
+      "image_id": 2899,
+      "group": 1696,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9659,
+      "image_id": 2899,
+      "group": 1696,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9660,
+      "image_id": 2899,
+      "group": 1696,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9661,
+      "image_id": 2899,
+      "group": 1696,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9662,
+      "image_id": 2899,
+      "group": 1696,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9663,
+      "image_id": 2899,
+      "group": 1696,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9664,
+      "image_id": 2899,
+      "group": 1696,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9665,
+      "image_id": 2899,
+      "group": 1696,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9666,
+      "image_id": 2900,
+      "group": 2900,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9667,
+      "image_id": 2901,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9668,
+      "image_id": 2901,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9669,
+      "image_id": 2902,
+      "group": 2902,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9670,
+      "image_id": 2903,
+      "group": 2903,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9671,
+      "image_id": 2904,
+      "group": 2904,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9672,
+      "image_id": 2905,
+      "group": 1664,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9673,
+      "image_id": 2906,
+      "group": 2859,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9674,
+      "image_id": 2907,
+      "group": 1703,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9675,
+      "image_id": 2908,
+      "group": 1687,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9676,
+      "image_id": 2909,
+      "group": 2909,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9677,
+      "image_id": 2910,
+      "group": 1658,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9678,
+      "image_id": 2911,
+      "group": 2911,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9679,
+      "image_id": 2911,
+      "group": 2911,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9680,
+      "image_id": 2911,
+      "group": 2911,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9681,
+      "image_id": 2911,
+      "group": 2911,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9682,
+      "image_id": 2912,
+      "group": 2853,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9683,
+      "image_id": 2913,
+      "group": 1696,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9684,
+      "image_id": 2913,
+      "group": 1696,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9685,
+      "image_id": 2914,
+      "group": 2887,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9686,
+      "image_id": 2915,
+      "group": 2915,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9687,
+      "image_id": 2915,
+      "group": 2915,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9688,
+      "image_id": 2915,
+      "group": 2915,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9689,
+      "image_id": 2915,
+      "group": 2915,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9690,
+      "image_id": 2916,
+      "group": 2916,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9691,
+      "image_id": 2917,
+      "group": 2917,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9692,
+      "image_id": 2917,
+      "group": 2917,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9693,
+      "image_id": 2918,
+      "group": 2918,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9694,
+      "image_id": 2919,
+      "group": 2919,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9695,
+      "image_id": 2919,
+      "group": 2919,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9696,
+      "image_id": 2919,
+      "group": 2919,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9697,
+      "image_id": 2920,
+      "group": 2920,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9698,
+      "image_id": 2921,
+      "group": 2921,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9699,
+      "image_id": 2921,
+      "group": 2921,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9700,
+      "image_id": 2922,
+      "group": 2922,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9701,
+      "image_id": 2922,
+      "group": 2922,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9702,
+      "image_id": 2922,
+      "group": 2922,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9703,
+      "image_id": 2922,
+      "group": 2922,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9704,
+      "image_id": 2922,
+      "group": 2922,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9705,
+      "image_id": 2923,
+      "group": 2923,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9706,
+      "image_id": 2923,
+      "group": 2923,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9707,
+      "image_id": 2923,
+      "group": 2923,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9708,
+      "image_id": 2924,
+      "group": 2924,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9709,
+      "image_id": 2924,
+      "group": 2924,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9710,
+      "image_id": 2924,
+      "group": 2924,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9711,
+      "image_id": 2925,
+      "group": 2925,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9712,
+      "image_id": 2926,
+      "group": 1756,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9713,
+      "image_id": 2927,
+      "group": 1737,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9714,
+      "image_id": 2927,
+      "group": 1737,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9715,
+      "image_id": 2927,
+      "group": 1737,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9716,
+      "image_id": 2927,
+      "group": 1737,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9717,
+      "image_id": 2927,
+      "group": 1737,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9718,
+      "image_id": 2927,
+      "group": 1737,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9719,
+      "image_id": 2927,
+      "group": 1737,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9720,
+      "image_id": 2927,
+      "group": 1737,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9721,
+      "image_id": 2927,
+      "group": 1737,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9722,
+      "image_id": 2927,
+      "group": 1737,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9723,
+      "image_id": 2927,
+      "group": 1737,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9724,
+      "image_id": 2927,
+      "group": 1737,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9725,
+      "image_id": 2928,
+      "group": 1692,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9726,
+      "image_id": 2929,
+      "group": 2929,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9727,
+      "image_id": 2929,
+      "group": 2929,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9728,
+      "image_id": 2929,
+      "group": 2929,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9729,
+      "image_id": 2929,
+      "group": 2929,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9730,
+      "image_id": 2929,
+      "group": 2929,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9731,
+      "image_id": 2929,
+      "group": 2929,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9732,
+      "image_id": 2929,
+      "group": 2929,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9733,
+      "image_id": 2929,
+      "group": 2929,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9734,
+      "image_id": 2929,
+      "group": 2929,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9735,
+      "image_id": 2929,
+      "group": 2929,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9736,
+      "image_id": 2929,
+      "group": 2929,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9737,
+      "image_id": 2929,
+      "group": 2929,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9738,
+      "image_id": 2929,
+      "group": 2929,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9739,
+      "image_id": 2930,
+      "group": 2929,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9740,
+      "image_id": 2930,
+      "group": 2929,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9741,
+      "image_id": 2930,
+      "group": 2929,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9742,
+      "image_id": 2930,
+      "group": 2929,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9743,
+      "image_id": 2930,
+      "group": 2929,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9744,
+      "image_id": 2931,
+      "group": 2931,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9745,
+      "image_id": 2932,
+      "group": 2932,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9746,
+      "image_id": 2933,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9747,
+      "image_id": 2933,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9748,
+      "image_id": 2933,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9749,
+      "image_id": 2933,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9750,
+      "image_id": 2933,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9751,
+      "image_id": 2933,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9752,
+      "image_id": 2933,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9753,
+      "image_id": 2933,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9754,
+      "image_id": 2933,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9755,
+      "image_id": 2933,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9756,
+      "image_id": 2933,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9757,
+      "image_id": 2933,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9758,
+      "image_id": 2933,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9759,
+      "image_id": 2933,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9760,
+      "image_id": 2933,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9761,
+      "image_id": 2933,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9762,
+      "image_id": 2933,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9763,
+      "image_id": 2933,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9764,
+      "image_id": 2933,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9765,
+      "image_id": 2933,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9766,
+      "image_id": 2933,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9767,
+      "image_id": 2933,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9768,
+      "image_id": 2933,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9769,
+      "image_id": 2933,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9770,
+      "image_id": 2933,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9771,
+      "image_id": 2933,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9772,
+      "image_id": 2933,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9773,
+      "image_id": 2933,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9774,
+      "image_id": 2933,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9775,
+      "image_id": 2933,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9776,
+      "image_id": 2933,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9777,
+      "image_id": 2933,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9778,
+      "image_id": 2933,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9779,
+      "image_id": 2933,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9780,
+      "image_id": 2933,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9781,
+      "image_id": 2933,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9782,
+      "image_id": 2934,
+      "group": 2934,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9783,
+      "image_id": 2935,
+      "group": 2935,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9784,
+      "image_id": 2936,
+      "group": 2936,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9785,
+      "image_id": 2937,
+      "group": 2937,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9786,
+      "image_id": 2938,
+      "group": 1711,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9787,
+      "image_id": 2938,
+      "group": 1711,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9788,
+      "image_id": 2938,
+      "group": 1711,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9789,
+      "image_id": 2938,
+      "group": 1711,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9790,
+      "image_id": 2938,
+      "group": 1711,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9791,
+      "image_id": 2938,
+      "group": 1711,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9792,
+      "image_id": 2939,
+      "group": 2939,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9793,
+      "image_id": 2939,
+      "group": 2939,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9794,
+      "image_id": 2939,
+      "group": 2939,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9795,
+      "image_id": 2939,
+      "group": 2939,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9796,
+      "image_id": 2939,
+      "group": 2939,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9797,
+      "image_id": 2939,
+      "group": 2939,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9798,
+      "image_id": 2940,
+      "group": 2904,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9799,
+      "image_id": 2940,
+      "group": 2904,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9800,
+      "image_id": 2940,
+      "group": 2904,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9801,
+      "image_id": 2940,
+      "group": 2904,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9802,
+      "image_id": 2940,
+      "group": 2904,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9803,
+      "image_id": 2941,
+      "group": 2941,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9804,
+      "image_id": 2941,
+      "group": 2941,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9805,
+      "image_id": 2941,
+      "group": 2941,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9806,
+      "image_id": 2941,
+      "group": 2941,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9807,
+      "image_id": 2942,
+      "group": 2942,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9808,
+      "image_id": 2943,
+      "group": 2878,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9809,
+      "image_id": 2943,
+      "group": 2878,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9810,
+      "image_id": 2944,
+      "group": 1671,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9811,
+      "image_id": 2945,
+      "group": 1703,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9812,
+      "image_id": 2946,
+      "group": 2946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9813,
+      "image_id": 2946,
+      "group": 2946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9814,
+      "image_id": 2946,
+      "group": 2946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9815,
+      "image_id": 2946,
+      "group": 2946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9816,
+      "image_id": 2946,
+      "group": 2946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9817,
+      "image_id": 2946,
+      "group": 2946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9818,
+      "image_id": 2946,
+      "group": 2946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9819,
+      "image_id": 2946,
+      "group": 2946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9820,
+      "image_id": 2946,
+      "group": 2946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9821,
+      "image_id": 2946,
+      "group": 2946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9822,
+      "image_id": 2946,
+      "group": 2946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9823,
+      "image_id": 2946,
+      "group": 2946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9824,
+      "image_id": 2946,
+      "group": 2946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9825,
+      "image_id": 2946,
+      "group": 2946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9826,
+      "image_id": 2946,
+      "group": 2946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9827,
+      "image_id": 2946,
+      "group": 2946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9828,
+      "image_id": 2946,
+      "group": 2946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9829,
+      "image_id": 2946,
+      "group": 2946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9830,
+      "image_id": 2946,
+      "group": 2946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9831,
+      "image_id": 2946,
+      "group": 2946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9832,
+      "image_id": 2946,
+      "group": 2946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9833,
+      "image_id": 2946,
+      "group": 2946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9834,
+      "image_id": 2946,
+      "group": 2946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9835,
+      "image_id": 2946,
+      "group": 2946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9836,
+      "image_id": 2946,
+      "group": 2946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9837,
+      "image_id": 2946,
+      "group": 2946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9838,
+      "image_id": 2946,
+      "group": 2946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9839,
+      "image_id": 2946,
+      "group": 2946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9840,
+      "image_id": 2946,
+      "group": 2946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9841,
+      "image_id": 2946,
+      "group": 2946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9842,
+      "image_id": 2946,
+      "group": 2946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9843,
+      "image_id": 2946,
+      "group": 2946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9844,
+      "image_id": 2946,
+      "group": 2946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9845,
+      "image_id": 2946,
+      "group": 2946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9846,
+      "image_id": 2946,
+      "group": 2946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9847,
+      "image_id": 2946,
+      "group": 2946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9848,
+      "image_id": 2946,
+      "group": 2946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9849,
+      "image_id": 2946,
+      "group": 2946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9850,
+      "image_id": 2946,
+      "group": 2946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9851,
+      "image_id": 2946,
+      "group": 2946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9852,
+      "image_id": 2946,
+      "group": 2946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9853,
+      "image_id": 2946,
+      "group": 2946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9854,
+      "image_id": 2946,
+      "group": 2946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9855,
+      "image_id": 2946,
+      "group": 2946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9856,
+      "image_id": 2946,
+      "group": 2946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9857,
+      "image_id": 2946,
+      "group": 2946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9858,
+      "image_id": 2947,
+      "group": 1662,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 9859,
+      "image_id": 2948,
+      "group": 2903,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9860,
+      "image_id": 2949,
+      "group": 1671,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9861,
+      "image_id": 2949,
+      "group": 1671,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9862,
+      "image_id": 2949,
+      "group": 1671,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9863,
+      "image_id": 2949,
+      "group": 1671,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9864,
+      "image_id": 2949,
+      "group": 1671,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9865,
+      "image_id": 2949,
+      "group": 1671,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9866,
+      "image_id": 2949,
+      "group": 1671,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9867,
+      "image_id": 2949,
+      "group": 1671,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9868,
+      "image_id": 2949,
+      "group": 1671,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9869,
+      "image_id": 2949,
+      "group": 1671,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9870,
+      "image_id": 2950,
+      "group": 1656,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9871,
+      "image_id": 2950,
+      "group": 1656,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9872,
+      "image_id": 2950,
+      "group": 1656,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9873,
+      "image_id": 2951,
+      "group": 1667,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9874,
+      "image_id": 2951,
+      "group": 1667,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9875,
+      "image_id": 2951,
+      "group": 1667,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9876,
+      "image_id": 2951,
+      "group": 1667,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9877,
+      "image_id": 2951,
+      "group": 1667,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9878,
+      "image_id": 2951,
+      "group": 1667,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9879,
+      "image_id": 2951,
+      "group": 1667,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9880,
+      "image_id": 2951,
+      "group": 1667,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9881,
+      "image_id": 2951,
+      "group": 1667,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9882,
+      "image_id": 2951,
+      "group": 1667,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9883,
+      "image_id": 2951,
+      "group": 1667,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9884,
+      "image_id": 2951,
+      "group": 1667,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9885,
+      "image_id": 2952,
+      "group": 1665,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9886,
+      "image_id": 2952,
+      "group": 1665,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9887,
+      "image_id": 2952,
+      "group": 1665,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9888,
+      "image_id": 2952,
+      "group": 1665,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9889,
+      "image_id": 2952,
+      "group": 1665,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9890,
+      "image_id": 2952,
+      "group": 1665,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9891,
+      "image_id": 2952,
+      "group": 1665,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9892,
+      "image_id": 2952,
+      "group": 1665,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9893,
+      "image_id": 2952,
+      "group": 1665,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9894,
+      "image_id": 2952,
+      "group": 1665,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9895,
+      "image_id": 2952,
+      "group": 1665,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9896,
+      "image_id": 2952,
+      "group": 1665,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9897,
+      "image_id": 2952,
+      "group": 1665,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9898,
+      "image_id": 2952,
+      "group": 1665,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9899,
+      "image_id": 2952,
+      "group": 1665,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9900,
+      "image_id": 2952,
+      "group": 1665,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9901,
+      "image_id": 2952,
+      "group": 1665,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9902,
+      "image_id": 2953,
+      "group": 1664,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 9903,
+      "image_id": 2954,
+      "group": 2954,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9904,
+      "image_id": 2954,
+      "group": 2954,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9905,
+      "image_id": 2955,
+      "group": 1668,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9906,
+      "image_id": 2956,
+      "group": 2956,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9907,
+      "image_id": 2956,
+      "group": 2956,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9908,
+      "image_id": 2956,
+      "group": 2956,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9909,
+      "image_id": 2956,
+      "group": 2956,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9910,
+      "image_id": 2956,
+      "group": 2956,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9911,
+      "image_id": 2956,
+      "group": 2956,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9912,
+      "image_id": 2956,
+      "group": 2956,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9913,
+      "image_id": 2956,
+      "group": 2956,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9914,
+      "image_id": 2956,
+      "group": 2956,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9915,
+      "image_id": 2956,
+      "group": 2956,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9916,
+      "image_id": 2956,
+      "group": 2956,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9917,
+      "image_id": 2956,
+      "group": 2956,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9918,
+      "image_id": 2956,
+      "group": 2956,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9919,
+      "image_id": 2957,
+      "group": 2957,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 9920,
+      "image_id": 2957,
+      "group": 2957,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14810,
+      "image_id": 4869,
+      "group": 4869,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14811,
+      "image_id": 4870,
+      "group": 1656,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14812,
+      "image_id": 4871,
+      "group": 1717,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 14813,
+      "image_id": 4872,
+      "group": 2920,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14814,
+      "image_id": 4873,
+      "group": 1756,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 14815,
+      "image_id": 4873,
+      "group": 1756,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 14816,
+      "image_id": 4873,
+      "group": 1756,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 14817,
+      "image_id": 4874,
+      "group": 4874,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14818,
+      "image_id": 4875,
+      "group": 1679,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14819,
+      "image_id": 4875,
+      "group": 1679,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14820,
+      "image_id": 4875,
+      "group": 1679,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14821,
+      "image_id": 4876,
+      "group": 2862,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 14822,
+      "image_id": 4876,
+      "group": 2862,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 14823,
+      "image_id": 4876,
+      "group": 2862,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 14824,
+      "image_id": 4877,
+      "group": 2917,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 14825,
+      "image_id": 4877,
+      "group": 2917,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 14826,
+      "image_id": 4877,
+      "group": 2917,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 14827,
+      "image_id": 4878,
+      "group": 4878,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 14828,
+      "image_id": 4879,
+      "group": 4879,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14829,
+      "image_id": 4880,
+      "group": 4880,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14830,
+      "image_id": 4881,
+      "group": 4881,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 14831,
+      "image_id": 4881,
+      "group": 4881,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 14832,
+      "image_id": 4881,
+      "group": 4881,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 14833,
+      "image_id": 4881,
+      "group": 4881,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 14834,
+      "image_id": 4882,
+      "group": 2858,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 14835,
+      "image_id": 4882,
+      "group": 2858,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 14836,
+      "image_id": 4882,
+      "group": 2858,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 14837,
+      "image_id": 4882,
+      "group": 2858,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 14838,
+      "image_id": 4883,
+      "group": 2862,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 14839,
+      "image_id": 4884,
+      "group": 2897,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14840,
+      "image_id": 4884,
+      "group": 2897,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14841,
+      "image_id": 4885,
+      "group": 1677,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14842,
+      "image_id": 4886,
+      "group": 1737,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14843,
+      "image_id": 4887,
+      "group": 2954,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14844,
+      "image_id": 4887,
+      "group": 2954,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14845,
+      "image_id": 4888,
+      "group": 4888,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14846,
+      "image_id": 4889,
+      "group": 4889,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 14847,
+      "image_id": 4889,
+      "group": 4889,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 14848,
+      "image_id": 4890,
+      "group": 4890,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 14849,
+      "image_id": 4891,
+      "group": 2937,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14850,
+      "image_id": 4892,
+      "group": 2904,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 14851,
+      "image_id": 4892,
+      "group": 2904,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 14852,
+      "image_id": 4893,
+      "group": 1756,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 14853,
+      "image_id": 4894,
+      "group": 4894,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 14854,
+      "image_id": 4895,
+      "group": 4895,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 14855,
+      "image_id": 4896,
+      "group": 1696,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14856,
+      "image_id": 4897,
+      "group": 4897,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14857,
+      "image_id": 4898,
+      "group": 2919,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 14858,
+      "image_id": 4898,
+      "group": 2919,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 14859,
+      "image_id": 4898,
+      "group": 2919,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 14860,
+      "image_id": 4899,
+      "group": 4899,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14861,
+      "image_id": 4900,
+      "group": 4900,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 14862,
+      "image_id": 4900,
+      "group": 4900,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 14863,
+      "image_id": 4900,
+      "group": 4900,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 14864,
+      "image_id": 4901,
+      "group": 1656,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14865,
+      "image_id": 4901,
+      "group": 1656,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14866,
+      "image_id": 4901,
+      "group": 1656,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14867,
+      "image_id": 4901,
+      "group": 1656,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14868,
+      "image_id": 4901,
+      "group": 1656,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14869,
+      "image_id": 4902,
+      "group": 4902,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 14870,
+      "image_id": 4903,
+      "group": 4903,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14871,
+      "image_id": 4904,
+      "group": 2856,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 14872,
+      "image_id": 4905,
+      "group": 4905,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 14873,
+      "image_id": 4906,
+      "group": 4906,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14874,
+      "image_id": 4907,
+      "group": 1703,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14875,
+      "image_id": 4908,
+      "group": 1656,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14876,
+      "image_id": 4908,
+      "group": 1656,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14877,
+      "image_id": 4909,
+      "group": 4909,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14878,
+      "image_id": 4910,
+      "group": 2862,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 14879,
+      "image_id": 4910,
+      "group": 2862,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 14880,
+      "image_id": 4911,
+      "group": 2909,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 14881,
+      "image_id": 4912,
+      "group": 1671,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14882,
+      "image_id": 4913,
+      "group": 4913,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 14883,
+      "image_id": 4914,
+      "group": 4914,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14884,
+      "image_id": 4914,
+      "group": 4914,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14885,
+      "image_id": 4915,
+      "group": 1665,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14886,
+      "image_id": 4915,
+      "group": 1665,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14887,
+      "image_id": 4915,
+      "group": 1665,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14888,
+      "image_id": 4915,
+      "group": 1665,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14889,
+      "image_id": 4915,
+      "group": 1665,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14890,
+      "image_id": 4915,
+      "group": 1665,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14891,
+      "image_id": 4915,
+      "group": 1665,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14892,
+      "image_id": 4916,
+      "group": 2858,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 14893,
+      "image_id": 4917,
+      "group": 1664,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 14894,
+      "image_id": 4917,
+      "group": 1664,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 14895,
+      "image_id": 4917,
+      "group": 1664,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 14896,
+      "image_id": 4917,
+      "group": 1664,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 14897,
+      "image_id": 4918,
+      "group": 1662,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 14898,
+      "image_id": 4918,
+      "group": 1662,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 14899,
+      "image_id": 4918,
+      "group": 1662,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 14900,
+      "image_id": 4918,
+      "group": 1662,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 14901,
+      "image_id": 4919,
+      "group": 4919,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14902,
+      "image_id": 4919,
+      "group": 4919,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14903,
+      "image_id": 4919,
+      "group": 4919,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14904,
+      "image_id": 4919,
+      "group": 4919,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14905,
+      "image_id": 4920,
+      "group": 1696,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14906,
+      "image_id": 4920,
+      "group": 1696,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14907,
+      "image_id": 4921,
+      "group": 2929,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14908,
+      "image_id": 4921,
+      "group": 2929,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14909,
+      "image_id": 4921,
+      "group": 2929,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14910,
+      "image_id": 4921,
+      "group": 2929,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14911,
+      "image_id": 4921,
+      "group": 2929,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14912,
+      "image_id": 4921,
+      "group": 2929,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14913,
+      "image_id": 4921,
+      "group": 2929,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14914,
+      "image_id": 4921,
+      "group": 2929,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14915,
+      "image_id": 4922,
+      "group": 4922,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14916,
+      "image_id": 4923,
+      "group": 1696,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14917,
+      "image_id": 4924,
+      "group": 2897,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14918,
+      "image_id": 4924,
+      "group": 2897,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14919,
+      "image_id": 4925,
+      "group": 1656,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14920,
+      "image_id": 4926,
+      "group": 4926,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 14921,
+      "image_id": 4927,
+      "group": 4927,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 14922,
+      "image_id": 4928,
+      "group": 2897,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14923,
+      "image_id": 4928,
+      "group": 2897,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14924,
+      "image_id": 4929,
+      "group": 4929,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14925,
+      "image_id": 4930,
+      "group": 1656,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14926,
+      "image_id": 4931,
+      "group": 1703,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14927,
+      "image_id": 4932,
+      "group": 1656,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14928,
+      "image_id": 4933,
+      "group": 1669,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14929,
+      "image_id": 4933,
+      "group": 1669,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14930,
+      "image_id": 4934,
+      "group": 1755,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 14931,
+      "image_id": 4934,
+      "group": 1755,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 14932,
+      "image_id": 4934,
+      "group": 1755,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 14933,
+      "image_id": 4934,
+      "group": 1755,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 14934,
+      "image_id": 4934,
+      "group": 1755,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 14935,
+      "image_id": 4934,
+      "group": 1755,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 14936,
+      "image_id": 4935,
+      "group": 4935,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14937,
+      "image_id": 4935,
+      "group": 4935,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14938,
+      "image_id": 4935,
+      "group": 4935,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14939,
+      "image_id": 4936,
+      "group": 4936,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 14940,
+      "image_id": 4936,
+      "group": 4936,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 14941,
+      "image_id": 4937,
+      "group": 1703,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14942,
+      "image_id": 4938,
+      "group": 1667,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14943,
+      "image_id": 4939,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 14944,
+      "image_id": 4940,
+      "group": 4940,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14945,
+      "image_id": 4941,
+      "group": 4941,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 14946,
+      "image_id": 4942,
+      "group": 1656,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14947,
+      "image_id": 4943,
+      "group": 1669,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14948,
+      "image_id": 4944,
+      "group": 4944,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14949,
+      "image_id": 4944,
+      "group": 4944,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14950,
+      "image_id": 4944,
+      "group": 4944,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14951,
+      "image_id": 4945,
+      "group": 2897,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14952,
+      "image_id": 4946,
+      "group": 4946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 14953,
+      "image_id": 4947,
+      "group": 1667,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14954,
+      "image_id": 4948,
+      "group": 4948,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14955,
+      "image_id": 4949,
+      "group": 1664,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 14956,
+      "image_id": 4950,
+      "group": 4950,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14957,
+      "image_id": 4951,
+      "group": 4951,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14958,
+      "image_id": 4952,
+      "group": 2862,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 14959,
+      "image_id": 4953,
+      "group": 4953,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 14960,
+      "image_id": 4953,
+      "group": 4953,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 14961,
+      "image_id": 4953,
+      "group": 4953,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 14962,
+      "image_id": 4953,
+      "group": 4953,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 14963,
+      "image_id": 4953,
+      "group": 4953,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 14964,
+      "image_id": 4954,
+      "group": 4954,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14965,
+      "image_id": 4955,
+      "group": 4955,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 14966,
+      "image_id": 4956,
+      "group": 4956,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 14967,
+      "image_id": 4956,
+      "group": 4956,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 14968,
+      "image_id": 4957,
+      "group": 4946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 14969,
+      "image_id": 4957,
+      "group": 4946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 14970,
+      "image_id": 4957,
+      "group": 4946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 14971,
+      "image_id": 4957,
+      "group": 4946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 14972,
+      "image_id": 4957,
+      "group": 4946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 14973,
+      "image_id": 4957,
+      "group": 4946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 14974,
+      "image_id": 4957,
+      "group": 4946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 14975,
+      "image_id": 4957,
+      "group": 4946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 14976,
+      "image_id": 4957,
+      "group": 4946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 14977,
+      "image_id": 4957,
+      "group": 4946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 14978,
+      "image_id": 4957,
+      "group": 4946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 14979,
+      "image_id": 4958,
+      "group": 2866,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 14980,
+      "image_id": 4958,
+      "group": 2866,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 14981,
+      "image_id": 4958,
+      "group": 2866,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 14982,
+      "image_id": 4959,
+      "group": 1696,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14983,
+      "image_id": 4960,
+      "group": 4914,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14984,
+      "image_id": 4960,
+      "group": 4914,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14985,
+      "image_id": 4960,
+      "group": 4914,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14986,
+      "image_id": 4960,
+      "group": 4914,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14987,
+      "image_id": 4960,
+      "group": 4914,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14988,
+      "image_id": 4961,
+      "group": 1669,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14989,
+      "image_id": 4961,
+      "group": 1669,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14990,
+      "image_id": 4961,
+      "group": 1669,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14991,
+      "image_id": 4961,
+      "group": 1669,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14992,
+      "image_id": 4962,
+      "group": 4962,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 14993,
+      "image_id": 4963,
+      "group": 4963,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 14994,
+      "image_id": 4964,
+      "group": 1703,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14995,
+      "image_id": 4965,
+      "group": 2897,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14996,
+      "image_id": 4965,
+      "group": 2897,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14997,
+      "image_id": 4965,
+      "group": 2897,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14998,
+      "image_id": 4965,
+      "group": 2897,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 14999,
+      "image_id": 4965,
+      "group": 2897,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 15000,
+      "image_id": 4965,
+      "group": 2897,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 15001,
+      "image_id": 4965,
+      "group": 2897,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 15002,
+      "image_id": 4965,
+      "group": 2897,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 15003,
+      "image_id": 4965,
+      "group": 2897,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 15004,
+      "image_id": 4965,
+      "group": 2897,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 15005,
+      "image_id": 4965,
+      "group": 2897,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 15006,
+      "image_id": 4965,
+      "group": 2897,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 15007,
+      "image_id": 4965,
+      "group": 2897,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 15008,
+      "image_id": 4965,
+      "group": 2897,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 15009,
+      "image_id": 4965,
+      "group": 2897,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 15010,
+      "image_id": 4965,
+      "group": 2897,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 15011,
+      "image_id": 4965,
+      "group": 2897,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 15012,
+      "image_id": 4965,
+      "group": 2897,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 15013,
+      "image_id": 4965,
+      "group": 2897,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 15014,
+      "image_id": 4965,
+      "group": 2897,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 15015,
+      "image_id": 4965,
+      "group": 2897,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 15016,
+      "image_id": 4966,
+      "group": 4966,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 15017,
+      "image_id": 4966,
+      "group": 4966,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 15018,
+      "image_id": 4966,
+      "group": 4966,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 15019,
+      "image_id": 4966,
+      "group": 4966,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 15020,
+      "image_id": 4967,
+      "group": 1692,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 15021,
+      "image_id": 4968,
+      "group": 4968,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 15022,
+      "image_id": 4969,
+      "group": 1687,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 15023,
+      "image_id": 4969,
+      "group": 1687,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 15024,
+      "image_id": 4969,
+      "group": 1687,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 15025,
+      "image_id": 4969,
+      "group": 1687,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 15026,
+      "image_id": 4969,
+      "group": 1687,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 15027,
+      "image_id": 4969,
+      "group": 1687,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 15028,
+      "image_id": 4969,
+      "group": 1687,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 15029,
+      "image_id": 4969,
+      "group": 1687,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 15030,
+      "image_id": 4970,
+      "group": 1738,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 15031,
+      "image_id": 4971,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 15032,
+      "image_id": 4971,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 15033,
+      "image_id": 4971,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 15034,
+      "image_id": 4971,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 15035,
+      "image_id": 4971,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 15036,
+      "image_id": 4971,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 15037,
+      "image_id": 4971,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 15038,
+      "image_id": 4971,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 15039,
+      "image_id": 4971,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 15040,
+      "image_id": 4971,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 15041,
+      "image_id": 4972,
+      "group": 4972,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 15042,
+      "image_id": 4972,
+      "group": 4972,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19447,
+      "image_id": 6885,
+      "group": 1682,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19448,
+      "image_id": 6886,
+      "group": 1656,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19449,
+      "image_id": 6887,
+      "group": 6887,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19450,
+      "image_id": 6888,
+      "group": 1690,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 19451,
+      "image_id": 6889,
+      "group": 6889,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 19452,
+      "image_id": 6890,
+      "group": 6890,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 19453,
+      "image_id": 6890,
+      "group": 6890,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 19454,
+      "image_id": 6890,
+      "group": 6890,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 19455,
+      "image_id": 6890,
+      "group": 6890,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 19456,
+      "image_id": 6890,
+      "group": 6890,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 19457,
+      "image_id": 6890,
+      "group": 6890,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 19458,
+      "image_id": 6890,
+      "group": 6890,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 19459,
+      "image_id": 6890,
+      "group": 6890,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 19460,
+      "image_id": 6891,
+      "group": 6891,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19461,
+      "image_id": 6892,
+      "group": 6892,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19462,
+      "image_id": 6893,
+      "group": 1667,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19463,
+      "image_id": 6894,
+      "group": 1696,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19464,
+      "image_id": 6895,
+      "group": 1677,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19465,
+      "image_id": 6895,
+      "group": 1677,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19466,
+      "image_id": 6896,
+      "group": 2862,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 19467,
+      "image_id": 6896,
+      "group": 2862,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 19468,
+      "image_id": 6896,
+      "group": 2862,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 19469,
+      "image_id": 6896,
+      "group": 2862,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 19470,
+      "image_id": 6897,
+      "group": 1667,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19471,
+      "image_id": 6897,
+      "group": 1667,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19472,
+      "image_id": 6898,
+      "group": 6898,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19473,
+      "image_id": 6899,
+      "group": 1665,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19474,
+      "image_id": 6899,
+      "group": 1665,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19475,
+      "image_id": 6899,
+      "group": 1665,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19476,
+      "image_id": 6900,
+      "group": 2856,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 19477,
+      "image_id": 6900,
+      "group": 2856,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 19478,
+      "image_id": 6901,
+      "group": 1665,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19479,
+      "image_id": 6901,
+      "group": 1665,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19480,
+      "image_id": 6901,
+      "group": 1665,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19481,
+      "image_id": 6902,
+      "group": 1677,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19482,
+      "image_id": 6903,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 19483,
+      "image_id": 6904,
+      "group": 1677,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19484,
+      "image_id": 6904,
+      "group": 1677,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19485,
+      "image_id": 6905,
+      "group": 6905,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 19486,
+      "image_id": 6906,
+      "group": 2884,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19487,
+      "image_id": 6906,
+      "group": 2884,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19488,
+      "image_id": 6906,
+      "group": 2884,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19489,
+      "image_id": 6907,
+      "group": 6907,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 19490,
+      "image_id": 6908,
+      "group": 1677,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19491,
+      "image_id": 6909,
+      "group": 4902,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 19492,
+      "image_id": 6910,
+      "group": 1656,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19493,
+      "image_id": 6911,
+      "group": 2929,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19494,
+      "image_id": 6911,
+      "group": 2929,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19495,
+      "image_id": 6911,
+      "group": 2929,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19496,
+      "image_id": 6911,
+      "group": 2929,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19497,
+      "image_id": 6911,
+      "group": 2929,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19498,
+      "image_id": 6911,
+      "group": 2929,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19499,
+      "image_id": 6912,
+      "group": 6912,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19500,
+      "image_id": 6913,
+      "group": 6913,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19501,
+      "image_id": 6914,
+      "group": 1664,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 19502,
+      "image_id": 6914,
+      "group": 1664,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 19503,
+      "image_id": 6914,
+      "group": 1664,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 19504,
+      "image_id": 6914,
+      "group": 1664,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 19505,
+      "image_id": 6914,
+      "group": 1664,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 19506,
+      "image_id": 6914,
+      "group": 1664,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 19507,
+      "image_id": 6914,
+      "group": 1664,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 19508,
+      "image_id": 6914,
+      "group": 1664,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 19509,
+      "image_id": 6914,
+      "group": 1664,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 19510,
+      "image_id": 6914,
+      "group": 1664,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 19511,
+      "image_id": 6914,
+      "group": 1664,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 19512,
+      "image_id": 6915,
+      "group": 1664,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 19513,
+      "image_id": 6916,
+      "group": 6916,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 19514,
+      "image_id": 6916,
+      "group": 6916,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 19515,
+      "image_id": 6916,
+      "group": 6916,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 19516,
+      "image_id": 6916,
+      "group": 6916,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 19517,
+      "image_id": 6916,
+      "group": 6916,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 19518,
+      "image_id": 6917,
+      "group": 6917,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 19519,
+      "image_id": 6918,
+      "group": 4946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 19520,
+      "image_id": 6919,
+      "group": 1667,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19521,
+      "image_id": 6919,
+      "group": 1667,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19522,
+      "image_id": 6920,
+      "group": 1742,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 19523,
+      "image_id": 6920,
+      "group": 1742,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 19524,
+      "image_id": 6920,
+      "group": 1742,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 19525,
+      "image_id": 6920,
+      "group": 1742,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 19526,
+      "image_id": 6921,
+      "group": 6921,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19527,
+      "image_id": 6921,
+      "group": 6921,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19528,
+      "image_id": 6921,
+      "group": 6921,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19529,
+      "image_id": 6922,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 19530,
+      "image_id": 6922,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 19531,
+      "image_id": 6923,
+      "group": 6923,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19532,
+      "image_id": 6923,
+      "group": 6923,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19533,
+      "image_id": 6923,
+      "group": 6923,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19534,
+      "image_id": 6924,
+      "group": 6924,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19535,
+      "image_id": 6925,
+      "group": 2862,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 19536,
+      "image_id": 6925,
+      "group": 2862,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 19537,
+      "image_id": 6926,
+      "group": 6926,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 19538,
+      "image_id": 6927,
+      "group": 1669,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19539,
+      "image_id": 6928,
+      "group": 6928,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 19540,
+      "image_id": 6928,
+      "group": 6928,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 19541,
+      "image_id": 6928,
+      "group": 6928,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 19542,
+      "image_id": 6928,
+      "group": 6928,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 19543,
+      "image_id": 6928,
+      "group": 6928,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 19544,
+      "image_id": 6928,
+      "group": 6928,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 19545,
+      "image_id": 6928,
+      "group": 6928,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 19546,
+      "image_id": 6928,
+      "group": 6928,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 19547,
+      "image_id": 6928,
+      "group": 6928,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 19548,
+      "image_id": 6928,
+      "group": 6928,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 19549,
+      "image_id": 6928,
+      "group": 6928,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 19550,
+      "image_id": 6929,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 19551,
+      "image_id": 6930,
+      "group": 6930,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 19552,
+      "image_id": 6930,
+      "group": 6930,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 19553,
+      "image_id": 6930,
+      "group": 6930,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 19554,
+      "image_id": 6931,
+      "group": 1696,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19555,
+      "image_id": 6932,
+      "group": 6932,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 19556,
+      "image_id": 6933,
+      "group": 2893,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 19557,
+      "image_id": 6933,
+      "group": 2893,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 19558,
+      "image_id": 6933,
+      "group": 2893,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 19559,
+      "image_id": 6934,
+      "group": 2862,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 19560,
+      "image_id": 6935,
+      "group": 1677,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19561,
+      "image_id": 6935,
+      "group": 1677,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19562,
+      "image_id": 6935,
+      "group": 1677,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19563,
+      "image_id": 6936,
+      "group": 6916,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 19564,
+      "image_id": 6936,
+      "group": 6916,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 19565,
+      "image_id": 6936,
+      "group": 6916,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 19566,
+      "image_id": 6936,
+      "group": 6916,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 19567,
+      "image_id": 6937,
+      "group": 1712,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19568,
+      "image_id": 6938,
+      "group": 6938,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 19569,
+      "image_id": 6939,
+      "group": 6939,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19570,
+      "image_id": 6940,
+      "group": 6940,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19571,
+      "image_id": 6941,
+      "group": 1703,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19572,
+      "image_id": 6942,
+      "group": 2858,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 19573,
+      "image_id": 6943,
+      "group": 6943,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19574,
+      "image_id": 6943,
+      "group": 6943,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19575,
+      "image_id": 6943,
+      "group": 6943,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19576,
+      "image_id": 6944,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 19577,
+      "image_id": 6944,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 19578,
+      "image_id": 6944,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 19579,
+      "image_id": 6944,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 19580,
+      "image_id": 6944,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 19581,
+      "image_id": 6944,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 19582,
+      "image_id": 6945,
+      "group": 1664,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 19583,
+      "image_id": 6945,
+      "group": 1664,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 19584,
+      "image_id": 6945,
+      "group": 1664,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 19585,
+      "image_id": 6945,
+      "group": 1664,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 19586,
+      "image_id": 6945,
+      "group": 1664,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 19587,
+      "image_id": 6945,
+      "group": 1664,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 19588,
+      "image_id": 6945,
+      "group": 1664,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 19589,
+      "image_id": 6946,
+      "group": 6946,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19590,
+      "image_id": 6946,
+      "group": 6946,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19591,
+      "image_id": 6946,
+      "group": 6946,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19592,
+      "image_id": 6946,
+      "group": 6946,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19593,
+      "image_id": 6947,
+      "group": 1745,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19594,
+      "image_id": 6948,
+      "group": 1667,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19595,
+      "image_id": 6948,
+      "group": 1667,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19596,
+      "image_id": 6949,
+      "group": 1677,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19597,
+      "image_id": 6950,
+      "group": 6950,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19598,
+      "image_id": 6951,
+      "group": 2864,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 19599,
+      "image_id": 6952,
+      "group": 6952,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 19600,
+      "image_id": 6952,
+      "group": 6952,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 19601,
+      "image_id": 6952,
+      "group": 6952,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 19602,
+      "image_id": 6953,
+      "group": 1692,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 19603,
+      "image_id": 6954,
+      "group": 1745,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19604,
+      "image_id": 6954,
+      "group": 1745,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19605,
+      "image_id": 6955,
+      "group": 6955,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19606,
+      "image_id": 6955,
+      "group": 6955,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19607,
+      "image_id": 6956,
+      "group": 2917,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 19608,
+      "image_id": 6956,
+      "group": 2917,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 19609,
+      "image_id": 6956,
+      "group": 2917,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 19610,
+      "image_id": 6957,
+      "group": 1667,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19611,
+      "image_id": 6958,
+      "group": 1656,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19612,
+      "image_id": 6959,
+      "group": 6959,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19613,
+      "image_id": 6960,
+      "group": 4929,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19614,
+      "image_id": 6961,
+      "group": 2904,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 19615,
+      "image_id": 6962,
+      "group": 6950,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19616,
+      "image_id": 6962,
+      "group": 6950,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19617,
+      "image_id": 6962,
+      "group": 6950,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19618,
+      "image_id": 6962,
+      "group": 6950,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19619,
+      "image_id": 6962,
+      "group": 6950,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19620,
+      "image_id": 6963,
+      "group": 1664,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 19621,
+      "image_id": 6963,
+      "group": 1664,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 19622,
+      "image_id": 6963,
+      "group": 1664,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 19623,
+      "image_id": 6963,
+      "group": 1664,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 19624,
+      "image_id": 6964,
+      "group": 2937,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19625,
+      "image_id": 6965,
+      "group": 6921,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19626,
+      "image_id": 6966,
+      "group": 6966,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 19627,
+      "image_id": 6966,
+      "group": 6966,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 19628,
+      "image_id": 6966,
+      "group": 6966,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 19629,
+      "image_id": 6967,
+      "group": 1745,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19630,
+      "image_id": 6967,
+      "group": 1745,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19631,
+      "image_id": 6968,
+      "group": 1712,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19632,
+      "image_id": 6969,
+      "group": 2862,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 19633,
+      "image_id": 6969,
+      "group": 2862,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 19634,
+      "image_id": 6970,
+      "group": 1669,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19635,
+      "image_id": 6971,
+      "group": 6971,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19636,
+      "image_id": 6972,
+      "group": 1703,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19637,
+      "image_id": 6973,
+      "group": 1656,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19638,
+      "image_id": 6974,
+      "group": 6974,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19639,
+      "image_id": 6975,
+      "group": 1696,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19640,
+      "image_id": 6975,
+      "group": 1696,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19641,
+      "image_id": 6976,
+      "group": 1665,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19642,
+      "image_id": 6977,
+      "group": 1755,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 19643,
+      "image_id": 6977,
+      "group": 1755,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 19644,
+      "image_id": 6977,
+      "group": 1755,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 19645,
+      "image_id": 6977,
+      "group": 1755,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 19646,
+      "image_id": 6977,
+      "group": 1755,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 19647,
+      "image_id": 6977,
+      "group": 1755,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 19648,
+      "image_id": 6978,
+      "group": 1664,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 19649,
+      "image_id": 6978,
+      "group": 1664,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 19650,
+      "image_id": 6979,
+      "group": 1742,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 19651,
+      "image_id": 6980,
+      "group": 6980,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19652,
+      "image_id": 6981,
+      "group": 1656,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19653,
+      "image_id": 6981,
+      "group": 1656,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19654,
+      "image_id": 6982,
+      "group": 2878,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19655,
+      "image_id": 6983,
+      "group": 6889,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 19656,
+      "image_id": 6984,
+      "group": 2878,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19657,
+      "image_id": 6984,
+      "group": 2878,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19658,
+      "image_id": 6984,
+      "group": 2878,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19659,
+      "image_id": 6984,
+      "group": 2878,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19660,
+      "image_id": 6985,
+      "group": 6985,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 19661,
+      "image_id": 6986,
+      "group": 2877,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19662,
+      "image_id": 6987,
+      "group": 6987,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 19663,
+      "image_id": 6988,
+      "group": 1668,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23500,
+      "image_id": 8901,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23501,
+      "image_id": 8901,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23502,
+      "image_id": 8901,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23503,
+      "image_id": 8901,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23504,
+      "image_id": 8901,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23505,
+      "image_id": 8901,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23506,
+      "image_id": 8902,
+      "group": 4888,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23507,
+      "image_id": 8903,
+      "group": 6950,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23508,
+      "image_id": 8904,
+      "group": 2937,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23509,
+      "image_id": 8905,
+      "group": 1661,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23510,
+      "image_id": 8906,
+      "group": 2937,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23511,
+      "image_id": 8906,
+      "group": 2937,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23512,
+      "image_id": 8907,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23513,
+      "image_id": 8907,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23514,
+      "image_id": 8907,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23515,
+      "image_id": 8907,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23516,
+      "image_id": 8907,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23517,
+      "image_id": 8907,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23518,
+      "image_id": 8907,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23519,
+      "image_id": 8907,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23520,
+      "image_id": 8907,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23521,
+      "image_id": 8907,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23522,
+      "image_id": 8907,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23523,
+      "image_id": 8907,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23524,
+      "image_id": 8907,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23525,
+      "image_id": 8907,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23526,
+      "image_id": 8907,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23527,
+      "image_id": 8907,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23528,
+      "image_id": 8907,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23529,
+      "image_id": 8907,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23530,
+      "image_id": 8907,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23531,
+      "image_id": 8907,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23532,
+      "image_id": 8907,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23533,
+      "image_id": 8908,
+      "group": 2937,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23534,
+      "image_id": 8909,
+      "group": 8909,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23535,
+      "image_id": 8910,
+      "group": 2956,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23536,
+      "image_id": 8910,
+      "group": 2956,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23537,
+      "image_id": 8910,
+      "group": 2956,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23538,
+      "image_id": 8910,
+      "group": 2956,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23539,
+      "image_id": 8911,
+      "group": 8911,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23540,
+      "image_id": 8912,
+      "group": 2911,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23541,
+      "image_id": 8913,
+      "group": 8913,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23542,
+      "image_id": 8913,
+      "group": 8913,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23543,
+      "image_id": 8913,
+      "group": 8913,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23544,
+      "image_id": 8913,
+      "group": 8913,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23545,
+      "image_id": 8913,
+      "group": 8913,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23546,
+      "image_id": 8914,
+      "group": 1665,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23547,
+      "image_id": 8915,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23548,
+      "image_id": 8915,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23549,
+      "image_id": 8915,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23550,
+      "image_id": 8915,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23551,
+      "image_id": 8915,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23552,
+      "image_id": 8915,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23553,
+      "image_id": 8915,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23554,
+      "image_id": 8915,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23555,
+      "image_id": 8915,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23556,
+      "image_id": 8915,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23557,
+      "image_id": 8915,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23558,
+      "image_id": 8915,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23559,
+      "image_id": 8915,
+      "group": 1676,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23560,
+      "image_id": 8916,
+      "group": 8916,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 23561,
+      "image_id": 8917,
+      "group": 1664,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23562,
+      "image_id": 8918,
+      "group": 1666,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23563,
+      "image_id": 8919,
+      "group": 8919,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23564,
+      "image_id": 8920,
+      "group": 8920,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23565,
+      "image_id": 8920,
+      "group": 8920,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23566,
+      "image_id": 8920,
+      "group": 8920,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23567,
+      "image_id": 8920,
+      "group": 8920,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23568,
+      "image_id": 8921,
+      "group": 8921,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23569,
+      "image_id": 8921,
+      "group": 8921,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23570,
+      "image_id": 8922,
+      "group": 8913,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23571,
+      "image_id": 8923,
+      "group": 8923,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 23572,
+      "image_id": 8924,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23573,
+      "image_id": 8924,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23574,
+      "image_id": 8924,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23575,
+      "image_id": 8924,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23576,
+      "image_id": 8924,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23577,
+      "image_id": 8924,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23578,
+      "image_id": 8924,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23579,
+      "image_id": 8924,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23580,
+      "image_id": 8924,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23581,
+      "image_id": 8924,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23582,
+      "image_id": 8924,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23583,
+      "image_id": 8924,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23584,
+      "image_id": 8924,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23585,
+      "image_id": 8924,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23586,
+      "image_id": 8924,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23587,
+      "image_id": 8924,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23588,
+      "image_id": 8924,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23589,
+      "image_id": 8924,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23590,
+      "image_id": 8925,
+      "group": 2937,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23591,
+      "image_id": 8926,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23592,
+      "image_id": 8926,
+      "group": 1706,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23593,
+      "image_id": 8927,
+      "group": 8927,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23594,
+      "image_id": 8927,
+      "group": 8927,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23595,
+      "image_id": 8927,
+      "group": 8927,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23596,
+      "image_id": 8927,
+      "group": 8927,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23597,
+      "image_id": 8928,
+      "group": 8928,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23598,
+      "image_id": 8928,
+      "group": 8928,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23599,
+      "image_id": 8929,
+      "group": 6930,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23600,
+      "image_id": 8930,
+      "group": 1669,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23601,
+      "image_id": 8930,
+      "group": 1669,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23602,
+      "image_id": 8931,
+      "group": 2937,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23603,
+      "image_id": 8932,
+      "group": 2937,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23604,
+      "image_id": 8933,
+      "group": 8933,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23605,
+      "image_id": 8934,
+      "group": 6930,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23606,
+      "image_id": 8935,
+      "group": 8935,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23607,
+      "image_id": 8936,
+      "group": 1669,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23608,
+      "image_id": 8937,
+      "group": 4941,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23609,
+      "image_id": 8938,
+      "group": 2937,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23610,
+      "image_id": 8939,
+      "group": 6930,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23611,
+      "image_id": 8940,
+      "group": 8940,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23612,
+      "image_id": 8940,
+      "group": 8940,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23613,
+      "image_id": 8941,
+      "group": 1668,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23614,
+      "image_id": 8942,
+      "group": 1669,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23615,
+      "image_id": 8943,
+      "group": 4889,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23616,
+      "image_id": 8943,
+      "group": 4889,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23617,
+      "image_id": 8944,
+      "group": 8944,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23618,
+      "image_id": 8945,
+      "group": 1678,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23619,
+      "image_id": 8945,
+      "group": 1678,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23620,
+      "image_id": 8946,
+      "group": 8946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 23621,
+      "image_id": 8946,
+      "group": 8946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 23622,
+      "image_id": 8946,
+      "group": 8946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 23623,
+      "image_id": 8947,
+      "group": 8947,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23624,
+      "image_id": 8947,
+      "group": 8947,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23625,
+      "image_id": 8948,
+      "group": 8913,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23626,
+      "image_id": 8948,
+      "group": 8913,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23627,
+      "image_id": 8948,
+      "group": 8913,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23628,
+      "image_id": 8949,
+      "group": 2937,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23629,
+      "image_id": 8950,
+      "group": 8950,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23630,
+      "image_id": 8951,
+      "group": 8951,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23631,
+      "image_id": 8951,
+      "group": 8951,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23632,
+      "image_id": 8952,
+      "group": 8952,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23633,
+      "image_id": 8953,
+      "group": 1753,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 23634,
+      "image_id": 8954,
+      "group": 8954,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23635,
+      "image_id": 8955,
+      "group": 8955,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23636,
+      "image_id": 8956,
+      "group": 8956,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23637,
+      "image_id": 8957,
+      "group": 8957,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23638,
+      "image_id": 8958,
+      "group": 4890,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 23639,
+      "image_id": 8958,
+      "group": 4890,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 23640,
+      "image_id": 8958,
+      "group": 4890,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 23641,
+      "image_id": 8958,
+      "group": 4890,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 23642,
+      "image_id": 8958,
+      "group": 4890,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 23643,
+      "image_id": 8958,
+      "group": 4890,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 23644,
+      "image_id": 8959,
+      "group": 8913,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23645,
+      "image_id": 8960,
+      "group": 8960,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23646,
+      "image_id": 8960,
+      "group": 8960,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23647,
+      "image_id": 8960,
+      "group": 8960,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23648,
+      "image_id": 8960,
+      "group": 8960,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23649,
+      "image_id": 8961,
+      "group": 8961,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23650,
+      "image_id": 8961,
+      "group": 8961,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23651,
+      "image_id": 8962,
+      "group": 8962,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23652,
+      "image_id": 8963,
+      "group": 8957,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23653,
+      "image_id": 8963,
+      "group": 8957,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23654,
+      "image_id": 8963,
+      "group": 8957,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23655,
+      "image_id": 8963,
+      "group": 8957,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23656,
+      "image_id": 8964,
+      "group": 8964,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 23657,
+      "image_id": 8965,
+      "group": 2954,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23658,
+      "image_id": 8966,
+      "group": 1683,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 23659,
+      "image_id": 8967,
+      "group": 8967,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23660,
+      "image_id": 8967,
+      "group": 8967,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23661,
+      "image_id": 8968,
+      "group": 2858,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 23662,
+      "image_id": 8968,
+      "group": 2858,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 23663,
+      "image_id": 8969,
+      "group": 8969,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23664,
+      "image_id": 8969,
+      "group": 8969,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23665,
+      "image_id": 8969,
+      "group": 8969,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23666,
+      "image_id": 8969,
+      "group": 8969,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23667,
+      "image_id": 8969,
+      "group": 8969,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23668,
+      "image_id": 8970,
+      "group": 8969,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23669,
+      "image_id": 8970,
+      "group": 8969,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23670,
+      "image_id": 8970,
+      "group": 8969,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23671,
+      "image_id": 8970,
+      "group": 8969,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23672,
+      "image_id": 8970,
+      "group": 8969,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23673,
+      "image_id": 8971,
+      "group": 1669,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23674,
+      "image_id": 8972,
+      "group": 8946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 23675,
+      "image_id": 8972,
+      "group": 8946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 23676,
+      "image_id": 8972,
+      "group": 8946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 23677,
+      "image_id": 8972,
+      "group": 8946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 23678,
+      "image_id": 8972,
+      "group": 8946,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 23679,
+      "image_id": 8973,
+      "group": 8913,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23680,
+      "image_id": 8974,
+      "group": 2882,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23681,
+      "image_id": 8975,
+      "group": 8975,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 23682,
+      "image_id": 8975,
+      "group": 8975,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 23683,
+      "image_id": 8975,
+      "group": 8975,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 23684,
+      "image_id": 8975,
+      "group": 8975,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 23685,
+      "image_id": 8975,
+      "group": 8975,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 23686,
+      "image_id": 8975,
+      "group": 8975,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 23687,
+      "image_id": 8975,
+      "group": 8975,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 23688,
+      "image_id": 8976,
+      "group": 8976,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23689,
+      "image_id": 8977,
+      "group": 8977,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23690,
+      "image_id": 8977,
+      "group": 8977,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23691,
+      "image_id": 8977,
+      "group": 8977,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23692,
+      "image_id": 8977,
+      "group": 8977,
+      "partition": "train"
+    },
+    {
+      "annotation_id": 23693,
+      "image_id": 8978,
+      "group": 8975,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 23694,
+      "image_id": 8978,
+      "group": 8975,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 23695,
+      "image_id": 8978,
+      "group": 8975,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 23696,
+      "image_id": 8979,
+      "group": 8979,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23697,
+      "image_id": 8979,
+      "group": 8979,
+      "partition": "test"
+    },
+    {
+      "annotation_id": 23698,
+      "image_id": 8980,
+      "group": 8975,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 23699,
+      "image_id": 8980,
+      "group": 8975,
+      "partition": "validation"
+    },
+    {
+      "annotation_id": 23700,
+      "image_id": 8981,
+      "group": 2911,
+      "partition": "test"
+    }
+  ],
+  "test_classes_absent_from_train": [
+    "Delectopecten",
+    "Gersemia juliepackardae",
+    "Ptychogastria polaris",
+    "Serpulidae"
+  ]
+}

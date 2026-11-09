@@ -1,0 +1,124 @@
+{
+  "schema_version": "2.3",
+  "competition_id": "synthetic-2-real-object-detection-challenge-2",
+  "group_id": "decision-b20f952f2c33b41899b4",
+  "assessment": {
+    "group_id": "decision-b20f952f2c33b41899b4",
+    "evaluation_decision": "Whether Kaggle applies a different mAP@50 scoring implementation or prediction-side preprocessing than the participant's Ultralytics validation, holding submitted predictions, reference annotations and evaluated images fixed.",
+    "human_question": {
+      "status": "observed",
+      "summary": "The participant requested the scoring calculation to explain why local Ultralytics mAP@50 exceeded Kaggle submission scores.",
+      "evidence": [
+        {
+          "source_id": "synthetic-2-real-object-detection-challenge-2:thread:580945:opening",
+          "quote": "But my results always seemed way more positive than the map@50 output from my submissions in Kaggle. Could you share somehow how this was calculated ? FYI I simply used Ultralytics validation function, which provides this option."
+        }
+      ]
+    },
+    "pre_clarification_point": "2025-05-27T11:15:24.281Z, thread 580945 opening, before reply 3210650 at 2025-05-27T14:06:25.093Z.",
+    "evidence": [
+      {
+        "source_id": "synthetic-2-real-object-detection-challenge-2:thread:580945:3210650",
+        "quote": "The Ultralytics function evaluates performance on the entire test set that you passed to it, whereas Kaggle’s evaluation is based on specific subsets of test data.",
+        "supports": "The reply offers different evaluated populations as an explanation, independently of evaluator implementation."
+      },
+      {
+        "source_id": "synthetic-2-real-object-detection-challenge-2:thread:580945:3210650",
+        "quote": "Moreover, The evaluation metric we have setup for the competition applies additional preprocessing and conversions that differ from your local setup.",
+        "supports": "The reply asserts additional operations but does not identify them or provide an executable scoring rule."
+      },
+      {
+        "source_id": "synthetic-2-real-object-detection-challenge-2:page:2:Evaluation",
+        "quote": "- The **IoU (Intersection over Union) threshold is set at 0.5**.",
+        "supports": "The current Evaluation snapshot specifies the IoU threshold, but its wording before the question is not established."
+      },
+      {
+        "source_id": "synthetic-2-real-object-detection-challenge-2:page:2:Evaluation",
+        "quote": "- Your final score is based on the **average precision across all test images**.",
+        "supports": "The current page names average precision without defining its implementation; this phrase alone does not establish two operational aggregation rules."
+      },
+      {
+        "source_id": "synthetic-2-real-object-detection-challenge-2:thread:574180:3184131",
+        "quote": "Yes! You can change the validation dataset, as long as you use the synthetic data.",
+        "supports": "The related validation thread concerns participant-controlled synthetic validation data, not Kaggle's submitted-prediction evaluator."
+      },
+      {
+        "source_id": "synthetic-2-real-object-detection-challenge-2:thread:580705:opening",
+        "quote": "But I should point out the ground truths for the test images were provided in your complementary datasets.",
+        "supports": "A participant reported exposed test annotations; this does not verify their provenance, equality to scoring annotations, or the scoring implementation."
+      },
+      {
+        "source_id": "synthetic-2-real-object-detection-challenge-2:thread:582784:opening",
+        "quote": "We are now beginning the score validation and reward distribution process.",
+        "supports": "The later announcement concerns validation and rewards, not a documented evaluator replacement or clarification."
+      }
+    ],
+    "history": {
+      "verification": "partial",
+      "before": "A dated participant request establishes use of local Ultralytics validation and a reported score discrepancy. The contemporary evaluator code, local configuration, exact evaluated predictions and historical documentation are not supplied. Current task pages were retrieved in October 2026 and cannot establish May 2025 wording. Linked Falcon documentation and conversion scripts were not inspected. No recovered earlier related thread specifies the requested evaluator operations.",
+      "reply": "The May 27 reply explains public/private subsets and asserts unspecified preprocessing and conversions. Its author name is empty and author_role is unknown; organizer authority is not verified. It neither supplies an operational answer nor documents a bug or rule change. The June announcement does not resolve these omissions. Available post dates do not establish that recovered text was never edited.",
+      "classification": [
+        "uncertain_history"
+      ]
+    },
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": {
+      "verdict": "insufficient_evidence",
+      "reason": "The question and reply establish a request for implementation details, not two substantive scoring specifications compatible with E_before. Neither the participant's unspecified Ultralytics configuration nor the reply's unspecified conversions defines an operational alternative. Different test subsets can explain discrepancies without scoring ambiguity. Mere coordinate-format conversion could also preserve scores. Historical omission, overlooked linked documentation, local prediction-pipeline differences and implementation errors remain unresolved possibilities.",
+      "interpretations": []
+    },
+    "reconstruction": {
+      "status": "exclude",
+      "route": "undetermined",
+      "researcher_choices": [
+        "Restrict this assessment to scoring the same submitted outputs against fixed annotations and a fixed evaluation mask; do not substitute a full-test versus public/private-subset comparison.",
+        "Do not invent preprocessing, confidence filtering, matching or AP integration alternatives from the generic reference to conversions.",
+        "Do not treat local model validation as scoring the identical CSV predictions without verifying the prediction and conversion pipeline."
+      ],
+      "ambiguous_package": "No matched benchmark package is justified by the supplied evidence. Any future package should preserve task wording, public data, annotations and submission format, and should not expose the participant's question or this assessment to the agent. Removing a subsequently recovered known answer would require an explicitly labeled researcher intervention.",
+      "resolved_addition": null,
+      "matched_comparison_blockers": [
+        "No defensible pair of substantive operational evaluator rules is recovered.",
+        "The additional preprocessing and conversions are unspecified and could be score-preserving representation changes.",
+        "The local configuration and evaluated outputs are unavailable, so the reported discrepancy cannot be attributed to scoring identical submissions."
+      ],
+      "missing_sources": [
+        "Evaluator code or precise implementation documentation applicable on 2025-05-27, including the named preprocessing and conversions.",
+        "The linked Falcon scoring explanation and prediction-to-CSV scripts, with historical availability or version information where recoverable.",
+        "The participant's Ultralytics version, validation configuration, local predictions, submitted CSV and evaluated image IDs.",
+        "Historical Evaluation-page wording and any evaluator update records.",
+        "Source-grounded identification and authority verification for reply 3210650."
+      ]
+    },
+    "consequence": {
+      "status": "not_assessable",
+      "mechanism": "A substantive prediction-side transformation could change box matches, retained detections or confidence ordering and thereby alter model preferences. However, no such transformation is identified. Different subset difficulty or local inference settings could produce the reported score gap without any difference in scoring fixed outputs.",
+      "evidence_or_witness": null,
+      "empirical_check": "First recover concrete scoring rules and verify that affected cases occur in task predictions. Then score at least two fixed, valid CSV outputs against identical annotations and image IDs under both rules, reporting the higher-is-better margins S_A(P)-S_A(Q) and S_B(P)-S_B(Q). Separate prediction-generation differences and systematic evaluation-population effects from scoring differences and random split variation. No ranking margins are available from the supplied records."
+    },
+    "prioritization": {
+      "fixed_annotations": true,
+      "policy_change_only": false,
+      "alternatives_supported": false,
+      "operationalizable": false,
+      "isolatable": false,
+      "reason": "The observed request concerns prediction scoring, not constructing new annotations or replacing a known policy. Nevertheless, the sources identify neither two substantive evaluator rules nor the operations needed to implement and isolate them. Historical uncertainty alone is not the blocker; the lack of a source-grounded operational pair is."
+    },
+    "rq1_recommendation": "include_after_human_review",
+    "next_action": "Retain the observed implementation-clarification request in the question corpus, without counting confirmed ambiguity. To reconsider benchmark exclusion, retrieve the May evaluator specification and linked conversion/scoring materials and identify a concrete, source-supported alternative that changes scoring of fixed outputs."
+  },
+  "upstream_corrections": [
+    "The previously listed local Ultralytics validation and Kaggle evaluation are comparison setups, not established alternative scoring specifications for identical outputs.",
+    "The missing-evidence entry requesting contents of the suggested threads is stale: all six listed threads are supplied. Their recovered contents do not provide the requested evaluator implementation.",
+    "The May 27 reply is not a verified authoritative clarification: its author identity and role are unknown, and its preprocessing statement is not operational.",
+    "The related validation-set proposal concerns local synthetic validation choices; Falcon onboarding and the kickoff announcement do not specify submission scoring.",
+    "The later winner-announcement thread documents review and reward procedures, not evidence of an evaluator change or May scoring policy.",
+    "The current Evaluation and Description pages cannot silently be treated as documentation available before the May 27 question."
+  ]
+}

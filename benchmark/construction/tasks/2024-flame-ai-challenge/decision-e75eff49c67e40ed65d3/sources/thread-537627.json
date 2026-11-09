@@ -1,0 +1,45 @@
+{
+  "competition_id": "2024-flame-ai-challenge",
+  "thread_id": "537627",
+  "discussion": [
+    {
+      "thread_id": "537627",
+      "comment_id": "opening",
+      "source_id": "2024-flame-ai-challenge:thread:537627:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/2024-flame-ai-challenge/discussion/537627",
+      "created_at": "2024-10-04T09:44:40.444Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-20T09:55:13.684410+00:00",
+      "author_name": "FedericaTonti",
+      "author_role": "unknown",
+      "text": "Predict, how?\n\n<p>Just a clarification, for each dataset we will have to predict the next 20 timesteps, right?</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "537627",
+      "comment_id": "3006830",
+      "source_id": "2024-flame-ai-challenge:thread:537627:3006830",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/2024-flame-ai-challenge/discussion/537627#comment-3006830",
+      "created_at": "2024-10-04T15:32:41.183Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-20T09:55:13.684410+00:00",
+      "author_name": "Jen Zen Ho",
+      "author_role": "unknown",
+      "text": "<p>Hi, yes, we provide 5 sequential snapshots and then you have to autoregressively predict 20 timesteps from there.</p>",
+      "body_available": true
+    }
+  ],
+  "raw_pages": [
+    "raw/2024-flame-ai-challenge/threads/537627/000001.json"
+  ],
+  "coverage": {
+    "discussion_complete": true,
+    "api_pagination_complete": true,
+    "historical_completeness": "unknown",
+    "reported_comment_count": 1,
+    "comments_recovered": 1,
+    "notes": "Current API content; edits/deletions and organizer roles are not recoverable from this endpoint."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "competition_id": "wine-quality-good-vs-bad-team",
+  "confirmed_historical_ambiguity": false,
+  "group_id": "decision-eeecc0ae82dee181b58c",
+  "package": "ambig",
+  "public": "../public",
+  "researcher_policy_intervention": true,
+  "runtime_seconds_default": 1800,
+  "submission_columns": [
+    "id",
+    "quality"
+  ]
+}

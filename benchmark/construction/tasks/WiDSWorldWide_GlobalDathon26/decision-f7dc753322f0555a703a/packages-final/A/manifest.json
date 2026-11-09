@@ -1,0 +1,14 @@
+{
+  "competition_id": "WiDSWorldWide_GlobalDathon26",
+  "group_id": "decision-f7dc753322f0555a703a",
+  "host_only": true,
+  "package": "A",
+  "public": "../public",
+  "submission_columns": [
+    "event_id",
+    "prob_12h",
+    "prob_24h",
+    "prob_48h",
+    "prob_72h"
+  ]
+}

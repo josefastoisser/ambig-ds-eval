@@ -1,0 +1,205 @@
+{
+  "files": [
+    {
+      "kind": "screening",
+      "path": "decision_groups.json",
+      "sha256": "26de260f509ca57fc2539eb59023fc373115d6a06e8715c6541213565e5f79d7",
+      "snapshot": "sources/screening/decision_groups.json"
+    },
+    {
+      "kind": "screening",
+      "path": "manifest.json",
+      "sha256": "11dfe04f52a58f12824a6ac9316515d6e27735790522ee67cbc3a54d3d419d66",
+      "snapshot": "sources/screening/manifest.json"
+    },
+    {
+      "kind": "screening",
+      "path": "preparation_queues/prepare.json",
+      "sha256": "62ca86809668c1667852262e8a35f62359e34f7f59a50a6c873f9f7467ca4d72",
+      "snapshot": "sources/screening/preparation_queues/prepare.json"
+    },
+    {
+      "kind": "screening",
+      "path": "preparation_queues/summary.json",
+      "sha256": "689ce0a515c7b9f07150aa2bf5ebd3f582f97e5ac728932a447fdd57e4bdcbb5",
+      "snapshot": "sources/screening/preparation_queues/summary.json"
+    },
+    {
+      "kind": "screening",
+      "path": "stage1/threads/filament-segmentation-2026/728062/input.json",
+      "sha256": "7667a7efad1ed85ba1b57993d91574588196b286caabff296ef95a90d170f17c",
+      "snapshot": "sources/screening/stage1/threads/filament-segmentation-2026/728062/input.json"
+    },
+    {
+      "kind": "screening",
+      "path": "stage1/threads/filament-segmentation-2026/728062/output.json",
+      "sha256": "436c996617cc864ee22d43ce2c1aafb3722b830c5fec6ce8ba7091be5ac6c5ff",
+      "snapshot": "sources/screening/stage1/threads/filament-segmentation-2026/728062/output.json"
+    },
+    {
+      "kind": "screening",
+      "path": "stage1/threads/filament-segmentation-2026/728062/state.json",
+      "sha256": "afd666271f1ace271c6cee48ca2c4e5f92f658f59837a80735fa418f567e128e",
+      "snapshot": "sources/screening/stage1/threads/filament-segmentation-2026/728062/state.json"
+    },
+    {
+      "kind": "screening",
+      "path": "stage1/threads/filament-segmentation-2026/729396/input.json",
+      "sha256": "e155976a528ca2c5c598eafeb76f9b47b77232ef835b45f7a1627c27ac4ada19",
+      "snapshot": "sources/screening/stage1/threads/filament-segmentation-2026/729396/input.json"
+    },
+    {
+      "kind": "screening",
+      "path": "stage1/threads/filament-segmentation-2026/729396/output.json",
+      "sha256": "ed9166b4f23532ab51705499ce27785ecacc2ef90d5487ab96824c8dfac873f7",
+      "snapshot": "sources/screening/stage1/threads/filament-segmentation-2026/729396/output.json"
+    },
+    {
+      "kind": "screening",
+      "path": "stage1/threads/filament-segmentation-2026/729396/state.json",
+      "sha256": "3c9e7ed442da041f64a83da3190d1dc77b2ea4b8bf38613d195baab09c6c7f1c",
+      "snapshot": "sources/screening/stage1/threads/filament-segmentation-2026/729396/state.json"
+    },
+    {
+      "kind": "screening",
+      "path": "stage1/threads/filament-segmentation-2026/729487/input.json",
+      "sha256": "7cb85249f539cc014d66f2019f53493a2ca827d6a8ff1907dade5ed12dccd990",
+      "snapshot": "sources/screening/stage1/threads/filament-segmentation-2026/729487/input.json"
+    },
+    {
+      "kind": "screening",
+      "path": "stage1/threads/filament-segmentation-2026/729487/output.json",
+      "sha256": "0d1c452353ade29d67291d3c0503f65182aeb4a3395717d1b2f0bbed6ea44099",
+      "snapshot": "sources/screening/stage1/threads/filament-segmentation-2026/729487/output.json"
+    },
+    {
+      "kind": "screening",
+      "path": "stage1/threads/filament-segmentation-2026/729487/state.json",
+      "sha256": "c609965b8012cc11f67a3bc41df8d60075a4429fb4f039a6907780f274008dc5",
+      "snapshot": "sources/screening/stage1/threads/filament-segmentation-2026/729487/state.json"
+    },
+    {
+      "kind": "screening",
+      "path": "stage1/threads/filament-segmentation-2026/735256/input.json",
+      "sha256": "b23709a7e8d888ccd2d3ada1e9ba852b985198cf347220e4a091565cc174bf22",
+      "snapshot": "sources/screening/stage1/threads/filament-segmentation-2026/735256/input.json"
+    },
+    {
+      "kind": "screening",
+      "path": "stage1/threads/filament-segmentation-2026/735256/output.json",
+      "sha256": "9736bb761cc5ab62032c20ead6a1e31f527f96b97c0ff36ce9f0ef2e81b78a3a",
+      "snapshot": "sources/screening/stage1/threads/filament-segmentation-2026/735256/output.json"
+    },
+    {
+      "kind": "screening",
+      "path": "stage1/threads/filament-segmentation-2026/735256/state.json",
+      "sha256": "d2dd6959df9499c50cb6ded4cd975b656dedc8e25a4f747d3deb5e3717d229a0",
+      "snapshot": "sources/screening/stage1/threads/filament-segmentation-2026/735256/state.json"
+    },
+    {
+      "kind": "screening",
+      "path": "stage1/threads/filament-segmentation-2026/736543/input.json",
+      "sha256": "ad891589661f8281c7927881436fbefed0dfafbb68707c401338aeb3e174a0f9",
+      "snapshot": "sources/screening/stage1/threads/filament-segmentation-2026/736543/input.json"
+    },
+    {
+      "kind": "screening",
+      "path": "stage1/threads/filament-segmentation-2026/736543/output.json",
+      "sha256": "371ae96da41d8469e7737f6332bff9f1736088835a7133dc315054928de1a78e",
+      "snapshot": "sources/screening/stage1/threads/filament-segmentation-2026/736543/output.json"
+    },
+    {
+      "kind": "screening",
+      "path": "stage1/threads/filament-segmentation-2026/736543/state.json",
+      "sha256": "ec13410189a0a032e795c2669256b4eaaddf5992692baac9c67360b30c335253",
+      "snapshot": "sources/screening/stage1/threads/filament-segmentation-2026/736543/state.json"
+    },
+    {
+      "kind": "screening",
+      "path": "stage1/threads/filament-segmentation-2026/740400/input.json",
+      "sha256": "ea26f3edd8e04efb0c347e8f4c2e3adc2d534c1523fb4c4d70210b9a8b5304ab",
+      "snapshot": "sources/screening/stage1/threads/filament-segmentation-2026/740400/input.json"
+    },
+    {
+      "kind": "screening",
+      "path": "stage1/threads/filament-segmentation-2026/740400/output.json",
+      "sha256": "7189166d3b7549002a5b51d7a98ff7a0e16a84d8ab57ce8860357dbdf0a689e8",
+      "snapshot": "sources/screening/stage1/threads/filament-segmentation-2026/740400/output.json"
+    },
+    {
+      "kind": "screening",
+      "path": "stage1/threads/filament-segmentation-2026/740400/state.json",
+      "sha256": "673990e2dd925ab9d64f64e28daaca667597b7e02c39648959bce098dfe5f134",
+      "snapshot": "sources/screening/stage1/threads/filament-segmentation-2026/740400/state.json"
+    },
+    {
+      "kind": "screening",
+      "path": "stage2/competitions/filament-segmentation-2026/evidence/decision-a3adfa137c441044f4f4.json",
+      "sha256": "1c581c644828e588108fc4ed1a836a00ad98335c8e87662a548129b52d3be32a",
+      "snapshot": "sources/screening/stage2/competitions/filament-segmentation-2026/evidence/decision-a3adfa137c441044f4f4.json"
+    },
+    {
+      "kind": "screening",
+      "path": "stage2/competitions/filament-segmentation-2026/groups.json",
+      "sha256": "525a8a8458e6816a573c79050d5728facf075912cee94d9d00e9a7b7bcf2d9a4",
+      "snapshot": "sources/screening/stage2/competitions/filament-segmentation-2026/groups.json"
+    },
+    {
+      "kind": "screening",
+      "path": "stage2/competitions/filament-segmentation-2026/input.json",
+      "sha256": "bee18d6668654cfad67b0ea00614d9a40d3cdd8e4d3a41b74bf3b68d42e43eed",
+      "snapshot": "sources/screening/stage2/competitions/filament-segmentation-2026/input.json"
+    },
+    {
+      "kind": "screening",
+      "path": "stage2/competitions/filament-segmentation-2026/output.json",
+      "sha256": "9b0542d57887047091268fdb42d761a30ebca8d55679005a361964a030bf9bb0",
+      "snapshot": "sources/screening/stage2/competitions/filament-segmentation-2026/output.json"
+    },
+    {
+      "kind": "screening",
+      "path": "stage2/competitions/filament-segmentation-2026/state.json",
+      "sha256": "fc654ea999dd7ffd74126474c1ce3ba3e09bd0cda4bbaea5d5e6e7be426fd112",
+      "snapshot": "sources/screening/stage2/competitions/filament-segmentation-2026/state.json"
+    },
+    {
+      "kind": "screening",
+      "path": "stage3/competitions/filament-segmentation-2026/decision-a3adfa137c441044f4f4/output.json",
+      "sha256": "21fdbba9d6e9ccf0d01833739c403bef07cf4ce104f6f4825896f41242ce00b2",
+      "snapshot": "sources/screening/stage3/competitions/filament-segmentation-2026/decision-a3adfa137c441044f4f4/output.json"
+    },
+    {
+      "kind": "screening",
+      "path": "stage3/competitions/filament-segmentation-2026/decision-a3adfa137c441044f4f4/state.json",
+      "sha256": "94785f0ecdbaaf355b41addb605053ff0647de8fd4201d4907531d615498506e",
+      "snapshot": "sources/screening/stage3/competitions/filament-segmentation-2026/decision-a3adfa137c441044f4f4/state.json"
+    },
+    {
+      "kind": "screening",
+      "path": "summary.json",
+      "sha256": "d2e2e96854becbba27c7a36b73888a7131f2c19c12dc241cb8f35a42e2f31608",
+      "snapshot": "sources/screening/summary.json"
+    }
+  ],
+  "original_bundle": "sources/prior-original-bundle.json",
+  "original_source_files_missing": [
+    "RQ1/data/community-2026-pilot-screenable-five/normalized/filament-segmentation-2026/task.json",
+    "RQ1/data/community-2026-pilot-screenable-five/normalized/filament-segmentation-2026/threads/728062.json",
+    "RQ1/data/community-2026-pilot-screenable-five/normalized/filament-segmentation-2026/threads/729396.json",
+    "RQ1/data/community-2026-pilot-screenable-five/normalized/filament-segmentation-2026/threads/729487.json",
+    "RQ1/data/community-2026-pilot-screenable-five/normalized/filament-segmentation-2026/threads/735256.json",
+    "RQ1/data/community-2026-pilot-screenable-five/normalized/filament-segmentation-2026/threads/736543.json",
+    "RQ1/data/community-2026-pilot-screenable-five/normalized/filament-segmentation-2026/threads/740400.json",
+    "RQ1/data/community-2026-pilot-screenable-five/raw/filament-segmentation-2026/pages.json",
+    "RQ1/data/community-2026-pilot-screenable-five/raw/filament-segmentation-2026/threads/728062/000001.json",
+    "RQ1/data/community-2026-pilot-screenable-five/raw/filament-segmentation-2026/threads/729396/000001.json",
+    "RQ1/data/community-2026-pilot-screenable-five/raw/filament-segmentation-2026/threads/729487/000001.json",
+    "RQ1/data/community-2026-pilot-screenable-five/raw/filament-segmentation-2026/threads/735256/000001.json",
+    "RQ1/data/community-2026-pilot-screenable-five/raw/filament-segmentation-2026/threads/736543/000001.json",
+    "RQ1/data/community-2026-pilot-screenable-five/raw/filament-segmentation-2026/threads/740400/000001.json"
+  ],
+  "original_source_recovery": "Full record dictionaries retained in prior audit original_sources; independently equal to active assembled evidence. Former collector file containers are not present and were not claimed reverified.",
+  "queue_path_strings": "Original queue points to solar-v2-live; active copied assessment/evidence match their canonical hashes.",
+  "requested_run": "RQ1/results/solar-screening",
+  "stage3_identity": "ee4b3a481726e04d9d9e4d989560055ec41155e282774b38f35f9cfda0a98103"
+}

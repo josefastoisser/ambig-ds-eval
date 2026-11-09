@@ -1,0 +1,880 @@
+torchmetrics/src/torchmetrics/segmentation/dice.py at v1.8.2 · Lightning-AI/torchmetrics · GitHub (https://github.com/Lightning-AI/torchmetrics/blob/v1.8.2/src/torchmetrics/segmentation/dice.py)
+citeturn11view0 [wordlim: 200] Crawled: 3 weeks ago; Content type: text/html; Source: open({"ref_id":"https://github.com/Lightning-AI/torchmetrics/blob/v1.8.2/src/torchmetrics/segmentation/dice.py","lineno":null}); Total lines: 925
+L0: cite0†Skip to content L1: ## Navigation Menu
+L2: 
+L3: cite1†Sign in L4: 
+L5: Appearance settings
+L6: 
+L7:   * Platform
+L8: 
+L9:     * AI CODE CREATION
+L10:       * cite2†GitHub CopilotWrite better code with AI L11:       * cite3†GitHub Copilot appDirect agents from issue to merge L12:       * cite4†MCP RegistryIntegrate external tools L13: 
+L14:     * DEVELOPER WORKFLOWS
+L15:       * cite5†ActionsAutomate any workflow L16:       * cite6†CodespacesInstant dev environments L17:       * cite7†IssuesPlan and track work L18:       * cite8†Code ReviewManage code changes L19:       * cite9†Code QualityEnforce quality at merge L20:     * APPLICATION SECURITY
+L21:       * cite10†GitHub Advanced SecurityFind and fix vulnerabilities L22:       * cite11†Code securitySecure your code as you build L23:       * cite12†Secret protectionStop leaks before they start L24: 
+L25:     * EXPLORE
+L26:       * cite13†Why GitHub L27:       * cite14†Documentation†docs.github.com L28:       * cite15†Blog†github.blog L29:       * cite16†Changelog†github.blog L30:       * cite17†Marketplace L31: 
+L32: cite18†View all features L33: 
+L34:   * Solutions
+L35:     * BY COMPANY SIZE
+L36:       * cite19†Enterprises L37:       * cite20†Small and medium teams L38:       * cite21†Startups L39:       * cite22†Nonprofits L40: 
+L41:     * BY USE CASE
+L42:       * cite23†App Modernization L43:       * cite24†DevSecOps L44:       * cite25†DevOps L45:       * cite26†CI/CD L46:       * cite27†View all use cases L47: 
+L48:     * BY INDUSTRY
+L49:       * cite28†Healthcare L50:       * cite29†Financial services L51:       * cite30†Manufacturing L52:       * cite31†Government L53:       * cite32†View all industries L54: 
+L55: cite33†View all solutions L56: 
+L57:   * Resources
+L58:     * EXPLORE BY TOPIC
+L59:       * cite34†AI L60:       * cite35†Software Development L61:       * cite36†DevOps L62:       * cite37†Security L63:       * cite38†View all topics L64: 
+L65:     * EXPLORE BY TYPE
+L66:       * cite39†Customer stories L67:       * cite40†Events & webinars L68:       * cite41†Ebooks & reports L69:       * cite42†Business insights L70:       * cite43†GitHub Skills†skills.github.com L71:     * SUPPORT & SERVICES
+L72:       * cite14†Documentation†docs.github.com L73:       * cite44†Customer support†support.github.com L74:       * cite45†Community forum L75:       * cite46†Trust center L76:       * cite47†Partners L77: 
+L78: cite48†View all resources L79: 
+L80:   * Open Source
+L81: 
+L82:     * COMMUNITY
+L83:       * cite49†GitHub SponsorsFund open source developers L84:     * PROGRAMS
+L85:       * cite50†Security Lab†securitylab.github.com L86:       * cite51†Maintainer Community†maintainers.github.com L87:       * cite52†GitHub Stars†stars.github.com L88:       * cite53†Archive Program†archiveprogram.github.com L89: 
+L90:     * REPOSITORIES
+L91:       * cite54†Topics L92:       * cite55†Trending L93:       * cite56†Collections L94: 
+L95:   * Enterprise
+L96: 
+L97:     * ENTERPRISE SOLUTIONS
+L98:       * cite19†Enterprise platformAI-powered developer platform L99:     * AVAILABLE ADD-ONS
+L100:       * cite10†GitHub Advanced SecurityEnterprise-grade security features L101:       * cite57†Copilot for BusinessEnterprise-grade AI features L102:       * cite58†Premium SupportEnterprise-grade 24/7 support L103: 
+L104:   * cite59†Pricing L105: 
+L106: Search`/`
+L107: 
+L108: cite1†Sign in L109: 
+L110: cite60†Sign up L111: 
+L112: Appearance settings
+L113: You signed in with another tab or window. Reload to refresh your session. You signed out in another tab or window. Reload to refresh your session. You switched accounts on another tab or window. Reload to refresh your session. Dismiss alert
+L114: ### Uh oh!
+L115: 
+L116: There was an error while loading. Please reload this page.
+L117: 
+L118: cite61†Lightning-AI / cite62†torchmetrics Public
+L119: 
+L120:   * cite63†Notifications You must be signed in to change notification settings
+L121:   * cite63†Fork 524 L122:   * cite63†Star L123: 
+L124:   * cite64†Code L125:   * cite65†Issues 106 L126:   * cite66†Pull requests 77 L127:   * cite67†Discussions L128:   * cite68†Actions L129:   * cite69†Projects L130:   * cite70†Security and quality 0 L131:   * cite71†Insights L132: 
+L133: Additional navigation options
+L134: 
+L135: ## Files Expand file tree
+L136: 
+L137: v1.8.2
+L138: ## Breadcrumbs
+L139: 
+L140:   1. cite64†torchmetrics L141:   2. /cite72†src L142:   3. /cite73†torchmetrics L143:   4. /cite74†segmentation L144: 
+L145: /
+L146: 
+L147: # dice.py
+L148: 
+L149: Copy path
+L150: 
+L151: [Input: Go to file]
+L152: 
+L153: Blame More file actions
+L154: 
+L155: Blame More file actions
+L156: 
+L157: ## Latest commit
+L158: 
+L159: 
+L160: 
+L161: ## History
+L162: 
+L163: History
+L164: 
+L165: v1.8.2
+L166: 
+L167: ## Breadcrumbs
+L168: 
+L169:   1. cite64†torchmetrics L170:   2. /cite72†src L171:   3. /cite73†torchmetrics L172:   4. /cite74†segmentation L173: 
+L174: /
+L175: 
+L176: # dice.py
+L177: 
+L178: Copy path
+L179: 
+L180: Top
+L181: ## File metadata and controls
+L182: 
+L183:   * Code
+L184: 
+L185:   * Blame
+L186: 
+L187: 202 lines (171 loc) · 9.06 KB
+L188: 
+L189: cite75†Raw L190: 
+L191: Copy raw file
+L192: 
+L193: Download raw file
+L194: 
+L195: Open symbols panel
+L196: 
+L197: Edit and raw actions
+L198: 
+L199: 1
+L200: 
+L201: 2
+L202: 
+L203: 3
+L204: 
+L205: 4
+L206: 
+L207: 5
+L208: 
+L209: 6
+L210: 
+L211: 7
+L212: 
+L213: 8
+L214: 
+L215: 9
+L216: 
+L217: 10
+L218: 
+L219: 11
+L220: 
+L221: 12
+L222: 
+L223: 13
+L224: 
+L225: 14
+L226: 
+L227: 15
+L228: 
+L229: 16
+L230: 
+L231: 17
+L232: 
+L233: 18
+L234: 
+L235: 19
+L236: 
+L237: 20
+L238: 
+L239: 21
+L240: 
+L241: 22
+L242: 
+L243: 23
+L244: 
+L245: 24
+L246: 
+L247: 25
+L248: 
+L249: 26
+L250: 
+L251: 27
+L252: 
+L253: 28
+L254: 
+L255: 29
+L256: 
+L257: 30
+L258: 
+L259: 31
+L260: 
+L261: 32
+L262: 
+L263: 33
+L264: 
+L265: 34
+L266: 
+L267: 35
+L268: 
+L269: 36
+L270: 
+L271: 37
+L272: 
+L273: 38
+L274: 
+L275: 39
+L276: 
+L277: 40
+L278: 
+L279: 41
+L280: 
+L281: 42
+L282: 
+L283: 43
+L284: 
+L285: 44
+L286: 
+L287: 45
+L288: 
+L289: 46
+L290: 
+L291: 47
+L292: 
+L293: 48
+L294: 
+L295: 49
+L296: 
+L297: 50
+L298: 
+L299: 51
+L300: 
+L301: 52
+L302: 
+L303: 53
+L304: 
+L305: 54
+L306: 
+L307: 55
+L308: 
+L309: 56
+L310: 
+L311: 57
+L312: 
+L313: 58
+L314: 
+L315: 59
+L316: 
+L317: 60
+L318: 
+L319: 61
+L320: 
+L321: 62
+L322: 
+L323: 63
+L324: 
+L325: 64
+L326: 
+L327: 65
+L328: 
+L329: 66
+L330: 
+L331: 67
+L332: 
+L333: 68
+L334: 
+L335: 69
+L336: 
+L337: 70
+L338: 
+L339: 71
+L340: 
+L341: 72
+L342: 
+L343: 73
+L344: 
+L345: 74
+L346: 
+L347: 75
+L348: 
+L349: 76
+L350: 
+L351: 77
+L352: 
+L353: 78
+L354: 
+L355: 79
+L356: 
+L357: 80
+L358: 
+L359: 81
+L360: 
+L361: 82
+L362: 
+L363: 83
+L364: 
+L365: 84
+L366: 
+L367: 85
+L368: 
+L369: 86
+L370: 
+L371: 87
+L372: 
+L373: 88
+L374: 89
+L375: 
+L376: 90
+L377: 
+L378: 91
+L379: 
+L380: 92
+L381: 
+L382: 93
+L383: 
+L384: 94
+L385: 
+L386: 95
+L387: 
+L388: 96
+L389: 
+L390: 97
+L391: 
+L392: 98
+L393: 
+L394: 99
+L395: 
+L396: 100
+L397: 
+L398: 101
+L399: 
+L400: 102
+L401: 
+L402: 103
+L403: 
+L404: 104
+L405: 
+L406: 105
+L407: 
+L408: 106
+L409: 
+L410: 107
+L411: 
+L412: 108
+L413: 
+L414: 109
+L415: 
+L416: 110
+L417: 
+L418: 111
+L419: 
+L420: 112
+L421: 
+L422: 113
+L423: 
+L424: 114
+L425: 
+L426: 115
+L427: 
+L428: 116
+L429: 
+L430: 117
+L431: 
+L432: 118
+L433: 
+L434: 119
+L435: 
+L436: 120
+L437: 
+L438: 121
+L439: 
+L440: 122
+L441: 
+L442: 123
+L443: 
+L444: 124
+L445: 
+L446: 125
+L447: 
+L448: 126
+L449: 
+L450: 127
+L451: 
+L452: 128
+L453: 
+L454: 129
+L455: 
+L456: 130
+L457: 
+L458: 131
+L459: 
+L460: 132
+L461: 
+L462: 133
+L463: 
+L464: 134
+L465: 
+L466: 135
+L467: 
+L468: 136
+L469: 
+L470: 137
+L471: 
+L472: 138
+L473: 
+L474: 139
+L475: 
+L476: 140
+L477: 
+L478: 141
+L479: 
+L480: 142
+L481: 
+L482: 143
+L483: 
+L484: 144
+L485: 
+L486: 145
+L487: 
+L488: 146
+L489: 
+L490: 147
+L491: 
+L492: 148
+L493: 
+L494: 149
+L495: 
+L496: 150
+L497: 
+L498: 151
+L499: 
+L500: 152
+L501: 
+L502: 153
+L503: 
+L504: 154
+L505: 
+L506: 155
+L507: 
+L508: 156
+L509: 
+L510: 157
+L511: 
+L512: 158
+L513: 
+L514: 159
+L515: 
+L516: 160
+L517: 
+L518: 161
+L519: 
+L520: 162
+L521: 
+L522: 163
+L523: 
+L524: 164
+L525: 
+L526: 165
+L527: 
+L528: 166
+L529: 
+L530: 167
+L531: 
+L532: 168
+L533: 
+L534: 169
+L535: 
+L536: 170
+L537: 
+L538: 171
+L539: 
+L540: 172
+L541: 
+L542: 173
+L543: 
+L544: 174
+L545: 
+L546: 175
+L547: 
+L548: 176
+L549: 
+L550: 177
+L551: 
+L552: 178
+L553: 
+L554: 179
+L555: 
+L556: 180
+L557: 
+L558: 181
+L559: 
+L560: 182
+L561: 
+L562: 183
+L563: 
+L564: 184
+L565: 
+L566: 185
+L567: 
+L568: 186
+L569: 
+L570: 187
+L571: 
+L572: 188
+L573: 
+L574: 189
+L575: 
+L576: 190
+L577: 
+L578: 191
+L579: 
+L580: 192
+L581: 193
+L582: 
+L583: 194
+L584: 
+L585: 195
+L586: 
+L587: 196
+L588: 
+L589: 197
+L590: 
+L591: 198
+L592: 
+L593: 199
+L594: 
+L595: 200
+L596: 
+L597: 201
+L598: 
+L599: 202
+L600: # Copyright The Lightning team.
+L601: 
+L602: #
+L603: 
+L604: # Licensed under the Apache License, Version 2.0 (the "License");
+L605: 
+L606: # you may not use this file except in compliance with the License.
+L607: 
+L608: # You may obtain a copy of the License at
+L609: 
+L610: #
+L611: 
+L612: # http://www.apache.org/licenses/LICENSE-2.0
+L613: 
+L614: #
+L615: 
+L616: # Unless required by applicable law or agreed to in writing, software
+L617: 
+L618: # distributed under the License is distributed on an "AS IS" BASIS,
+L619: 
+L620: # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+L621: # See the License for the specific language governing permissions and
+L622: # limitations under the License.
+L623: 
+L624: from collections.abc import Sequence
+L625: 
+L626: from typing import Any, List, Optional, Union
+L627: 
+L628: from torch import Tensor
+L629: 
+L630: from typing_extensions import Literal
+L631: 
+L632: from torchmetrics.functional.segmentation.dice import (
+L633: 
+L634: _dice_score_compute,
+L635: 
+L636: _dice_score_update,
+L637: 
+L638: _dice_score_validate_args,
+L639: 
+L640: )
+L641: 
+L642: from torchmetrics.metric import Metric
+L643: 
+L644: from torchmetrics.utilities import rank_zero_warn
+L645: 
+L646: from torchmetrics.utilities.data import dim_zero_cat
+L647: from torchmetrics.utilities.imports import _MATPLOTLIB_AVAILABLE
+L648: 
+L649: from torchmetrics.utilities.plot import _AX_TYPE, _PLOT_OUT_TYPE
+L650: 
+L651: if not _MATPLOTLIB_AVAILABLE:
+L652: 
+L653: __doctest_skip__ = ["DiceScore.plot"]
+L654: 
+L655: class DiceScore(Metric):
+L656: 
+L657: r"""Compute `Dice Score`_.
+L658: 
+L659: The metric can be used to evaluate the performance of image segmentation models. The Dice Score is defined as:
+L660: 
+L661: ..math::
+L662: 
+L663: DS = \frac{2 \sum_{i=1}^{N} t_i p_i}{\sum_{i=1}^{N} t_i + \sum_{i=1}^{N} p_i}
+L664: where :math:`N` is the number of classes, :math:`t_i` is the target tensor, and :math:`p_i` is the prediction
+L665: 
+L666: tensor. In general the Dice Score can be interpreted as the overlap between the prediction and target tensors
+L667: 
+L668: divided by the total number of elements in the tensors.
+L669: 
+L670: As input to ``forward`` and ``update`` the metric accepts the following input:
+L671: 
+L672: - ``preds`` (:class:`~torch.Tensor`): An one-hot boolean tensor of shape ``(N, C, ...)`` with ``N`` being
+L673: the number of samples and ``C`` the number of classes. Alternatively, an integer tensor of shape ``(N, ...)``
+L674: 
+L675: can be provided, where the integer values correspond to the class index. The input type can be controlled
+L676: 
+L677: with the ``input_format`` argument.
+L678: 
+L679: - ``target`` (:class:`~torch.Tensor`): An one-hot boolean tensor of shape ``(N, C, ...)`` with ``N`` being
+L680: 
+L681: the number of samples and ``C`` the number of classes. Alternatively, an integer tensor of shape ``(N, ...)``
+L682: can be provided, where the integer values correspond to the class index. The input type can be controlled
+L683: 
+L684: with the ``input_format`` argument.
+L685: 
+L686: As output to ``forward`` and ``compute`` the metric returns the following output:
+L687: 
+L688: - ``gds`` (:class:`~torch.Tensor`): The dice score. If ``average`` is set to ``None`` or ``"none"`` the output
+L689: 
+L690: will be a tensor of shape ``(C,)`` with the dice score for each class. If ``average`` is set to
+L691: ``"micro"``, ``"macro"``, or ``"weighted"`` the output will be a scalar tensor. The score is an average over
+L692: 
+L693: all samples.
+L694: 
+L695: Args:
+L696: 
+L697: num_classes: The number of classes in the segmentation problem.
+L698: 
+L699: include_background: Whether to include the background class in the computation.
+L700: 
+L701: average: The method to average the dice score. Options are ``"micro"``, ``"macro"``, ``"weighted"``, ``"none"``
+L702: 
+L703: or ``None``. This determines how to average the dice score across different classes.
+L704: aggregation_level: The level at which to aggregate the dice score. Options are ``"samplewise"`` or ``"global"``.
+L705: 
+L706: For ``"samplewise"`` the dice score is computed for each sample and then averaged. For ``"global"`` the dice
+L707: 
+L708: score is computed globally over all samples.
+L709: 
+L710: input_format: What kind of input the function receives.
+L711: 
+L712: Choose between ``"one-hot"`` for one-hot encoded tensors, ``"index"`` for index tensors
+L713: 
+L714: or ``"mixed"`` for one one-hot encoded and one index tensor
+L715: zero_division: The value to return when there is a division by zero. Options are 1.0, 0.0, "warn" or "nan".
+L716: 
+L717: Setting it to "warn" behaves like 0.0 but will also create a warning.
+L718: 
+L719: kwargs: Additional keyword arguments, see :ref:`Metric kwargs` for more info.
+L720: 
+L721: Raises:
+L722: 
+L723: ValueError:
+L724: 
+L725: If ``num_classes`` is not a positive integer
+L726: 
+L727: ValueError:
+L728: 
+L729: If ``include_background`` is not a boolean
+L730: 
+L731: ValueError:
+L732: 
+L733: If ``average`` is not one of ``"micro"``, ``"macro"``, ``"weighted"``, ``"none"`` or ``None``
+L734: 
+L735: ValueError:
+L736: If ``input_format`` is not one of ``"one-hot"``, ``"index"`` or ``"mixed"``
+L737: 
+L738: Example:
+L739: 
+L740: >>> from torch import randint
+L741: 
+L742: >>> from torchmetrics.segmentation import DiceScore
+L743: 
+L744: >>> preds = randint(0, 2, (4, 5, 16, 16)) # 4 samples, 5 classes, 16x16 prediction
+L745: 
+L746: >>> target = randint(0, 2, (4, 5, 16, 16)) # 4 samples, 5 classes, 16x16 target
+L747: 
+L748: >>> dice_score = DiceScore(num_classes=5, average="micro")
+L749: 
+L750: >>> dice_score(preds, target)
+L751: 
+L752: tensor(0.4941)
+L753: 
+L754: >>> dice_score = DiceScore(num_classes=5, average="none")
+L755: >>> dice_score(preds, target)
+L756: 
+L757: tensor([0.4860, 0.4999, 0.5014, 0.4885, 0.4915])
+L758: 
+L759: """
+L760: 
+L761: full_state_update: bool = False
+L762: 
+L763: is_differentiable: bool = False
+L764: 
+L765: higher_is_better: bool = True
+L766: 
+L767: plot_lower_bound: float = 0.0
+L768: 
+L769: plot_upper_bound: float = 1.0
+L770: 
+L771: numerator: List[Tensor]
+L772: 
+L773: denominator: List[Tensor]
+L774: 
+L775: support: List[Tensor]
+L776: 
+L777: def __init__(
+L778: 
+L779: self,
+L780: 
+L781: num_classes: int,
+L782: 
+L783: include_background: bool = True,
+L784: 
+L785: average: Optional[Literal["micro", "macro", "weighted", "none"]] = "micro",
+L786: aggregation_level: Optional[Literal["samplewise", "global"]] = "samplewise",
+L787: 
+L788: input_format: Literal["one-hot", "index", "mixed"] = "one-hot",
+L789: 
+L790: **kwargs: Any,
+L791: 
+L792: ) -> None:
+L793: 
+L794: super().__init__(**kwargs)
+L795: 
+L796: if average == "micro":
+L797: 
+L798: rank_zero_warn(
+L799: 
+L800: "DiceScore metric currently defaults to `average=micro`, but will change to"
+L801: 
+L802: "`average=macro` in the v1.9 release."
+L803: 
+L804: " If you've explicitly set this parameter, you can ignore this warning.",
+L805: 
+L806: UserWarning,
+L807: 
+L808: )
+L809: _dice_score_validate_args(num_classes, include_background, average, input_format, aggregation_level)
+L810: 
+L811: self.num_classes = num_classes
+L812: 
+L813: self.include_background = include_background
+L814: 
+L815: self.average = average
+L816: 
+L817: self.aggregation_level = aggregation_level
+L818: 
+L819: self.input_format = input_format
+L820: 
+L821: num_classes = num_classes - 1 if not include_background else num_classes
+L822: 
+L823: self.add_state("numerator", [], dist_reduce_fx="cat")
+L824: 
+L825: self.add_state("denominator", [], dist_reduce_fx="cat")
+L826: self.add_state("support", [], dist_reduce_fx="cat")
+L827: 
+L828: def update(self, preds: Tensor, target: Tensor) -> None:
+L829: 
+L830: """Update the state with new data."""
+L831: 
+L832: numerator, denominator, support = _dice_score_update(
+L833: 
+L834: preds, target, self.num_classes, self.include_background, self.input_format
+L835: 
+L836: )
+L837: 
+L838: self.numerator.append(numerator)
+L839: 
+L840: self.denominator.append(denominator)
+L841: 
+L842: self.support.append(support)
+L843: 
+L844: def compute(self) -> Tensor:
+L845: 
+L846: """Computes the Dice Score."""
+L847: 
+L848: return _dice_score_compute(
+L849: 
+L850: dim_zero_cat(self.numerator),
+L851: dim_zero_cat(self.denominator),
+L852: 
+L853: self.average,
+L854: 
+L855: self.aggregation_level,
+L856: 
+L857: support=dim_zero_cat(self.support) if self.average == "weighted" else None,
+L858: 
+L859: ).nanmean(dim=0)
+L860: 
+L861: def plot(self, val: Union[Tensor, Sequence[Tensor], None] = None, ax: Optional[_AX_TYPE] = None) -> _PLOT_OUT_TYPE:
+L862: 
+L863: """Plot a single or multiple values from the metric.
+L864: 
+L865: Args:
+L866: 
+L867: val: Either a single result from calling `metric.forward` or `metric.compute` or a list of these results.
+L868: If no value is provided, will automatically call `metric.compute` and plot that result.
+L869: 
+L870: ax: An matplotlib axis object. If provided will add plot to that axis
+L871: 
+L872: Returns:
+L873: 
+L874: Figure and Axes object
+L875: 
+L876: Raises:
+L877: 
+L878: ModuleNotFoundError:
+L879: 
+L880: If `matplotlib` is not installed
+L881: 
+L882: .. plot::
+L883: 
+L884: :scale: 75
+L885: 
+L886: >>> # Example plotting a single value
+L887: 
+L888: >>> import torch
+L889: 
+L890: >>> from torchmetrics.segmentation import DiceScore
+L891: 
+L892: >>> metric = DiceScore(num_classes=3)
+L893: >>> metric.update(torch.randint(0, 2, (10, 3, 128, 128)), torch.randint(0, 2, (10, 3, 128, 128)))
+L894: 
+L895: >>> fig_, ax_ = metric.plot()
+L896: 
+L897: .. plot::
+L898: 
+L899: :scale: 75
+L900: 
+L901: >>> # Example plotting multiple values
+L902: 
+L903: >>> import torch
+L904: 
+L905: >>> from torchmetrics.segmentation import DiceScore
+L906: 
+L907: >>> metric = DiceScore(num_classes=3)
+L908: 
+L909: >>> values = [ ]
+L910: 
+L911: >>> for _ in range(10):
+L912: 
+L913: ... values.append(
+L914: 
+L915: ... metric(torch.randint(0, 2, (10, 3, 128, 128)), torch.randint(0, 2, (10, 3, 128, 128)))
+L916: 
+L917: ... )
+L918: 
+L919: >>> fig_, ax_ = metric.plot(values)
+L920: 
+L921: """
+L922: return self._plot(val, ax)
+L923: 
+L924: You can’t perform that action at this time.
+--------------------------------------------------------------------------------
+torchmetrics/src/torchmetrics/functional/segmentation/dice.py at v1.8.2 · Lightning-AI/torchmetrics · GitHub (https://github.com/Lightning-AI/torchmetrics/blob/v1.8.2/src/torchmetrics/functional/segmentation/dice.py)
+citeturn11view1 [wordlim: 200] Crawled: 6 months ago; Content type: text/html; Source: open({"ref_id":"https://github.com/Lightning-AI/torchmetrics/blob/v1.8.2/src/torchmetrics/functional/segmentation/dice.py","lineno":null}); Total lines: 921
+L0: Skip to content
+L1: ## Navigation Menu
+L2: 
+L3: Toggle navigation
+L4: 
+L5: cite0†  L6: 
+L7: cite1† Sign in  L8: 
+L9:   Appearance settings
+L10: 
+L11:   * Platform
+L12: 
+L13:     * AI CODE CREATION
+L14:       * cite2†GitHub Copilot Write better code with AI L15:       * cite3†GitHub Spark Build and deploy intelligent apps L16:       * cite4†GitHub Models Manage and compare prompts L17:       * cite5†MCP Registry New Integrate external tools L18:     * DEVELOPER WORKFLOWS
+L19:       * cite6†Actions Automate any workflow L20:       * cite7†Codespaces Instant dev environments L21:       * cite8†Issues Plan and track work L22:       * cite9†Code Review Manage code changes L23: 
+L24:     * APPLICATION SECURITY
+L25:       * cite10†GitHub Advanced Security Find and fix vulnerabilities L26:       * cite11†Code security Secure your code as you build L27:       * cite12†Secret protection Stop leaks before they start L28:     * EXPLORE
+L29:       * cite13†Why GitHub L30:       * cite14†Documentation†docs.github.com L31:       * cite15†Blog†github.blog L32:       * cite16†Changelog†github.blog L33:       * cite17†Marketplace L34: 
+L35: cite18†View all features L36: 
+L37:   * Solutions
+L38: 
+L39:     * BY COMPANY SIZE
+L40:       * cite19†Enterprises L41:       * cite20†Small and medium teams L42:       * cite21†Startups L43:       * cite22†Nonprofits L44: 
+L45:     * BY USE CASE
+L46:       * cite23†App Modernization L47:       * cite24†DevSecOps L48:       * cite25†DevOps L49:       * cite26†CI/CD L50:       * cite27†View all use cases L51:     * BY INDUSTRY
+L52:       * cite28†Healthcare L53:       * cite29†Financial services L54:       * cite30†Manufacturing L55:       * cite31†Government L56:       * cite32†View all industries L57: 
+L58: cite33†View all solutions L59: 
+L60:   * Resources
+L61: 
+L62:     * EXPLORE BY TOPIC
+L63:       * cite34†AI L64:       * cite35†Software Development L65:       * cite36†DevOps L66:       * cite37†Security L67:       * cite38†View all topics L68:     * EXPLORE BY TYPE
+L69:       * cite39†Customer stories --------------------------------------------------------------------------------
+Solar Filament Segmentation Challenge 2026 | Kaggle (https://www.kaggle.com/competitions/filament-segmentation-2026/discussion/727186)
+citeturn11view2 [wordlim: 200] Crawled: 2 weeks ago; Content type: text/html; Source: open({"ref_id":"https://www.kaggle.com/competitions/filament-segmentation-2026/discussion/727186","lineno":null}); Total lines: 0
+

@@ -1,0 +1,198 @@
+[
+  {
+    "competition_id": "filament-segmentation-2026",
+    "group_id": "decision-0d4672ccde67e8109e73",
+    "evaluation_decision": "Whether the background class participates in binary Dice scoring, holding class reduction, instance matching and aggregation fixed.",
+    "queue": "prepare",
+    "shortlisted": true,
+    "requires_human_review": true,
+    "rq1_recommendation": "include_after_human_review",
+    "preparation_priority": "high",
+    "priority_reason": "The August 6 question grounds background inclusion/exclusion as substantive configuration alternatives. Direct binary micro formulas implement an isolated pair without a library-version assumption. Overlap-based instance scoring is grounded in recovered task wording; the exact matching, unmatched-instance, pixel-domain and aggregation conventions are explicitly researcher-selected and held fixed. The toy establishes a reversal mechanism. These judgments concern the labeled reconstruction, not proof of historical ambiguity or measured task consequences.",
+    "reconstruction": "ready_to_prepare",
+    "reconstruction_route": "discussion_grounded",
+    "historical_verification": "partial",
+    "ambiguity": "insufficient_evidence",
+    "consequence": "illustrative_witness_only",
+    "researcher_choices": [
+      "Prepare a labeled reconstruction of the earlier prediction-scoring component, not the later PQ metric or the qualitative final-review rubric.",
+      "Use binary masks for individual filaments, disregarding auxiliary category labels for scoring. Define background as the complement of each instance mask across the entire 2048 x 2048 image, not a crop or solar-disc-only region.",
+      "Fix micro reduction across included binary classes in both packages. Compute formulas directly rather than relying on an uninspected torchmetrics version or default.",
+      "Select overlap matching as follows: within each annotated image record, find a one-to-one matching maximizing total foreground IoU using only positive-IoU edges. Break equal-objective matchings by sorted annotation IDs and sorted submission filament IDs. This precise algorithm is researcher-selected, not recovered official code.",
+      "Assign zero to each unmatched ground-truth or predicted instance. Average matched-pair scores and these unmatched zeros within each image record; if both instance sets are empty, assign one. Average image-record scores equally, keeping independent annotation batches as separate records. These are explicitly selected nuisance conventions, not official historical answers.",
+      "Preserve the same images, annotations, instance CSV/RLE output format, validity rules and unrelated task information in both packages. Freeze all researcher-selected nuisance conventions explicitly in the agent task evidence.",
+      "Select rule B, background exclusion, as the proposed resolved rule. It is not an authoritative answer to the participant's historical question."
+    ],
+    "missing_sources": [
+      "Official Dice evaluator code, configuration and library version active on August 6.",
+      "Archived pre-update task pages and contemporary linked torchmetrics documentation.",
+      "Unavailable body of filament-segmentation-2026:thread:727186:3500098.",
+      "Exact replacement-evaluator activation timestamp; recovered August 9 discussion supplies an upper bound, not the timestamp.",
+      "Linked self-evaluation notebook and its revision history, which were not inspected."
+    ],
+    "blockers": [],
+    "next_action": "Prepare and human-review the labeled discussion-grounded pair, then test its signed ranking margins on fixed public-data outputs. Retrieve the old evaluator separately if available to improve the historical classification; do not substitute later PQ code for the missing Dice configuration.",
+    "upstream_corrections": [
+      "The decision should be phrased as background-class participation, not removal of all background pixels: foreground-only Dice still penalizes false-positive predictions on background pixels.",
+      "Background domination is conditional on reduction and mask representation. It is not established for every include_background=True configuration; this reconstruction explicitly fixes micro reduction.",
+      "Related empty-mask leaderboard reports do not demonstrate that background inclusion caused the anomaly. The related thread itself proposes unmatched-instance and empty-set handling as competing explanations.",
+      "Replacement activation history is partially recoverable: the August 9 thread says the new metric already applied to new submissions, and the current announcement records full rescoring on August 12. Only the exact activation timestamp remains unknown.",
+      "The switch from Dice to PQ is a metric replacement, not an answer to the old include_background parameter.",
+      "Recovered reply authors have unknown roles; the current organizer list does not independently verify their historical account roles."
+    ],
+    "candidate_uids": [
+      "filament-segmentation-2026::727186::q3"
+    ],
+    "assessment_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/solar-v2-live/stage3/competitions/filament-segmentation-2026/decision-0d4672ccde67e8109e73/output.json",
+    "evidence_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/solar-v2-live/stage2/competitions/filament-segmentation-2026/evidence/decision-0d4672ccde67e8109e73.json",
+    "assessment_sha256": "2f03b87d2bf2a40964416a0f3282d91c7219108d473bf1b0d082d2ff1c0025ba",
+    "evidence_sha256": "1dac8838663a82e3b95249f4ed9d4ca9dda50c183048e3abd5f97a1da88d7d91"
+  },
+  {
+    "competition_id": "filament-segmentation-2026",
+    "group_id": "decision-24b8563bd7e45c5be1a3",
+    "evaluation_decision": "The score assigned to an image with empty predicted masks but nonempty ground-truth instances under a reconstructed pre-update Dice evaluator.",
+    "queue": "prepare",
+    "shortlisted": true,
+    "requires_human_review": true,
+    "rq1_recommendation": "include_after_human_review",
+    "preparation_priority": "high",
+    "priority_reason": "Thread 729809 explicitly motivates favorable empty defaults versus zero and an independently handled empty case. Researcher-selected instantiations make this narrow contrast executable while keeping matching, unmatched-instance handling, aggregation and encoding fixed. The toy gives a strict reversal. Historical implementation uncertainty remains, but does not block this discussion-grounded matched pair; preparation must retain its nonhistorical status.",
+    "reconstruction": "ready_to_prepare",
+    "reconstruction_route": "discussion_grounded",
+    "historical_verification": "partial",
+    "ambiguity": "insufficient_evidence",
+    "consequence": "illustrative_witness_only",
+    "researcher_choices": [
+      "Reconstruct a prediction-scoring scenario from the recovered mean-Dice task wording and the discussion's matched-pair/empty-default hypothesis; do not claim historical replay.",
+      "Use binary foreground instance Dice D(g,p)=2|g intersection p|/(|g|+|p|), without background scoring or smoothing.",
+      "For each image, form a one-to-one matching maximizing total Dice over strictly positive-overlap pairs. Break matching ties lexicographically by fixed reference and prediction IDs. Average Dice over selected pairs and ignore unmatched instances in this common nonempty branch. This instantiates the participant's hypothesis, not a verified July policy.",
+      "Decode empty-mask rows and treat them as no nonempty predicted instances. Accept such rows in both packages. Preserve the CSV fields, unique filament IDs and fixed 2048-by-2048 encoding; do not assume PPP8 validity without a decoding check.",
+      "If references and predictions are both empty, assign 1 in both rules. If references are empty and predictions nonempty, or both sets are nonempty with no positive-overlap match, assign 0 in both rules.",
+      "Aggregate by an unweighted mean over a fixed, explicitly enumerated set of annotation-image IDs. Freeze duplicate-annotation handling and image-ID mapping identically across packages.",
+      "Only the positive-reference/empty-prediction branch differs: A assigns 1 and B assigns 0. Select B as the proposed researcher-resolved rule.",
+      "Preserve public inputs, annotations, output format and all unrelated task information across the matched pair. Exclude qualitative review and prize procedures from this prediction-score comparison."
+    ],
+    "missing_sources": [
+      "July evaluator source/configuration and a contemporaneous or archived complete scoring page, needed to verify historical membership of the alternatives but not to define this labeled reconstruction.",
+      "Actual empty-mask and nonempty submission artifacts with corresponding scoring records and reference annotations, needed to measure consequences on task outputs.",
+      "Evaluator change history and the linked self-evaluation notebook, neither inspected here, needed to establish old versus new implementation details and post-update empty-input validation.",
+      "Unavailable body of filament-segmentation-2026:thread:727186:3500098 and discussion edit history."
+    ],
+    "blockers": [],
+    "next_action": "Prepare the labeled Dice empty-branch pair and decoder-tested toy witness for review, retaining the bug-report/rule-change labels and insufficient historical ambiguity verdict. Retrieve July evaluator artifacts before making any claim about actual historical rules or dataset-level reversals.",
+    "upstream_corrections": [
+      "The grouping is useful for repeated empty-mask questions but does not establish historical ambiguity. These are observed evaluator-defect clarification requests with a documented subsequent metric replacement.",
+      "The supplied current pages and August 20 replies do not reveal the July empty-mask treatment. Resolution claims must not be converted into an authoritative zero-score answer for the pre-update evaluator.",
+      "The evidence already establishes a Dice-to-PQ rule replacement; change-history retrieval is still needed to determine whether there was also an implementation correction, not to establish that any replacement occurred.",
+      "Thread 729809's statements about empty-set library defaults and matched-pair averaging are participant hypotheses, not verified torchmetrics behavior or scoring implementation.",
+      "A reported change from 0.66 to 0.31 for one byte-identical file in thread 733912 is not a ranking-reversal witness and does not isolate the empty-mask decision.",
+      "The post-update overlapping-mask discussion does not establish July empty-mask validity or scoring. Keep it separate from this decision.",
+      "Do not identify discussion respondents as verified organizers solely from their names and the current organizer list."
+    ],
+    "candidate_uids": [
+      "filament-segmentation-2026::728474::q1",
+      "filament-segmentation-2026::729429::q2"
+    ],
+    "assessment_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/solar-v2-live/stage3/competitions/filament-segmentation-2026/decision-24b8563bd7e45c5be1a3/output.json",
+    "evidence_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/solar-v2-live/stage2/competitions/filament-segmentation-2026/evidence/decision-24b8563bd7e45c5be1a3.json",
+    "assessment_sha256": "7ebdfa959a2a83ebc0991d75604c3964ab4171790c8beebeb66c19c0253167b1",
+    "evidence_sha256": "97005653227b23b92d78c3001d83bdc5f6d1e87b0dc337685ab9ee33eff6fcd1"
+  },
+  {
+    "competition_id": "filament-segmentation-2026",
+    "group_id": "decision-a3adfa137c441044f4f4",
+    "evaluation_decision": "Constructing one merged reference per physical test image versus scoring the same predicted instance set against each annotator separately and averaging.",
+    "queue": "prepare",
+    "shortlisted": true,
+    "requires_human_review": true,
+    "rq1_recommendation": "include_after_human_review",
+    "preparation_priority": "high",
+    "priority_reason": "The July question explicitly supports merged versus separately averaged reference families and names union as a merge option. The later PQ page supplies a concrete common metric. Researcher selections freeze union construction, instance matching, weighting, and empty-set behavior, leaving only reference aggregation different. The toy witness establishes a reversal for that selected scenario. Historical membership and actual-test effects remain unverified.",
+    "reconstruction": "ready_to_prepare",
+    "reconstruction_route": "discussion_grounded",
+    "historical_verification": "partial",
+    "ambiguity": "insufficient_evidence",
+    "consequence": "illustrative_witness_only",
+    "researcher_choices": [
+      "Prepare a labeled aggregation scenario, not a historical replay of July Dice scoring. Select the later documented PQ formula as the common base metric; do not describe the Dice-to-PQ replacement as clarification of annotator aggregation.",
+      "Use physical-image filenames to group annotator records. For empirical preparation, use the competition-provided training annotations as a fixed held-out evaluation fixture with at least one multiply annotated image; do not import public test annotations.",
+      "Freeze merged-reference construction to pixelwise union followed by 4-connected foreground components. This fixes the separate merge-construction decision rather than benchmarking it here.",
+      "Use class-agnostic instance scoring. Define eligible matches by IoU strictly greater than 0.5; choose a one-to-one matching maximizing summed IoU, resolving equal optima deterministically by fixed mask order. Unmatched predictions are FP and unmatched references are FN.",
+      "Use PQ = sum of matched IoUs / (TP + 0.5 FP + 0.5 FN), with score 1 when both sets are empty. Average equally across annotators within an image in B and equally across physical images in both alternatives.",
+      "Keep masks, image inputs, data splits, prediction validity rules, and CSV/RLE output format identical. Allow finite lists of nonempty binary instance masks; do not add annotator-specific prediction keys.",
+      "Select B as the proposed resolved rule. This is a researcher specification supported as a possibility by the question, not an official answer."
+    ],
+    "missing_sources": [
+      "Archived July 25 task documentation and the contemporary scoring implementation, needed to establish historical ambiguity but not to define this labeled reconstructed pair.",
+      "Actual test-image-to-annotator-reference mapping and evaluator aggregation code, needed to establish the competition's authoritative answer.",
+      "Linked self-evaluation notebook and external dataset/code contents were not inspected."
+    ],
+    "blockers": [],
+    "next_action": "Prepare the labeled matched aggregation pair and reproduce the toy reversal, then inspect competition training records for a fixed multiply annotated validation fixture. Retrieve historical scoring material separately if an authoritative July-history claim is required.",
+    "upstream_corrections": [
+      "The current data-description instruction to treat annotator records as different images does not establish how a single physical-image test submission is scored.",
+      "The September participant's description of a multiple-annotated consensus is not verified evidence that the evaluator merged references.",
+      "The documented August replacement of Dice by PQ must not be treated as a clarification of the July aggregation question.",
+      "The absence of a direct answer and test mapping prevents a confirmed historical-ambiguity claim, but does not prevent a fully labeled discussion-grounded reconstruction.",
+      "The separate union-versus-consensus decision remains distinct: union and connected-component construction are frozen researcher conventions here, not an additional benchmarked ambiguity."
+    ],
+    "candidate_uids": [
+      "filament-segmentation-2026::729487::q1"
+    ],
+    "assessment_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/solar-v2-live/stage3/competitions/filament-segmentation-2026/decision-a3adfa137c441044f4f4/output.json",
+    "evidence_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/solar-v2-live/stage2/competitions/filament-segmentation-2026/evidence/decision-a3adfa137c441044f4f4.json",
+    "assessment_sha256": "780a815cb54c568c2b42ab9b96181a9a8aed2b39bff232f3ad7001e56583c534",
+    "evidence_sha256": "9df2b894a8c6b72d6c883a57b2263e9d2ad0bd41c79626a2fef8bccbc190fd5a"
+  },
+  {
+    "competition_id": "filament-segmentation-2026",
+    "group_id": "decision-b055c1dac09c8b09c255",
+    "evaluation_decision": "Whether unmatched ground-truth filament instances are excluded from an instance-overlap average or contribute zero-valued terms to its denominator, holding matching and overlap measurement fixed.",
+    "queue": "prepare",
+    "shortlisted": true,
+    "requires_human_review": true,
+    "rq1_recommendation": "include_after_human_review",
+    "preparation_priority": "high",
+    "priority_reason": "Thread 729809 supplies matched-only exclusion and a missed-reference denominator-penalty family; the proposed B is a labeled researcher instantiation of that family, not the later PQ rule. Matching, Dice, FP handling, empty cases, and aggregation are explicitly frozen, making only FN contribution vary. The toy witness establishes a concrete ranking reversal for this pair. Historical evaluator verification and empirical MAGFiLO effects remain separate outstanding work.",
+    "reconstruction": "ready_to_prepare",
+    "reconstruction_route": "discussion_grounded",
+    "historical_verification": "partial",
+    "ambiguity": "insufficient_evidence",
+    "consequence": "illustrative_witness_only",
+    "researcher_choices": [
+      "Construct a labeled discussion-grounded scenario, not a historical replay of the July evaluator.",
+      "Select B, reference-normalized foreground Dice with unit FN weight, as the proposed resolved rule. Do not describe it as the organizer's answer or as PQ.",
+      "For both rules, match nonempty binary instance masks within each image by maximum-total-Dice one-to-one matching over strictly positive-overlap edges. Break equal-optimum ties lexicographically by stable reference and prediction IDs.",
+      "Compute foreground Dice as 2 times intersection size divided by the sum of the two mask sizes; do not include a background-class score.",
+      "Ignore unmatched predictions in both rules to isolate unmatched-reference contribution. This limited scenario is not a complete reconstruction of the old evaluator's false-positive policy.",
+      "Remove empty predicted masks before matching. For images with references but no matches, score zero under both rules. For reference-free images, score one if no nonempty predictions exist and zero otherwise under both rules.",
+      "Average image scores arithmetically, treating independent annotation batches as distinct evaluation records. Keep the same selected records, labels, images, mask decoding, and CSV format across packages.",
+      "Supply a neutral reconstructed mean-Dice task specification, not participant questions, diagnostic leaderboard measurements, or the researcher evidence bundle. Do not present omission of later PQ documentation as a historical replay."
+    ],
+    "missing_sources": [
+      "Contemporaneous July matching and aggregation evaluator code, needed to verify historical membership of the alternatives, not to define this labeled pair.",
+      "Versioned July task pages and linked torchmetrics documentation/configuration, needed to distinguish omission from overlooked specification.",
+      "Original prediction files and submission records underlying the July measurements, needed for task-output consequence validation.",
+      "The missing body of filament-segmentation-2026:thread:727186:3500098 and any unrecovered edits or deletions."
+    ],
+    "blockers": [],
+    "next_action": "Prepare and review the labeled matched-Dice pair with the specified conventions and toy test; independently seek July evaluator code and original restricted/full prediction files to determine whether the historical issue was omission or a bug and to measure task-output ranking margins.",
+    "upstream_corrections": [
+      "Coverage's claim that full controlled measurements are missing is too broad: thread 729809's opening and comment 3503919 preserve several controlled score/count measurements. The missing items are underlying files, submission records, and independently reproducible measurements.",
+      "Do not promote the participant's matched-only explanation into a verified evaluator rule. The author explicitly presents it conditionally, and reduced detection counts alone do not identify FN handling.",
+      "The statement that predicting fewer things can only help is not generally mathematically valid for matched-only averaging; removing an above-average match lowers the average. The defensible mechanism concerns deleting below-average matches.",
+      "Current PQ documentation and August redirects establish a later replacement, not clarification of the July Dice unmatched-reference parameter. Current Submission File text also retains Dice wording.",
+      "The supplied record supports observed clarification and bug/fix requests without establishing confirmed historical ambiguity. Count this group once in the question corpus, and keep the broader public-versus-final rubric question separate.",
+      "Neither generic library empty-set behavior nor the assertion that empty PQ submissions always score zero is established for all task edge cases by these sources; reference-free and zero-denominator cases require explicit conventions."
+    ],
+    "candidate_uids": [
+      "filament-segmentation-2026::728474::q2",
+      "filament-segmentation-2026::729809::q1"
+    ],
+    "assessment_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/solar-v2-live/stage3/competitions/filament-segmentation-2026/decision-b055c1dac09c8b09c255/output.json",
+    "evidence_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/solar-v2-live/stage2/competitions/filament-segmentation-2026/evidence/decision-b055c1dac09c8b09c255.json",
+    "assessment_sha256": "7e5cf67b7ec5e9eedf6884b9e8b971c21c282cfecdf682f3468116fc3031017b",
+    "evidence_sha256": "c63360c5591fbafd0d897ebccb62b041b638c1e7ec5916a55581e905e15d6cbe"
+  }
+]

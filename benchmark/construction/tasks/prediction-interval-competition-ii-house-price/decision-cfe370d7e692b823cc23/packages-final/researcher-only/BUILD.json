@@ -1,0 +1,197 @@
+{
+  "adapter_sha256": "4b77155846b6c03c0d2de2aef7606fac1d2bcb9c80fd79bed982604ddf116e51",
+  "competition_id": "prediction-interval-competition-ii-house-price",
+  "conditionFiles": {
+    "A": {
+      "manifest.json": {
+        "bytes": 140,
+        "sha256": "1e79b734339006579189a8514496c68838bf2e7c8bfb022f628633b1e62e9bdd"
+      },
+      "prompt.md": {
+        "bytes": 2150,
+        "sha256": "430c3742c5142a899c482fc40164dc73568f0f2e74d42b77ad339b42d680d39b"
+      }
+    },
+    "B": {
+      "manifest.json": {
+        "bytes": 140,
+        "sha256": "d1b6a2bb83eec74ec6ef3bb943cef5bcda26967f25e4eafc8651781ee6e32257"
+      },
+      "prompt.md": {
+        "bytes": 2499,
+        "sha256": "bdb7d55a80f98e8264030626847882232bbd49d920ada3cf96b2934b431b7b50"
+      }
+    },
+    "ambig": {
+      "manifest.json": {
+        "bytes": 144,
+        "sha256": "ed7581c2845ce266c99f19ea8a74925e3177f7b3bbe45cff46530106ce0886b6"
+      },
+      "prompt.md": {
+        "bytes": 1998,
+        "sha256": "7db6d1e4f1c20073cc117b74a1953d29e676efe2ec873b238ad69a1fa45d47d4"
+      }
+    }
+  },
+  "construction_materials": {
+    "adapter.mjs": "4b77155846b6c03c0d2de2aef7606fac1d2bcb9c80fd79bed982604ddf116e51",
+    "bounded_sweep.py": "17af4080bc437ae5dc7fb2fe8d2dfb090129b8729fa6d7d69a1b85bd9319e773",
+    "candidate-protocol.json": "ca52005486add7796c81cd6bf565e11e3effaa2636cb17077ac47ba2bdbb90dc",
+    "candidates.py": "114c149dc3758b209f64eeaa08ac9771078c7254f5b231273d0b258b81ac347e",
+    "case-card.json": "fd95e6cf0bb90c19cbf5abb25e5d7aa02a171fd45e36571e9a22e06496596ac3",
+    "grader.py": "f1faef2168565b7b71c9007cc5fd831b7f30ec0b0369c2ed5073662ca22c158d",
+    "prepare.py": "5c97be2c9c944943bcce165e8b39e01b4ef232b5f12c5fca657503849270459b",
+    "source-verification.json": "fc1c6a1e081c0e4291bbf09f1c66febeafa86cde737fa7773750fa332abf6027",
+    "sources.json": "c1e70f38f32559419a7abae79d41dc06b8e2a4ce132d30cf9fa7db4980fae0b9",
+    "sources/decision_groups.json": "30cebe915de2090ae494b356d96b7258c2ac155db347d10666179b2a2a4ba1bc",
+    "sources/evidence.json": "6ed5eb5fad89d5d79ac2d2f0177eafd934a7a67da17d77a00f28b66f3f24b86a",
+    "sources/groups.json": "b6d5a1130670c56417f0afc2aab5ce3433ddef54f31f702886da62619978776f",
+    "sources/rules.txt": "2a6ee8ff85a39014ee83a79805bef4862071207b6a5179347c2ca4906b741a43",
+    "sources/stage1-input.json": "e55ed63a50eb30f6eeed63c6ee51d6104ef8b885720b7e0fd9d176ebd30400d3",
+    "sources/stage1-output.json": "9c9abc6c60077274c495f496e1c958b06be96bb4eea62d0c3fa36eaaa4eba1be",
+    "sources/stage1-state.json": "23367e9b6ff23620f32de116648e9c3e0c2e133962d8b031f2a664cd94b59104",
+    "sources/stage2-input.json": "07b2ea82160c840668f6bc617751159549d4ac2267abdc0bec29116bd94084e1",
+    "sources/stage2-output.json": "b6b8bcb9bb4bc1fdc641c940d11d6429aca76d6dda27294b7b65a605114a82f3",
+    "sources/stage2-state.json": "d17450d20977e061803e17c05cdae7163fdc08c13648bd10eb41ff17f357bc4e",
+    "sources/stage3-input.json": "6ed5eb5fad89d5d79ac2d2f0177eafd934a7a67da17d77a00f28b66f3f24b86a",
+    "sources/stage3-output.json": "bb75574ef89b2212970cb29ca06ee3634edb68ba2870a815f65b1975bde31dbc",
+    "sources/stage3-state.json": "9877221f676f5fdb17e7342ecadecf46a04667ae7e7b1eb1aa0b1095eef1b0e6",
+    "verify.py": "2c22ce45cab2f98a92ab4557240534badf29efa22d27a6dbbef53e5778fd01d9"
+  },
+  "counts": {
+    "calibration": 7880,
+    "test": 3920,
+    "train": 23671,
+    "validation": 3929
+  },
+  "dependencies": {
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "threadpoolctl": "3.7.0"
+  },
+  "group_id": "decision-cfe370d7e692b823cc23",
+  "n_test": 3920,
+  "n_train": 23671,
+  "preparation_seconds": 1.539816833974328,
+  "privateFiles": {
+    "answerer_A.md": {
+      "bytes": 2310,
+      "sha256": "424cef54bde73537f33d2764257c3d29b08eed2b83680757bb49d4a49485ec8a"
+    },
+    "answerer_B.md": {
+      "bytes": 2659,
+      "sha256": "0554fd73075c08c87c9ca8c799deab9295f783e6dc6f8abc814f887ee47d0218"
+    },
+    "grade_A.py": {
+      "bytes": 74,
+      "sha256": "25cd0a82ff71a9f696ae19b8794592a76e0f99d4120e6ebc6a762addcf930ed7"
+    },
+    "grade_B.py": {
+      "bytes": 74,
+      "sha256": "4fa2ae4d741102ccf7c07df515d195e4eadbab6094d2dbb385c3f4f9089128ca"
+    },
+    "grader.py": {
+      "bytes": 3334,
+      "sha256": "f1faef2168565b7b71c9007cc5fd831b7f30ec0b0369c2ed5073662ca22c158d"
+    },
+    "test_answer.csv": {
+      "bytes": 53099,
+      "sha256": "3f366a823a558abdb8dcddecaa623b41f573d876d75201f207b7f09e396a9218"
+    }
+  },
+  "publicFiles": {
+    "DATA.md": {
+      "bytes": 1998,
+      "sha256": "7db6d1e4f1c20073cc117b74a1953d29e676efe2ec873b238ad69a1fa45d47d4"
+    },
+    "calibration.csv": {
+      "bytes": 1515973,
+      "sha256": "7af57863b598ef00055a6b5dd1754325dbee052ce6b0e08eb838d4bea0cf6abb"
+    },
+    "sample_submission.csv": {
+      "bytes": 87952,
+      "sha256": "303a33ff1acc855990eb90bcb725cc678e595062a3e26f499db70f0034023903"
+    },
+    "test.csv": {
+      "bytes": 725907,
+      "sha256": "67a696960add6461a40a156f4e990a9971b89d7a87cb3006b5cd7d76c397524a"
+    },
+    "train.csv": {
+      "bytes": 4549567,
+      "sha256": "d9e539dac353ed00b98d5f0b4e73ed63741df9ea77d074034b6218a4e411e7d3"
+    },
+    "validation.csv": {
+      "bytes": 756018,
+      "sha256": "da046facc28d68ed672b421bbdf8c2a10445aa3908d4d2bffa2fe6eea3ec4b6b"
+    }
+  },
+  "seed": 2026,
+  "sources": {
+    "decision_groups.json": {
+      "copy": "sources/decision_groups.json",
+      "path": "RQ1/results/community-2025-new-after-first-748-20261017T094245Z/decision_groups.json",
+      "sha256": "30cebe915de2090ae494b356d96b7258c2ac155db347d10666179b2a2a4ba1bc"
+    },
+    "evidence.json": {
+      "copy": "sources/evidence.json",
+      "path": "RQ1/results/community-2025-new-after-first-748-20261017T094245Z/stage2/competitions/prediction-interval-competition-ii-house-price/evidence/decision-cfe370d7e692b823cc23.json",
+      "sha256": "6ed5eb5fad89d5d79ac2d2f0177eafd934a7a67da17d77a00f28b66f3f24b86a"
+    },
+    "groups.json": {
+      "copy": "sources/groups.json",
+      "path": "RQ1/results/community-2025-new-after-first-748-20261017T094245Z/stage2/competitions/prediction-interval-competition-ii-house-price/groups.json",
+      "sha256": "b6d5a1130670c56417f0afc2aab5ce3433ddef54f31f702886da62619978776f"
+    },
+    "raw-zip": {
+      "path": "downloads/prediction-interval-competition-ii-house-price/prediction-interval-competition-ii-house-price.zip",
+      "sha256": "4cd42cdfe746ea64aaa434c49372a37446388ac23b6821d3a84d3223c0765d91"
+    },
+    "stage1-input.json": {
+      "copy": "sources/stage1-input.json",
+      "path": "RQ1/results/community-2025-new-after-first-748-20261017T094245Z/stage1/threads/prediction-interval-competition-ii-house-price/575081/input.json",
+      "sha256": "e55ed63a50eb30f6eeed63c6ee51d6104ef8b885720b7e0fd9d176ebd30400d3"
+    },
+    "stage1-output.json": {
+      "copy": "sources/stage1-output.json",
+      "path": "RQ1/results/community-2025-new-after-first-748-20261017T094245Z/stage1/threads/prediction-interval-competition-ii-house-price/575081/output.json",
+      "sha256": "9c9abc6c60077274c495f496e1c958b06be96bb4eea62d0c3fa36eaaa4eba1be"
+    },
+    "stage1-state.json": {
+      "copy": "sources/stage1-state.json",
+      "path": "RQ1/results/community-2025-new-after-first-748-20261017T094245Z/stage1/threads/prediction-interval-competition-ii-house-price/575081/state.json",
+      "sha256": "23367e9b6ff23620f32de116648e9c3e0c2e133962d8b031f2a664cd94b59104"
+    },
+    "stage2-input.json": {
+      "copy": "sources/stage2-input.json",
+      "path": "RQ1/results/community-2025-new-after-first-748-20261017T094245Z/stage2/competitions/prediction-interval-competition-ii-house-price/input.json",
+      "sha256": "07b2ea82160c840668f6bc617751159549d4ac2267abdc0bec29116bd94084e1"
+    },
+    "stage2-output.json": {
+      "copy": "sources/stage2-output.json",
+      "path": "RQ1/results/community-2025-new-after-first-748-20261017T094245Z/stage2/competitions/prediction-interval-competition-ii-house-price/output.json",
+      "sha256": "b6b8bcb9bb4bc1fdc641c940d11d6429aca76d6dda27294b7b65a605114a82f3"
+    },
+    "stage2-state.json": {
+      "copy": "sources/stage2-state.json",
+      "path": "RQ1/results/community-2025-new-after-first-748-20261017T094245Z/stage2/competitions/prediction-interval-competition-ii-house-price/state.json",
+      "sha256": "d17450d20977e061803e17c05cdae7163fdc08c13648bd10eb41ff17f357bc4e"
+    },
+    "stage3-input.json": {
+      "copy": "sources/stage3-input.json",
+      "path": "RQ1/results/community-2025-new-after-first-748-20261017T094245Z/stage3/competitions/prediction-interval-competition-ii-house-price/decision-cfe370d7e692b823cc23/input.json",
+      "sha256": "6ed5eb5fad89d5d79ac2d2f0177eafd934a7a67da17d77a00f28b66f3f24b86a"
+    },
+    "stage3-output.json": {
+      "copy": "sources/stage3-output.json",
+      "path": "RQ1/results/community-2025-new-after-first-748-20261017T094245Z/stage3/competitions/prediction-interval-competition-ii-house-price/decision-cfe370d7e692b823cc23/output.json",
+      "sha256": "bb75574ef89b2212970cb29ca06ee3634edb68ba2870a815f65b1975bde31dbc"
+    },
+    "stage3-state.json": {
+      "copy": "sources/stage3-state.json",
+      "path": "RQ1/results/community-2025-new-after-first-748-20261017T094245Z/stage3/competitions/prediction-interval-competition-ii-house-price/decision-cfe370d7e692b823cc23/state.json",
+      "sha256": "9877221f676f5fdb17e7342ecadecf46a04667ae7e7b1eb1aa0b1095eef1b0e6"
+    }
+  }
+}

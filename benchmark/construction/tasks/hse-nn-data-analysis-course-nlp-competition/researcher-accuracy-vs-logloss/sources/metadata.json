@@ -1,0 +1,70 @@
+{
+  "id": 50850,
+  "ref": "https://www.kaggle.com/competitions/hse-nn-data-analysis-course-nlp-competition",
+  "title": "HSE NN Data Analysis course NLP competition",
+  "url": "https://www.kaggle.com/competitions/hse-nn-data-analysis-course-nlp-competition",
+  "description": "Can you identify question pairs that have the same intent?",
+  "organizationName": null,
+  "organizationRef": null,
+  "category": "Community",
+  "reward": "Kudos",
+  "tags": [
+    {
+      "ref": "nlp",
+      "name": "nlp",
+      "description": "Natural Language Processing gives a computer program the ability to extract meaning human language. Applications include sentiment analysis, translation, and speech recognition.",
+      "fullPath": "analysis > nlp",
+      "competitionCount": 140,
+      "datasetCount": 8406,
+      "scriptCount": 11067,
+      "totalCount": 19613
+    },
+    {
+      "ref": "text",
+      "name": "text",
+      "description": "",
+      "fullPath": "data type > text",
+      "competitionCount": 198,
+      "datasetCount": 11414,
+      "scriptCount": 5118,
+      "totalCount": 16730
+    },
+    {
+      "ref": "binary classification",
+      "name": "binary classification",
+      "description": "",
+      "fullPath": "task > binary-classification",
+      "competitionCount": 11858,
+      "datasetCount": 2185,
+      "scriptCount": 8418,
+      "totalCount": 22461
+    },
+    {
+      "ref": "custom metric",
+      "name": "custom metric",
+      "description": "This competition's metric is defined under the 'Evaluation' tab",
+      "fullPath": "",
+      "competitionCount": 0,
+      "datasetCount": 0,
+      "scriptCount": 0,
+      "totalCount": 0
+    }
+  ],
+  "deadline": "2023-04-23T23:59:00.000Z",
+  "kernelCount": 0,
+  "teamCount": 20,
+  "userHasEntered": false,
+  "userRank": null,
+  "mergerDeadline": "2023-04-23T23:59:00.000Z",
+  "newEntrantDeadline": null,
+  "enabledDate": "2023-04-04T22:24:09.957Z",
+  "maxDailySubmissions": 20,
+  "maxTeamSize": 2,
+  "evaluationMetric": "F-Score (Micro)",
+  "awardsPoints": false,
+  "isKernelsSubmissionsOnly": false,
+  "submissionsDisabled": false,
+  "thumbnailImageUrl": null,
+  "hostName": "",
+  "dateCreated": "2023-04-04T21:27:23.844Z"
+}

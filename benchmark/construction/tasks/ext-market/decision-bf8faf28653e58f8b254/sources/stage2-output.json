@@ -1,0 +1,45 @@
+{
+  "schema_version": "2.0",
+  "competition_id": "ext-market",
+  "groups": [
+    {
+      "group_id": "g1",
+      "evaluation_decision": "Which test subset is scored and whether its class-0 proportion matches the published test distribution underlying constant-prediction scores",
+      "candidate_uids": [
+        "ext-market::419324::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Evaluation regime applicable to the question posted on 2023-06-25T10:41:16.530Z. The question predates the 2023-06-28 Competition Split Announcement, but neither regime boundaries nor the announcement's effect are established."
+      },
+      "additional_thread_ids": [
+        "419326",
+        "419933"
+      ],
+      "document_source_ids": [
+        "ext-market:page:0:data-description",
+        "ext-market:page:1:Description",
+        "ext-market:page:2:Evaluation"
+      ],
+      "uncertainty_notes": [
+        "The quoted question concerns the test distribution and unexpected constant-prediction scores. F1 averaging is a possible explanation mentioned in the candidate summary, not a separately quoted clarification question; no separate averaging group is created.",
+        "The target / signal values thread may clarify class meanings, and the Competition Split Announcement may clarify subset or regime changes. These are metadata-based retrieval suggestions, not claims about their contents.",
+        "The supplied Evaluation page states a test distribution and Mean F1-Score, but its publication and version dates are unknown."
+      ],
+      "missing_evidence": [
+        "Full Constant Baselines opening, including the constant predictions and reported scores.",
+        "Evidence identifying the test subset used for those scores and its class proportions.",
+        "Historical Evaluation documentation available on 2023-06-25, including any definition of F1 averaging.",
+        "Contents of the Competition Split Announcement and any effective date or scope of evaluation changes.",
+        "Contents of the target / signal values thread and its replies for potentially relevant class-label explanations."
+      ]
+    }
+  ],
+  "unassigned_candidates": [],
+  "grouping_notes": [
+    "All supplied candidates are assigned. No independent F1-averaging question or later-regime candidate is supplied.",
+    "All three inventory threads have complete Stage 1 screening status, and topic listing coverage is reported complete; supporting thread contents are not included here.",
+    "Task-document retrieval dates do not establish historical publication dates. All supplied task pages should remain available during assembly."
+  ]
+}

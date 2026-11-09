@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "competition_id": "predict-potential-spammers-on-fiverr",
+  "decision": "candidate_found",
+  "coverage_limitations": [
+    "Task documents are incomplete current snapshots with unknown publication and version dates; they do not establish wording available when the discussion occurred.",
+    "Discussion coverage is complete for the supplied current API content, but historical edits, deletions, and organizer roles are not recoverable.",
+    "Public data, code, and external linked sources are not included."
+  ],
+  "candidates": [
+    {
+      "candidate_id": "q1",
+      "evaluation_decision": "Whether leaderboard submissions are scored using F1 or accuracy.",
+      "type_tags": [
+        "metric"
+      ],
+      "human_question": [
+        {
+          "source_id": "predict-potential-spammers-on-fiverr:thread:340844:opening",
+          "quote": "<p>I am not sure, if the evaluation metric in leaderboard is F1-score or accuracy? My cv F1 is much lower than LB. I think the LB is showing accuracy. Can you please confirm</p>"
+        }
+      ],
+      "why_in_scope": "The author explicitly asks which metric scores submitted predictions, citing a discrepancy between cross-validation F1 and the leaderboard.",
+      "alternatives_explicitly_mentioned": [
+        "F1-score",
+        "accuracy"
+      ],
+      "reply_evidence": [
+        {
+          "source_id": "predict-potential-spammers-on-fiverr:thread:340844:1878632",
+          "quote": "<p>Hey! Thanks for the heads up. It should be by the F1-score - I'll look into it and confirm/update. </p>"
+        },
+        {
+          "source_id": "predict-potential-spammers-on-fiverr:thread:340844:1884744",
+          "quote": "<p>I think its fixed now. Thank you :)</p>"
+        },
+        {
+          "source_id": "predict-potential-spammers-on-fiverr:thread:340844:1885039",
+          "quote": "<p>Hey! Yes it should be :) </p>"
+        }
+      ],
+      "task_evidence": [
+        {
+          "source_id": "predict-potential-spammers-on-fiverr:page:2:Evaluation",
+          "quote": "Submissions are evaluated using the macro F1 score."
+        }
+      ],
+      "context_flags": [
+        "answered",
+        "possibly_already_documented",
+        "possible_bug",
+        "unclear_history"
+      ],
+      "stage2_question": "What metric was documented and implemented at the time of the question, and do the replies establish a scoring bug correction rather than specification ambiguity? Verify reply authority and dated documentation or evaluator changes."
+    }
+  ],
+  "exclusion_summary": "The additional CV-versus-leaderboard discrepancy comment is supporting context for the same metric decision, not a distinct clarification request. Task documentation alone does not supply additional human questions."
+}

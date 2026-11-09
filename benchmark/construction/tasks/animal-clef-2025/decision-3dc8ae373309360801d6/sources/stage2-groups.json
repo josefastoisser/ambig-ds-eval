@@ -1,0 +1,136 @@
+{
+  "competition_id": "animal-clef-2025",
+  "groups": [
+    {
+      "evaluation_decision": "Whether public and private test sets contain the same animal species.",
+      "candidate_uids": [
+        "animal-clef-2025::570864::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Rules relevant to the question posted on 2025-03-31T07:10:17.377Z; rule-period boundaries are not established."
+      },
+      "additional_thread_ids": [
+        "570792",
+        "576050"
+      ],
+      "document_source_ids": [
+        "animal-clef-2025:page:0:data-description",
+        "animal-clef-2025:page:4:foundational-rules"
+      ],
+      "uncertainty_notes": [
+        "Kept separate from public/private row allocation: shared species coverage and the fraction of rows scored are distinct decisions.",
+        "The adjacent closed-set question may refer to species rather than individual identities; its provisional placement in g2 needs review."
+      ],
+      "missing_evidence": [
+        "Contemporaneous documentation of species coverage and public/private split construction.",
+        "Exact timestamps and author authority for the two supplied replies."
+      ],
+      "group_id": "decision-1b1e1c669b884b2c265d"
+    },
+    {
+      "evaluation_decision": "Whether evaluation requires recognizing individuals absent from the reference database as new_individual.",
+      "candidate_uids": [
+        "animal-clef-2025::570864::q2"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Rules relevant to the closed-set question posted on 2025-03-31T07:10:17.377Z; rule-period boundaries are not established."
+      },
+      "additional_thread_ids": [
+        "570792",
+        "575740"
+      ],
+      "document_source_ids": [
+        "animal-clef-2025:page:0:data-description",
+        "animal-clef-2025:page:6:Evaluation"
+      ],
+      "uncertainty_notes": [
+        "Provisional split from g1 follows the supplied identity-level decision summary. The quotation alone does not establish whether 'closed set' means individual identities or species coverage.",
+        "Kept separate from final metric selection: unknown-individual recognition is a prediction requirement, not the choice of metric aggregation."
+      ],
+      "missing_evidence": [
+        "Context or clarification establishing the intended meaning of 'closed set'.",
+        "Dated versions showing when the new_individual requirement and unknown-sample evaluation description became available."
+      ],
+      "group_id": "decision-c3a8895c9a21af3d6f4f"
+    },
+    {
+      "evaluation_decision": "Whether final scoring uses the geometric mean of BAKS and BAUS.",
+      "candidate_uids": [
+        "animal-clef-2025::575849::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Final-evaluation rules queried on 2025-05-01T11:49:14.203Z; publication dates and rule-period boundaries are unknown."
+      },
+      "additional_thread_ids": [
+        "575740",
+        "575838",
+        "578201",
+        "579843"
+      ],
+      "document_source_ids": [
+        "animal-clef-2025:page:5:Other Resources",
+        "animal-clef-2025:page:6:Evaluation",
+        "animal-clef-2025:page:7:Timeline"
+      ],
+      "uncertainty_notes": [
+        "Metric components and their geometric-mean combination are retained as one final-score definition because the supplied reply connects them directly; no separate averaging question is supplied.",
+        "The later solution-score and deadline-update threads are retrieval suggestions only, not evidence of a metric change."
+      ],
+      "missing_evidence": [
+        "Contemporaneous Evaluation page version and its publication or revision date.",
+        "Versioned contents of the evaluator linked in the supplied reply; no separately recovered evaluator document is inventoried.",
+        "Exact reply timestamp and author authority."
+      ],
+      "group_id": "decision-3dc8ae373309360801d6"
+    },
+    {
+      "evaluation_decision": "Which submission rows contribute to public versus private standings, including whether the public subset represents approximately 31% of submission rows.",
+      "candidate_uids": [
+        "animal-clef-2025::576050::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Public/private scoring allocation queried on 2025-05-02T11:58:12.542Z; rule-period boundaries are not established."
+      },
+      "additional_thread_ids": [
+        "570792",
+        "570864",
+        "575849",
+        "579728"
+      ],
+      "document_source_ids": [
+        "animal-clef-2025:page:0:data-description",
+        "animal-clef-2025:page:4:foundational-rules",
+        "animal-clef-2025:page:6:Evaluation"
+      ],
+      "uncertainty_notes": [
+        "The supplied reply distinguishes separate subset scoring but does not establish what the 31% denominator represents.",
+        "Kept separate from species coverage and metric selection; references to those topics may supply context without making them the same decision."
+      ],
+      "missing_evidence": [
+        "Contemporaneous source specifying the 31%/69% split and whether its unit is submission rows.",
+        "Evidence identifying which query rows are assigned to public and private evaluation, where available.",
+        "Exact reply timestamp and author authority."
+      ],
+      "group_id": "decision-7dd6c0e60a98c8f288c5"
+    }
+  ],
+  "unassigned_candidates": [],
+  "grouping_notes": [
+    "All five supplied candidate UIDs are assigned. No candidate was excluded because it was answered or potentially already documented.",
+    "All 14 inventoried threads have complete Stage 1 screening status, and the topic listing is reported complete; this does not establish historical source completeness.",
+    "Additional thread selections are metadata-based retrieval suggestions, including threads without accepted candidates; they do not assert unseen contents.",
+    "Task documents have unknown publication and version dates. Their 2026-10-17 retrieval date is not treated as a publication date.",
+    "No rule change is established by the supplied evidence. Question dates anchor review periods but are not used as rule-effective dates.",
+    "Document selections identify likely supporting sources; all supplied task pages should remain available during assembly."
+  ],
+  "grouping_identity": "075f8b41136483b7e8f56800de93ca475ffaad0a0a9b0eab3917e0f70630b785",
+  "source_stage1_complete": true
+}

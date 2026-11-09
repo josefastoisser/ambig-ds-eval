@@ -1,0 +1,54 @@
+{
+  "active-groups.json": {
+    "original_path": "RQ1/results/screening-2022-2023-sol-4000-prepared-20261101T162155Z/batch-1/decision_groups.json",
+    "sha256": "b5615431c64ab0f6d69bcd92ad5bf5c7c082cbf52d261e809e49440a9a9e88cb"
+  },
+  "assessment.json": {
+    "original_path": "RQ1/results/screening-2022-2023-sol-4000-prepared-20261101T162155Z/batch-1/stage3/competitions/wine-quality-good-vs-bad-team/decision-eeecc0ae82dee181b58c/output.json",
+    "sha256": "f5a7840ff7ab874ee6481e4d735ba7241c8eaec846ca51b4d26879ba8940c650"
+  },
+  "evidence.json": {
+    "original_path": "RQ1/results/screening-2022-2023-sol-4000-prepared-20261101T162155Z/batch-1/stage2/competitions/wine-quality-good-vs-bad-team/evidence/decision-eeecc0ae82dee181b58c.json",
+    "sha256": "f1a7de5e89bd0e94cf1d8381c8932df3e24b7db363ff72b12affa3942ded2acc"
+  },
+  "stage2.json": {
+    "original_path": "RQ1/results/screening-2022-2023-sol-4000-prepared-20261101T162155Z/batch-1/stage2/competitions/wine-quality-good-vs-bad-team/output.json",
+    "sha256": "255866ca8c1dc4f66bdcdb3eab5c1b104de4e73b34a85680ef8732c533086a54"
+  },
+  "stage2-input.json": {
+    "original_path": "RQ1/results/screening-2022-2023-sol-4000-prepared-20261101T162155Z/batch-1/stage2/competitions/wine-quality-good-vs-bad-team/input.json",
+    "sha256": "a549700a79a45211cbdefb9d6045bdc07f49403cbb5747041cc612853cfac9d5"
+  },
+  "original-task.json": {
+    "original_path": "RQ1/data/screening-2022-2023-sol-4000-prepared-20261101T162155Z/batch-1/normalized/wine-quality-good-vs-bad-team/task.json",
+    "sha256": "97d61a39f5ddfc732032c78e1fccecee2eb99dd6531e195d6d5f600511602532"
+  },
+  "source-manifest.json": {
+    "original_path": "RQ1/results/screening-2022-2023-sol-4000-prepared-20261101T162155Z/batch-1/source_manifest.json",
+    "sha256": "8b9674b39f819cb3ebdc39144fdaa02768c3af220018e2ce770f1cdb896bc414"
+  },
+  "skill.md": {
+    "original_path": "RQ1/dataset_creation_skill/SKILL.md",
+    "sha256": "9fe086c0bf0f87cfc0346537c0584953588f9b853c75b3bd6bd34a5d6562e5cf"
+  },
+  "quality-criteria.md": {
+    "original_path": "RQ1/dataset_quality_criteria.md",
+    "sha256": "f96744d0f8862d44e393071e27df25dd39c5c236c8dcd44f9c384a0538a14f97"
+  },
+  "original-thread-449059.json": {
+    "original_path": "RQ1/data/screening-2022-2023-sol-4000-prepared-20261101T162155Z/batch-1/normalized/wine-quality-good-vs-bad-team/threads/449059.json",
+    "sha256": "a5cfba1d080898cba68bcc41e628f5d5e401f8462f2b45a1fdc2d43d207dff23"
+  },
+  "stage1-449059.json": {
+    "original_path": "RQ1/results/screening-2022-2023-sol-4000-prepared-20261101T162155Z/batch-1/stage1/threads/wine-quality-good-vs-bad-team/449059/output.json",
+    "sha256": "aaccde4d28cd5c7a32335c2ec0e843ca35b25fc008c2f6974d85ce591187b473"
+  },
+  "original-thread-450288.json": {
+    "original_path": "RQ1/data/screening-2022-2023-sol-4000-prepared-20261101T162155Z/batch-1/normalized/wine-quality-good-vs-bad-team/threads/450288.json",
+    "sha256": "fef85363845e9056d168a36cf703047f6bd6a29e306425b561707ee6aadd926c"
+  },
+  "stage1-450288.json": {
+    "original_path": "RQ1/results/screening-2022-2023-sol-4000-prepared-20261101T162155Z/batch-1/stage1/threads/wine-quality-good-vs-bad-team/450288/output.json",
+    "sha256": "a7b87f37151b7d8470bd89477b3337541786e522c83f10e831ab156296ab0087"
+  }
+}

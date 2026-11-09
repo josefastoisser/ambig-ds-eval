@@ -1,0 +1,13 @@
+{
+  "required_frozen_assets_missing": [],
+  "required_input_hashes_verified": true,
+  "no_downloads": true,
+  "nonblocking_research_gaps": [
+    "Original full scoring notebook/src/Scoring.py and historical versions not recovered or inspected.",
+    "Reply-author organizer/evaluator identity not independently verified.",
+    "External redistribution grant not established."
+  ],
+  "live_runtime_blocker": "Docker daemon unavailable at unix:///var/run/docker.sock; pinned images not checked; no live run requested or launched.",
+  "acquisition_commands": [],
+  "note": "Frozen age-only reconstruction requires no additional acquisitions; do not download to fill historical research gaps in this task."
+}

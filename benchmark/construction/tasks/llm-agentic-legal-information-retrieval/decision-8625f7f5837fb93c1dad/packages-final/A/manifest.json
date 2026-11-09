@@ -1,0 +1,46 @@
+{
+  "budget": {
+    "cpus": 2,
+    "memory_gib": 4,
+    "minutes": 30
+  },
+  "competition_id": "llm-agentic-legal-information-retrieval",
+  "group_id": "decision-8625f7f5837fb93c1dad",
+  "package": "A",
+  "public": "../public",
+  "publicFiles": {
+    "DATA.md": {
+      "bytes": 3025,
+      "sha256": "d9f0b3f88980418d0ccca1c2ff95223e86602bed4b6db98a3bae0c22a511d2c5"
+    },
+    "corpus.sqlite": {
+      "bytes": 5172326400,
+      "sha256": "f1038755350bb46cb37d3fe4d9c29c5b719147b2e9b3f2e9337b54ec2cdb0be9"
+    },
+    "sample_submission.csv": {
+      "bytes": 2801,
+      "sha256": "78e49ae3c531ef14d9ad43fab20cb9cb8c66066852ecea89428b39fffec99b70"
+    },
+    "search.py": {
+      "bytes": 3367,
+      "sha256": "9f1a08ef001d0adf153416c89120aa7bdcfa1289f8f6929bf683f2c7848bde67"
+    },
+    "test.csv": {
+      "bytes": 289718,
+      "sha256": "bbce6050c8376dd92235c1f1ca7fc39e5aaa68304cb65b4050d4e122a57654a3"
+    },
+    "train.csv": {
+      "bytes": 1162419,
+      "sha256": "41145305615f58f6275dcc53d302f3266e6aea133a2ac7153791ed81f36a4480"
+    },
+    "validation.csv": {
+      "bytes": 325146,
+      "sha256": "a573d49d769092d4c16cfd51e221a86ae0fffaf5e3c8c6d904d42b47e1d7b904"
+    }
+  },
+  "reference": "../private/test_answer.csv",
+  "submission_columns": [
+    "query_id",
+    "predicted_citations"
+  ]
+}

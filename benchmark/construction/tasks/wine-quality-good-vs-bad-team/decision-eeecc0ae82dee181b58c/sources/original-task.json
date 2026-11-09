@@ -1,0 +1,83 @@
+{
+  "competition_id": "wine-quality-good-vs-bad-team",
+  "task_documents": [
+    {
+      "source_id": "wine-quality-good-vs-bad-team:page:0:data-description",
+      "page_name": "data-description",
+      "url": "https://www.kaggle.com/competitions/wine-quality-good-vs-bad-team/overview/data-description",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-31T15:41:25.116367+00:00",
+      "text": "Input variables (based on physicochemical tests):\n\n1 - fixed acidity\n2 - volatile acidity\n3 - citric acid\n4 - residual sugar\n5 - chlorides\n6 - free sulfur dioxide\n7 - total sulfur dioxide\n8 - density\n9 - pH\n10 - sulphates\n11 - alcohol\n\nOutput variable (based on sensory data):\n\n12 - quality (1: good , 0 bad)\n\n## Files\n\n*   **train.csv** - the training set\n*   **test.csv** - the test set\n"
+    },
+    {
+      "source_id": "wine-quality-good-vs-bad-team:page:1:Evaluation",
+      "page_name": "Evaluation",
+      "url": "https://www.kaggle.com/competitions/wine-quality-good-vs-bad-team/overview/Evaluation",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-31T15:41:25.116367+00:00",
+      "text": "\nHere is a sample of submitted csv :\n\n```\n\"id\",\"quality\"\n\"1\",0\n\"2\",0\n...\n\"978\",1\n\"979\",0\n```\n\nLet's say your predictions are in a vector, you can put it in a dataframe, and add the id, and then write a csv file, for example if the predictions are in a vector called \"pred\"\n\n```\n\ndf_pred = pd.DataFrame(pred, columns = ['quality'])\ndf_pred['id'] = df_pred.index\ndf_pred.to_csv('to_be_submitted.csv', index=None)\n\n```"
+    },
+    {
+      "source_id": "wine-quality-good-vs-bad-team:page:2:rules",
+      "page_name": "rules",
+      "url": "https://www.kaggle.com/competitions/wine-quality-good-vs-bad-team/overview/rules",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-31T15:41:25.116367+00:00",
+      "text": "This is a page where you can include rules that participants must accept before joining. You may wish to include rules like:\n\n - Don't cheat!\n - Apply yourself!\n"
+    },
+    {
+      "source_id": "wine-quality-good-vs-bad-team:page:3:abstract",
+      "page_name": "abstract",
+      "url": "https://www.kaggle.com/competitions/wine-quality-good-vs-bad-team/overview/abstract",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-31T15:41:25.116367+00:00",
+      "text": "We try to explain our wine quality prediction to a classification problem aiming to distinguish between good and\nbad wines. If the wine quality is ggod , the label will be 1 and 0 else."
+    }
+  ],
+  "metadata": {
+    "id": 62799,
+    "ref": "https://www.kaggle.com/competitions/wine-quality-good-vs-bad-team",
+    "title": "Wine quality : good vs bad (team)",
+    "url": "https://www.kaggle.com/competitions/wine-quality-good-vs-bad-team",
+    "description": "Classification problem aiming to distinguish between good and\nbad wines.",
+    "organizationName": null,
+    "organizationRef": null,
+    "category": "Community",
+    "reward": "Kudos",
+    "tags": [
+      {
+        "ref": "balanced accuracy score",
+        "name": "balanced accuracy score",
+        "description": "Compute the balanced accuracy. See https://scikit-learn.org/stable/modules/generated/sklearn.metrics.balanced_accuracy_score.html",
+        "fullPath": "",
+        "competitionCount": 0,
+        "datasetCount": 0,
+        "scriptCount": 0,
+        "totalCount": 0
+      }
+    ],
+    "deadline": "2023-11-30T00:59:00.000Z",
+    "kernelCount": 0,
+    "teamCount": 23,
+    "userHasEntered": false,
+    "userRank": null,
+    "mergerDeadline": "2023-11-30T00:59:00.000Z",
+    "newEntrantDeadline": null,
+    "enabledDate": "2023-10-20T12:26:00.493Z",
+    "maxDailySubmissions": 35,
+    "maxTeamSize": 3,
+    "evaluationMetric": "Balanced Accuracy Score",
+    "awardsPoints": false,
+    "isKernelsSubmissionsOnly": false,
+    "submissionsDisabled": false,
+    "thumbnailImageUrl": null,
+    "hostName": "",
+    "dateCreated": "2023-10-20T12:22:31.587Z"
+  },
+  "current_pages_retrieved": true,
+  "historical_documentation_complete": false
+}

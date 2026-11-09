@@ -1,0 +1,531 @@
+{
+  "schema_version": "2.0",
+  "competition_id": "acm-icaif-25-ai-agentic-retrieval-grand-challenge",
+  "decision_group": {
+    "evaluation_decision": "Which metric or metric aggregate determines leaderboard ranking, as distinct from metrics reported separately.",
+    "candidate_uids": [
+      "acm-icaif-25-ai-agentic-retrieval-grand-challenge::607948::q1",
+      "acm-icaif-25-ai-agentic-retrieval-grand-challenge::613060::q2"
+    ],
+    "historical_period": {
+      "start": null,
+      "end": null,
+      "description": "Questions dated September 17, October 10, and October 24, 2025. The applicable metric-rule period and any intervening change are not established."
+    },
+    "additional_thread_ids": [
+      "609026",
+      "612625",
+      "613462"
+    ],
+    "document_source_ids": [
+      "acm-icaif-25-ai-agentic-retrieval-grand-challenge:page:0:data-description",
+      "acm-icaif-25-ai-agentic-retrieval-grand-challenge:page:2:Evaluation",
+      "acm-icaif-25-ai-agentic-retrieval-grand-challenge:page:3:rules",
+      "acm-icaif-25-ai-agentic-retrieval-grand-challenge:page:5:foundational-rules"
+    ],
+    "uncertainty_notes": [
+      "Merged because both candidates ask which score governs ranking; the later candidate adds a three-metric aggregate rather than a separate averaging-across-runs question.",
+      "The October 24 candidate distinguishes public and private evaluation. Split by leaderboard or historical regime if recovered evidence establishes different scoring rules.",
+      "The NDCG@5 reply's authority and date are not supplied."
+    ],
+    "missing_evidence": [
+      "Contemporaneous versions of the metric descriptions at each question date.",
+      "Implemented public and private leaderboard scoring definitions.",
+      "Any dated metric-rule update and the author role of the NDCG@5 reply."
+    ],
+    "group_id": "decision-9ba0b405cac5726df15e"
+  },
+  "candidate_questions": [
+    {
+      "candidate_id": "q1",
+      "evaluation_decision": "Which ranking metric evaluates submissions and determines the leaderboard score, particularly MAP@5 versus NDCG@5.",
+      "type_tags": [
+        "metric"
+      ],
+      "human_question": [
+        {
+          "source_id": "acm-icaif-25-ai-agentic-retrieval-grand-challenge:thread:607948:opening",
+          "quote": "<p>What evaluation metrics do you use to measure the performance of the ranking algorithm?</p>"
+        },
+        {
+          "source_id": "acm-icaif-25-ai-agentic-retrieval-grand-challenge:thread:607948:3300442",
+          "quote": "the data overview says leaderboard is on map@5<br>\nbut the discussion here mentions ndcg@5</p>\n<p>any guide on what we should aim at?</p>"
+        }
+      ],
+      "why_in_scope": "The questions ask which metric scores submitted rankings, with the follow-up explicitly identifying conflicting descriptions of the leaderboard metric.",
+      "alternatives_explicitly_mentioned": [
+        "MAP@5",
+        "NDCG@5"
+      ],
+      "reply_evidence": [
+        {
+          "source_id": "acm-icaif-25-ai-agentic-retrieval-grand-challenge:thread:607948:3291081",
+          "quote": "<p>We use NDCG@5.</p>"
+        }
+      ],
+      "task_evidence": [
+        {
+          "source_id": "acm-icaif-25-ai-agentic-retrieval-grand-challenge:page:2:Evaluation",
+          "quote": "Both tasks will be evaluated using standard ranking metrics, averaged across runs: **MRR@5** (Mean Reciprocal Rank), **MAP@5** (Mean Average Precision), and **nDCG@5** (Normalized Discounted Cumulative Gain). The leaderboard will display your **MAP@5** score."
+        }
+      ],
+      "context_flags": [
+        "answered",
+        "possibly_already_documented",
+        "unclear_history"
+      ],
+      "stage2_question": "What metric actually governed leaderboard scoring at each discussion date, was the NDCG@5 reply authoritative, and did contemporaneous documentation distinguish reported metrics from the ranking metric? The supplied reply answers the opening question but does not resolve the later MAP@5-versus-NDCG@5 conflict.",
+      "candidate_uid": "acm-icaif-25-ai-agentic-retrieval-grand-challenge::607948::q1",
+      "competition_id": "acm-icaif-25-ai-agentic-retrieval-grand-challenge",
+      "thread_id": "607948",
+      "question_dates": [
+        {
+          "source_id": "acm-icaif-25-ai-agentic-retrieval-grand-challenge:thread:607948:opening",
+          "created_at": "2025-09-17T05:44:11.715Z"
+        },
+        {
+          "source_id": "acm-icaif-25-ai-agentic-retrieval-grand-challenge:thread:607948:3300442",
+          "created_at": "2025-10-10T12:55:07.393Z"
+        }
+      ]
+    },
+    {
+      "candidate_id": "q2",
+      "evaluation_decision": "Whether ranking uses MAP@5 alone or an average of MRR@5, MAP@5, and nDCG@5.",
+      "type_tags": [
+        "metric",
+        "aggregation"
+      ],
+      "human_question": [
+        {
+          "source_id": "acm-icaif-25-ai-agentic-retrieval-grand-challenge:thread:613060:opening",
+          "quote": "<p>Without reproduction check, public leaderboard does not reflect reality: not only it's based only on 30% of eval data (small sample), it's not the correct metric per the rules (only MAP@5 vs. average of 3 scores).</p>"
+        }
+      ],
+      "why_in_scope": "Within an explicit evaluation clarification request, the author challenges which metric aggregation governs leaderboard scoring.",
+      "alternatives_explicitly_mentioned": [
+        "MAP@5 alone.",
+        "Average of three scores."
+      ],
+      "reply_evidence": [],
+      "task_evidence": [
+        {
+          "source_id": "acm-icaif-25-ai-agentic-retrieval-grand-challenge:page:2:Evaluation",
+          "quote": "Both tasks will be evaluated using standard ranking metrics, averaged across runs: **MRR@5** (Mean Reciprocal Rank), **MAP@5** (Mean Average Precision), and **nDCG@5** (Normalized Discounted Cumulative Gain). The leaderboard will display your **MAP@5** score."
+        }
+      ],
+      "context_flags": [
+        "possibly_already_documented",
+        "possible_bug",
+        "unclear_history"
+      ],
+      "stage2_question": "Did contemporaneous documentation distinguish reporting all three metrics from averaging them for ranking, and what metric did the public and private evaluators actually implement?",
+      "candidate_uid": "acm-icaif-25-ai-agentic-retrieval-grand-challenge::613060::q2",
+      "competition_id": "acm-icaif-25-ai-agentic-retrieval-grand-challenge",
+      "thread_id": "613060",
+      "question_dates": [
+        {
+          "source_id": "acm-icaif-25-ai-agentic-retrieval-grand-challenge:thread:613060:opening",
+          "created_at": "2025-10-24T00:39:44.716Z"
+        }
+      ]
+    }
+  ],
+  "task_documents": [
+    {
+      "source_id": "acm-icaif-25-ai-agentic-retrieval-grand-challenge:page:0:data-description",
+      "page_name": "data-description",
+      "url": "https://www.kaggle.com/competitions/acm-icaif-25-ai-agentic-retrieval-grand-challenge/overview/data-description",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-16T23:55:22.260973+00:00",
+      "text": "## Overview  \n\nThis competition is designed to evaluate *agentic (multi-step) retrieval* capabilities in financial AI. The central goal is to identify grounded evidence from large-scale SEC filings in order to answer complex institutional finance questions. To this end, participants are tasked to ***optimize a system prompt that maximize the ranking performance***. Unlike traditional retrieval tasks, this challenge is framed as a two-stage process.\n\nIn the first stage, **Document-Level Ranking**, participants must determine which type of SEC filing—such as 10-K, 10-Q, 8-K, DEF 14A, or an Earnings Transcript—is most likely to contain the relevant information for a given query. In the second stage, **Chunk-Level Ranking**, the task shifts to locating the most relevant passages within the selected document, with participants required to rank the Top-5 chunks that best support the answer.  \n\nThe dataset is drawn from expert-curated examples based on real SEC filings from the period 2023–2024. This ensures that questions and contexts are realistic and grounded in actual financial disclosure practices.  \n\nAll results must be submitted as a single consolidated **CSV file** that combines outputs from both retrieval tasks. Detailed specifications for the submission format are provided in a separate section.  \n\nTo ensure reproducibility, every submission must include a working notebook that can be executed in the **Databricks Free Edition** environment. The notebook link should be posted in the competition’s discussion tab as the standardized evaluation interface. For participants interested in enhanced functionality, optional integration with the **Upstage Solar LLM API** is also supported.  \n\n***Notice: The dataset for competition will be accessable at the start of the competition.***\n\n## Files\n\n*   **document_ranking_kaggle_dev.jsonl** - the development set of document ranking task.\n*   **chunk_ranking_kaggle_dev.jsonl** - the development set of chunk ranking task.\n\n*   **document_ranking_kaggle_eval.jsonl** - the development set of document ranking task. (containing 200 samples)\n*   **chunk_ranking_kaggle_eval.jsonl** - the development set of chunk ranking task. (containing 200 samples)\n\n## Columns - Document Ranking Task\n\nThe following columns are provided for the **document-level ranking** dataset. This task requires ranking entire SEC filing types by their relative likelihood of containing the answer to a given financial question.\n\n- `_id`: An unique identifier for each sample.\n\n- `messages`: A JSON-style field containing the complete **user prompt**. This includes the instruction, the financial question, and the list of candidate document types to be ranked. The prompt specifies that the output must be a list of indices (e.g., `[4, 2, 1, 0, 3]`), covering all document types in ranked order.  \n\n- `qrel`: A dictionary mapping document indices (`0` … `N-1`) to integer scores between 0 and 4, matches roughly with the **relative importance of each document type**.  \n  - `4` = most relevant document type  \n  - `3` = next most relevant  \n  - `2` = moderately relevant  \n  - `1` = weakly relevant  \n  - `0` = least relevant document type  \n  - In other words, every candidate document type receives a unique score from 0–4, reflecting its position in the ranking.  \n  - **Important**: *qrel values are provided only in the development/training set. For the official test set, `qrel` is hidden and participants must predict the ranking themselves.*  \n\nThese fields define the input (prompt + candidate document types), the relative ground-truth ranking used in development, and the contextual metadata needed to interpret each example.\n\n## Columns - Chunk Ranking Task\n\nThe following columns are provided for the **chunk-level ranking** dataset. This task requires ranking paragraph-level chunks within a single SEC filing to identify which passages contain the supporting evidence needed to answer the question.\n\n- `messages`: A JSON-style field containing the full user prompt. This includes a simple instruction, the financial question, and the context of the document or chunks to be ranked.  \n- `qrel`: A dictionary mapping chunk indices (`0` … `N-1`) to graded relevance labels, following a TREC-style convention.  \n  - `0` = non-relevant (negative chunk)  \n  - `1` = relevant (positive chunk)  \n  - `2` = highly relevant (strong positive chunk)  \n  These labels provide a finer-grained supervision signal compared to binary annotation.  \n  - **Note**: `qrel` is only included in the development/training set for evaluation and model tuning. In the official test set, `qrel` values are hidden and participants must predict the relevance scores themselves.  \n\nThese fields collectively define the input (prompt + candidate chunks), the ground-truth labels used for evaluation in development, and the contextual metadata describing the example."
+    },
+    {
+      "source_id": "acm-icaif-25-ai-agentic-retrieval-grand-challenge:page:1:Description",
+      "page_name": "Description",
+      "url": "https://www.kaggle.com/competitions/acm-icaif-25-ai-agentic-retrieval-grand-challenge/overview/Description",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-16T23:55:22.260973+00:00",
+      "text": "In the **AI Agentic Retrieval Grand Challenge**, participants are tasked with developing systems capable of retrieving the most relevant evidence from raw SEC filings to answer institutional finance questions. The task is structured as a two-stage agentic retrieval problem: **Document-Level Ranking** and **Chunk-Level Ranking**. This two-step design prioritizes accuracy and qualities essential for deploying AI systems in investment research. Participants’ systems will be evaluated on their capacity to reason across both document-type ranking and chunk-level retrieval tasks. \n\n*All submissions must include a **reproducible notebook implemented within Databricks Free Edition workspaces**, with the notebook link uploaded in the discussion tab as the standardized evaluation interface. Optional integration with the Upstage API (Solar LLM) is allowed.*\n\n## Task Overview\n<img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-user-content/o/inbox%2F7863652%2F6e3455da37771a24b6003d5eed85d076%2FPipeline-4(2)%209.13.16PM.png?generation=1756021014437025&alt=media\" width=\"400\"/>\n\nFor each **Document-Level Ranking** and **Chunk-Level Ranking** task, you are required to **optimize a system prompt** to rank as follows:\n1.\t**Document-Level Ranking** – Given a financial question, systems must rank candidate document types (10-K, 10-Q, 8-K, DEF-14A, earnings transcripts) by their likelihood of containing the adequate information for answering the question.\n2.\t**Chunk-Level Ranking** – Given a single document, systems must identify and rank the most relevant passages within the provided document, returning a ranked list of candidate chunks that contain the information needed for answering the question.\n"
+    },
+    {
+      "source_id": "acm-icaif-25-ai-agentic-retrieval-grand-challenge:page:2:Evaluation",
+      "page_name": "Evaluation",
+      "url": "https://www.kaggle.com/competitions/acm-icaif-25-ai-agentic-retrieval-grand-challenge/overview/Evaluation",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-16T23:55:22.260973+00:00",
+      "text": "## Task Evaluation![task_evaluation](https://www.googleapis.com/download/storage/v1/b/kaggle-user-content/o/inbox%2F7863652%2F6e5405c50f64d9f28f6be300dae18f23%2FTasks-4(2)%209.13.22PM.png?generation=1756021154576940&alt=media)\n\nThe challenge consists of two sequential retrieval tasks. In the document-type ranking task, participants must rank all candidate document types based on their relevance to the input question. In the chunk-level ranking task, given the selected document, participants must rank the top 5 most relevant paragraph-level passages that contain the information necessary for answering the question.\n\nBoth tasks will be evaluated using standard ranking metrics, averaged across runs: **MRR@5** (Mean Reciprocal Rank), **MAP@5** (Mean Average Precision), and **nDCG@5** (Normalized Discounted Cumulative Gain). The leaderboard will display your **MAP@5** score.\n\n\n## Submission File\n\n\nFor every **sample_id** in the test set, you are required to predict the probability of the **TARGET document or passage index** in the example. The submission file should contain two columns: **sample_id** and **target_index**.\n\nEach **sample_id** should be associated with the top 5 **target_index** predictions, ordered by probability, with the most probable context listed first.\n\nThe submission file must include a header and follow this format:\n\n```\nsample_id, target_index\n```\n\nYou are required to **submit a single `CSV` file** that consolidates the results from all datasets.\n\n```\nsample_id,target_index\nchunk_q613509,92\nchunk_q613509,91\nchunk_q613509,9\nchunk_q613509,94\nchunk_q613509,104\n    etc..\n```"
+    },
+    {
+      "source_id": "acm-icaif-25-ai-agentic-retrieval-grand-challenge:page:3:rules",
+      "page_name": "rules",
+      "url": "https://www.kaggle.com/competitions/acm-icaif-25-ai-agentic-retrieval-grand-challenge/overview/rules",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-16T23:55:22.260973+00:00",
+      "text": "To ensure fair competition management and prevent fraudulent activities, we have established the following rules for our competition.\n## One account per participant\n- Participants may join the competition individually or as part of a team, but each participant must be affiliated with only one team. The maximum team size is 5.\n## Merging Team\n- Merging teams is allowed freely until the final submission, as long as the combined team's total submission count does not exceed the maximum allowed on the day of the merge.\n## Submission Limits\n- Each team may submit up to 5 times per day. Any submissions to the Public Leaderboard after the 5th submission will not be reflected on the leaderboard. Only the results of the last submission will be considered in the final evaluation. The submission for the private leaderboard is limited to 5 times during the entire competition.\n## Code & Report Submission\n- To have a participant's results included in the final results, Each team must submit **a reproducible notebook implemented within Databricks Free Edition workspaces**, with the notebook link uploaded in the **discussion tab** as the standardized evaluation interface."
+    },
+    {
+      "source_id": "acm-icaif-25-ai-agentic-retrieval-grand-challenge:page:4:abstract",
+      "page_name": "abstract",
+      "url": "https://www.kaggle.com/competitions/acm-icaif-25-ai-agentic-retrieval-grand-challenge/overview/abstract",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-16T23:55:22.260973+00:00",
+      "text": "# Agentic Retrieval for Financial Documents (AI Grand Challenge on FinAgentBench)\n\n> We provide all participants with a baseline guide [HERE](https://www.kaggle.com/code/jihoonkwon/baseline-for-agentic-retrieval-grand-challenge).\n> As we show in the demo, even simple changes like swapping in different LLMs or adjusting prompting could lead to clear improvements. You do not need deep LLM expertise to participate.\n\nThe **AI Agentic Retrieval Grand Challenge at ICAIF ’25** is motivated by the need for financial AI systems that can move beyond what traditional methods can achieve in accuracy to deliver interpretable, evidence-grounded answers from complex SEC filings. Participants are tasked with **building retrieval systems** by ***optimizing a system prompt*** that can support complex institutional finance questions with character-level evidence attribution. This competition is built on **FinAgentBench**, a benchmark purpose-built to evaluate **multi-step, agentic retrieval**.\nEach query requires reasoning across **two stages**: first, *selecting the most relevant document type* (Document-Level Ranking), and second, *identifying the most relevant passages within single document* (Chunk-Level Ranking). The dataset contains about 26K examples curated by expert financial analysts from real SEC filings (2023–2024). Participants must return ranked results for both **document-level and chunk-level ranking tasks**.\n\n## Participants who impress with their solutions (and explain how they achieved them) will be invited as a presenter sharing their work at ICAIF ’25. \nFurther details will be announced once sponsorship is confirmed.\n"
+    },
+    {
+      "source_id": "acm-icaif-25-ai-agentic-retrieval-grand-challenge:page:5:foundational-rules",
+      "page_name": "foundational-rules",
+      "url": "https://www.kaggle.com/competitions/acm-icaif-25-ai-agentic-retrieval-grand-challenge/overview/foundational-rules",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-16T23:55:22.260973+00:00",
+      "text": "The following Kaggle Competition Foundational Rules (“ Foundational Rules ”) apply to every competition regardless of whether the Sponsor creates competition-specific rules. Any competition-specific rules provided by the Sponsor are in addition to these rules, and in the case of any conflict or inconsistency, these Foundational Rules control and nullify contrary competition-specific rules.\n###GENERAL COMPETITION RULES - BINDING AGREEMENT\n####1. ELIGIBILITY\na. To be eligible to enter the Competition, you must be:</h5>\n1. a registered account holder at Kaggle.com; </h6>\n2. the older of 18 years old or the age of majority in your jurisdiction of residence (unless otherwise agreed to by Competition Sponsor and appropriate parental/guardian consents have been obtained by Competition Sponsor); </h6>\n3. not a resident of Crimea, so-called Donetsk People's Republic (DNR) or Luhansk People's Republic (LNR), Cuba, Iran, Syria, or North Korea; and</h6>\n4. not a person or representative of an entity under U.S. export controls or sanctions (see: [https://www.treasury.gov/resourcecenter/sanctions/Programs/Pages/Programs.aspx][1]).</h6>\n\nb. Competitions are open to residents of the United States and worldwide, except that if you are a resident of Crimea, so-called Donetsk People's Republic (DNR) or Luhansk People's Republic (LNR), Cuba, Iran, Syria, North Korea, or are subject to U.S. export controls or sanctions, you may not enter the Competition. Other local rules and regulations may apply to you, so please check your local laws to ensure that you are eligible to participate in skills-based competitions. The Competition Host reserves the right to forego or award alternative Prizes where needed to comply with local laws. If a winner is located in a country where prizes cannot be awarded, then they are not eligible to receive a prize.</h5>\n\nc. If you are entering as a representative of a company, educational institution or other legal entity, or on behalf of your employer, these rules are binding on you, individually, and the entity you represent or where you are an employee. If you are acting within the scope of your employment, or as an agent of another party, you warrant that such party or your employer has full knowledge of your actions and has consented thereto, including your potential receipt of a Prize. You further warrant that your actions do not violate your employer's or entity's policies and procedures.</h5>   \n\nd. The Competition Sponsor reserves the right to verify eligibility and to adjudicate on any dispute at any time. If you provide any false information relating to the Competition concerning your identity, residency, mailing address, telephone number, email address, ownership of right, or information required for entering the Competition, you may be immediately disqualified from the Competition.</h5>\n\n####2. SPONSOR AND HOSTING PLATFORM\n\na. The Competition is sponsored by Competition Sponsor named above. The Competition is hosted on behalf of Competition Sponsor by Kaggle Inc. (\"Kaggle\"). Kaggle is an independent contractor of Competition Sponsor, and is not a party to this or any agreement between you and Competition Sponsor. You understand that Kaggle has no responsibility with respect to selecting the potential Competition winner(s) or awarding any Prizes. Kaggle will perform certain administrative functions relating to hosting the Competition, and you agree to abide by the provisions relating to Kaggle under these Rules. As a Kaggle.com account holder and user of the Kaggle competition platform, remember you have accepted and are subject to the Kaggle Terms of Service at [www.kaggle.com/terms][2] in addition to these Rules.</h5>\n\n####3. COMPETITION PERIOD\na. For the purposes of Prizes, the Competition will run from the Start Date and time to the Final Submission Deadline (such duration the “Competition Period”). The Competition Timeline is subject to change, and Competition Sponsor may introduce additional hurdle deadlines during the Competition Period. Any updated or additional deadlines will be publicized on the Competition Website. It is your responsibility to check the Competition Website regularly to stay informed of any deadline changes. YOU ARE RESPONSIBLE FOR DETERMINING THE CORRESPONDING TIME ZONE IN YOUR LOCATION.</h5>\n\n####4. COMPETITION ENTRY\na. NO PURCHASE NECESSARY TO ENTER OR WIN. To enter the Competition, you must register on the Competition Website prior to the Entry Deadline, and follow the instructions for developing and entering your Submission through the Competition Website. Your Submissions must be made in the manner and format, and in compliance with all other requirements, stated on the Competition Website (the \"Requirements\"). Submissions must be received before any Submission deadlines stated on the Competition Website. Submissions not received by the stated deadlines will not be eligible to receive a Prize.</h5>\nb. Submissions may not use or incorporate information from hand labeling or human prediction of the validation dataset or test data records.</h5>\nc. If the Competition is a multi-stage competition with temporally separate training and/or test data, one or more valid Submissions may be required during each Competition stage in the manner described on the Competition Website in order for the Submissions to be Prize eligible.</h5>\nd. Submissions are void if they are in whole or part illegible, incomplete, damaged, altered, counterfeit, obtained through fraud, or late. Competition Sponsor reserves the right to disqualify any entrant who does not follow these Rules, including making a Submission that does not meet the Requirements. </h5>\n\n####5. INDIVIDUALS AND TEAMS\na. Individual Account. You may make Submissions only under one, unique Kaggle.com account. You will be disqualified if you make Submissions through more than one Kaggle account, or attempt to falsify an account to act as your proxy. You may submit up to the maximum number of Submissions per day as specified on the Competition Website. </h5>\nb. Teams. If permitted under the Competition Website guidelines, multiple individuals may collaborate as a Team; however, you may join or form only one Team. Each Team member must be a single individual with a separate Kaggle account. You must register individually for the Competition before joining a Team. You must confirm your Team membership to make it official by responding to the Team notification message sent to your Kaggle account. Team membership may not exceed the Maximum Team Size stated on the Competition Website.</h5>\nc. Team Merger. Teams may request to merge via the Competition Website. Team mergers may be allowed provided that: (i) the combined Team does not exceed the Maximum Team Size; (ii) the number of Submissions made by the merging Teams does not exceed the number of Submissions permissible for one Team at the date of the merger request; (iii) the merger is completed before the earlier of: any merger deadline or the Competition deadline; and (iv) the proposed combined Team otherwise meets all the requirements of these Rules. </h5>\nd. Private Sharing. No private sharing outside of Teams. Privately sharing code or data outside of Teams is not permitted. It's okay to share code if made available to all Participants on the forums.</h5>\n\n####6. SUBMISSION CODE REQUIREMENTS\na. Private Code Sharing. Unless otherwise specifically permitted under the Competition Website or Competition Specific Rules above, during the Competition Period, you are not allowed to privately share source or executable code developed in connection with or based upon the Competition Data or other source or executable code relevant to the Competition (“Competition Code”). This prohibition includes sharing Competition Code between separate Teams, unless a Team merger occurs. Any such sharing of Competition Code is a breach of these Competition Rules and may result in disqualification.</h5>\nb. Public Code Sharing. You are permitted to publicly share Competition Code, provided that such public sharing does not violate the intellectual property rights of any third party. If you do choose to share Competition Code or other such code, you are required to share it on Kaggle.com on the discussion forum or notebooks associated specifically with the Competition for the benefit of all competitors. By so sharing, you are deemed to have licensed the shared code under an Open Source Initiative-approved license (see [www.opensource.org][3]) that in no event limits commercial use of such Competition Code or model containing or depending on such Competition Code.</h5>\nc. Use of Open Source. Unless otherwise stated in the Specific Competition Rules above, if open source code is used in the model to generate the Submission, then you must only use open source code licensed under an Open Source Initiative-approved license (see [www.opensource.org][4]) that in no event limits commercial use of such code or model containing or depending on such code.</h5>\n\n####7. DETERMINING WINNERS\na. Each Submission will be scored and ranked by the evaluation metric stated on the Competition Website. During the Competition Period, the current ranking will be visible on the Competition Website's Public Leaderboard. The potential winner(s) are determined solely by the leaderboard ranking on the Private Leaderboard, subject to compliance with these Rules. The Public Leaderboard will be based on the public test set and the Private Leaderboard will be based on the private test set.</h5>\nb. In the event of a tie, the Submission that was entered first to the Competition will be the winner. In the event a potential winner is disqualified for any reason, the Submission that received the next highest score rank will be chosen as the potential winner.</h5>\n\n####8. NOTIFICATION OF WINNERS & DISQUALIFICATION\na. The potential winner(s) will be notified by email.</h5> \nb. If a potential winner (i) does not respond to the notification attempt within one (1) week from the first notification attempt or (ii) notifies Kaggle within one week after the Final Submission Deadline that the potential winner does not want to be nominated as a winner or does not want to receive a Prize, then, in each case (i) and (ii) such potential winner will not receive any Prize, and an alternate potential winner will be selected from among all eligible entries received based on the Competition’s judging criteria.</h5>\nc. In case (i) and (ii) above Kaggle may disqualify the Participant.  However, in case (ii) above, if requested by Kaggle, such potential winner may provide code and documentation to verify the Participant’s compliance with these Rules. If the potential winner provides code and documentation to the satisfaction of Kaggle, the Participant will not be disqualified pursuant to this paragraph.</h5>\nd. Competition Sponsor reserves the right to disqualify any Participant from the Competition if the Competition Sponsor reasonably believes that the Participant has attempted to undermine the legitimate operation of the Competition by cheating, deception, or other unfair playing practices or abuses, threatens or harasses any other Participants, Competition Sponsor or Kaggle.</h5>\ne. A disqualified Participant may be removed from the Competition leaderboard, at Kaggle's sole discretion. If a Participant is removed from the Competition Leaderboard, additional winning features associated with the Kaggle competition platform, for example Kaggle points or medals, may also not be awarded.</h5>\nf. The final leaderboard list will be publicly displayed at Kaggle.com. Determinations of Competition Sponsor are final and binding.</h5>\n\n####9. PRIZES\na. Prize(s) are as described on the Competition Website and are only available for winning during the time period described on the Competition Website. The odds of winning any Prize depends on the number of eligible Submissions received during the Competition Period and the skill of the Participants. </h5>\nb. All Prizes are subject to Competition Sponsor's review and verification of the Participant’s eligibility and compliance with these Rules, and the compliance of the winning Submissions with the Submissions Requirements. In the event that the Submission demonstrates non-compliance with these Competition Rules, Competition Sponsor may at its discretion take either of the following actions: (i) disqualify the Submission(s); or (ii) require the potential winner to remediate within one week after notice all issues identified in the Submission(s) (including, without limitation, the resolution of license conflicts, the fulfillment of all obligations required by software licenses, and the removal of any software that violates the software restrictions).</h5>\nc. A potential winner may decline to be nominated as a Competition winner in accordance with Section 3.8.</h5>\nd. Potential winners must return all required Prize acceptance documents within two (2) weeks following notification of such required documents, or such potential winner will be deemed to have forfeited the prize and another potential winner will be selected. Prize(s) will be awarded within approximately thirty (30) days after receipt by Competition Sponsor or Kaggle of the required Prize acceptance documents. Transfer or assignment of a Prize is not allowed. </h5>\ne. You are not eligible to receive any Prize if you do not meet the Eligibility requirements in Section 2.7 and Section 3.1 above.</h5>\nf. If a Team wins a monetary Prize, the Prize money will be allocated in even shares between the eligible Team members, unless the Team unanimously opts for a different Prize split and notifies Kaggle before Prizes are issued.</h5>\n\n####10. TAXES\na. ALL TAXES IMPOSED ON PRIZES ARE THE SOLE RESPONSIBILITY OF THE WINNERS. Payments to potential winners are subject to the express requirement that they submit all documentation requested by Competition Sponsor or Kaggle for compliance with applicable state, federal, local and foreign (including provincial) tax reporting and withholding requirements. Prizes will be net of any taxes that Competition Sponsor is required by law to withhold. If a potential winner fails to provide any required documentation or comply with applicable laws, the Prize may be forfeited and Competition Sponsor may select an alternative potential winner. Any winners who are U.S. residents will receive an IRS Form-1099 in the amount of their Prize.</h5>\n\n####11. GENERAL CONDITIONS\na. All federal, state, provincial and local laws and regulations apply.</h5>\n\n####12. PUBLICITY\na. You agree that Competition Sponsor, Kaggle and its affiliates may use your name and likeness for advertising and promotional purposes without additional compensation, unless prohibited by law.</h5>\n\n####13. PRIVACY\na. You acknowledge and agree that Competition Sponsor and Kaggle may collect, store, share and otherwise use personally identifiable information provided by you during the Kaggle account registration process and the Competition, including but not limited to, name, mailing address, phone number, and email address (“Personal Information”). Kaggle acts as an independent controller with regard to its collection, storage, sharing, and other use of this Personal Information, and will use this Personal Information in accordance with its Privacy Policy <[www.kaggle.com/privacy][6]>, including for administering the Competition. As a Kaggle.com account holder, you have the right to request access to, review, rectification, portability or deletion of any personal data held by Kaggle about you by logging into your account and/or contacting Kaggle Support at <[www.kaggle.com/contact][7]>.</h5>\nb. As part of Competition Sponsor performing this contract between you and the Competition Sponsor, Kaggle will transfer your Personal Information to Competition Sponsor, which acts as an independent controller with regard to this Personal Information. As a controller of such Personal Information, Competition Sponsor agrees to comply with all U.S. and foreign data protection obligations with regard to your Personal Information. Kaggle will transfer your Personal Information to Competition Sponsor in the country specified in the Competition Sponsor Address listed above, which may be a country outside the country of your residence. Such country may not have privacy laws and regulations similar to those of the country of your residence.</h5>\n\n####14. WARRANTY, INDEMNITY AND RELEASE \na. You warrant that your Submission is your own original work and, as such, you are the sole and exclusive owner and rights holder of the Submission, and you have the right to make the Submission and grant all required licenses.  You agree not to make any Submission that: (i) infringes any third party proprietary rights, intellectual property rights, industrial property rights, personal or moral rights or any other rights, including without limitation, copyright, trademark, patent, trade secret, privacy, publicity or confidentiality obligations, or defames any person; or (ii) otherwise violates any applicable U.S. or foreign state or federal law.</h5>\nb. To the maximum extent permitted by law, you indemnify and agree to keep indemnified Competition Entities at all times from and against any liability, claims, demands, losses, damages, costs and expenses resulting from any of your acts, defaults or omissions and/or a breach of any warranty set forth herein. To the maximum extent permitted by law, you agree to defend, indemnify and hold harmless the Competition Entities from and against any and all claims, actions, suits or proceedings, as well as any and all losses, liabilities, damages, costs and expenses (including reasonable attorneys fees) arising out of or accruing from: (a) your Submission or other material uploaded or otherwise provided by you that infringes any third party proprietary rights, intellectual property rights, industrial property rights, personal or moral rights or any other rights, including without limitation, copyright, trademark, patent, trade secret, privacy, publicity or confidentiality obligations, or defames any person; (b) any misrepresentation made by you in connection with the Competition; (c) any non-compliance by you with these Rules or any applicable U.S. or foreign state or federal law; (d) claims brought by persons or entities other than the parties to these Rules arising from or related to your involvement with the Competition; and (e) your acceptance, possession, misuse or use of any Prize, or your participation in the Competition and any Competition-related activity.</h5>\nc. You hereby release Competition Entities from any liability associated with: (a) any malfunction or other problem with the Competition Website; (b) any error in the collection, processing, or retention of any Submission; or (c) any typographical or other error in the printing, offering or announcement of any Prize or winners.</h5>\n\n####15. INTERNET\na. Competition Entities are not responsible for any malfunction of the Competition Website or any late, lost, damaged, misdirected, incomplete, illegible, undeliverable, or destroyed Submissions or entry materials due to system errors, failed, incomplete or garbled computer or other telecommunication transmission malfunctions, hardware or software failures of any kind, lost or unavailable network connections, typographical or system/human errors and failures, technical malfunction(s) of any telephone network or lines, cable connections, satellite transmissions, servers or providers, or computer equipment, traffic congestion on the Internet or at the Competition Website, or any combination thereof, which may limit a Participant’s ability to participate.</h5>\n\n####16. RIGHT TO CANCEL, MODIFY OR DISQUALIFY\na. If for any reason the Competition is not capable of running as planned, including infection by computer virus, bugs, tampering, unauthorized intervention, fraud, technical failures, or any other causes which corrupt or affect the administration, security, fairness, integrity, or proper conduct of the Competition, Competition Sponsor reserves the right to cancel, terminate, modify or suspend the Competition. Competition Sponsor further reserves the right to disqualify any Participant who tampers with the submission process or any other part of the Competition or Competition Website.  Any attempt by a Participant to deliberately damage any website, including the Competition Website, or undermine the legitimate operation of the Competition is a violation of criminal and civil laws. Should such an attempt be made, Competition Sponsor and Kaggle each reserves the right to seek damages from any such Participant to the fullest extent of the applicable law.</h5>\n\n####17. NOT AN OFFER OR CONTRACT OF EMPLOYMENT\na. Under no circumstances will the entry of a Submission, the awarding of a Prize, or anything in these Rules be construed as an offer or contract of employment with Competition Sponsor or any of the Competition Entities. You acknowledge that you have submitted your Submission voluntarily and not in confidence or in trust. You acknowledge that no confidential, fiduciary, agency, employment or other similar relationship is created between you and Competition Sponsor or any of the Competition Entities by your acceptance of these Rules or your entry of your Submission.</h5>\n\n####18. DEFINITIONS\na. \"Competition Data\" are the data or datasets available from the Competition Website for the purpose of use in the Competition, including any prototype or executable code provided on the Competition Website. The Competition Data will contain private and public test sets. Which data belongs to which set will not be made available to Participants. </h5>\nb. An “Entry” is when a Participant has joined, signed up, or accepted the rules of a competition. Entry is required to make a Submission to a competition.</h5>\nc. A “Final Submission” is the Submission selected by the user, or automatically selected by Kaggle in the event not selected by the user, that is/are used for final placement on the competition leaderboard.</h5>\nd. A “Participant” or “Participant User” is an individual who participates in a competition by entering the competition and making a Submission.</h5>\ne. The “Private Leaderboard” is a ranked display of Participants’ Submission scores against the private test set. The Private Leaderboard determines the final standing in the competition.</h5>\nf. The “Public Leaderboard” is a ranked display of Participants’ Submission scores against a representative sample of the test data. This leaderboard is visible throughout the competition.</h5>\ng. A “Sponsor” is responsible for hosting the competition, which includes but is not limited to providing the data for the competition, determining winners, and enforcing competition rules.</h5>\nh. A “Submission” is anything provided by the Participant to the Sponsor to be evaluated for competition purposes and determine leaderboard position. A Submission may be made as a model, notebook, prediction file, or other format as determined by the Sponsor.</h5>\ni. A “Team” is one or more Participants participating together in a Kaggle competition, by officially merging together as a Team within the competition platform.</h5>\n\n  [1]: https://www.treasury.gov/resource-center/sanctions/Programs/Pages/Programs.aspx\n  [2]: http://www.kaggle.com/terms\n  [3]: http://www.opensource.org\n  [4]: http://www.opensource.org\n  [5]: https://www.kaggle.com/WinningModelDocumentationGuidelines\n  [6]: http://www.kaggle.com/privacy\n  [7]: http://www.kaggle.com/contact\n"
+    }
+  ],
+  "discussion": [
+    {
+      "thread_id": "607948",
+      "comment_id": "opening",
+      "source_id": "acm-icaif-25-ai-agentic-retrieval-grand-challenge:thread:607948:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/acm-icaif-25-ai-agentic-retrieval-grand-challenge/discussion/607948",
+      "created_at": "2025-09-17T05:44:11.715Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-16T23:59:42.483426+00:00",
+      "author_name": "Yiming Qian",
+      "author_role": "unknown",
+      "text": "what is the evaluation metrics\n\n<p>What evaluation metrics do you use to measure the performance of the ranking algorithm?</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "607948",
+      "comment_id": "3300442",
+      "source_id": "acm-icaif-25-ai-agentic-retrieval-grand-challenge:thread:607948:3300442",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/acm-icaif-25-ai-agentic-retrieval-grand-challenge/discussion/607948#comment-3300442",
+      "created_at": "2025-10-10T12:55:07.393Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-16T23:59:42.483426+00:00",
+      "author_name": "Joseph Thomas Thachil",
+      "author_role": "unknown",
+      "text": "<p>Hey <a href=\"https://www.kaggle.com/jihoonkwon\" target=\"_blank\">@jihoonkwon</a> <br>\nthe data overview says leaderboard is on map@5<br>\nbut the discussion here mentions ndcg@5</p>\n<p>any guide on what we should aim at?</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "607948",
+      "comment_id": "3291081",
+      "source_id": "acm-icaif-25-ai-agentic-retrieval-grand-challenge:thread:607948:3291081",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/acm-icaif-25-ai-agentic-retrieval-grand-challenge/discussion/607948#comment-3291081",
+      "created_at": "2025-09-19T01:01:28.057Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-16T23:59:42.483426+00:00",
+      "author_name": "JIHOONKWON",
+      "author_role": "unknown",
+      "text": "<p>We use NDCG@5.</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "609026",
+      "comment_id": "opening",
+      "source_id": "acm-icaif-25-ai-agentic-retrieval-grand-challenge:thread:609026:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/acm-icaif-25-ai-agentic-retrieval-grand-challenge/discussion/609026",
+      "created_at": "2025-09-23T08:24:53.111Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-16T23:57:50.064669+00:00",
+      "author_name": "David Lau",
+      "author_role": "unknown",
+      "text": "Clarification on the challenge\n\n<p>I'm new to Kaggle challenge but I'm very interested in the topic as I have been dealing with such questions for years (without AI).</p>\n<p>My question is, are we supposed to use your code and just change the \"system prompt\" in order to get the result, or we can use a different approach, e.g., introducing some other workflow?</p>\n<p>Thanks.</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "609026",
+      "comment_id": "3293562",
+      "source_id": "acm-icaif-25-ai-agentic-retrieval-grand-challenge:thread:609026:3293562",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/acm-icaif-25-ai-agentic-retrieval-grand-challenge/discussion/609026#comment-3293562",
+      "created_at": "2025-09-24T06:03:02.280Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-16T23:57:50.064669+00:00",
+      "author_name": "JIHOONKWON",
+      "author_role": "unknown",
+      "text": "<p>It is okay to use a different approach. What you need to do is provide justification for your approach. It is very important for getting a high score, but it is also essential to clearly show when and why your approach works well.</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "612625",
+      "comment_id": "opening",
+      "source_id": "acm-icaif-25-ai-agentic-retrieval-grand-challenge:thread:612625:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/acm-icaif-25-ai-agentic-retrieval-grand-challenge/discussion/612625",
+      "created_at": "2025-10-21T03:24:46.268Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-16T23:56:39.588625+00:00",
+      "author_name": "DanT",
+      "author_role": "unknown",
+      "text": "Deep Analysis on the Competition\n\n<p>Note: submission deadline in 1h, good luck to everyone. </p>\n<p>I'd like to share with you some insights after ~200h, and $200 of API spending: Databricks/OpenAI/Parasail closing in about 1B tokens spent 😅</p>\n<h1>ACM ICAIF 2025 Competition: Design &amp; Technical Challenges</h1>\n<p><strong>Document Purpose</strong>: Foundation for Kaggle submission justification<br>\n<strong>Date</strong>: 2025-10-21</p>\n<hr>\n<h2>1. Competition Structure</h2>\n<h3>Task Definitions</h3>\n<p><strong>Document Ranking</strong>:</p>\n<ul>\n<li>Input: Financial question + 5 fixed SEC filing types (DEF14A, 10-K, 10-Q, 8-K, Earnings)</li>\n<li>Output: Ranked list of all 5 document indices</li>\n<li>Ground truth: Graded relevance 0-4 (4=most relevant)</li>\n</ul>\n<p><strong>Chunk Ranking</strong>:</p>\n<ul>\n<li>Input: Financial question + 100-300 paragraph-level text chunks</li>\n<li>Output: Top-5 ranked list of most relevant chunk indices</li>\n<li>Ground truth: Graded relevance 0-2 (2=highly relevant), <em>different than required output</em></li>\n</ul>\n<h3>Evaluation Metrics</h3>\n<p>All tasks scored independently using three metrics at top-5 positions:</p>\n<ul>\n<li><strong>MRR@5</strong> (Mean Reciprocal Rank): Rewards first relevant result</li>\n<li><strong>MAP@5</strong> (Mean Average Precision): Measures ranking of all relevant items</li>\n<li><strong>nDCG@5</strong> (Normalized Discounted Cumulative Gain): Accounts for graded relevance with position discounting</li>\n</ul>\n<p>The Leaderboard only shows MAP@5, which is not the full picture (also focus on nDCG@5 mentioned in Discussion topic by organizers)</p>\n<hr>\n<h2>2. Data Characteristics</h2>\n<h3>Document Ranking</h3>\n<p><strong>Query Message Characteristics</strong>:</p>\n<ul>\n<li>Consistent 155 tokens per message (range: 144-173)</li>\n<li>79.1% queries use all 5 scores [0,1,2,3,4]</li>\n<li><strong>20.9% have ties</strong> (should not happen as in competition instructions, but present in data)</li>\n</ul>\n<p><strong>Score Distribution Non-Uniformity</strong>:</p>\n<table>\n<thead>\n<tr>\n<th>Score</th>\n<th>Frequency</th>\n<th>Percentage</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>0</td>\n<td>6,064</td>\n<td>24.3%</td>\n</tr>\n<tr>\n<td>1</td>\n<td>5,367</td>\n<td>21.5%</td>\n</tr>\n<tr>\n<td>2</td>\n<td>4,951</td>\n<td>19.9%</td>\n</tr>\n<tr>\n<td>3</td>\n<td>4,605</td>\n<td>18.5%</td>\n</tr>\n<tr>\n<td>4</td>\n<td>3,943</td>\n<td>15.8%</td>\n</tr>\n</tbody>\n</table>\n<h3>Chunk Ranking</h3>\n<p><strong>Scale &amp; Context Window</strong>:</p>\n<ul>\n<li>Mean: 190 chunks per query, 65K tokens</li>\n<li>Range: 5-661 chunks, 2.7K-224K tokens</li>\n<li><strong>Critical</strong>: 67.5% queries exceed 32K tokens (eval set)</li>\n<li>Individual chunks: Mean 335 tokens (range 1-71K), median 182 tokens</li>\n</ul>\n<p>On <em>data labelling</em>:</p>\n<ul>\n<li>About &lt;1% of labels are extremely short 1-3 tokens: in data collection, experts see the full document (e.g. 1 relevant chunk with one token \"43\", among ~200 scored as not relevant) vs. this data, we only see chunks.</li>\n<li>There are queries with &gt;10 relevant chunks (max: 142)</li>\n</ul>\n<p><strong>Distribution of Chunk Relevance dev-set</strong>:</p>\n<table>\n<thead>\n<tr>\n<th>Metric</th>\n<th>Value</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Relevant chunks (score &gt; 0)</td>\n<td>5.1% of all chunks</td>\n</tr>\n<tr>\n<td>Queries with only 1-2 relevant chunks</td>\n<td>30.67% (needle-in-haystack)</td>\n</tr>\n<tr>\n<td>Queries with &gt;10 highly relevant chunks</td>\n<td>4.25%</td>\n</tr>\n</tbody>\n</table>\n<hr>\n<p><strong>Distribution of ground truth dev-set</strong>:</p>\n<table>\n<thead>\n<tr>\n<th>Score</th>\n<th>Frequency</th>\n<th>Percentage</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>0 (irrelevant)</td>\n<td>3,029,827</td>\n<td>94.9%</td>\n</tr>\n<tr>\n<td>1 (relevant)</td>\n<td>118,778</td>\n<td>3.7%</td>\n</tr>\n<tr>\n<td>2 (highly relevant)</td>\n<td>44,847</td>\n<td>1.4%</td>\n</tr>\n</tbody>\n</table>\n<hr>\n<p><strong>Token Distribution</strong> (eval-set):</p>\n<table>\n<thead>\n<tr>\n<th>Context Window</th>\n<th>Queries</th>\n<th>Percentage</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>&gt;32K</td>\n<td>135</td>\n<td>67.5%</td>\n</tr>\n<tr>\n<td>&gt;60K</td>\n<td>106</td>\n<td>53.0%</td>\n</tr>\n<tr>\n<td>&gt;128K</td>\n<td>18</td>\n<td>9.0%</td>\n</tr>\n</tbody>\n</table>\n<hr>\n<h2>3. Technical Challenges</h2>\n<h3>Challenge 1: Needle-in-Haystack Problem</h3>\n<p><strong>Definition</strong>: Sparse signal detection - finding 1-2 relevant chunks among 100-300 candidates.</p>\n<p><strong>Quantitative Impact</strong>:</p>\n<ul>\n<li>30.67% of chunk queries have only 1-2 relevant chunks</li>\n<li>5.1% overall chunk relevance rate (94.9% noise)</li>\n<li>12.5% zero-score rate observed in early experiments (fail to find the needles in top-5 = 0x3 scores)</li>\n</ul>\n<p><strong>Concrete Example</strong> (Query q2e28fdef127e):</p>\n<pre><code>Question: \"What investor views emerged on KeyCorp's geographic expansion prospects?\"\nTotal chunks: \nRelevant:  chunk (position / ~ % relative context)\nContent: [] State- loan distribution\n         Washington , | Ohio , |  York  | Colorado ,\n</code></pre>\n<p><strong>Failure Mechanism</strong>:</p>\n<ul>\n<li>Lexical overlap: ZERO (question has \"expansion\", \"prospects\"; chunk has state names, numbers)</li>\n<li>Required inference: \"Loan distribution by state\" → \"Geographic footprint\" → \"Expansion capability\"</li>\n<li>Weak signal buried in noise → Dropped at filtering stage → Final score: 0.0</li>\n</ul>\n<p><strong>Impact</strong>: Even advanced LLMs struggle when relevant chunks lack direct keyword matches and require financial domain inference. Position does matter, needles in early/last relative positions have better chance - \"lost in the middle\".</p>\n<hr>\n<h3>Challenge 2: Context Window Constraints</h3>\n<p><strong>Problem</strong>: 67.5% of chunk queries exceed 32K tokens (refer to Context Rot recent findings), 10% exceed 120k tokens</p>\n<p><strong>Eval Set Statistics</strong>:</p>\n<table>\n<thead>\n<tr>\n<th>Percentile</th>\n<th>Message Tokens</th>\n<th>Chunks</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>P50</td>\n<td>63,756</td>\n<td>160</td>\n</tr>\n<tr>\n<td>P90</td>\n<td>120,451</td>\n<td>~300</td>\n</tr>\n<tr>\n<td>Max</td>\n<td>224,000</td>\n<td>661</td>\n</tr>\n</tbody>\n</table>\n<p><strong>Processing Constraint</strong>:</p>\n<ul>\n<li>Most production LLMs: 32K-128K context windows</li>\n<li>Even 200K-1M context models face \"lost in the middle\" phenomenon</li>\n<li>Requires splitting into multiple parts for processing</li>\n</ul>\n<p><strong>Trade-off</strong>: More splits enable good processing early BUT create compound drop problem (Challenge 3).</p>\n<hr>\n<h3>Challenge 3: Multi-Stage Compound Drop Problem</h3>\n<p><strong>Definition</strong>: Local filtering loses globally relevant chunks in multi-stage ranking.</p>\n<p><strong>Dataflow Example</strong> (5-part split):</p>\n<pre><code>Query:  chunks,  relevant\n\nPart :  chunks,  relevant → Rank  →  top → If relevant ranks th → DROPPED\nPart :  chunks,  relevant → Rank  →  top → If relevant ranks th → DROPPED\n...\nPart :  chunks,  relevant →  process\n\n:  part creates  opportunity\n        Dropped chunks NEVER reach  ranking stage\n</code></pre>\n<p><strong>Experimental Evidence</strong> (split size analysis, n=100):</p>\n<table>\n<thead>\n<tr>\n<th>Split Size</th>\n<th>Local Recall</th>\n<th>Zero-Score Rate</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>3K tokens/part (many splits)</td>\n<td>75.35%</td>\n<td>3.3%</td>\n</tr>\n<tr>\n<td>15K tokens/part (optimal)</td>\n<td>75.35%</td>\n<td>~15-18%</td>\n</tr>\n<tr>\n<td>30K tokens/part (fewer splits)</td>\n<td>64.16%</td>\n<td>28.6%</td>\n</tr>\n</tbody>\n</table>\n<p><strong>Critical Finding</strong>: Splitting enable 'divide and conquer' (insight from the organizers), but too many splits -&gt; global pool dilution (next).</p>\n<hr>\n<h3>Challenge 4: Global Dilution Problem</h3>\n<p><strong>Definition</strong>: Chunks surviving local filtering still face overwhelming competition in global pool.</p>\n<p><strong>Concrete Example</strong> (Query q4054d9fe6d42):</p>\n<pre><code>:  chunks,  relevant, using top-k= (because each split now has few chunks)\n split →  parts \n\n Stage:\n  :  relevant chunks\n  :  chunks\n  :  relevant chunks → Sent to global pool ✓\n\n Pool:\n   candidates:  parts ×  =  candidates\n   density: / = .% relevant\n  : / = .% irrelevant\n\n Re-Ranking (top- selection):\n  :  relevant chunks\n  :  relevant chunks\n\n Drop Rate:  →  = % of surviving chunks lost at global stage\n Score: .\n</code></pre>\n<p><strong>Mechanism</strong>: Surviving chunks compete in global pool. Stronger competition with 'distractors' (seemingly relevant, or weakly relevant).</p>\n<p><strong>Comparison</strong> (same query):</p>\n<pre><code> split →  parts\n\n Stage: ~ chunks survive ( dropped locally)\n Pool:  ×  =  candidates\n density: / = % relevant (vs .% for K)\n Selection: ~ relevant chunks\n Drop Rate:  →  = % (better than K's %)\n Score: .-. (x improvement)\n</code></pre>\n<p><strong>Insight</strong>: <em>Signal-to-noise ratio in later-stage pool</em> determines final performance. There in an inverted-u curve when it comes to splitting (assume fixed top-k, I also tried dynamic k but more issues there).</p>\n<hr>\n<h3>Challenge 5: Semantic Gap</h3>\n<p><strong>Definition</strong>: queries require <em>inference</em> fail more when context is fragmented across splits.</p>\n<p><strong>Example Dataflow</strong> (Query q2e28fdef127e):</p>\n<pre><code> \n\nPart  (chunks ): Contains chunk  (state-level loan table)\n  → ranks in isolation\n  → No  linking  to \n  → Chunk  . (weak relevance)\n  → Dropped from local top\n\nPart  (chunks ): Contains chunks about  (conceptual   → part, never sees chunk  data\n\nPart  (chunks ): Contains chunks about  (meeting transcript)\n  → part, never sees chunk  data\n never synthesizes connection         () Geographic loan data [Part ]\n        () Expansion strategy  [Part ]\n        () Investor view framing [Part ]\n        → Final . (complete failure)\n</code></pre>\n<p><strong>Impact</strong>: Context fragmentation breaks holistic understanding needed for semantic inference in financial domain. </p>\n<p><strong>Hypothesis</strong>:  if chunks are small and uniform (say 50-200 tokens)</p>\n<pre><code>Single-stage ranking (  chunks):\n  → LLM sees chunk  ( loan )\n  → Also sees expansion strategy discussion\n  → Also sees investor question framing\n  → Can infer: \n  → Makes final top-\n</code></pre>\n<p>But this is not the reality. Extreme variance found in chunks' token counts, leptokurtic (1-71K), flood context window.</p>\n<hr>\n<h3>Challenge 6: Context Rot &amp; \"Lost in the middle\"</h3>\n<p><strong>Definition</strong>:  LLMs struggle to find needles when: (1) prompt is longer, and (2) relevant chunk is not in first-last 20% of context window.</p>\n<p><strong>Why Extended Context Fails</strong>:</p>\n<pre><code>\n\n   \n   \n   \n   \n\n\n   \n   \n   \n   \n   \n</code></pre>\n<p><strong>Attention Allocation Comparison</strong>:</p>\n<table>\n<thead>\n<tr>\n<th>Strategy</th>\n<th>Chunks/Context</th>\n<th>Attention/Chunk</th>\n<th>Global Pool</th>\n<th>Global Attention</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>30-chunk parts</td>\n<td>30</td>\n<td>3.3%</td>\n<td>50 candidates</td>\n<td>2.0%</td>\n</tr>\n<tr>\n<td>95-chunk parts</td>\n<td>95</td>\n<td>1.1%</td>\n<td>475 candidates</td>\n<td>0.2%</td>\n</tr>\n<tr>\n<td>Extended (full)</td>\n<td>309</td>\n<td>0.3%</td>\n<td>N/A</td>\n<td>0.3%</td>\n</tr>\n</tbody>\n</table>\n<p><strong>Empirical Validation</strong>: Long-context models struggle, perform worse than splitting. Splitting is critical, should NOT fit everything in one query.</p>\n<hr>\n<h2>4. Architecture Trade-offs</h2>\n<h3>Trade-off 1: Split Size Paradox</h3>\n<p><strong>Intuition</strong>: Fewer splits → Fewer local competitions → Less compound drop risk.</p>\n<p><strong>Reality</strong>: Larger splits create saturated ranking tasks that degrade performance.</p>\n<p><strong>Experimental Evidence</strong> (2-split performance comparison):</p>\n<table>\n<thead>\n<tr>\n<th>Threshold</th>\n<th>Chunks/Part</th>\n<th>Tokens/Part</th>\n<th>2-Split Local Recall</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>15K</td>\n<td>~50-70</td>\n<td>15K</td>\n<td><strong>80.55%</strong> (BEST)</td>\n</tr>\n<tr>\n<td>30K</td>\n<td>~80-100</td>\n<td>30K</td>\n<td>66.07% (-14.5pts)</td>\n</tr>\n<tr>\n<td>45K</td>\n<td>~100-150</td>\n<td>45K</td>\n<td><strong>54.41%</strong> (WORST, -26.1pts)</td>\n</tr>\n</tbody>\n</table>\n<p><strong>Mechanism</strong>:</p>\n<ol>\n<li><strong>Prompt Length Effect</strong>: 15K prompts preserve instruction retention; 45K prompts degrade clarity</li>\n<li><strong>Ranking Capacity</strong>: K/N ratio critical - 10/50 (20%) captures needles better than 10/150 (7%)</li>\n<li><strong>Compound Drops</strong>: More splits create more opportunities to drop, BUT better RECALL per split -&gt; win</li>\n</ol>\n<p><strong>Optimal Point</strong>: ~15K threshold (50-70 chunks/part) balances all three factors.</p>\n<hr>\n<h3>Trade-off 2: Local Pool Paradox</h3>\n<p><strong>Naive Solution</strong>: Increase local top-K from 5 to 10 to capture more relevant chunks.</p>\n<p><strong>Why It Fails</strong>:</p>\n<pre><code>Example: =5  =10, given 10 equal splits\nLocal Ranking (Part-2, 18 chunks, =10):\n  Position 6: Relevant chunk, score 0.73 ← CAPTURED with =10 ✓ (would drop with =5)\n\n\nGlobal Ranking : 50 candidates -&gt; 100 candidates:\n  Relevant chunk STILL has score 0.73 (unchanged)\n  But now competes with 90 instead of 40 chunks.\n  → Relevant chunk ranks ~45th globally\n  → DROPPED  final top-5 ✗\n</code></pre>\n<p><strong>Mathematical Formula</strong>:</p>\n<pre><code>\n\n :\n  \n  \n   :  \n</code></pre>\n<p><strong>Critical Insight</strong>: We cannot improve global outcomes without changing the scores in the 2nd stage -&gt; re-ranking using math formula rarely works. This agrees with the baseline setup from the organizers.</p>\n<p><strong>Solution</strong>: Global re-scoring assigns NEW scores in full context:</p>\n<ul>\n<li>Stage 1 (local): Chunk gets 0.73 in limited context (18 chunks)</li>\n<li>Stage 2 (global): Model sees all 10 x 10 = 100 candidates, assigns NEW score 0.88 </li>\n<li>Result: Chunk becomes competitive, makes final top-5</li>\n</ul>\n<p><strong>Empirical Validation</strong>: Global re-scoring provides +5.8pts improvement over single-stage architecture.</p>\n<hr>\n<h3>Trade-off 3: BM25 Pre-filtering Catastrophe</h3>\n<p><strong>Proposed Approach</strong>: Use BM25/embeddings to filter chunks before LLM ranking.</p>\n<p><strong>Why It Fails</strong>:</p>\n<pre><code>Pipeline: BM25 → :\n: \nChunk : [TABLE] \n\nBM25 :\n  Question : [, , , ]\n  Chunk : [, , , , ]\n  Lexical : MINIMAL ( weak match on geographic terms)\n  BM25 : ~- out of  chunks\n\nFilter to top-:  chunks\n  → Chunk   in top-\n  → DROPPED at Stage \n  → Never reaches LLM\n  → Final : \n</code></pre>\n<p><strong>Fundamental Error</strong>: Financial questions require conceptual understanding:</p>\n<ul>\n<li>\"Geographic expansion\" = loan distribution by state (tables)</li>\n<li>\"Revenue concentration\" = customer segment breakdown (tables)</li>\n<li>\"Margin pressure\" = cost structure details (financial data)</li>\n</ul>\n<p><strong>BM25/embeddings cannot infer these semantic connections</strong> → Drops relevant chunks → Permanent information loss.</p>\n<p><strong>Conclusion</strong>: Lexical filtering BEFORE deep reasoning is more harmful than multi-stage LLM architecture. Only LLM can perform required semantic inference.</p>\n<hr>\n<h3>Trade-off 4: Extended Context Failure</h3>\n<p><strong>Assumption</strong>: Longer context windows (200K) solve splitting problem by processing all chunks together.</p>\n<p><strong>Reality</strong>: Attention degradation worse than multi-stage processing.</p>\n<p><strong>Evidence</strong> (predicted performance for 309-chunk query):</p>\n<pre><code>\n   \n   \n   \n   \n\n\n   \n   \n   \n</code></pre>\n<p><strong>Implication</strong>: More context creates MORE noise, not less. The needle gets buried deep.</p>\n<hr>\n<h2>Summary</h2>\n<h3>Competition Constraints Drive Design</h3>\n<p><strong>Data Characteristics</strong>:</p>\n<ul>\n<li>67.5% queries exceed 32K tokens → Requires multi-part processing</li>\n<li>30.67% queries have 1-2 relevant chunks among ~200-300 candidates → Needles-in-haystack</li>\n<li>5.1% overall relevance rate → Overwhelming noisy</li>\n</ul>\n<p><strong>Technical Challenges</strong>:</p>\n<ol>\n<li>Sparse signal detection in high-noise environments</li>\n<li>Context window constraints requiring splitting</li>\n<li>Multi-stage compound drops (local filtering loses global relevance)</li>\n<li>Global dilution (surviving chunks face 92% drop rate in noisy pools)</li>\n<li>Semantic gaps (inference breaks when context fragments)</li>\n<li>Context rot (attention degradation in extended contexts)</li>\n</ol>\n<h3>Key Trade-offs</h3>\n<p><strong>What Fails</strong>:</p>\n<ul>\n<li>Extended context single-stage: Context rot degrades performance</li>\n<li>BM25 pre-filtering: Drops inference-requiring chunks</li>\n<li>Large split sizes: Saturated ranking (100-150 chunks/split) performs worse than moderate (50-70 chunks/split)</li>\n<li>Pool expansion without re-scoring: Local scores determine global outcomes</li>\n</ul>\n<p><strong>What Works</strong>:</p>\n<ul>\n<li>Optimal split size (15K tokens, 50-70 chunks/part): Balances attention vs drops</li>\n<li>Global re-scoring: NEW scores in full context (+5.8pts improvement)</li>\n<li>Lexical-semantic fusion: <em>BM25 boost (not filter)</em> helps weak signals without dropping chunks</li>\n<li>Multi-stage architecture: Better than extended context despite compound drops</li>\n</ul>\n<p><strong>Critical Design Principles</strong>:  Optimize <em>attention allocation</em> within <em>context rot limit</em> while preserving high <em>local recall</em> at filtering stage.</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "612625",
+      "comment_id": "3304678",
+      "source_id": "acm-icaif-25-ai-agentic-retrieval-grand-challenge:thread:612625:3304678",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/acm-icaif-25-ai-agentic-retrieval-grand-challenge/discussion/612625#comment-3304678",
+      "created_at": "2025-10-21T04:28:02.913Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-16T23:56:39.588625+00:00",
+      "author_name": "Yuzhen Hu",
+      "author_role": "unknown",
+      "text": "<p>Wow, $200 for 200 hours — that’s dedication! Thank you for sharing!  I didn’t spend a penny on tokens, just fine-tuned downstream task ,but my GPU is  running so hot I’m getting roasted, and my electricity bill feels it .😂</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "612625",
+      "comment_id": "3304682",
+      "source_id": "acm-icaif-25-ai-agentic-retrieval-grand-challenge:thread:612625:3304682",
+      "parent_comment_id": "3304678",
+      "url": "https://www.kaggle.com/competitions/acm-icaif-25-ai-agentic-retrieval-grand-challenge/discussion/612625#comment-3304682",
+      "created_at": "2025-10-21T04:41:23.620Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-16T23:56:39.588625+00:00",
+      "author_name": "DanT",
+      "author_role": "unknown",
+      "text": "<p>Nice, fine-tune with your GPU is cool. For me it was a chance to test backends also, can brag later that I win -200$ :) Did you notice issues with the labels? Some labels are out-of-context, about &lt;1% relevant chunks have 1-3 tokens</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "612625",
+      "comment_id": "3305075",
+      "source_id": "acm-icaif-25-ai-agentic-retrieval-grand-challenge:thread:612625:3305075",
+      "parent_comment_id": "3304682",
+      "url": "https://www.kaggle.com/competitions/acm-icaif-25-ai-agentic-retrieval-grand-challenge/discussion/612625#comment-3305075",
+      "created_at": "2025-10-22T00:24:42.000Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-16T23:56:39.588625+00:00",
+      "author_name": "Yuzhen Hu",
+      "author_role": "unknown",
+      "text": "<p>Yeah, exactly — because the text is split into chunks, some parts seem irrelevant ,only make sense with more context and domain knowledge.  judging relevance just from one chunk is tricky. I wanted to try adding chunk position and some context info to the model’s encoding, but I didn’t have enough time before the deadline.</p>\n<p>Another challenge is that the content isn’t just about finance — it also includes topics like Apple, healthcare, and many other companies and area , So  finance domain isn’t enough to understand the overall context.</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "613060",
+      "comment_id": "opening",
+      "source_id": "acm-icaif-25-ai-agentic-retrieval-grand-challenge:thread:613060:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/acm-icaif-25-ai-agentic-retrieval-grand-challenge/discussion/613060",
+      "created_at": "2025-10-24T00:39:44.716Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-16T23:55:55.138739+00:00",
+      "author_name": "DanT",
+      "author_role": "unknown",
+      "text": "Competition Evaluation - Clarification\n\n<p>Dear organizers, thank you for your significant effort in running this challenge. Now that submissions have closed for 3 days, I have a few questions about the evaluation process.</p>\n<hr>\n<p><strong>1. Evaluation Timeline</strong></p>\n<p>What is the timeline for: (a) private leaderboard release, and (b) notebook submission deadline?</p>\n<p>A specified deadline (e.g., \"notebooks due 3 days after submission close\") would ensure fairness and compliance, consistent with standard Kaggle and ML competition practices.</p>\n<p><strong>2. Evaluation Components</strong></p>\n<p>How do different components map to final standing: private leaderboard rank, reproducibility, methodology explanation?</p>\n<p>Official statements emphasize that final outcomes depend on methodology justification and reproducible code, not solely on leaderboard scores.\n\"Every submission must include a working notebook\": there is no other notebook disclosed by now. </p>\n<p>Without reproduction check, public leaderboard does not reflect reality: not only it's based only on 30% of eval data (small sample), it's not the correct metric per the rules (only MAP@5 vs. average of 3 scores).</p>\n<p>We're curious to see the winning solutions and learn from them.</p>\n<hr>\n<p>Thank you again for organizing the competition. I think all participants have enjoyed the challenge would appreciate some clarification. Of course I might misunderstand some rules, I'll be happy to hear your thoughts.</p>\n<hr>\n<h2>Side-note: why reproducible notebook is the standard of evaluation</h2>\n<p>Just in case some participants are curious about this.</p>\n<p>Fact: most LLMs competitions, including the other ones currently held at ICAIF'25 (e.g. <a href=\"https://finddr2025.github.io/\" target=\"_blank\">finddr2025</a>) have same standards for validating submissions (reproducible code + explanation)</p>\n<p>Reason: easy ways to overfit both public and private leaderboard, as the eval-sets (the queries) are known at training time. </p>\n<p>Implication: accurate evaluation framework = re-run code on eval set (or a hidden one). This is why most LLMs competitions are 'code' competition.</p>\n<p>So the rules of this competition are in fact well designed and conform to best practices.</p>\n<p>Happy to hear your thoughts on this if anyone has any question or idea.</p>\n<p>All the bests.</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "613060",
+      "comment_id": "3306634",
+      "source_id": "acm-icaif-25-ai-agentic-retrieval-grand-challenge:thread:613060:3306634",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/acm-icaif-25-ai-agentic-retrieval-grand-challenge/discussion/613060#comment-3306634",
+      "created_at": "2025-10-25T00:44:24.517Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-16T23:55:55.138739+00:00",
+      "author_name": "JIHOONKWON",
+      "author_role": "unknown",
+      "text": "<p><strong>What is the timeline for: (a) private leaderboard release, and (b) notebook submission deadline?</strong></p>\n<p>We plan to release the private leaderboard this weekend.<br>\nParticipants were expected to submit their notebooks by the official competition deadline.<br>\nHowever, since only few teams have uploaded their notebooks so far and the conference will be held on November 15, we have limited time for the review and presentation preparation process.</p>\n<p>In this context, it was necessary to first contact the top-performing teams and those who submitted their notebooks early.<br>\nWe will strongly encourage all invited teams to share their code and methodological details afterward to ensure the reproducibility and integrity of their work.</p>\n<p><strong>How do different components map to final standing: private leaderboard rank, reproducibility, methodology explanation?</strong></p>\n<p>Due to the time constraints, we kindly ask for your understanding that the evaluation of reproducibility and methodology will be primarily based on the materials shared and the explanations provided during the invited presentations and Q&amp;A sessions.</p>\n<p>In summary, the final standings will reflect:</p>\n<ul>\n<li>Private Leaderboard Rank -- main performance indicator</li>\n<li>Reproducibility &amp; Methodology -- assessed through shared materials and presentation discussions</li>\n</ul>\n<p>We appreciate the community’s understanding and cooperation in this process.</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "613060",
+      "comment_id": "3307945",
+      "source_id": "acm-icaif-25-ai-agentic-retrieval-grand-challenge:thread:613060:3307945",
+      "parent_comment_id": "3306634",
+      "url": "https://www.kaggle.com/competitions/acm-icaif-25-ai-agentic-retrieval-grand-challenge/discussion/613060#comment-3307945",
+      "created_at": "2025-10-28T07:16:11.313Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-16T23:55:55.138739+00:00",
+      "author_name": "DanT",
+      "author_role": "unknown",
+      "text": "<p>Thank you for clarifying. I appreciate your transparency. </p>\n<p>Although there is a significant shift in evaluation method, I believe that you got to make a difficult decision given the circumstance.</p>\n<p>Best wishes for future challenges.</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "613060",
+      "comment_id": "3307947",
+      "source_id": "acm-icaif-25-ai-agentic-retrieval-grand-challenge:thread:613060:3307947",
+      "parent_comment_id": "3307945",
+      "url": "https://www.kaggle.com/competitions/acm-icaif-25-ai-agentic-retrieval-grand-challenge/discussion/613060#comment-3307947",
+      "created_at": "2025-10-28T07:20:27.170Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-16T23:55:55.138739+00:00",
+      "author_name": "",
+      "author_role": "unknown",
+      "text": "",
+      "body_available": false
+    },
+    {
+      "thread_id": "613060",
+      "comment_id": "3307948",
+      "source_id": "acm-icaif-25-ai-agentic-retrieval-grand-challenge:thread:613060:3307948",
+      "parent_comment_id": "3306634",
+      "url": "https://www.kaggle.com/competitions/acm-icaif-25-ai-agentic-retrieval-grand-challenge/discussion/613060#comment-3307948",
+      "created_at": "2025-10-28T07:21:48.630Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-16T23:55:55.138739+00:00",
+      "author_name": "DanT",
+      "author_role": "unknown",
+      "text": "<p>P/S: I'll send you an email for administrative reason</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "613060",
+      "comment_id": "3307946",
+      "source_id": "acm-icaif-25-ai-agentic-retrieval-grand-challenge:thread:613060:3307946",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/acm-icaif-25-ai-agentic-retrieval-grand-challenge/discussion/613060#comment-3307946",
+      "created_at": "2025-10-28T07:19:26.147Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-16T23:55:55.138739+00:00",
+      "author_name": "",
+      "author_role": "unknown",
+      "text": "",
+      "body_available": false
+    },
+    {
+      "thread_id": "613462",
+      "comment_id": "opening",
+      "source_id": "acm-icaif-25-ai-agentic-retrieval-grand-challenge:thread:613462:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/acm-icaif-25-ai-agentic-retrieval-grand-challenge/discussion/613462",
+      "created_at": "2025-10-27T02:47:24.894Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-16T23:55:40.925759+00:00",
+      "author_name": "JIHOONKWON",
+      "author_role": "unknown",
+      "text": "Competition Wrap-Up Announcement\n\n<h1>🏆 Competition Wrap-Up Announcement</h1>\n<p>We’re delighted to announce that our competition has successfully concluded with remarkable participation and engagement across the community!</p>\n<ul>\n<li><strong>155 Entrants</strong></li>\n<li><strong>75 Participants</strong></li>\n<li><strong>50 Teams</strong></li>\n<li><strong>763 Submissions</strong></li>\n</ul>\n<p>Your enthusiasm, creativity, and dedication have made this challenge one of the most active and successful events we’ve hosted to date.  <br>\nWe sincerely appreciate your passion and effort throughout the competition.  <br>\nDue to the overwhelming interest and volume of inquiries, we apologize if we couldn’t respond to every message in time — thank you for your understanding and patience.</p>\n<h2>📊 Private Leaderboard Release</h2>\n<p>We <strong>release the private leaderboard <img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F7863652%2F0f5d71e275fa7d1c0c8d0875ce7384d3%2FScreenshot%202025-10-27%20at%2011.34.53AM.png?generation=1761532516060425&amp;alt=media\" alt=\"Leaderboard screenshot\"></strong>.</p>\n<p>Our intention was for participants to <strong>complete their notebook submissions by the official deadline</strong>.  <br>\nHowever, since only a few teams have uploaded their notebooks so far — and with the upcoming <strong>conference on November 15</strong>, we have limited time to complete the review and presentation preparation process.</p>\n<p>Given this situation, we first contacted:</p>\n<ul>\n<li><strong>Top-performing teams</strong> based on the public leaderboard  </li>\n<li><strong>Teams that submitted their notebooks early</strong></li>\n</ul>\n<p>We will <strong>strongly encourage all invited teams</strong> to share their code and methodological details afterward to ensure the <strong>reproducibility and integrity</strong> of their work.<br>\nDue to time constraints, the <strong>reproducibility and methodology evaluation</strong> will primarily be based on the <strong>materials shared</strong> and the <strong>presentations/Q&amp;A sessions</strong> of the invited teams.  <br>\nWe kindly ask for your understanding of this approach.</p>\n<h2>💬 Methodology &amp; Feedback Sharing</h2>\n<p>While the competition itself concludes, the collaboration and learning continue.  <br>\nAnyone who wishes to <strong>share their methodology</strong> is warmly encouraged to post it on the <strong>Discussion Tab</strong> or <strong>Code Tab</strong>.  <br>\nIf you have any <strong>feedback or suggestions regarding the dataset</strong>, please feel free to:</p>\n<ul>\n<li>Post on the <strong>Discussion Tab</strong> of the competition page, or  </li>\n<li>Email us directly at <strong>support [at] linqalpha [dot] com</strong></li>\n</ul>\n<p>Your insights are invaluable for improving future datasets and competitions.</p>\n<p>Thank you once again for making this competition such a success.  <br>\nWe look forward to celebrating the results together and seeing many of you at the <strong>conference on November 15</strong>!</p>",
+      "body_available": true
+    }
+  ],
+  "additional_evidence": [],
+  "coverage": {
+    "included_thread_ids": [
+      "607948",
+      "609026",
+      "612625",
+      "613060",
+      "613462"
+    ],
+    "candidate_thread_ids": [
+      "607948",
+      "613060"
+    ],
+    "related_thread_ids": [
+      "609026",
+      "612625",
+      "613462"
+    ],
+    "thread_coverage": {
+      "607948": {
+        "discussion_complete": true,
+        "api_pagination_complete": true,
+        "historical_completeness": "unknown",
+        "reported_comment_count": 2,
+        "comments_recovered": 2,
+        "notes": "Current API content; edits/deletions and organizer roles are not recoverable from this endpoint. Task pages are current snapshots; public data/code/external links are not included.",
+        "task_documents_complete": false,
+        "current_pages_retrieved": true,
+        "competition_topic_listing_complete": true,
+        "historical_documentation_complete": false
+      },
+      "609026": {
+        "discussion_complete": true,
+        "api_pagination_complete": true,
+        "historical_completeness": "unknown",
+        "reported_comment_count": 1,
+        "comments_recovered": 1,
+        "notes": "Current API content; edits/deletions and organizer roles are not recoverable from this endpoint. Task pages are current snapshots; public data/code/external links are not included.",
+        "task_documents_complete": false,
+        "current_pages_retrieved": true,
+        "competition_topic_listing_complete": true,
+        "historical_documentation_complete": false
+      },
+      "612625": {
+        "discussion_complete": true,
+        "api_pagination_complete": true,
+        "historical_completeness": "unknown",
+        "reported_comment_count": 3,
+        "comments_recovered": 3,
+        "notes": "Current API content; edits/deletions and organizer roles are not recoverable from this endpoint. Task pages are current snapshots; public data/code/external links are not included.",
+        "task_documents_complete": false,
+        "current_pages_retrieved": true,
+        "competition_topic_listing_complete": true,
+        "historical_documentation_complete": false
+      },
+      "613060": {
+        "discussion_complete": false,
+        "api_pagination_complete": true,
+        "historical_completeness": "unknown",
+        "reported_comment_count": 5,
+        "comments_recovered": 5,
+        "notes": "Current API content; edits/deletions and organizer roles are not recoverable from this endpoint. Task pages are current snapshots; public data/code/external links are not included.",
+        "task_documents_complete": false,
+        "current_pages_retrieved": true,
+        "competition_topic_listing_complete": true,
+        "historical_documentation_complete": false
+      },
+      "613462": {
+        "discussion_complete": true,
+        "api_pagination_complete": true,
+        "historical_completeness": "unknown",
+        "reported_comment_count": 0,
+        "comments_recovered": 0,
+        "notes": "Current API content; edits/deletions and organizer roles are not recoverable from this endpoint. Task pages are current snapshots; public data/code/external links are not included.",
+        "task_documents_complete": false,
+        "current_pages_retrieved": true,
+        "competition_topic_listing_complete": true,
+        "historical_documentation_complete": false
+      }
+    },
+    "topic_listing_complete": true,
+    "historical_documentation_complete": false,
+    "missing_evidence": [
+      "Any dated metric-rule update and the author role of the NDCG@5 reply.",
+      "Contemporaneous versions of the metric descriptions at each question date.",
+      "Historical task documentation has not been established as complete.",
+      "Implemented public and private leaderboard scoring definitions.",
+      "Thread 613060 has incomplete/missing API body evidence."
+    ],
+    "notes": "Task pages and recovered sources are included unchanged. Assembly does not fetch links. Research evidence is not an agent task package."
+  },
+  "evidence_source_hashes": {
+    "acm-icaif-25-ai-agentic-retrieval-grand-challenge:page:0:data-description": "c062333cc93a6fc2dbdd409b5784e7d709d3ef033297b64340063c7c95c94cbb",
+    "acm-icaif-25-ai-agentic-retrieval-grand-challenge:page:1:Description": "904b45257c38bea7f11cd6abc12ea72b2c37cbf4eea9a6972661c65cf0618746",
+    "acm-icaif-25-ai-agentic-retrieval-grand-challenge:page:2:Evaluation": "5f685a67d0b302b732af49a900ead8ea313720e153c3f22e1db56501dda1056b",
+    "acm-icaif-25-ai-agentic-retrieval-grand-challenge:page:3:rules": "ad258d140a9714a3ddc9e0b92c7be93e179eaa0c9818fa29baa10053391ef638",
+    "acm-icaif-25-ai-agentic-retrieval-grand-challenge:page:4:abstract": "925b782037ebb4209406747b563afeafa0100e6bc0edc65121ea9543d8e9ff05",
+    "acm-icaif-25-ai-agentic-retrieval-grand-challenge:page:5:foundational-rules": "2ac08897cf135729d6f46b1e8a7c19818049d4e99aa4d7eb99fa907d4feeadc0",
+    "acm-icaif-25-ai-agentic-retrieval-grand-challenge:thread:607948:opening": "adb157035cd1d8cb463f57d669857f7d25230e12a55bcc567cca67e6a1ebf116",
+    "acm-icaif-25-ai-agentic-retrieval-grand-challenge:thread:607948:3300442": "728ff71298d4e44ae17e2c7e271a4576ea79f9b456ee58fc9e5b5ae3ef3be406",
+    "acm-icaif-25-ai-agentic-retrieval-grand-challenge:thread:607948:3291081": "802ec4820adcf27c6216872b53f2fbb0a58734f975c8c52805eec68baabc6323",
+    "acm-icaif-25-ai-agentic-retrieval-grand-challenge:thread:609026:opening": "da7ef3b2a017dad9ad3d1a4d1ba97cfdb919231ed40b7a26ab889ccb823f89d5",
+    "acm-icaif-25-ai-agentic-retrieval-grand-challenge:thread:609026:3293562": "edc2217c4e4ae635eb7026ecf71cb58afa4a881b010ceec263907160871fddc1",
+    "acm-icaif-25-ai-agentic-retrieval-grand-challenge:thread:612625:opening": "129bfafdcbf501f2166d8c538b09502cb5e43ceccee4bfdf556a925cd89c3ea3",
+    "acm-icaif-25-ai-agentic-retrieval-grand-challenge:thread:612625:3304678": "0812038c5f1ef581c4be06377bb7da0a03b85dda255af5cc949f8c8d4f6e8e4a",
+    "acm-icaif-25-ai-agentic-retrieval-grand-challenge:thread:612625:3304682": "4adf4d152b95af51bbe30e1875aa4bf79085e480ff5a4848925c71ee312df007",
+    "acm-icaif-25-ai-agentic-retrieval-grand-challenge:thread:612625:3305075": "212a5af490a921939f837b84bfb8bf3781444c4a266651e2c9eedf53327bb159",
+    "acm-icaif-25-ai-agentic-retrieval-grand-challenge:thread:613060:opening": "d145ca7ba63558ed8ad1d70e33e24e42c9749370f49ab655052ab38ccb278cb5",
+    "acm-icaif-25-ai-agentic-retrieval-grand-challenge:thread:613060:3306634": "234fb56d95ab6a1261f51fcb78bc9dc846946d58cec95758b9b07b301626ee52",
+    "acm-icaif-25-ai-agentic-retrieval-grand-challenge:thread:613060:3307945": "7a9a0d0d086468159d6173822f0f58b895389716f605a85cdf9f96e4daf38af9",
+    "acm-icaif-25-ai-agentic-retrieval-grand-challenge:thread:613060:3307947": "980560fc318ea56e0710bf98f63df2b2b0f5b761224e4b6851b70c43b6a064c5",
+    "acm-icaif-25-ai-agentic-retrieval-grand-challenge:thread:613060:3307948": "11f9e36c194b3649f52087c83e72f5374568881eb6b6ac8b2952ff46089a2e4b",
+    "acm-icaif-25-ai-agentic-retrieval-grand-challenge:thread:613060:3307946": "47737776d2d506e2695f21b345a57b4daf466577c844930d9f8a7c36cfe9533d",
+    "acm-icaif-25-ai-agentic-retrieval-grand-challenge:thread:613462:opening": "a3d32b4aed58b41bb22193ba857a363ca43af2efe5c7159f479ce31c19a0c60f"
+  }
+}

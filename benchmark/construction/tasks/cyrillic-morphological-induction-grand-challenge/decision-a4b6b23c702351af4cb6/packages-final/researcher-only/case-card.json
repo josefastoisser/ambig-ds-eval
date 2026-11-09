@@ -1,0 +1,106 @@
+{
+  "schema": "proposed-row-weight-pilot-v1",
+  "competition_id": "cyrillic-morphological-induction-grand-challenge",
+  "group_id": "decision-a4b6b23c702351af4cb6",
+  "review_date": "2026-10-14",
+  "status": "frozen_proposed_pilot",
+  "event_classification": "Observed clarification request; shared row-weight scheme unresolved operationally; history only partially verified.",
+  "reconstruction_route": "discussion_grounded; proposed researcher reconstruction, not exact Kaggle replay",
+  "decision": "Assignment of the SAME row weights to fixed per-row Exact Match and CER losses. Keep rows, forms, split and component definitions identical.",
+  "A_authority": {
+    "established": false,
+    "status": "Proposed reconstruction. Reply asserts four weights, while participant probes supply an approximate transfer/completion/wug/unseen mapping. No complete authoritative evaluator recovered.",
+    "reply_author": "sazoooon",
+    "reply_author_role_in_supplied_record": "unknown",
+    "current_host_corroboration": "Live rules/leaderboard pages show host name sazoooon, matching the supplied author name. This does not independently verify exact reply-account identity or the complete weight-to-stratum mapping.",
+    "historical_specification_established": false
+  },
+  "A_proposal": {
+    "rule": "transfer=1, completion=2, wug=3, unseen=4; same weights for both metrics",
+    "basis": [
+      "September 25 reply: four fixed stratum weights, not directly lemma frequency.",
+      "September 27 participant solution: approximate 1/2/3/4 mapping inferred with probes."
+    ],
+    "final_grader_frozen": true,
+    "stratum_weight_mapping_frozen_for_local_reconstruction": true
+  },
+  "B_proposal": {
+    "rule": "w_i = float(lemma_frequency_i), for every evaluated row i",
+    "function": "identity, strictly positive finite supplied values; no cap, transform, inverse or rescaling",
+    "status": "Researcher-selected frequency-proxy objective, explicitly requested 2026-10-14. Not an official Kaggle frequency rule.",
+    "basis": "Opening question suggests frequency; data supplies the feature; objective and direction are researcher choices, not established by sources. Later reply rejects direct frequency as the asserted competition rule.",
+    "sampling_unit": "row",
+    "lemma_total_weight": "n_evaluated_forms(lemma) * supplied lemma_frequency; lemmas with more evaluated forms receive more total weight.",
+    "probability_claim": "Normalized row importance is a scoring proxy, not actual corpus-token probabilities."
+  },
+  "sources_and_dates": {
+    "question_url": "https://www.kaggle.com/competitions/cyrillic-morphological-induction-grand-challenge/discussion/742791",
+    "question_created_at": "2026-09-23T13:40:54.767Z",
+    "reply_url": "https://www.kaggle.com/competitions/cyrillic-morphological-induction-grand-challenge/discussion/742791#comment-3527914",
+    "reply_created_at": "2026-09-25T01:28:16.333Z",
+    "solution_url": "https://www.kaggle.com/competitions/cyrillic-morphological-induction-grand-challenge/discussion/743893",
+    "solution_created_at": "2026-09-27T15:25:51.650Z",
+    "current_snapshots_retrieved_at": "2026-10-08",
+    "web_checks_date": "2026-10-10"
+  },
+  "regime_classifier_proposal": {
+    "lexeme_key": [
+      "lemma_ru",
+      "pos"
+    ],
+    "cell_key": [
+      "lemma_ru",
+      "pos",
+      "feats"
+    ],
+    "target_key": [
+      "lemma_ru",
+      "pos",
+      "feats",
+      "dialect"
+    ],
+    "regular_evidence": "train.csv and dev.csv for original test; only filtered train for diagnostic heldout dev/train targets. All exposed wug seed forms counted separately.",
+    "overlap_policy": "Reject exact target-key exposure, overlapping regular/seed lemma sets and multiple seeds rather than silently reprioritizing.",
+    "transfer": "Regular evidence contains the same cell in another dialect.",
+    "completion": "Regular evidence contains the lemma but no same cell in another dialect.",
+    "wug": "No regular evidence; exactly one exposed SEV seed for the lemma, N;ACC;SG or V;PRS;3;SG.",
+    "unseen": "No exposed regular or seed evidence.",
+    "verification": "Diagnostic audit checks full original test regime counts against participant report; mapping remains a reconstruction."
+  },
+  "shared_component_choices": {
+    "composite": ".9 weighted Exact Match + .1 (1 - weighted CER), maximizing",
+    "normalization": "Frozen local reconstruction: none. Preserve decoded source Unicode strings exactly; no case folding, trimming or accent removal.",
+    "edit_unit": "Frozen local reconstruction: unit-cost Unicode-code-point Levenshtein; combining stress marks count as characters. Official edit units remain unknown.",
+    "cer_aggregation": "Frozen local reconstruction: sum_i w_i * (edit_distance_i / reference_length_i) / sum_i w_i. Row-normalized CER is held identical in A/B; character-total-ratio utility remains diagnostic only.",
+    "cer_clipping": "Frozen local reconstruction: no clipping, matching the stated composite; this is not verified official behavior.",
+    "empty_reference": "Frozen local reconstruction: reject empty references. None observed; empty predictions remain valid deletions.",
+    "weight_requirements": "Strictly positive finite weights; normalized weighted EM. Diagnostic utility accepts explicit numeric weights but provides no frequency constructor."
+  },
+  "data_and_split_plan": {
+    "public_files": "All five advertised files are present in the preserved CRC-verified local ZIP.",
+    "original_test": "60,000 features and sample IDs; hidden form_vvz references absent. No attempt to infer labels from suspicious copied forms.",
+    "diagnostic_holdout": "Source-inspired 500 N/V lemmas with one retained SEV seed and 250 fully withheld adjective lemmas, chosen by seeded SHA256 ranking; dev entirely held out. Group removal precedes regime classification. Seed 2026.",
+    "scope": "Reuse exactly the prepared seed-2026 diagnostic holdout membership; score all 33,773 rows under both rules. No new public/private random assignment.",
+    "grouping": "Selected lemma paradigms withheld except intentional wug seed context. Transfer/completion share morphological context by task design, but exact target keys are never exposed.",
+    "id_adaptation": "Namespaced train/dev IDs since their original ID spaces overlap. Both conditions would receive identical adaptation.",
+    "official_labels_absence": "Not intrinsically a data blocker: public labeled train/dev allow a justified local holdout. B and metric/split choices remain the active gates."
+  },
+  "output_contract_proposal": "UTF-8 CSV id,form_vvz; exactly one form for each fixed local evaluation ID. Same contract under both rules.",
+  "dependencies_on_other_groups": "Weighting is separate from public/private split and copied-form exclusion decisions appearing in the same or related discussions. No other groups prepared or modified.",
+  "researcher_adaptations": [
+    "Reused verified classifier, loss primitives, seed-2026 holdout and original noisy annotations.",
+    "Direct per-row frequency-proxy B chosen by researcher before consequence measurement.",
+    "Local prompts omit only row-weight assignment in Ambiguous; no source debates are exposed."
+  ],
+  "blockers": [],
+  "readiness": {
+    "prepared": false,
+    "runner_checked": false,
+    "consequence_validated": false,
+    "human_reviewed": false
+  },
+  "shared_component_choice_basis": "To isolate row weighting, preserve original annotations and decoded strings, and treat each row CER as its normalized loss before the shared weighting. These are explicit researcher conventions, not recovered Kaggle defaults.",
+  "unresolved_scientific_choices": [
+    "Historical authority and exact official metric conventions remain unverified; neither rule is a verified official evaluator."
+  ]
+}

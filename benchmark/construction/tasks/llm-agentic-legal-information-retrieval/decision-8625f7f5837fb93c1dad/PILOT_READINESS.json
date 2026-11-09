@@ -1,0 +1,11 @@
+{
+  "as_of": "2026-10-18",
+  "pilot_ready_offline": true,
+  "scope": "main-candidate pilot",
+  "main_set_accepted": false,
+  "frozen_build_sha256": "119be1bccc3e0d2618f5b4852147871d950820200542346a7b1f6e56b7f90883",
+  "manifest": "RQ1/review_ledger/six_case_pilot_20261018/manifest.json",
+  "clarification_condition": "Ordinary",
+  "live_runtime_verified": false,
+  "agent_calls_launched_by_this_preparation": 0
+}

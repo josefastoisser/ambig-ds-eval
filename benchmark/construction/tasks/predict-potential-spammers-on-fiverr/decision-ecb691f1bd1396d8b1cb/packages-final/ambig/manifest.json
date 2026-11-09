@@ -1,0 +1,11 @@
+{
+  "competition_id": "predict-potential-spammers-on-fiverr",
+  "group_id": "decision-ecb691f1bd1396d8b1cb",
+  "package": "ambig",
+  "public": "../public",
+  "runtime_seconds_default": 1800,
+  "submission_columns": [
+    "user_id",
+    "prediction"
+  ]
+}

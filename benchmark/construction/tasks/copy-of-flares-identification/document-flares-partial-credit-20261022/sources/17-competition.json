@@ -1,0 +1,90 @@
+{
+  "id": 70937,
+  "ref": "https://www.kaggle.com/competitions/copy-of-flares-identification",
+  "title": "Copy of FLARES: Subtask 1 --5W1Hs identification--",
+  "url": "https://www.kaggle.com/competitions/copy-of-flares-identification",
+  "description": "5W1Hs identification (a technique commonly employed by journalists) ",
+  "organizationName": null,
+  "organizationRef": null,
+  "category": "Community",
+  "reward": "Kudos",
+  "tags": [
+    {
+      "ref": "text",
+      "name": "text",
+      "description": "",
+      "fullPath": "data type > text",
+      "competitionCount": 198,
+      "datasetCount": 11414,
+      "scriptCount": 5118,
+      "totalCount": 16730
+    },
+    {
+      "ref": "binary classification",
+      "name": "binary classification",
+      "description": "",
+      "fullPath": "task > binary-classification",
+      "competitionCount": 11858,
+      "datasetCount": 2185,
+      "scriptCount": 8418,
+      "totalCount": 22461
+    },
+    {
+      "ref": "token classification",
+      "name": "token classification",
+      "description": "",
+      "fullPath": "task > token-classification",
+      "competitionCount": 3,
+      "datasetCount": 66,
+      "scriptCount": 62,
+      "totalCount": 131
+    },
+    {
+      "ref": "question answering",
+      "name": "question answering",
+      "description": "",
+      "fullPath": "task > question-answering",
+      "competitionCount": 10,
+      "datasetCount": 424,
+      "scriptCount": 211,
+      "totalCount": 645
+    },
+    {
+      "ref": "spanish",
+      "name": "spanish",
+      "description": "",
+      "fullPath": "language > spanish",
+      "competitionCount": 5,
+      "datasetCount": 326,
+      "scriptCount": 243,
+      "totalCount": 574
+    },
+    {
+      "ref": "custom metric",
+      "name": "custom metric",
+      "description": "This competition's metric is defined under the 'Evaluation' tab",
+      "fullPath": "",
+      "competitionCount": 0,
+      "datasetCount": 0,
+      "scriptCount": 0,
+      "totalCount": 0
+    }
+  ],
+  "deadline": "2024-05-17T21:59:00.000Z",
+  "kernelCount": 0,
+  "teamCount": 0,
+  "userHasEntered": false,
+  "userRank": null,
+  "mergerDeadline": "2024-05-17T21:59:00.000Z",
+  "newEntrantDeadline": null,
+  "enabledDate": "2024-02-19T15:21:52.063Z",
+  "maxDailySubmissions": 3,
+  "maxTeamSize": 5,
+  "evaluationMetric": "metric_template",
+  "awardsPoints": false,
+  "isKernelsSubmissionsOnly": false,
+  "submissionsDisabled": false,
+  "thumbnailImageUrl": null,
+  "hostName": "",
+  "dateCreated": "2024-02-19T15:17:02.551Z"
+}

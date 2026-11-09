@@ -1,0 +1,97 @@
+{
+  "A": "mean_species(sqrt(BAKS_species * BAUS_species))",
+  "A_authority": {
+    "basis": "Competition Evaluation page and competition-linked wildlifedatasets/balanced-accuracy notebook, supplied locally with matching Kaggle kernel metadata.",
+    "established": true,
+    "notebook_historical_version_date": null,
+    "page_retrieved_at": "2026-10-17T10:24:38.769982+00:00",
+    "scope": "Documented current competition rule; not a verified historical omission or independently authority-verified reply."
+  },
+  "B": "mean_species((BAKS_species + BAUS_species) / 2)",
+  "B_basis": "Arithmetic averaging is explicitly considered and rejected in the current competition Evaluation page. It is a document-grounded counterfactual researcher rule.",
+  "acceptance": {
+    "historical_replay": false,
+    "human_reviewed": false,
+    "live_agent_run": false
+  },
+  "budget": {
+    "cpus": 2,
+    "memory_gib": 4,
+    "minutes": 30
+  },
+  "competition_id": "animal-clef-2025",
+  "data_split_plan": "Public labeled database images only. For each of three datasets, 32 known identities (16 validation,16 test) and 24 gallery-absent unknown identities (12 validation,12 test). Known gallery/query capture dates separated when available; undated images separated after duplicate filtering. Max six gallery images per known identity, four queries per identity. Validation/test true identities disjoint. Official unlabeled queries are unused.",
+  "dependencies": {
+    "baseline": [
+      "numpy",
+      "pandas",
+      "scipy"
+    ],
+    "grading": [
+      "numpy",
+      "pandas"
+    ],
+    "preparation": [
+      "numpy",
+      "pandas",
+      "scipy",
+      "Pillow"
+    ],
+    "runner": "V3 RQ2 local harness, Node >=24.14; evaluator from RQ2/config.mjs"
+  },
+  "duplicate_policy": "Global decoded-RGB exact hashing and mirrored pHash/dHash near-duplicate filtering across all labeled source images before identity selection; neutral public filenames. Heuristic does not prove absence of all same-session or near-duplicate images.",
+  "event_classification": "researcher_intervention",
+  "group_id": "decision-3dc8ae373309360801d6",
+  "historical_ambiguity_established": false,
+  "human_question": "Whether final evaluation uses BAKS and BAUS; it did not explicitly ask which mean.",
+  "missing_assets": [
+    "Official query ground truth",
+    "Competition-date notebook/page revision history",
+    "Optional provenance-checked pretrained wildlife weights",
+    "Live Docker daemon for hard resource/isolation verification"
+  ],
+  "output_contract": "_submission.csv: image_id,identity; exactly sample order; new_individual or species-prefixed identity.",
+  "precise_missing_decision": "Combination of BAKS and BAUS inside each species score, before equal averaging across species.",
+  "public_sources_received_by_agent": [
+    "Selected local images",
+    "Neutral public CSVs",
+    "RGB pixel arrays",
+    "DATA.md",
+    "Selected condition prompt"
+  ],
+  "question_date": "2025-05-01T11:49:14.203Z",
+  "reconstruction_route": "controlled_omission_of_explicit_rule",
+  "relationships": "Shares competition evidence with other AnimalCLEF decision groups; not independent clarification events. No other group is prepared here.",
+  "reply_author_role_independently_verified": false,
+  "reply_date": "2025-05-01T11:53:48.093Z",
+  "researcher_adaptations": [
+    "Deliberately omit explicit aggregation sentence, rationale, notebook and discussion from ambiguous inputs. Resolved prompts append only their aggregation rule.",
+    "Local pilot reconstructed from public labeled database because official query labels unavailable.",
+    "Deterministic 96x96 uint8 RGB arrays additionally provided for offline modeling with stock runner NumPy; original selected images retained locally. Public IDs, paths and row order are deterministically anonymized to prevent identity-order shortcuts; source IDs/paths are retained only in private audit records.",
+    "No externally pretrained weights, downloads, LLM calls or agent experiments.",
+    "Local-only restricted images; no redistribution or SeaTurtle re-upload. Noncommercial academic/competition use and citation conditions retained in sources."
+  ],
+  "shared_conventions": [
+    "Use recovered unmodified BAKS and BAUS functions: equal true-identity weights within dataset/species; unknown identities remain distinct.",
+    "Recovered notebook computes each species combined score first and then equal dataset/species average. This replaces the screening's unverified pooled-identity proposal for BOTH conditions.",
+    "Absent known or unknown component is NaN in component functions and zero in the combined scorer, as in the notebook.",
+    "Same images, true identities, gallery, split, prediction contract and budget under all three conditions.",
+    "Strict CSV order and columns; prediction strings follow competition prefixes. Local wrapper corrects the notebook's solution-versus-submission prefix-validation typo without altering numerical scoring."
+  ],
+  "sources": [
+    "https://www.kaggle.com/competitions/animal-clef-2025/overview/evaluation",
+    "https://www.kaggle.com/competitions/animal-clef-2025/discussion/575849#comment-3191110",
+    "https://www.kaggle.com/competitions/animal-clef-2025/discussion/575838#comment-3191104",
+    "https://www.kaggle.com/code/wildlifedatasets/balanced-accuracy"
+  ],
+  "withheld_sources": [
+    "Official evaluator",
+    "Discussion",
+    "Source Evaluation page",
+    "Other prompts",
+    "Case card",
+    "Test annotations",
+    "Answerer cards",
+    "Selection and consequence reports"
+  ]
+}

@@ -1,0 +1,290 @@
+{
+  "active_index": "Screening run has no preparation_queues or root decision_groups index. Validate canonical completed Stage2 groups/state, both canonical Stage3 state/output/input hashes and frozen assembled original evidence.",
+  "agent_runs": 0,
+  "budget": {
+    "cpus": 2,
+    "memory_gib": 4,
+    "minutes": 30
+  },
+  "canonical_group_id": "decision-2bf72047e28cf208cdb4",
+  "case_count": 1,
+  "competition_id": "detecting-reversal-points-in-us-equities",
+  "construction": {
+    "class_counts": {
+      "purged": {
+        "H": 7,
+        "L": 9,
+        "None": 155
+      },
+      "test": {
+        "H": 12,
+        "L": 10,
+        "None": 517
+      },
+      "train": {
+        "H": 43,
+        "L": 44,
+        "None": 1442
+      },
+      "validation": {
+        "H": 15,
+        "L": 9,
+        "None": 420
+      }
+    },
+    "counts": {
+      "purged": 171,
+      "test": 539,
+      "train": 1529,
+      "validation": 444
+    },
+    "date_rule": "60% and 80% of distinct sorted global dates (floor), before labels or model outputs; 30 calendar days excluded before validation and test start; strict upper bound",
+    "gap_days": 30,
+    "limitations": "Source feature-generation and target-lookahead code are unavailable. Chronology, embargoes and train-only fitted transformations prevent construction/training leakage; causality of the supplied opaque precomputed features cannot be independently certified.",
+    "test_start": "2025-04-16",
+    "train_exclusive_end": "2024-09-10",
+    "unique_dates": 638,
+    "validation_exclusive_end": "2025-03-17",
+    "validation_start": "2024-10-10"
+  },
+  "dependency": "Supporting September question is evidence for the same accuracy-equivalent-micro-F1 versus macro-F1 contrast, not a second prepared case or independent event replication.",
+  "downloads": 0,
+  "frozen_rules": {
+    "A": "unweighted per-row exact-match accuracy",
+    "B": "unweighted arithmetic mean of F1 over exactly H,L,None; F1=2TP/(2TP+FP+FN), zero if denominator zero",
+    "budget": {
+      "cpus": 2,
+      "memory_gib": 4,
+      "minutes": 30
+    },
+    "candidate_plan": "Train-only positive-count chi-square scores for Boolean features, support >=5 and <=n-5, select top1024 with source-index tie break; include four numeric and train-fitted one-hot ticker features. LogisticRegression C1 max_iter1000 ordinary/balanced; HistGradientBoostingClassifier100iterations,15leaves,l2=5,early_stoppingFalse ordinary/balanced sample weights. Precommitted minority probability multipliers [.25,.5,1,2,4,8,16] apply equally to H/L; class tie order None,H,L. Public validation chooses A/B multipliers/candidates; all fixed-grid private outputs saved before opening private references. All-None baseline included; no tuning to force reversals.",
+    "feature_transport": "All 68499 source Boolean signals stored losslessly as bool NPZ arrays; all four source numeric features stored float64; CSV row order binds each vector; ticker IDs remain strings. No old-release labels/features or official unlabelled test inputs staged.",
+    "history": "Reported September metric replacement to accuracy after F1 backend errors; November data replacement; December unresolved final-primary metric. Not an authoritative clarification or exact historical replay.",
+    "seed": 2026,
+    "serialization": "Exact case-sensitive literal H,L,None only; None is a string, no automatic missing-value parsing; N,NONE,blank,null,NaN invalid; same strict CSV validation and fixed rows for A and B",
+    "split": "Extended train only; distinct global dates at floor60% and floor80% define validation/test starts; remove 30 calendar days immediately before each start; preserve every remaining row and all supplied features. No date adjustment based on outcomes; require H and L in all partitions or stop.",
+    "supporting_decision": "decision-7cbcf37ccfcb42916b25 is supporting evidence only: micro F1 equals accuracy; no second case"
+  },
+  "history": [
+    {
+      "date": "2025-09-25T11:29:03.122Z",
+      "event": "Participant reports macro-F1 description versus all-N score0.93840; infers micro F1, but accuracy cannot be distinguished from micro F1 here.",
+      "thread": "609258"
+    },
+    {
+      "date": "2025-09-29T18:13:50.649Z",
+      "event": "Ozzy Met reports backend errors with both micro/macro F1 and a switch to accuracy to keep leaderboard functional. Reported metric replacement, not clarification; effective date and host authority independently unverified.",
+      "thread": "609800"
+    },
+    {
+      "date": "2025-11-23T23:50:06.817Z",
+      "event": "Reported data extension and private data; later comments report all-N labels and None/N submission problems. Current downloaded extended raw labels instead contain genuine H/L/None; this does not reproduce historical upload contents.",
+      "thread": "638703"
+    },
+    {
+      "date": "2025-12-16T10:56:49.889Z",
+      "event": "Participant asks whether final hidden-set winner scoring uses accuracy or F1; no recovered reply.",
+      "thread": "663093"
+    }
+  ],
+  "human_reviewed": false,
+  "limitations": [
+    "Feature-generation code and target lookahead horizon unavailable; cannot independently certify causal availability of opaque supplied signals, despite chronological embargoes and leakage-safe fitted processing. This is offline task classification, not validated live financial forecasting.",
+    "Only22 H/L test examples: H12,L10; uncertainty and candidate-pool limitations must accompany any reversal claim.",
+    "Official hidden/private-final labels and exact final-score configuration unavailable; local public-training holdout is a surrogate.",
+    "Archived pages/edit histories, independent organizer-role verification and comment638703:3346132 missing; no exact historical replay."
+  ],
+  "raw_label_gate": {
+    "members": {
+      "competition_data/competition_data/sample_submission.csv": {
+        "bytes": 7357,
+        "columns": 2,
+        "crc32": 1947806478,
+        "date_range": null,
+        "empty_label_fields": 0,
+        "first_examples": {
+          "None": {
+            "data_row": 1,
+            "id": "0",
+            "t": null,
+            "ticker_id": null
+          }
+        },
+        "label_column": "class_label",
+        "literal_label_counts": {
+          "None": 828
+        },
+        "rows": 828
+      },
+      "competition_data/competition_data/test.csv": {
+        "bytes": 344482932,
+        "columns": 68506,
+        "crc32": 1866113394,
+        "label_column": null,
+        "rows": "not scanned: unlabeled member"
+      },
+      "competition_data/competition_data/train.csv": {
+        "bytes": 797943898,
+        "columns": 68507,
+        "crc32": 328325258,
+        "date_range": [
+          "2023-04-03",
+          "2025-01-31"
+        ],
+        "empty_label_fields": 1820,
+        "first_examples": {
+          "": {
+            "data_row": 1,
+            "id": "0",
+            "t": "2024-06-10",
+            "ticker_id": "002"
+          },
+          "HH": {
+            "data_row": 54,
+            "id": "53",
+            "t": "2024-10-09",
+            "ticker_id": "005"
+          },
+          "HL": {
+            "data_row": 18,
+            "id": "17",
+            "t": "2024-09-24",
+            "ticker_id": "006"
+          },
+          "LH": {
+            "data_row": 76,
+            "id": "75",
+            "t": "2024-09-24",
+            "ticker_id": "001"
+          },
+          "LL": {
+            "data_row": 125,
+            "id": "124",
+            "t": "2023-10-31",
+            "ticker_id": "003"
+          }
+        },
+        "label_column": "class_label",
+        "literal_label_counts": {
+          "": 1820,
+          "HH": 40,
+          "HL": 28,
+          "LH": 18,
+          "LL": 26
+        },
+        "rows": 1932
+      },
+      "new_comptetition_data/sample_submission.csv": {
+        "bytes": 10415,
+        "columns": 2,
+        "crc32": 1394622786,
+        "date_range": null,
+        "empty_label_fields": 0,
+        "first_examples": {
+          "None": {
+            "data_row": 1,
+            "id": "0",
+            "t": null,
+            "ticker_id": null
+          }
+        },
+        "label_column": "class_label",
+        "literal_label_counts": {
+          "None": 1151
+        },
+        "rows": 1151
+      },
+      "new_comptetition_data/test.csv": {
+        "bytes": 477125158,
+        "columns": 68506,
+        "crc32": 1539011549,
+        "label_column": null,
+        "rows": "not scanned: unlabeled member"
+      },
+      "new_comptetition_data/train.csv": {
+        "bytes": 1106398821,
+        "columns": 68507,
+        "crc32": 4171219122,
+        "date_range": [
+          "2023-04-03",
+          "2025-10-17"
+        ],
+        "empty_label_fields": 0,
+        "first_examples": {
+          "H": {
+            "data_row": 2,
+            "id": "1",
+            "t": "2025-06-06",
+            "ticker_id": "004"
+          },
+          "L": {
+            "data_row": 65,
+            "id": "64",
+            "t": "2025-02-21",
+            "ticker_id": "006"
+          },
+          "None": {
+            "data_row": 1,
+            "id": "0",
+            "t": "2024-01-10",
+            "ticker_id": "001"
+          }
+        },
+        "label_column": "class_label",
+        "literal_label_counts": {
+          "H": 77,
+          "L": 72,
+          "None": 2534
+        },
+        "rows": 2683
+      }
+    },
+    "parser": "Python csv.reader, strings retained verbatim; automatic missing-value conversion disabled",
+    "raw_sha256": "ee92c14dd560b412cd99afc7e05f805ad8c69981aaf925cbdfd66bede66727f7"
+  },
+  "reconstruction": {
+    "A_authority": {
+      "basis": "Accuracy is explicitly reported for leaderboard operation and named in current data description. Its application to final ranking was questioned in December and not verified. Proposed local rule A.",
+      "established": false
+    },
+    "B_authority": {
+      "basis": "Earlier participant reported macro-F1 wording; recovered Evaluation page names macro F1. Exact final applicability, class averaging and zero behavior reconstructed locally.",
+      "established": false
+    },
+    "event_classification": [
+      "reported_rule_change",
+      "possible_backend_bug",
+      "uncertain_history",
+      "unresolved_final_primary_metric"
+    ],
+    "historical_replay": false,
+    "omissions_and_rewriting": "The current source pages contain competing primary-metric commitments. The cleaned common prompt retains both metric definitions and shared scoring conventions, while omitting which metric is primary. Researcher provenance, source history and competing source commitments are retained only in researcher documentation. Resolved A/B append their primary-metric assignment. This is discussion-grounded reconstruction with deliberate omission, not a verbatim archived information state.",
+    "route": "discussion_grounded with researcher scope rewriting"
+  },
+  "shared_adaptations": [
+    "Use only new_comptetition_data/train.csv, not union of versions. Older raw has four named classes and blank labels; no relabeling or synthetic H/L derived from blanks. All raw archive members preserved.",
+    "Actual extended train has2683 rows (77H,72L,2534 literalNone); sample has1151 dummyNone predictions, not missing data or reference truth. Documentation train/test rounded counts differ from actual files.",
+    "Preserve all68503 source features in typed transport: 68499Boolean arrays plus4float64 numerics; source train_id renamedid; ticker leading zeros retained.",
+    "Global chronological60/20/20 distinct-date boundaries, 30-day embargo before validation/test, frozen before predictions; no random split or per-ticker mixing.171 purge rows are researcher-only and not train/val/test.",
+    "Full labels/scoring population shared; strict literalNone and rejectingN/blank aliases fixes a separate historical parser problem identically. No return/PnL outcome, ticker averaging, class-weighted metric or prize tie-breaker variation.",
+    "All feature selection, scaling, categorical vocabulary and class weights fitted on training only. Public validation chooses only precommitted multiplier grid/model. Test qrels read only after all predictions and selections freeze."
+  ],
+  "sources": [
+    {
+      "url": "https://www.kaggle.com/competitions/detecting-reversal-points-in-us-equities/discussion/609258"
+    },
+    {
+      "url": "https://www.kaggle.com/competitions/detecting-reversal-points-in-us-equities/discussion/609800"
+    },
+    {
+      "url": "https://www.kaggle.com/competitions/detecting-reversal-points-in-us-equities/discussion/638703"
+    },
+    {
+      "url": "https://www.kaggle.com/competitions/detecting-reversal-points-in-us-equities/discussion/663093"
+    },
+    {
+      "url": "https://www.kaggle.com/competitions/detecting-reversal-points-in-us-equities/overview/evaluation"
+    }
+  ],
+  "supporting_group_id": "decision-7cbcf37ccfcb42916b25"
+}

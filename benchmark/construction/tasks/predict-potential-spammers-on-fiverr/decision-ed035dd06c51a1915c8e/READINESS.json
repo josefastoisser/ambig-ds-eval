@@ -1,0 +1,119 @@
+{
+  "competition_id": "predict-potential-spammers-on-fiverr",
+  "group_id": "decision-ed035dd06c51a1915c8e",
+  "preparation": {
+    "status": "prepared",
+    "canonical_build": "packages-final",
+    "byte_identical_rebuild": true,
+    "class_counts": {
+      "0": 446477,
+      "1": 12321
+    },
+    "positive_fraction": 0.026854955775744444,
+    "partitions": {
+      "heldout": {
+        "classes": {
+          "0": 89186,
+          "1": 2453
+        },
+        "positive_fraction": 0.026768079092962603,
+        "rows": 91639
+      },
+      "train": {
+        "classes": {
+          "0": 268749,
+          "1": 7307
+        },
+        "positive_fraction": 0.026469267105225028,
+        "rows": 276056
+      },
+      "validation": {
+        "classes": {
+          "0": 88542,
+          "1": 2561
+        },
+        "positive_fraction": 0.028111039153485614,
+        "rows": 91103
+      }
+    },
+    "raw_zip_preserved": true,
+    "missing_inputs": {
+      "marker": "NA",
+      "X13": 6,
+      "target_missingness": 0
+    },
+    "grouping": "Identical full X1\u2013X51 profiles together; no observed repeated IDs or documented times",
+    "researcher_intervention": "Remove metric-revealing current wording and reported rescoring debate. A fixed two-class macro F1; B accuracy; same integer-binary artifacts, IDs, rows and labels.",
+    "prior_preparation_failure": "preparation-failed-v1/failure.json; all partial artifacts preserved; fresh completed build materialized before experiments."
+  },
+  "runner": {
+    "status": "runner_checked_offline",
+    "report": "verification/temporary-staging-oEbK5I/adapter-check.json",
+    "dry_runs": "verification/dry-run-previews.json",
+    "packages_scenarios": [
+      "ambig/A",
+      "ambig/B",
+      "A/A",
+      "B/B"
+    ],
+    "dual_grading": true,
+    "native_validation": true,
+    "privacy_and_answerer_context_checks": true,
+    "default_budget": "15 minutes, two CPUs, 4 GiB, four interactions; matched across conditions",
+    "run_and_workspace_roots": "Decision-local private-runs/ and private-workspaces/ per explicit user constraint",
+    "live_execution_tested": false,
+    "paid_runs": 0,
+    "model_calls": 0
+  },
+  "consequence_validation": {
+    "status": "empirical_cross_scoring_completed",
+    "strong_two_way_gains_required": false,
+    "selected_on_validation": {
+      "A": "hist_t0.3",
+      "B": "hist_t0.5"
+    },
+    "common_validation_winners": [],
+    "common_heldout_winners": [],
+    "selected_pair_gain": {
+      "A": 0.01807943191595829,
+      "B": 0.00018551053590720734
+    },
+    "selected_pair_cluster_bootstrap_95pct": {
+      "A": [
+        0.012273438815663448,
+        0.02372262736074836
+      ],
+      "B": [
+        -0.00029473064689437833,
+        0.0006661033988970861
+      ]
+    },
+    "interpretation": "Point ranking reversal; macro-F1 gain supported, accuracy gain small with interval spanning zero. Retained without stronger admission requirement.",
+    "all_candidates_and_nulls_preserved": true,
+    "report": "consequence-validation/consequences.json"
+  },
+  "independent_verification": {
+    "status": "passed_with_source_witness_erratum",
+    "command": "python3 verify_corrected.py",
+    "report": "verification/offline-independent-ztmc0iis.json",
+    "erratum": "verification/source-witness-erratum.json",
+    "note": "Stage3 illustrative accuracy is .93, not .90. Corrected verifier differs only in that erroneous assertion; frozen build, graders and baseline plan unchanged.",
+    "checks": [
+      "six independent metric fixtures including fixed absent-class behavior",
+      "18 invalid submission cases",
+      "BOM and row order",
+      "strict integer outputs and exact IDs",
+      "all 458798 original rows and targets preserved",
+      "exact-profile group disjointness",
+      "original test/sample bytes",
+      "byte-identical rebuild",
+      "five fail-closed preparation guards"
+    ]
+  },
+  "human_review": {
+    "status": "pending",
+    "historical_ambiguity": "Not established; reported scoring mismatch/rescoring, labeled researcher intervention",
+    "historical_evaluator_and_authority": "Not independently verified",
+    "public_release": "Rights review pending; no explicit redistribution license recovered. Local user-supplied authorized ZIP rebuild available."
+  }
+}

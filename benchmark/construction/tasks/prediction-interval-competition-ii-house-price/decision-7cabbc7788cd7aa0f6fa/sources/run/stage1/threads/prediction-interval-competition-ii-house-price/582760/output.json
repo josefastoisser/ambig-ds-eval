@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "competition_id": "prediction-interval-competition-ii-house-price",
+  "decision": "no_candidate_found",
+  "coverage_limitations": [
+    "Task documents and discussion are marked incomplete; this result applies only to the supplied material.",
+    "Comment prediction-interval-competition-ii-house-price:thread:582760:3245623 has no available text and could not be screened.",
+    "Task pages are current snapshots with unknown historical wording; linked notebooks, public data/code, and external sources are not supplied.",
+    "Historical edits, deletions, and organizer roles are not recoverable from the supplied endpoint."
+  ],
+  "candidates": [],
+  "exclusion_summary": "The readable discussion asks about feature-column meanings and missing metadata, or how to include the id column in a submission. These concern dataset interpretation and submission formatting alone, not the evaluation rule. The supplied task documents describe the metric but contain no human clarification request."
+}

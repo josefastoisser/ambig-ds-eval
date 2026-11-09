@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.3",
+  "competition_id": "cure-bench",
+  "group_id": "decision-a55f2ccbbdaa160dcc24",
+  "assessment": {
+    "group_id": "decision-a55f2ccbbdaa160dcc24",
+    "evaluation_decision": "Whether final prediction scoring covers only Phase 2 rows or rows from both Phase 1 and Phase 2, holding inputs, reference annotations, and submitted outputs fixed.",
+    "human_question": {
+      "status": "observed",
+      "summary": "A participant explicitly asked whether both phases would be used for final scoring or only Phase 2. The associated question about mandatory file contents is distinct from the scoring-coverage decision.",
+      "evidence": [
+        {
+          "source_id": "cure-bench:thread:611577:3302154",
+          "quote": "Some minor clarification does that mean our final submission needed to include both phase1 and phase 2 test set? Would both be used for the final scoring or only the phase 2 question?"
+        }
+      ]
+    },
+    "pre_clarification_point": "Immediately before cure-bench:thread:611577:3302154, created 2025-10-15T07:23:14.560Z; no subsequent answer to this explicit scoring-coverage question was recovered.",
+    "evidence": [
+      {
+        "source_id": "cure-bench:thread:611261:opening",
+        "quote": "After the competition concludes, we will collect valid submissions for <strong>curebench_testset_phase2.jsonl</strong> and perform <strong>offline evaluations</strong> to determine the final rankings.",
+        "supports": "A source posted October 9 already described final offline evaluation of Phase 2 submissions, although its historical wording and author authority are not independently verified."
+      },
+      {
+        "source_id": "cure-bench:thread:611577:3301302",
+        "quote": "VERY IMPORTANT: Please make sure to select submissions that contain the results for Phase 2, as those will count toward your final leaderboard score.",
+        "supports": "A reply posted October 13 states that Phase 2 results count toward the final score; it does not literally state that Phase 1 results cannot count."
+      },
+      {
+        "source_id": "cure-bench:thread:611577:3301237",
+        "quote": "You may choose to submit only the <strong>public data</strong>, only the <strong>private data</strong>, or <strong>both datasets</strong> combined in a single file.",
+        "supports": "The recovered reply directly addresses optional combined file contents, rather than requiring both datasets in every submission."
+      },
+      {
+        "source_id": "cure-bench:thread:611577:opening",
+        "quote": "phase 1 for public leader board and phase 2 which you will used for the private leaderboard",
+        "supports": "The participant's initial understanding already distinguished the phases by leaderboard role."
+      },
+      {
+        "source_id": "cure-bench:thread:611261:3300416",
+        "quote": "The announcement stated that final rankings will be determined by a \"weighted aggregate of multiple metrics,\" including reasoning traces, final answers, token usage, and model size/type.",
+        "supports": "A related participant reports a broader final evaluation specification; the underlying announcement and exact aggregation were not recovered."
+      },
+      {
+        "source_id": "cure-bench:page:4:abstract",
+        "quote": "**After the competition, we will collect valid submission results for curebench_testset_phase2.jsonl and conduct offline evaluation to determine the final ranking.**",
+        "supports": "The current task page corroborates the emphasis on Phase 2, but does not establish what documentation was available in October 2025."
+      }
+    ],
+    "history": {
+      "verification": "partial",
+      "before": "The October 15 question is directly observed. Earlier-posted recovered discussion text emphasizes final evaluation of Phase 2, permits combined files, and separates public/private rows by ID. These sources substantially favor Phase 2-only scoring over an unrestricted both-phase interpretation. However, current API records do not certify unedited historical wording, task-page publication timing is unknown, and external documentation was not inspected. Consequently, the supplied evidence does not establish two substantive rules as historically compatible with the complete E_before.",
+      "reply": "Shanghua Gao's October 12 reply addresses ID separation and permissible file contents; the October 13 reply says Phase 2 results count toward final scoring. Neither recovered reply explicitly answers the later October 15 question with an exclusive scoring mask. All supplied author_role fields are unknown, so organizer authority cannot be verified from these records. The October 14 changes to submission counts and deadlines in thread 611805 are separate policy changes, not resolutions of phase scoring coverage.",
+      "classification": [
+        "uncertain_history"
+      ]
+    },
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": {
+      "verdict": "insufficient_evidence",
+      "reason": "The participant explicitly names both-phase and Phase 2-only scoring, supporting a discussion-grounded reconstruction of that contrast. This does not demonstrate historical ambiguity: earlier recovered instructions already strongly favor Phase 2 final evaluation, and the complete contemporaneous documentation is unknown. The proposed alternatives below are coverage specifications, not claims about Kaggle's actual policy; their shared scoring and aggregation conventions remain to be frozen.",
+      "interpretations": [
+        {
+          "id": "A",
+          "rule": "Proposed coverage rule: apply the shared final prediction scorer only to Phase 2 IDs; Phase 1 predictions have zero influence on the final prediction score.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "cure-bench:thread:611261:opening",
+            "cure-bench:thread:611577:3301302",
+            "cure-bench:thread:611577:3302154"
+          ],
+          "why_compatible": "This is the default proposed reconstruction, supported by the repeated emphasis on Phase 2 final evaluation and the participant's explicit Phase 2-only alternative. Historical exclusivity and authority are not verified."
+        },
+        {
+          "id": "B",
+          "rule": "Proposed coverage rule: apply the same final prediction scorer to both Phase 1 and Phase 2 IDs, with both phases contributing positively to the final prediction score; the exact weighting and aggregation remain unspecified.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "cure-bench:thread:611577:3302154"
+          ],
+          "why_compatible": "The explicit question supplies this alternative family for a discussion-grounded package. Combined-file permission alone would not support both-phase scoring. Membership in historical Theta(E_before) is unverified, and a precise scoring instantiation still needs justification."
+        }
+      ]
+    },
+    "reconstruction": {
+      "status": "needs_researcher_specification",
+      "route": "discussion_grounded",
+      "researcher_choices": [
+        "Use Phase 2-only coverage as proposed rule A, not as a verified organizer answer.",
+        "Freeze a source-grounded common prediction scorer before preparing the pair; do not substitute arbitrary exact-match accuracy for the unrecovered final evaluation.",
+        "Choose and justify B's aggregation convention, including whether to pool rows or combine phase-level scores and what positive weights to use.",
+        "Fix the same union of Phase 1 and Phase 2 inputs, annotations, complete candidate outputs, ID matching, metadata, reasoning traces, and output format in both packages.",
+        "Separate prediction scoring from model-size/type or other non-prediction award criteria; establish whether those criteria can be held constant without changing the intended comparison.",
+        "If preparation removes recovered Phase 2 final-scoring instructions to create an ambiguous package, explicitly label that removal as a researcher intervention rather than a historical replay."
+      ],
+      "ambiguous_package": "Proposed package, pending scoring specification: reconstruct the clinical task, public data, both phase input sets, submission schema, and common evaluation conventions. Retain phase identities and ID-based matching, but leave final scoring coverage unspecified. Do not supply the participant's question, this assessment, or the research evidence bundle to the agent. Preserve all unrelated information across packages. Any removal of an existing coverage answer must be disclosed as an intervention.",
+      "resolved_addition": "Proposed researcher specification A: Only predictions whose IDs belong to Phase 2 contribute to the final prediction score; Phase 1 rows may remain in the same submitted output but do not contribute.",
+      "matched_comparison_blockers": [
+        "The common final prediction scorer and its relation to the reported multi-criterion final evaluation are not operationally specified.",
+        "B's positive phase contributions have no frozen, justified aggregation or weights.",
+        "The actual phase datasets, reference annotations, and submission schema have not been inspected, preventing confirmation of a valid fixed-output comparison."
+      ],
+      "missing_sources": [
+        "The final evaluation metric/code and the announcement underlying the weighted-aggregate description in cure-bench:thread:611261:3300416.",
+        "The linked CUREBench GitHub submission documentation and QA.md.",
+        "Phase 1 and Phase 2 input records, ID membership, reference annotations or an authorized evaluation fixture, and example submission files.",
+        "Historical versions of the phase-scoring instructions and source-grounded verification of the reply author's authority; these are historical verification gaps rather than, by themselves, reconstruction blockers."
+      ]
+    },
+    "consequence": {
+      "status": "plausible_unverified",
+      "mechanism": "With fixed outputs on the union of both phases, P could outperform Q on Phase 2 while Q outperforms P sufficiently on Phase 1. A would prefer P; a positively weighted both-phase score could prefer Q. This is a systematic coverage effect, not random variation from selecting different test inputs. Whether it occurs depends on the common scorer, phase weights, and actual output differences.",
+      "evidence_or_witness": null,
+      "empirical_check": "After freezing the common scorer and B aggregation, score at least two complete, valid candidate outputs against the same annotations for both phases. Report phase-level differences and the higher-is-better margins delta_A = S_A(P)-S_A(Q) and delta_B = S_B(P)-S_B(Q). Check for opposite signs or a tie becoming a preference. Keep metadata and any non-prediction criteria fixed. No real-output margins have been measured; failure to find a reversal in a small pool would not establish inconsequentiality."
+    },
+    "prioritization": {
+      "fixed_annotations": true,
+      "policy_change_only": false,
+      "alternatives_supported": true,
+      "operationalizable": false,
+      "isolatable": false,
+      "reason": "The October 15 question directly grounds two distinct coverage families, and preceding instructions support the proposed Phase 2-only default. This concerns masking fixed annotations, not constructing new labels or requesting a policy replacement. However, the reported broader final evaluation, unrecovered prediction scorer, and unfrozen both-phase weighting prevent an implementation-ready isolated pair. Historical uncertainty is separate from these substantive preparation dependencies."
+    },
+    "rq1_recommendation": "include_after_human_review",
+    "next_action": "Recover the final evaluation specification and submission schema, then explicitly freeze a common prediction scorer and a justified both-phase aggregation. Retain the observed question in the clarification corpus without counting this case as confirmed historical ambiguity."
+  },
+  "upstream_corrections": [
+    "The October 12 opening mainly asks about ID separation, merging, and selection procedures; the explicit phase-scoring coverage question appears in the October 15 follow-up.",
+    "The recovered October 9 announcement is relevant earlier evidence and must be considered before treating the October 15 confusion as proof of omitted instructions.",
+    "The October 13 statement that Phase 2 results count is not a literal exclusive Phase 2-only rule, and its author's authority is not verified by the supplied records.",
+    "The missing-evidence claim about whether both phases must be included overlooks the recovered October 12 reply permitting public-only, private-only, or combined files. No later direct answer to the October 15 scoring question was recovered, but current thread pagination is complete.",
+    "Current abstract-page wording cannot establish its historical publication timing. Submission-count and deadline changes in thread 611805 should not be grouped with this fixed-output scoring-coverage decision."
+  ]
+}

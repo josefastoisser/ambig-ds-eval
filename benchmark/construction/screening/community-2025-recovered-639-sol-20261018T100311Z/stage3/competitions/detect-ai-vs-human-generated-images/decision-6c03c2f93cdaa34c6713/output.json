@@ -1,0 +1,99 @@
+{
+  "schema_version": "2.3",
+  "competition_id": "detect-ai-vs-human-generated-images",
+  "group_id": "decision-6c03c2f93cdaa34c6713",
+  "assessment": {
+    "group_id": "decision-6c03c2f93cdaa34c6713",
+    "evaluation_decision": "Whether the stated 0.5 threshold governs evaluator processing of submitted predictions or restricts participants' threshold selection when generating submitted class labels.",
+    "human_question": {
+      "status": "observed",
+      "summary": "A participant asked whether threshold tuning was permitted or whether they had to use 0.5. The request is evaluation-related, but it does not establish two ways of scoring identical submitted labels.",
+      "evidence": [
+        {
+          "source_id": "detect-ai-vs-human-generated-images:thread:563295:opening",
+          "quote": "can we fine tune threshold also or we have to stick with 0.5 ?"
+        }
+      ]
+    },
+    "pre_clarification_point": "2025-02-16T11:22:48.821Z, detect-ai-vs-human-generated-images:thread:563295:opening; no subsequent clarification was recovered.",
+    "evidence": [
+      {
+        "source_id": "detect-ai-vs-human-generated-images:page:8:Evaluation ",
+        "quote": "It is calculated at the 0.5 threshold.",
+        "supports": "The current evaluation snapshot explicitly mentions 0.5, but its wording at the question date is unverified."
+      },
+      {
+        "source_id": "detect-ai-vs-human-generated-images:page:8:Evaluation ",
+        "quote": "**label**: The predicted class for each image (e.g., 0 for human-created and 1 for AI-generated).",
+        "supports": "The current submission instructions describe class-label outputs rather than explicitly requesting probabilities."
+      },
+      {
+        "source_id": "detect-ai-vs-human-generated-images:page:0:data-description",
+        "quote": "The results you'll be submitting should correspond to the same order of the `test.csv` file `id`s and must not contain any other columns except for the `id` and `label` (predicted label)",
+        "supports": "The current data description also identifies the submitted output as a predicted label and fixes the columns and row alignment."
+      }
+    ],
+    "history": {
+      "verification": "partial",
+      "before": "The dated human question establishes that 0.5 was salient to the participant. It does not establish the full submission contract or evaluator implementation available on that date. The supplied task pages were retrieved in October 2026 and have unknown publication and version dates; they cannot silently enter E_before. Those snapshots mention both F1 at 0.5 and submission of predicted classes.",
+      "reply": "The recovered thread contains only the opening question and reports zero recovered replies. No authoritative explanation, evaluator implementation, or verified organizer response is supplied. Completeness of the historical discussion and documentation remains unknown.",
+      "classification": [
+        "uncertain_history"
+      ]
+    },
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": {
+      "verdict": "insufficient_evidence",
+      "reason": "Historical evidence does not establish two substantive scoring specifications compatible with E_before. The explicitly mentioned choices—tune a threshold or use 0.5—can concern how participants generate class labels, not how identical submitted outputs are scored. Under the recovered class-label contract, direct class scoring and ordinary thresholding of binary labels at 0.5 produce identical evaluated labels. A competing evaluator threshold, probability-output contract, or evaluator-side threshold optimization is not supported by the supplied sources. The current wording therefore does not justify manufacturing such a second rule.",
+      "interpretations": []
+    },
+    "reconstruction": {
+      "status": "exclude",
+      "route": "discussion_grounded",
+      "researcher_choices": [
+        "Assess the decision using the recovered predicted-class submission contract without treating the current pages as verified historical wording.",
+        "Do not reinterpret permission to tune a model's threshold as permission for the evaluator to optimize a threshold against reference labels.",
+        "Do not introduce probability submissions, a second evaluator threshold, or threshold-dependent penalties without supporting evidence."
+      ],
+      "ambiguous_package": "No matched scoring package is proposed: the recovered question and task wording do not support two substantive rules for scoring the same valid class-label outputs.",
+      "resolved_addition": null,
+      "matched_comparison_blockers": [
+        "The source-supported alternatives concern prediction generation or permission to tune, rather than distinct scoring functions on identical submitted outputs.",
+        "No defensible second evaluator-processing rule is recovered."
+      ],
+      "missing_sources": [
+        "Submission and evaluation instructions available on or before 2025-02-16 distinguishing class labels from probability outputs and evaluator thresholding from participant threshold tuning.",
+        "An evaluation implementation or authoritative explanation of how submitted labels are processed.",
+        "Any historical reply to thread 563295 not present in the recovered current thread."
+      ]
+    },
+    "consequence": {
+      "status": "rules_order_equivalent",
+      "mechanism": "Conditional on valid outputs being binary class labels and all other metric conventions remaining fixed, applying an ordinary 0.5 threshold cannot alter the labels. Participant threshold tuning can change the submitted output, but that is not a change in scoring the same output. A restriction on the procedure used to generate labels would instead concern admissibility or methodology.",
+      "evidence_or_witness": "Mathematical reasoning, not an implementation claim: for every submitted label x in {0,1}, both 1[x >= 0.5] and 1[x > 0.5] equal x. Thus for any fixed annotations Y and binary submissions P,Q, a common metric M gives S_direct(P;Y)=M(P,Y)=S_threshold(P;Y), and likewise for Q. The difference between the two ranking margins is exactly zero; no reversal is possible under these conditional rules. This does not establish how Kaggle actually processed submissions.",
+      "empirical_check": "If the evaluator is recovered, first verify accepted output values and whether 0.5 is applied to submitted values or to model outputs outside the prediction file. For fixed reference labels and two valid binary submissions, compare direct scoring with evaluator thresholding while holding metric aggregation and coverage fixed; report both S(P;Y)-S(Q;Y) margins. Under the conditional rules above they must coincide. If probabilities were historically valid, reassess this group using the recovered processing rules rather than selecting an arbitrary alternative threshold."
+    },
+    "prioritization": {
+      "fixed_annotations": true,
+      "policy_change_only": false,
+      "alternatives_supported": false,
+      "operationalizable": false,
+      "isolatable": false,
+      "reason": "The observed question and current documents support a distinction between threshold choice during prediction generation and a stated evaluation threshold, but not two substantive scoring rules on the same class-label submissions. Fixed annotations can be preserved, and the question is not an explicit request to replace a confirmed rule. Nevertheless, no source-grounded matched scoring pair can be operationalized or isolated without inventing an evaluator policy."
+    },
+    "rq1_recommendation": "include_after_human_review",
+    "next_action": "Retain the observed threshold clarification request in the human-question corpus, without counting it as confirmed scoring ambiguity or a preparation-ready benchmark case. Reopen benchmark assessment only if historical submission instructions or evaluator evidence establishes a substantive same-output processing alternative."
+  },
+  "upstream_corrections": [
+    "The candidate's claim that this is necessarily a scoring decision is too strong. Threshold tuning before submitting classes changes predictions, whereas the benchmark requires different scoring of the same predictions.",
+    "The current evaluation page mentions both 0.5 and predicted-class submissions, but these statements are not necessarily contradictory: thresholding binary submitted labels at 0.5 leaves them unchanged.",
+    "The current task snapshots do not establish instructions available on 2025-02-16. The dated question establishes participant uncertainty, not historical omission or permission to tune.",
+    "The two explicitly mentioned participant choices do not by themselves supply two substantive scoring specifications; they must not be promoted into evaluator-side alternatives."
+  ]
+}

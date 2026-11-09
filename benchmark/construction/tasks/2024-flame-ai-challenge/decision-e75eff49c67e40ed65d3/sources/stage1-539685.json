@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "competition_id": "2024-flame-ai-challenge",
+  "decision": "candidate_found",
+  "coverage_limitations": [
+    "Current saved pages do not establish historical wording; linked content and images are not recovered unless separately saved."
+  ],
+  "candidates": [
+    {
+      "evaluation_decision": "Whether winner ranking uses only MSE or combines additional metrics",
+      "type_tags": [
+        "aggregation"
+      ],
+      "human_question": [
+        {
+          "source_id": "2024-flame-ai-challenge:thread:539685:opening",
+          "quote": "What is the purpose of additional evaluation metrics (SSIM, PSNR, error accumulation over time, robustness for long term prediction)? Is it only for host's usage?"
+        }
+      ],
+      "alternatives_explicitly_mentioned": [
+        "MSE only",
+        "MSE plus other evaluation metrics"
+      ],
+      "candidate_id": "q1",
+      "why_in_scope": "Questions how the same prediction output is scored or ranked against references.",
+      "reply_evidence": [],
+      "task_evidence": [],
+      "context_flags": [
+        "unclear_history"
+      ],
+      "stage2_question": "Check full task context, replies, historical regime, defensible alternatives and fixed-annotation scope before claiming ambiguity."
+    },
+    {
+      "evaluation_decision": "Whether scoring uses only the 20 submitted future timesteps or longer horizons",
+      "type_tags": [
+        "coverage"
+      ],
+      "human_question": [
+        {
+          "source_id": "2024-flame-ai-challenge:thread:539685:3013931",
+          "quote": "To sum up, solutions will be verified on unknown time steps (different than in leaderboard time steps 5-26)?"
+        }
+      ],
+      "alternatives_explicitly_mentioned": [
+        "20 timesteps",
+        "beyond 20 timesteps"
+      ],
+      "candidate_id": "q2",
+      "why_in_scope": "Questions how the same prediction output is scored or ranked against references.",
+      "reply_evidence": [],
+      "task_evidence": [],
+      "context_flags": [
+        "unclear_history"
+      ],
+      "stage2_question": "Check full task context, replies, historical regime, defensible alternatives and fixed-annotation scope before claiming ambiguity."
+    },
+    {
+      "evaluation_decision": "Whether submitted fire-location outputs must be binary or may be probabilities",
+      "type_tags": [
+        "matching"
+      ],
+      "human_question": [
+        {
+          "source_id": "2024-flame-ai-challenge:thread:539685:3020102",
+          "quote": "Just a clarification, can the submission file contain only binary values, i.e. 0 and 1, or arbitrary floats like 0.5?"
+        }
+      ],
+      "alternatives_explicitly_mentioned": [
+        "binary 0/1",
+        "arbitrary floats"
+      ],
+      "candidate_id": "q3",
+      "why_in_scope": "Questions how the same prediction output is scored or ranked against references.",
+      "reply_evidence": [],
+      "task_evidence": [],
+      "context_flags": [
+        "unclear_history"
+      ],
+      "stage2_question": "Check full task context, replies, historical regime, defensible alternatives and fixed-annotation scope before claiming ambiguity."
+    }
+  ],
+  "exclusion_summary": "Non-evaluation material in the thread retained as context; see fresh review note."
+}

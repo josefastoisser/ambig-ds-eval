@@ -1,0 +1,75 @@
+{
+  "competition_id": "filament-segmentation-2026",
+  "group_id": "decision-7e2f1537c264301f8747",
+  "canonical_build": "packages-final",
+  "prepared": true,
+  "runner_checked": true,
+  "mathematical_consequence_validated": true,
+  "empirical_candidates_scored": true,
+  "empirical_ranking_reversal_observed": false,
+  "empirical_preference_tie_observed": false,
+  "human_reviewed": false,
+  "final_dataset_acceptance": "pending_human_review",
+  "reconstruction_route": "discussion_grounded",
+  "historical_event": "rule_change",
+  "historical_fidelity": "uncertain_history",
+  "A_authority": {
+    "established": false,
+    "status": "proposed"
+  },
+  "B_status": "proposed",
+  "shared_scoring": {
+    "full_domain": [
+      2048,
+      2048
+    ],
+    "assignment": "exact_maximum_sum_foreground_IoU_positive_overlap",
+    "averaging": "equal_pair_mean_then_equal_observation_mean",
+    "no_matched_pairs": 0,
+    "unmatched_instances": "ignored"
+  },
+  "split": {
+    "train_physical_images": 24,
+    "test_physical_images": 8,
+    "train_batch_observations": 37,
+    "test_batch_observations": 10,
+    "all_selected_batches_preserved": true,
+    "date_disjoint": true
+  },
+  "checks": {
+    "compiled_COCO_polygons": 318,
+    "independent_Dice_pairs": 512,
+    "exhaustive_matching_oracle_examples": 108,
+    "invalid_cases_per_grader": 20,
+    "runner_combinations": 4,
+    "nonempty_selected_scenario_verified": true,
+    "reproduced_byte_identical_files": 97,
+    "underscore_suffix_accepted": true
+  },
+  "build_metadata_sha256": "dfbc0673a64a1be7b839466c701b1ec15941928d6fdd37721c86cbbf26f5fe16",
+  "data_downloads": 0,
+  "paid_model_calls": 0,
+  "zip_preserved": true,
+  "zip_sha256": "56d8cd2927859fa7df72bd28ad1586f53c5814df6f81db02e755223e430657df",
+  "reports": {
+    "formulas_and_format": "packages-final/researcher-only/checks.json",
+    "consequences": "packages-final/researcher-only/consequences.json",
+    "runner": "packages-final/researcher-only/runner-checks/latest.json",
+    "nonempty_runner": "verification/nonempty-runner-outputs/latest.json",
+    "dry_runs": "verification/dry-runs.json",
+    "reproduction": "reproducibility.json",
+    "source_review": "sources/source-review.json"
+  },
+  "remaining_limits": [
+    "No verified official background-inclusion rule for the earlier Dice component.",
+    "No empirical preference reversal in the two fixed image-only baselines.",
+    "Human review and final acceptance pending.",
+    "No historical leaderboard replay or paid agent experiment."
+  ],
+  "suffix_fix": {
+    "previous_build": "temporary-builds/pre-suffix-fix/packages-final",
+    "rebuild_comparison": "verification/suffix-fix/rebuild-comparison.json",
+    "runner_check": "verification/suffix-fix/runner-check.json",
+    "underscore_submission_check": "verification/suffix-fix/underscore-submission.json"
+  }
+}

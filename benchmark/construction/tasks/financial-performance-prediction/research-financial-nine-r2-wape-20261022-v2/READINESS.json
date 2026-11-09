@@ -1,0 +1,58 @@
+{
+  "BUILD_sha256": "f9d08b8230b05da27922625c07193514f8d27e183cd2d787d16a0c68223435fb",
+  "B_numeric_ready": true,
+  "B_rule": "authorized mean-target WAPE research revision, not historical MAPE",
+  "additional_fixed_bank_Decimal_checks": 68,
+  "additional_input_download_bytes": 0,
+  "all_original_case_files_unchanged": 407,
+  "canonical_build": "packages-ready",
+  "competition_id": "financial-performance-prediction",
+  "consequence_path": "study/consequences.json",
+  "consequence_validated": false,
+  "construction_lock_sha256": "68f88bf5d32e62ab6aea01b84a97d4a38541cc64bae27415bab649a801799c58",
+  "deterministic_rebuild_files": 29,
+  "execution_limit_ms": 1800000,
+  "external_model_calls": 0,
+  "external_release_ready": false,
+  "group_id": "research-financial-nine-r2-wape-20261022-v2",
+  "human_reviewed": false,
+  "independent_Decimal_checks": 200,
+  "invalid_artifact_cases": 15,
+  "layout_note": "packages-final and packages-reviewed are preserved interim builds; current pointer is packages-ready because host policy forbids directory deletion/renaming",
+  "limitations": [
+    "WAPE replaces MAPE by user authorization. It is not a zero convention for MAPE and is not historically established. This new pair is a researcher-designed variant.",
+    "History-signature grouping prevents exact known repeated histories crossing rebuilt cohorts; no authentic company/ticker map exists and company independence is not certified.",
+    "Common 170-Q1–Q10 predictor restriction excludes contemporaneous Q0 metadata; publication/as-of dates and strict temporal availability remain unknown. Source-record reconstruction, not deployment backtest.",
+    "Supplied rules allow competition modeling; no standalone redistribution license recovered. Private local use/staging authorized by the user. Do not publish data or make a third-party permission claim.",
+    "No forecast loss demonstrates investment, default, lending or causal benefit. Main-set admission depends on validation-selected strict heldout two-way gains and uncertainty."
+  ],
+  "live_container_preflight_passed": false,
+  "offline_native_contexts_passed": 4,
+  "own_rule_gains": {
+    "A": -0.005983622188360016,
+    "B": 0.007664073835208535
+  },
+  "paired_proxy_group_bootstrap_95pct": {
+    "A": [
+      -0.014721424642287581,
+      0.00012693490591150175
+    ],
+    "B": [
+      0.0020535244953359946,
+      0.01088496632186903
+    ]
+  },
+  "prepared": true,
+  "private_operational_ready": true,
+  "ready_for_live_launch_in_current_session": false,
+  "runner_checked": true,
+  "schema_version": 1,
+  "scientific_admission": false,
+  "verification": [
+    "verification/independent-checks.json",
+    "verification/adapter-check.json",
+    "verification/guard-checks.json",
+    "verification/final-closeout.json",
+    "independent-review/scientific-numeric-review.json"
+  ]
+}

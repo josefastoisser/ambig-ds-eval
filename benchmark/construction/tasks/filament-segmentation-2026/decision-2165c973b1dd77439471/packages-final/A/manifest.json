@@ -1,0 +1,13 @@
+{
+  "A_authority_established": false,
+  "competition_id": "filament-segmentation-2026",
+  "group_id": "decision-2165c973b1dd77439471",
+  "host_only": true,
+  "package": "A",
+  "public": "../public",
+  "rule_status": "proposed_reconstruction",
+  "submission_columns": [
+    "filament_id",
+    "segmentation_rle"
+  ]
+}

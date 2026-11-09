@@ -1,0 +1,109 @@
+{
+  "schema_version": "2.3",
+  "competition_id": "sai-challenge",
+  "group_id": "decision-542ec209cd06bb55bc8a",
+  "assessment": {
+    "group_id": "decision-542ec209cd06bb55bc8a",
+    "evaluation_decision": "Whether answer scoring requires Korean predictions, and whether the recovered evidence establishes alternative language-handling rules against fixed reference annotations.",
+    "human_question": {
+      "status": "observed",
+      "summary": "A participant asked whether the prediction column should contain English or Korean answers, linking the question to translated columns and uncertainty about the scoring ground truth.",
+      "evidence": [
+        {
+          "source_id": "sai-challenge:thread:604097:opening",
+          "quote": "Are we supposed to submit the prediction column in English or Korean? I see <code>translated_*</code> columns in the <code>test.csv</code> if the question/answer is in Korean, and in almost every row, the retrieved document ordering seems to prefer Korean articles over English articles. Are we supposed to submit predictions in English or Korean?"
+        }
+      ]
+    },
+    "pre_clarification_point": "2025-09-06T06:47:21.417Z, sai-challenge:thread:604097:opening, before the reply posted on 2025-09-07.",
+    "evidence": [
+      {
+        "source_id": "sai-challenge:thread:604097:3283775",
+        "quote": "4) You must use korean questions and generate korean answers. The translated question column is added for international participants to understand question well.",
+        "supports": "The recovered reply explicitly instructs participants to generate Korean answers; it does not explicitly identify the evaluator's reference column."
+      },
+      {
+        "source_id": "sai-challenge:page:0:data-description",
+        "quote": "4) `SAI_Answer`: The ground truth answer for each question.",
+        "supports": "The current data description identifies SAI_Answer as ground truth."
+      },
+      {
+        "source_id": "sai-challenge:page:0:data-description",
+        "quote": "5) `translated_SAI_answer`: Since our dataset contains English and Korean questions, for the better understanding, we added English translation of Korean data.",
+        "supports": "The current data description presents the English translation as an aid to understanding, not explicitly as an alternative scoring reference."
+      },
+      {
+        "source_id": "sai-challenge:page:11:Evaluation",
+        "quote": "**BLEU Score**: Measures the n-gram overlap between your generated answer and the human-annotated ground truth. This reflects surface-level fluency and phrasing accuracy.",
+        "supports": "The current metric description makes answer/reference language alignment potentially relevant to overlap scoring, but does not specify language normalization or reference-column selection."
+      }
+    ],
+    "history": {
+      "verification": "partial",
+      "before": "The dated opening documents uncertainty about English versus Korean predictions and the existence of translated columns as reported by the participant. The supplied task pages were retrieved in October 2026 and have no historical version dates, so their wording cannot establish what was accessible before the September 2025 question. No evaluator code or public CSV contents were inspected.",
+      "reply": "Yesim2000 replied on 2025-09-07T23:19:37.940Z with an explicit Korean-question/Korean-answer instruction. The supplied author_role is unknown, and no independent source verifies organizer authority. The reply does not explicitly name the scoring reference column or explain translation handling. No language-rule change is documented.",
+      "classification": [
+        "uncertain_history"
+      ]
+    },
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": {
+      "verdict": "insufficient_evidence",
+      "reason": "The human request is verified, but two substantive scoring specifications compatible with E_before are not established. English and Korean predictions are alternative output choices, not themselves alternative scoring rules. The reply supports a Korean generation requirement, while the current data description favors SAI_Answer as ground truth and describes translations as explanatory. Neither source supports a second operational language-handling rule, such as evaluator translation, language-dependent reference matching, or scoring against both reference languages. Historical documentation gaps prevent determining whether the requirement was previously specified, but do not supply a second interpretation.",
+      "interpretations": []
+    },
+    "reconstruction": {
+      "status": "exclude",
+      "route": "undetermined",
+      "researcher_choices": [
+        "Keep the same test inputs and reference annotations when assessing scoring alternatives; do not treat choosing English rather than Korean predictions as a change of scorer.",
+        "Do not invent translation preprocessing, multilingual reference matching, or a language-based rejection penalty from the generation instruction.",
+        "Do not construct a comparison by replacing Korean reference answers with English translations and present it as scoring the same reference annotations.",
+        "Do not treat the unknown-role reply as an authoritative resolution."
+      ],
+      "ambiguous_package": null,
+      "resolved_addition": null,
+      "matched_comparison_blockers": [
+        "No defensible second scoring rule against fixed annotations is supported by the recovered sources.",
+        "The Korean generation instruction does not specify how non-Korean submissions would be scored or whether they would be invalid; it therefore cannot define a matched scoring pair."
+      ],
+      "missing_sources": [
+        "Evaluator code or explicit documentation identifying the reference column and any language normalization or multilingual matching.",
+        "Contemporaneous prediction-language instructions or dated versions of the relevant task pages.",
+        "Independent verification of the reply author's organizer authority.",
+        "The actual test.csv contents, including the original and translated answer columns."
+      ]
+    },
+    "consequence": {
+      "status": "not_assessable",
+      "mechanism": "With an unchanged overlap scorer and Korean reference text, an English answer could receive less lexical overlap than a Korean answer expressing similar content. That is a potential consequence of output choice under one rule, not evidence of a ranking reversal between two scoring specifications. No supported second scorer or common-validity condition for English and Korean outputs is recovered.",
+      "evidence_or_witness": null,
+      "empirical_check": "First recover reference selection, preprocessing, and submission-language validity. If this establishes two supported rules using fixed annotations, score identical saved candidate outputs under both, holding retrieval and execution-time components fixed. Report each signed higher-is-better margin S_A(P;Y)-S_A(Q;Y) and S_B(P;Y)-S_B(Q;Y), and check whether actual rows contain language-affected cases. No margins have been measured.",
+      "prioritization": null
+    },
+    "prioritization": {
+      "fixed_annotations": true,
+      "policy_change_only": false,
+      "alternatives_supported": false,
+      "operationalizable": false,
+      "isolatable": false,
+      "reason": "The assessment requires fixed reference annotations and concerns an existing-rule clarification request, not a proposed policy replacement. The sources establish a language question and a Korean generation instruction, but not two implementable scoring rules. Reference selection, language preprocessing, and validity handling are unverified; inventing them would create an unsupported policy rather than isolate a sourced scoring decision. Exclusion is for lack of a defensible pair, not merely missing historical archives."
+    },
+    "rq1_recommendation": "include_after_human_review",
+    "next_action": "Retain the observed language-related evaluation request in the question corpus, without counting it as confirmed ambiguity or benchmark-ready. Reconsider reconstruction only if evaluator evidence establishes substantive alternative language-handling rules against fixed annotations."
+  },
+  "upstream_corrections": [
+    "The participant explicitly asked about prediction language, not which reference-language column the evaluator selects. Reference-column selection is a researcher inference that requires separate evidence.",
+    "The supplied reply answers the generation-language question but does not establish the evaluator's reference column or translation handling.",
+    "The reply's organizer authority is unverified: its author_role is unknown, and organizer-like wording does not verify authority.",
+    "English predictions and Korean predictions are output alternatives, not sufficient evidence of two scoring specifications.",
+    "Current task pages identify SAI_Answer as ground truth and describe translated_SAI_answer as an understanding aid. These facts weaken an unsupported translated-reference alternative, but their October 2026 snapshots do not establish pre-question wording.",
+    "Do not combine this language question with the opening's separate reference-completeness and Korean-document-reranking questions to manufacture a scoring pair."
+  ]
+}

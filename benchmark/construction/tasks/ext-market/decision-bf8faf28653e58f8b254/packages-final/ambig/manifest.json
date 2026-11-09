@@ -1,0 +1,11 @@
+{
+  "group_id": "decision-bf8faf28653e58f8b254",
+  "package": "ambig",
+  "private_source": "../private",
+  "public_source": "../public",
+  "ready": true,
+  "submission_columns": [
+    "id",
+    "result"
+  ]
+}

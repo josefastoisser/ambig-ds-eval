@@ -1,0 +1,62 @@
+{
+  "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/car-price-prediction-x/task.json": {
+    "sha256": "0617a0316df65f551ff8bdb58ccf1908dede280c86e477a76304b399aba9b37b",
+    "snapshot": "sources/03-task.json"
+  },
+  "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/raw/car-price-prediction-x/competition.json": {
+    "sha256": "90ca68613e5b5ad044825a3d2b740b13b80c32ef4ce10163ad0c0975cadfedd3",
+    "snapshot": "sources/04-competition.json"
+  },
+  "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/raw/car-price-prediction-x/pages.json": {
+    "sha256": "9f0c8fd8b20a9dc0a2e00ce1868a2fca0616a0a1c26c96349964112e1f6a2640",
+    "snapshot": "sources/05-pages.json"
+  },
+  "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/raw/car-price-prediction-x/topic_index/000001.json": {
+    "sha256": "8288844f0e37ddcfa606f3c182942955d6dd327913cdea5874659d728eb3017a",
+    "snapshot": "sources/06-000001.json"
+  },
+  "Ambig-DS-v3/RQ1/dataset_creation_skill/SKILL.md": {
+    "sha256": "9fe086c0bf0f87cfc0346537c0584953588f9b853c75b3bd6bd34a5d6562e5cf",
+    "snapshot": "sources/08-SKILL.md"
+  },
+  "Ambig-DS-v3/RQ1/dataset_quality_criteria.md": {
+    "sha256": "f96744d0f8862d44e393071e27df25dd39c5c236c8dcd44f9c384a0538a14f97",
+    "snapshot": "sources/09-dataset_quality_criteria.md"
+  },
+  "Ambig-DS-v3/RQ1/reports/community-2024-quality-rereview-20261021T105415Z/no_thread_shard_1/document_observations.json": {
+    "sha256": "c7256b511a45a8800e3d78c9943156ef4d77c959016400c0b94f66deaea56d9c",
+    "snapshot": "sources/07-document_observations.json"
+  },
+  "Ambig-DS-v3/RQ1/reports/next-2024-crossover-20261022/active_preparation_queue.json": {
+    "sha256": "c08429c884afeb7b89a48fcc6f4ccf6c4be4c2a69361329f6654d93be8fdb03a",
+    "snapshot": "sources/01-active_preparation_queue.json"
+  },
+  "Ambig-DS-v3/RQ1/reports/next-2024-crossover-20261022/agent_prompts/03_car_price.txt": {
+    "sha256": "cc3c4c0f41653133aa6cdd8765da8fd1b91aa569c065a4745b8b7d55775d66d8",
+    "snapshot": "sources/00-03_car_price.txt"
+  },
+  "Ambig-DS-v3/RQ1/reports/next-2024-crossover-20261022/cards/04_car-price-prediction-x.json": {
+    "sha256": "e5c55ff8500badd757e22607f9a9b2f4462e7eb204ad60f22d6b5a627460acd5",
+    "snapshot": "sources/02-04_car-price-prediction-x.json"
+  },
+  "Ambig-DS-v3/RQ2/TASK_PACKAGE_CONTRACT.md": {
+    "sha256": "19f94e09a59834557d42738ebf5aeaed48f26fb47f0ac1481e40eada020c6120",
+    "snapshot": "sources/10-TASK_PACKAGE_CONTRACT.md"
+  },
+  "Ambig-DS-v3/downloads/active-candidates-20261022/runs/20261022T162946479288Z/receipt.json": {
+    "sha256": "d5acdeb49377e4d011dcc564a7119393feabf352a27e16896c6f32c94cc6b7df",
+    "snapshot": "sources/11-receipt.json"
+  },
+  "Ambig-DS-v3/downloads/active-candidates-20261022/runs/20261022T163329529471Z/completed-files-verification.json": {
+    "sha256": "4256e93c8dbd81f474ca8d079e7e64e4bc54012cdca8094a121e6ca211cc3060",
+    "snapshot": "sources/14-completed-files-verification.json"
+  },
+  "Ambig-DS-v3/downloads/active-candidates-20261022/runs/20261022T163329529471Z/receipt.json": {
+    "sha256": "2d46bab15842173d157e71de44694a696c2406645c62f8c66cc3669e92508985",
+    "snapshot": "sources/12-receipt.json"
+  },
+  "Ambig-DS-v3/downloads/active-candidates-20261022/runs/20261022T170955909567Z/receipt.json": {
+    "sha256": "9d399813d25fde575e9729565ec20ba897d05ebe2de0ce64b7f0a9cf7968f603",
+    "snapshot": "sources/13-receipt.json"
+  }
+}

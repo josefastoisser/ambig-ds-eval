@@ -1,0 +1,19 @@
+{
+  "materials": {
+    "adapter.mjs": "1c18ecb049cd9060ab91e0b9d4df7cff20082d565529d795b5405e9739e5e6a6",
+    "answerer_A.md": "e6082d259a0fcfe244437fc86ed6074532b65bdae941b99fc8605465458ad3db",
+    "answerer_B.md": "a57e9a539849d9e9c3cfb1730eadfaa91e4c1dda7fa4ec83ebc4151a0cd58cc7",
+    "case-card.json": "d3129ad8fd5a12840d771eadc202d491273c3d90674768b5df728390fec227bf",
+    "consequence_study.py": "2eaf1285ac54415a65a133faacf1856dad6baffaf18f1a3396108464d5f48110",
+    "extract_data.py": "e5f407827772d0dbd6918481169579d8311399a40716fef9cf01b94425093c5f",
+    "grader.py": "e433ab2ecabf007f345dab0418e7750494c91acd5e2ec77b5211fd46f1337609",
+    "metric.py": "b6e8efa466202fa1d024abe24305f4d39ce75a76fa570fc6eb104353e04de0f7",
+    "prepare.py": "130cbfad1cf503f5d74d6ea9fbae1d3c650de8c09996dc91b89f7940d4c34f53",
+    "requirements-preparation.txt": "c03f65e9bf3997d37045fc5796fafebb3a30bd18e45404c10a367d1adccb8df2",
+    "sources.json": "08600644fd4e86d91d19d1b14b6a8b8437bde66ffe010c0aec8b11e6e9ac955b",
+    "verify.py": "021d05e010249024a0c9a4563989440370e29f3b2e3aab0efee81af4d948cb54"
+  },
+  "protocol_revision": "Persist every candidate CSV and its hash before opening private references; formulas, data, splits and candidate recipes unchanged.",
+  "seed": 2026,
+  "stage": "approved deterministic construction before real-data consequence measurements"
+}

@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "competition_id": "predict-potential-spammers-on-fiverr",
+  "decision": "candidate_found",
+  "coverage_limitations": [
+    "Task documents are current snapshots with unknown publication and version dates; historical wording and availability cannot be established.",
+    "Supplied discussion coverage is marked complete, but historical edits and deletions are unknown.",
+    "All supplied discussion author roles are unknown.",
+    "Public data, code, and external linked content are not included."
+  ],
+  "candidates": [
+    {
+      "candidate_id": "q1",
+      "evaluation_decision": "Which metric was actually used to rescore leaderboard submissions.",
+      "type_tags": [
+        "metric"
+      ],
+      "human_question": [
+        {
+          "source_id": "predict-potential-spammers-on-fiverr:thread:341191:1885253",
+          "quote": "Was this rescored as F1_score or Precision_score?"
+        },
+        {
+          "source_id": "predict-potential-spammers-on-fiverr:thread:341191:1885363",
+          "quote": "<p>Hi Aidan, in my CV, the F1_score is around 0.73. But in LB it is around 0.88. Can it be something else ?</p>"
+        }
+      ],
+      "why_in_scope": "Both questions ask which scoring metric applies to submitted predictions after leaderboard rescoring, rather than merely reporting model performance.",
+      "alternatives_explicitly_mentioned": [
+        "F1 score",
+        "Precision score",
+        "Accuracy",
+        "Macro F1 score"
+      ],
+      "reply_evidence": [
+        {
+          "source_id": "predict-potential-spammers-on-fiverr:thread:341191:opening",
+          "quote": "Our intention is that the LB will be based on the F1 score, and on the back end of the competition we have it set as the F1 score. However, it seems to still be scoring by accuracy."
+        },
+        {
+          "source_id": "predict-potential-spammers-on-fiverr:thread:341191:1885411",
+          "quote": "It was rescored with the Macro F1 Score."
+        },
+        {
+          "source_id": "predict-potential-spammers-on-fiverr:thread:341191:1885424",
+          "quote": "we rescored it with the Macro F1 Score evaluation metric."
+        }
+      ],
+      "task_evidence": [
+        {
+          "source_id": "predict-potential-spammers-on-fiverr:page:2:Evaluation",
+          "quote": "Submissions are evaluated using the macro F1 score."
+        }
+      ],
+      "context_flags": [
+        "answered",
+        "possibly_already_documented",
+        "possible_bug",
+        "unclear_history"
+      ],
+      "stage2_question": "Check the contemporaneous metric documentation and evaluator configuration, the authority of the replies, and whether the discrepancy reflected an implementation bug rather than an unclear scoring specification."
+    }
+  ],
+  "exclusion_summary": "Excluded acknowledgments and general announcements as standalone candidates because they contain no clarification request. Task documentation alone was not treated as evidence of a human question."
+}

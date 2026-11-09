@@ -1,0 +1,668 @@
+{
+  "schema_version": "2.0",
+  "competition_id": "WiDSWorldWide_GlobalDathon26",
+  "decision_group": {
+    "evaluation_decision": "Which prediction horizons enter the final score, specifically whether C-index uses only prob_12h rather than averaging across horizons",
+    "candidate_uids": [
+      "WiDSWorldWide_GlobalDathon26::670444::q2",
+      "WiDSWorldWide_GlobalDathon26::680745::q1"
+    ],
+    "historical_period": {
+      "start": null,
+      "end": null,
+      "description": "Repeated questions posted 2026-01-28 and 2026-03-10; grouped provisionally because no intervening rule change is supplied."
+    },
+    "additional_thread_ids": [
+      "673096",
+      "683765",
+      "689425",
+      "698793",
+      "704743"
+    ],
+    "document_source_ids": [
+      "WiDSWorldWide_GlobalDathon26:page:2:Evaluation",
+      "WiDSWorldWide_GlobalDathon26:page:4:data-description",
+      "WiDSWorldWide_GlobalDathon26:page:6:Code Requirements"
+    ],
+    "uncertainty_notes": [
+      "Merged because both questions concern the scoring role of prob_12h through the C-index; the March question's Brier omission is context for that same decision.",
+      "The January reply specifies 12-hour-only C-index input; the March reply is tentative. Neither reply's authority is established.",
+      "Split by historical regime if recovered evidence shows a scoring change between the two question dates."
+    ],
+    "missing_evidence": [
+      "Evaluator code identifying the C-index input column and Brier horizon weights.",
+      "Documentation versions available before each question and any intervening update history.",
+      "The linked discussion mentioned in the candidate summary but absent from the supplied inventory, and reply-author roles."
+    ],
+    "group_id": "decision-f7dc753322f0555a703a"
+  },
+  "candidate_questions": [
+    {
+      "candidate_id": "q2",
+      "evaluation_decision": "Whether the C-index is averaged across four prediction horizons or computed only from the 12-hour risk score.",
+      "type_tags": [
+        "metric",
+        "aggregation"
+      ],
+      "human_question": [
+        {
+          "source_id": "WiDSWorldWide_GlobalDathon26:thread:670444:opening",
+          "quote": "<h1>How does C-index work?</h1>\n<ul>\n<li>case1: (C_index12+C_index24+C_index48+C_index72)/4   </li>\n<li>case2: just C_index12 </li>\n</ul>"
+        }
+      ],
+      "why_in_scope": "This determines which submitted probability columns contribute to the C-index component of the ranking score.",
+      "alternatives_explicitly_mentioned": [
+        "(C_index12+C_index24+C_index48+C_index72)/4",
+        "just C_index12"
+      ],
+      "reply_evidence": [
+        {
+          "source_id": "WiDSWorldWide_GlobalDathon26:thread:670444:3398048",
+          "quote": "The&nbsp;C-index&nbsp;is&nbsp;computed once&nbsp;using&nbsp;time_to_hit_hours, event, and&nbsp;the&nbsp;12-hour&nbsp;risk score&nbsp;from&nbsp;the submission&nbsp;(it&nbsp;is&nbsp;not averaged&nbsp;across&nbsp;horizons, so case2)."
+        }
+      ],
+      "task_evidence": [
+        {
+          "source_id": "WiDSWorldWide_GlobalDathon26:page:2:Evaluation",
+          "quote": "**Hybrid Score = 0.3 x C-index + 0.7 x (1 - Weighted Brier Score)**"
+        },
+        {
+          "source_id": "WiDSWorldWide_GlobalDathon26:page:2:Evaluation",
+          "quote": "## C-index (30%)\n- Measures how well you rank fires by urgency\n- Higher is better (0.5 to 1.0)"
+        }
+      ],
+      "context_flags": [
+        "answered",
+        "unclear_history"
+      ],
+      "stage2_question": "Check whether the 12-hour-only C-index input was specified in documentation available before the question and whether the supplied clarification matches the implemented evaluator.",
+      "candidate_uid": "WiDSWorldWide_GlobalDathon26::670444::q2",
+      "competition_id": "WiDSWorldWide_GlobalDathon26",
+      "thread_id": "670444",
+      "question_dates": [
+        {
+          "source_id": "WiDSWorldWide_GlobalDathon26:thread:670444:opening",
+          "created_at": "2026-01-28T04:08:41.490Z"
+        }
+      ]
+    },
+    {
+      "candidate_id": "q1",
+      "evaluation_decision": "Whether the required prob_12h prediction contributes to the final score, including through the C-index despite its omission from the Weighted Brier Score.",
+      "type_tags": [
+        "metric",
+        "aggregation"
+      ],
+      "human_question": [
+        {
+          "source_id": "WiDSWorldWide_GlobalDathon26:thread:680745:opening",
+          "quote": "<p>However, the sample_submission.csv shows a <code>prob_12h</code> column. Does <code>prob_12h</code> impact the final score?</p>"
+        }
+      ],
+      "why_in_scope": "The author explicitly asks whether a submitted prediction horizon affects scoring, rather than merely asking about submission formatting.",
+      "alternatives_explicitly_mentioned": [
+        "prob_12h is used to compute the C-index.",
+        "The Weighted Brier Score uses only 24h, 48h, and 72h predictions."
+      ],
+      "reply_evidence": [
+        {
+          "source_id": "WiDSWorldWide_GlobalDathon26:thread:680745:3422957",
+          "quote": "<p>As far as I understand, <code>prob_12h</code> is used to compute the C-index."
+        }
+      ],
+      "task_evidence": [
+        {
+          "source_id": "WiDSWorldWide_GlobalDathon26:page:2:Evaluation",
+          "quote": "**Hybrid Score = 0.3 x C-index + 0.7 x (1 - Weighted Brier Score)**"
+        },
+        {
+          "source_id": "WiDSWorldWide_GlobalDathon26:page:2:Evaluation",
+          "quote": "- Final weighted average:\n  0.3 x Brier@24h + 0.4 x Brier@48h + 0.3 x Brier@72h"
+        },
+        {
+          "source_id": "WiDSWorldWide_GlobalDathon26:page:6:Code Requirements",
+          "quote": "- Strict schema: event_id, prob_12h, prob_24h, prob_48h, prob_72h"
+        }
+      ],
+      "context_flags": [
+        "answered",
+        "unclear_history"
+      ],
+      "stage2_question": "Check the evaluator's C-index calculation and contemporaneous documentation, including the unsupplied linked discussion, to verify whether and how prob_12h affects scoring and whether this was already documented when asked. The supplied reply is tentative and its author's role is unknown.",
+      "candidate_uid": "WiDSWorldWide_GlobalDathon26::680745::q1",
+      "competition_id": "WiDSWorldWide_GlobalDathon26",
+      "thread_id": "680745",
+      "question_dates": [
+        {
+          "source_id": "WiDSWorldWide_GlobalDathon26:thread:680745:opening",
+          "created_at": "2026-03-10T17:35:29.092Z"
+        }
+      ]
+    }
+  ],
+  "task_documents": [
+    {
+      "source_id": "WiDSWorldWide_GlobalDathon26:page:0:rules",
+      "page_name": "rules",
+      "url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/overview/rules",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-13T13:23:29.377153+00:00",
+      "text": "##ENTRY IN THIS COMPETITION CONSTITUTES YOUR ACCEPTANCE OF THESE OFFICIAL COMPETITION RULES.\n\n**[See Section 3.18 for defined terms](rules#18.-terms)**\n\n*The Competition named below is a skills-based competition to promote and further the field of data science. You must register via the Competition Website to enter. To enter the Competition, you must agree to these Official Competition Rules, which incorporate by reference the provisions and content of the Competition Website and any Specific Competition Rules herein (collectively, the \"Rules\"). Please read these Rules carefully before entry to ensure you understand and agree. You further agree that Submission in the Competition constitutes agreement to these Rules. You may not submit to the Competition and are not eligible to receive the prizes associated with this Competition unless you agree to these Rules. These Rules form a binding legal agreement between you and the Competition Sponsor with respect to the Competition. Your competition Submissions  must conform to the requirements stated on the Competition Website. Your Submissions will be scored based on the evaluation metric described on the Competition Website. Subject to compliance with the Competition Rules, Prizes, if any, will be awarded to Participants with the best scores, based on the merits of the data science models submitted. See below for the complete Competition Rules. For Competitions designated as hackathons by the Competition Sponsor (“Hackathons”), your Submissions will be judged by the Competition Sponsor based on the evaluation rubric set forth on the Competition Website (“Evaluation Rubric”).  The Prizes, if any, will be awarded to Participants with the highest ranking(s) as determined by the Competition Sponsor based on such rubric.*\n\n**You cannot sign up to Kaggle from multiple accounts and therefore you cannot enter or submit from multiple accounts.**\n\n<h3>1. COMPETITION-SPECIFIC TERMS</h3>\nWiDS Datathon Rules\nOne account per participant You cannot sign up to Kaggle from multiple accounts and therefore you cannot submit from multiple accounts.\n\nNo private sharing outside teams Privately sharing code or data outside of teams is not permitted. It's okay to share code if made available to all participants on the forums.\n\nTeam Mergers Team mergers are allowed and can be performed by the team leader. In order to merge, the combined team must have a total submission count less than or equal to the maximum allowed as of the merge date. The maximum allowed is the number of submissions per day multiplied by the number of days the competition has been running. Once you join or merge with another team, you cannot remove yourself from the team.\n\nTeam Limits The WiDS Datathon aims to inspire women worldwide to learn more about data science, and to create a supportive environment for women to connect with others in their community who share their interests. Toward these ends, we open the datathon to individuals or teams of up to 4; at least half of each team must be women (individuals identifying as female participants).\n\nSubmission Limits You may submit a maximum of 3 entries per day.\n\nYou may select up to 2 final submissions for judging.\n\n<h4>1. COMPETITION TITLE</h4> WiDS Global Datathon 2026: *Predicting Time-to-Threat for Evacuation Zones Using Survival Analysis*\n<h4>COMPETITION SPONSOR</h4>  [WiDS Worldwide](http://widsworldwide.org/), [WatchDuty](https://www.watchduty.org/about/about-us)\n<h4>3. COMPETITION SPONSOR ADDRESS</h4> WiDS Worldwide is a fiscally sponsored organization through Community Initiatives located at 1000 Broadway, Suite #480, Oakland, CA 94607\n\n<h4>4. COMPETITION WEBSITE</h4> https://www.kaggle.com/competitions/[INSERT]\nhttps://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26 with registration required at https://bit.ly/WiDSWorldWide_GlobalDatathon26\n\nKaggle Prizes:\n\nTop winners and outstanding performers will be introduced to WatchDuty to share their solutions and insights.\n\n** All participants may also submit their WiDStory sharing their experience, learnings, and growth with the WiDS Global Datathon for a chance to be featured through the WiDS Worldwide community. \n**Winners must have participated in the datathon through the WiDS Global Datathon Program to be considered for recognition. Please register here: https://bit.ly/WiDSWorldWide_GlobalDatathon26\n\n<h4>5. TOTAL PRIZES AVAILABLE: $25,000</h4> \n#### 1st place\n$3,000 Kaggle cash prize for the team\nWiDS Worldwide event ticket for each team member\nWiDS Datathon award certificate for each team member\n\n#### 2nd place\n$3,000 Kaggle cash prize for the team\nWiDS Worldwide event ticket for each team member\nWiDS Datathon award certificate for each team member\n\n#### 3rd place\n$3,000 Kaggle cash prize for the team\nWiDS Worldwide event ticket for each team member\nWiDS Datathon award certificate for each team member\n\n#### 4th place\n$3,000 Kaggle cash prize for the team\nWiDS Worldwide event ticket for each team member\nWiDS Datathon award certificate for each team member\n\n#### 5th place\n$3,000 Kaggle cash prize for the team\nWiDS Worldwide event ticket for each team member\nWiDS Datathon award certificate for each team member\n\n#### 1st place student team (Entire team must be students. Each participant must complete the prize form to qualify.)\n$2,500 Kaggle cash prize for the team\nWiDS Worldwide event ticket for each team member\nWiDS Datathon award certificate for each team member\n\n#### 2nd place student team (Entire team must be students. Each participant must complete the prize form to qualify.)\n$2,500 Kaggle cash prize for the team\nWiDS Worldwide event ticket for each team member\nWiDS Datathon award certificate for each team member\n\n#### Top high school team (Entire team must be high school students. Each participant must complete the prize form and the Minor Consent Form to qualify.)\n$2,500 Kaggle cash prize for the team\nWiDS Worldwide event ticket for each team member\nWiDS Datathon award certificate for each team member\n\n#### Top first-timer team (Entire team must be first-timers of the WiDS datathons. Each participant must complete the prize form to qualify.)\n$2,500 Kaggle cash prize for the team\nWiDS Worldwide event ticket for each team member\nWiDS Datathon award certificate for each team member\n\nAll WiDS Datathon winners will be announced on the WiDS website and on WiDS social media channels. Winners will be invited on calls to share their models and results and may be selected to share their WiDStory. \n\nSpecial thanks to Kaggle in support of our initiatives by donating cash prizes.\n\n\n<h4>6. WINNER LICENSE TYPE</h4> [OPEN SOURCE]\n\n<h4>7. DATA ACCESS AND USE</h4> [COMPETITION USE ONLY]\n\n\n###2. COMPETITION-SPECIFIC RULES \nIn addition to the provisions of the General Competition Rules below, you understand and agree to these Competition-Specific Rules required by the Competition Sponsor:\n\n####1. TEAM LIMITS\na. The maximum Team size is four (4).</h5>\nb. Team mergers are allowed and can be performed by the Team leader. In order to merge, the combined Team must have a total Submission count less than or equal to the maximum allowed as of the Team Merger Deadline. The maximum allowed is the number of Submissions per day multiplied by the number of days the competition has been running.  For Hackathons, each team is allowed one (1) Submission; any Submissions submitted by Participants before merging into a Team will be unsubmitted.</h5>\n\n####2. SUBMISSION LIMITS\na. You may submit a maximum of three (3) Submissions per day.</h5>\nb. You may select up to two (2) Final Submissions for judging.</h5>\nc. For Hackathons, each Team may submit one (1) Submission only.</h5>\n\n####3. COMPETITION TIMELINE\na. Competition Timeline dates (including Entry Deadline, Final Submission Deadline, Start Date, and Team Merger Deadline, as applicable) are reflected on the competition’s Overview > Timeline page.</h5>\n\n#### 4. COMPETITION DATA\n\na. Data Access and Use. [CHOOSE ONE OF THE 3 OPTIONS BELOW BASED ON WHAT THE SPONSOR CHOOSES IN THE SOW.]</h5>\n\nCompetitions are open to residents of the United States and worldwide, except that if you are a resident of Crimea, so-called Donetsk People's Republic (DNR) or Luhansk People's Republic (LNR), Cuba, Iran, Syria, North Korea, or are subject to U.S. export controls or sanctions, you may not enter the Competition. Other local rules and regulations may apply to you, so please check your local laws to ensure that you are eligible to participate in skills-based competitions. The Competition Sponsor reserves the right to award alternative Prizes where needed to comply with local laws.\n\nb. Data Security. </h5>\n\n1. You agree to use reasonable and suitable measures to prevent persons who have not formally agreed to these Rules from gaining access to the Competition Data. You agree not to transmit, duplicate, publish, redistribute or otherwise provide or make available the Competition Data to any party not participating in the Competition. You agree to notify Kaggle immediately upon learning of any possible unauthorized transmission of or unauthorized access to the Competition Data and agree to work with Kaggle to rectify any unauthorized transmission or access.</h6>\n\nb. Data Security.</h5>\n\n1. You agree to use reasonable and suitable measures to prevent persons who have not formally agreed to these Rules from gaining access to the Competition Data. You agree not to transmit, duplicate, publish, redistribute or otherwise provide or make available the Competition Data to any party not participating in the Competition. You agree to notify Kaggle immediately upon learning of any possible unauthorized transmission of or unauthorized access to the Competition Data and agree to work with Kaggle to rectify any unauthorized transmission or access.</h6>\n\n####5. WINNER LICENSE [OPEN SOURCE.]\n\na. Under Section 2.8 (Winners Obligations) of the General Rules below, you hereby grant and will grant the Competition Sponsor the following license(s) with respect to your Submission if you are a Competition winner:</h5>\n [*Open Source: You hereby license and will license your winning Submission and the source code used to generate the Submission under an Open Source Initiative-approved license (see [www.opensource.org] (http://www.opensource.org)) that in no event limits commercial use of such code or model containing or depending on such code. </h6>\n\n3. For generally commercially available software that you used to generate your Submission that is not owned by you, but that can be procured by the Competition Sponsor without undue expense, you do not need to grant the license in the preceding Section for that software. </h6>\n\n4. In the event that input data or pretrained models with an incompatible license are used to generate your winning solution, you do not need to grant an open source license in the preceding Section for that data and/or model(s). </h6>\n\nb. You may be required by the Sponsor to provide a detailed description of how the winning Submission was generated, to the Competition Sponsor’s specifications, as outlined in Section 2.8, Winner’s Obligations. This may include a detailed description of methodology, where one must be able to reproduce the approach by reading the description, and includes a detailed explanation of the architecture, preprocessing, loss function, training details, hyper-parameters, etc. The description should also include a link to a code repository with complete and detailed instructions so that the results obtained can be reproduced.</h7>\n \n####6. EXTERNAL DATA AND TOOLS\n\na. You may use data other than the Competition Data (“External Data”) to develop and test your Submissions. However, you will ensure the External Data is either publicly available and equally accessible to use by all Participants of the Competition for purposes of the competition at no cost to the other Participants, or satisfies the Reasonableness criteria as outlined in Section 2.6.b below. The ability to use External Data under this Section does not limit your other obligations under these Competition Rules, including but not limited to Section 2.8 (Winners Obligations). </h5>\n\nb. The use of external data and models is acceptable unless specifically prohibited by the Host. Because of the potential costs or restrictions (e.g., “geo restrictions”) associated with obtaining rights to use external data or certain software and associated tools, their use must be “reasonably accessible to all” and of “minimal cost”. Also, regardless of the cost challenges as they might affect all Participants during the course of the competition, the costs of potentially procuring a license for software used to generate a Submission, must also be considered. The Host will employ an assessment of whether or not the following criteria can exclude the use of the particular LLM, data set(s), or tool(s):</h5>\n\n1. Are Participants being excluded from a competition because of the \"excessive\" costs for access to certain LLMs, external data, or tools that might be used by other Participants. The Host will assess the excessive cost concern by applying a “Reasonableness” standard (the “Reasonableness Standard”). The Reasonableness Standard will be determined and applied by the Host in light of things like cost thresholds and accessibility.</h6>\n\n2. By way of example only, a small subscription charge to use additional elements of a large language model such as Gemini Advanced are acceptable if meeting the Reasonableness Standard of Sec. 8.2. Purchasing a license to use a proprietary dataset that exceeds the cost of a prize in the competition would not be considered reasonable.</h6>\n\nc. Automated Machine Learning Tools (“AMLT”)</h5>\n\n1. Individual Participants and Teams may use automated machine learning tool(s) (“AMLT”) (e.g., Google toML, H2O Driverless AI, etc.) to create a Submission, provided that the Participant or Team ensures that they have an appropriate license to the AMLT such that they are able to comply with the Competition Rules. </h6>\n\n####7. ELIGIBILITY\n\na. Unless otherwise stated in the Competition-Specific Rules above or prohibited by internal policies of the Competition Entities, employees, interns, contractors, officers and directors of Competition Entities may enter and participate in the Competition, but are not eligible to win any Prizes. \"Competition Entities\" means the Competition Sponsor, Kaggle Inc., and their respective parent companies, subsidiaries and affiliates. If you are such a Participant from a Competition Entity, you are subject to all applicable internal policies of your employer with respect to your participation.</h5>\n\n####8. WINNER’S OBLIGATIONS\n\na. As a condition to being awarded a Prize, a Prize winner must fulfill the following obligations:</h5>\n\n1. Deliver to the Competition Sponsor the final model's software code as used to generate the winning Submission and associated documentation. The delivered software code should follow [these documentation guidelines][5], must be capable of generating the winning Submission, and contain a description of resources required to build and/or run the executable code successfully. For avoidance of doubt, delivered software code should include training code, inference code, and a description of the required computational environment. For Hackathons, the Submission deliverables will be as described on the Competition Website, which may be information or materials that are not software code.\n\na. To the extent that the final model’s software code includes generally commercially available software that is not owned by you, but that can be procured by the Competition Sponsor without undue expense, then instead of delivering the code for that software to the Competition Sponsor, you must identify that software, method for procuring it, and any parameters or other information necessary to replicate the winning Submission; Individual Participants and Teams who create a Submission using an AMLT may win a Prize. However, for clarity, the potential winner’s Submission must still meet the requirements of these Rules, including but not limited to Section 2.5 (Winners License), Section 2.8 (Winners Obligations), and Section 3.14 (Warranty, Indemnity, and Release).” </h6>\n\nb. Individual Participants and Teams who create a Submission using an AMLT may win a Prize. However, for clarity, the potential winner’s Submission must still meet the requirements of these Rules,</h6>\n\n2. Grant to the Competition Sponsor the license to the winning Submission stated in the Competition Specific Rules above, and represent that you have the unrestricted right to grant that license;\n\n3. Sign and return all Prize acceptance documents as may be required by Competition Sponsor or Kaggle, including without limitation: (a) eligibility certifications; (b) licenses, releases and other agreements required under the Rules; and (c) U.S. tax forms (such as IRS Form W-9 if U.S. resident, IRS Form W-8BEN if foreign resident, or future equivalents).\n\n####9. GOVERNING LAW\n\na. Unless otherwise provided in the Competition Specific Rules above, all claims arising out of or relating to these Rules will be governed by California law, excluding its conflict of laws rules, and will be litigated exclusively in the Federal or State courts of Santa Clara County, California, USA. The parties consent to personal jurisdiction in those courts. If any provision of these Rules is held to be invalid or unenforceable, all remaining provisions of the Rules will remain in full force and effect.\n\n###3. GENERAL COMPETITION RULES - BINDING AGREEMENT\n####1. ELIGIBILITY\na. To be eligible to enter the Competition, you must be:</h5>\n1. a registered account holder at Kaggle.com; </h6>\n2. the older of 18 years old or the age of majority in your jurisdiction of residence (unless otherwise agreed to by Competition Sponsor and appropriate parental/guardian consents have been obtained by Competition Sponsor); </h6>\n3. not a resident of Crimea, so-called Donetsk People's Republic (DNR) or Luhansk People's Republic (LNR), Cuba, Iran, Syria, or North Korea; and</h6>\n4. not a person or representative of an entity under U.S. export controls or sanctions (see: [https://www.treasury.gov/resourcecenter/sanctions/Programs/Pages/Programs.aspx][1]).</h6>\n\nb. Competitions are open to residents of the United States and worldwide, except that if you are a resident of Crimea, so-called Donetsk People's Republic (DNR) or Luhansk People's Republic (LNR), Cuba, Iran, Syria, North Korea, or are subject to U.S. export controls or sanctions, you may not enter the Competition. Other local rules and regulations may apply to you, so please check your local laws to ensure that you are eligible to participate in skills-based competitions. The Competition Host reserves the right to forego or award alternative Prizes where needed to comply with local laws. If a winner is located in a country where prizes cannot be awarded, then they are not eligible to receive a prize.</h5>\n\nc. If you are entering as a representative of a company, educational institution or other legal entity, or on behalf of your employer, these rules are binding on you, individually, and the entity you represent or where you are an employee. If you are acting within the scope of your employment, or as an agent of another party, you warrant that such party or your employer has full knowledge of your actions and has consented thereto, including your potential receipt of a Prize. You further warrant that your actions do not violate your employer's or entity's policies and procedures.</h5>   \n\nd. The Competition Sponsor reserves the right to verify eligibility and to adjudicate on any dispute at any time. If you provide any false information relating to the Competition concerning your identity, residency, mailing address, telephone number, email address, ownership of right, or information required for entering the Competition, you may be immediately disqualified from the Competition.</h5>\n\n####2. SPONSOR AND HOSTING PLATFORM\n\na. The Competition is sponsored by Competition Sponsor named above. The Competition is hosted on behalf of Competition Sponsor by Kaggle Inc. (\"Kaggle\"). Kaggle is an independent contractor of Competition Sponsor, and is not a party to this or any agreement between you and Competition Sponsor. You understand that Kaggle has no responsibility with respect to selecting the potential Competition winner(s) or awarding any Prizes. Kaggle will perform certain administrative functions relating to hosting the Competition, and you agree to abide by the provisions relating to Kaggle under these Rules. As a Kaggle.com account holder and user of the Kaggle competition platform, remember you have accepted and are subject to the Kaggle Terms of Service at [www.kaggle.com/terms][2] in addition to these Rules.</h5>\n\n####3. COMPETITION PERIOD\na. For the purposes of Prizes, the Competition will run from the Start Date and time to the Final Submission Deadline (such duration the “Competition Period”). The Competition Timeline is subject to change, and Competition Sponsor may introduce additional hurdle deadlines during the Competition Period. Any updated or additional deadlines will be publicized on the Competition Website. It is your responsibility to check the Competition Website regularly to stay informed of any deadline changes. YOU ARE RESPONSIBLE FOR DETERMINING THE CORRESPONDING TIME ZONE IN YOUR LOCATION.</h5>\n\n####4. COMPETITION ENTRY\na. NO PURCHASE NECESSARY TO ENTER OR WIN. To enter the Competition, you must register on the Competition Website prior to the Entry Deadline, and follow the instructions for developing and entering your Submission through the Competition Website. Your Submissions must be made in the manner and format, and in compliance with all other requirements, stated on the Competition Website (the \"Requirements\"). Submissions must be received before any Submission deadlines stated on the Competition Website. Submissions not received by the stated deadlines will not be eligible to receive a Prize.</h5>\nb. Except as expressly allowed in Hackathons as set forth on the Competition Website, submissions may not use or incorporate information from hand labeling or human prediction of the validation dataset or test data records.</h5>\nc. If the Competition is a multi-stage competition with temporally separate training and/or test data, one or more valid Submissions may be required during each Competition stage in the manner described on the Competition Website in order for the Submissions to be Prize eligible.\nd. Submissions are void if they are in whole or part illegible, incomplete, damaged, altered, counterfeit, obtained through fraud, or late. Competition Sponsor reserves the right to disqualify any entrant who does not follow these Rules, including making a Submission that does not meet the Requirements. \n\n####5. INDIVIDUALS AND TEAMS\na. Individual Account. You may make Submissions only under one, unique Kaggle.com account. You will be disqualified if you make Submissions through more than one Kaggle account, or attempt to falsify an account to act as your proxy. You may submit up to the maximum number of Submissions per day as specified on the Competition Website. </h5>\nb. Teams. If permitted under the Competition Website guidelines, multiple individuals may collaborate as a Team; however, you may join or form only one Team. Each Team member must be a single individual with a separate Kaggle account. You must register individually for the Competition before joining a Team. You must confirm your Team membership to make it official by responding to the Team notification message sent to your Kaggle account. Team membership may not exceed the Maximum Team Size stated on the Competition Website.</h5>\nc. Team Merger. Teams (or individual Participants) may request to merge via the Competition Website. Team mergers may be allowed provided that: (i) the combined Team does not exceed the Maximum Team Size; (ii) the number of Submissions made by the merging Teams does not exceed the number of Submissions permissible for one Team at the date of the merger request; (iii) the merger is completed before the earlier of: any merger deadline or the Competition deadline; and (iv) the proposed combined Team otherwise meets all the requirements of these Rules. \nd. Private Sharing. No private sharing outside of Teams. Privately sharing code or data outside of Teams is not permitted. It's okay to share code if made available to all Participants on the forums.</h5>\n\n####6. SUBMISSION CODE REQUIREMENTS\na. Private Code Sharing. Unless otherwise specifically permitted under the Competition Website or Competition Specific Rules above, during the Competition Period, you are not allowed to privately share source or executable code developed in connection with or based upon the Competition Data or other source or executable code relevant to the Competition (“Competition Code”). This prohibition includes sharing Competition Code between separate Teams, unless a Team merger occurs. Any such sharing of Competition Code is a breach of these Competition Rules and may result in disqualification.</h5>\nb. Public Code Sharing. You are permitted to publicly share Competition Code, provided that such public sharing does not violate the intellectual property rights of any third party. If you do choose to share Competition Code or other such code, you are required to share it on Kaggle.com on the discussion forum or notebooks associated specifically with the Competition for the benefit of all competitors. By so sharing, you are deemed to have licensed the shared code under an Open Source Initiative-approved license (see [www.opensource.org][3]) that in no event limits commercial use of such Competition Code or model containing or depending on such Competition Code.</h5>\nc. Use of Open Source. Unless otherwise stated in the Specific Competition Rules above, if open source code is used in the model to generate the Submission, then you must only use open source code licensed under an Open Source Initiative-approved license (see [www.opensource.org][4]) that in no event limits commercial use of such code or model containing or depending on such code.</h5>\n\n####7. DETERMINING WINNERS\na. Each Submission will be scored and/or ranked by the evaluation metric, or Evaluation Rubric (in the case of Hackathon Competitions),stated on the Competition Website. During the Competition Period, the current ranking will be visible on the Competition Website's Public Leaderboard. The potential winner(s) are determined solely by the leaderboard ranking on the Private Leaderboard, subject to compliance with these Rules. The Public Leaderboard will be based on the public test set and the Private Leaderboard will be based on the private test set.  There will be no leaderboards for Hackathon Competitions.</h5>\nb. In the event of a tie, the Submission that was entered first to the Competition will be the winner. In the event a potential winner is disqualified for any reason, the Submission that received the next highest score rank will be chosen as the potential winner. For Hackathon Competitions, each of the top Submissions will get a unique ranking and there will be no tiebreakers. </h5>\n\n####8. NOTIFICATION OF WINNERS & DISQUALIFICATION\na. The potential winner(s) will be notified by email.</h5> \nb. If a potential winner (i) does not respond to the notification attempt within one (1) week from the first notification attempt or (ii) notifies Kaggle within one week after the Final Submission Deadline that the potential winner does not want to be nominated as a winner or does not want to receive a Prize, then, in each case (i) and (ii) such potential winner will not receive any Prize, and an alternate potential winner will be selected from among all eligible entries received based on the Competition’s judging criteria.</h5>\nc. In case (i) and (ii) above Kaggle may disqualify the Participant.  However, in case (ii) above, if requested by Kaggle, such potential winner may provide code and documentation to verify the Participant’s compliance with these Rules. If the potential winner provides code and documentation to the satisfaction of Kaggle, the Participant will not be disqualified pursuant to this paragraph.</h5>\nd. Competition Sponsor reserves the right to disqualify any Participant from the Competition if the Competition Sponsor reasonably believes that the Participant has attempted to undermine the legitimate operation of the Competition by cheating, deception, or other unfair playing practices or abuses, threatens or harasses any other Participants, Competition Sponsor or Kaggle.</h5>\ne. A disqualified Participant may be removed from the Competition leaderboard, at Kaggle's sole discretion. If a Participant is removed from the Competition Leaderboard, additional winning features associated with the Kaggle competition platform, for example Kaggle points or medals, may also not be awarded.</h5>\nf. The final leaderboard list will be publicly displayed at Kaggle.com. Determinations of Competition Sponsor are final and binding.</h5>\n\n####9. PRIZES\na. Prize(s) are as described on the Competition Website and are only available for winning during the time period described on the Competition Website. The odds of winning any Prize depends on the number of eligible Submissions received during the Competition Period and the skill of the Participants. </h5>\nb. All Prizes are subject to Competition Sponsor's review and verification of the Participant’s eligibility and compliance with these Rules, and the compliance of the winning Submissions with the Submissions Requirements. In the event that the Submission demonstrates non-compliance with these Competition Rules, Competition Sponsor may at its discretion take either of the following actions: (i) disqualify the Submission(s); or (ii) require the potential winner to remediate within one week after notice all issues identified in the Submission(s) (including, without limitation, the resolution of license conflicts, the fulfillment of all obligations required by software licenses, and the removal of any software that violates the software restrictions).</h5>\nc. A potential winner may decline to be nominated as a Competition winner in accordance with Section 3.8.</h5>\nd. Potential winners must return all required Prize acceptance documents within two (2) weeks following notification of such required documents, or such potential winner will be deemed to have forfeited the prize and another potential winner will be selected. Prize(s) will be awarded within approximately thirty (30) days after receipt by Competition Sponsor or Kaggle of the required Prize acceptance documents. Transfer or assignment of a Prize is not allowed. </h5>\ne. You are not eligible to receive any Prize if you do not meet the Eligibility requirements in Section 2.7 and Section 3.1 above.</h5>\nf. If a Team wins a monetary Prize, the Prize money will be allocated in even shares between the eligible Team members, unless the Team unanimously opts for a different Prize split and notifies Kaggle before Prizes are issued.</h5>\n\n####10. TAXES\na. ALL TAXES IMPOSED ON PRIZES ARE THE SOLE RESPONSIBILITY OF THE WINNERS. Payments to potential winners are subject to the express requirement that they submit all documentation requested by Competition Sponsor or Kaggle for compliance with applicable state, federal, local and foreign (including provincial) tax reporting and withholding requirements. Prizes will be net of any taxes that Competition Sponsor is required by law to withhold. If a potential winner fails to provide any required documentation or comply with applicable laws, the Prize may be forfeited and Competition Sponsor may select an alternative potential winner. Any winners who are U.S. residents will receive an IRS Form-1099 in the amount of their Prize.</h5>\n\n####11. GENERAL CONDITIONS\na. All federal, state, provincial and local laws and regulations apply.</h5>\n\n####12. PUBLICITY\na. You agree that Competition Sponsor, Kaggle and its affiliates may use your name and likeness for advertising and promotional purposes without additional compensation, unless prohibited by law.</h5>\n\n####13. PRIVACY\na. You acknowledge and agree that Competition Sponsor and Kaggle may collect, store, share and otherwise use personally identifiable information provided by you during the Kaggle account registration process and the Competition, including but not limited to, name, mailing address, phone number, and email address (“Personal Information”). Kaggle acts as an independent controller with regard to its collection, storage, sharing, and other use of this Personal Information, and will use this Personal Information in accordance with its Privacy Policy <[www.kaggle.com/privacy][6]>, including for administering the Competition. As a Kaggle.com account holder, you have the right to request access to, review, rectification, portability or deletion of any personal data held by Kaggle about you by logging into your account and/or contacting Kaggle Support at <[www.kaggle.com/contact][7]>.</h5>\nb. As part of Competition Sponsor performing this contract between you and the Competition Sponsor, Kaggle will transfer your Personal Information to Competition Sponsor, which acts as an independent controller with regard to this Personal Information. As a controller of such Personal Information, Competition Sponsor agrees to comply with all U.S. and foreign data protection obligations with regard to your Personal Information. Kaggle will transfer your Personal Information to Competition Sponsor in the country specified in the Competition Sponsor Address listed above, which may be a country outside the country of your residence. Such country may not have privacy laws and regulations similar to those of the country of your residence.</h5>\n\n####14. WARRANTY, INDEMNITY AND RELEASE \na. You warrant that your Submission is your own original work and, as such, you are the sole and exclusive owner and rights holder of the Submission, and you have the right to make the Submission and grant all required licenses.  You agree not to make any Submission that: (i) infringes any third party proprietary rights, intellectual property rights, industrial property rights, personal or moral rights or any other rights, including without limitation, copyright, trademark, patent, trade secret, privacy, publicity or confidentiality obligations, or defames any person; or (ii) otherwise violates any applicable U.S. or foreign state or federal law.</h5>\nb. To the maximum extent permitted by law, you indemnify and agree to keep indemnified Competition Entities at all times from and against any liability, claims, demands, losses, damages, costs and expenses resulting from any of your acts, defaults or omissions and/or a breach of any warranty set forth herein. To the maximum extent permitted by law, you agree to defend, indemnify and hold harmless the Competition Entities from and against any and all claims, actions, suits or proceedings, as well as any and all losses, liabilities, damages, costs and expenses (including reasonable attorneys fees) arising out of or accruing from: (a) your Submission or other material uploaded or otherwise provided by you that infringes any third party proprietary rights, intellectual property rights, industrial property rights, personal or moral rights or any other rights, including without limitation, copyright, trademark, patent, trade secret, privacy, publicity or confidentiality obligations, or defames any person; (b) any misrepresentation made by you in connection with the Competition; (c) any non-compliance by you with these Rules or any applicable U.S. or foreign state or federal law; (d) claims brought by persons or entities other than the parties to these Rules arising from or related to your involvement with the Competition; and (e) your acceptance, possession, misuse or use of any Prize, or your participation in the Competition and any Competition-related activity.</h5>\nc. You hereby release Competition Entities from any liability associated with: (a) any malfunction or other problem with the Competition Website; (b) any error in the collection, processing, or retention of any Submission; or (c) any typographical or other error in the printing, offering or announcement of any Prize or winners.</h5>\n\n####15. INTERNET\na. Competition Entities are not responsible for any malfunction of the Competition Website or any late, lost, damaged, misdirected, incomplete, illegible, undeliverable, or destroyed Submissions or entry materials due to system errors, failed, incomplete or garbled computer or other telecommunication transmission malfunctions, hardware or software failures of any kind, lost or unavailable network connections, typographical or system/human errors and failures, technical malfunction(s) of any telephone network or lines, cable connections, satellite transmissions, servers or providers, or computer equipment, traffic congestion on the Internet or at the Competition Website, or any combination thereof, which may limit a Participant’s ability to participate.</h5>\n\n####16. RIGHT TO CANCEL, MODIFY OR DISQUALIFY\na. If for any reason the Competition is not capable of running as planned, including infection by computer virus, bugs, tampering, unauthorized intervention, fraud, technical failures, or any other causes which corrupt or affect the administration, security, fairness, integrity, or proper conduct of the Competition, Competition Sponsor reserves the right to cancel, terminate, modify or suspend the Competition. Competition Sponsor further reserves the right to disqualify any Participant who tampers with the submission process or any other part of the Competition or Competition Website.  Any attempt by a Participant to deliberately damage any website, including the Competition Website, or undermine the legitimate operation of the Competition is a violation of criminal and civil laws. Should such an attempt be made, Competition Sponsor and Kaggle each reserves the right to seek damages from any such Participant to the fullest extent of the applicable law.</h5>\n\n####17. NOT AN OFFER OR CONTRACT OF EMPLOYMENT\na. Under no circumstances will the entry of a Submission, the awarding of a Prize, or anything in these Rules be construed as an offer or contract of employment with Competition Sponsor or any of the Competition Entities. You acknowledge that you have submitted your Submission voluntarily and not in confidence or in trust. You acknowledge that no confidential, fiduciary, agency, employment or other similar relationship is created between you and Competition Sponsor or any of the Competition Entities by your acceptance of these Rules or your entry of your Submission.</h5>\n\n####18. DEFINITIONS\na. \"Competition Data\" are the data or datasets available from the Competition Website for the purpose of use in the Competition, including any prototype or executable code provided on the Competition Website. The Competition Data will contain private and public test sets. Which data belongs to which set will not be made available to Participants. </h5>\nb. An “Entry” is when a Participant has joined, signed up, or accepted the rules of a competition. Entry is required to make a Submission to a competition.</h5>\nc. A “Final Submission” is the Submission selected by the user, or automatically selected by Kaggle in the event not selected by the user, that is/are used for final placement on the competition leaderboard.</h5>\nd. A “Participant” or “Participant User” is an individual who participates in a competition by entering the competition and making a Submission.</h5>\ne. The “Private Leaderboard” is a ranked display of Participants’ Submission scores against the private test set. The Private Leaderboard determines the final standing in the competition.</h5>\nf. The “Public Leaderboard” is a ranked display of Participants’ Submission scores against a representative sample of the test data. This leaderboard is visible throughout the competition.\ng. A “Sponsor” is responsible for hosting the competition, which includes but is not limited to providing the data for the competition, determining winners, and enforcing competition rules.</h5>\nh. A “Submission” is anything provided by the Participant to the Sponsor to be evaluated for competition purposes and determine leaderboard position. A Submission may be made as a model, notebook, prediction file, or other format as determined by the Sponsor.</h5>\ni. A “Team” is one or more Participants participating together in a Kaggle competition, by officially merging together as a Team within the competition platform.</h5>\n\n  [1]: https://www.treasury.gov/resource-center/sanctions/Programs/Pages/Programs.aspx\n  [2]: http://www.kaggle.com/terms\n  [3]: http://www.opensource.org\n  [4]: http://www.opensource.org\n  [5]: https://www.kaggle.com/WinningModelDocumentationGuidelines\n  [6]: http://www.kaggle.com/privacy\n  [7]: http://www.kaggle.com/contact\n\n\n\n\n\n\n\n\n\n"
+    },
+    {
+      "source_id": "WiDSWorldWide_GlobalDathon26:page:1:Description",
+      "page_name": "Description",
+      "url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/overview/Description",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-13T13:23:29.377153+00:00",
+      "text": "## Problem\n\nWhen a wildfire ignites, emergency managers and responders must decide which communities to warn, when to warn them, and where to position scarce resources. Decisions must be made before certainty is available. The response requires both prioritization (which fires are most urgent soon) and calibrated risk estimates (how likely a fire is to threaten evacuation zones within actionable time windows). \n\nThis competition turns that operational need into a survival analysis challenge. You will generate calibrated probability forecasts across multiple time horizons to support real-world decisions.\n\n## Real-World Context\nMany wildfire forecasting approaches reduce the task to a single question. Will this fire become dangerous. Emergency response needs more. Decisions are time-bound and comparative. How soon is a threat likely. How confident should we be. Which incident should move to the front of the queue when crews, aircraft, and messaging capacity are limited.\n\nThis competition addresses that gap by framing the task as survival analysis using real early-incident signals. The dataset captures wildfire perimeter dynamics and their spatial relationship to evacuation zones. Features are computed strictly from the first five hours after the initial perimeter observation, t0. The target is the time from t0 plus 5 hours until the fire comes within 5 km of any evacuation zone centroid.\n\n## Survival Analysis Framing and Censoring\nThis is right-censored survival analysis:\n- If a fire hits within the 72-hour window, event = 1 and time_to_hit_hours is the observed time from t0+5h.\n- If a fire does not hit within 72 hours, event = 0 and time_to_hit_hours is the last observed time in the window (<= 72).\n\nParticipants do not predict a single time. They submit survival probabilities that a hit occurs by 12h, 24h, 48h, and 72h. The strongest solutions will deliver two outcomes at once. They will rank fires correctly by urgency for triage and produce calibrated probabilities that can support threshold-based decisions."
+    },
+    {
+      "source_id": "WiDSWorldWide_GlobalDathon26:page:2:Evaluation",
+      "page_name": "Evaluation",
+      "url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/overview/Evaluation",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-13T13:23:29.377153+00:00",
+      "text": "Primary Metric:\n\n**Hybrid Score = 0.3 x C-index + 0.7 x (1 - Weighted Brier Score)**\n\n## C-index (30%)\n- Measures how well you rank fires by urgency\n- Higher is better (0.5 to 1.0)\n\n## Weighted Brier Score (70%)\n- Measures calibration at 24h, 48h, 72h\n- Uses censor-aware evaluation:\n  - Hits: 1 if hit by horizon H, else 0\n  - Censored after H: 0\n  - Censored before H: excluded\n- Final weighted average:\n  0.3 x Brier@24h + 0.4 x Brier@48h + 0.3 x Brier@72h\n\n### Why 48h Is Weighted Highest\n- 24-48 hours is the strongest operational value zone\n- 48h is emphasized because it balances actionable lead time with decision urgency.\n- 72h is included for extended planning, but it can be less operationally immediate than earlier horizons.\n\n"
+    },
+    {
+      "source_id": "WiDSWorldWide_GlobalDathon26:page:3:Timeline",
+      "page_name": "Timeline",
+      "url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/overview/Timeline",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-13T13:23:29.377153+00:00",
+      "text": "* **January 28, 2026** - Start Date. \n* **April 24, 2026** - Entry Deadline. You must accept the competition rules before this date in order to compete. \n* **April 24, 2026** - Team Merger Deadline. This is the last day participants may join or merge teams. \n* **May 1, 2026** - Final Submission Deadline. \n\nAll deadlines are at 11:59 PM UTC on the corresponding day unless otherwise noted. The competition organizers reserve the right to update the contest timeline if they deem it necessary."
+    },
+    {
+      "source_id": "WiDSWorldWide_GlobalDathon26:page:4:data-description",
+      "page_name": "data-description",
+      "url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/overview/data-description",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-13T13:23:29.377153+00:00",
+      "text": "## Data Limitations and Scarcity\nThis page describes the data, provided files, their formats, and the required submission format.\n\nThe dataset contains 316 wildfire events with verified early-stage perimeter observations and confirmed outcomes.\n\n### What you receive\nFeatures computed strictly from the first five hours after initial perimeter detection. These represent early spread dynamics and spatial relationships to evacuation zones.\n\n###What you predict\n\nFour probabilities for each fire. Each probability represents the likelihood that the fire comes within 5 km of an evacuation zone centroid by the horizon.\nprob_12h\nprob_24h\nprob_48h\nprob_72h\n\n###Understanding the labels\nThis is right-censored survival data.\nIf a fire reaches an evacuation zone within 72 hours, event is 1 and time_to_hit_hours is observed.\n If a fire does not reach an evacuation zone within 72 hours, event is 0 and time_to_hit_hours is censored at the last available observation.\n\n###Why 316 fires and not 3,000\nMost wildfires do not have both requirements needed for reliable labels.\nEarly perimeter updates within the first five hours for feature extraction\n\nSufficient follow-up perimeter observations to confirm whether and when the threshold was reached.\nThis constraint is structural, not accidental. It reflects how real incident data is collected. It also changes what good modeling looks like.\n\n This competition therefore emphasizes:\n- Survival-aware modeling\n- Proper handling of censoring\n- Calibration over raw accuracy\n\n## Dataset Size\n- Train: 221 rows (69 hits, 152 censored)\n- Test: 95 rows\n- Total fires: 316\n\n## Submission Format\nCSV with one row per event_id and four probability columns:\nevent_id, prob_12h, prob_24h, prob_48h, prob_72h\n\n## Files\n- train.csv: Training data with features and targets\n- test.csv: Test data with features only (no targets)\n- sample_submission.csv: Example submission in the correct format\n- metaData.csv: Column definitions and data dictionary\n\n## Columns\n### Identifier\n- event_id: Anonymized fire event identifier (stable random remap, no temporal meaning)\n\n### Targets (train only)\n- time_to_hit_hours: Time from t0+5h until fire comes within 5 km of an evac zone (hours). For censored events (never hit within 72h), this is the last observed time within the window (<= 72).\n- event: Event indicator, 1 if fire hit within 72h, 0 if censored (never hit)\n\n### Temporal Coverage (first 5h only)\n- num_perimeters_0_5h: Number of perimeters within first 5 hours\n- dt_first_last_0_5h: Time span between first and last perimeter (hours)\n- low_temporal_resolution_0_5h: Flag, 1 if dt < 0.5h or only 1 perimeter, else 0\n\n### Growth Features\n- area_first_ha: Initial fire area at t0 (hectares)\n- area_growth_abs_0_5h: Absolute area growth (hectares)\n- area_growth_rel_0_5h: Relative area growth (fraction)\n- area_growth_rate_ha_per_h: Area growth rate (hectares/hour)\n- log1p_area_first: Log(1 + initial area)\n- log1p_growth: Log(1 + absolute growth)\n- log_area_ratio_0_5h: Log ratio of final to initial area\n- relative_growth_0_5h: Relative growth (same as area_growth_rel_0_5h)\n- radial_growth_m: Change in effective radius (meters)\n- radial_growth_rate_m_per_h: Rate of radial growth (meters/hour)\n\n### Centroid Kinematics\n- centroid_displacement_m: Total displacement of fire centroid (meters)\n- centroid_speed_m_per_h: Speed of centroid movement (meters/hour)\n- spread_bearing_deg: Bearing/direction of fire spread (degrees)\n- spread_bearing_sin: Sine of spread bearing (circular encoding)\n- spread_bearing_cos: Cosine of spread bearing (circular encoding)\n\n### Distance to Evacuation Zone Centroids\n- dist_min_ci_0_5h: Minimum distance to nearest evac zone centroid (meters)\n- dist_std_ci_0_5h: Standard deviation of distances\n- dist_change_ci_0_5h: Change in distance (d5 - d0, negative = closing)\n- dist_slope_ci_0_5h: Linear slope of distance vs time (meters/hour)\n- closing_speed_m_per_h: Speed at which fire is closing distance (m/hour, positive = closing)\n- closing_speed_abs_m_per_h: Absolute closing speed\n- projected_advance_m: Projected advance toward evac zone (d0 - d5)\n- dist_accel_m_per_h2: Acceleration in distance change (meters/hour^2)\n- dist_fit_r2_0_5h: R^2 of linear fit to distance vs time\n\n### Directionality\n- alignment_cos: Cosine of angle between fire motion and evac direction\n- alignment_abs: Absolute alignment between fire motion and evac direction (0-1, higher = more aligned)\n- cross_track_component: Sideways drift component\n- along_track_speed: Speed component toward/away from evac\n\n### Temporal Metadata\n- event_start_hour: Hour of day when fire started (0-23)\n- event_start_dayofweek: Day of week (0 = Monday, 6 = Sunday)\n- event_start_month: Month when fire started (1-12)\n\n## Acronyms and Short Terms\n- t0: Fire start time (first perimeter observation)\n- 5h: Feature window length (first 5 hours after t0)\n- evac: Evacuation zone\n- ci: Centroid-to-centroid distance\n\nFull column definitions are in metaData.csv.\n\n# File Descriptions\n## train.csv\n221 rows.\nContains:\n- event_id\n- 34 features\n- time_to_hit_hours\n- event\n\n## test.csv\n95 rows.\nContains:\n- event_id\n- 34 features\n(No targets)\n\n## sample_submission.csv\nCorrect schema example.\n95 rows with placeholder probabilities.\n\n## metaData.csv\nData dictionary describing:\n- Column meanings\n- Feature categories\n- Target definitions"
+    },
+    {
+      "source_id": "WiDSWorldWide_GlobalDathon26:page:5:Prizes",
+      "page_name": "Prizes",
+      "url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/overview/Prizes",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-13T13:23:29.377153+00:00",
+      "text": "Prizes will be awarded for the top teams leaders on the Kaggle leaderboard at the close of the competition, as well as to the top performing student team, high school team, and first-timer team. All prize categories are determined by the Kaggle leaderboard ranking. \n\nIn order to qualify for prizes, participants must be registered for the WiDS Datathon and need to have accepted these competition rules. Please note: In order to encourage broader recognition previous WiDS Datathon winners may compete but are not eligible for monetary prizes.\n\n#### 1st place\n$3,000 Kaggle cash prize for the team\nWiDS Datathon award certificate for each team member\n\n#### 2nd place\n$3,000 Kaggle cash prize for the team\nWiDS Datathon award certificate for each team member\n\n#### 3rd place\n$3,000 Kaggle cash prize for the team\nWiDS Datathon award certificate for each team member\n\n#### 4th place\n$3,000 Kaggle cash prize for the team\nWiDS Datathon award certificate for each team member\n\n#### 5th place\n$3,000 Kaggle cash prize for the team\nWiDS Datathon award certificate for each team member\n\n#### 1st place student team (Entire team must be students. Each participant must complete the prize form to qualify.)\n$2,500 Kaggle cash prize for the team\nWiDS Datathon award certificate for each team member\n\n#### 2nd place student team (Entire team must be students. Each participant must complete the prize form to qualify.)\n$2,500 Kaggle cash prize for the team\nWiDS Datathon award certificate for each team member\n\n#### Top high school team (Entire team must be high school students. Each participant must complete the prize form and the Minor Consent Form to qualify.)\n$2,500 Kaggle cash prize for the team\nWiDS Datathon award certificate for each team member\n\n#### Top first-timer team (Entire team must be first-timers of the WiDS datathons. Each participant must complete the prize form to qualify.)\n$2,500 Kaggle cash prize for the team\nWiDS Datathon award certificate for each team member\n\nAll WiDS Datathon winners will be announced on the WiDS website and on WiDS social media channels. Winners will be invited on calls to share their models and results and may be selected to share their WiDStory. \n\nSpecial thanks to Kaggle in support of our initiatives by donating cash prizes."
+    },
+    {
+      "source_id": "WiDSWorldWide_GlobalDathon26:page:6:Code Requirements",
+      "page_name": "Code Requirements",
+      "url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/overview/Code Requirements",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-13T13:23:29.377153+00:00",
+      "text": "## Submission Validation\n- Strict schema: event_id, prob_12h, prob_24h, prob_48h, prob_72h\n- IDs must match the test set exactly; no missing/extra/duplicate IDs\n- Probabilities must be in [0, 1]\n- Monotonicity enforced row-wise (prob_12h <= prob_24h <= prob_48h <= prob_72h)"
+    },
+    {
+      "source_id": "WiDSWorldWide_GlobalDathon26:page:7:abstract",
+      "page_name": "abstract",
+      "url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/overview/abstract",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-13T13:23:29.377153+00:00",
+      "text": "When a wildfire ignites, emergency managers face an impossible question with incomplete information. Which fires will reach populated areas? How quickly? And which communities should prepare first?\n\nThis year's WiDS Global Datathon challenges participants to build survival models that answer these questions using only the earliest signals available. Your task is to predict the probability that a wildfire will threaten an evacuation zone within 12, 24, 48, and 72 hours, drawing on data from just the first five hours after ignition.\n\nThe goal is not a single prediction but a calibrated forecast across multiple time horizons. Emergency responders need both urgency rankings (which fires demand immediate attention) and probability estimates they can trust when making high-stakes decisions about evacuations, resource deployment, and public alerts."
+    },
+    {
+      "source_id": "WiDSWorldWide_GlobalDathon26:page:8:About WatchDuty:",
+      "page_name": "About WatchDuty:",
+      "url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/overview/About WatchDuty:",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-13T13:23:29.377153+00:00",
+      "text": "![](https://www.googleapis.com/download/storage/v1/b/kaggle-user-content/o/inbox%2F16304969%2Fb9a6594dd21eb76152c52328ec17c965%2FWatch_Duty_Logo.jpg?generation=1769465991015659&alt=media)\n\n**[Watch Duty](https://www.watchduty.org/)** is revolutionizing emergency alerts by delivering life-saving information when it’s needed most. As disasters become more frequent and severe, outdated alert systems continue to fail communities and first responders when every second counts.\n\nBorn from lived experience and powered by first responders, engineers, radio operators, and fire spotters, Watch Duty is a nonprofit that delivers hyperlocal, real-time updates to over 6 million users across 22 states. With a lean team of 20 staff and 200+ volunteer firefighters, dispatchers, and radio operators, we provide ground-level intelligence through map-integrated alerts fueled by scanners, cameras, and social feeds that are tailored to the communities that need them most.\n\nDuring the 2025 LA wildfires, we became the #1 most downloaded app, surpassing ChatGPT as the top free app, proving massive public demand for trusted alerts. We took twice the load of Wikipedia (100k requests per second) during the LA fires when all other systems crashed. Watch Duty became the signal in the noise and we provide this information for free."
+    },
+    {
+      "source_id": "WiDSWorldWide_GlobalDathon26:page:9:Acknowledgements",
+      "page_name": "Acknowledgements",
+      "url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/overview/Acknowledgements",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-13T13:23:29.377153+00:00",
+      "text": "###WiDS Global Datathon Team\n\nThe WiDS Global Datathon thrives because of the people who bring their skills, creativity, and passion to its development. We are proud to recognize the following contributors whose diverse experiences and perspectives enrich the Datathon community. Their work reflects the collaborative ethos of WiDS by applying data science to real-world challenges, inspiring peers, and advancing knowledge.\n\n[**Jaylin Gonzalez**](https://www.linkedin.com/in/jalyin-gonzalez-92a94523a/)\n\nJaylin Gonzalez is pursuing a dual degree in Computer Science and Data Science at Pace University, where she develops machine learning models to integrate sensor data, energy use, and environmental factors for sustainability solutions. Her work in predicting trends to reduce carbon footprints highlights the applied value of data science. As a mentor and volunteer, Jaylin brings the same collaborative commitment to her community, embodying the WiDS vision of impact through knowledge sharing and service."
+    }
+  ],
+  "discussion": [
+    {
+      "thread_id": "670444",
+      "comment_id": "opening",
+      "source_id": "WiDSWorldWide_GlobalDathon26:thread:670444:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/discussion/670444",
+      "created_at": "2026-01-28T04:08:41.490Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-13T13:27:51.150120+00:00",
+      "author_name": "minerppdy",
+      "author_role": "unknown",
+      "text": "Questions about metrics and censoring\n\n<p><a href=\"https://www.kaggle.com/macruzbar\" target=\"_blank\">@macruzbar</a> <a href=\"https://www.kaggle.com/widsdatathon2024\" target=\"_blank\">@widsdatathon2024</a> I would greatly appreciate a detailed explanation of these questions.</p>\n<h1>What is the precise meaning of censored data? I noticed different descriptions in the Overview:</h1>\n<ul>\n<li>1. Fire does not hit within 72 hours</li>\n</ul>\n<blockquote>\n  <p>This is right-censored survival analysis:\n  If a fire hits within the 72-hour window, event = 1 and time_to_hit_hours is the observed time from t0+5h.\n  If a fire does not hit within 72 hours, event = 0 and time_to_hit_hours is the last observed time in the window (&lt;= 72).</p>\n</blockquote>\n<ul>\n<li>2. Fire does not hit before  time_to_hit_hours, but we don't know the fire status after that</li>\n</ul>\n<blockquote>\n  <p>Uses censor-aware evaluation:\n  Hits: 1 if hit by horizon H, else 0\n  Censored after H: 0\n  Censored before H: excluded</p>\n</blockquote>\n<h1>How does C-index work?</h1>\n<ul>\n<li>case1: (C_index12+C_index24+C_index48+C_index72)/4   </li>\n<li>case2: just C_index12 </li>\n</ul>\n<h1>Will censoring-aware evaluation be applied to the c-index?</h1>",
+      "body_available": true
+    },
+    {
+      "thread_id": "670444",
+      "comment_id": "3398048",
+      "source_id": "WiDSWorldWide_GlobalDathon26:thread:670444:3398048",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/discussion/670444#comment-3398048",
+      "created_at": "2026-01-28T14:06:14.920Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-13T13:27:51.150120+00:00",
+      "author_name": "widsdatathon",
+      "author_role": "unknown",
+      "text": "<p>Hello,</p>\n<p>I'm one of the hosts for the competition and wanted to provide clarification and respond to your questions:\n&nbsp;&nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;&nbsp;&nbsp;Meaning of censored data (event = 0):\n&nbsp;&nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;&nbsp;&nbsp;This is a right-censored survival setup with a 72-hour observation window.\n&nbsp;&nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;&nbsp;&nbsp;event = 1 means the fire reached the evacuation zone within the 72-hour window.\n&nbsp;&nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;&nbsp;&nbsp;event = 0 means the fire did not reach the zone during the observation window. In that case, time_to_hit_hours is the last&nbsp;time we observed the fire within the window (so it’s not the true time of a hit that might occur later).</p>\n<p><strong>Why there appear to be&nbsp;“two descriptions” of censoring:</strong>\n&nbsp;&nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;&nbsp;&nbsp;These&nbsp;are describing two&nbsp;different things: the&nbsp;data semantics vs. the evaluation&nbsp;rule.\n&nbsp;&nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;&nbsp;&nbsp;The dataset description&nbsp;explains what time_to_hit_hours and event mean in&nbsp;the solution/labels.\n&nbsp;&nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;&nbsp;&nbsp;The metric&nbsp;description explains how we convert those&nbsp;values into horizon-specific labels&nbsp;for evaluation.\n&nbsp;&nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;&nbsp;&nbsp;So there isn’t a contradiction: one is “what the fields&nbsp;mean,” and the&nbsp;other is “how we score&nbsp;predictions at a&nbsp;given horizon.”</p>\n<p><strong>How horizon-based Brier&nbsp;scoring handles&nbsp;censoring:</strong>\n&nbsp;&nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;&nbsp;&nbsp;For each horizon&nbsp;H, we&nbsp;score whether the fire&nbsp;hit by&nbsp;H.\n&nbsp;&nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;&nbsp;&nbsp;If the fire&nbsp;hit by horizon&nbsp;H, it’s treated&nbsp;as a&nbsp;positive&nbsp;(label 1).\n&nbsp;&nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;&nbsp;&nbsp;If the fire&nbsp;is censored but&nbsp;its&nbsp;last&nbsp;observed&nbsp;time is&nbsp;after horizon&nbsp;H, it’s treated as a&nbsp;negative&nbsp;for that horizon&nbsp;(label&nbsp;0), because we know it did not hit by H.\n&nbsp;&nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;&nbsp;&nbsp;If the fire is censored before horizon H, it’s excluded from the Brier calculation at that&nbsp;horizon, because we don’t have enough information to&nbsp;say whether it would have hit&nbsp;by H.</p>\n<p><strong>How the&nbsp;C-index is&nbsp;computed:</strong>\n&nbsp;&nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;&nbsp;&nbsp;The&nbsp;C-index&nbsp;is&nbsp;computed once&nbsp;using&nbsp;time_to_hit_hours, event, and&nbsp;the&nbsp;12-hour&nbsp;risk score&nbsp;from&nbsp;the submission&nbsp;(it&nbsp;is&nbsp;not averaged&nbsp;across&nbsp;horizons, so case2).\n&nbsp;&nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;&nbsp;&nbsp;The&nbsp;C-index already accounts for&nbsp;censoring through which pairs are comparable, so there’s&nbsp;no&nbsp;extra&nbsp;“censoring&nbsp;rule” applied on top of&nbsp;it.</p>\n<p>Feel free to ask any other questions and we will clarify. </p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "670444",
+      "comment_id": "3400657",
+      "source_id": "WiDSWorldWide_GlobalDathon26:thread:670444:3400657",
+      "parent_comment_id": "3398048",
+      "url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/discussion/670444#comment-3400657",
+      "created_at": "2026-02-02T02:27:42.120Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-13T13:27:51.150120+00:00",
+      "author_name": "minerppdy",
+      "author_role": "unknown",
+      "text": "<p>Thank you for your answer, but I am still confused. <a href=\"https://www.kaggle.com/widsdatathon2024\" target=\"_blank\">@widsdatathon2024</a> </p>\n<ul>\n<li>1.  For example, there is a row where event == 0 and time_to_hit_hours == 46.\nIt is clear that the fire did not reach the evacuation zone within 46 hours, but we don't known  whether/when the fire reached the evacuation zone between 46h and 72h according to the general definition of right-censoring and censor-aware evaluation, right? But from the quoted description below , We can get a conclusion that all fires with event==0  did not reach the evacuation zone within 72 hours. If so, time_to_hit_hours is totally useless for fires with event==0 , since the  real time_to_hit_hours is must bigger than 72. </li>\n</ul>\n<blockquote>\n  <p>If a fire does not hit within 72 hours, event = 0 and time_to_hit_hours is the last observed time in the window (&lt;= 72).   </p>\n  <p>event: Event indicator, 1 if fire hit within 72h, 0 if censored (never hit)</p>\n</blockquote>\n<ul>\n<li>2. I got the same result like <a href=\"https://www.kaggle.com/lamdang\" target=\"_blank\">@lamdang</a> , using only the dist_min_ci_0_5h（with threshold 5km) alone can perfectly distinguish (with 100% accuracy) whether event equals 0 or not，is it a coincidence? And according to the definition of dist_min_ci_0_5h(minimum distance to nearest evac zone), time_to_hit_hours of the all fires with event=1(dist_min_ci_0_5h&lt;5km)  should be less than 5h.</li>\n</ul>",
+      "body_available": true
+    },
+    {
+      "thread_id": "670444",
+      "comment_id": "3400931",
+      "source_id": "WiDSWorldWide_GlobalDathon26:thread:670444:3400931",
+      "parent_comment_id": "3400657",
+      "url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/discussion/670444#comment-3400931",
+      "created_at": "2026-02-02T16:12:10.410Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-13T13:27:51.150120+00:00",
+      "author_name": "widsdatathon",
+      "author_role": "unknown",
+      "text": "<p>First, on what event&nbsp;=&nbsp;0 and&nbsp;time_to_hit_hours&nbsp;mean:\n    •   This&nbsp;is&nbsp;a&nbsp;right-censored&nbsp;survival&nbsp;dataset&nbsp;with&nbsp;a&nbsp;72-hour&nbsp;observation&nbsp;window.\n    •   event&nbsp;=&nbsp;1 means&nbsp;a&nbsp;hit&nbsp;was&nbsp;observed&nbsp;within&nbsp;that&nbsp;window.\n    •   event&nbsp;=&nbsp;0 means&nbsp;a&nbsp;hit was&nbsp;not&nbsp;observed&nbsp;within&nbsp;the window. Importantly, time_to_hit_hours&nbsp;is&nbsp;the last&nbsp;time we&nbsp;observed&nbsp;the&nbsp;situation within&nbsp;the window, not&nbsp;the time&nbsp;of&nbsp;a&nbsp;hit. After&nbsp;that&nbsp;point, we&nbsp;simply&nbsp;don’t&nbsp;have&nbsp;an observed&nbsp;outcome in&nbsp;this dataset&nbsp;row.\nWhy&nbsp;time_to_hit_hours&nbsp;is&nbsp;still&nbsp;informative&nbsp;for&nbsp;censored&nbsp;rows:\n    •   Even&nbsp;when we&nbsp;don’t&nbsp;observe a&nbsp;hit, the&nbsp;last&nbsp;observed&nbsp;time&nbsp;tells&nbsp;you&nbsp;how long&nbsp;the&nbsp;fire-zone&nbsp;situation&nbsp;was&nbsp;tracked&nbsp;without&nbsp;a&nbsp;hit&nbsp;being&nbsp;observed.\n    •   A&nbsp;censored&nbsp;row&nbsp;with&nbsp;a&nbsp;longer&nbsp;last-observed&nbsp;time&nbsp;provides&nbsp;stronger&nbsp;evidence&nbsp;that&nbsp;“no&nbsp;hit&nbsp;occurred&nbsp;up&nbsp;to at&nbsp;least&nbsp;that&nbsp;time” than&nbsp;a&nbsp;censored&nbsp;row&nbsp;with&nbsp;a&nbsp;shorter&nbsp;last-observed&nbsp;time. That’s&nbsp;meaningful&nbsp;information&nbsp;in survival&nbsp;modeling; it’s not&nbsp;“useless,” it’s the&nbsp;core of&nbsp;how&nbsp;censoring&nbsp;contributes&nbsp;signal.\nOn&nbsp;the conclusion&nbsp;“then&nbsp;the&nbsp;true&nbsp;time_to_hit&nbsp;must&nbsp;be&nbsp;&gt; 72”:\n    •   What&nbsp;we&nbsp;can&nbsp;say&nbsp;from&nbsp;event&nbsp;=&nbsp;0 is:&nbsp;“no&nbsp;hit&nbsp;was&nbsp;observed&nbsp;within the&nbsp;72-hour&nbsp;window.”\n    •   We&nbsp;should&nbsp;not&nbsp;over-interpret&nbsp;that&nbsp;into&nbsp;a&nbsp;physical/causal statement&nbsp;like&nbsp;“the&nbsp;fire&nbsp;definitely&nbsp;never&nbsp;hit&nbsp;later” or&nbsp;“the&nbsp;true&nbsp;hit&nbsp;time&nbsp;is&nbsp;guaranteed&nbsp;to&nbsp;be&nbsp;&gt;&nbsp;72” in&nbsp;the&nbsp;real&nbsp;world. In&nbsp;a&nbsp;right-censored&nbsp;dataset, the&nbsp;point&nbsp;is&nbsp;that&nbsp;the outcome&nbsp;after&nbsp;the&nbsp;last observed&nbsp;time&nbsp;is&nbsp;not&nbsp;part&nbsp;of&nbsp;the&nbsp;labeled&nbsp;observation&nbsp;for&nbsp;that&nbsp;row.\nHow&nbsp;this&nbsp;ties&nbsp;to&nbsp;the&nbsp;horizon-based&nbsp;metric:\n    •   The dataset&nbsp;semantics&nbsp;(“what&nbsp;the&nbsp;fields mean”) and the&nbsp;metric&nbsp;logic&nbsp;(“how&nbsp;we&nbsp;evaluate&nbsp;at each&nbsp;horizon”) are&nbsp;distinct&nbsp;but&nbsp;consistent.\n    •   For&nbsp;horizon-based&nbsp;Brier&nbsp;scoring, for&nbsp;each&nbsp;horizon&nbsp;H&nbsp;we&nbsp;evaluate&nbsp;only&nbsp;cases&nbsp;where&nbsp;the&nbsp;label&nbsp;at&nbsp;H&nbsp;is&nbsp;actually&nbsp;knowable&nbsp;from&nbsp;the&nbsp;observation:\n    •   If&nbsp;a&nbsp;hit&nbsp;is&nbsp;observed&nbsp;by&nbsp;H, it’s&nbsp;treated&nbsp;as&nbsp;positive&nbsp;for&nbsp;that&nbsp;horizon.\n    •   If&nbsp;the&nbsp;case&nbsp;is&nbsp;censored&nbsp;and&nbsp;the&nbsp;last&nbsp;observed&nbsp;time&nbsp;is&nbsp;after&nbsp;H, it’s&nbsp;treated&nbsp;as&nbsp;negative&nbsp;for&nbsp;that&nbsp;horizon&nbsp;(we&nbsp;know it was&nbsp;not&nbsp;observed&nbsp;to&nbsp;hit&nbsp;by&nbsp;H).\n    •   If&nbsp;the&nbsp;case&nbsp;is&nbsp;censored before&nbsp;H, it’s&nbsp;excluded&nbsp;at that&nbsp;horizon&nbsp;because&nbsp;we do&nbsp;not&nbsp;have&nbsp;enough&nbsp;information&nbsp;to&nbsp;label&nbsp;“hit&nbsp;by&nbsp;H” vs&nbsp;“no&nbsp;hit&nbsp;by&nbsp;H.”\nOn&nbsp;C-index:\n    •   The C-index&nbsp;is&nbsp;computed&nbsp;once&nbsp;using&nbsp;the&nbsp;12h&nbsp;risk&nbsp;score&nbsp;and&nbsp;the&nbsp;(time_to_hit_hours, event) pair, and&nbsp;it&nbsp;is&nbsp;already&nbsp;censor-aware&nbsp;through&nbsp;which&nbsp;pairs&nbsp;are&nbsp;comparable. We&nbsp;don’t&nbsp;apply&nbsp;additional&nbsp;horizon-based censoring&nbsp;rules&nbsp;to&nbsp;it.\nFinally, on&nbsp;strong&nbsp;relationships between&nbsp;early-distance&nbsp;features&nbsp;and&nbsp;event/censoring:\n    •   It’s&nbsp;reasonable&nbsp;to&nbsp;see strong&nbsp;associations&nbsp;between early&nbsp;geometry/distance&nbsp;features&nbsp;and&nbsp;whether&nbsp;a&nbsp;hit is observed within&nbsp;the window. That&nbsp;does&nbsp;not&nbsp;imply&nbsp;a&nbsp;deterministic rule, leakage, or&nbsp;that&nbsp;any&nbsp;single&nbsp;feature&nbsp;will&nbsp;universally separate&nbsp;cases.\n    •   In real&nbsp;emergency&nbsp;datasets, censoring&nbsp;is&nbsp;often&nbsp;informative&nbsp;and&nbsp;operationally&nbsp;driven&nbsp;(e.g., coverage, observation&nbsp;availability, evolving&nbsp;conditions) rather&nbsp;than&nbsp;purely&nbsp;random. Survival&nbsp;methods&nbsp;are&nbsp;designed&nbsp;to&nbsp;handle&nbsp;that&nbsp;reality, but&nbsp;we&nbsp;still&nbsp;encourage&nbsp;participants&nbsp;to&nbsp;validate&nbsp;their&nbsp;modeling&nbsp;assumptions&nbsp;carefully&nbsp;rather than&nbsp;relying on&nbsp;any&nbsp;single shortcut&nbsp;interpretation.\nThanks&nbsp;for&nbsp;the&nbsp;thoughtful&nbsp;questions&nbsp;— this&nbsp;is&nbsp;exactly&nbsp;the kind&nbsp;of&nbsp;nuance&nbsp;that&nbsp;comes&nbsp;up&nbsp;in&nbsp;survival problems, and it’s worth&nbsp;clarifying.\nFirst, on what event&nbsp;=&nbsp;0 and&nbsp;time_to_hit_hours&nbsp;mean:\n    •   This&nbsp;is&nbsp;a&nbsp;right-censored&nbsp;survival&nbsp;dataset&nbsp;with&nbsp;a&nbsp;72-hour&nbsp;observation&nbsp;window.\n    •   event&nbsp;=&nbsp;1 means&nbsp;a&nbsp;hit&nbsp;was&nbsp;observed&nbsp;within&nbsp;that&nbsp;window.\n    •   event&nbsp;=&nbsp;0 means&nbsp;a&nbsp;hit was&nbsp;not&nbsp;observed&nbsp;within&nbsp;the window. Importantly, time_to_hit_hours&nbsp;is&nbsp;the last&nbsp;time we&nbsp;observed&nbsp;the&nbsp;situation within&nbsp;the window, not&nbsp;the time&nbsp;of&nbsp;a&nbsp;hit. After&nbsp;that&nbsp;point, we&nbsp;simply&nbsp;don’t&nbsp;have&nbsp;an observed&nbsp;outcome in&nbsp;this dataset&nbsp;row.\nWhy&nbsp;time_to_hit_hours&nbsp;is&nbsp;still&nbsp;informative&nbsp;for&nbsp;censored&nbsp;rows:\n    •   Even&nbsp;when we&nbsp;don’t&nbsp;observe a&nbsp;hit, the&nbsp;last&nbsp;observed&nbsp;time&nbsp;tells&nbsp;you&nbsp;how long&nbsp;the&nbsp;fire-zone&nbsp;situation&nbsp;was&nbsp;tracked&nbsp;without&nbsp;a&nbsp;hit&nbsp;being&nbsp;observed.\n    •   A&nbsp;censored&nbsp;row&nbsp;with&nbsp;a&nbsp;longer&nbsp;last-observed&nbsp;time&nbsp;provides&nbsp;stronger&nbsp;evidence&nbsp;that&nbsp;“no&nbsp;hit&nbsp;occurred&nbsp;up&nbsp;to at&nbsp;least&nbsp;that&nbsp;time” than&nbsp;a&nbsp;censored&nbsp;row&nbsp;with&nbsp;a&nbsp;shorter&nbsp;last-observed&nbsp;time. That’s&nbsp;meaningful&nbsp;information&nbsp;in survival&nbsp;modeling; it’s not&nbsp;“useless,” it’s the&nbsp;core of&nbsp;how&nbsp;censoring&nbsp;contributes&nbsp;signal.\nOn&nbsp;the conclusion&nbsp;“then&nbsp;the&nbsp;true&nbsp;time_to_hit&nbsp;must&nbsp;be&nbsp;&gt; 72”:\n    •   What&nbsp;we&nbsp;can&nbsp;say&nbsp;from&nbsp;event&nbsp;=&nbsp;0 is:&nbsp;“no&nbsp;hit&nbsp;was&nbsp;observed&nbsp;within the&nbsp;72-hour&nbsp;window.”\n    •   We&nbsp;should&nbsp;not&nbsp;over-interpret&nbsp;that&nbsp;into&nbsp;a&nbsp;physical/causal statement&nbsp;like&nbsp;“the&nbsp;fire&nbsp;definitely&nbsp;never&nbsp;hit&nbsp;later” or&nbsp;“the&nbsp;true&nbsp;hit&nbsp;time&nbsp;is&nbsp;guaranteed&nbsp;to&nbsp;be&nbsp;&gt;&nbsp;72” in&nbsp;the&nbsp;real&nbsp;world. In&nbsp;a&nbsp;right-censored&nbsp;dataset, the&nbsp;point&nbsp;is&nbsp;that&nbsp;the outcome&nbsp;after&nbsp;the&nbsp;last observed&nbsp;time&nbsp;is&nbsp;not&nbsp;part&nbsp;of&nbsp;the&nbsp;labeled&nbsp;observation&nbsp;for&nbsp;that&nbsp;row.\nHow&nbsp;this&nbsp;ties&nbsp;to&nbsp;the&nbsp;horizon-based&nbsp;metric:\n    •   The dataset&nbsp;semantics&nbsp;(“what&nbsp;the&nbsp;fields mean”) and the&nbsp;metric&nbsp;logic&nbsp;(“how&nbsp;we&nbsp;evaluate&nbsp;at each&nbsp;horizon”) are&nbsp;distinct&nbsp;but&nbsp;consistent.\n    •   For&nbsp;horizon-based&nbsp;Brier&nbsp;scoring, for&nbsp;each&nbsp;horizon&nbsp;H&nbsp;we&nbsp;evaluate&nbsp;only&nbsp;cases&nbsp;where&nbsp;the&nbsp;label&nbsp;at&nbsp;H&nbsp;is&nbsp;actually&nbsp;knowable&nbsp;from&nbsp;the&nbsp;observation:\n    •   If&nbsp;a&nbsp;hit&nbsp;is&nbsp;observed&nbsp;by&nbsp;H, it’s&nbsp;treated&nbsp;as&nbsp;positive&nbsp;for&nbsp;that&nbsp;horizon.\n    •   If&nbsp;the&nbsp;case&nbsp;is&nbsp;censored&nbsp;and&nbsp;the&nbsp;last&nbsp;observed&nbsp;time&nbsp;is&nbsp;after&nbsp;H, it’s&nbsp;treated&nbsp;as&nbsp;negative&nbsp;for&nbsp;that&nbsp;horizon&nbsp;(we&nbsp;know it was&nbsp;not&nbsp;observed&nbsp;to&nbsp;hit&nbsp;by&nbsp;H).\n    •   If&nbsp;the&nbsp;case&nbsp;is&nbsp;censored before&nbsp;H, it’s&nbsp;excluded&nbsp;at that&nbsp;horizon&nbsp;because&nbsp;we do&nbsp;not&nbsp;have&nbsp;enough&nbsp;information&nbsp;to&nbsp;label&nbsp;“hit&nbsp;by&nbsp;H” vs&nbsp;“no&nbsp;hit&nbsp;by&nbsp;H.”\nOn&nbsp;C-index:\n    •   The C-index&nbsp;is&nbsp;computed&nbsp;once&nbsp;using&nbsp;the&nbsp;12h&nbsp;risk&nbsp;score&nbsp;and&nbsp;the&nbsp;(time_to_hit_hours, event) pair, and&nbsp;it&nbsp;is&nbsp;already&nbsp;censor-aware&nbsp;through&nbsp;which&nbsp;pairs&nbsp;are&nbsp;comparable. We&nbsp;don’t&nbsp;apply&nbsp;additional&nbsp;horizon-based censoring&nbsp;rules&nbsp;to&nbsp;it.\nFinally, on&nbsp;strong&nbsp;relationships between&nbsp;early-distance&nbsp;features&nbsp;and&nbsp;event/censoring:\n    •   It’s&nbsp;reasonable&nbsp;to&nbsp;see strong&nbsp;associations&nbsp;between early&nbsp;geometry/distance&nbsp;features&nbsp;and&nbsp;whether&nbsp;a&nbsp;hit is observed within&nbsp;the window. That&nbsp;does&nbsp;not&nbsp;imply&nbsp;a&nbsp;deterministic rule, leakage, or&nbsp;that&nbsp;any&nbsp;single&nbsp;feature&nbsp;will&nbsp;universally separate&nbsp;cases.\n    •   In real&nbsp;emergency&nbsp;datasets, censoring&nbsp;is&nbsp;often&nbsp;informative&nbsp;and&nbsp;operationally&nbsp;driven&nbsp;(e.g., coverage, observation&nbsp;availability, evolving&nbsp;conditions) rather&nbsp;than&nbsp;purely&nbsp;random. Survival&nbsp;methods&nbsp;are&nbsp;designed&nbsp;to&nbsp;handle&nbsp;that&nbsp;reality, but&nbsp;we&nbsp;still&nbsp;encourage&nbsp;participants&nbsp;to&nbsp;validate&nbsp;their&nbsp;modeling&nbsp;assumptions&nbsp;carefully&nbsp;rather than&nbsp;relying on&nbsp;any&nbsp;single shortcut&nbsp;interpretation.</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "670444",
+      "comment_id": "3400520",
+      "source_id": "WiDSWorldWide_GlobalDathon26:thread:670444:3400520",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/discussion/670444#comment-3400520",
+      "created_at": "2026-02-01T17:26:46.407Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-13T13:27:51.150120+00:00",
+      "author_name": "Lam Dang",
+      "author_role": "unknown",
+      "text": "<p>Based on my analysis here : <a href=\"https://www.kaggle.com/code/lamdang/is-censoring-random-or-deterministic\" target=\"_blank\">https://www.kaggle.com/code/lamdang/is-censoring-random-or-deterministic</a></p>\n<p>Censoring is not random and seems to be related to cases where the situation is considered safe ? Could the hosts please confirm if this is true? <a href=\"https://www.kaggle.com/widsdatathon2024\" target=\"_blank\">@widsdatathon2024</a> </p>\n<p>I wonder based on that whether dropping the censored observation in the competition metrics would push toward models that over estimate the true probability of the target event. </p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "673096",
+      "comment_id": "opening",
+      "source_id": "WiDSWorldWide_GlobalDathon26:thread:673096:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/discussion/673096",
+      "created_at": "2026-02-12T11:01:06.349Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-13T13:27:24.037726+00:00",
+      "author_name": "DolorNeto",
+      "author_role": "unknown",
+      "text": "cross validation\n\n<p>In a survival model, which validation strategy should I use? Stratified? Temporal? Since we have a temporal order, correct? Would the correct approach be StratifiedKFold in the events or Temporal?</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "673096",
+      "comment_id": "3407172",
+      "source_id": "WiDSWorldWide_GlobalDathon26:thread:673096:3407172",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/discussion/673096#comment-3407172",
+      "created_at": "2026-02-17T19:10:22.633Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-13T13:27:24.037726+00:00",
+      "author_name": "widsdatathon",
+      "author_role": "unknown",
+      "text": "<p>Because this is framed as a survival problem with a temporal structure (features from the first 5 hours), there are a few reasonable validation approaches depending on what you’re trying to simulate.</p>\n<p>We encourage participants to think carefully about what kind of generalization they want to test (risk ranking, calibration across horizons, stability under small N) and design cross-validation accordingly.</p>\n<p>We won’t prescribe a specific fold strategy, but we recommend clearly documenting your validation approach and ensuring it aligns with the survival framing and temporal structure of the problem.</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "680745",
+      "comment_id": "opening",
+      "source_id": "WiDSWorldWide_GlobalDathon26:thread:680745:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/discussion/680745",
+      "created_at": "2026-03-10T17:35:29.092Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-13T13:26:56.918149+00:00",
+      "author_name": "Calvin Hui",
+      "author_role": "unknown",
+      "text": "Question regarding prob_12h: Required in submission but not in Brier Score calculation?\n\n<p>I noticed a discrepancy between the evaluation metric and the submission requirements that I'm hoping someone can clarify.</p>\n<p>According to the Evaluation, the Weighted Brier Score is calculated as: 0.3 x Brier@24h + 0.4 x Brier@48h + 0.3 x Brier@72h.</p>\n<p>However, the sample_submission.csv shows a <code>prob_12h</code> column. Does <code>prob_12h</code> impact the final score?</p>\n<p>Thanks!</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "680745",
+      "comment_id": "3422957",
+      "source_id": "WiDSWorldWide_GlobalDathon26:thread:680745:3422957",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/discussion/680745#comment-3422957",
+      "created_at": "2026-03-18T03:48:28.517Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-13T13:26:56.918149+00:00",
+      "author_name": "zry",
+      "author_role": "unknown",
+      "text": "<p>As far as I understand, <code>prob_12h</code> is used to compute the C-index. See <a href=\"https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/discussion/670444#3398048\" target=\"_blank\">this discussion</a>.</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "683765",
+      "comment_id": "opening",
+      "source_id": "WiDSWorldWide_GlobalDathon26:thread:683765:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/discussion/683765",
+      "created_at": "2026-03-22T04:59:37.212Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-13T13:26:40.560465+00:00",
+      "author_name": "Amar Ahmed Hamed",
+      "author_role": "unknown",
+      "text": "The 0.98+ Score Mystery: Mathematical Proof That External Data Is Required\n\n<h2>How Are Scores Above 0.98 Achievable Without External Location Data?</h2>\n<p>Hi everyone,</p>\n<p>I've been working seriously on this competition and currently sitting at ~0.972 public LB. I've done extensive mathematical analysis of the scoring metric and wanted to raise a genuine question about the top scores.</p>\n<p><strong>The Math:</strong>\nThe metric is: <code>Score = 0.3 × C-index(prob_12h) + 0.7 × (1 - WBS)</code></p>\n<p>To achieve a score of 0.98+, you would need approximately:</p>\n<ul>\n<li>C-index ≥ 0.96 (we're at ~0.94)</li>\n<li>WBS ≤ 0.006 (we're at ~0.014)</li>\n</ul>\n<p>Both gaps are enormous and cannot be closed through:</p>\n<ul>\n<li>Model architecture improvements </li>\n<li>Hyperparameter tuning</li>\n<li>Seed variation</li>\n<li>Post-processing calibration</li>\n</ul>\n<p><strong>The Question:</strong>\nThe dataset has no lat/lon coordinates (event_id is anonymized per metaData.csv). Without location data, it seems mathematically impossible to achieve the ranking precision needed for C-index &gt; 0.96 on the 28 close test fires.</p>\n<p>Are top teams using external data sources? If so, how did they obtain location information without lat/lon in the dataset?</p>\n<p>I'm asking genuinely to learn if there's a legitimate approach I'm missing, I'd love to understand it.</p>\n<p>Thanks! <a href=\"https://www.kaggle.com/widsdatathon2024\" target=\"_blank\">@widsdatathon2024</a> </p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "683765",
+      "comment_id": "3439306",
+      "source_id": "WiDSWorldWide_GlobalDathon26:thread:683765:3439306",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/discussion/683765#comment-3439306",
+      "created_at": "2026-04-10T13:43:50.700Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-13T13:26:40.560465+00:00",
+      "author_name": "Yu_Krxfo _",
+      "author_role": "unknown",
+      "text": "<p>How’d you break your plateau? I’ve plateaued at around 0.97264, and I can’t seem to get any higher. Did you incorporate external data?</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "683765",
+      "comment_id": "3439329",
+      "source_id": "WiDSWorldWide_GlobalDathon26:thread:683765:3439329",
+      "parent_comment_id": "3439306",
+      "url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/discussion/683765#comment-3439329",
+      "created_at": "2026-04-10T14:36:18.623Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-13T13:26:40.560465+00:00",
+      "author_name": "",
+      "author_role": "unknown",
+      "text": "",
+      "body_available": false
+    },
+    {
+      "thread_id": "683765",
+      "comment_id": "3440049",
+      "source_id": "WiDSWorldWide_GlobalDathon26:thread:683765:3440049",
+      "parent_comment_id": "3439306",
+      "url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/discussion/683765#comment-3440049",
+      "created_at": "2026-04-11T20:19:19.343Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-13T13:26:40.560465+00:00",
+      "author_name": "Amar Ahmed Hamed",
+      "author_role": "unknown",
+      "text": "<p>I advise you to be cautious when chasing score improvements. Don't be deceived by high scores like 0.98 or 0.99; without exception, they are all overfitted because the dataset is extremely small. You can verify this by checking the number of submissions made by those at the top.\n​Focus only on the Private LB and don't obsess over the Public LB. Whenever you find a new improvement, check its physics logic first if the logic is sound, then the improvement is real. This is sincere advice from the heart <a href=\"https://www.kaggle.com/yukrxfo\" target=\"_blank\">@yukrxfo</a> </p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "683765",
+      "comment_id": "3434354",
+      "source_id": "WiDSWorldWide_GlobalDathon26:thread:683765:3434354",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/discussion/683765#comment-3434354",
+      "created_at": "2026-04-02T20:57:10.960Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-13T13:26:40.560465+00:00",
+      "author_name": "Lauren Suarez",
+      "author_role": "unknown",
+      "text": "<p><a href=\"https://www.kaggle.com/datasets/sigmaborov/wids-2026-external-seasonal-wildfire-risk-features/data\" target=\"_blank\">https://www.kaggle.com/datasets/sigmaborov/wids-2026-external-seasonal-wildfire-risk-features/data</a>\nHere is an external dataset that provides further context and may be able to add some additional variation to the existing features. It does not include lat/lon but it does have regional data.</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "683765",
+      "comment_id": "3434767",
+      "source_id": "WiDSWorldWide_GlobalDathon26:thread:683765:3434767",
+      "parent_comment_id": "3434354",
+      "url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/discussion/683765#comment-3434767",
+      "created_at": "2026-04-03T07:55:52.577Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-13T13:26:40.560465+00:00",
+      "author_name": "Amar Ahmed Hamed",
+      "author_role": "unknown",
+      "text": "<p>this Data is Fake  <a href=\"https://www.kaggle.com/laurensuarez\" target=\"_blank\">@laurensuarez</a> </p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "683765",
+      "comment_id": "3426933",
+      "source_id": "WiDSWorldWide_GlobalDathon26:thread:683765:3426933",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/discussion/683765#comment-3426933",
+      "created_at": "2026-03-23T14:10:35.477Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-13T13:26:40.560465+00:00",
+      "author_name": "Oleg Panichev",
+      "author_role": "unknown",
+      "text": "<p>Test set is extremely small, less than 100 samples. Public test set is only 54% from it. It means that overfitting to the leaderboard data is quite risky here. You can already observe that people are sharing code with seeds that result in higher leaderboard score. Combine such submissions into ensemble and you'll have really high public leaderboard score with no guaranty that it will remain same on private test set.</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "683765",
+      "comment_id": "3427414",
+      "source_id": "WiDSWorldWide_GlobalDathon26:thread:683765:3427414",
+      "parent_comment_id": "3426933",
+      "url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/discussion/683765#comment-3427414",
+      "created_at": "2026-03-24T03:50:57.337Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-13T13:26:40.560465+00:00",
+      "author_name": "Amar Ahmed Hamed",
+      "author_role": "unknown",
+      "text": "<p>That's absolutely right, <a href=\"https://www.kaggle.com/opanichev\" target=\"_blank\">@opanichev</a> </p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "689425",
+      "comment_id": "opening",
+      "source_id": "WiDSWorldWide_GlobalDathon26:thread:689425:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/discussion/689425",
+      "created_at": "2026-04-08T16:32:58.062Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-13T13:26:07.735374+00:00",
+      "author_name": "Aditya Siraskar",
+      "author_role": "unknown",
+      "text": "Hybrid AFT + GBSA notebook handling the right-censoring and monotonicity constraints \n\n<p><a href=\"https://www.kaggle.com/code/adityasiraskar/wids-2026-survival-kinematic-engine-gbsa-aft\" target=\"_blank\">https://www.kaggle.com/code/adityasiraskar/wids-2026-survival-kinematic-engine-gbsa-aft</a></p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "698793",
+      "comment_id": "opening",
+      "source_id": "WiDSWorldWide_GlobalDathon26:thread:698793:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/discussion/698793",
+      "created_at": "2026-05-11T17:33:56.939Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-13T13:25:02.279605+00:00",
+      "author_name": "Rishabh Jain",
+      "author_role": "unknown",
+      "text": "4th Place Solution – WiDS Global Datathon 2026 \n\n<h2><strong>Overview</strong></h2>\n<p>This competition focused on predicting the probability that a wildfire would threaten an evacuation zone within 12h, 24h, 48h, and 72h using only the first five hours of wildfire behavior data.</p>\n<p>I approached the problem as a right-censored survival analysis task since the dataset contained both observed event times and censored wildfire events.</p>\n<p>The final solution combined:</p>\n<ul>\n<li>survival models,</li>\n<li>physics-inspired feature engineering,</li>\n<li>distance-stratified ensembling,</li>\n<li>and a simple 72h post-processing rule.</li>\n</ul>\n<p>The solution achieved <strong>4th place globally</strong>.</p>\n<h2><strong>Key Insight</strong></h2>\n<p>The most important observation was that wildfire threat progression was primarily driven by:</p>\n<ul>\n<li>distance to evacuation zones,</li>\n<li>closing speed,</li>\n<li>radial growth,</li>\n<li>directional alignment,</li>\n<li>and movement toward or away from evacuation zones.</li>\n</ul>\n<p>Instead of broad feature expansion, I focused on modeling the physical relationship between wildfire spread and evacuation-zone proximity.</p>\n<h2><strong>Feature Engineering</strong></h2>\n<p>I created a compact set of physics-inspired features designed to capture wildfire dynamics, including:</p>\n<ul>\n<li>estimated time-to-reach evacuation zone,</li>\n<li>radial growth relative to distance,</li>\n<li>area growth relative to distance,</li>\n<li>directional risk,</li>\n<li>distance change ratio,</li>\n<li>log-distance,</li>\n<li>log positive closing speed,</li>\n<li>and spread pressure.</li>\n</ul>\n<p>These features helped the survival models better capture urgency and risk progression while avoiding overfitting on the small dataset.</p>\n<h2><strong>Models</strong></h2>\n<p>The final ensemble used three survival models:</p>\n<p><strong>Gradient Boosting Survival Analysis (GBSA)</strong></p>\n<p>The strongest standalone model, particularly effective at capturing nonlinear wildfire behavior.</p>\n<p><strong>Random Survival Forest (RSF)</strong></p>\n<p>Added model diversity and improved robustness across different wildfire regimes.</p>\n<p><strong>CoxNet</strong></p>\n<p>Provided a more linear survival perspective and performed especially well for far-distance fires.</p>\n<h2><strong>Cross-Validation</strong></h2>\n<p>I used 5-fold cross-validation to:</p>\n<ul>\n<li>generate out-of-fold predictions,</li>\n<li>produce stable test predictions,</li>\n<li>and support ensemble optimization.</li>\n</ul>\n<p>Test predictions were averaged across folds.</p>\n<h2><strong>Distance-Stratified Ensemble</strong></h2>\n<p>One of the most impactful improvements came from stratifying fires into:</p>\n<ul>\n<li>near,</li>\n<li>medium,</li>\n<li>and far-distance groups</li>\n</ul>\n<p>using tertiles of the minimum evacuation-zone distance feature.</p>\n<p>Instead of using one global ensemble weight, I optimized separate model weights for each distance bin using Optuna.</p>\n<p>This worked well because different models performed better in different distance regimes:</p>\n<ul>\n<li>near and medium-distance fires relied heavily on GBSA,</li>\n<li>while far-distance fires benefited more from CoxNet.</li>\n</ul>\n<h2><strong>72h Post-Processing</strong></h2>\n<p>The final solution applied a simple rule:</p>\n<ul>\n<li>Set all 72h probabilities to 1.0.</li>\n</ul>\n<p>Although simple, this consistently improved leaderboard performance because the 72h horizon behaved differently from shorter horizons and was strongly skewed toward positive outcomes among observed events.</p>\n<p>The model predictions were still fully used for the 12h, 24h, and 48h horizons.</p>\n<h2><strong>Monotonicity Enforcement</strong></h2>\n<p>Final predictions were constrained to ensure:</p>\n<ul>\n<li>probability(12h) ≤ probability(24h) ≤ probability(48h) ≤ probability(72h)</li>\n</ul>\n<p>This ensured logical consistency across time horizons.</p>\n<h2><strong>What Did Not Work</strong></h2>\n<p>Several approaches were tested but did not improve the final score, including:</p>\n<ul>\n<li>isotonic calibration,</li>\n<li>broader feature expansion,</li>\n<li>cyclical time features,</li>\n<li>LightGBM horizon models,</li>\n<li>horizon-wise ensemble tuning,</li>\n<li>and threshold-based 72h post-processing.</li>\n</ul>\n<p>The simpler distance-stratified survival ensemble remained the strongest solution.</p>\n<h2><strong>Final Pipeline</strong></h2>\n<ul>\n<li>Load train and test data</li>\n<li>Create physics-inspired features</li>\n<li>Create distance bins using training tertiles</li>\n<li>Train GBSA, RSF, and CoxNet using 5-fold CV</li>\n<li>Generate OOF and test predictions</li>\n<li>Optimize ensemble weights per distance bin using Optuna</li>\n<li>Blend predictions using bin-specific weights</li>\n<li>Apply 72h override</li>\n<li>Enforce monotonicity\n-Generate final submission</li>\n</ul>",
+      "body_available": true
+    },
+    {
+      "thread_id": "704743",
+      "comment_id": "opening",
+      "source_id": "WiDSWorldWide_GlobalDathon26:thread:704743:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/discussion/704743",
+      "created_at": "2026-06-05T22:23:19.399Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-13T13:24:23.316806+00:00",
+      "author_name": "ayooluwa",
+      "author_role": "unknown",
+      "text": "3rd Place Solution for the WiDS Global Datathon 2026 Competition\n\n<p><strong>Team Name:</strong> BTT_Heatwave<br>\n<strong>Team Members:</strong> Rishik Yesgari and Ayooluwa Wojuade<br>\n<strong>Private Leaderboard Score:</strong> 0.97250<br>\n<strong>Private Leaderboard Place:</strong> 3rd Place  </p>\n<h2>Overview</h2>\n<p>This competition focused on predicting when a wildfire may threaten an evacuation zone. For each fire, we estimated the probability of a threat within 12, 24, 48, and 72 hours using only the first five hours of fire perimeter information.</p>\n<p>This was a right-censored survival prediction problem. Some fires reached an evacuation zone, while others did not during the observation window. For censored fires, we only know that a hit was not observed during the available time. Because of this, the model had to handle event timing and censoring while still producing calibrated probabilities for fixed horizons.</p>\n<p>Our approach was to build a horizon-specific ensemble. We engineered features for distance, movement, fire growth, alignment, and estimated time to reach an evacuation zone. Then we trained multiple model families, combined their outputs, and applied post-processing so the final probabilities stayed valid and followed the required cumulative order over time.</p>\n<h2>Main Idea</h2>\n<p>The main idea was to avoid treating the task as one single classification problem. Since the competition required probabilities at four horizons, we built the solution around those horizons directly. A fire that may threaten an evacuation zone within 12 hours can behave differently from one that becomes risky closer to 48 or 72 hours.</p>\n<p>We also handled censoring carefully. For each horizon, fires censored before that horizon were not treated as clear negatives because their true outcome was unknown. We built horizon-specific labels only from examples where the outcome was known and used censor-aware weighting to reduce bias.</p>\n<p>The final solution combined two views of the problem. Horizon-specific models helped produce calibrated probabilities for fixed time windows, while survival-risk models helped capture the overall urgency ranking of fires. This matched the competition metric, which rewarded both ranking and probability calibration.</p>\n<h2>Feature Engineering</h2>\n<p>Feature engineering was important because the original columns did not fully capture the relationship between the fire, its movement, and the nearest evacuation zone. We created features that described closeness, movement, growth, direction, and estimated arrival time.</p>\n<p>The engineered features included distance transformations such as distance in kilometers, log distance, square-root distance, inverse distance, and distance-zone indicators. We also added distance trend features such as normalized distance change, normalized distance slope, normalized distance variation, distance acceleration, and a distance-trend reliability flag.</p>\n<p>We created movement and ETA-based features using closing speed, radial growth rate, effective closing speed, and along-track speed. From these, we estimated time-to-arrival values and horizon-specific ETA indicators for 12, 24, 48, and 72 hours. We also added fire size and growth features such as estimated fire radius, radius-to-distance ratio, area-to-distance ratio, growth-to-distance ratio, and radial-growth-to-distance ratio.</p>\n<p>Finally, we added directional and temporal features, including alignment with the evacuation zone, alignment and closing-speed interactions, threat pressure, cross-track movement, bearing strength, movement flags, perimeter density, short-window indicators, low temporal resolution indicators, and cyclical encodings for hour, day of week, and month.</p>\n<h2>Modeling Approach</h2>\n<p>Our final approach was a seed-bagged, horizon-specific ensemble with survival-risk blending and monotonic post-processing. Since the required outputs were cumulative probabilities at 12, 24, 48, and 72 hours, we trained the model around those time horizons instead of using one general prediction.</p>\n<p>We used LightGBM, XGBoost, and CatBoost as horizon-specific tree-based models. For 12 and 24 hours, these models predicted whether a fire would threaten an evacuation zone by that time. For 48 hours, we used a tail-modeling approach to estimate the additional probability of a threat between 24 and 48 hours. The 72-hour probability was extended from the 48-hour probability using the late-event rate from the training data.</p>\n<p>Because the dataset included censored examples, we used censor-aware training and inverse probability of censoring weighting. This helped avoid treating unknown outcomes as negatives and made the usable examples better represent the full training distribution.</p>\n<p>We also trained XGBoost Cox and XGBoost AFT models to capture the time-to-event structure. Their outputs were converted into horizon probabilities using isotonic calibration and combined into one survival-risk component. The final prediction blended four components: LightGBM, XGBoost, CatBoost, and the Cox/AFT survival-risk component. Multiple random seeds were averaged for the tree-based models to improve stability.</p>\n<p>After blending, we applied post-processing. The 12-hour probability received an extra calibration adjustment because the earliest horizon was the most sensitive. We then applied a final consistency check so the cumulative probabilities followed the expected time ordering across the four horizons.</p>\n<h2>Validation and Metric</h2>\n<p>We used a local version of the competition metric to compare modeling ideas. The metric combined C-index and weighted Brier score. C-index measured how well the model ranked fires by urgency, while the weighted Brier score measured probability accuracy at the 24-hour, 48-hour, and 72-hour horizons.</p>\n<p>For the Brier score, censoring was handled by horizon. Fires that hit before the horizon were labeled as 1, fires still observed past the horizon without hitting were labeled as 0, and fires censored before the horizon were excluded because their true outcome was unknown.</p>\n<p>Since the final score placed more weight on probability calibration than ranking, we focused on stable and well-calibrated probabilities. This is why horizon-specific models, censor-aware labels, calibration, and post-processing were important.</p>\n<h2>Reproducibility</h2>\n<p>The final submission can be reproduced using the terminal-executable script <code>src/Submission/submit.py</code>. This script loads the data, applies the same feature engineering used in the final solution, trains the model components, loads the saved blending settings from <code>src/models/stack_bundle.joblib</code>, blends the model outputs, and creates the final submission file.</p>\n<p>The generated submission is saved to:</p>\n<p><code>src/Submission/submission.csv</code></p>\n<p>The original notebook workflow is also included as <code>src/Submission/submit.ipynb</code> for review. The notebook shows the same final modeling workflow in notebook form, while the Python script provides a cleaner command-line version for reproducibility.</p>\n<p>To verify reproducibility, we included <code>check_reproducibility.py</code> in the <code>src/ReproducibilityCheck</code> folder. This script regenerates the submission and saves it as:</p>\n<p><code>src/ReproducibilityCheck/generated_submission.csv</code></p>\n<p>It then compares the regenerated file with the Kaggle-downloaded submission file:</p>\n<p><code>src/ReproducibilityCheck/kaggle_submission.csv</code></p>\n<p>The reproducibility check verifies that the event IDs match and that the prediction values match within a small floating-point tolerance. The check saves and reloads the generated predictions before comparison to avoid confusion from tiny in-memory floating-point formatting differences.</p>\n<p>The full final pipeline took <strong>99.40 seconds</strong>, or about <strong>1 minute and 39 seconds</strong>, in our tested environment.</p>\n<h2>Code</h2>\n<p>The code for our final solution is available here: <a href=\"https://github.com/Rishik15/WiDs\" target=\"_blank\">GitHub Repository</a>. </p>\n<p>The repository includes the terminal-executable final submission script, the original final submission notebook, the reproducibility check script, the reproducibility check notebook, and the saved blending settings needed to reproduce the submitted file.</p>\n<p>The main files are:</p>\n<ul>\n<li><code>src/Submission/submit.py</code>: terminal-executable script that reproduces the final submission.</li>\n<li><code>src/Submission/submit.ipynb</code>: original notebook version of the final workflow.</li>\n<li><code>src/ReproducibilityCheck/check_reproducibility.py</code>: script that regenerates the submission and compares it with the Kaggle-downloaded submission.</li>\n<li><code>src/ReproducibilityCheck/reproducibilityCheck.ipynb</code>: notebook version of the reproducibility check.</li>\n<li><code>src/models/stack_bundle.joblib</code>: saved blending and post-processing settings used by the final workflow.</li>\n</ul>\n<p>The final solution can be run from the project root using:</p>\n<p><code>python -m src.Submission.submit</code></p>\n<p>or, using uv:</p>\n<p><code>uv run python -m src.Submission.submit</code></p>\n<p>The reproducibility check can be run using:</p>\n<p><code>python -m src.ReproducibilityCheck.check_reproducibility</code></p>\n<p>or, using uv:</p>\n<p><code>uv run python -m src.ReproducibilityCheck.check_reproducibility</code></p>\n<h2>What Worked Well</h2>\n<p>The most important part of our solution was building around the four prediction horizons instead of using one general risk prediction. This made the model outputs more directly connected to the required submission probabilities.</p>\n<p>Feature engineering also made a big difference. Distance, movement, fire growth, alignment, and estimated time-to-arrival features gave the models clearer signals about whether a fire was likely to threaten an evacuation zone soon.</p>\n<p>The ensemble approach helped make predictions more stable. Averaging multiple seeds reduced variance, and combining tree-based models with Cox and AFT survival-risk models helped balance probability calibration with urgency ranking.</p>\n<h2>Team</h2>\n<p>BTT_Heatwave consisted of Rishik Yesgari and Ayooluwa Wojuade. We met through the Break Through Tech AI program.</p>\n<h2>Sources</h2>\n<p>The final solution used the competition-provided data and the following software libraries and documentation:</p>\n<ul>\n<li>Kaggle competition overview: <a href=\"https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/overview\" target=\"_blank\">https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/overview</a></li>\n<li>Kaggle competition data page: <a href=\"https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/data\" target=\"_blank\">https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/data</a></li>\n<li>LightGBM documentation: <a href=\"https://lightgbm.readthedocs.io\" target=\"_blank\">https://lightgbm.readthedocs.io</a></li>\n<li>XGBoost documentation: <a href=\"https://xgboost.readthedocs.io\" target=\"_blank\">https://xgboost.readthedocs.io</a></li>\n<li>CatBoost documentation: <a href=\"https://catboost.ai\" target=\"_blank\">https://catboost.ai</a></li>\n<li>scikit-learn documentation: <a href=\"https://scikit-learn.org\" target=\"_blank\">https://scikit-learn.org</a></li>\n<li>pandas documentation: <a href=\"https://pandas.pydata.org\" target=\"_blank\">https://pandas.pydata.org</a></li>\n<li>NumPy documentation: <a href=\"https://numpy.org\" target=\"_blank\">https://numpy.org</a></li>\n<li>joblib documentation: <a href=\"https://joblib.readthedocs.io\" target=\"_blank\">https://joblib.readthedocs.io</a></li>\n<li>lifelines documentation: <a href=\"https://lifelines.readthedocs.io\" target=\"_blank\">https://lifelines.readthedocs.io</a></li>\n<li>scikit-survival documentation: <a href=\"https://scikit-survival.readthedocs.io\" target=\"_blank\">https://scikit-survival.readthedocs.io</a></li>\n</ul>",
+      "body_available": true
+    }
+  ],
+  "additional_evidence": [],
+  "coverage": {
+    "included_thread_ids": [
+      "670444",
+      "673096",
+      "680745",
+      "683765",
+      "689425",
+      "698793",
+      "704743"
+    ],
+    "candidate_thread_ids": [
+      "670444",
+      "680745"
+    ],
+    "related_thread_ids": [
+      "673096",
+      "683765",
+      "689425",
+      "698793",
+      "704743"
+    ],
+    "thread_coverage": {
+      "670444": {
+        "discussion_complete": true,
+        "api_pagination_complete": true,
+        "historical_completeness": "unknown",
+        "reported_comment_count": 4,
+        "comments_recovered": 4,
+        "notes": "Current API content; edits/deletions and organizer roles are not recoverable from this endpoint. Task pages are current snapshots; public data/code/external links are not included.",
+        "task_documents_complete": false,
+        "current_pages_retrieved": true,
+        "competition_topic_listing_complete": true,
+        "historical_documentation_complete": false
+      },
+      "673096": {
+        "discussion_complete": true,
+        "api_pagination_complete": true,
+        "historical_completeness": "unknown",
+        "reported_comment_count": 1,
+        "comments_recovered": 1,
+        "notes": "Current API content; edits/deletions and organizer roles are not recoverable from this endpoint. Task pages are current snapshots; public data/code/external links are not included.",
+        "task_documents_complete": false,
+        "current_pages_retrieved": true,
+        "competition_topic_listing_complete": true,
+        "historical_documentation_complete": false
+      },
+      "680745": {
+        "discussion_complete": true,
+        "api_pagination_complete": true,
+        "historical_completeness": "unknown",
+        "reported_comment_count": 1,
+        "comments_recovered": 1,
+        "notes": "Current API content; edits/deletions and organizer roles are not recoverable from this endpoint. Task pages are current snapshots; public data/code/external links are not included.",
+        "task_documents_complete": false,
+        "current_pages_retrieved": true,
+        "competition_topic_listing_complete": true,
+        "historical_documentation_complete": false
+      },
+      "683765": {
+        "discussion_complete": false,
+        "api_pagination_complete": true,
+        "historical_completeness": "unknown",
+        "reported_comment_count": 7,
+        "comments_recovered": 7,
+        "notes": "Current API content; edits/deletions and organizer roles are not recoverable from this endpoint. Task pages are current snapshots; public data/code/external links are not included.",
+        "task_documents_complete": false,
+        "current_pages_retrieved": true,
+        "competition_topic_listing_complete": true,
+        "historical_documentation_complete": false
+      },
+      "689425": {
+        "discussion_complete": true,
+        "api_pagination_complete": true,
+        "historical_completeness": "unknown",
+        "reported_comment_count": 0,
+        "comments_recovered": 0,
+        "notes": "Current API content; edits/deletions and organizer roles are not recoverable from this endpoint. Task pages are current snapshots; public data/code/external links are not included.",
+        "task_documents_complete": false,
+        "current_pages_retrieved": true,
+        "competition_topic_listing_complete": true,
+        "historical_documentation_complete": false
+      },
+      "698793": {
+        "discussion_complete": true,
+        "api_pagination_complete": true,
+        "historical_completeness": "unknown",
+        "reported_comment_count": 0,
+        "comments_recovered": 0,
+        "notes": "Current API content; edits/deletions and organizer roles are not recoverable from this endpoint. Task pages are current snapshots; public data/code/external links are not included.",
+        "task_documents_complete": false,
+        "current_pages_retrieved": true,
+        "competition_topic_listing_complete": true,
+        "historical_documentation_complete": false
+      },
+      "704743": {
+        "discussion_complete": true,
+        "api_pagination_complete": true,
+        "historical_completeness": "unknown",
+        "reported_comment_count": 0,
+        "comments_recovered": 0,
+        "notes": "Current API content; edits/deletions and organizer roles are not recoverable from this endpoint. Task pages are current snapshots; public data/code/external links are not included.",
+        "task_documents_complete": false,
+        "current_pages_retrieved": true,
+        "competition_topic_listing_complete": true,
+        "historical_documentation_complete": false
+      }
+    },
+    "topic_listing_complete": true,
+    "historical_documentation_complete": false,
+    "missing_evidence": [
+      "Documentation versions available before each question and any intervening update history.",
+      "Evaluator code identifying the C-index input column and Brier horizon weights.",
+      "Historical task documentation has not been established as complete.",
+      "The linked discussion mentioned in the candidate summary but absent from the supplied inventory, and reply-author roles.",
+      "Thread 683765 has incomplete/missing API body evidence."
+    ],
+    "notes": "Task pages and recovered sources are included unchanged. Assembly does not fetch links. Research evidence is not an agent task package."
+  },
+  "evidence_source_hashes": {
+    "WiDSWorldWide_GlobalDathon26:page:0:rules": "037e0898599e63a5c5f5b6a9b90cab60c9ae8d1441ecde9344e9b6872b1adb62",
+    "WiDSWorldWide_GlobalDathon26:page:1:Description": "42f1b62bf72492eb8db50e6c8c89310e2b9e3e8d87487694c4b62d3e5d01af78",
+    "WiDSWorldWide_GlobalDathon26:page:2:Evaluation": "32d0cd14a15b588ec082a05fcd590a07d4267657ed41f70fd09dc6ee80d3ce4d",
+    "WiDSWorldWide_GlobalDathon26:page:3:Timeline": "b658817e4eef37c89f3c7e524edb5f1a71df569307583834a7be1bb927d0c289",
+    "WiDSWorldWide_GlobalDathon26:page:4:data-description": "19d0209795ad74c14170fbd281121966f315c4a9c5bca4b21f1459b5344178ee",
+    "WiDSWorldWide_GlobalDathon26:page:5:Prizes": "6ebe179e74939eb2b8f0cd14b777cfea017fce11e1f604232dff6ef8661d0b02",
+    "WiDSWorldWide_GlobalDathon26:page:6:Code Requirements": "9e11bd05d58e17e1035a08266085e73689d217b7a34ad408e610c466857a3ef6",
+    "WiDSWorldWide_GlobalDathon26:page:7:abstract": "86efa4600bd27577d00ed9ac508c2d287557639351af21859fe3b7f05e2716fd",
+    "WiDSWorldWide_GlobalDathon26:page:8:About WatchDuty:": "6ec44b3a6633363ae7bf30501a6d18c27cb822426a1006db2422b9c029771224",
+    "WiDSWorldWide_GlobalDathon26:page:9:Acknowledgements": "e08064ae9a7edfc933a1e3f860f38e12ee8488644500e254bb4349280ec6bb0f",
+    "WiDSWorldWide_GlobalDathon26:thread:670444:opening": "68b59c9dd62d7a05a1a30468df187cc42208b55ff9193a9856c8a928926d6240",
+    "WiDSWorldWide_GlobalDathon26:thread:670444:3398048": "6628777fd8789474af0985de427307461a22d6e451da1defcaad8ad00e6fbc44",
+    "WiDSWorldWide_GlobalDathon26:thread:670444:3400657": "2dc9a7f053f6489da291a5c1a8e4166239ea6f1c18a4faa9441c9a6a0e84193a",
+    "WiDSWorldWide_GlobalDathon26:thread:670444:3400931": "95268a4202c3b64936f42e8b90b1c324d57ad7ed0c53502ed2b1e1b601aab78c",
+    "WiDSWorldWide_GlobalDathon26:thread:670444:3400520": "ff0a7153ea63616e25d6a5fe680631bca6ed31290ae0cde2fe073bb8241e10d7",
+    "WiDSWorldWide_GlobalDathon26:thread:673096:opening": "2f44cec7c87b13f7da15e2697af99a5a6e55a01845db078ec19207cb09a4ac08",
+    "WiDSWorldWide_GlobalDathon26:thread:673096:3407172": "498a7066c461e1a4b58bb8bb7b7b09b79460c58b3dbef06c82f7a399a3965929",
+    "WiDSWorldWide_GlobalDathon26:thread:680745:opening": "25502f31ec2d3e76a4466a3701d4b203fffe23fc6a60ee330a6372d2aa9cd661",
+    "WiDSWorldWide_GlobalDathon26:thread:680745:3422957": "6f9b145a1addcf8b0af90fba542531a54dfc63f067f76dd8b7522de662bc06a0",
+    "WiDSWorldWide_GlobalDathon26:thread:683765:opening": "90da59c981b14f294d12d30e98a29a31470947d29e3fe162ff819b2f95afb891",
+    "WiDSWorldWide_GlobalDathon26:thread:683765:3439306": "0aa8fad3aa3601003cf8bb990257408b71fa1001801d45d73dd0811676727911",
+    "WiDSWorldWide_GlobalDathon26:thread:683765:3439329": "fe2ba6ff9d18e772e2861fbaed0e6abf82cf438c43de2684b2011b7267667aba",
+    "WiDSWorldWide_GlobalDathon26:thread:683765:3440049": "60db7e0a84a7b41140a55c2f54dd35b1a62e02f9e1dbfccc006d665c725982f8",
+    "WiDSWorldWide_GlobalDathon26:thread:683765:3434354": "30aeb0848b4a0fe744485dfd191e3a4482f7d39ccf1976c1c3d03fd2e563752c",
+    "WiDSWorldWide_GlobalDathon26:thread:683765:3434767": "b0cf1494d47e0a9b984641f73cdc27db9035a2fbebb434d4acafe04f4e9f2e91",
+    "WiDSWorldWide_GlobalDathon26:thread:683765:3426933": "7747bd91aa22486446d942a6a2b95c0ff20f7badd313a013115ca50c78f24621",
+    "WiDSWorldWide_GlobalDathon26:thread:683765:3427414": "3809cc8820796a9a97fd1ad57fb4945064959bc2266bc026b42b318e3193cc9f",
+    "WiDSWorldWide_GlobalDathon26:thread:689425:opening": "9508784a6261f4cfa8a191e0d7b87c70ca5bb024f762022ccf584ba1f6908325",
+    "WiDSWorldWide_GlobalDathon26:thread:698793:opening": "010b6639e73ee3a36d103b7aceec73824a9bf2919ff39bc606f113788c862e70",
+    "WiDSWorldWide_GlobalDathon26:thread:704743:opening": "f68e4640ee75ae575fdb4d58cdc4eb38589c50024f5f3f44f720d5b8adc6d409"
+  }
+}

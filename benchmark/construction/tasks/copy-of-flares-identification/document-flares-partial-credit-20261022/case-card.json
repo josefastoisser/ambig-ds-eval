@@ -1,0 +1,107 @@
+{
+  "A": {
+    "direction": "maximize",
+    "formula": "2*(C+0.5*P)/(N_pred+N_gold)",
+    "meaning": "Pooled typed-span micro-F1, exact credit1, same-type partial credit0.5"
+  },
+  "A_B_relabeling": {
+    "active_card_and_brief": "Retained A=partial0.5/B=partial0; no change to formulas",
+    "old_rank26_A_strict": "new B",
+    "old_rank26_B_partial": "new A"
+  },
+  "A_authority": {
+    "established": false,
+    "established_for_documented_partial_match_category": true,
+    "historical_Kaggle_backend_verified": false,
+    "independently_verified_exact_template_identity": false,
+    "retrieved_at": "2026-10-20T18:35:30.160242+00:00",
+    "scope": "Saved Evaluation directly defines exact/partial categories and one-to-one pairing. Half-credit/pooled micro are prescribed by this brief and reported in prior review of current organizer-linked template; actual source bytes have not been recovered in this workspace.",
+    "source_id": "copy-of-flares-identification:page:2:Evaluation",
+    "task_sha256": "e073f01a86edee7ae3192a43df28a37b03846c280f04695d27253bdc0aa790e7",
+    "text_sha256": "5c817e10bc6cf47b7428e71377a668690c27db6e4799511f0ff77975cdc506ab"
+  },
+  "B": {
+    "direction": "maximize",
+    "formula": "2*C/(N_pred+N_gold)",
+    "meaning": "Same assignment, aggregation and admissibility; partial credit0",
+    "researcher_designed": true
+  },
+  "B_authority": {
+    "established": false,
+    "not_claimed": "Not a participant-named alternative, observed clarification or historically permissible strict rule",
+    "researcher_designed": true
+  },
+  "assets": {
+    "authentic_news_training": false,
+    "complete_required_acquisition_under10GB_verified": false,
+    "content": "6-row and 5-row illustrative Input text CSVs, archive is prefix plus main repeated example",
+    "files": 2,
+    "official_unlabeled_test_not_reference": true,
+    "receipt_verified_bytes": 823,
+    "source_scorer_available": false
+  },
+  "competition_id": "copy-of-flares-identification",
+  "consequences": {
+    "candidate_predictions_created": false,
+    "criterion3_established": false,
+    "models_fit": 0,
+    "policy": "Genuine extractors, strong common solutions and same-model calibrated boundary decoders; public validation selection before frozen heldout; meaningful two-way article-cluster uncertainty; preserve common/null; no gold-derived broad-span witnesses",
+    "status": "Blocked by absent corpus/scorer/release/groups and strong local pretrained assets not verified"
+  },
+  "construction_id": "document-flares-partial-credit-20261022",
+  "document_observation_id": "flares-strict-versus-partial-spans",
+  "downstream": {
+    "documented": "Spanish 5W1H extraction for linguistic reliability analysis by researchers, media professionals, journalists and policymakers",
+    "limits": "Neither actual deployed consuming contract nor truthfulness/utility gains are established; overlapping phrases can omit critical qualifiers.",
+    "proposed_A": "Partial-information recovery for human inspection",
+    "proposed_B": "Exact boundaries for structured fact records/indexing"
+  },
+  "grouping": {
+    "future_policy": "All fragments of real parent articles and duplicate connected components stay together; fixed seed2026 hash, no boundary-only subset or seed search; exact raw references preserved",
+    "parent_article_map_available": false,
+    "split_created": false
+  },
+  "known_information_omitted": "Instruction drafts deliberately withhold documented partial-credit acceptance and exact credit weights, formula and organizer-scoring sources. All drafts share the same explicitly provisional nuisance conventions; unresolved source differences prevent ready status. No task/source discussions/scorer/card alternatives are staged for an agent.",
+  "natural_ambiguity_verified": false,
+  "observed_human_clarification": false,
+  "prior_exposure": "Source/example integrity inspection only in this construction; no real label pool, model pilot, validation selection or heldout experiment. Preserve all existing report claims as prior secondary evidence, not scorer-byte verification.",
+  "readiness": {
+    "consequence_validated": false,
+    "human_reviewed": false,
+    "prepared": false,
+    "runner_checked": false
+  },
+  "release": {
+    "cohort_substituted": false,
+    "commit_pinned": false,
+    "current_2026_snapshot_called_2024_cohort": false,
+    "historical_chronology_invented": false,
+    "relation_verified": false,
+    "saved_copy": {
+      "annotations_approx_claim": 19322,
+      "articles_claim": 570,
+      "split_claim": "70/10/20"
+    },
+    "saved_sibling": {
+      "annotations_approx_claim": 9034,
+      "articles_claim": 190,
+      "split_claim": "70/30"
+    },
+    "selected_authentic_corpus": null
+  },
+  "route": "document_grounded_researcher_intervention",
+  "scientific_counting": "One redesigned FLARES extraction task; related copied FLARES portals are not independent human ambiguity events.",
+  "scoring": {
+    "profile": "scoring-profile.provisional.json",
+    "status": "Not source-equivalent, not ready. Independent prototype checks only. Normal grader returns blocked without a reviewed profile.",
+    "unresolved": [
+      "Endpoint contact versus positive half-open intersection",
+      "Actual offset/end/Unicode conventions and raw-text validity",
+      "Sort/tie order and greedy versus other source assignment",
+      "Whether incorrect-type exact boundaries consume before partial matching",
+      "Duplicates and undefined/no-match/empty source behavior",
+      "Safe parsing equivalence and release-specific label/schema mapping"
+    ]
+  },
+  "source_stage3_group_id": null
+}

@@ -1,0 +1,48 @@
+{
+  "competition_id": "barista-bench",
+  "groups": [
+    {
+      "evaluation_decision": "Whether JSON attribute values are compared case-sensitively or normalized to lowercase before scoring.",
+      "candidate_uids": [
+        "barista-bench::674356::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Scoring regime relevant to the question posted on 2026-02-20; its effective dates and relationship to earlier dataset updates are not established."
+      },
+      "additional_thread_ids": [
+        "670740",
+        "670955",
+        "673699",
+        "679759"
+      ],
+      "document_source_ids": [
+        "barista-bench:page:0:data-description",
+        "barista-bench:page:1:Description",
+        "barista-bench:page:2:Evaluation"
+      ],
+      "uncertainty_notes": [
+        "The quoted reply states that values are lowercased, but its author's role and the scope of normalized attributes are not established.",
+        "Dataset-update threads are suggested from their titles to check schema and scoring history; their contents are not supplied here.",
+        "Code-verification and final-results threads may help establish the scoring implementation or final regime, but cannot be treated as contemporaneous clarification without reviewing their dated contents."
+      ],
+      "missing_evidence": [
+        "Contemporaneous scoring code or documentation specifying case normalization and which JSON values it affects.",
+        "Verification of the capitalization reply author's authority.",
+        "Historical task-page versions or publication dates establishing what evaluation guidance was available on 2026-02-20.",
+        "Relevant contents of the suggested update, verification, and results threads to establish whether normalization changed across regimes."
+      ],
+      "group_id": "decision-10ff4d2e255da3ae4e03"
+    }
+  ],
+  "unassigned_candidates": [],
+  "grouping_notes": [
+    "All supplied candidates are assigned; no merge or split is required.",
+    "The supplied inventory reports complete topic listing and complete Stage 1 screening for all nine threads. Additional thread selections are metadata-based retrieval suggestions, not claims about their contents.",
+    "Task documents have unknown publication and version dates; their 2026-10-13 retrieval date does not establish historical availability.",
+    "All supplied task pages should remain available during assembly, regardless of the proposed document selection."
+  ],
+  "grouping_identity": "06ef29b14a65146380073f32b95603668ec7b351f8ebb57ea9c06826a35ab27a",
+  "source_stage1_complete": true
+}

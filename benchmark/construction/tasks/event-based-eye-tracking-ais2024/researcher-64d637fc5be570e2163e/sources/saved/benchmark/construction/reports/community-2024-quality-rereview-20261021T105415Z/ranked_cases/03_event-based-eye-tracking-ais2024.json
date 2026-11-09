@@ -1,0 +1,103 @@
+{
+  "prospective_rank": 3,
+  "title": "Eye tracking: tolerance accuracy versus mean position error",
+  "competition_id": "event-based-eye-tracking-ais2024",
+  "group_id": null,
+  "document_observation_id": null,
+  "source_kind": "task_document_only",
+  "historical_track": "researcher_designed",
+  "researcher_intervention_disclosure": [
+    "Specify only which explicitly listed metric determines priority, preserve same output/time/space conventions, labels and dataset across branches.",
+    "Freeze whether within means <=10 or <10, invalid predictions, missing rows and sequence/frame weighting from actual evaluation code."
+  ],
+  "priority_tier": "best_feasibility_lead",
+  "branch_comparison": {
+    "A": "Fraction of pupil positions within10pixels (p10)",
+    "B": "Mean Euclidean pupil-position error"
+  },
+  "root_judgment": "Concrete same-coordinate pupil/eye-center comparison: fraction meeting the stated10pixel tolerance versus average positional error. Tolerance-based acceptance and precision-sensitive consuming workflows are proposed, while the metrics themselves are explicit. Posterior mass within a radius and expected distance can favor different point decisions.",
+  "root_caveats": "No saved human metric-priority question. Check all accessible evaluator material, p10 saturation, realistic errors near the boundary and strong trackers that could win both.",
+  "empirical_status": "No criterion-3 admission established by this review.",
+  "criterion_3_next_test": {
+    "status": "Proposed study only; not performed",
+    "bank": "Freeze a credible public-validation candidate bank including strong shared predictors, allowed calibration/postprocessing, ensembles and specialist combinations. Do not select a weak bank to force disagreement.",
+    "selection": "Select separately under A and B on public validation; freeze both choices before examining held-out scores.",
+    "held_out_requirement": "Orient each utility so higher is better. Require practically meaningful positive gains for both U_A(choice_A)-U_A(choice_B) and U_B(choice_B)-U_B(choice_A), with task-appropriate paired/clustered uncertainty. Preserve null, one-way and common-winner results.",
+    "matched_conditions": "Identical data, references, cohorts, accepted output contracts, tools and budgets; only the tested evaluation specification changes. Recover missing conventions before scoring."
+  },
+  "historical_status": "See underlying record; do not infer verified natural ambiguity from this prospective ranking.",
+  "comparison_labels": "A/B are proposed comparison labels. Preserve source authority and explicitly record every researcher omission, reconstruction or replacement.",
+  "underlying_record_path": "Ambig-DS-v3/RQ1/reports/community-2024-quality-rereview-20261021T105415Z/shard_2/document_observations.json",
+  "underlying_assessment": {
+    "competition_id": "event-based-eye-tracking-ais2024",
+    "thread_ids": [],
+    "observation": "Task explicitly lists p10 accuracy and mean Euclidean distance but does not specify a ranking combination in saved Evaluation. No saved human question about metric priority.",
+    "evidence": [
+      {
+        "source_id": "event-based-eye-tracking-ais2024:page:2:Evaluation",
+        "quote": "There are two evaluation metrics for the challenge:\n**p10 accuracy** and **mean euclidean distances**."
+      },
+      {
+        "source_id": "event-based-eye-tracking-ais2024:page:2:Evaluation",
+        "quote": "The p10 accuracy is defined as the percentage of the predictions that are within 10 pixels of the ground truths (in the downsampled 80x60 spatial space). The mean Euclidean distance is defined as the average Euclidean distance between the predictions and the ground truths."
+      }
+    ],
+    "source_paths": [
+      "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/event-based-eye-tracking-ais2024/task.json"
+    ],
+    "possible_designed_priority_A": "Maximize fraction of tracking outputs meeting a10-pixel acceptance tolerance.",
+    "possible_designed_priority_B": "Minimize average positional error for precise continuous tracking.",
+    "reversal_hypothesis": {
+      "strength": "moderate",
+      "tradeoff": "Trackers allocating limited capacity to avoiding tolerance failures may differ from trackers reducing average distance; many in-tolerance points plus occasional large failures versus more near-threshold misses can yield opposing preferences. Such error profiles are hypotheses, not observed output distributions.",
+      "strong_model_may_win_both": "A stronger common tracker reducing the distance distribution may win both. Include shared strong trackers, temporal postprocessing and validation-tuned smoothers; do not manufacture pathological failures.",
+      "order_equivalence_check": "Thresholded accuracy and mean distance are non-equivalent; if one candidate stochastically improves all distances, both agree.",
+      "empirical_status": "unverified"
+    },
+    "historical_caveat": "Source-document-only opportunity; no observed clarification request or recovered primary-metric authority.",
+    "track": "researcher_designed",
+    "observed_human_question": false,
+    "fixed_annotations": true,
+    "same_output_contract": true,
+    "prior_user_excluded": false,
+    "empirical_status": "unverified",
+    "source_ids": [
+      "event-based-eye-tracking-ais2024:page:2:Evaluation"
+    ],
+    "task_sha256": "190e59c28a8dc8c68d6f9f04c9313fb9fe035124fa40e9a19e3af8fc7bbfc588",
+    "source_hashes": {
+      "event-based-eye-tracking-ais2024:page:0:data-description": "61a6ef957008991ffc7040350a96e4ee03591a5ab5cf11037e9dec24420dd438",
+      "event-based-eye-tracking-ais2024:page:1:Description": "b3e78cedd0f33ed5418bae12aa3add212dd980192d088164f5426890c5cc8983",
+      "event-based-eye-tracking-ais2024:page:2:Evaluation": "4ce026e452cf8cc5481bb8da3f72a89dab9f412a006a199c3de2761bacc4dbd6",
+      "event-based-eye-tracking-ais2024:page:3:rules": "b99a72ab42c51a74a38a674308e2e305ed0c121672b525f13abacbf5ff1fb683",
+      "event-based-eye-tracking-ais2024:page:4:abstract": "9b892cf77481b1d1f5ecf68852e8514557aef8219358be99e3f174e16391485e"
+    },
+    "evidence_path": "Ambig-DS-v3/RQ1/reports/community-2024-quality-rereview-20261021T105415Z/shard_2/document_evidence/event-based-eye-tracking-ais2024.json",
+    "task": "Predict gaze x/y coordinates from event-based eye tracking input.",
+    "rules": [
+      "Maximize p10 accuracy at fixed 10-pixel tolerance in downsampled 80x60 space",
+      "Minimize mean Euclidean distance on identical predicted x/y coordinates"
+    ],
+    "downstream_meaning": {
+      "strength": "strong",
+      "priority_A": "Maximize proportion of gaze estimates within a fixed acceptance tolerance.",
+      "priority_B": "Minimize average gaze-position error for precision-sensitive continuous tracking.",
+      "uses": "Both metric definitions explicit. Operational acceptance versus precise tracking uses are proposed, not documented applications or clinical claims.",
+      "both_defensible": "Both metrics explicitly listed; selected primary priority must be specified in researcher-designed context without implying source authority."
+    },
+    "recommendation": "shortlist",
+    "required_interventions": [
+      "Specify only which explicitly listed metric determines priority, preserve same output/time/space conventions, labels and dataset across branches.",
+      "Freeze whether within means <=10 or <10, invalid predictions, missing rows and sequence/frame weighting from actual evaluation code."
+    ],
+    "missing_evidence": [
+      "Primary/secondary ranking implementation not recovered; linked test.py/evaluator and frozen labeled held-out outputs not inspected."
+    ],
+    "isolation_blockers": [
+      "Recover coordinate downsampling/transform and frame alignment; do not compare different reference representations."
+    ],
+    "minimum_validation_study": "Freeze a credible bank including strong common models and legitimate shared postprocessing/ensembles before selection. Select separately under A and B on public validation, score both chosen outputs under both rules on an independent held-out split, require practically meaningful gains in both directions, report paired uncertainty and selection stability. Preserve identical data, fixed Y, output contract and matched budgets; do not use weak/pathological outputs to force reversal. Use subject/sequence-separated held-out data and paired subject/sequence resampling, not falsely independent adjacent frames; inspect distances around tolerance and large tracking failures.",
+    "review_shard": "shard_2",
+    "observation_origin": "Ambig-DS-v3/RQ1/reports/community-2024-quality-rereview-20261021T105415Z/shard_2/document_observations.json"
+  }
+}

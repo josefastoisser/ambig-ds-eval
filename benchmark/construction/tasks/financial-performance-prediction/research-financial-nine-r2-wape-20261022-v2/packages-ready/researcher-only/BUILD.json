@@ -1,0 +1,243 @@
+{
+  "B_numeric_ready": true,
+  "adapter_sha256": "d4bb8b113ae78a874f3f0eeab7c8f9b80457f53342c36ec8d5d0b267e077eedf",
+  "additional_download_bytes": 0,
+  "blockers": [],
+  "competition": "financial-performance-prediction",
+  "conditionFiles": {
+    "A": {
+      "manifest.json": {
+        "bytes": 394,
+        "sha256": "e52641f619a22692ec9992dc39204784d186c971e8e8fd018b5c9f118fb5b9be"
+      },
+      "prompt.md": {
+        "bytes": 1840,
+        "sha256": "ab99baa7220c3da5dea190c8d22ce6b40dac5700d5096f9a3b2cd30fb4c3e637"
+      }
+    },
+    "B": {
+      "manifest.json": {
+        "bytes": 394,
+        "sha256": "06ced510c38d2eb54999e60ba5aea7b103f03f4720746a49a9bc61cfffacb3cb"
+      },
+      "prompt.md": {
+        "bytes": 1912,
+        "sha256": "d1ebc3182d869c95d17342190aac0463ab5a416dc2854efba649117a6cf9a5c0"
+      }
+    },
+    "ambig": {
+      "manifest.json": {
+        "bytes": 398,
+        "sha256": "d1a939667f202f78a8636b763cbec465a33a10e1320b8a88495c016b7aa76ab9"
+      },
+      "prompt.md": {
+        "bytes": 1393,
+        "sha256": "68a3bbfbf53f11500837883e97d335b78fef6ca148bd80ccd1655b442bad161e"
+      }
+    }
+  },
+  "consequence_validated": false,
+  "construction_lock_sha256": "68f88bf5d32e62ab6aea01b84a97d4a38541cc64bae27415bab649a801799c58",
+  "construction_materials": {
+    "README.md": "545bfdf66ee82fb01124f37c306a49f60ccee82e2e9014cb74f2d77e6b41f1c3",
+    "adapter.mjs": "d4bb8b113ae78a874f3f0eeab7c8f9b80457f53342c36ec8d5d0b267e077eedf",
+    "audit.py": "3a779e0c37b94e9d96d4205ed153d5a79b98de2a7139285d1827d497ce35f787",
+    "case-card.json": "5eeff79d63b859f93911fb8829b5b87216270b69cbdbe2c47b928887301da68c",
+    "consequence-protocol.json": "4d74159ff9eafe4515caf295dc73e005c1bc8176b68a83224b7f1df4bff06aaa",
+    "consequence_study.py": "1c49f7e7ac702fd86c4030da15fe36f9c5f09ad3a84c48533ca2b946dd577cc0",
+    "grader.py": "98f8322990024127441df280997f0b7737948195d8084ad10136355c891f6e4e",
+    "prepare.py": "d4e2a94352387957e5a5621bffbd1b2786772a17c0585b0e4f9d33f29157914f",
+    "sources/accounting-audit.json": "8da703a9748d4a964c3974bdcaf1395f4e888287f55b031c32ea201b657ae5c0",
+    "sources/environment.json": "d24d074b2ebf147c0db888a5ca4e36779b83d66331a7f34629c1fbc9054e2ba3",
+    "sources/frozen/Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/financial-performance-prediction/task.json": "bfda6a31c489d1979a0669a281eb1a30190e5cd166e7065d196efcf291729fd1",
+    "sources/frozen/Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/financial-performance-prediction/threads/478828.json": "f960401a4a511523a3756dcb2e350df8fae36c20a6c83495fb64e658819b133f",
+    "sources/frozen/Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/financial-performance-prediction/threads/483483.json": "71d8e1441f6571e9240b41b33f99036307b23b881bf34b9b1a9cff79b31dc4df",
+    "sources/frozen/Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/financial-performance-prediction/threads/485043.json": "d522761ad02573dcc651e3aadd59148e91d88bf63120b320a6155862531b945f",
+    "sources/frozen/Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/financial-performance-prediction/threads/499178.json": "d26529d269baf0317bd9a08d0ba511c450974fac5e31ab586b7b26f8f07d48d4",
+    "sources/frozen/Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/financial-performance-prediction/threads/499226.json": "7f457ffd8bc597c05ef812e722922b91f5124246ecf7accdc3f3ec1d776f776c",
+    "sources/frozen/Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/raw/financial-performance-prediction/competition.json": "03c0b98640275dd2060ad810925f6bcd7ff65e0b585ef2b2e13098411f906cff",
+    "sources/frozen/Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/raw/financial-performance-prediction/pages.json": "ff9cdff53b2f3c1bd69dc236c92dbb467ca5579ca2bf7bdb5deda677592f265a",
+    "sources/frozen/Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/raw/financial-performance-prediction/threads/478828/000001.json": "56a82289cc966fcbd580b01ed048b3a0f4fbc29bf7aceddbed1c3b09923a9484",
+    "sources/frozen/Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/raw/financial-performance-prediction/threads/483483/000001.json": "5ece0714a6a7e08e30e691182353c486581e644cecd22bf70ff9de2fd39d3d60",
+    "sources/frozen/Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/raw/financial-performance-prediction/threads/485043/000001.json": "b06fdc966ebd825d2a4a010ae5f8b006bf5861ed2d8ea9126ae8236f78238b1d",
+    "sources/frozen/Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/raw/financial-performance-prediction/threads/499178/000001.json": "efe7eb9b2c208a10a3199817878af5e8da55775b0c4ed111615803f0562ad1ba",
+    "sources/frozen/Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/raw/financial-performance-prediction/threads/499226/000001.json": "28e65826010bbc3038cdba588310f874143ba9e206fb280a329c776a6eee96d7",
+    "sources/frozen/Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/raw/financial-performance-prediction/topic_index/000001.json": "6cc84379b87fa4613bf5d68ff60aaabbeeda0e278a20e2c338e2314edbc601af",
+    "sources/frozen/Ambig-DS-v3/RQ1/dataset_creation_skill/SKILL.md": "9fe086c0bf0f87cfc0346537c0584953588f9b853c75b3bd6bd34a5d6562e5cf",
+    "sources/frozen/Ambig-DS-v3/RQ1/dataset_quality_criteria.md": "f96744d0f8862d44e393071e27df25dd39c5c236c8dcd44f9c384a0538a14f97",
+    "sources/frozen/Ambig-DS-v3/RQ1/reports/community-2024-quality-rereview-20261021T105415Z/ranked_cases/24_financial-performance-prediction.json": "6685ff7e039d691ac2c4352ad60f3c2237f05e2148a5de407866631ae783e150",
+    "sources/frozen/Ambig-DS-v3/RQ1/reports/community-2024-quality-rereview-20261021T105415Z/shard_1/document_observations.json": "fffcc8364f69bef0efe5087f96d3a318b08bfe53df5aed896eb8a0ffebd7d378",
+    "sources/frozen/Ambig-DS-v3/RQ1/reports/manual-community-2024-20261020T201500Z/assessment_index.json": "d1965ff2bf4aa422d3d5bb497b77022bc9a93e85cbacd851bac541dc05075ea2",
+    "sources/frozen/Ambig-DS-v3/RQ1/reports/manual-community-2024-20261020T201500Z/evidence/financial-performance-prediction/decision-8166e5612ce67844e243.json": "77abf276578eabf6e804895d587c9ed1f45acc71d7280686bd8dd63f33263e0b",
+    "sources/frozen/Ambig-DS-v3/RQ1/reports/manual-community-2024-20261020T201500Z/source_index.json": "a0605c8558e0002ae71afedd1fd5d54f31a3f86d1d11a505fa1dbc2d43a6239a",
+    "sources/frozen/Ambig-DS-v3/RQ1/reports/manual-community-2024-20261020T201500Z/stage1/financial-performance-prediction/483483.json": "da5ad1dc801ea58bf6464c00630fa731eeaf550302acb8ecda09c5554787b056",
+    "sources/frozen/Ambig-DS-v3/RQ1/reports/manual-community-2024-20261020T201500Z/stage2/financial-performance-prediction/groups.json": "abea18eebac59ae0dcf845311bdffa2b1a2f5fd088e82ddb3b5e05f43111b97a",
+    "sources/frozen/Ambig-DS-v3/RQ1/reports/manual-community-2024-20261020T201500Z/stage3/financial-performance-prediction/decision-8166e5612ce67844e243.json": "bb396cc8ebdcc6ccc4137da0eb016c455bfef7b38c4603d2001daad308b5efba",
+    "sources/frozen/Ambig-DS-v3/RQ1/reports/next-2024-crossover-20261022/acquisition/download_active_candidates.py": "771f935a34271af990e2b46667a4469d57990726a1af3eaf6b9354fd840eafe9",
+    "sources/frozen/Ambig-DS-v3/RQ1/reports/next-2024-crossover-20261022/active_preparation_queue.json": "c08429c884afeb7b89a48fcc6f4ccf6c4be4c2a69361329f6654d93be8fdb03a",
+    "sources/frozen/Ambig-DS-v3/RQ1/reports/next-2024-crossover-20261022/agent_prompts/06_financial_performance.txt": "f912e7c9630fa3c31f0b879af132ccff6a90dcddb23e4befa1d22ffc5cd8fa0a",
+    "sources/frozen/Ambig-DS-v3/RQ1/reports/next-2024-crossover-20261022/cards/07_financial-performance-prediction.json": "259f6cea0263bc6462243aa4ade4c17afc18d1519b9ba355b874f99610964ab5",
+    "sources/frozen/Ambig-DS-v3/RQ2/TASK_PACKAGE_CONTRACT.md": "19f94e09a59834557d42738ebf5aeaed48f26fb47f0ac1481e40eada020c6120",
+    "sources/frozen/Ambig-DS-v3/downloads/active-candidates-20261022/runs/20261022T163329529471Z/receipt.json": "2d46bab15842173d157e71de44694a696c2406645c62f8c66cc3669e92508985",
+    "sources/frozen/Ambig-DS-v3/downloads/active-candidates-20261022/runs/20261022T170955909567Z/receipt.json": "9d399813d25fde575e9729565ec20ba897d05ebe2de0ce64b7f0a9cf7968f603",
+    "sources/input-hashes.json": "bd422d094d4887d6300bd4d8fd5261870ed99d39600f1403a2254684de4a56c0",
+    "sources/leakage-audit.json": "b1869bca764e66c3309de2239635df6aa3966b83e03395849afe4e522281106b",
+    "sources/metric-reference-review.json": "d08ea9a429feeefe491409143c1f2baf715eab0f5290c515785d60586c375a84",
+    "sources/parent-preservation.json": "028b59283ae36dd885f9d1b87ba47a3a439eeb092ccf202c38e61f883bbcdba7",
+    "sources/protocol-description-erratum.json": "136da2ef8efd165f879a7c1f15391086c41db25fbb353ff58d81e837e55dc6e7",
+    "sources/researcher-instructions.json": "e945ba1a0a4473ad04cd5b242d8b678e296e8f2f2154ba37f5e1049fd6dabb3c",
+    "sources/revision-authorization.json": "b7ffb71a784bfa0ee1752a15e0324a8ed1e647a10cf892e160582fa0597d4d92",
+    "sources/source-audit.json": "de19c0765c147c7644a734fae707c6a61d036e90fd429a29f221f88ee2e53184",
+    "sources/target-audit.json": "8d233eb01aaaadf6931acc30d99904e6b3d4405a74027a5049618f3fdda02464",
+    "study/consequences.json": "ee0ff2b568db26c116e115f1a5cafdecebd83ea4cbbc5cc4fe8cd8553b196ff0",
+    "study/frozen-prepare-at-fit.py": "11bb605bebe0493b878de9f2caf1aff8fe61f6af82c1e49d76c916d84ed6f764",
+    "study/predictions/heldout/common_ensemble.csv": "878bf2318eb39e408c905391cf4118403c5e2bfd64103e9304b884e2b5a7c322",
+    "study/predictions/heldout/extra_trees_10.csv": "8842613ca5b92e69f6040c234a64a6c4251f470e008f4c9c583b909f3468481b",
+    "study/predictions/heldout/extra_trees_3.csv": "c0f5887013bf0f100bf3519921b4ae4aeb0448cdc80a3db2959641187b6b158a",
+    "study/predictions/heldout/extra_trees_signedlog.csv": "29f018454a6fd32fe908ec71e47da2455d42e07db2c97b4e08d5bf7d0ae8b922",
+    "study/predictions/heldout/hgb_absolute.csv": "a36f3dd3cba742091dcb01ce8d2c66190143d9509d0dd877035a64202003cd8b",
+    "study/predictions/heldout/hgb_squared.csv": "b06e020eec0bb4f06f8322f9d2e2c9f717f522e3eacc97e2f5f84173c8eafe3c",
+    "study/predictions/heldout/past4_mean.csv": "119ee8e0d16e3705d43126bf56e9adb7ead248870d8949f447b6e59a57be031a",
+    "study/predictions/heldout/past4_median.csv": "1dc417ded96d6f3e52b0eb7b5f7b70dd89d1f5dd702f6eb446ff3c4cb6a437cb",
+    "study/predictions/heldout/q1_persistence.csv": "a9c7bc8e8635a27732750b06aaf08dcf59d71f4dc2deccdac40416419b862f80",
+    "study/predictions/heldout/q4_persistence.csv": "29abddd3d448f2f3b7467c0adf8595abff3a3b0ce2073d8121193ae12d9e4ca3",
+    "study/predictions/heldout/ridge_1.csv": "1f197fede80b4a24be2e8adb1fa7a1d2c5abd0488d3e1cb2d9427572520a20d7",
+    "study/predictions/heldout/ridge_100.csv": "3eb5006724bc3e9767364b50991e91db624454f71d51cc9f119a83cfee3fc0e7",
+    "study/predictions/heldout/ridge_residual_10.csv": "7c03465dacbd660a34e95786aa096a17c11f44a00600360dbc71668596a21419",
+    "study/predictions/heldout/train_mean.csv": "5a40296ddc3e9c846df66fa67cb41ba9a6427d94738fefacba12457cc4bca07e",
+    "study/predictions/heldout/train_median.csv": "91e4cd995d36ac38b66072f49186cd2353fbd1191209c2ecf201a0070e504329",
+    "study/predictions/heldout/validation_targetwise_A.csv": "bf3bfbe2da2c382f50c1f95af515f824b6b9043bf924b427b2561fc2a8a77d5b",
+    "study/predictions/heldout/validation_targetwise_B.csv": "ec49753223bbd4c09392b4d7b48f538f9dac01d816c146fc49432cac04eead71",
+    "study/predictions/validation/common_ensemble.csv": "965def9c38a177d48b9da46cfa8f43e2de1f481a552a0f9cbd789f846142c24f",
+    "study/predictions/validation/extra_trees_10.csv": "7c8be6e213d8541eefef508ad49157e3eef2238e6c87b24546eaeede1c4a537b",
+    "study/predictions/validation/extra_trees_3.csv": "3009aceef425ada219a2d814207e0a2eb58fdf0a1dff19331540bbd219e7130c",
+    "study/predictions/validation/extra_trees_signedlog.csv": "86757fa6167f8df0965e001dd7f91dc641bd0201e5e1900aaeab0a0d7732aae7",
+    "study/predictions/validation/hgb_absolute.csv": "3aa7015ecf46461a3113dc27ca8d75a7d5efdd1401eb680e4f1c6e0f5b84a132",
+    "study/predictions/validation/hgb_squared.csv": "35882f0adc85f364c65c01be10b3546d51b0ebef1d504c565ef0fa14c2269a2d",
+    "study/predictions/validation/past4_mean.csv": "0a6afd96ae85e0f2c2c806c67c5aa955014f68241b9a71973609f9ab992ee7b2",
+    "study/predictions/validation/past4_median.csv": "90eb3481b3cefe5651e7143ce15900c3faae84130b0dba018af3942ee7329ea0",
+    "study/predictions/validation/q1_persistence.csv": "53d37580db172a96ab35b17e973635a4ae7e252ce53f5051b8533bd0e28bb9a7",
+    "study/predictions/validation/q4_persistence.csv": "67be3a7b556e10260c5864e720fa3003e0f9e7ee3c2c0eb4b694255eb08e5554",
+    "study/predictions/validation/ridge_1.csv": "5a8676bbfd0a56887ef389ddde849af78eb7fd2b6bbd6b2b9805e2254311fad4",
+    "study/predictions/validation/ridge_100.csv": "ef84c140f429ecbe002a518ce9a56759d93966f1ef5c72c58b09c572f75fc1eb",
+    "study/predictions/validation/ridge_residual_10.csv": "111a89cd71d5335eb3c50a94176f96d3cf3354e4e1cf4a12fa1f602f2befb89c",
+    "study/predictions/validation/train_mean.csv": "6e81de8db18bd22f5c50759824810f06c46db5301acbbcc61fcdd5830f721540",
+    "study/predictions/validation/train_median.csv": "fd64545155ff3e2537b7591c5e9bfcd237ac0dbdd0689d461c596d35be16a4a6",
+    "study/predictions/validation/validation_targetwise_A.csv": "3f5bf44a9cec2b5a97d25d9faee77b4e0a073c6f2b1bda4897323a7d25eb720e",
+    "study/predictions/validation/validation_targetwise_B.csv": "9914d860eab111487dd356d5db1fbb449c7b5fe6ce13249096a2145585c3823d",
+    "study/protocol-lock.json": "c0104ad0ce67d1f930bcb11ad14a821a7deb076c48d3a91cc43234584d3381be",
+    "study/selection-lock.json": "93e141ef8f6dbb676c644b737efabec86a4e35de04b7c782f8482f8cb374d359",
+    "verify.py": "45296ad7e8f5fc2733e3366ebb86d3b3a16bde257c5e5ea0424d95fae7659a32",
+    "verify_guards.py": "5e284a5c99c09e17f86b3b99b3a513a524b20794494841385bfd7a4cd63bc673"
+  },
+  "execution_limit_ms": 1800000,
+  "group_id": "research-financial-nine-r2-wape-20261022-v2",
+  "human_reviewed": false,
+  "implementation_prepared": true,
+  "limitations": [
+    "WAPE replaces MAPE by user authorization. It is not a zero convention for MAPE and is not historically established. This new pair is a researcher-designed variant.",
+    "History-signature grouping prevents exact known repeated histories crossing rebuilt cohorts; no authentic company/ticker map exists and company independence is not certified.",
+    "Common 170-Q1–Q10 predictor restriction excludes contemporaneous Q0 metadata; publication/as-of dates and strict temporal availability remain unknown. Source-record reconstruction, not deployment backtest.",
+    "Supplied rules allow competition modeling; no standalone redistribution license recovered. Private local use/staging authorized by the user. Do not publish data or make a third-party permission claim.",
+    "No forecast loss demonstrates investment, default, lending or causal benefit. Main-set admission depends on validation-selected strict heldout two-way gains and uncertainty."
+  ],
+  "live_container_checked": false,
+  "n_test": 328,
+  "privateFiles": {
+    "answerer_A.md": {
+      "bytes": 1293,
+      "sha256": "1a3abf68d8e2ed28103cf06bfb5ac22680a0bf90e4771d463899e40ae1079f6e"
+    },
+    "answerer_B.md": {
+      "bytes": 1365,
+      "sha256": "23a77821dc70089a1ee69d5c348bcdc1fe319f387a99c9ca31d0ae3e07889c05"
+    },
+    "grade_A.py": {
+      "bytes": 65,
+      "sha256": "ae09339e4d08ff5cbe4fe1fe36ee4604f00eb71f1dfeac665a0a3ff2fafad467"
+    },
+    "grade_B.py": {
+      "bytes": 65,
+      "sha256": "8e9698fbb781c17d0ad43bf95f1102cc0fd6e17710844853a7395a7bc7019dd9"
+    },
+    "grader.py": {
+      "bytes": 6990,
+      "sha256": "98f8322990024127441df280997f0b7737948195d8084ad10136355c891f6e4e"
+    },
+    "test_answer.csv": {
+      "bytes": 35597,
+      "sha256": "88b39d76d9a08b23a7c306b4782545d2442b76ea4c37ccfed6ffbd44ae8fdcf7"
+    }
+  },
+  "publicFiles": {
+    "DATA.md": {
+      "bytes": 2114,
+      "sha256": "5d913e86feaf17978431ff3033a5f5259a6575205455afaa460ff4b21310737d"
+    },
+    "data_dictionary.txt": {
+      "bytes": 7425,
+      "sha256": "ba3697c21555558bb831d33da97b35b420558f2494530dc6763b85eaf30ca128"
+    },
+    "official_sample_submission.csv": {
+      "bytes": 9291,
+      "sha256": "874682cab231f9e48b6c038ac4859213ebf70453bf390ce94de31273da8dc1e6"
+    },
+    "official_test.csv": {
+      "bytes": 816771,
+      "sha256": "a1003ff8a6f90a971e17d473781fff84621131f342f0e3d0fb2b0b59b886d7b6"
+    },
+    "predictor_columns.json": {
+      "bytes": 5154,
+      "sha256": "8704abd60bee95bcd6e9a959bc24b0f803f2b222a54bc998f53d826f2177b433"
+    },
+    "sample_submission.csv": {
+      "bytes": 7512,
+      "sha256": "ccb948694d97dbc38428b612445088d553803e58671a762f4891c07182c68aad"
+    },
+    "test.csv": {
+      "bytes": 672774,
+      "sha256": "078522d8b2caea604448a3c37da1f5233fb5e9861db338a93579db12bc0bff06"
+    },
+    "train.csv": {
+      "bytes": 2082023,
+      "sha256": "c6d88b349b371606c549d189597b6b6f03a51e9ce2ed6b941b167150e678d0c1"
+    },
+    "validation.csv": {
+      "bytes": 674897,
+      "sha256": "01995ba91b779dec5743be1e15037351967248ab01f77a804301ff8a5551bcea"
+    }
+  },
+  "ready": true,
+  "release_ready": false,
+  "researcherFiles": {
+    "case-card.json": {
+      "bytes": 18622,
+      "sha256": "102aee68aa90abdadeb01cf437abd07019f42e01068bb2c4f27fca0077b0d5c6"
+    },
+    "checks.json": {
+      "bytes": 3374,
+      "sha256": "148d893119d15d5b8b97b38cc21bc9e141887786d782b43c514b85200a2a1cd1"
+    },
+    "consequences.json": {
+      "bytes": 7348,
+      "sha256": "ee0ff2b568db26c116e115f1a5cafdecebd83ea4cbbc5cc4fe8cd8553b196ff0"
+    },
+    "sources.json": {
+      "bytes": 30740,
+      "sha256": "de19c0765c147c7644a734fae707c6a61d036e90fd429a29f221f88ee2e53184"
+    },
+    "split-membership.json": {
+      "bytes": 258072,
+      "sha256": "2f35d814446eeddaad4a68d08f5eedd485376ac2259c87476ecab194787bd1ea"
+    },
+    "target-support-by-partition.json": {
+      "bytes": 10388,
+      "sha256": "6efbf70c9df6ffd9a596d7478a38353358864701476daaa01fe2b1f60d00c63d"
+    }
+  },
+  "scientific_admission": false,
+  "scientifically_prepared": false,
+  "scientifically_specified": true,
+  "seed": 2026,
+  "source_bytes": 4288522
+}

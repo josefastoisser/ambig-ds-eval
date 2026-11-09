@@ -1,0 +1,80 @@
+{
+  "id": 85210,
+  "ref": "https://www.kaggle.com/competitions/2024-flame-ai-challenge",
+  "title": "2024 FLAME AI Challenge",
+  "url": "https://www.kaggle.com/competitions/2024-flame-ai-challenge",
+  "description": "Flow Physics Crowd-science Challenge for Spatio-temporal problems",
+  "organizationName": "BLASTNet",
+  "organizationRef": null,
+  "category": "Community",
+  "reward": "5,000 Usd",
+  "tags": [
+    {
+      "ref": "physical science",
+      "name": "physical science",
+      "description": "Physical science is a branch of natural science that studies non-living systems, in contrast to life science.",
+      "fullPath": "subject > earth and nature > physical science",
+      "competitionCount": 4,
+      "datasetCount": 101,
+      "scriptCount": 60,
+      "totalCount": 165
+    },
+    {
+      "ref": "weather and climate",
+      "name": "weather and climate",
+      "description": "Weather datasets and kernels come in all wind speeds and directions. You have weather data about hurricanes and other inclement phenomena, hourly readings, and general weather for various cities.",
+      "fullPath": "subject > earth and nature > environment > weather and climate",
+      "competitionCount": 125,
+      "datasetCount": 1916,
+      "scriptCount": 850,
+      "totalCount": 2891
+    },
+    {
+      "ref": "artificial intelligence",
+      "name": "artificial intelligence",
+      "description": "This tag has datasets and kernels where people come together and use cutting-edge research to train models on pictures of cats.",
+      "fullPath": "subject > science and technology > computer science > artificial intelligence",
+      "competitionCount": 126,
+      "datasetCount": 5672,
+      "scriptCount": 4302,
+      "totalCount": 10100
+    },
+    {
+      "ref": "engineering",
+      "name": "engineering",
+      "description": "Engineering is the application of mathematics, science, economics, empirical evidence, social, and practical knowledge to invent, innovate, design, build, maintain, research, and improve structures, machines, tools, systems, components, materials, processes, solutions, and organizations.",
+      "fullPath": "subject > science and technology > engineering",
+      "competitionCount": 8,
+      "datasetCount": 767,
+      "scriptCount": 294,
+      "totalCount": 1069
+    },
+    {
+      "ref": "mean squared error",
+      "name": "mean squared error",
+      "description": "Mean squared error regression loss. See https://scikit-learn.org/stable/modules/generated/sklearn.metrics.mean_squared_error.html",
+      "fullPath": "",
+      "competitionCount": 0,
+      "datasetCount": 0,
+      "scriptCount": 0,
+      "totalCount": 0
+    }
+  ],
+  "deadline": "2024-10-18T06:59:00.000Z",
+  "kernelCount": 0,
+  "teamCount": 172,
+  "userHasEntered": false,
+  "userRank": null,
+  "mergerDeadline": "2024-10-18T06:59:00.000Z",
+  "newEntrantDeadline": null,
+  "enabledDate": "2024-09-24T16:10:00.000Z",
+  "maxDailySubmissions": 5,
+  "maxTeamSize": 2,
+  "evaluationMetric": "Mean Squared Error",
+  "awardsPoints": false,
+  "isKernelsSubmissionsOnly": false,
+  "submissionsDisabled": false,
+  "thumbnailImageUrl": null,
+  "hostName": "BLASTNet",
+  "dateCreated": "2024-09-15T21:00:22.464Z"
+}

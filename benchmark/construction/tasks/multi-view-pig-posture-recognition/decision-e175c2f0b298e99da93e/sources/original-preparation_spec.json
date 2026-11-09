@@ -1,0 +1,35 @@
+{
+  "date": "2026-10-18",
+  "competition_id": "multi-view-pig-posture-recognition",
+  "group_id": "decision-e175c2f0b298e99da93e",
+  "status": "ready_to_start_diagnostic_preparation",
+  "scope": "priority_diagnostic",
+  "A_authority": {
+    "established": false
+  },
+  "construction_route": "discussion_grounded_reconstruction_with_declared_interventions",
+  "inputs": [
+    {
+      "path": "RQ1/results/community-2026-batch-05/stage2/competitions/multi-view-pig-posture-recognition/evidence/decision-e175c2f0b298e99da93e.json",
+      "bytes": 102146,
+      "sha256": "4555742aac92b8fc952f7383895677cf0a9c9b21cdf9badeb7734c1a904f3c31"
+    },
+    {
+      "path": "downloads/multi-view-pig-posture-recognition/RAW_DATA_MANIFEST.json",
+      "bytes": 1661787,
+      "sha256": "fd94ce36539d023147576857365b0d979974110e97892df02d057e0a5ec643dd"
+    }
+  ],
+  "specification": "PREPARATION.md",
+  "specification_sha256": "271b40e37ed637502d28a38bf34d7db6cad785a7fab985b8beb13514f8486927",
+  "blockers": [
+    "Freeze leakage-safe reconstructed validation/test groups and verify separate T1/T2 fitting regimes.",
+    "A legal hybrid/common-winner check remains necessary; meaningful two-way gains are not established."
+  ],
+  "packages_created": false,
+  "runner_checked": false,
+  "empirical_consequences": "pending",
+  "independent_human_review": "pending",
+  "raw_data_path": "downloads/multi-view-pig-posture-recognition/raw",
+  "input_update_note": "2026-10-18: user-supplied raw data arrived; preparation instructions updated. Prior audit ledgers are dated snapshots."
+}

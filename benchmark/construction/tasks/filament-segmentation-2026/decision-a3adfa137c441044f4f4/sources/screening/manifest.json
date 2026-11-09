@@ -1,0 +1,74 @@
+{
+  "pipeline": "rq1-three-stage-v2",
+  "created_at": "2026-10-08T16:08:02.032328+00:00",
+  "revisions": [
+    {
+      "revision_id": "78a93182919b1787dcef1a651db34a363f86e5d4612cb475904872249d09b9ae",
+      "at": "2026-10-08T16:08:02.033050+00:00",
+      "config": {
+        "model": "openai_gpt61_sol",
+        "base_url": "https://api.marketplace.novo-genai.com/v1",
+        "json_mode": true,
+        "input_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/data/community-2026-pilot-screenable-five",
+        "source_manifest_sha256": "12aa8834ec7fe711e620437cdb54e04398b414d6d1c49ce05448befff3b4500f",
+        "competition_ids": [
+          "filament-segmentation-2026"
+        ],
+        "max_threads": 0,
+        "prompt_sha256": {
+          "01_screen_evaluation_questions.txt": "4091f42a7d2b27a09e5ba5b94efdf55c1f1ab8aa1a9ed2bbcd88ad7490deeb09",
+          "02_group_evaluation_decisions.txt": "3969e447ee872daf32141d36e2699518750ec4fbe833041f3e27b9afef43adb9",
+          "03_assess_decision_group.txt": "4e69e553a068d86c9b8c00c5c5fdd6be810c25676b9544baa774e120a5f55562"
+        },
+        "code_sha256": "b06a0c99d6608a1fd8bbdc701f939773f215a7e71792c8f533f7844c08f48d20",
+        "allow_partial_grouping": false,
+        "negative_review_fraction": 0.1
+      }
+    },
+    {
+      "revision_id": "e62f6b71f3a7bc2936a40e75fddc0defe8044e49249d6f929a55fdc5abfc514b",
+      "at": "2026-10-08T17:29:24.233507+00:00",
+      "config": {
+        "model": "openai_gpt61_sol",
+        "base_url": "https://api.marketplace.novo-genai.com/v1",
+        "json_mode": true,
+        "input_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/data/community-2026-pilot-screenable-five",
+        "source_manifest_sha256": "12aa8834ec7fe711e620437cdb54e04398b414d6d1c49ce05448befff3b4500f",
+        "competition_ids": [
+          "filament-segmentation-2026"
+        ],
+        "max_threads": 0,
+        "prompt_sha256": {
+          "01_screen_evaluation_questions.txt": "4091f42a7d2b27a09e5ba5b94efdf55c1f1ab8aa1a9ed2bbcd88ad7490deeb09",
+          "02_group_evaluation_decisions.txt": "3969e447ee872daf32141d36e2699518750ec4fbe833041f3e27b9afef43adb9",
+          "03_assess_decision_group.txt": "1af612018e2284aaea72c6a892507ced276096623e2027bdfe734cef1de67663"
+        },
+        "code_sha256": "53903c73a4432568d8196b26b3b53cc877aef69668f8f4249645274c4b430cfb",
+        "allow_partial_grouping": false,
+        "negative_review_fraction": 0.1
+      }
+    }
+  ],
+  "current_revision": "e62f6b71f3a7bc2936a40e75fddc0defe8044e49249d6f929a55fdc5abfc514b",
+  "current_config": {
+    "model": "openai_gpt61_sol",
+    "base_url": "https://api.marketplace.novo-genai.com/v1",
+    "json_mode": true,
+    "input_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/data/community-2026-pilot-screenable-five",
+    "source_manifest_sha256": "12aa8834ec7fe711e620437cdb54e04398b414d6d1c49ce05448befff3b4500f",
+    "competition_ids": [
+      "filament-segmentation-2026"
+    ],
+    "max_threads": 0,
+    "prompt_sha256": {
+      "01_screen_evaluation_questions.txt": "4091f42a7d2b27a09e5ba5b94efdf55c1f1ab8aa1a9ed2bbcd88ad7490deeb09",
+      "02_group_evaluation_decisions.txt": "3969e447ee872daf32141d36e2699518750ec4fbe833041f3e27b9afef43adb9",
+      "03_assess_decision_group.txt": "1af612018e2284aaea72c6a892507ced276096623e2027bdfe734cef1de67663"
+    },
+    "code_sha256": "53903c73a4432568d8196b26b3b53cc877aef69668f8f4249645274c4b430cfb",
+    "allow_partial_grouping": false,
+    "negative_review_fraction": 0.1
+  },
+  "status": "complete",
+  "updated_at": "2026-10-08T17:51:16.815996+00:00"
+}

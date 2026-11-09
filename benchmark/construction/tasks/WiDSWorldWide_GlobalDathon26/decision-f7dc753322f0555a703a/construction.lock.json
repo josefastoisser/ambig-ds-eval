@@ -1,0 +1,23 @@
+{
+  "competition_id": "WiDSWorldWide_GlobalDathon26",
+  "group_id": "decision-f7dc753322f0555a703a",
+  "materials": {
+    "DATA.md": "cf870e5f12b829879d2bda7e50142d03b452681350bcf87febb94a316f1869cf",
+    "adapter.mjs": "fb611d2e7b86d128d6894fe52d3c73f946ce4cd83251c1270cc4c1db46080d06",
+    "answerer_A.md": "6bf2d955160d28ce9e4c2d62eba99a4deb9ca429f841c6f15e31734f9c905e8c",
+    "answerer_B.md": "21da17d3300c03fafd094d8f139e02ec00dde6abbd870893c325474881490611",
+    "archive-before.json": "5b7f6510f36b6853aa5823d669aa675852daf111beca60f2f8ca079d57686eb4",
+    "case-card.json": "16f3c4f68f54330f5d9c77a48e40ca051f494b63331bdc019d5b24cdeb3bd7a4",
+    "grader.py": "8600c873da2e89ec87fde26189310f684b4aa0c3413441d5f6e680d5a82f1f91",
+    "metric_checks.py": "34fe05ea22789a24c4581f261fa4fbdaad87811e742cc6d1001d953e7275e4ae",
+    "missing-assets.json": "6e7198849f4d8e0cd00416d395b8cc25eed30a3793b8f7204f9393accd6eeac0",
+    "prepare.py": "d307902d9210734418fb3031a54fb4d5af59e9d2e77a600432783612c801c8d1",
+    "prompt-common.md": "8bbfecc6fca801f2f7a3832b43772acbb3e121b94f1f4b50c2a6407dd5a3950c",
+    "resolution_A.md": "a76c1db541e73fcae240f537c2705b431db1dc13b7a9e4c08f3b60b571467529",
+    "resolution_B.md": "ef44bdd8195d6215417815b975a9d68608d9ed02001a800985a45fd1206d1d60",
+    "screening.lock.json": "c0976e4d6363d4045ad8e634c1a63b8d0d7ee791a18c0f906fda1bf2c6f4e7f6",
+    "sources/web-inspection.json": "900c7c8eb0427b329e12df8a260754295bf7a2c0a6bb812f48996a375f245a31",
+    "verify.py": "d4ac4de8c056f208a09ef5165460a07e21caccd291e9d27474d5e12536cf6fcb"
+  },
+  "seed": 2026
+}

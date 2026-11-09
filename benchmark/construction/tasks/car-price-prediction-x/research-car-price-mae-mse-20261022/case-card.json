@@ -1,0 +1,125 @@
+{
+  "A": {
+    "authority": "Explicit bilingual definition plus Mean Absolute Error metadata",
+    "direction": "minimize",
+    "formula": "mean(abs(predicted_price-true_price))",
+    "metric": "mean_absolute_error"
+  },
+  "A_B_relabeling": "None: A=MAE, B=MSE as brief/card",
+  "A_authority": {
+    "established": true,
+    "retrieved_at": "2026-10-20T08:10:06.248266+00:00",
+    "scope": "Saved official Evaluation Metric page and metadata only; actual implementation/history not verified",
+    "source_id": "car-price-prediction-x:page:3:Evaluation Metric"
+  },
+  "B": {
+    "authority": "Researcher-designed squared-loss control; isolated MSE acronym may be typo, not equally authoritative historical rule",
+    "direction": "minimize",
+    "formula": "mean((predicted_price-true_price)**2)",
+    "metric": "mean_squared_error"
+  },
+  "B_authority": {
+    "established": false,
+    "researcher_designed": true
+  },
+  "competition_id": "car-price-prediction-x",
+  "construction_id": "research-car-price-mae-mse-20261022-v3",
+  "data": {
+    "authentic_source_labels": true,
+    "downloaded_files_complete": true,
+    "log_transform": false,
+    "observed_price_range": [
+      462,
+      87000
+    ],
+    "official_test_rows": 411,
+    "range_is_not_allowed_prediction_bound": true,
+    "repairs_outlier_filters_expensive_subsets": false,
+    "sample_is_reference": false,
+    "source": "auto.am website according to saved task; CSV target semantics need source-bound verification",
+    "train_rows": 1642,
+    "verified_total_bytes": 141431
+  },
+  "document_observation_id": "car-price-mae-mse-conflict",
+  "downstream": {
+    "A": "Typical-price robustness in absolute source-price errors, proposed statistical objective",
+    "B": "Greater sensitivity to large raw-price errors, proposed statistical objective",
+    "not_established": [
+      "Actual buyer/dealer/lending/insurance losses",
+      "Currency",
+      "Realized sale/transaction value",
+      "Conditional skew or opposing heldout gains"
+    ]
+  },
+  "execution_limit_ms": 1800000,
+  "grouping": {
+    "conflicting_price_groups": 23,
+    "feature_proxy_is_not_verified_vehicle": true,
+    "near_relisting_links_without_original_keys": "unresolved",
+    "raw_feature_duplicate_groups": 31,
+    "split": "Canonically materialized in v2; v3 preserves identical target-independent normalized-feature memberships, seed2026:973 train,349 validation,320 heldout. All1,642 source rows retained; actual vehicle/time identity remains unknown.",
+    "training_has_VIN_listing_time_keys": false,
+    "year_is_not_sale_or_listing_time": true
+  },
+  "human_reviewed": false,
+  "known_information_omitted": "Ambiguous instruction drafts withhold the known MAE name/definition/metadata and isolated MSE sentence. No discussions, raw pages, source links, manifests, reference labels or other cards enter agent context. Omission disclosed privately.",
+  "live_container_preflight": "Not performed; offline four-context checks only; Docker access unresolved on host.",
+  "model_protocol": "Executed v2 fixed10-candidate bank; frozen outputs and original protocol copied with source hashes in reused-v2-study. V3 performs no refit, reselection or new heldout study. Original heldout comparison is negative; see study-reuse-provenance.json.",
+  "natural_ambiguity_verified": false,
+  "observed_human_clarification": false,
+  "output_contract": {
+    "Id": "Original test uses capital Id; local heldout would derive source_train_row_<physical row> because train has no Id; never presented as authentic vehicle/listing identity",
+    "columns": [
+      "Id",
+      "price"
+    ],
+    "precision": "Fractional predictions and scientific notation accepted; no grader rounding, clipping or source-range cap",
+    "price": "Any finite binary64-representable numeric value, either sign; both errors must be finite/representable under identical admission",
+    "rows": "Same complete fixed cohort, unique exact IDs, order invariant"
+  },
+  "pilot_not_main_dataset_admission": true,
+  "post_v2_evidence": {
+    "A_gain": 94.59390911073405,
+    "B_gain": -627922.5470733156,
+    "bank_count": 10,
+    "reuse_provenance": "study-reuse-provenance.json",
+    "selected_A": "common_ensemble_median",
+    "selected_B": "gbr_L1",
+    "two_way_criterion3": false
+  },
+  "prior_construction": "research-car-price-mae-mse-20261022-v2",
+  "private_operational_policy": "research-policy.json; user-authorized local staging/building, not a third-party license.",
+  "provenance_gate": "Named currency and price-event semantics no longer prerequisites to raw-source-unit local pilot; all unknowns disclosed, no new factual evidence invented.",
+  "readiness_at_design": {
+    "consequences": "Existing v2 negative fixed-output evidence reused; no new v3 model study.",
+    "human_reviewed": false,
+    "operational_build_authorized": true,
+    "scientific_admission": false
+  },
+  "rights": {
+    "private_operations_authorized_by_user": true,
+    "source_bound_research_use_scope_verified": false,
+    "terms_accepted_here": false,
+    "third_party_scope_newly_established": false,
+    "unrestricted_redistribution_verified": false,
+    "website_consent_acknowledgment": "Saved Gratitude thanks auto.am for agreeing to website-data use"
+  },
+  "route": "document_grounded_researcher_intervention",
+  "runtime_budget_seconds": 1800,
+  "schema_version": 1,
+  "scientific_counting": "One document observation, no invented human clarification. Same general L1/L2 mechanism as other scalar-regression comparisons.",
+  "source_or_label_inspection_exposure": "All labels already inspected for integrity/range/duplicate audits and builder references. New model selection uses training/public validation only before any heldout prediction scores; do not claim the source labels were never previously seen.",
+  "source_stage3_group_id": null,
+  "units": {
+    "MAE_units": "source price units, currency unknown",
+    "MSE_units": "squared source price units",
+    "currency": null,
+    "currency_verified": false,
+    "logs_RMSE_currency_conversion_used": false,
+    "prior_observation_dollar_wording": "Unverified dollar language in old prospective observation is not adopted; original record preserved unchanged",
+    "raw_price_scale_policy": "Exact untransformed numeric source field; currency remains unknown.",
+    "raw_price_scale_provenance_verified": false,
+    "scale": "Same untransformed numeric source prices and predictions"
+  },
+  "validation_contract": "Artifact validation parses CSV schema/finite prices/exact IDs only and never reads reference labels. Actual grading separately enforces the common finite absolute/squared loss contract under both rules."
+}

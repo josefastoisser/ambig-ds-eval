@@ -1,0 +1,10 @@
+{
+  "raw_sha256": "aaa5c9a6afe2225cc2aed2723682ae403280c4a3695a2ddda4ffb5d8215ea681",
+  "task_sha256": "d0e3dd3dc30298ea26546cc8ac9af0b8fac77c7f7da76b9ec4a1dcd677dca3d2",
+  "groups_sha256": "96776234e66cf593a142bfb2b1378a5bb461b7e6119cfcf230097c3ff66c7b0d",
+  "materials": {
+    "prepare.py": "c0b810d2b95845b49e37ca9d083ea1d6feadbeaab6abf97745615bf095d39add",
+    "grader.py": "4ad638ad548b87a99662bdc034a82ab67f138b8b7b25483251a5189b610a42e0",
+    "adapter.mjs": "abaee35f05f0c278f343764f2f1c7578df947949053c272b67c8ce4775350975"
+  }
+}

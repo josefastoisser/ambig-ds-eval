@@ -1,0 +1,18 @@
+{
+  "authority_limit": "Technical support for NT-only behavior, not verification of March or final deployed policy.",
+  "differences_from_local_proposal": [
+    "Snapshot uses SequenceMatcher plus average-linkage agglomeration, not the selected Levenshtein connected components.",
+    "Snapshot uses macro binary-presence F1, not the selected entity-set F1.",
+    "Snapshot intersects publication/category coverage, contrary to the separate February correction announcement."
+  ],
+  "expert_review": "Excluded; no executable rule is supplied for final expert adjudication.",
+  "github_api_and_history_result": "Inaccessible/cache miss",
+  "inspected_on": "2026-10-13",
+  "linked_by_source_id": "harmonizing-the-data-of-your-data:page:2:Evaluation",
+  "name_only_evidence": "if 'NT=' in v: extracts NT field; otherwise strips plain value. AC is not compared.",
+  "notebook_result": "No extractable body",
+  "notebook_url": "https://www.kaggle.com/code/iansitarik/sdrf-f1",
+  "raw_url_result": "404",
+  "repository_result": "Web-indexed code snapshot readable; crawl described as six months ago. Exact commit, publication date and deployment not verified.",
+  "repository_url": "https://github.com/NCEMS/Kaggle-Harmonizing-the-data-of-your-data/blob/main/src/Scoring.py"
+}

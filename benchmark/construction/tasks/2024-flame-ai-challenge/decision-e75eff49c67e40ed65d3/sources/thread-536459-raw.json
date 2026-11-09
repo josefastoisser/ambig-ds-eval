@@ -1,0 +1,38 @@
+{
+  "retrieved_at": "2026-10-20T09:56:33.375844+00:00",
+  "operation": {
+    "method": "forums_topic_show",
+    "topic_id": 536459,
+    "page_size": 100,
+    "page_token": null
+  },
+  "sha256": "764fed61293ae6ae095eb1e824940f47f28b34c91b5aebde8d9bd54906d41bb4",
+  "data": [
+    {
+      "id": 536459,
+      "title": "Does this competitions's scorer use U* in testing?",
+      "url": "/competitions/2024-flame-ai-challenge/discussion/536459",
+      "postDate": "2024-09-27T15:52:00.967Z",
+      "lastCommentDate": null,
+      "authorName": "Sam Bui",
+      "authorUrl": "https://www.kaggle.com/sambui22022517",
+      "votes": 1,
+      "commentCount": 1,
+      "forumName": "2024 FLAME AI Challenge",
+      "forumId": 5911403,
+      "content": "<p>Like the title, i see that in the generate_submission file, in function getTestX, there's no code about using u*. Does it mean you guy won't use it for testing or just forget to coding that ?<br>\nI mean, will the code in the generate_submission file use in testing, or you guy just replace the test.csv with other file with the same name and recomplie my notebook ?</p>"
+    },
+    [
+      {
+        "id": 3000448,
+        "authorName": "Bassem Akoush",
+        "authorUrl": "",
+        "postDate": "2024-09-27T16:16:11.320Z",
+        "content": "<p>You can use any combination of the provided features as input to your model (e.g. the linear model only used xi ). The target quantity for the leaderboard is based on predicting the fire location ‘xi’, which we compare against the ground truth ‘private’. The ‘generate submission’ notebook provides an example of how to create a submission file in the required Kaggle format, allowing you to benchmark your model on the leaderboard. After submitting your prediction CSV file to Kaggle, the platform will calculate the MSE using the solution file. At the end of the competition, you’ll need to upload your code, model weights via the Google form (refer to the overview). We will then retrain your model to verify your score and ensure its validity.</p>",
+        "votes": 0,
+        "replies": []
+      }
+    ],
+    ""
+  ]
+}

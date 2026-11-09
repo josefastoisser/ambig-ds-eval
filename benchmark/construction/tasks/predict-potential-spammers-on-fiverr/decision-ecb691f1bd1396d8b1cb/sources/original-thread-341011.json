@@ -1,0 +1,59 @@
+{
+  "competition_id": "predict-potential-spammers-on-fiverr",
+  "thread_id": "341011",
+  "discussion": [
+    {
+      "thread_id": "341011",
+      "comment_id": "opening",
+      "source_id": "predict-potential-spammers-on-fiverr:thread:341011:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/predict-potential-spammers-on-fiverr/discussion/341011",
+      "created_at": "2022-07-31T21:41:13.669Z",
+      "edited_at": null,
+      "retrieved_at": "2026-11-01T22:03:26.186043+00:00",
+      "author_name": "Hasan",
+      "author_role": "unknown",
+      "text": "Confused about Scoring ? Here's an insight : \"Data !!!\"\n\n<p>Hello Everyone !</p>\n<p>If you are facing issues with data or scoring, be sure to look for the huge huge imbalance in the data. You may be getting a very good/bad CV score or LB score, but also look for the data. The imbalance is around 97:3. Don't just rely on the F-1 score or Accuracy etc. Explore other things too i.e. ROC, AUC, Class Wise scores etc. That can help build a more robust model.</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "341011",
+      "comment_id": "1880343",
+      "source_id": "predict-potential-spammers-on-fiverr:thread:341011:1880343",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/predict-potential-spammers-on-fiverr/discussion/341011#comment-1880343",
+      "created_at": "2022-08-01T16:22:51.567Z",
+      "edited_at": null,
+      "retrieved_at": "2026-11-01T22:03:26.186043+00:00",
+      "author_name": "vivekjan14",
+      "author_role": "unknown",
+      "text": "<p>But it's really bad….I am able to drastically improve my F1 by undersampling. However that makes it worse for the leaderboard. Why? Because the leaderboard score seems to be based on accuracy which is a bad metric when targets are so badly imbalanced. Please let me know your thoughts.</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "341011",
+      "comment_id": "1880360",
+      "source_id": "predict-potential-spammers-on-fiverr:thread:341011:1880360",
+      "parent_comment_id": "1880343",
+      "url": "https://www.kaggle.com/competitions/predict-potential-spammers-on-fiverr/discussion/341011#comment-1880360",
+      "created_at": "2022-08-01T16:44:30.757Z",
+      "edited_at": null,
+      "retrieved_at": "2026-11-01T22:03:26.186043+00:00",
+      "author_name": "Hasan",
+      "author_role": "unknown",
+      "text": "<p>I'm not sure of the LB metric but see it this way. Maybe, the submission data contains such samples which give unexpected bad/good results. Also, if there's a problem with LB, I hope that the organizers will fix it. Meanwhile, you can try out methods to improve the model on your side. Accuracy, is no doubt, a bad metric for this data.</p>\n<p>Why and How you are undersampling is also important. Personally, I think undersampling should not be the first concern. As far as the model is concerned, try out things like adjusting weights, loss function, etc. </p>",
+      "body_available": true
+    }
+  ],
+  "raw_pages": [
+    "raw/predict-potential-spammers-on-fiverr/threads/341011/000001.json"
+  ],
+  "coverage": {
+    "discussion_complete": true,
+    "api_pagination_complete": true,
+    "historical_completeness": "unknown",
+    "reported_comment_count": 2,
+    "comments_recovered": 2,
+    "notes": "Current API content; edits/deletions and organizer roles are not recoverable from this endpoint."
+  }
+}

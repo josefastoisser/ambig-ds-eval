@@ -1,0 +1,43 @@
+{
+  "schema_version": "2.0",
+  "competition_id": "wine-quality-good-vs-bad-team",
+  "groups": [
+    {
+      "group_id": "g1",
+      "evaluation_decision": "Whether leaderboard scoring should use accuracy or be changed to F1 in response to perceived class imbalance.",
+      "candidate_uids": [
+        "wine-quality-good-vs-bad-team::449059::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Rule regime relevant to questions posted on October 22–23, 2023; its boundaries and any subsequent metric change are not established."
+      },
+      "additional_thread_ids": [
+        "450288"
+      ],
+      "document_source_ids": [
+        "wine-quality-good-vs-bad-team:page:1:Evaluation",
+        "wine-quality-good-vs-bad-team:page:2:rules",
+        "wine-quality-good-vs-bad-team:page:0:data-description"
+      ],
+      "uncertainty_notes": [
+        "Keep the initial metric question and follow-up change request together because they concern the same leaderboard metric decision.",
+        "Precision, recall, and ROC-AUC appear in a supplied reply as suggestions, not separate human clarification questions.",
+        "The title 'Model selection' makes thread 450288 a potential supporting source; its relevance and contents are not established by metadata."
+      ],
+      "missing_evidence": [
+        "Contemporaneous evaluation documentation or authoritative confirmation of the leaderboard metric on October 22–23, 2023.",
+        "Any organizer response or documented metric change, including its effective date.",
+        "Review the remaining inventoried comments in thread 449059 and thread 450288 for supporting evidence.",
+        "Publication or version dates for task documents; their 2026 retrieval dates do not establish the rules in force in 2023."
+      ]
+    }
+  ],
+  "unassigned_candidates": [],
+  "grouping_notes": [
+    "All supplied candidates are assigned. Both collected threads have complete screening status, and the topic listing is reported complete.",
+    "Grouping does not determine whether the question reflects ambiguity or a proposal to replace a known metric; that assessment belongs to Stage 3.",
+    "Document selections identify likely supporting sources only; all supplied task pages should remain available during assembly."
+  ]
+}

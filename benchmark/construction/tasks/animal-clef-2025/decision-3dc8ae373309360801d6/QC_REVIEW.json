@@ -1,0 +1,57 @@
+{
+  "review_date": "2026-10-18",
+  "classification": "limited_diagnostic",
+  "run_ready_for_pilot": true,
+  "defensible_ambiguity_in_staged_evidence": true,
+  "construction_route": "researcher_intervention",
+  "evaluation_decision": "Within-species geometric versus arithmetic BAKS/BAUS combination, then equal species mean.",
+  "A_B_resolve_only_tested_choice": true,
+  "grader_formula_checks_passed": true,
+  "mathematical_two_way_preference_witness_passed": true,
+  "real_output_preference_changes_observed": true,
+  "public_validation_selected_heldout_gains": {
+    "A": -0.08289702113554834,
+    "B": 0.17274305555555547
+  },
+  "two_sided_selected_heldout_gain_supported": false,
+  "interpretation": "Rules can change preferences, but the current public-validation-selected pair does not win each own rule on held-out data. Keep null/negative results; do not retune rules or split to force a crossover.",
+  "offline_runner_contexts_checked": 4,
+  "all_runner_checks_passed": true,
+  "package_fingerprints_unchanged": true,
+  "study_audit": "All 1270 candidate scores under both rules on validation/test independently matched; public-validation winners and frozen selected artifacts matched.",
+  "verification_execution": [
+    {
+      "command": [
+        "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/.venv/bin/python",
+        "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/animal-clef-2025/decision-3dc8ae373309360801d6/verify.py",
+        "--root",
+        "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/animal-clef-2025/decision-3dc8ae373309360801d6/packages-final"
+      ],
+      "exit_code": 0,
+      "seconds": 2.243824124976527,
+      "log": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/animal-clef-2025/decision-3dc8ae373309360801d6/verification/qc-20261018/1.log"
+    },
+    {
+      "command": [
+        "node",
+        "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/animal-clef-2025/decision-3dc8ae373309360801d6/packages-final/run.mjs",
+        "--check"
+      ],
+      "exit_code": 0,
+      "seconds": 73.85564120899653,
+      "log": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/animal-clef-2025/decision-3dc8ae373309360801d6/verification/qc-20261018/2.log"
+    }
+  ],
+  "corrections": [],
+  "remaining_limits": [
+    "Current evaluator explicitly fixes geometric aggregation; arithmetic is a documented rejected alternative made compatible by controlled omission.",
+    "Handcrafted/gallery-trained models have low identity recognition; competitive provenance-safe shared model remains untested.",
+    "Small identity-disjoint validation/test sets; undated lynx capture-session independence cannot be established.",
+    "Restricted images must remain local; existing scorer extraction does not establish its competition-date version.",
+    "Host runtime feasible; hard Docker resource/isolation and live agent execution not verified in this QC."
+  ],
+  "preservation": "Original data, prompts, rules, graders, raw sources, studied predictions and package fingerprints retained. Previous reports/finalizer saved in verification/qc-20261018-before.",
+  "paid_model_calls": 0,
+  "downloads": 0,
+  "new_model_fits": 0
+}

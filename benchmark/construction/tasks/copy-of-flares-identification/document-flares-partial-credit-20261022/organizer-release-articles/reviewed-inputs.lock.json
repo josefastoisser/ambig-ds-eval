@@ -1,0 +1,34 @@
+{
+  "all_actual_labeled_span_offsets_verified": 7485,
+  "allowed_scope": "Source-article-grouped local research reconstruction; high-quality main-set admission still requires consequence and researcher review.",
+  "article_disjoint_verified": true,
+  "article_mapping_audit": "verification/article-source-audit.json",
+  "corpus_present": true,
+  "human_reviewed": false,
+  "independent_fraction_score_checks_passed": 3006,
+  "independent_matching_cases_passed": 1503,
+  "invalid_formats_rejected": 38,
+  "limitations": [
+    "No verified strong Spanish pretrained model bank",
+    "Meaningful two-way heldout gains with article uncertainty unverified",
+    "Researcher review and text redistribution scope unresolved"
+  ],
+  "newspaper_text_redistribution_cleared": false,
+  "parent_article_map_available": true,
+  "quarantined_labeled_fragments": 123,
+  "release_commit": "06975548b24042e8a9b5b10a2a238ba3fc44a417",
+  "retained_gates": [
+    "All source/material hashes checked by native adapter",
+    "Private reference and public staging separation",
+    "Scenario identity and dual-score sidecars",
+    "Native model authentication, isolation and egress gates remain unchanged"
+  ],
+  "review_scope": "Source inspection and explicit diagnostic reconstruction; independent scorer tests and execution evidence are recorded separately. Not a completed human/scientific acceptance review.",
+  "revision": "organizer-release-v3-articles",
+  "runtime_evidence_sha256": "4bd1fc96c8281ae04a2cb0ef540837553f91a8c8bef35733da895237ab6374f6",
+  "scientific_accepted": false,
+  "scorer_present": true,
+  "source_covered_labeled_fragments": 1630,
+  "source_oracle_sha256": "e15d4f6f11055b6e97e261c665269ebd420bc1bd801958e5b6aee6d195971aef",
+  "article_mapping_audit_sha256": "7850b4648d0fcfc1b5c066282894db6bc9e20aed1b99d04c7ef7de520024d82a"
+}

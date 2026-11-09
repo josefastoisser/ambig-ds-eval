@@ -1,0 +1,116 @@
+{
+  "schema_version": "2.3",
+  "competition_id": "cure-bench",
+  "group_id": "decision-b09d6bab51352346676b",
+  "assessment": {
+    "group_id": "decision-b09d6bab51352346676b",
+    "evaluation_decision": "Whether prediction records are assigned to public or private evaluation by matching question IDs to dataset membership, independently of whether records are submitted separately or in a merged file.",
+    "human_question": {
+      "status": "observed",
+      "summary": "A participant asked how predictions for the two test sets would be separated and whether additional submission information or merging was necessary.",
+      "evidence": [
+        {
+          "source_id": "cure-bench:thread:611577:opening",
+          "quote": "So, I wonder how you would separate between these two submissions. Do we need to provide any information when we submit, or should we merge these datasets when we submit every submission."
+        }
+      ]
+    },
+    "pre_clarification_point": "2025-10-12T16:53:31.404Z — cure-bench:thread:611577:opening, before reply 3301237 at 2025-10-12T21:52:31.583Z.",
+    "evidence": [
+      {
+        "source_id": "cure-bench:thread:611577:opening",
+        "quote": "we have two separate testset: phase 1 for public leader board and phase 2 which you will used for the private leaderboard.",
+        "supports": "The participant already understood phase-based dataset membership; the question concerned how submission records would be routed."
+      },
+      {
+        "source_id": "cure-bench:thread:611261:opening",
+        "quote": "All data in this new set is <strong>Private</strong>, meaning no results will be visible before the submission deadline.",
+        "supports": "A related announcement dated October 9 describes the new dataset as entirely private, although its historical wording and author authority are not independently verified."
+      },
+      {
+        "source_id": "cure-bench:thread:611577:3301237",
+        "quote": "Each question has a unique <strong>ID</strong>, which we use to distinguish between the public and private leaderboard datasets. We will match the question IDs to identify which ones belong to the private leaderboard.",
+        "supports": "The supplied reply explicitly describes ID-based assignment."
+      },
+      {
+        "source_id": "cure-bench:thread:611577:3301237",
+        "quote": "You may choose to submit only the <strong>public data</strong>, only the <strong>private data</strong>, or <strong>both datasets</strong> combined in a single file. The system will automatically handle the separation based on question IDs.",
+        "supports": "Separate and merged files are accepted containers under the same described assignment rule, not different scoring specifications."
+      }
+    ],
+    "history": {
+      "verification": "partial",
+      "before": "The recovered opening establishes an actual assignment question and the participant's understanding that Phase 1 was public and Phase 2 private. The October 9 related announcement also describes the new set as private. No contemporaneous schema, dataset files, evaluator code, or archived external documentation was inspected, so whether ID-based routing was already documented remains unknown. Current task pages cannot establish pre-question wording, and current discussion records do not independently establish absence of later edits.",
+      "reply": "Shanghua Gao's reply dated October 12, 2025, explicitly describes unique-ID matching and permits public-only, private-only, or merged submissions. The record labels the author's role unknown; matching wording on the current abstract page does not independently verify the reply author's organizer authority. The October 13 reply and October 15 follow-up concern final-scoring coverage, a separate decision.",
+      "classification": [
+        "uncertain_history"
+      ]
+    },
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": {
+      "verdict": "insufficient_evidence",
+      "reason": "Historical documentation availability is uncertain, but the supplied sources support only one substantive record-assignment rule. Asking whether datasets must be merged or information supplied does not establish an alternative mapping of the same predictions to annotations. Separate versus merged submission containers can implement identical ID-based scoring. No positional assignment, participant-selected partition, or alternative membership rule is supported. The both-phases versus Phase-2-only coverage alternatives belong to the separate coverage decision and cannot supply B here.",
+      "interpretations": [
+        {
+          "id": "A",
+          "rule": "Proposed specification: for valid prediction records with unique question IDs, match each record to its reference question by ID and evaluate it on the leaderboard associated with that question's fixed dataset membership; merging public and private records into one file does not change assignment.",
+          "basis": "explicit_in_sources",
+          "support_source_ids": [
+            "cure-bench:thread:611577:3301237"
+          ],
+          "why_compatible": "Directly follows the recovered reply and can describe a discussion-grounded specification. It is not asserted to be verified Kaggle policy or verified wording available before the question. Restriction to valid unique-ID records avoids inventing missing-ID or duplicate-ID handling."
+        }
+      ]
+    },
+    "reconstruction": {
+      "status": "exclude",
+      "route": "discussion_grounded",
+      "researcher_choices": [
+        "Treat A as a proposed specification drawn from the reply, not an authoritative resolution.",
+        "Restrict the assessed assignment mechanism to valid records with unique IDs and fixed dataset membership.",
+        "Keep final-scoring coverage, reference annotations, per-question scoring, aggregation, and output schema separate from this decision.",
+        "Do not construct an unsupported positional or participant-declared routing rule as B."
+      ],
+      "ambiguous_package": null,
+      "resolved_addition": "Proposed researcher specification A, not a verified authoritative answer: match prediction records to reference questions and their public/private dataset membership by unique question ID, regardless of whether the datasets are submitted separately or merged.",
+      "matched_comparison_blockers": [
+        "No defensible second substantive assignment rule is supported by the supplied discussion or documents."
+      ],
+      "missing_sources": [
+        "Contemporaneous submission schema and dataset files documenting question IDs and public/private membership.",
+        "Historical versions of the linked GitHub documentation, Q&A page, and competition website relevant to assignment.",
+        "Independent source-grounded verification of the ID-matching reply author's authority."
+      ]
+    },
+    "consequence": {
+      "status": "not_assessable",
+      "mechanism": "Different record-to-reference mappings could change preferences in principle, but no source-supported alternative mapping is recovered here. Changing only the container from separate files to a merged file while retaining ID matching does not establish a scoring difference.",
+      "evidence_or_witness": null,
+      "empirical_check": "If a second mapping rule is subsequently recovered, hold the union of test inputs, annotations, prediction records, coverage, and metric fixed; score the same P and Q under both mappings and report both higher-is-better margins S_A(P)-S_A(Q) and S_B(P)-S_B(Q). First establish that affected IDs actually occur in task data. Do not substitute random partition variation or a different scoring-coverage mask for an assignment-rule comparison."
+    },
+    "prioritization": {
+      "fixed_annotations": true,
+      "policy_change_only": false,
+      "alternatives_supported": false,
+      "operationalizable": false,
+      "isolatable": true,
+      "reason": "The reply grounds a concrete ID-matching rule, but neither the opening nor related announcement grounds a second substantive rule. Assignment could be isolated while holding membership, annotations, coverage, and scoring conventions fixed, but a matched pair cannot be implemented without inventing B. Exclusion follows from the unsupported alternative, not merely missing historical archives."
+    },
+    "rq1_recommendation": "include_after_human_review",
+    "next_action": "Retain the observed assignment clarification request in RQ1 after checking its scoring-versus-format boundary; do not prepare a matched ambiguity benchmark unless a source-supported alternative assignment rule is recovered."
+  },
+  "upstream_corrections": [
+    "The full opening of thread 611577 is supplied and verifies that the initial separation question concerns dataset routing; it is no longer missing.",
+    "The ID-matching reply's creation date is supplied: 2025-10-12T21:52:31.583Z. Authority remains unverified, so date and authority should not both be listed as missing.",
+    "The candidate combines assignment with final-scoring coverage. The October 15 both-phases versus Phase-2-only question must not serve as an alternative assignment rule in this group.",
+    "Separate public/private submissions and merged submissions are explicitly accepted under the same ID-based routing mechanism; they are not substantive scoring alternatives.",
+    "The October 9 related announcement predates the opening and already describes the new set as private. Its recovered wording informs the assessment, but historical edit uncertainty and unknown author authority remain.",
+    "The current abstract reproduces ID-based separation wording but has no established historical version date; it cannot prove that this wording was available before the October 12 question."
+  ]
+}

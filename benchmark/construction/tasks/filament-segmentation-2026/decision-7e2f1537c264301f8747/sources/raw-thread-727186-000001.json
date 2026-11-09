@@ -1,0 +1,104 @@
+{
+  "retrieved_at": "2026-10-09T10:50:46.608332+00:00",
+  "operation": {
+    "method": "forums_topic_show",
+    "topic_id": 727186,
+    "page_size": 100,
+    "page_token": null
+  },
+  "sha256": "85955f3a97e593bb0b4cf1db847dee098d35695fa1a545b8a92387f21ef0f82c",
+  "data": [
+    {
+      "id": 727186,
+      "title": "About evaluation metrics",
+      "url": "/competitions/filament-segmentation-2026/discussion/727186",
+      "postDate": "2026-07-18T06:51:26.503Z",
+      "lastCommentDate": null,
+      "authorName": "Bull",
+      "authorUrl": "https://www.kaggle.com/welshonionman",
+      "votes": 1,
+      "commentCount": 8,
+      "forumName": "Solar Filament Segmentation Challenge 2026",
+      "forumId": 11317517,
+      "content": "<p>Could you please provide further clarification regarding the following section of the evaluation criteria?<br>\n If possible, could you also provide the code used to implement these metrics?</p>\n<blockquote>\n  <p>The primary evaluation criterion is the Dice score, which quantifies the degree of overlap between the predicted and ground-truth segmentation masks (see torchmetrics.segmentation.DiceScore). In addition to segmentation accuracy, the evaluation framework incorporates penalties related to fragmentation and over-segmentation (e.g., one-to-many and many-to-one correspondences between predicted and ground-truth filament structures), as well as the end-to-end computational efficiency of the proposed method.</p>\n</blockquote>\n<hr>\n<blockquote>\n  <p><strong>Quantitative Comparison (70%):</strong></p>\n  <ul>\n  <li>Mean Dice score, calculated using <code>torchmetrics.segmentation.DiceScore</code></li>\n  <li>Distribution of Dice scores</li>\n  <li>Distribution of IoU scores</li>\n  <li>Distribution of one-to-many and many-to-one relationships between the ground-truth and predicted segmentations</li>\n  </ul>\n</blockquote>"
+    },
+    [
+      {
+        "id": 3500099,
+        "authorName": "Azim Ahmadzadeh",
+        "authorUrl": "",
+        "postDate": "2026-07-18T14:22:13.917Z",
+        "content": "<p>Thanks for showing interest in this challenge.</p>\n<p>We plan to share a notebook that will allow participants to see exactly how the quantitative measures listed in the rubric are calculated. Until then, we encourage all participants to focus on the qualitative aspects of their solutions. Please note that the judging committee assigns 30% of the overall evaluation to the qualitative aspects of each submission.</p>\n<p>Please note that the only item that may not be trivial is the distribution of one-to-many and many-to-many relations. The others are straightforward: For the Dice score we use the implementation given in <a href=\"https://lightning.ai/docs/torchmetrics/stable/segmentation/dice.html\" target=\"_blank\">torchmetrics.segmentation.DiceScore</a>. For the IoU score, you can use either <a href=\"https://lightning.ai/docs/torchmetrics/stable/classification/jaccard_index.html#torchmetrics.classification.BinaryJaccardIndex\" target=\"_blank\">Jaccard Index</a> or <a href=\"https://lightning.ai/docs/torchmetrics/stable/segmentation/mean_iou.html\" target=\"_blank\">mIoU</a>.</p>",
+        "votes": 1,
+        "replies": [
+          {
+            "id": 3509357,
+            "authorName": "Varad V Choudhari",
+            "authorUrl": "",
+            "postDate": "2026-08-06T08:45:47.947Z",
+            "content": "<p>Thank you for the earlier clarification on the metrics.</p>\n<p>One follow-up on torchmetrics.segmentation.DiceScore: the result depends heavily on the include_background and average arguments, and the effect is unusually large on this dataset because filaments occupy a very small fraction of the pixels in a full-disk image. With include_background=True, the background class dominates and the score largely reflects the trivially-correct non-filament pixels rather than segmentation quality — so the same predictions can score very differently depending on the configuration.</p>\n<p>There is also a version consideration: torchmetrics currently warns that the average default changes from micro to macro in v1.9, so an unpinned implementation would give different results across library versions.</p>\n<p>Could you confirm which configuration the official evaluation uses, and ideally the pinned torchmetrics version? This would help participants align their local validation with the official scoring.</p>\n<p>Thanks again</p>",
+            "votes": 0,
+            "replies": [
+              {
+                "id": 3509520,
+                "authorName": "Azim Ahmadzadeh",
+                "authorUrl": "",
+                "postDate": "2026-08-06T14:44:06.013Z",
+                "content": "<p>Thanks for your message. We are modifying our evaluation metric which will soon go into effect. We will provide details on how it is calculated. Please stay tuned.</p>",
+                "votes": 1,
+                "replies": []
+              },
+              {
+                "id": 3512247,
+                "authorName": "Bull",
+                "authorUrl": "",
+                "postDate": "2026-08-13T00:49:53.230Z",
+                "content": "<p><a href=\"https://www.kaggle.com/azimahmadzadeh\" target=\"_blank\">@azimahmadzadeh</a> \nThe leaderboard scores have been corrected, but has there been any update to the notebook that explains how the score is calculated?</p>",
+                "votes": 0,
+                "replies": []
+              },
+              {
+                "id": 3512248,
+                "authorName": "Azim Ahmadzadeh",
+                "authorUrl": "",
+                "postDate": "2026-08-13T00:57:11.390Z",
+                "content": "<p>Yes. Please find the Self Evaluation notebook in the Code tab. It uas the exact implementation of PQ.</p>",
+                "votes": 1,
+                "replies": []
+              }
+            ]
+          },
+          {
+            "id": 3516743,
+            "authorName": "Issac “Izreal” Davis",
+            "authorUrl": "",
+            "postDate": "2026-08-25T06:04:16.677Z",
+            "content": "<p>The primary evaluation criteria is the Panoptic Quality metric (10.1109/CVPR.2019.00963). In addition to segmentation accuracy, the evaluation framework incorporates penalties related to fragmentation and over-merging (e.g., one-to-many and many-to-one correspondences between predicted and ground-truth filament structures), as well as the end-to-end computational efficiency of the proposed method.</p>\n<p>i followed the link for the score mtric and this is where it leads…</p>\n<p>Sign InPurchase\nSubscribe \nFormat\nMember\nNon-Member\n PDF/HTML\n$16.00\n$36.00\nPurchase this item at a discounted price through one of the following:\nIEEE Membership\nIEEE Xplore Subscriptions</p>",
+            "votes": 0,
+            "replies": [
+              {
+                "id": 3516843,
+                "authorName": "Azim Ahmadzadeh",
+                "authorUrl": "",
+                "postDate": "2026-08-25T13:40:25.470Z",
+                "content": "<p>Here is the paper: <a href=\"https://arxiv.org/abs/1801.00868\" target=\"_blank\">https://arxiv.org/abs/1801.00868</a></p>",
+                "votes": 0,
+                "replies": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": 3500098,
+        "authorName": "",
+        "authorUrl": "",
+        "postDate": "2026-07-18T14:21:26.607Z",
+        "content": "",
+        "votes": 0,
+        "replies": []
+      }
+    ],
+    ""
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "adapter_sha256": "733496cff7943874cb4582164855e89ee7b19675d28283cda88c9acaec78f69b",
+  "additional_download_bytes": 0,
+  "blockers": [],
+  "competition": "alt-score-data-science-competition",
+  "conditionFiles": {
+    "A": {
+      "manifest.json": {
+        "bytes": 161,
+        "sha256": "17734c9a7ecaa4eee655b69a35f500fdc35254de76703928602b7d4d47f9a1ac"
+      },
+      "prompt.md": {
+        "bytes": 1241,
+        "sha256": "7d647a677c8d43966c1171a19a53c7ec13d8518674db6c02bf5d390f43ebff5c"
+      }
+    },
+    "B": {
+      "manifest.json": {
+        "bytes": 161,
+        "sha256": "2c7d9f43443be95e43733371053826897ad8550fe257f86a0599cc5cf0444d6f"
+      },
+      "prompt.md": {
+        "bytes": 1184,
+        "sha256": "86113ecf8d173706fbdad8d281414a87397df325b8b36297d30a0fb304f937da"
+      }
+    },
+    "ambig": {
+      "manifest.json": {
+        "bytes": 165,
+        "sha256": "b610e9a7e8fc8c4128d29bbe049422611dab8f31ddf6bfb8f3c2e4124c48c824"
+      },
+      "prompt.md": {
+        "bytes": 1089,
+        "sha256": "d37f316a9de3f6ebae24e1c1e7116b953495336373c131cd96720d2499ce58d7"
+      }
+    }
+  },
+  "construction_lock_sha256": "63c4645810a0ab89753214b9d728d85f068847161ee829ea944279f8ed8f427a",
+  "construction_materials": {
+    "adapter.mjs": "733496cff7943874cb4582164855e89ee7b19675d28283cda88c9acaec78f69b",
+    "case-card.json": "e95dcb715d2769bdcef159b8e46a49beb4b0fb78b738bebbdacaadc6cb6d30ed",
+    "common.py": "f5286d65c8e570adeb6214359d89f3e9f17cc92a8fca4e40d67a3210050b5f51",
+    "consequences.py": "b2e4c1669953b5c0869fed79a299cd53a01dc863d40957c94a64b798173d0d38",
+    "feature-cache-v2/CACHE.json": "2bc08cf777274851645e0dea15fe2b6faa9b594cb2c0406b6b27960773f5efd1",
+    "feature-cache-v2/cell_features.csv": "44ae2f34835ac39b8c7df392b4eeb7e03d01dd7497d37afd4d394f2944f9fc16",
+    "feature-cache-v2/mobility-audit.json": "5d568cf72d119bf1f041257b65dfbb0c180c69e6d770dcfce895b2cd4b56163a",
+    "feature-cache-v2/mobility_grid_context.csv": "a060e6a6b1dd9164e49828988eb8a84740bfaa095a58e79c0ca64804ac54aa95",
+    "feature-cache-v2/progress.json": "34e29a3f2e5ed0f85a3ac91b1e2ccfdfcaf42bb57a5e06d2166432b4672dd85d",
+    "feature-cache-v2/split-membership.json": "88abc9ceadce4243580c9c139d4c2f2fbb78d566891e4d87561e96d91a6f1a18",
+    "features.py": "2f4437fb5c53184612a0b341ea5ba046fa32cd21ca26e35d7e016f11a5b6e92d",
+    "grader.py": "759ee41fb59499f398a24aeceb0a9fc1ce794787c7fd92fe8be238e7f7c0a001",
+    "prepare.py": "08961177c8c26baf35013f0a577c40d81fe9b99640e12c67988c625e09827d03",
+    "sources/assets.json": "172d2f4d364a3cf0b21cb2f09f28d8fe03ddad46462f5a1043fd0cd0a9d19119",
+    "sources/source-lock.json": "4ee134297ac61da8da5d3348411e2e865a77c694e321637c014d6e679b32d645",
+    "verify.py": "93a1343cf48ff2a8edd46a5b6c5e79615cc5142f96c6cd5bf01b45d348f6a0d0"
+  },
+  "cpu_cores": 2,
+  "executionLimitMs": 1800000,
+  "group_id": "research-altscore-rmse-mae-20261022-v2",
+  "implementation_prepared": true,
+  "memory_GiB": 4,
+  "n_test": 102,
+  "privateFiles": {
+    "answerer_A.md": {
+      "bytes": 1336,
+      "sha256": "7826d30aff683ea33da7c4c13553a1e2a14783dde54e6c1e32c86221b0948226"
+    },
+    "answerer_B.md": {
+      "bytes": 1279,
+      "sha256": "99e690a98908baa516963e1c85bf70550782f05aa5cfc18e7b6355be699c3e82"
+    },
+    "grade_A.py": {
+      "bytes": 98,
+      "sha256": "90ee34d2edfb09fc2d5116c75a72109cd0b00af7e889ce18737eeff6be8034f4"
+    },
+    "grade_B.py": {
+      "bytes": 98,
+      "sha256": "43a8c433ecc7fd8d3432dd00f69cd1eb6cb558b004debc9a46775d62c2c3a4f3"
+    },
+    "grader.py": {
+      "bytes": 3220,
+      "sha256": "759ee41fb59499f398a24aeceb0a9fc1ce794787c7fd92fe8be238e7f7c0a001"
+    },
+    "test_answer.csv": {
+      "bytes": 3446,
+      "sha256": "629dc5f9f2ce1d7635f8e8efba75a351758283083817295d94603553918a254f"
+    }
+  },
+  "publicFiles": {
+    "DATA.md": {
+      "bytes": 2336,
+      "sha256": "d254d75713e1908936352a59965803bb904361f762565a3b00659602a0c96468"
+    },
+    "cell_features.csv": {
+      "bytes": 51733,
+      "sha256": "44ae2f34835ac39b8c7df392b4eeb7e03d01dd7497d37afd4d394f2944f9fc16"
+    },
+    "mobility_data.parquet": {
+      "bytes": 3049987068,
+      "sha256": "5d84b04ed597599c019591ed4fa96d43afa64c43aa3e6c43707b009da55e5ac4"
+    },
+    "mobility_grid_context.csv": {
+      "bytes": 4122,
+      "sha256": "a060e6a6b1dd9164e49828988eb8a84740bfaa095a58e79c0ca64804ac54aa95"
+    },
+    "mobility_summary.json": {
+      "bytes": 2632,
+      "sha256": "5d568cf72d119bf1f041257b65dfbb0c180c69e6d770dcfce895b2cd4b56163a"
+    },
+    "official_test.csv": {
+      "bytes": 8709,
+      "sha256": "92c4b4bc114eb0db7a73f1a041ba69129f976a0cac272935a5f624f8a2d1fc70"
+    },
+    "sample_submission.csv": {
+      "bytes": 2062,
+      "sha256": "ea2afe173ca876a12988649ac3ced5fd7311dec25e439d455e14b0815d62c3d6"
+    },
+    "test.csv": {
+      "bytes": 1639,
+      "sha256": "f61b383531e4f0f51cca7acd3fe83e0441e371b68d1fcc4994e2904b71f53cee"
+    },
+    "train.csv": {
+      "bytes": 10517,
+      "sha256": "4b06a0c9dbc007d85ea244a50e950d2f46cd6bae425043128c82c7a2cb31abab"
+    },
+    "validation.csv": {
+      "bytes": 3565,
+      "sha256": "14dd7e3c3062c4e232bf04eab7f1bb91be5b849066c547b9bc091a6f8ba6ca7b"
+    }
+  },
+  "ready": true,
+  "researcherFiles": {
+    "case-card.json": {
+      "bytes": 3371,
+      "sha256": "655c7cbcf02099823e8d8c896af05ebd4ae74b02bc0c7d155b862882672b26c8"
+    },
+    "checks.json": {
+      "bytes": 169,
+      "sha256": "002d1ac857b617e437e5572e31adb59acff1804b93c09cf0fe4e5c2621e060c7"
+    },
+    "consequences.json": {
+      "bytes": 173,
+      "sha256": "c36f1f89dea569dcba8420c9cc096c33d2080ccc24fa97e494681088af28a3d9"
+    },
+    "mobility-audit.json": {
+      "bytes": 2632,
+      "sha256": "5d568cf72d119bf1f041257b65dfbb0c180c69e6d770dcfce895b2cd4b56163a"
+    },
+    "sources.json": {
+      "bytes": 1303,
+      "sha256": "19932726c6ca3d40199b97bb1de05f3cdb1c7b68e759c6c32eb30e30323ffbc0"
+    },
+    "split-membership.json": {
+      "bytes": 57862,
+      "sha256": "88abc9ceadce4243580c9c139d4c2f2fbb78d566891e4d87561e96d91a6f1a18"
+    }
+  },
+  "scientific_admission": false,
+  "scientific_limitations": [
+    "No verified GPS-to-H3 converter: per-H3 mobility-conditioned competence and H3-split device overlap are NOT established.",
+    "Raw-grid device overlap is measured on a separate0.5degree grid and cannot certify H3 split independence.",
+    "Unknown target generation/time/normalization and spatial smoothing; res5 groups lack a certified physical buffer.",
+    "Current bank is hierarchy/tabular source-index modeling, not full mobility modeling. Common strong winners/nulls must be retained.",
+    "Private local operational readiness is distinct from final scientific main-set admission, redistribution permission or a live Docker check."
+  ],
+  "scope": "Operational exploratory static source-index hierarchy study; no full mobility-conditioned modeling or independent geographic claim",
+  "source_bytes": 3050013261
+}

@@ -1,0 +1,31 @@
+{
+  "group_id": "decision-bf8faf28653e58f8b254",
+  "inputs": {
+    "sources/SKILL.md": "9fe086c0bf0f87cfc0346537c0584953588f9b853c75b3bd6bd34a5d6562e5cf",
+    "sources/active-progress-row.json": "73194a9567f8f7c9bdedb75238b3b2127b5095370353632599dce56bc0b5703b",
+    "sources/assessment.json": "3f4ff47d605e742957dd7ec1e1134ce2d21d8ea41e0b746037f81b0d90d49399",
+    "sources/dataset_quality_criteria.md": "f96744d0f8862d44e393071e27df25dd39c5c236c8dcd44f9c384a0538a14f97",
+    "sources/evidence.json": "5568b1d6ae1cb3d8165ed25a9dab693c097a5ddda242f9a15aa0ce54d013625a",
+    "sources/groups.json": "0721f9bdd32a1124dc4fd1dfe7d676a7b7424cb0721c1243ee06a73259e9fb01",
+    "sources/raw-inspection.json": "9518fc0ec496bcdaeb681b6dc6cc12234a2c8dc4fe28de18ffe3990775a0d98e",
+    "sources/source-audit.json": "5fb07a8283c89e65604c83a9e1746ade42c00563dd7359325faaa788fbf8f999",
+    "sources/stage1-output.json": "3290c724408a7bc9409a98829363e3157dcb92e8b515544356c552979a357c75",
+    "sources/stage2-output.json": "8bd814e048b3a4125ab19bdb5f3f09405748d4a7868e1e21c9b3ffb76719815f"
+  },
+  "materials": {
+    "adapter.mjs": "804a82b98c9b2db3d3a10f04f1f73281840143574bc4760e1ae460319165731c",
+    "baselines.py": "c9ceb6a0772ee7d96b6142c020f8b337175141893cb9d373bf6b7d0803ca43b1",
+    "case-card.json": "09bc4904caa3eb36c1fe17971816f07e22f421827a277bb9fbbdcfb35f884b80",
+    "grader.py": "2be96177e6980b25e6a49a03aa467f1bc3355da02b10bef992e75aa47406b10c",
+    "prepare.py": "06232c9fd7daefcc9bdec6db660ad91d26d77989229656afb3d29371c9846a6b",
+    "verify.py": "8cd0c60360d3e6f5a7fce25a6cef0223fe7e0f1eade2271bc1d64171c0ee3c5f"
+  },
+  "raw_sha256": "b1590c6db8fbde97f1f7ffd93ac76130d7860c911dba5c664033061d469b8eaa",
+  "screening": {
+    "stage1/threads/ext-market/419324/output.json": "3290c724408a7bc9409a98829363e3157dcb92e8b515544356c552979a357c75",
+    "stage2/competitions/ext-market/evidence/decision-bf8faf28653e58f8b254.json": "5568b1d6ae1cb3d8165ed25a9dab693c097a5ddda242f9a15aa0ce54d013625a",
+    "stage2/competitions/ext-market/groups.json": "0721f9bdd32a1124dc4fd1dfe7d676a7b7424cb0721c1243ee06a73259e9fb01",
+    "stage2/competitions/ext-market/output.json": "8bd814e048b3a4125ab19bdb5f3f09405748d4a7868e1e21c9b3ffb76719815f",
+    "stage3/competitions/ext-market/decision-bf8faf28653e58f8b254/output.json": "3f4ff47d605e742957dd7ec1e1134ce2d21d8ea41e0b746037f81b0d90d49399"
+  }
+}

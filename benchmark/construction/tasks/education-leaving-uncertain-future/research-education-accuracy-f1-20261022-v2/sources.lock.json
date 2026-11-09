@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "competition_id": "education-leaving-uncertain-future",
+  "construction_id": "research-education-accuracy-f1-20261022-v2",
+  "inputs": {
+    "brief": {
+      "path": "RQ1/reports/next-2024-crossover-20261022/agent_prompts/02_education_leaving.txt",
+      "bytes": 3865,
+      "sha256": "b83e58a57409bf7daff216f25ed8df8eaf71cf3ab726a104f41a665cbee68872",
+      "snapshot": "sources/brief.txt"
+    },
+    "task": {
+      "path": "RQ1/data/community-2024-corpus-20261020T075607Z/normalized/education-leaving-uncertain-future/task.json",
+      "bytes": 50056,
+      "sha256": "07d1e2acde0e87a352a70151339ca46258e6afc7d29908a4b4de79ee854fdbd9",
+      "snapshot": "sources/task.json"
+    },
+    "card": {
+      "path": "RQ1/reports/next-2024-crossover-20261022/cards/02_education-leaving-uncertain-future.json",
+      "bytes": 12941,
+      "sha256": "9a0211360de6a58feee6ed528f448bf55527efb5353d8cb5c8dd1244797b0567",
+      "snapshot": "sources/card.json"
+    },
+    "queue": {
+      "path": "RQ1/reports/next-2024-crossover-20261022/active_preparation_queue.json",
+      "bytes": 17212,
+      "sha256": "c08429c884afeb7b89a48fcc6f4ccf6c4be4c2a69361329f6654d93be8fdb03a",
+      "snapshot": "sources/queue.json"
+    },
+    "acquisition_status": {
+      "path": "RQ1/reports/next-2024-crossover-20261022/download_readiness_status_20261022.json",
+      "bytes": 4525,
+      "sha256": "634f51e634746542cef7a0babb73c05feaf6deafad901a3e9660030377cc282c",
+      "snapshot": "sources/acquisition_status.json"
+    },
+    "initial_receipt": {
+      "path": "downloads/active-candidates-20261022/runs/20261022T163329529471Z/receipt.json",
+      "bytes": 21702,
+      "sha256": "2d46bab15842173d157e71de44694a696c2406645c62f8c66cc3669e92508985",
+      "snapshot": "sources/initial_receipt.json"
+    },
+    "reuse_receipt": {
+      "path": "downloads/active-candidates-20261022/runs/20261022T170955909567Z/receipt.json",
+      "bytes": 33551,
+      "sha256": "9d399813d25fde575e9729565ec20ba897d05ebe2de0ce64b7f0a9cf7968f603",
+      "snapshot": "sources/reuse_receipt.json"
+    },
+    "skill": {
+      "path": "RQ1/dataset_creation_skill/SKILL.md",
+      "bytes": 15438,
+      "sha256": "9fe086c0bf0f87cfc0346537c0584953588f9b853c75b3bd6bd34a5d6562e5cf",
+      "snapshot": "sources/skill.md"
+    },
+    "quality": {
+      "path": "RQ1/dataset_quality_criteria.md",
+      "bytes": 1988,
+      "sha256": "f96744d0f8862d44e393071e27df25dd39c5c236c8dcd44f9c384a0538a14f97",
+      "snapshot": "sources/quality.md"
+    },
+    "runner_contract": {
+      "path": "RQ2/TASK_PACKAGE_CONTRACT.md",
+      "bytes": 4193,
+      "sha256": "19f94e09a59834557d42738ebf5aeaed48f26fb47f0ac1481e40eada020c6120",
+      "snapshot": "sources/runner_contract.md"
+    },
+    "test": {
+      "path": "downloads/active-candidates-20261022/payloads/education-leaving-uncertain-future/kaggle/a7801896c00d3ecaca797af376b7f4b1e02b081875f6799d593fb96a9cfe1107/test.csv",
+      "bytes": 1477,
+      "sha256": "972387ea99119e5a845a4d01f43b497f4e84851d53f8fb8cc7cf965f0a09f6b9"
+    },
+    "train": {
+      "path": "downloads/active-candidates-20261022/payloads/education-leaving-uncertain-future/kaggle/ea18e4ff30c3d1325e10a8b49bdb972a9351351985af738f9f029ab0c50a0d77/train.csv",
+      "bytes": 13613,
+      "sha256": "d746d540d048d8fc120016a4d2a18220f27eae3d03317dc96adb779fcdb1f0ce"
+    },
+    "prior_README.md": {
+      "path": "RQ1/dataset/education-leaving-uncertain-future/construction-8738e2a3f411345f318e/README.md",
+      "bytes": 6471,
+      "sha256": "b5cdc325ff8bec9d4a011b72b7f71731c9b34f6e9301849c69fbe896b6aa5644",
+      "snapshot": "sources/prior-README.md"
+    },
+    "prior_case-card.json": {
+      "path": "RQ1/dataset/education-leaving-uncertain-future/construction-8738e2a3f411345f318e/case-card.json",
+      "bytes": 11589,
+      "sha256": "b827838569768d4f52216cc00463d4a1a464f8259fcaea97740a3c42bccb128a",
+      "snapshot": "sources/prior-case-card.json"
+    }
+  }
+}

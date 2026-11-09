@@ -1,0 +1,114 @@
+{
+  "adapter_sha256": "fd458af8519d342493c090a14e7c5fcd2187cdcf50209019c63e888445c18429",
+  "competition_id": "prediction-interval-competition-ii-house-price",
+  "conditionFiles": {
+    "A": {
+      "manifest.json": {
+        "bytes": 235,
+        "sha256": "1d495feba3180baf5b887096c70eddeffd7f85b9d45c19980dc6eb074e5c2377"
+      },
+      "prompt.md": {
+        "bytes": 2144,
+        "sha256": "75d409b26bfc9b0970618c304bc93975c595b32cbac6ea92d5796e9a463ae590"
+      }
+    },
+    "B": {
+      "manifest.json": {
+        "bytes": 235,
+        "sha256": "3f7c2bf231dea3fb837259f38ba49edf0010cbf7fde985a8ea2f1f79038cd155"
+      },
+      "prompt.md": {
+        "bytes": 2321,
+        "sha256": "ab23920553cdc3db5f9dece8c2cb5255080e48fd591c72ff4673e8f13ce5e6b4"
+      }
+    },
+    "ambig": {
+      "manifest.json": {
+        "bytes": 239,
+        "sha256": "5c1346ff7abc3df0d6ab4c33d4523208b63504f04689a52b8cc4c563bedc7b18"
+      },
+      "prompt.md": {
+        "bytes": 1970,
+        "sha256": "9f4b175b78da3e246f7504387001007ca50ae12c17a0ec906d1e076326ae19aa"
+      }
+    }
+  },
+  "construction_lock_sha256": "1cf5dd99d96fa507f8ff17205ea7fd8a65b81c60c9a1dfa0100bdf0bbb302f2c",
+  "construction_materials": {
+    "PREPARATION.md": "e60c73e5c8e704fbc8b8f5d0189a493a5855fe9fd6a1b356ecd91559a6d7769d",
+    "adapter.mjs": "fd458af8519d342493c090a14e7c5fcd2187cdcf50209019c63e888445c18429",
+    "bounded_sweep.py": "5551e80dcd5345ce69b12c5acb39c5e2d5d37327d58bb84f2ab7f57f14fc0168",
+    "candidate-protocol.json": "6d2e09b4fb0e4bc733fe8c0501b4dc1f40576b0e3ad96f497f13fa850136fa0f",
+    "candidates.py": "6ba7d96248557052aa8bf28ec35257dd0108c697043241b4b5d1216cb5835299",
+    "data.py": "756289bcb9d77af9dc969fa50b1e7c4ec43f1ab4e3deebb16e8981feec7f248e",
+    "grader.py": "0497474a6aff91703efc3830630e2e01106efd9a9cb72e0ca94a1032b05ddda6",
+    "preparation-inputs/split.json": "b9240e78eb7eece27ca78334b38b26422d07428c79c48709e46d7b5e29c22e51",
+    "preparation_spec.json": "4027699eadbb5dfd27377528062ec640fe14bd58d24c92e74ccd6bea6df0f867",
+    "prepare.py": "627c7cbb40f55611acdcd348412e6dd5509e2f3122c60681a68b44d7094c4329",
+    "verify.py": "6f23a00873aba7d17d9e0d54f181df079e012cd0c2adf2793946ee12636b3712"
+  },
+  "dependencies": {
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "threadpoolctl": "3.7.0"
+  },
+  "group_id": "decision-7cabbc7788cd7aa0f6fa",
+  "n_test": 10000,
+  "n_train": 113587,
+  "privateFiles": {
+    "answerer_A.md": {
+      "bytes": 2169,
+      "sha256": "4b24d8b6471a545a34a938c48c17c7be8520a3149bf5d0353d72de1d24c97f8c"
+    },
+    "answerer_B.md": {
+      "bytes": 2346,
+      "sha256": "0a3d96e9c2958ea8f660604b1c8860e4514e8dc6f00b4ed127bd8f74d67b58de"
+    },
+    "grade_A.py": {
+      "bytes": 100,
+      "sha256": "e728d8c1b8661a6e3f85419c50238c129573ede01d0f7609efaa49205436e797"
+    },
+    "grade_B.py": {
+      "bytes": 100,
+      "sha256": "1d9a837b3b81ad072d7a9f18b175b63f0aecf25d056a853e0d0c57e04d62ac25"
+    },
+    "grader.py": {
+      "bytes": 3679,
+      "sha256": "0497474a6aff91703efc3830630e2e01106efd9a9cb72e0ca94a1032b05ddda6"
+    },
+    "test_answer.csv": {
+      "bytes": 505569,
+      "sha256": "007c938ef9c144d23c154e8405a79f0e3689734c85b8efdc7e11618057dc5214"
+    }
+  },
+  "publicFiles": {
+    "DATA.md": {
+      "bytes": 1427,
+      "sha256": "8543256a57f712d6469b61c4295ece0242fbacf79aa383d42192b4ee4d648c1d"
+    },
+    "sample_submission.csv": {
+      "bytes": 184468,
+      "sha256": "5f76021d6f139687ba304edcff558292e778543ef3c3673cd1d7ce14f59588ab"
+    },
+    "test.csv": {
+      "bytes": 1525970,
+      "sha256": "e0f5df24ea78707e811660d91060c180c523c10fbebb349126d6e2cb0b8058e0"
+    },
+    "train.csv": {
+      "bytes": 18131441,
+      "sha256": "21089429988693a677338932494d6eec158d7356dd3a5e39c50766b1b54252f2"
+    },
+    "validation.csv": {
+      "bytes": 1595423,
+      "sha256": "ea11d924ee596b17f4e773fc319c607ab06d8619e884316498110f927cc33894"
+    }
+  },
+  "runtime": {
+    "cpus": 2,
+    "memory_bytes": 4294967296,
+    "seconds": 1800
+  },
+  "seed": 2026
+}

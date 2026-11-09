@@ -1,0 +1,8 @@
+{
+  "group_id": "decision-e75eff49c67e40ed65d3",
+  "package": "A",
+  "public": "../public",
+  "reference": "../private/test_answer.npz",
+  "scenario_default": "A",
+  "shared_spec_sha256": "65b162b76b06575081d87e9c0f6d072f698983087a837df34ed0956e38c1bc95"
+}

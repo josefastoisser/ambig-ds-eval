@@ -1,0 +1,69 @@
+{
+  "corpus_policy": "full source rows, exact source suffix aliases, source-order identical-text deduplication",
+  "group_id": "decision-8625f7f5837fb93c1dad",
+  "index": {
+    "bytes": 5172326400,
+    "index_builder_sha256": "c77a23cb68b9a746ee0e7c5e4ea6f9b39bb0cc4a02b7ef1cb45ed30e4d08f3e1",
+    "sha256": "f1038755350bb46cb37d3fe4d9c29c5b719147b2e9b3f2e9337b54ec2cdb0be9",
+    "source_hashes": {
+      "downloads/llm-agentic-legal-information-retrieval/court_considerations.csv": "4ef55f14b12b214ff06d4060399b439f47ba0d1f0ee08d786707d7ff7c72a93b",
+      "downloads/llm-agentic-legal-information-retrieval/laws_de.csv": "6602c06fbfe83ee9942f05083402fe5265e43df7be6b48748c7be4f52650609e"
+    },
+    "sqlite_version": "3.49.1"
+  },
+  "materials": {
+    "PREPARATION.md": "3dd95de60baef93ab26a7a1350170cee35ac905ff125463f7d574628f71c012f",
+    "adapter.mjs": "f5845eaf5f5b6ee08b80935ee2e7a9826a6075b21a2437c66f548a5e28646b9f",
+    "audit_corpus.py": "dc89178ac4c15a99842fb1d29e8bebcdd5675015fd75de064f2ece53cf70eae3",
+    "candidate_bank.json": "44ecbc27291cb2c38b06bb1eb6bd7108046ea89acc4e3e420fee7fe35c55f478",
+    "case_utils.py": "1dd6846dce9d1dbfd4dc0da8f9c75936d9c5f1d425d18c9e5426388780ac1639",
+    "consequences.py": "fe80ad2db41b83429f743ee540164a3cffba6c272988623a24f2bb185926b853",
+    "grader.py": "a7cf59c24c2fe96f8a8966e1728e92244e2b8d99e3b8dda35c97859277a01003",
+    "index_builder.py": "c77a23cb68b9a746ee0e7c5e4ea6f9b39bb0cc4a02b7ef1cb45ed30e4d08f3e1",
+    "preparation-inputs/checks.json": "abbd65655701e310e93d1712d7bf40755dc0731495499bc743422ec4b112d09d",
+    "preparation-inputs/split.json": "0be12789cc1221059b58f0f2becc32a80f3f5755df20f291923fc6e7fb858b52",
+    "preparation_spec.json": "54980da81ac620310cc3f00d959bd60e6438cbd165ac4959b7924181f1c08e3e",
+    "prepare.py": "7ba2f1c15d1c2de3944b4dc5429c1e453b25f21a6308b070605438eab13102b3",
+    "search.py": "9f1a08ef001d0adf153416c89120aa7bdcfa1289f8f6929bf683f2c7848bde67",
+    "sources/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "sources/assessment.json": "a8c817428516fdfbea84105bfdf7f65eb1a559af9338cfe7cdfc5cfa343278d8",
+    "sources/case-card.json": "370c8b3149a995c1220067f046eb42b2b10efb639465d9b7be5eb7e8032ec97d",
+    "sources/evaluate_submission.py": "dd774e8b20b228a0864c4b8d353acddc922a130298553423286ad816b4c4f604",
+    "sources/evidence.json": "0f0989997ddc3c531521707a0f213df3ebfbd3b198b258c8a010185ef689ee87",
+    "sources/groups.json": "1487d9f84600234d282720b1c19c9f810917008dc271bf996e9e5185bd89198f",
+    "sources/queue-row.json": "58b8354f11bd6cc78b976e0020ddee0d765b09cfc9eeddcff116740c09fa84df",
+    "sources/sources.json": "de3dd9b560ab143d1e40f3dd021913e4c6331ed666dec059edae8cce1de28c56",
+    "sources/stage1.json": "a354b9bb2ce6d78db3b1ded56a199c4fb5689f79b5c30572dc9b9b7eae4f49c4",
+    "verify.py": "716953c525020d201257f16a49205e321c5b53cf519ebbb150162bd87daf4e06",
+    "verify_guards.py": "cfe147fc0f2b000dd2ea5dd3b3ec8cad3862dacd64d44777ddb20abab39bbe0d"
+  },
+  "paid_calls": 0,
+  "screening": {
+    "decision_groups.json": {
+      "bytes": 372187,
+      "sha256": "df349391049990509828dbe56e0e90155bca025a97ab6c5aa859d60a8273a53d"
+    },
+    "preparation_queues/prepare.json": {
+      "bytes": 168434,
+      "sha256": "bccbd94abe001439768560843354b3b33b9a615c238772a6bd8d1a895a0a63ab"
+    },
+    "stage1/threads/llm-agentic-legal-information-retrieval/670127/output.json": {
+      "bytes": 7291,
+      "sha256": "a354b9bb2ce6d78db3b1ded56a199c4fb5689f79b5c30572dc9b9b7eae4f49c4"
+    },
+    "stage2/competitions/llm-agentic-legal-information-retrieval/evidence/decision-8625f7f5837fb93c1dad.json": {
+      "bytes": 86507,
+      "sha256": "0f0989997ddc3c531521707a0f213df3ebfbd3b198b258c8a010185ef689ee87"
+    },
+    "stage2/competitions/llm-agentic-legal-information-retrieval/groups.json": {
+      "bytes": 21809,
+      "sha256": "1487d9f84600234d282720b1c19c9f810917008dc271bf996e9e5185bd89198f"
+    },
+    "stage3/competitions/llm-agentic-legal-information-retrieval/decision-8625f7f5837fb93c1dad/output.json": {
+      "bytes": 14950,
+      "sha256": "a8c817428516fdfbea84105bfdf7f65eb1a559af9338cfe7cdfc5cfa343278d8"
+    }
+  },
+  "seed": 2026,
+  "sqlite_version": "3.49.1"
+}

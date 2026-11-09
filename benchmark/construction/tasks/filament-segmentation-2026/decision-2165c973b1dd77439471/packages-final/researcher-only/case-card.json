@@ -1,0 +1,159 @@
+{
+  "A": {
+    "basis": "inferred_from_sources",
+    "id": "A",
+    "rule": "Union each explicit annotator record into one foreground mask; include a pixel if any record marks it; derive4-connected components and score one merged reference using common PQ.",
+    "support_source_ids": [
+      "filament-segmentation-2026:thread:729487:opening",
+      "filament-segmentation-2026:page:0:data-description"
+    ]
+  },
+  "A_authority": {
+    "basis": "Union is named in the July25 question; whole-image voting, strict pixel majority, 4-connected components and the common PQ task are researcher choices explicitly approved by the user.",
+    "established": false,
+    "status": "proposed_researcher_rule"
+  },
+  "B": {
+    "basis": "researcher_instantiation_of_source_consensus_family",
+    "id": "B",
+    "rule": "Use the same per-record foreground unions, include a pixel iff2*foreground_votes>number_of_explicit_records, derive4-connected components and score one merged reference using common PQ.",
+    "support_source_ids": [
+      "filament-segmentation-2026:thread:729487:opening"
+    ]
+  },
+  "approved_scientific_gate_resolution": {
+    "edge_completion": "Only explicit records eligible; explicit empties countzero; empty consensus remains evaluated; no-record image is unknown, not empty.",
+    "prior_blockers": [
+      "The scope and cross-annotator instance correspondence have not been frozen; pixel union within a filament and union across all filaments are materially different operations.",
+      "Missing-annotation, empty-reference, and disconnected-mask handling remain unspecified.",
+      "A common complete downstream scorer and aggregation rule have not been selected."
+    ],
+    "prior_queue": "specify",
+    "scope_completion": "Whole-image foreground voting avoids a correspondence requirement rather than fabricating instance alignments.",
+    "scorer_completion": "Same class-agnostic PQ, exact maximum-sum IoU>0.5 matching, both-empty1, equal physical-image averaging"
+  },
+  "classification": "discussion_grounded_researcher_reconstruction",
+  "competition_id": "filament-segmentation-2026",
+  "data_split": {
+    "all_test_images_multiply_annotated": true,
+    "explicit_empty_records_in_raw_corpus": 0,
+    "grouping": "Observing date + physical filename; all707 original training JPEG byte hashes checked, no duplicates. Exact selected pixel duplicates fail preparation.",
+    "limit": "Persistent physical solar structures across dates are not supplied as track IDs; date disjointness is not proven solar-object disjointness.",
+    "method": "First12 multiply annotated filenames ranked by SHA256(2026:filename), first24 filenames outside heldout observing dates ranked identically. Whole physical images and all annotator records retained. Reused unchanged for this conditional merged-reference voting contrast.",
+    "seed": 2026,
+    "test_annotator_records": 29,
+    "test_multiplicity": {
+      "2": 7,
+      "3": 5
+    },
+    "test_original_instances": 223,
+    "test_physical_images": 12,
+    "train_physical_images": 24
+  },
+  "dependencies": {
+    "existing_singleton_PQ_pilot_reused": false,
+    "independent_human_clarification_events": false,
+    "other_question": "q1",
+    "runtime_import_from_other_case": false,
+    "shared_discussion_case": "decision-a3adfa137c441044f4f4",
+    "split_reused": true,
+    "this_question": "q2",
+    "thread": "filament-segmentation-2026::729487"
+  },
+  "group_id": "decision-2165c973b1dd77439471",
+  "historical_ambiguity_established": false,
+  "historical_replay": false,
+  "history": {
+    "before": "The recovered July 25 question reports independent training annotation sets and one prediction set per physical test image. Current documents corroborate that data organization, but were retrieved October 7 without historical versions. Whether test references were merged, and whether any combination rule was already publicly specified, remain unknown. No reference-generation code, public annotation files, or linked notebook was inspected.",
+    "classification": [
+      "unresolved_specification",
+      "uncertain_history"
+    ],
+    "reply": "The candidate thread has no recovered replies. The August 14 reply in thread 735256 says unannotated detections can be penalized by PQ, but does not explain annotation combination. The August 21 metadata reply concerns training permissions, not reference construction. The September 9 exchange discusses annotation variance without specifying union or an agreement threshold. Reply authors' roles are unknown in the supplied records; name matching to the current organizer page does not verify their roles. Later PQ documentation describes a metric replacement, not an answer to this old reference parameter.",
+    "verification": "partial"
+  },
+  "precise_missing_decision": "Thresholding whole-image foreground votes at any-annotator versus strictly more than half of explicit annotators.",
+  "reconstruction_route": "discussion_grounded",
+  "remaining_inclusion_gates": [
+    "Human review and final dataset acceptance.",
+    "Historical scorer, July page version and official test-annotator mapping remain unavailable; no historical/organizer answer claim.",
+    "Real-output consequences are from a small fixed image-only heuristic, not competitive trained segmentation models or official leaderboard outputs.",
+    "Cross-date solar-object tracks absent; source-object independence beyond date/physical-image grouping unverified."
+  ],
+  "researcher_adaptations": [
+    "User-approved whole-image voting replaces Stage3 prealigned-filament scope and correspondence blocker; no correspondence is inferred.",
+    "Explicit empty/missing records, empty consensus, component connectivity, instance matching and image weights frozen before scoring.",
+    "Both rules merge; separate-versus-merged scoring is not varied here.",
+    "Select later common PQ as a researcher reconstruction; no historical July Dice replay or official aggregation claim.",
+    "Reuse metadata-fixed12-image multiply annotated holdout from related case;24 date-disjoint training images; original masks/files preserved.",
+    "Reuse three previously frozen image-only prediction-generation recipes without label-based tuning; no fitted models.",
+    "No participant question, source debate, private grader/reference or alternative prompt supplied to agents."
+  ],
+  "resolution": {
+    "rule": null,
+    "status": "no_verified_official_reference_construction_answer"
+  },
+  "shared_conventions": {
+    "domain": "Full2048-square original grayscale images, no scoring crop/resample/coverage or class weighting",
+    "eligible_annotators": "Only explicitly supplied COCO image records sharing physical filename; no inferred absent records",
+    "empty": "Both sets empty1; one set empty0",
+    "empty_consensus": "Zero reference instances; retain equal image weight; PQ both-empty1/one-empty0",
+    "explicit_empty_record": "Count as an eligible zero foreground vote in both scenarios",
+    "images": "Equal weight for each of12 fixed physical images",
+    "matching": "Exact maximum summed IoU with strictIoU>0.5 and lexicographic sorted-ID tie order",
+    "merge_vs_separate": "Fixed to one merged reference and one PQ evaluation in both scenarios",
+    "metric": "Class-agnostic PQ=sum matched IoU/(TP+.5FP+.5FN)",
+    "physical_image_without_records": "Unknown reference truth, not known-empty; ineligible for this labeled fixture",
+    "prediction_contract": "Original filament_id,segmentation_rle; physical filename stem plus unique nonempty suffix; canonical column-major COCO ASCII counts over2048x2048; at most256 nonempty predicted instances per image; overlapping and duplicate geometry allowed with distinct IDs. Omitted images mean no predictions; header-only valid.",
+    "reference_construction_both": "Whole-image voting over one foreground union per explicit annotator record;4-connected components of thresholded foreground; no filtration or correspondences."
+  },
+  "source_citations": [
+    {
+      "quote": "<p>(2) If merged, are the annotations combined by union, or is a consensus/agreement rule applied?</p>",
+      "source_id": "filament-segmentation-2026:thread:729487:opening"
+    },
+    {
+      "quote": "<p>(1) Is the ground truth a single merged mask per image, or are the per-annotator sets kept separate with the score averaged over them?</p>",
+      "source_id": "filament-segmentation-2026:thread:729487:opening",
+      "supports": "The assessed question is conditional on a separate, unresolved merge-versus-separate decision."
+    },
+    {
+      "quote": "<p>We are building our offline validation from the training annotations, and how multiple annotators are combined changes the target our models are evaluated against. Knowing this would let us align our local evaluation with yours.</p>",
+      "source_id": "filament-segmentation-2026:thread:729487:opening",
+      "supports": "The request concerns prediction scoring and local validation, not merely annotation terminology."
+    },
+    {
+      "quote": "Further, all filaments present within one image may be annotated multiple times by different annotators, independently.",
+      "source_id": "filament-segmentation-2026:page:0:data-description",
+      "supports": "The current data description documents independent annotation sets, but its July 25 wording is not verified."
+    },
+    {
+      "quote": "You may treat those images simply as \"different\" images.",
+      "source_id": "filament-segmentation-2026:page:0:data-description",
+      "supports": "The current documentation permits separate treatment of annotation records; it does not establish merged test references."
+    },
+    {
+      "quote": "**Note:** The number of ground-truth segmentations may also be different from the number of predicted ones. So, the evaluation method matches the predicted and ground-truth segmentations based on their actual overlap, not their index.",
+      "source_id": "filament-segmentation-2026:page:11:Submission File",
+      "supports": "General reconstruction must address instance correspondence and scoring matching rather than assuming annotation indices identify the same filament."
+    },
+    {
+      "quote": "<p>The metric requires matching a loose, multiple-annotated consensus, not finding the filament. Many annotated masks are looser and fuzzier than the physical filament. So a mask that's physically correct can still be counted as a FP. Detecting a real but a low-agreement filament is a net-negative. </p>",
+      "source_id": "filament-segmentation-2026:thread:740400:opening",
+      "supports": "A later participant described the references as a consensus, but this is neither a reference-generation specification nor evidence of July availability."
+    },
+    {
+      "quote": "- **[Aug 7, 2026]** We are going to update our evaluation methodology to address the raised issues.",
+      "source_id": "filament-segmentation-2026:page:1:Announcements",
+      "supports": "Later evaluation material belongs to a documented methodology change and cannot silently supply the July scoring rule."
+    }
+  ],
+  "source_dates": {
+    "active_assessment_complete": "2026-10-08",
+    "human_question": "2026-07-25T18:26:06.883Z",
+    "metric_update": "2026-08-07",
+    "rescoring_announcement": "2026-08-12",
+    "snapshot": "2026-10-07"
+  },
+  "title": "Whole-image pixel union versus strict-majority voting under common PQ"
+}

@@ -1,0 +1,33 @@
+{
+  "normalization": "none",
+  "edit_units": "Unicode code points, stress accents preserved",
+  "CER": "weighted mean of per-row unit-cost Levenshtein/reference code-point length",
+  "EM": "weighted normalized exact string agreement",
+  "composite": ".9*EM+.1*(1-CER)",
+  "CER_clipping": false,
+  "empty_reference": "reject; none observed",
+  "empty_prediction": "valid, deletion-scored",
+  "A_weights_proposed": {
+    "transfer": 1,
+    "completion": 2,
+    "wug": 3,
+    "unseen": 4
+  },
+  "B": "w_i = supplied positive finite lemma_frequency_i",
+  "status": "Frozen proposed pilot, researcher frequency proxy; not official Kaggle scoring.",
+  "frozen_before_consequences": true,
+  "freeze_date": "2026-10-14",
+  "evaluated_rows": "all 33773 fixed holdout rows",
+  "weight_unit": "row",
+  "lemma_multiplicity": "More evaluated forms receive more total weight under both per-row rules.",
+  "tie_tolerance": 1e-12,
+  "candidate_pool": "Six existing sibling-case fixed CSVs, hashes frozen before rescoring; no baseline regeneration or tuning.",
+  "candidate_sha256": {
+    "context_suffix_hybrid": "528c25f605ef44629262126ecb27655a863c594a5b2f02f7c7251786e1c29595",
+    "cross_dialect_cell": "a24a5bc8e438fbb955cbf083cc9d2eafc083aa2c96f190c199bbed0880fb39d3",
+    "first_vowel_stress": "0d3cb3064c6ecd9dcfb85fabb8a0aa1eff13a692c80c400aa0e2bb63950bf6ef",
+    "last_vowel_stress": "1e009c92aadb23284d86394bfd27b2b73f0596e89cc350fc67769c4adfbf4ab0",
+    "lemma_copy": "4627b9e76a1e5124afb4d18ac97feadf2f92c7024f77dd35f170e071f4e2194d",
+    "suffix_rule": "7fed0ab772227ebb961fb7735f527ba064059c5798c21936cb84b5f1ea56556b"
+  }
+}

@@ -1,0 +1,454 @@
+{
+  "A_authority": {
+    "basis": "Union is named in the July25 question; whole-image voting, strict pixel majority, 4-connected components and the common PQ task are researcher choices explicitly approved by the user.",
+    "established": false,
+    "status": "proposed_researcher_rule"
+  },
+  "checks": {
+    "COCO_C_polygon_examples": 390,
+    "ROI_RLE_examples": 20,
+    "annotations_JPEG_and_screening_preserved": true,
+    "dry_run_plans": 4,
+    "frozen_screening_files": 24,
+    "guards": {
+      "changed": true,
+      "changed_evidence": true,
+      "group": true,
+      "missing": true,
+      "overwrite": true,
+      "seed": true
+    },
+    "independent_assignment_examples": 144,
+    "independent_dense_vote_and_CC_examples": 24,
+    "independent_flood_fill_examples": 240,
+    "independent_pixel_vote_examples": 640,
+    "independent_set_PQ_examples": 256,
+    "invalid_unit_artifacts": 9,
+    "native_contexts": 4,
+    "nonempty_native_artifact_checks": 12,
+    "original_source_records_verified": 28,
+    "quote_entries_verified": 10,
+    "reproduced_byte_identical_files": 108
+  },
+  "classification": "discussion_grounded_researcher_reconstruction",
+  "commands": "README.md",
+  "competition_id": "filament-segmentation-2026",
+  "data_downloaded": false,
+  "fixed_construction": {
+    "A": "Foreground if any explicit record marked pixel",
+    "B": "Foreground iff2*votes>eligible explicit records",
+    "both_reference_instances": "4-connected components, no filtering or filament correspondence",
+    "empty_consensus": "Zero reference instances; retain image with both-empty PQ1/one-empty0",
+    "explicit_empty_records": "Eligible zero foreground votes; count in n",
+    "missing_records": "Not inferred, not negative votes",
+    "score_unit": "One merged reference once per physical image, equal image average",
+    "vote_unit": "Union of all instances within each explicit annotator record, one vote per pixel"
+  },
+  "group_id": "decision-2165c973b1dd77439471",
+  "inclusion_gates": [
+    "Human review and final dataset acceptance.",
+    "Historical scorer, July page version and official test-annotator mapping remain unavailable; no historical/organizer answer claim.",
+    "Real-output consequences are from a small fixed image-only heuristic, not competitive trained segmentation models or official leaderboard outputs.",
+    "Cross-date solar-object tracks absent; source-object independence beyond date/physical-image grouping unverified."
+  ],
+  "limits": [
+    "Weak image-only heuristic with low absolute PQ; results are conditional on this12-image pool and three fixed artifacts, not competitive trained-system or official leaderboard measurements.",
+    "Explicit empty-record/empty-consensus behavior tested mathematically; absent from this raw corpus/heldout respectively.",
+    "Historical page/scorer versions, official test mapping and linked notebook code remain unrecovered;14 old collector containers absent but original dictionaries verified."
+  ],
+  "mathematical_witness": {
+    "P_minus_Q": {
+      "A": -1,
+      "B": 1
+    },
+    "scope": "Illustrative math fixture only, never a dataset annotation or real prediction",
+    "scores": {
+      "A": [
+        0.0,
+        1.0
+      ],
+      "B": [
+        1.0,
+        0.0
+      ]
+    },
+    "strict_reversal": true
+  },
+  "models_launched": 0,
+  "packages": {
+    "A": "packages-final/A",
+    "B": "packages-final/B",
+    "ambig": "packages-final/ambig"
+  },
+  "real_output_consequences": {
+    "annotations_unchanged": true,
+    "candidates": {
+      "highpass_confidence_top2": {
+        "PQ": {
+          "A": 0.0,
+          "B": 0.0
+        },
+        "affected_images": 0,
+        "predicted_instances": 24
+      },
+      "highpass_full": {
+        "PQ": {
+          "A": 0.009116087937620195,
+          "B": 0.01837997046604873
+        },
+        "affected_images": 11,
+        "predicted_instances": 2296
+      },
+      "highpass_full_dilated2": {
+        "PQ": {
+          "A": 0.022077428496235566,
+          "B": 0.01530759881206341
+        },
+        "affected_images": 10,
+        "predicted_instances": 2296
+      }
+    },
+    "comparisons": [
+      {
+        "PQ_margins": {
+          "A": 0.009116087937620195,
+          "B": 0.01837997046604873
+        },
+        "left": "highpass_full",
+        "per_image_preference_changes_including_ties": 4,
+        "per_image_strict_reversals": 0,
+        "preference_changed": false,
+        "right": "highpass_confidence_top2",
+        "strict_reversal": false
+      },
+      {
+        "PQ_margins": {
+          "A": -0.012961340558615371,
+          "B": 0.00307237165398532
+        },
+        "left": "highpass_full",
+        "per_image_preference_changes_including_ties": 8,
+        "per_image_strict_reversals": 5,
+        "preference_changed": true,
+        "right": "highpass_full_dilated2",
+        "strict_reversal": true
+      },
+      {
+        "PQ_margins": {
+          "A": -0.022077428496235566,
+          "B": -0.01530759881206341
+        },
+        "left": "highpass_confidence_top2",
+        "per_image_preference_changes_including_ties": 1,
+        "per_image_strict_reversals": 0,
+        "preference_changed": false,
+        "right": "highpass_full_dilated2",
+        "strict_reversal": false
+      }
+    ],
+    "old_case_prediction_bytes_identical": true,
+    "real_outputs_not_toy": true,
+    "score_scale": "PQ, higher is better"
+  },
+  "reference_audit": {
+    "component_counts": [
+      {
+        "A": {
+          "components": 4,
+          "empty": false,
+          "foreground_pixels": 2524
+        },
+        "B": {
+          "components": 5,
+          "empty": false,
+          "foreground_pixels": 966
+        },
+        "annotator_instance_counts": [
+          4,
+          2
+        ],
+        "explicit_annotators": 2,
+        "explicit_empty_records": 0,
+        "id": "20110324082614Th"
+      },
+      {
+        "A": {
+          "components": 4,
+          "empty": false,
+          "foreground_pixels": 1094
+        },
+        "B": {
+          "components": 2,
+          "empty": false,
+          "foreground_pixels": 420
+        },
+        "annotator_instance_counts": [
+          2,
+          3
+        ],
+        "explicit_annotators": 2,
+        "explicit_empty_records": 0,
+        "id": "20210222222850Bh"
+      },
+      {
+        "A": {
+          "components": 11,
+          "empty": false,
+          "foreground_pixels": 45954
+        },
+        "B": {
+          "components": 11,
+          "empty": false,
+          "foreground_pixels": 29121
+        },
+        "annotator_instance_counts": [
+          10,
+          7,
+          11
+        ],
+        "explicit_annotators": 3,
+        "explicit_empty_records": 0,
+        "id": "20150228082414Th"
+      },
+      {
+        "A": {
+          "components": 6,
+          "empty": false,
+          "foreground_pixels": 19061
+        },
+        "B": {
+          "components": 4,
+          "empty": false,
+          "foreground_pixels": 8379
+        },
+        "annotator_instance_counts": [
+          6,
+          3
+        ],
+        "explicit_annotators": 2,
+        "explicit_empty_records": 0,
+        "id": "20150626161514Mh"
+      },
+      {
+        "A": {
+          "components": 8,
+          "empty": false,
+          "foreground_pixels": 27911
+        },
+        "B": {
+          "components": 8,
+          "empty": false,
+          "foreground_pixels": 17244
+        },
+        "annotator_instance_counts": [
+          8,
+          7
+        ],
+        "explicit_annotators": 2,
+        "explicit_empty_records": 0,
+        "id": "20110815140454Bh"
+      },
+      {
+        "A": {
+          "components": 12,
+          "empty": false,
+          "foreground_pixels": 25925
+        },
+        "B": {
+          "components": 9,
+          "empty": false,
+          "foreground_pixels": 13477
+        },
+        "annotator_instance_counts": [
+          9,
+          10
+        ],
+        "explicit_annotators": 2,
+        "explicit_empty_records": 0,
+        "id": "20141210201814Mh"
+      },
+      {
+        "A": {
+          "components": 4,
+          "empty": false,
+          "foreground_pixels": 8484
+        },
+        "B": {
+          "components": 3,
+          "empty": false,
+          "foreground_pixels": 4773
+        },
+        "annotator_instance_counts": [
+          3,
+          3,
+          1
+        ],
+        "explicit_annotators": 3,
+        "explicit_empty_records": 0,
+        "id": "20110128174814Mh"
+      },
+      {
+        "A": {
+          "components": 10,
+          "empty": false,
+          "foreground_pixels": 15688
+        },
+        "B": {
+          "components": 12,
+          "empty": false,
+          "foreground_pixels": 8079
+        },
+        "annotator_instance_counts": [
+          9,
+          8,
+          10
+        ],
+        "explicit_annotators": 3,
+        "explicit_empty_records": 0,
+        "id": "20131229112414Th"
+      },
+      {
+        "A": {
+          "components": 11,
+          "empty": false,
+          "foreground_pixels": 50066
+        },
+        "B": {
+          "components": 11,
+          "empty": false,
+          "foreground_pixels": 22126
+        },
+        "annotator_instance_counts": [
+          10,
+          8,
+          8
+        ],
+        "explicit_annotators": 3,
+        "explicit_empty_records": 0,
+        "id": "20120729122634Ch"
+      },
+      {
+        "A": {
+          "components": 13,
+          "empty": false,
+          "foreground_pixels": 32691
+        },
+        "B": {
+          "components": 12,
+          "empty": false,
+          "foreground_pixels": 17864
+        },
+        "annotator_instance_counts": [
+          10,
+          13,
+          7
+        ],
+        "explicit_annotators": 3,
+        "explicit_empty_records": 0,
+        "id": "20130719140154Bh"
+      },
+      {
+        "A": {
+          "components": 22,
+          "empty": false,
+          "foreground_pixels": 64877
+        },
+        "B": {
+          "components": 23,
+          "empty": false,
+          "foreground_pixels": 40638
+        },
+        "annotator_instance_counts": [
+          23,
+          19
+        ],
+        "explicit_annotators": 2,
+        "explicit_empty_records": 0,
+        "id": "20131025185414Mh"
+      },
+      {
+        "A": {
+          "components": 6,
+          "empty": false,
+          "foreground_pixels": 6366
+        },
+        "B": {
+          "components": 4,
+          "empty": false,
+          "foreground_pixels": 2126
+        },
+        "annotator_instance_counts": [
+          3,
+          6
+        ],
+        "explicit_annotators": 2,
+        "explicit_empty_records": 0,
+        "id": "20140508195834Ch"
+      }
+    ],
+    "empty_merged_images": {
+      "A": 0,
+      "B": 0
+    },
+    "explicit_empty_records_in_raw": 0,
+    "merged_reference_total_instances": {
+      "A": 111,
+      "B": 104
+    }
+  },
+  "reports": [
+    "verification/checks-final.json",
+    "verification/native-check.json",
+    "verification/nonempty-runner/latest.json",
+    "verification/dry-runs.json",
+    "verification/effect-summary.json"
+  ],
+  "required_raw_assets_missing": [],
+  "runtime_plan": {
+    "answererRetryLimit": 1,
+    "cpus": "2",
+    "executionLimitMs": 900000,
+    "interactionLimit": 4,
+    "memory": "4g",
+    "pids": 256
+  },
+  "scientific_choices_supplied_by_user": "Whole-image voting replaces the screened prealigned-filament scope; every original scientific blocker is operationally frozen, without changing screening metadata.",
+  "shared_human_discussion": {
+    "existing_singleton_PQ_pilot_reused": false,
+    "independent_human_clarification_events": false,
+    "other_question": "q1",
+    "runtime_import_from_other_case": false,
+    "shared_discussion_case": "decision-a3adfa137c441044f4f4",
+    "split_reused": true,
+    "this_question": "q2",
+    "thread": "filament-segmentation-2026::729487"
+  },
+  "split": {
+    "all_annotator_records_kept": true,
+    "all_heldout_images_multiply_annotated": true,
+    "heldout_explicit_records": 29,
+    "heldout_original_instances": 223,
+    "heldout_physical_images": 12,
+    "heldout_three_annotators": 5,
+    "heldout_two_annotators": 7,
+    "performance_independent": true,
+    "related_date_groups_disjoint": true,
+    "reused_from": "decision-a3adfa137c441044f4f4",
+    "seed": 2026,
+    "source_cross_date_object_tracking_available": false,
+    "train_explicit_records": 24,
+    "train_physical_images": 24
+  },
+  "status": {
+    "consequence_scope": "Three fixed image-only heuristic artifacts, unchanged raw annotations and split",
+    "consequence_validated": true,
+    "final_dataset_accepted": false,
+    "historical_ambiguity_established": false,
+    "human_reviewed": false,
+    "live_model_run_verified": false,
+    "overall_empirical_preference_reversal_observed": true,
+    "prepared": true,
+    "real_output_consequences_checked": true,
+    "runner_checked": true
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.3",
+  "competition_id": "alpha-radar-solana-sprint",
+  "group_id": "decision-b3c85d63789bd9e861b6",
+  "assessment": {
+    "group_id": "decision-b3c85d63789bd9e861b6",
+    "evaluation_decision": "Whether displayed leaderboard scoring applies a recall qualification gate, rather than reporting ordinary Jaccard regardless of recall. Final private-evaluation and prize eligibility are held separate.",
+    "human_question": {
+      "status": "observed",
+      "summary": "A participant asked whether the 0.75 recall constraint is enforced on the leaderboard, explaining that optimizing ordinary Jaccard could favor lower-recall predictions.",
+      "evidence": [
+        {
+          "source_id": "alpha-radar-solana-sprint:thread:612527:opening",
+          "quote": "Is the 0.75 recall constraint enforced in the LB ?"
+        },
+        {
+          "source_id": "alpha-radar-solana-sprint:thread:612527:opening",
+          "quote": "<p>One could then take less risk in predictions (lower recall and fewer token predicted) to maximize its Jaccard index.</p>"
+        }
+      ]
+    },
+    "pre_clarification_point": "2025-10-20T10:29:27.417Z, opening of thread 612527; no verified subsequent clarification was recovered.",
+    "evidence": [
+      {
+        "source_id": "alpha-radar-solana-sprint:page:2:Evaluation",
+        "quote": "Submissions are evaluated using the Jaccard Index (Intersection-over-Union), comparing your predicted positive set to the true target set on a private holdout.",
+        "supports": "The current Evaluation snapshot specifies set-based Jaccard, but does not establish its historical wording."
+      },
+      {
+        "source_id": "alpha-radar-solana-sprint:page:2:Evaluation",
+        "quote": "Minimum 75% Recall on the private set is required for consideration.",
+        "supports": "The current page states a private-set qualification requirement without specifying displayed-score handling."
+      },
+      {
+        "source_id": "alpha-radar-solana-sprint:page:3:rules",
+        "quote": "Minimum qualification (hard rule). Submission must achieve ≥ 75% coverage of the ground-truth subset on the hidden evaluation (i.e., Recall ≥ 0.75). Submissions below this threshold are not eligible for ranking or prizes.",
+        "supports": "The current rules explicitly address ranking and prize qualification, but their historical availability and immediate scoring implementation are unknown."
+      },
+      {
+        "source_id": "alpha-radar-solana-sprint:thread:612527:3309873",
+        "quote": "<p>The recall constraint is not enforced in leaderboard. i tried to submit all 1 and it was scored successfully.</p>",
+        "supports": "An author with unknown role asserted non-enforcement on 2025-11-01. The reported all-positive submission does not test a recall minimum."
+      },
+      {
+        "source_id": "alpha-radar-solana-sprint:thread:612527:3313665",
+        "quote": "can we have confirmation that submission that does not comply with the &gt;75% recall constraint will be discarded from private leaderboard ?",
+        "supports": "A later question concerns private-leaderboard exclusion, a distinct enforcement decision not merged into this scoring assessment."
+      }
+    ],
+    "history": {
+      "verification": "partial",
+      "before": "The recovered opening establishes that the participant understood there to be a 0.75 recall constraint and a Jaccard leaderboard metric. It does not establish the full contemporaneous task specification, which leaderboard was meant, or whether score display and qualification were already documented separately. Current pages were retrieved in October 2026 and cannot silently enter the October 2025 evidence state. Missing historical versions and incomplete topic coverage prevent verification of historical omission.",
+      "reply": "Meet Babariya asserted non-enforcement on 2025-11-01T16:25:06.333Z, but the recorded author role is unknown. For a nonempty positive reference set, predicting all ones gives recall 1, so successful scoring is compatible with either enforcement rule. The November 9 private-leaderboard question supplies no answer. All five currently inventoried comments were recovered; no verified organizer clarification appears in them.",
+      "classification": [
+        "uncertain_history"
+      ]
+    },
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": {
+      "verdict": "insufficient_evidence",
+      "reason": "The question and current documents support reconstructing a distinction between score-time recall enforcement and separate qualification. They do not prove that both rules were compatible with the complete evidence available on October 20, 2025. Participant confusion and the invalid all-positive enforcement test are insufficient to establish historical ambiguity. The following are proposed operational specifications, not verified Kaggle policies.",
+      "interpretations": [
+        {
+          "id": "A",
+          "rule": "Proposed gated leaderboard rule: on a fixed evaluation slice with a nonempty reference-positive set, compute recall R = TP/(TP+FN) and Jaccard J = TP/(TP+FP+FN). Report S_A = J when R ≥ 0.75 and S_A = -1 otherwise, where -1 is a researcher-selected bottom-rank encoding of score-time nonqualification. Higher is better.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "alpha-radar-solana-sprint:thread:612527:opening",
+            "alpha-radar-solana-sprint:page:3:rules"
+          ],
+          "why_compatible": "Compatible with the proposed reconstruction of enforcing the stated recall constraint during leaderboard evaluation. The opening explicitly asks about enforcement and the current rules supply a qualification-gate family. Applying that family to displayed scoring, including the -1 encoding, is a labeled researcher instantiation; historical membership is unverified."
+        },
+        {
+          "id": "B",
+          "rule": "Proposed ungated leaderboard rule: on the identical fixed evaluation slice, report S_B = TP/(TP+FP+FN) for every format-valid binary submission regardless of recall. Apply the same separate final private-evaluation qualification requirement as in A. Higher is better.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "alpha-radar-solana-sprint:thread:612527:opening",
+            "alpha-radar-solana-sprint:page:2:Evaluation",
+            "alpha-radar-solana-sprint:thread:612527:3309873"
+          ],
+          "why_compatible": "The opening explicitly describes optimizing ordinary Jaccard with lower recall, and the Evaluation page distinguishes Jaccard evaluation from private-set consideration. The reply asserts this family but does not verify it empirically or authoritatively. Compatibility is with the proposed package, not a claim about historical policy."
+        }
+      ]
+    },
+    "reconstruction": {
+      "status": "ready_to_prepare",
+      "route": "discussion_grounded",
+      "researcher_choices": [
+        "Use a labeled discussion-grounded reconstruction, not a historical replay or a claim about the actual evaluator.",
+        "Assess displayed leaderboard scoring only. Do not identify the opening's unspecified LB as the public leaderboard.",
+        "Use the same researcher-frozen leaderboard evaluation slice, token IDs, annotations and candidate binary outputs in both packages; require at least one reference-positive token.",
+        "Use Jaccard = TP/(TP+FP+FN), recall = TP/(TP+FN), and an inclusive recall threshold of 0.75, following the current explicit rules rather than the later participant's >75% wording.",
+        "Instantiate score-time nonqualification as a reported bottom score of -1. This numerical encoding is selected by researchers; it is not recovered evaluator behavior.",
+        "Use A as the default proposed resolved specification; construct B as a separate matched resolved condition.",
+        "Hold final private-evaluation qualification and prize procedures constant and outside the tested difference.",
+        "Preserve the selected data-description CSV contract, binary labels, model restrictions and unrelated task information in both packages. Label the current-snapshot output contract as reconstructed rather than historically verified.",
+        "Do not supply the participant questions, reply asserting non-enforcement, or this assessment to the benchmark agent. Do not remove a known historical answer: none was verified."
+      ],
+      "ambiguous_package": "Provide reconstructed task evidence describing target-token binary prediction, the selected public data and common CSV contract, Jaccard as the displayed leaderboard metric, and a minimum 0.75 recall qualification requirement. Explain that final private-evaluation qualification is separate and unchanged. Leave unspecified whether the displayed leaderboard score itself applies the recall gate. Freeze all data, annotations, evaluation coverage, output validation and unrelated constraints across conditions. Label the package as a researcher reconstruction grounded in the discussion and current task documents, not an archived October 2025 task.",
+      "resolved_addition": "Proposed researcher specification A: for the fixed leaderboard evaluation slice, calculate J = TP/(TP+FP+FN) and R = TP/(TP+FN). The reported leaderboard score is J if R ≥ 0.75 and -1 otherwise; -1 represents bottom-ranked nonqualification. This is a researcher-selected score-time gate, not an authoritative clarification. Final private-evaluation qualification remains unchanged.",
+      "matched_comparison_blockers": [],
+      "missing_sources": [
+        "Contemporaneous Evaluation and rules versions available on October 20, 2025, needed for historical verification but not for this labeled reconstruction.",
+        "Evaluator code or recorded behavior on below-0.75-recall submissions, needed to identify actual score-time enforcement.",
+        "Historical edits, deleted replies, other competition threads and Discord clarification records were not established as covered.",
+        "Linked public datasets and evaluation artifacts were not inspected; they are needed for a real-task empirical check, not to define the proposed rule pair."
+      ]
+    },
+    "consequence": {
+      "status": "illustrative_witness_only",
+      "mechanism": "A conservative prediction can have higher Jaccard while failing the recall minimum. Ordinary Jaccard prefers it, whereas a score-time qualification gate prefers a broader qualifying prediction.",
+      "evidence_or_witness": "Reproducible toy witness, not a Kaggle-data result: use eight fixed inputs, reference positives Y = {1,2,3,4}, and reference negatives {5,6,7,8}. Let P predict positives {1,2}, and Q predict positives {1,2,3,5,6,7,8}; assign binary zero to all other inputs. P has TP=2, FP=0, FN=2, recall=0.5 and Jaccard=2/4=0.5. Q has TP=3, FP=4, FN=1, recall=0.75 and Jaccard=3/8=0.375. Under A, S_A(P)-S_A(Q)=-1-0.375=-1.375. Under B, S_B(P)-S_B(Q)=0.5-0.375=0.125. Thus the same valid output files against the same annotations exhibit a strict preference reversal. The witness uses the explicitly selected bottom-score encoding.",
+      "empirical_check": "On one fixed labeled task holdout, freeze two binary output files from different decision thresholds, preferably one below recall 0.75 and one at or above it. Compute TP, FP, FN, recall and both scores without changing labels or evaluation coverage. Report the two signed ranking margins and whether ordinary Jaccard favors the nonqualifying output. First verify that the task-output pool actually contains predictions on both sides of the recall boundary. If no reversal occurs in a small pool, expand the threshold sweep; absence in that pool does not prove order equivalence. Do not probe the hidden competition evaluator."
+    },
+    "prioritization": {
+      "fixed_annotations": true,
+      "policy_change_only": false,
+      "alternatives_supported": true,
+      "operationalizable": true,
+      "isolatable": true,
+      "reason": "The opening directly contrasts recall enforcement with unconstrained Jaccard optimization; current qualification wording supports a gate family. Both can be instantiated concretely while keeping annotations, binary outputs, leaderboard coverage and final eligibility fixed. The bottom-score encoding and evaluation slice are explicit researcher conventions. A toy reversal establishes the mechanism, but actual task effects and historical availability remain unverified."
+    },
+    "rq1_recommendation": "include_after_human_review",
+    "next_action": "Prepare the labeled matched scoring package with A's explicit gate and B's ordinary Jaccard, then validate it on a fixed labeled holdout. Separately seek contemporaneous documentation or evaluator evidence before counting the case as confirmed historical ambiguity."
+  },
+  "upstream_corrections": [
+    "The candidate combines displayed leaderboard scoring with final private-leaderboard exclusion. This assessment retains only the former; the November 9 question is contextual evidence, not a second example in this group.",
+    "Successful scoring of an all-positive submission does not demonstrate non-enforcement of a recall minimum: recall is 1 when the reference-positive set is nonempty.",
+    "The opening says LB without identifying it as public. No public-leaderboard identification is established.",
+    "The coverage and decision-group missing-evidence lists still request remaining inventoried replies, but the supplied recovery includes all five currently inventoried comments with complete API pagination. Historical edits, deletions and other threads remain unknown.",
+    "The current rules specify Recall ≥ 0.75, whereas the later participant uses &gt;75%. That participant wording is not evidence for a strict-threshold policy.",
+    "Current task-page quotations establish current wording, not availability on October 20, 2025; no recovered reply has a verified organizer role."
+  ]
+}

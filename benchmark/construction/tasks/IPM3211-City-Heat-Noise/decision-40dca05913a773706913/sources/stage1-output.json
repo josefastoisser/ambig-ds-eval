@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "competition_id": "IPM3211-City-Heat-Noise",
+  "decision": "candidate_found",
+  "coverage_limitations": [
+    "Task documents are incomplete current snapshots; public data, code, and external linked content are not supplied.",
+    "Historical page wording and availability are unknown because publication and version dates are unavailable.",
+    "Discussion coverage is reported complete for current API content, but historical edits, deletions, and author roles are not recoverable."
+  ],
+  "candidates": [
+    {
+      "candidate_id": "q1",
+      "evaluation_decision": "Whether evaluation requires predictions for all four target columns or permits predicting only thermal comfort.",
+      "type_tags": [
+        "coverage"
+      ],
+      "human_question": [
+        {
+          "source_id": "IPM3211-City-Heat-Noise:thread:457245:2535866",
+          "quote": "<p>My group only has 1 column predicted because we are focusing on thermal comfort, must we predict the other 3 columns? Thats why its preventing us from submitting?</p>"
+        }
+      ],
+      "why_in_scope": "Although raised during submission troubleshooting, the question concerns which targets must be predicted for evaluation, and the reply connects that requirement to scoring all four targets.",
+      "alternatives_explicitly_mentioned": [
+        "Predict only the thermal comfort column.",
+        "Predict all four target columns."
+      ],
+      "reply_evidence": [
+        {
+          "source_id": "IPM3211-City-Heat-Noise:thread:457245:2536056",
+          "quote": "<p>Hi Adriel! Yes, you have to submit all columns. The metric is an average of the four columns performance.</p>"
+        }
+      ],
+      "task_evidence": [
+        {
+          "source_id": "IPM3211-City-Heat-Noise:page:3:Evaluation",
+          "quote": "As we have four targets here (`q_noise_nearby`, `q_noise_kind`, `q_earphones`, `q_thermal_preference`), accuracy for each target column is calculated and the average of the four of them is returned."
+        }
+      ],
+      "context_flags": [
+        "answered",
+        "possibly_already_documented",
+        "unclear_history"
+      ],
+      "stage2_question": "Was the all-four-target evaluation requirement clearly documented and available when the question was asked, and was this uncertainty about evaluation scope rather than solely submission formatting?"
+    }
+  ],
+  "exclusion_summary": "Excluded the generic evaluation-metric error report and formatting troubleshooting as standalone candidates because they do not question a scoring definition. Also excluded the notebook submission-location question and acknowledgments."
+}

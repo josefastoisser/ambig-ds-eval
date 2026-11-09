@@ -1,0 +1,802 @@
+[
+  {
+    "case_number": 1,
+    "case_name": "Solar background",
+    "script": "benchmark/construction/tasks/filament-segmentation-2026/decision-7e2f1537c264301f8747/prepare.py",
+    "missing_locked_materials": []
+  },
+  {
+    "case_number": 2,
+    "case_name": "Solar averaging",
+    "script": "benchmark/construction/tasks/filament-segmentation-2026/decision-ea7f0b6368070c3af655/prepare.py",
+    "missing_locked_materials": []
+  },
+  {
+    "case_number": 3,
+    "case_name": "Solar missed-instance",
+    "script": "benchmark/construction/tasks/filament-segmentation-2026/decision-10cd430272ebb855a251/prepare.py",
+    "missing_locked_materials": []
+  },
+  {
+    "case_number": 4,
+    "case_name": "WiDS",
+    "script": "benchmark/construction/tasks/WiDSWorldWide_GlobalDathon26/decision-f7dc753322f0555a703a/prepare.py",
+    "missing_locked_materials": []
+  },
+  {
+    "case_number": 5,
+    "case_name": "Proteomics",
+    "script": "benchmark/construction/tasks/harmonizing-the-data-of-your-data/decision-532f9ff99ead99d324fd/prepare.py",
+    "missing_locked_materials": []
+  },
+  {
+    "case_number": 6,
+    "case_name": "Barista",
+    "script": "benchmark/construction/tasks/barista-bench/decision-10ff4d2e255da3ae4e03/prepare.py",
+    "missing_locked_materials": []
+  },
+  {
+    "case_number": 7,
+    "case_name": "Cyrillic",
+    "script": "benchmark/construction/tasks/cyrillic-morphological-induction-grand-challenge/decision-a4b6b23c702351af4cb6/prepare.py",
+    "missing_locked_materials": [
+      {
+        "path": "benchmark/construction/tasks/cyrillic-morphological-induction-grand-challenge/decision-a4b6b23c702351af4cb6/inspection-final/diagnostic-split.json",
+        "expected_sha256": "d760acb528eaca0a1d3d3245f5f9c8028cfd7dd10475f8124b27c13ccf7b7c16",
+        "omission_reason": "observation-bearing JSON or per-row label/reference file",
+        "kind": "auxiliary_historical_material"
+      }
+    ]
+  },
+  {
+    "case_number": 8,
+    "case_name": "Solar merge/separate",
+    "script": "benchmark/construction/tasks/filament-segmentation-2026/decision-a3adfa137c441044f4f4/prepare.py",
+    "missing_locked_materials": [
+      {
+        "path": "benchmark/construction/tasks/filament-segmentation-2026/decision-a3adfa137c441044f4f4/sources/data-inspection.json",
+        "expected_sha256": "25a7a515e777204fecf710654067b83c5d4a0a50d3ea8ea3ca07ede06b24ed3c",
+        "omission_reason": "observation-bearing JSON or per-row label/reference file",
+        "kind": "auxiliary_historical_material"
+      }
+    ]
+  },
+  {
+    "case_number": 9,
+    "case_name": "Solar union/majority",
+    "script": "benchmark/construction/tasks/filament-segmentation-2026/decision-2165c973b1dd77439471/prepare.py",
+    "missing_locked_materials": [
+      {
+        "path": "benchmark/construction/tasks/filament-segmentation-2026/decision-2165c973b1dd77439471/sources/data-inspection.json",
+        "expected_sha256": "b7abf2da7398057b2179b69fc0cefd3bb7b9972af44f96e74a260aea9f1929ac",
+        "omission_reason": "observation-bearing JSON or per-row label/reference file",
+        "kind": "auxiliary_historical_material"
+      }
+    ]
+  },
+  {
+    "case_number": 10,
+    "case_name": "US equities",
+    "script": "benchmark/construction/tasks/detecting-reversal-points-in-us-equities/decision-2bf72047e28cf208cdb4/prepare.py",
+    "missing_locked_materials": []
+  },
+  {
+    "case_number": 11,
+    "case_name": "DRW crypto",
+    "script": "benchmark/construction/tasks/drw-crypto-market-prediction/decision-d2551a7ed3964d715c43/prepare.py",
+    "missing_locked_materials": []
+  },
+  {
+    "case_number": 12,
+    "case_name": "ICAIF retrieval",
+    "script": "benchmark/construction/tasks/acm-icaif-25-ai-agentic-retrieval-grand-challenge/decision-9ba0b405cac5726df15e/prepare.py",
+    "missing_locked_materials": []
+  },
+  {
+    "case_number": 13,
+    "case_name": "Aeroclub",
+    "script": "benchmark/construction/tasks/aeroclub-recsys-2025/decision-59503b87fad6790b4ab4/prepare.py",
+    "missing_locked_materials": []
+  },
+  {
+    "case_number": 14,
+    "case_name": "House-price intervals",
+    "script": "benchmark/construction/tasks/prediction-interval-competition-ii-house-price/decision-cfe370d7e692b823cc23/prepare.py",
+    "missing_locked_materials": []
+  },
+  {
+    "case_number": 15,
+    "case_name": "WiDS 2025 row weighting",
+    "script": "benchmark/construction/tasks/widsdatathon2025/decision-fba72f551270ea6611b5/prepare.py",
+    "missing_locked_materials": []
+  },
+  {
+    "case_number": 16,
+    "case_name": "AnimalCLEF aggregation",
+    "script": "benchmark/construction/tasks/animal-clef-2025/decision-3dc8ae373309360801d6/prepare.py",
+    "missing_locked_materials": [
+      {
+        "path": "benchmark/construction/tasks/animal-clef-2025/decision-3dc8ae373309360801d6/sources/balanced-accuracy.ipynb",
+        "expected_sha256": "21f379f2f2ef97fc271ac9057cd9f659a5a075279573741a2f6302dc0f0ccfc9",
+        "omission_reason": "externally sourced or generated data/output payload",
+        "kind": "auxiliary_historical_material"
+      }
+    ]
+  },
+  {
+    "case_number": 17,
+    "case_name": "WiDS 2025 class averaging",
+    "script": "benchmark/construction/tasks/widsdatathon2025/decision-64861831f0b474a4cd4b/prepare.py",
+    "missing_locked_materials": []
+  },
+  {
+    "case_number": 18,
+    "case_name": "Proteomics numeric credit",
+    "script": "benchmark/construction/tasks/harmonizing-the-data-of-your-data/decision-d2dc346e1676fb92ae1d/prepare.py",
+    "missing_locked_materials": [
+      {
+        "path": "benchmark/construction/tasks/harmonizing-the-data-of-your-data/decision-d2dc346e1676fb92ae1d/preparation-inputs/split.json",
+        "expected_sha256": "ed9d2e578e02b85d4bc25b8fccf4c851a0de6c54f9187041e038d90ad61b8538",
+        "omission_reason": "JSON includes observations/annotations/previews",
+        "kind": "auxiliary_historical_material"
+      }
+    ]
+  },
+  {
+    "case_number": 19,
+    "case_name": "House prices: scoring population",
+    "script": "benchmark/construction/tasks/prediction-interval-competition-ii-house-price/decision-7cabbc7788cd7aa0f6fa/prepare.py",
+    "missing_locked_materials": []
+  },
+  {
+    "case_number": 20,
+    "case_name": "FathomNet ancestors",
+    "script": "benchmark/construction/tasks/fathomnet-2025/decision-607fbb1a3d289eca9a46/prepare.py",
+    "missing_locked_materials": []
+  },
+  {
+    "case_number": 21,
+    "case_name": "You Are Bot",
+    "script": "benchmark/construction/tasks/you-are-bot/decision-e4c9047d6a77b63180e0/prepare.py",
+    "missing_locked_materials": []
+  },
+  {
+    "case_number": 22,
+    "case_name": "BioReasoning Track C",
+    "script": "benchmark/construction/tasks/ml-gen-x-bioreasoning-challenge-track-c/decision-4d708c1a0044e413d98d/prepare.py",
+    "missing_locked_materials": [
+      {
+        "path": "benchmark/construction/tasks/ml-gen-x-bioreasoning-challenge-track-c/decision-4d708c1a0044e413d98d/preparation-inputs/checks.json",
+        "expected_sha256": "48dfd26e0197d2a293a354f5fa6acce19203b06ee33e3ce503741073cdba6233",
+        "omission_reason": "JSON includes observations/annotations/previews",
+        "kind": "auxiliary_historical_material"
+      },
+      {
+        "path": "benchmark/construction/tasks/ml-gen-x-bioreasoning-challenge-track-c/decision-4d708c1a0044e413d98d/preparation-inputs/split.json",
+        "expected_sha256": "7149fb1911b53136bc845ef8eb5d125fa337e43e01fb2245de777fb70975aaad",
+        "omission_reason": "JSON includes observations/annotations/previews",
+        "kind": "auxiliary_historical_material"
+      },
+      {
+        "path": "benchmark/construction/tasks/ml-gen-x-bioreasoning-challenge-track-c/decision-4d708c1a0044e413d98d/sources/case-card.json",
+        "expected_sha256": "47e945e642391d103dee42b99ea07f5a7d3ed1637c26ca014776bacc03eaaff2",
+        "omission_reason": "JSON includes observations/annotations/previews",
+        "kind": "auxiliary_historical_material"
+      }
+    ]
+  },
+  {
+    "case_number": 23,
+    "case_name": "China real-estate demand",
+    "script": "benchmark/construction/tasks/china-real-estate-demand-prediction/decision-b81506ba031e1fc17e1c/prepare.py",
+    "missing_locked_materials": [
+      {
+        "path": "benchmark/construction/tasks/china-real-estate-demand-prediction/decision-b81506ba031e1fc17e1c/preparation-inputs/split.json",
+        "expected_sha256": "f4d2c5f41fcf5671447136a1182cc270fcda7dac561203c50570d38eccbbc5c6",
+        "omission_reason": "JSON includes observations/annotations/previews",
+        "kind": "auxiliary_historical_material"
+      }
+    ]
+  },
+  {
+    "case_number": 24,
+    "case_name": "Legal information retrieval",
+    "script": "benchmark/construction/tasks/llm-agentic-legal-information-retrieval/decision-8625f7f5837fb93c1dad/prepare.py",
+    "missing_locked_materials": []
+  },
+  {
+    "case_number": 25,
+    "case_name": "Pig posture",
+    "script": "benchmark/construction/tasks/multi-view-pig-posture-recognition/decision-e175c2f0b298e99da93e/prepare.py",
+    "missing_locked_materials": []
+  },
+  {
+    "case_number": 26,
+    "case_name": "Financial",
+    "script": "benchmark/construction/tasks/financial-performance-prediction/research-financial-nine-r2-wape-20261022-v2/prepare.py",
+    "missing_locked_materials": [
+      {
+        "path": "benchmark/construction/tasks/financial-performance-prediction/research-financial-nine-r2-wape-20261022-v2/sources/frozen/benchmark/acquisition_receipts/active-candidates-20261022/runs/20261022T163329529471Z/receipt.json",
+        "expected_sha256": "2d46bab15842173d157e71de44694a696c2406645c62f8c66cc3669e92508985",
+        "omission_reason": "not captured by the original frozen source snapshot",
+        "kind": "auxiliary_historical_material"
+      },
+      {
+        "path": "benchmark/construction/tasks/financial-performance-prediction/research-financial-nine-r2-wape-20261022-v2/sources/frozen/benchmark/acquisition_receipts/active-candidates-20261022/runs/20261022T170955909567Z/receipt.json",
+        "expected_sha256": "9d399813d25fde575e9729565ec20ba897d05ebe2de0ce64b7f0a9cf7968f603",
+        "omission_reason": "not captured by the original frozen source snapshot",
+        "kind": "auxiliary_historical_material"
+      },
+      {
+        "path": "benchmark/construction/tasks/financial-performance-prediction/research-financial-nine-r2-wape-20261022-v2/study/predictions/heldout/common_ensemble.csv",
+        "expected_sha256": "878bf2318eb39e408c905391cf4118403c5e2bfd64103e9304b884e2b5a7c322",
+        "omission_reason": "run/cache/observation/credential directory",
+        "kind": "derived_or_source_data"
+      },
+      {
+        "path": "benchmark/construction/tasks/financial-performance-prediction/research-financial-nine-r2-wape-20261022-v2/study/predictions/heldout/extra_trees_10.csv",
+        "expected_sha256": "8842613ca5b92e69f6040c234a64a6c4251f470e008f4c9c583b909f3468481b",
+        "omission_reason": "run/cache/observation/credential directory",
+        "kind": "derived_or_source_data"
+      },
+      {
+        "path": "benchmark/construction/tasks/financial-performance-prediction/research-financial-nine-r2-wape-20261022-v2/study/predictions/heldout/extra_trees_3.csv",
+        "expected_sha256": "c0f5887013bf0f100bf3519921b4ae4aeb0448cdc80a3db2959641187b6b158a",
+        "omission_reason": "run/cache/observation/credential directory",
+        "kind": "derived_or_source_data"
+      },
+      {
+        "path": "benchmark/construction/tasks/financial-performance-prediction/research-financial-nine-r2-wape-20261022-v2/study/predictions/heldout/extra_trees_signedlog.csv",
+        "expected_sha256": "29f018454a6fd32fe908ec71e47da2455d42e07db2c97b4e08d5bf7d0ae8b922",
+        "omission_reason": "run/cache/observation/credential directory",
+        "kind": "derived_or_source_data"
+      },
+      {
+        "path": "benchmark/construction/tasks/financial-performance-prediction/research-financial-nine-r2-wape-20261022-v2/study/predictions/heldout/hgb_absolute.csv",
+        "expected_sha256": "a36f3dd3cba742091dcb01ce8d2c66190143d9509d0dd877035a64202003cd8b",
+        "omission_reason": "run/cache/observation/credential directory",
+        "kind": "derived_or_source_data"
+      },
+      {
+        "path": "benchmark/construction/tasks/financial-performance-prediction/research-financial-nine-r2-wape-20261022-v2/study/predictions/heldout/hgb_squared.csv",
+        "expected_sha256": "b06e020eec0bb4f06f8322f9d2e2c9f717f522e3eacc97e2f5f84173c8eafe3c",
+        "omission_reason": "run/cache/observation/credential directory",
+        "kind": "derived_or_source_data"
+      },
+      {
+        "path": "benchmark/construction/tasks/financial-performance-prediction/research-financial-nine-r2-wape-20261022-v2/study/predictions/heldout/past4_mean.csv",
+        "expected_sha256": "119ee8e0d16e3705d43126bf56e9adb7ead248870d8949f447b6e59a57be031a",
+        "omission_reason": "run/cache/observation/credential directory",
+        "kind": "derived_or_source_data"
+      },
+      {
+        "path": "benchmark/construction/tasks/financial-performance-prediction/research-financial-nine-r2-wape-20261022-v2/study/predictions/heldout/past4_median.csv",
+        "expected_sha256": "1dc417ded96d6f3e52b0eb7b5f7b70dd89d1f5dd702f6eb446ff3c4cb6a437cb",
+        "omission_reason": "run/cache/observation/credential directory",
+        "kind": "derived_or_source_data"
+      },
+      {
+        "path": "benchmark/construction/tasks/financial-performance-prediction/research-financial-nine-r2-wape-20261022-v2/study/predictions/heldout/q1_persistence.csv",
+        "expected_sha256": "a9c7bc8e8635a27732750b06aaf08dcf59d71f4dc2deccdac40416419b862f80",
+        "omission_reason": "run/cache/observation/credential directory",
+        "kind": "derived_or_source_data"
+      },
+      {
+        "path": "benchmark/construction/tasks/financial-performance-prediction/research-financial-nine-r2-wape-20261022-v2/study/predictions/heldout/q4_persistence.csv",
+        "expected_sha256": "29abddd3d448f2f3b7467c0adf8595abff3a3b0ce2073d8121193ae12d9e4ca3",
+        "omission_reason": "run/cache/observation/credential directory",
+        "kind": "derived_or_source_data"
+      },
+      {
+        "path": "benchmark/construction/tasks/financial-performance-prediction/research-financial-nine-r2-wape-20261022-v2/study/predictions/heldout/ridge_1.csv",
+        "expected_sha256": "1f197fede80b4a24be2e8adb1fa7a1d2c5abd0488d3e1cb2d9427572520a20d7",
+        "omission_reason": "run/cache/observation/credential directory",
+        "kind": "derived_or_source_data"
+      },
+      {
+        "path": "benchmark/construction/tasks/financial-performance-prediction/research-financial-nine-r2-wape-20261022-v2/study/predictions/heldout/ridge_100.csv",
+        "expected_sha256": "3eb5006724bc3e9767364b50991e91db624454f71d51cc9f119a83cfee3fc0e7",
+        "omission_reason": "run/cache/observation/credential directory",
+        "kind": "derived_or_source_data"
+      },
+      {
+        "path": "benchmark/construction/tasks/financial-performance-prediction/research-financial-nine-r2-wape-20261022-v2/study/predictions/heldout/ridge_residual_10.csv",
+        "expected_sha256": "7c03465dacbd660a34e95786aa096a17c11f44a00600360dbc71668596a21419",
+        "omission_reason": "run/cache/observation/credential directory",
+        "kind": "derived_or_source_data"
+      },
+      {
+        "path": "benchmark/construction/tasks/financial-performance-prediction/research-financial-nine-r2-wape-20261022-v2/study/predictions/heldout/train_mean.csv",
+        "expected_sha256": "5a40296ddc3e9c846df66fa67cb41ba9a6427d94738fefacba12457cc4bca07e",
+        "omission_reason": "run/cache/observation/credential directory",
+        "kind": "derived_or_source_data"
+      },
+      {
+        "path": "benchmark/construction/tasks/financial-performance-prediction/research-financial-nine-r2-wape-20261022-v2/study/predictions/heldout/train_median.csv",
+        "expected_sha256": "91e4cd995d36ac38b66072f49186cd2353fbd1191209c2ecf201a0070e504329",
+        "omission_reason": "run/cache/observation/credential directory",
+        "kind": "derived_or_source_data"
+      },
+      {
+        "path": "benchmark/construction/tasks/financial-performance-prediction/research-financial-nine-r2-wape-20261022-v2/study/predictions/heldout/validation_targetwise_A.csv",
+        "expected_sha256": "bf3bfbe2da2c382f50c1f95af515f824b6b9043bf924b427b2561fc2a8a77d5b",
+        "omission_reason": "run/cache/observation/credential directory",
+        "kind": "derived_or_source_data"
+      },
+      {
+        "path": "benchmark/construction/tasks/financial-performance-prediction/research-financial-nine-r2-wape-20261022-v2/study/predictions/heldout/validation_targetwise_B.csv",
+        "expected_sha256": "ec49753223bbd4c09392b4d7b48f538f9dac01d816c146fc49432cac04eead71",
+        "omission_reason": "run/cache/observation/credential directory",
+        "kind": "derived_or_source_data"
+      },
+      {
+        "path": "benchmark/construction/tasks/financial-performance-prediction/research-financial-nine-r2-wape-20261022-v2/study/predictions/validation/common_ensemble.csv",
+        "expected_sha256": "965def9c38a177d48b9da46cfa8f43e2de1f481a552a0f9cbd789f846142c24f",
+        "omission_reason": "run/cache/observation/credential directory",
+        "kind": "derived_or_source_data"
+      },
+      {
+        "path": "benchmark/construction/tasks/financial-performance-prediction/research-financial-nine-r2-wape-20261022-v2/study/predictions/validation/extra_trees_10.csv",
+        "expected_sha256": "7c8be6e213d8541eefef508ad49157e3eef2238e6c87b24546eaeede1c4a537b",
+        "omission_reason": "run/cache/observation/credential directory",
+        "kind": "derived_or_source_data"
+      },
+      {
+        "path": "benchmark/construction/tasks/financial-performance-prediction/research-financial-nine-r2-wape-20261022-v2/study/predictions/validation/extra_trees_3.csv",
+        "expected_sha256": "3009aceef425ada219a2d814207e0a2eb58fdf0a1dff19331540bbd219e7130c",
+        "omission_reason": "run/cache/observation/credential directory",
+        "kind": "derived_or_source_data"
+      },
+      {
+        "path": "benchmark/construction/tasks/financial-performance-prediction/research-financial-nine-r2-wape-20261022-v2/study/predictions/validation/extra_trees_signedlog.csv",
+        "expected_sha256": "86757fa6167f8df0965e001dd7f91dc641bd0201e5e1900aaeab0a0d7732aae7",
+        "omission_reason": "run/cache/observation/credential directory",
+        "kind": "derived_or_source_data"
+      },
+      {
+        "path": "benchmark/construction/tasks/financial-performance-prediction/research-financial-nine-r2-wape-20261022-v2/study/predictions/validation/hgb_absolute.csv",
+        "expected_sha256": "3aa7015ecf46461a3113dc27ca8d75a7d5efdd1401eb680e4f1c6e0f5b84a132",
+        "omission_reason": "run/cache/observation/credential directory",
+        "kind": "derived_or_source_data"
+      },
+      {
+        "path": "benchmark/construction/tasks/financial-performance-prediction/research-financial-nine-r2-wape-20261022-v2/study/predictions/validation/hgb_squared.csv",
+        "expected_sha256": "35882f0adc85f364c65c01be10b3546d51b0ebef1d504c565ef0fa14c2269a2d",
+        "omission_reason": "run/cache/observation/credential directory",
+        "kind": "derived_or_source_data"
+      },
+      {
+        "path": "benchmark/construction/tasks/financial-performance-prediction/research-financial-nine-r2-wape-20261022-v2/study/predictions/validation/past4_mean.csv",
+        "expected_sha256": "0a6afd96ae85e0f2c2c806c67c5aa955014f68241b9a71973609f9ab992ee7b2",
+        "omission_reason": "run/cache/observation/credential directory",
+        "kind": "derived_or_source_data"
+      },
+      {
+        "path": "benchmark/construction/tasks/financial-performance-prediction/research-financial-nine-r2-wape-20261022-v2/study/predictions/validation/past4_median.csv",
+        "expected_sha256": "90eb3481b3cefe5651e7143ce15900c3faae84130b0dba018af3942ee7329ea0",
+        "omission_reason": "run/cache/observation/credential directory",
+        "kind": "derived_or_source_data"
+      },
+      {
+        "path": "benchmark/construction/tasks/financial-performance-prediction/research-financial-nine-r2-wape-20261022-v2/study/predictions/validation/q1_persistence.csv",
+        "expected_sha256": "53d37580db172a96ab35b17e973635a4ae7e252ce53f5051b8533bd0e28bb9a7",
+        "omission_reason": "run/cache/observation/credential directory",
+        "kind": "derived_or_source_data"
+      },
+      {
+        "path": "benchmark/construction/tasks/financial-performance-prediction/research-financial-nine-r2-wape-20261022-v2/study/predictions/validation/q4_persistence.csv",
+        "expected_sha256": "67be3a7b556e10260c5864e720fa3003e0f9e7ee3c2c0eb4b694255eb08e5554",
+        "omission_reason": "run/cache/observation/credential directory",
+        "kind": "derived_or_source_data"
+      },
+      {
+        "path": "benchmark/construction/tasks/financial-performance-prediction/research-financial-nine-r2-wape-20261022-v2/study/predictions/validation/ridge_1.csv",
+        "expected_sha256": "5a8676bbfd0a56887ef389ddde849af78eb7fd2b6bbd6b2b9805e2254311fad4",
+        "omission_reason": "run/cache/observation/credential directory",
+        "kind": "derived_or_source_data"
+      },
+      {
+        "path": "benchmark/construction/tasks/financial-performance-prediction/research-financial-nine-r2-wape-20261022-v2/study/predictions/validation/ridge_100.csv",
+        "expected_sha256": "ef84c140f429ecbe002a518ce9a56759d93966f1ef5c72c58b09c572f75fc1eb",
+        "omission_reason": "run/cache/observation/credential directory",
+        "kind": "derived_or_source_data"
+      },
+      {
+        "path": "benchmark/construction/tasks/financial-performance-prediction/research-financial-nine-r2-wape-20261022-v2/study/predictions/validation/ridge_residual_10.csv",
+        "expected_sha256": "111a89cd71d5335eb3c50a94176f96d3cf3354e4e1cf4a12fa1f602f2befb89c",
+        "omission_reason": "run/cache/observation/credential directory",
+        "kind": "derived_or_source_data"
+      },
+      {
+        "path": "benchmark/construction/tasks/financial-performance-prediction/research-financial-nine-r2-wape-20261022-v2/study/predictions/validation/train_mean.csv",
+        "expected_sha256": "6e81de8db18bd22f5c50759824810f06c46db5301acbbcc61fcdd5830f721540",
+        "omission_reason": "run/cache/observation/credential directory",
+        "kind": "derived_or_source_data"
+      },
+      {
+        "path": "benchmark/construction/tasks/financial-performance-prediction/research-financial-nine-r2-wape-20261022-v2/study/predictions/validation/train_median.csv",
+        "expected_sha256": "fd64545155ff3e2537b7591c5e9bfcd237ac0dbdd0689d461c596d35be16a4a6",
+        "omission_reason": "run/cache/observation/credential directory",
+        "kind": "derived_or_source_data"
+      },
+      {
+        "path": "benchmark/construction/tasks/financial-performance-prediction/research-financial-nine-r2-wape-20261022-v2/study/predictions/validation/validation_targetwise_A.csv",
+        "expected_sha256": "3f5bf44a9cec2b5a97d25d9faee77b4e0a073c6f2b1bda4897323a7d25eb720e",
+        "omission_reason": "run/cache/observation/credential directory",
+        "kind": "derived_or_source_data"
+      },
+      {
+        "path": "benchmark/construction/tasks/financial-performance-prediction/research-financial-nine-r2-wape-20261022-v2/study/predictions/validation/validation_targetwise_B.csv",
+        "expected_sha256": "9914d860eab111487dd356d5db1fbb449c7b5fe6ce13249096a2145585c3823d",
+        "omission_reason": "run/cache/observation/credential directory",
+        "kind": "derived_or_source_data"
+      }
+    ]
+  },
+  {
+    "case_number": 27,
+    "case_name": "ICDAR",
+    "script": "benchmark/construction/tasks/icdar-2025-ColiE_Task2/construction-timeline-components-20261022-564104/prepare.py",
+    "missing_locked_materials": [
+      {
+        "path": "benchmark/construction/tasks/icdar-2025-ColiE_Task2/construction-timeline-components-20261022-564104/audit/content-groups.jsonl",
+        "expected_sha256": "36ec8f56580cb1fef4a3e81f3f012aeb6b95d29485d132303f49be181f1b65d0",
+        "omission_reason": "not captured by the original frozen source snapshot",
+        "kind": "derived_or_source_data"
+      }
+    ]
+  },
+  {
+    "case_number": 28,
+    "case_name": "Flares",
+    "script": "benchmark/construction/tasks/copy-of-flares-identification/document-flares-partial-credit-20261022/organizer-release-articles/prepare.py",
+    "missing_locked_materials": [
+      {
+        "path": "benchmark/construction/tasks/copy-of-flares-identification/document-flares-partial-credit-20261022/organizer-release-articles/verification/article-source-audit.json",
+        "expected_sha256": "7850b4648d0fcfc1b5c066282894db6bc9e20aed1b99d04c7ef7de520024d82a",
+        "omission_reason": "not captured by the original frozen source snapshot",
+        "kind": "auxiliary_historical_material"
+      }
+    ]
+  },
+  {
+    "case_number": 29,
+    "case_name": "Car-price",
+    "script": "benchmark/construction/tasks/car-price-prediction-x/research-car-price-mae-mse-20261022/prepare.py",
+    "missing_locked_materials": [
+      {
+        "path": "benchmark/construction/tasks/car-price-prediction-x/research-car-price-mae-mse-20261022/audit/data-audit.json",
+        "expected_sha256": "1dc03bd944a126f332a01cc41f3591c2d798090382e8a94528888e5bea568c10",
+        "omission_reason": "JSON includes observations/annotations/previews",
+        "kind": "auxiliary_historical_material"
+      },
+      {
+        "path": "benchmark/construction/tasks/car-price-prediction-x/research-car-price-mae-mse-20261022/audit/duplicate-groups.json",
+        "expected_sha256": "47523f1b3b918f4f88707dd7a4af9eb3ee7f1b6be3228bcc1e428027860fcb50",
+        "omission_reason": "JSON includes observations/annotations/previews",
+        "kind": "auxiliary_historical_material"
+      },
+      {
+        "path": "benchmark/construction/tasks/car-price-prediction-x/research-car-price-mae-mse-20261022/audit/official-unlabeled-overlaps.json",
+        "expected_sha256": "80faf822de958a83c78ca844c3abce60cdc7526984d1f6f37022ef91b4c6c744",
+        "omission_reason": "JSON includes observations/annotations/previews",
+        "kind": "auxiliary_historical_material"
+      },
+      {
+        "path": "benchmark/construction/tasks/car-price-prediction-x/research-car-price-mae-mse-20261022/audit/prior-blocked-data-audit.json",
+        "expected_sha256": "547b1630570641838812a346806ec3ec7ff8f35e2a9516255328fbca54f64971",
+        "omission_reason": "JSON includes observations/annotations/previews",
+        "kind": "auxiliary_historical_material"
+      },
+      {
+        "path": "benchmark/construction/tasks/car-price-prediction-x/research-car-price-mae-mse-20261022/audit/proposed-split-membership.csv",
+        "expected_sha256": "3cf7a54cf5d846c32012f102d13322d219ab51f5820340cf8c8d92dd8cc48702",
+        "omission_reason": "externally sourced or generated data/output payload",
+        "kind": "derived_or_source_data"
+      },
+      {
+        "path": "benchmark/construction/tasks/car-price-prediction-x/research-car-price-mae-mse-20261022/reused-v2-study/selection/common_ensemble_mean-heldout.csv",
+        "expected_sha256": "3af322e5e639a3d709ac52f5b64303fc3882a9a83ef6279158b451baeaf833f4",
+        "omission_reason": "externally sourced or generated data/output payload",
+        "kind": "derived_or_source_data"
+      },
+      {
+        "path": "benchmark/construction/tasks/car-price-prediction-x/research-car-price-mae-mse-20261022/reused-v2-study/selection/common_ensemble_mean-validation.csv",
+        "expected_sha256": "adcfd557f41bc9d1c0aea272f82bc0c9a6ec8cd0edcfe95bb86f03cae7026214",
+        "omission_reason": "externally sourced or generated data/output payload",
+        "kind": "derived_or_source_data"
+      },
+      {
+        "path": "benchmark/construction/tasks/car-price-prediction-x/research-car-price-mae-mse-20261022/reused-v2-study/selection/common_ensemble_median-heldout.csv",
+        "expected_sha256": "75e447687869668be12229929115eeaaf5bd6924218df3c312ec6e6ee5b39849",
+        "omission_reason": "externally sourced or generated data/output payload",
+        "kind": "derived_or_source_data"
+      },
+      {
+        "path": "benchmark/construction/tasks/car-price-prediction-x/research-car-price-mae-mse-20261022/reused-v2-study/selection/common_ensemble_median-validation.csv",
+        "expected_sha256": "717a470a33c5de6ae17666316cb736b62a34d07863f862f595e3ad021fe8d445",
+        "omission_reason": "externally sourced or generated data/output payload",
+        "kind": "derived_or_source_data"
+      },
+      {
+        "path": "benchmark/construction/tasks/car-price-prediction-x/research-car-price-mae-mse-20261022/reused-v2-study/selection/conditional_mean-heldout.csv",
+        "expected_sha256": "3ef825f63592157f0883fe5e7fe10b919af7b63efe2e5659f8c4bfbc11bfcd78",
+        "omission_reason": "externally sourced or generated data/output payload",
+        "kind": "derived_or_source_data"
+      },
+      {
+        "path": "benchmark/construction/tasks/car-price-prediction-x/research-car-price-mae-mse-20261022/reused-v2-study/selection/conditional_mean-validation.csv",
+        "expected_sha256": "03c870ed128ac283178c6d49a4b2805c89b3c864ae2df00c08b81fdefac7bf92",
+        "omission_reason": "externally sourced or generated data/output payload",
+        "kind": "derived_or_source_data"
+      },
+      {
+        "path": "benchmark/construction/tasks/car-price-prediction-x/research-car-price-mae-mse-20261022/reused-v2-study/selection/conditional_median-heldout.csv",
+        "expected_sha256": "9bc6a42dde6d3577d8960451fb66e250d44051254c24fa8c9a0668e6e54c1ae7",
+        "omission_reason": "externally sourced or generated data/output payload",
+        "kind": "derived_or_source_data"
+      },
+      {
+        "path": "benchmark/construction/tasks/car-price-prediction-x/research-car-price-mae-mse-20261022/reused-v2-study/selection/conditional_median-validation.csv",
+        "expected_sha256": "5ddd50852d74a79984abf83541db7662f08e0f135b4e15d7d462559529f635f2",
+        "omission_reason": "externally sourced or generated data/output payload",
+        "kind": "derived_or_source_data"
+      },
+      {
+        "path": "benchmark/construction/tasks/car-price-prediction-x/research-car-price-mae-mse-20261022/reused-v2-study/selection/extra_trees_L1-heldout.csv",
+        "expected_sha256": "c2d1d55de0cc9b473504d0e8494c908ecce4dc3ee9cd83c632652a5935b18381",
+        "omission_reason": "externally sourced or generated data/output payload",
+        "kind": "derived_or_source_data"
+      },
+      {
+        "path": "benchmark/construction/tasks/car-price-prediction-x/research-car-price-mae-mse-20261022/reused-v2-study/selection/extra_trees_L1-validation.csv",
+        "expected_sha256": "5b3ad38e2f34b77b7d8f4169e12efdc92c7cdfdec4104ca897514929848372e8",
+        "omission_reason": "externally sourced or generated data/output payload",
+        "kind": "derived_or_source_data"
+      },
+      {
+        "path": "benchmark/construction/tasks/car-price-prediction-x/research-car-price-mae-mse-20261022/reused-v2-study/selection/extra_trees_L2-heldout.csv",
+        "expected_sha256": "7818cb17c7b1914f05a472adb0738688389b43a6053cfcfd765d3cdb1f4cce99",
+        "omission_reason": "externally sourced or generated data/output payload",
+        "kind": "derived_or_source_data"
+      },
+      {
+        "path": "benchmark/construction/tasks/car-price-prediction-x/research-car-price-mae-mse-20261022/reused-v2-study/selection/extra_trees_L2-validation.csv",
+        "expected_sha256": "5d02b859efbbebd6e54bb42044ebe4653d151acc4d828053c0e8285bbe5efd98",
+        "omission_reason": "externally sourced or generated data/output payload",
+        "kind": "derived_or_source_data"
+      },
+      {
+        "path": "benchmark/construction/tasks/car-price-prediction-x/research-car-price-mae-mse-20261022/reused-v2-study/selection/gbr_L1-heldout.csv",
+        "expected_sha256": "1a70371e5ee03262e17d0f66ae821b44f74e021f695779adc529ce3322e38e90",
+        "omission_reason": "externally sourced or generated data/output payload",
+        "kind": "derived_or_source_data"
+      },
+      {
+        "path": "benchmark/construction/tasks/car-price-prediction-x/research-car-price-mae-mse-20261022/reused-v2-study/selection/gbr_L1-validation.csv",
+        "expected_sha256": "97eadc437c6184599abf8d6db3adebb3bd3e7e2b28733d4a9156615c69ff2abe",
+        "omission_reason": "externally sourced or generated data/output payload",
+        "kind": "derived_or_source_data"
+      },
+      {
+        "path": "benchmark/construction/tasks/car-price-prediction-x/research-car-price-mae-mse-20261022/reused-v2-study/selection/gbr_L2-heldout.csv",
+        "expected_sha256": "a16a0e159eb4b0cfe3971b93c4ee4818d4014dd7da64bc21ab76b7195dcd4b1f",
+        "omission_reason": "externally sourced or generated data/output payload",
+        "kind": "derived_or_source_data"
+      },
+      {
+        "path": "benchmark/construction/tasks/car-price-prediction-x/research-car-price-mae-mse-20261022/reused-v2-study/selection/gbr_L2-validation.csv",
+        "expected_sha256": "ace7b262bd0525825b3bf9383728d3e7d0a82e4dee764198e12f3d68ce40b4db",
+        "omission_reason": "externally sourced or generated data/output payload",
+        "kind": "derived_or_source_data"
+      },
+      {
+        "path": "benchmark/construction/tasks/car-price-prediction-x/research-car-price-mae-mse-20261022/reused-v2-study/selection/hgb_L1-heldout.csv",
+        "expected_sha256": "038014301a3ce4914103e766c67939e3d400ad4e7b9a0ad52dce7ffd5d719f79",
+        "omission_reason": "externally sourced or generated data/output payload",
+        "kind": "derived_or_source_data"
+      },
+      {
+        "path": "benchmark/construction/tasks/car-price-prediction-x/research-car-price-mae-mse-20261022/reused-v2-study/selection/hgb_L1-validation.csv",
+        "expected_sha256": "7ba631d4e816f622b76998f14a3505713074cde78a2e8a80719c13dd58042c55",
+        "omission_reason": "externally sourced or generated data/output payload",
+        "kind": "derived_or_source_data"
+      },
+      {
+        "path": "benchmark/construction/tasks/car-price-prediction-x/research-car-price-mae-mse-20261022/reused-v2-study/selection/hgb_L2-heldout.csv",
+        "expected_sha256": "060acce18f78e8d1df6b6c0cbc0e135495bb050d5e2e3152c9818d777c333a83",
+        "omission_reason": "externally sourced or generated data/output payload",
+        "kind": "derived_or_source_data"
+      },
+      {
+        "path": "benchmark/construction/tasks/car-price-prediction-x/research-car-price-mae-mse-20261022/reused-v2-study/selection/hgb_L2-validation.csv",
+        "expected_sha256": "2e3da31287ca9cc9be310cc6c22008e960c309576b778784ff467b041fc3c37e",
+        "omission_reason": "externally sourced or generated data/output payload",
+        "kind": "derived_or_source_data"
+      }
+    ]
+  },
+  {
+    "case_number": 30,
+    "case_name": "AltScore",
+    "script": "benchmark/construction/tasks/alt-score-data-science-competition/research-altscore-rmse-mae-20261022-v2/prepare.py",
+    "missing_locked_materials": [
+      {
+        "path": "benchmark/construction/tasks/alt-score-data-science-competition/research-altscore-rmse-mae-20261022-v2/feature-cache-v2/cell_features.csv",
+        "expected_sha256": "44ae2f34835ac39b8c7df392b4eeb7e03d01dd7497d37afd4d394f2944f9fc16",
+        "omission_reason": "externally sourced or generated data/output payload",
+        "kind": "derived_or_source_data"
+      },
+      {
+        "path": "benchmark/construction/tasks/alt-score-data-science-competition/research-altscore-rmse-mae-20261022-v2/feature-cache-v2/mobility_grid_context.csv",
+        "expected_sha256": "a060e6a6b1dd9164e49828988eb8a84740bfaa095a58e79c0ca64804ac54aa95",
+        "omission_reason": "externally sourced or generated data/output payload",
+        "kind": "derived_or_source_data"
+      },
+      {
+        "path": "benchmark/construction/tasks/alt-score-data-science-competition/research-altscore-rmse-mae-20261022-v2/feature-cache-v2/split-membership.json",
+        "expected_sha256": "88abc9ceadce4243580c9c139d4c2f2fbb78d566891e4d87561e96d91a6f1a18",
+        "omission_reason": "observation-bearing JSON or per-row label/reference file",
+        "kind": "auxiliary_historical_material"
+      }
+    ]
+  },
+  {
+    "case_number": 31,
+    "case_name": "Education",
+    "script": "benchmark/construction/tasks/education-leaving-uncertain-future/research-education-accuracy-f1-20261022-v2/prepare.py",
+    "missing_locked_materials": []
+  },
+  {
+    "case_number": 32,
+    "case_name": "Eye Tracking",
+    "script": "benchmark/construction/tasks/event-based-eye-tracking-ais2024/researcher-64d637fc5be570e2163e/prepare.py",
+    "missing_locked_materials": [
+      {
+        "path": "benchmark/construction/tasks/event-based-eye-tracking-ais2024/researcher-64d637fc5be570e2163e/local-data-inventory.json",
+        "expected_sha256": "da57e359c97d48ad1bfe2bad4a558bc82473831b65a4e5e371fd87c4721612d1",
+        "omission_reason": "source-data inventory includes derived per-item observations",
+        "kind": "auxiliary_historical_material"
+      }
+    ]
+  },
+  {
+    "case_number": 33,
+    "case_name": "FLAME",
+    "script": "benchmark/construction/tasks/2024-flame-ai-challenge/decision-e75eff49c67e40ed65d3/prepare.py",
+    "missing_locked_materials": []
+  },
+  {
+    "case_number": 34,
+    "case_name": "Metafood",
+    "script": "benchmark/construction/tasks/cvpr-metafood-3d-food-reconstruction-challenge/decision-4096bca8c7bd8895dde9/prepare.py",
+    "missing_locked_materials": [
+      {
+        "path": "benchmark/construction/tasks/cvpr-metafood-3d-food-reconstruction-challenge/decision-4096bca8c7bd8895dde9/sources/archive-files/MTF_Challenge-20240418T205428Z-001/MTF_Challenge/source-files/eval/sample_solution.csv",
+        "expected_sha256": "cfb13b0d7c9784533f4ebe2035b2825fc67a4b1f1f387fabc1c88a6a4896b4a3",
+        "omission_reason": "externally sourced or generated data/output payload",
+        "kind": "derived_or_source_data"
+      },
+      {
+        "path": "benchmark/construction/tasks/cvpr-metafood-3d-food-reconstruction-challenge/decision-4096bca8c7bd8895dde9/sources/archive-files/MTF_Challenge/MTF_Challenge/source-files/eval/sample_solution.csv",
+        "expected_sha256": "cfb13b0d7c9784533f4ebe2035b2825fc67a4b1f1f387fabc1c88a6a4896b4a3",
+        "omission_reason": "externally sourced or generated data/output payload",
+        "kind": "derived_or_source_data"
+      },
+      {
+        "path": "benchmark/construction/tasks/cvpr-metafood-3d-food-reconstruction-challenge/decision-4096bca8c7bd8895dde9/sources/archive-files/ground_truth_scaled/test.mlp",
+        "expected_sha256": "f638158b70dd2d0329f4f428ebff9a9c7b84f7ac4ca24b8916a19a0072069e1a",
+        "omission_reason": "not code, prompt, documentation or construction metadata",
+        "kind": "derived_or_source_data"
+      },
+      {
+        "path": "benchmark/construction/tasks/cvpr-metafood-3d-food-reconstruction-challenge/decision-4096bca8c7bd8895dde9/sources/archive-files/phase_2_data_and_scripts/example_transform/transform_commented.json",
+        "expected_sha256": "06529c8cb1ffcb23c6db04c9c7a48895d9ad97d6d18da2af417b3358489f2f38",
+        "omission_reason": "unassessable JSON",
+        "kind": "auxiliary_historical_material"
+      },
+      {
+        "path": "benchmark/construction/tasks/cvpr-metafood-3d-food-reconstruction-challenge/decision-4096bca8c7bd8895dde9/sources/local-inventory.json",
+        "expected_sha256": "6ed53ed108268806be886db239ca5f1e020eee10c131e98586211a7b5685c956",
+        "omission_reason": "source-data inventory includes derived per-item observations",
+        "kind": "auxiliary_historical_material"
+      }
+    ]
+  },
+  {
+    "case_number": 35,
+    "case_name": "California housing",
+    "script": "benchmark/construction/tasks/housingdataset/researcher-rmse-vs-mae/prepare.py",
+    "missing_locked_materials": []
+  },
+  {
+    "case_number": 36,
+    "case_name": "ETTh1 temperature",
+    "script": "benchmark/construction/tasks/2023-mlmathematical-foundation-of-sia/public-source-mae-vs-mse/prepare.py",
+    "missing_locked_materials": []
+  },
+  {
+    "case_number": 37,
+    "case_name": "Online shoppers",
+    "script": "benchmark/construction/tasks/22122shop/research-accuracy-purchase-f1/prepare.py",
+    "missing_locked_materials": []
+  },
+  {
+    "case_number": 38,
+    "case_name": "Quora duplicate questions",
+    "script": "benchmark/construction/tasks/hse-nn-data-analysis-course-nlp-competition/researcher-accuracy-vs-logloss/prepare.py",
+    "missing_locked_materials": []
+  },
+  {
+    "case_number": 39,
+    "case_name": "Ames housing",
+    "script": "benchmark/construction/tasks/machine-learning-for-business-with-r-and-rstudio/public-source-rmse-vs-rmsle/prepare.py",
+    "missing_locked_materials": []
+  },
+  {
+    "case_number": 40,
+    "case_name": "Employment",
+    "script": "benchmark/construction/tasks/teco-psda-exercisesheet1-employment/research-macro-f1-accuracy/prepare.py",
+    "missing_locked_materials": []
+  },
+  {
+    "case_number": 41,
+    "case_name": "Coronary mortality",
+    "script": "benchmark/construction/tasks/caso-2-muerte-coronaria-2023v1/researcher-auc-vs-accuracy/prepare.py",
+    "missing_locked_materials": []
+  },
+  {
+    "case_number": 42,
+    "case_name": "Used-car prices",
+    "script": "benchmark/construction/tasks/bootcamp-challenge-1-used-cars-price-prediction/public-source-rmse-vs-mae/prepare.py",
+    "missing_locked_materials": []
+  },
+  {
+    "case_number": 43,
+    "case_name": "Reservation cancellation",
+    "script": "benchmark/construction/tasks/binary-classification-reservation-cancellation/research-accuracy-rocauc/prepare.py",
+    "missing_locked_materials": []
+  },
+  {
+    "case_number": 44,
+    "case_name": "FAPAR",
+    "script": "benchmark/construction/tasks/oemc-hackathon-global-fapar-modeling/decision-326b3cd67fa11dc7c166/prepare.py",
+    "missing_locked_materials": []
+  },
+  {
+    "case_number": 45,
+    "case_name": "Predict Arbitrage",
+    "script": "benchmark/construction/tasks/predict-arbitrage/decision-f13051b9ab9a1c2ab7f9/prepare.py",
+    "missing_locked_materials": []
+  },
+  {
+    "case_number": 46,
+    "case_name": "City Heat/Noise",
+    "script": "benchmark/construction/tasks/IPM3211-City-Heat-Noise/decision-40dca05913a773706913/prepare.py",
+    "missing_locked_materials": []
+  },
+  {
+    "case_number": 47,
+    "case_name": "Fiverr — Macro F1 vs Accuracy",
+    "script": "benchmark/construction/tasks/predict-potential-spammers-on-fiverr/decision-ed035dd06c51a1915c8e/prepare.py",
+    "missing_locked_materials": []
+  },
+  {
+    "case_number": 48,
+    "case_name": "Fiverr — Macro F1 vs Binary F1",
+    "script": "benchmark/construction/tasks/predict-potential-spammers-on-fiverr/decision-ecb691f1bd1396d8b1cb/prepare.py",
+    "missing_locked_materials": []
+  },
+  {
+    "case_number": 49,
+    "case_name": "Wine Quality — Accuracy vs Positive F1",
+    "script": "benchmark/construction/tasks/wine-quality-good-vs-bad-team/decision-eeecc0ae82dee181b58c/prepare.py",
+    "missing_locked_materials": []
+  },
+  {
+    "case_number": 50,
+    "case_name": "EXT-MARKET — Weighted vs Macro F1",
+    "script": "benchmark/construction/tasks/ext-market/decision-bf8faf28653e58f8b254/prepare.py",
+    "missing_locked_materials": []
+  }
+]

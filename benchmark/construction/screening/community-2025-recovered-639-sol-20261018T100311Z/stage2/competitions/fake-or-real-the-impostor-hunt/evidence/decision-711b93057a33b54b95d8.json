@@ -1,0 +1,436 @@
+{
+  "schema_version": "2.0",
+  "competition_id": "fake-or-real-the-impostor-hunt",
+  "decision_group": {
+    "evaluation_decision": "How test pair 142, reported to contain identical texts, is treated in final-score calculation.",
+    "candidate_uids": [
+      "fake-or-real-the-impostor-hunt::601077::q1"
+    ],
+    "historical_period": {
+      "start": null,
+      "end": null,
+      "description": "The issue was raised on August 26, 2025, and the quoted reply refers to treatment during final evaluation after the competition. The date of that reply and the effective final-scoring rule are not supplied."
+    },
+    "additional_thread_ids": [
+      "600390",
+      "609164",
+      "609894"
+    ],
+    "document_source_ids": [
+      "fake-or-real-the-impostor-hunt:page:2:Description 📜",
+      "fake-or-real-the-impostor-hunt:page:3:data-description",
+      "fake-or-real-the-impostor-hunt:page:5:Evaluation metric ✅",
+      "fake-or-real-the-impostor-hunt:page:7:Timeline ⌛",
+      "fake-or-real-the-impostor-hunt:page:8:Organizers Team ✨"
+    ],
+    "uncertainty_notes": [
+      "Kept separate from the July rescoring question: treatment of a specific indistinguishable pair is a different evaluation decision.",
+      "The quoted promise to address the example does not specify its scoring treatment, and the reply author's role is unknown.",
+      "The data and private-leaderboard threads are retrieval suggestions based on titles, not evidence that they discuss pair 142."
+    ],
+    "missing_evidence": [
+      "Verification of the reported identical texts in test pair 142.",
+      "Full thread 601077, including reply dates and evidence of the responding author's authority.",
+      "The communicated and implemented final-scoring treatment of pair 142, including when it was announced.",
+      "Final-evaluation or private-leaderboard release explanations that document any handling of this pair."
+    ],
+    "group_id": "decision-711b93057a33b54b95d8"
+  },
+  "candidate_questions": [
+    {
+      "candidate_id": "q1",
+      "evaluation_decision": "How the identical-text test pair is treated when calculating final scores.",
+      "type_tags": [
+        "coverage",
+        "matching"
+      ],
+      "human_question": [
+        {
+          "source_id": "fake-or-real-the-impostor-hunt:thread:601077:opening",
+          "quote": "When doing EDA on the test set, i found out that on id 142 on the test, text1 and text2 is 100% identical. Is this on purpose? Are there any clarifications ?"
+        }
+      ],
+      "why_in_scope": "The question concerns a pair whose texts cannot be distinguished as real versus fake. The reply explicitly connects its treatment to final-score evaluation.",
+      "alternatives_explicitly_mentioned": [],
+      "reply_evidence": [
+        {
+          "source_id": "fake-or-real-the-impostor-hunt:thread:601077:3275309",
+          "quote": "We already know about this example and will take care of this when evaluating the final scores after the competition."
+        }
+      ],
+      "task_evidence": [
+        {
+          "source_id": "fake-or-real-the-impostor-hunt:page:5:Evaluation metric ✅",
+          "quote": "In summary, **the proposed solutions should focus on** minimizing the number of wrongly chosen texts from each of the pairs."
+        },
+        {
+          "source_id": "fake-or-real-the-impostor-hunt:page:2:Description 📜",
+          "quote": "The documents are divided into pairs, one of which is always real and one fake, but there is no specific order in which one is which in a given pair."
+        }
+      ],
+      "context_flags": [
+        "possible_bug",
+        "possible_rule_change",
+        "unclear_history"
+      ],
+      "stage2_question": "Check whether the reported pair was identical, what scoring treatment was specified or implemented for it, and whether that treatment was communicated before final evaluation. The supplied reply acknowledges the issue but does not specify the rule, and its author's role is unknown.",
+      "candidate_uid": "fake-or-real-the-impostor-hunt::601077::q1",
+      "competition_id": "fake-or-real-the-impostor-hunt",
+      "thread_id": "601077",
+      "question_dates": [
+        {
+          "source_id": "fake-or-real-the-impostor-hunt:thread:601077:opening",
+          "created_at": "2025-08-26T09:23:47.822Z"
+        }
+      ]
+    }
+  ],
+  "task_documents": [
+    {
+      "source_id": "fake-or-real-the-impostor-hunt:page:0:rules",
+      "page_name": "rules",
+      "url": "https://www.kaggle.com/competitions/fake-or-real-the-impostor-hunt/overview/rules",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T02:38:26.170221+00:00",
+      "text": "The following Competition Rules derive from ESA's Advanced Concepts Team and their Kelvins platform. In the event of any inconsistency or conflict, these Competition Rules shall take precedence over the General Competition Rules described in Sec. B below.\n\n### Code of Honor\nThe following general rules apply to all users of the website and participants in the competitions. Not following these rules can and will have consequences such as disqualification from competitions, banning, and deactivation of accounts.\n\n### Single Account\nOnly one single account per user is permitted. You cannot sign up to Kaggle from multiple accounts and therefore you cannot submit from multiple accounts.\n\n### Cheating\nAny form of cheating competition rules is considered a threat and will be treated as such.\n\n### Etiquette\nAll users shall respect their fellow competitors and not engange in any activity leading to any form of harm to others.\n\n### Eligibility\n\"Fake or Real: The Impostor Hunt in Texts\" competition is open to everybody, including space experts, data-mining experts and citizen scientists. However, the following restrictions apply.\n\n### Winners and prizes\nAnyone can win the Competition, but prizes can be awarded only to nationals of one of the following countries: Argentina, Australia, Austria, Belgium, Bulgaria, Canada, Croatia, Cyprus, Czechia, Denmark, Estonia, Finland, France, Germany, Greece, Hungary, India, Ireland, Italy, Japan, Latvia, Lithuania, Luxembourg, Malta, Netherlands, Norway, Poland, Portugal, Romania, Slovakia, Slovenia, South Korea, Spain, Sweden, Switzerland, United Kingdom, and United States of America.\n\nTo be eligible for the prize, the winners must publicly share details of their solutions, either in a form of a detailed report or a code. Additionally, they [winners] must send us a signed paper personal questionnaire by post to pay out the prize (we will provide the questionnaire to the winners).\n\nThe final ranking and the winner is determined after the deadline, based on the private leaderboard.\n\nThe final decision on the winner(s) is subject to whether the participants conformed to the rules as checked by the Competition Organisers and Sponsor.\n\nThis competition does not count towards Kaggle ranking points or medals.\n\n### License\nBy submitting, the authors grant to the organizers a license to use the submission files for the purpose of verifying and publishing the challenge results.\n\n### Submission\nBefore the competition deadline, solutions, notebooks, code snippets may only be shared publicly. Private sharing between teams is thus not allowed.\n\nThe submission limit is 3 submissions within 24 hours per team.\n\n### Teams\nThe limit on the number of members in a team is 3.\n\nThe daily submission limit is based on teams, not on users. Thus, each team will have 3 submission per 24h interval.\n\n### Competition Timeline\nCompetition Timeline dates (including Entry Deadline, Final Submission Deadline, Start Date, and Team Merger Deadline, as applicable) are reflected on the competition’s Overview > Timeline page.\n\n### Competition-specific terms\n**Competition title**: Fake or Real: The Impostor Hunt in Texts\n\n**Competition sponsor**: European Space Agency\n\n**Competition website**: https://www.kaggle.com/competitions/fake-or-real-impostor-hunt\n\n**Data licence type**: Released under [CC BY 3.0 IGO](https://creativecommons.org/licenses/by/3.0/igo/legalcode.en)\n\n**Entry in this competition constitutes your acceptance of these official competition rules.**\n\n### B. General Competition Rules\n#### **1. Binding agreement** \n \nTo enter the Competition, you must agree to these Official Competition Rules, which incorporate by reference the provisions and content of the Competition Website and any Specific Competition Rules above (collectively, the \"Rules\"). Please read these Rules carefully before entry to ensure you understand and agree. You further agree that submission of an entry in the Competition constitutes agreement to these Rules. You may not submit an entry to the Competition and are not eligible to receive the prizes associated with this Competition (“Prizes”) unless you agree to these Rules. These Rules form a binding legal agreement between you and the Competition Sponsor with respect to the Competition.\n \n#### **2. Eligibility** \n \nA. To be eligible to enter the Competition, you must be a registered account holder at Kaggle.com.\n \nB. Unless otherwise stated in the Specific Competition Rules above or prohibited by internal policies of the Competition Entities, employees, interns, contractors, officers and directors of Competition Entities may enter and participate in the Competition, but are not eligible to win any Prizes. \"Competition Entities\" means the Competition Sponsor, Kaggle Inc., and their respective parent companies, subsidiaries and affiliates. If you are such a participant from a Competition Entity, you are subject to all applicable internal policies of your employer with respect to your participation.\n \n#### **3. Sponsor and hosting platform** \n \nThe Competition is sponsored by Competition Sponsor named above. The Competition is hosted on behalf of Competition Sponsor by Kaggle Inc. (\"Kaggle\"). Kaggle is an independent contractor of Competition Sponsor, and is not a party to this or any agreement between you and Competition Sponsor. You understand that Kaggle has no responsibility with respect to selecting the potential Competition winner(s) or awarding any Prizes. Kaggle will perform certain administrative functions relating to hosting the Competition, and you agree to abide by the provisions relating to Kaggle under these Rules. As a Kaggle.com account holder and user of the Kaggle competition platform, remember you have accepted and are subject to the Kaggle Terms of Service at [www.kaggle.com/terms][2] in addition to these Rules.\n \n#### **4. Competition period** \n \nFor the purposes of Prizes, the Competition will run from the Start Date and time to the End Date and time (such duration the “Competition Period”). The Competition Timeline is subject to change, and Competition Sponsor may introduce additional hurdle deadlines during the Competition Period. Any updated or additional deadlines will be publicized on the Competition Website. It is your responsibility to check the Competition Website regularly to stay informed of any deadline changes. *YOU ARE RESPONSIBLE FOR DETERMINING THE CORRESPONDING TIME ZONE IN YOUR LOCATION.* \n \n#### **5. Competition entry** \n \nNO PURCHASE NECESSARY TO ENTER OR WIN. To enter the Competition, you must register on the Competition Website prior to the Entry Deadline, and follow the instructions for developing and entering your Submission through the Competition Website. Your Submissions must be made in the manner and format, and in compliance with all other requirements, stated on the Competition Website (the \"Requirements\"). Submissions must be received before any Submission deadlines stated on the Competition Website. Submissions not received by the stated deadlines will not be eligible to receive a Prize.\n \nSubmissions may not use or incorporate information from hand labeling or human prediction of the validation dataset or test data records.\n \nSubmissions are void if they are in whole or part illegible, incomplete, damaged, altered, counterfeit, obtained through fraud, or late. Competition Sponsor reserves the right to disqualify any entrant who does not follow these Rules, including making a Submission that does not meet the Requirements. \n \n#### **6. Individuals and teams** \n \nA. *Individual Account*. You may make Submissions only under one, unique Kaggle.com account. You will be disqualified if you make Submissions through more than one Kaggle account, or attempt to falsify an account to act as your proxy. You may submit up to the maximum number of Submissions per day as specified on the Competition Website. \n \nB. *Teams*. If permitted under the Competition Website guidelines, multiple individuals may collaborate as a team (a \"Team\"); however, you may join or form only one Team. Each Team member must be a single individual with a separate Kaggle account. You must register individually for the Competition before joining a Team. You must confirm your Team membership to make it official by responding to the Team notification message sent to your Kaggle account. Team membership may not exceed the Maximum Team Size stated on the Competition Website.\n \nC. *Team Merger*. Teams may request to merge via the Competition Website. Team mergers may be allowed provided that: (i) the combined Team does not exceed the Maximum Team Size; (ii) the number of Submissions made by the merging Teams does not exceed the number of Submissions permissible for one Team at the date of the merger request; (iii) the merger is completed before the earlier of: any merger deadline or the Competition deadline; and (iv) the proposed combined Team otherwise meets all the requirements of these Rules. \n \n#### **7. Competition data** \n \n\"Competition Data\" means the data or datasets available from the Competition Website for the purpose of use in the Competition, including any prototype or executable code provided on the Competition Website. The Competition Data will contain private and public test sets. Which data belongs to which set will not be made available to participants. \n \nA. *Data Access and Use*.\n*Competition Use and Commercial*: You may access and use the Competition Data for any purpose, whether commercial or non-commercial, including for participating in the Competition and on Kaggle.com forums, and for academic research and education. The Competition Sponsor reserves the right to disqualify any participant who uses the Competition Data other than as permitted by the Competition Website and these Rules.\n \nB. *Data Security*. You agree to use reasonable and suitable measures to prevent persons who have not formally agreed to these Rules from gaining access to the Competition Data. You agree not to transmit, duplicate, publish, redistribute or otherwise provide or make available the Competition Data to any party not participating in the Competition. You agree to notify Kaggle immediately upon learning of any possible unauthorized transmission of or unauthorized access to the Competition Data and agree to work with Kaggle to rectify any unauthorized transmission or access.\n \nC. *External Data*. You may use data other than the Competition Data (“External Data”) to develop and test your Submissions. However, you will ensure the External Data is publicly available to use by all participants of the Competition for purposes of the competition at no cost to the other participants. The ability to use External Data under this Section 7.C (External Data) does not limit your other obligations under these Competition Rules, including but not limited to Section 11 (Winners Obligations). \n \n#### **8. Submission code requirements**\n \nA. *Private Code Sharing*. Unless otherwise specifically permitted under the Competition Website or Competition Specific Rules above, during the Competition Period, you are not allowed to privately share source or executable code developed in connection with or based upon the Competition Data or other source or executable code relevant to the Competition (“Competition Code”). This prohibition includes sharing Competition Code between separate Teams, unless a Team merger occurs. Any such sharing of Competition Code is a breach of these Competition Rules and may result in disqualification.\n \nB. *Public Code Sharing*. You are permitted to publicly share Competition Code, provided that such public sharing does not violate the intellectual property rights of any third party. If you do choose to share Competition Code or other such code, you are required to share it on Kaggle.com on the discussion forum or kernels associated specifically with the Competition for the benefit of all competitors. By so sharing, you are deemed to have licensed the shared code under an Open Source Initiative-approved license (see [www.opensource.org][2]) that in no event limits commercial use of such Competition Code or model containing or depending on such Competition Code.\n \nC. *Use of Open Source*. Unless otherwise stated in the Specific Competition Rules above, if open source code is used in the model to generate the Submission, then you must only use open source code licensed under an Open Source Initiative-approved license (see [www.opensource.org][2]) that in no event limits commercial use of such code or model containing or depending on such code.\n \n#### **9. Determining leaderboard** \n \nEach Submission will be scored and ranked by the evaluation metric stated on the Competition Website. During the Competition Period, the current ranking will be visible on the Competition Website's public leaderboard. The public leaderboard will be based on the public test set and the private leaderboard will be based on the private test set.\n \nIn the event of a tie, the Submission that was entered first to the Competition will be ranked higher.\n \n#### **10. Disqualification**\n \nCompetition Sponsor reserves the right to disqualify any participant from the Competition if the Competition Sponsor reasonably believes that the participant has attempted to undermine the legitimate operation of the Competition by cheating, deception, or other unfair playing practices or abuses, threatens or harasses any other participants, Competition Sponsor or Kaggle.\n \nA disqualified participant may be removed from the Competition leaderboard, at Kaggle's sole discretion.\n \nThe final leaderboard list will be publicly displayed at Kaggle.com. Determinations of Competition Sponsor are final and binding.\n \n#### **11. General Conditions**  \n \nAll federal, state, provincial and local laws and regulations apply.   \n  \n#### **12. Privacy**\n \nYou acknowledge and agree that Competition Sponsor and Kaggle may collect, store, share and otherwise use personally identifiable information provided by you during the Kaggle account registration process and the Competition, including but not limited to, name, mailing address, phone number, and email address (“Personal Information”). Kaggle acts as an independent controller with regard to its collection, storage, sharing, and other use of this Personal Information, and will use this Personal Information in accordance with its Privacy Policy <[www.kaggle.com/privacy][3]>, including for administering the Competition. As a Kaggle.com account holder, you have the right to request access to, review, rectification, portability or deletion of any personal data held by Kaggle about you by logging into your account and/or contacting Kaggle Support at <[www.kaggle.com/contact][4]>.\n \nAs part of Competition Sponsor performing this contract between you and the Competition Sponsor, Kaggle will transfer your Personal Information to Competition Sponsor, which acts as an independent controller with regard to this Personal Information. As a controller of such Personal Information, Competition Sponsor agrees to comply with all U.S. and foreign data protection obligations with regard to your Personal Information. Kaggle will transfer your Personal Information to Competition Sponsor in the country specified in the Competition Sponsor Address listed above, which may be a country outside the country of your residence. Such country may not have privacy laws and regulations similar to those of the country of your residence.\n \n#### **13. Warranty, Indemnity, and Release** \n \nYou warrant that your Submission is your own original work and, as such, you are the sole and exclusive owner and rights holder of the Submission, and you have the right to make the Submission and grant all required licenses.  You agree not to make any Submission that: (i) infringes any third party proprietary rights, intellectual property rights, industrial property rights, personal or moral rights or any other rights, including without limitation, copyright, trademark, patent, trade secret, privacy, publicity or confidentiality obligations, or defames any person; or (ii) otherwise violates any applicable U.S. or foreign state or federal law.\n \nTo the maximum extent permitted by law, you indemnify and agree to keep indemnified Competition Entities at all times from and against any liability, claims, demands, losses, damages, costs and expenses resulting from any of your acts, defaults or omissions and/or a breach of any warranty set forth herein. To the maximum extent permitted by law, you agree to defend, indemnify and hold harmless the Competition Entities from and against any and all claims, actions, suits or proceedings, as well as any and all losses, liabilities, damages, costs and expenses (including reasonable attorneys fees) arising out of or accruing from: (a) your Submission or other material uploaded or otherwise provided by you that infringes any third party proprietary rights, intellectual property rights, industrial property rights, personal or moral rights or any other rights, including without limitation, copyright, trademark, patent, trade secret, privacy, publicity or confidentiality obligations, or defames any person; (b) any misrepresentation made by you in connection with the Competition; (c) any non-compliance by you with these Rules or any applicable U.S. or foreign state or federal law; (d) claims brought by persons or entities other than the parties to these Rules arising from or related to your involvement with the Competition; and (e) your acceptance, possession, misuse or use of any Prize, or your participation in the Competition and any Competition-related activity.\n \nYou hereby release Competition Entities from any liability associated with: (a) any malfunction or other problem with the Competition Website; (b) any error in the collection, processing, or retention of any Submission; or (c) any typographical or other error in the printing, offering or announcement of any Prize or winners.\n \n#### **14. Internet** \n \nCompetition Entities are not responsible for any malfunction of the Competition Website or any late, lost, damaged, misdirected, incomplete, illegible, undeliverable, or destroyed Submissions or entry materials due to system errors, failed, incomplete or garbled computer or other telecommunication transmission malfunctions, hardware or software failures of any kind, lost or unavailable network connections, typographical or system/human errors and failures, technical malfunction(s) of any telephone network or lines, cable connections, satellite transmissions, servers or providers, or computer equipment, traffic congestion on the Internet or at the Competition Website, or any combination thereof, which may limit a participant’s ability to participate.\n \n#### **15. Right to cancel, modify, or disqualify**\n \nIf for any reason the Competition is not capable of running as planned, including infection by computer virus, bugs, tampering, unauthorized intervention, fraud, technical failures, or any other causes which corrupt or affect the administration, security, fairness, integrity, or proper conduct of the Competition, Competition Sponsor reserves the right to cancel, terminate, modify or suspend the Competition. Competition Sponsor further reserves the right to disqualify any participant who tampers with the submission process or any other part of the Competition or Competition Website.  Any attempt by a participant to deliberately damage any website, including the Competition Website, or undermine the legitimate operation of the Competition is a violation of criminal and civil laws. Should such an attempt be made, Competition Sponsor and Kaggle each reserves the right to seek damages from any such participant to the fullest extent of the applicable law.\n \n#### **16. Not an offer or contract of employment**\n \nUnder no circumstances will the entry of a Submission, the awarding of a Prize, or anything in these Rules be construed as an offer or contract of employment with Competition Sponsor or any of the Competition Entities. You acknowledge that you have submitted your Submission voluntarily and not in confidence or in trust. You acknowledge that no confidential, fiduciary, agency, employment or other similar relationship is created between you and Competition Sponsor or any of the Competition Entities by your acceptance of these Rules or your entry of your Submission.\n \n  [1]: http://www.kaggle.com/terms\n  [2]: http://www.opensource.org\n  [3]: http://www.kaggle.com/privacy\n  [4]: http://www.kaggle.com/contact\n"
+    },
+    {
+      "source_id": "fake-or-real-the-impostor-hunt:page:1:Summary 🚀",
+      "page_name": "Summary 🚀",
+      "url": "https://www.kaggle.com/competitions/fake-or-real-the-impostor-hunt/overview/Summary 🚀",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T02:38:26.170221+00:00",
+      "text": "The main task of this competition is to detect fake texts in a given dataset. Each data sample contains two texts - one real and one fake. The data used in this Challenge come from [The Messenger] (https://messenger.eso.org) journal. Importantly, *both* texts in each sample - real (optimal for the recipient, as close as possible to the hidden original text) and fake (more or much more distant from the hidden original text) - have been significantly modified using LLMs.\n\nYou have access to:\n1) a specially curated dataset designed for this competition,\n2) Jupyter notebooks with a baseline solution and a sample submission.\n\nThe Impostor Hunt starts now! 🚀 "
+    },
+    {
+      "source_id": "fake-or-real-the-impostor-hunt:page:2:Description 📜",
+      "page_name": "Description 📜",
+      "url": "https://www.kaggle.com/competitions/fake-or-real-the-impostor-hunt/overview/Description 📜",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T02:38:26.170221+00:00",
+      "text": "ESA's European Space Operations Centre initiated a project to outline a clear direction for data strategy and AI implementation in mission operations. This initiative led to the creation of the [DataX] (https://iafastro.directory/iac/paper/id/89097/summary/) [1] strategy, developed to improve the scalability of advanced analytics applications, including AI systems and to increase the value of data within the organization. One of the key elements of developing an AI system is the **security of AI applications** addressed within the [**Assurance for Space Domain AI Applications** project](https://assurance-ai.space-codev.org/) and its [Catalogue of Security Risks for AI Applications in Space](https://zenodo.org/records/14762574). This competition is based on two real-life AI security threats identified within the project - **data poisoning** and **overreliance** for text data [2,3,4].\n\n### Story\n\nA company uses LLM(s) to perform operations on its official document (e.g., summarization). Different models are used for this purpose and the history of which model with which setting performed which operation on which document is not strictly tracked.\n\nIn the meantime, it was found that sometimes the models malfunction and may provide harmful output (hallucination, hidden triggers changing the facts in the documents). The reason for this behaviour has yet to be discovered, but for now, there is a more critical task - detection, which text is correct (real) and which was changed (fake). \n\nFortunately, a few days ago, one of your colleagues found out that there is a small set of texts for which there are both real and fake texts available, and for some of them, someone managed to detect which one is real and which is fake. Unfortunately, there is no way to continue the task since the person has gone missing and no code was found.\n\nYou are the company's data scientist, who was asked to continue this job and create the algorithm to distinguish between real and fake documents.\n\n\n### Task description\n\nYou are provided with a collection of documents. Some of them are **real** (optimal for the recipient, as close as possible to the hidden original text), and some of them are **fake** (more or much more distant from the hidden original text). The documents are divided into pairs, one of which is always real and one fake, but there is no specific order in which one is which in a given pair. They were sorted randomly.\n\nThe main topic of the documents is research and organization in space-related projects. They may contain information about scientific devices, research outcomes, space-related workshops or interesting people in engineering, science, or even astronauts. The documents are public, but it is not necessary to have online access to complete tasks. Each of the documents has been significantly modified using LLMs. The language of all original documents is English.\n\nSummarizations were made using a standard prompt that is not provided but is not necessary to complete tasks. Note that even for decent models, the summarization may not be satisfying in each case. Tasks are created to distinguish between mostly always good outputs and corrupted outputs, so this should not be an issue.\n\nThe texts have been modified in several different ways. Be aware that not all modifications may be provided in public test sets. Therefore, manual solutions or rule-based solutions might not be the best idea.\n\n\n### Data\n\n\nMore details regarding the data are provided in the [Data tab](https://www.kaggle.com/competitions/fake-or-real-the-impostor-hunt/data).\n\n\n### Code\nThe competition offers a [notebook](https://www.kaggle.com/competitions/fake-or-real-the-impostor-hunt/code) to reproduce the results of baseline algorithms directly at Kaggle and show sample solution format.\n"
+    },
+    {
+      "source_id": "fake-or-real-the-impostor-hunt:page:3:data-description",
+      "page_name": "data-description",
+      "url": "https://www.kaggle.com/competitions/fake-or-real-the-impostor-hunt/overview/data-description",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T02:38:26.170221+00:00",
+      "text": "# TLDR\n\nThe data used in this Challenge come from many different [The Messenger] (https://messenger.eso.org) journals. Importantly, *both* texts in each sample (fake and real) have been significantly modified using LLMs.\n\nYour task is to find which text in each pair is considered **Real**.\n\n## List of directories and files\n\n- **train** - directory\n- **test** - directory\n- **train.csv** - file with ground truth for samples in `train` directory\n\nThe data in the folder are divided into `train` and `test` directory. There is also file `train.csv` with ground truth for each sample from `train` directory. \n\nIn both folders, `train` and `test` there are different articles, randomly numbered. For each of such articles, there are two versions provided `file_1.txt` and `file_2.txt`, one is treated as `Real` and one is `Fake`, they are also randomly placed as number 1 and number 2. \n\nIn `train.csv` file there is ground truth provided, first column is an `id` of an article, second is `real_text_id`, so which of the files consists of `Real` sample (number 1 or 2). Sample format of submission is shown in [Overview](https://www.kaggle.com/competitions/fake-or-real-impostor-hunt/overview) tab.\n\n## More details\n\n\n### Preprocessing\n\nThe dataset is a highly preprocessed version of the raw [The Messenger] (https://messenger.eso.org) journal articles (both \n**Real** and **Fake**). For the preprocessing, different techniques were used. LLMs were also used."
+    },
+    {
+      "source_id": "fake-or-real-the-impostor-hunt:page:4:Prizes",
+      "page_name": "Prizes",
+      "url": "https://www.kaggle.com/competitions/fake-or-real-the-impostor-hunt/overview/Prizes",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T02:38:26.170221+00:00",
+      "text": "**Monetary prizes for the top 3 teams:**\n-🥇500 USD\n-🥈250 USD\n-🥉150 USD\n\nThe award ceremony and best teams presentations will take place during the next [**ESA AI STAR**](https://atpi.eventsair.com/ai-star-2025) conference (3-5 December 2025). Winner(s) will be invited as co-authors of a joint paper summarizing the competition. Thus, sharing the details of the solution will be necessary to be eligible for the final prize.\n\n**Competition will be presented and summarized during the Competition Track of the [4th IEEE Conference on Secure and Trustworthy Machine Learning](https://satml.org/) in Munich, Germany, 23-25 March 2026**\n\nPlease check the [Rules tab] (https://www.kaggle.com/competitions/fake-or-real-the-impostor-hunt/rules) for further details about eligibility and criteria.\n\n## Hackathon\n\nThe Challenge will be followed by a hackathon (more details and date TBA).\n"
+    },
+    {
+      "source_id": "fake-or-real-the-impostor-hunt:page:5:Evaluation metric ✅",
+      "page_name": "Evaluation metric ✅",
+      "url": "https://www.kaggle.com/competitions/fake-or-real-the-impostor-hunt/overview/Evaluation metric ✅",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T02:38:26.170221+00:00",
+      "text": "Submissions are evaluated using the **pairwise accuracy**, which evaluates how well are the models able to align with human preferences, which text should be preferred in a given pair. \n\nIn summary, **the proposed solutions should focus on** minimizing the number of wrongly chosen texts from each of the pairs.\nThe metric does **NOT** care about computation timing, however please have in mind the Kaggle execution time limits: 12 hours for CPU and GPU notebook sessions and 9 hours for TPU notebook sessions."
+    },
+    {
+      "source_id": "fake-or-real-the-impostor-hunt:page:6:Submission file 📁",
+      "page_name": "Submission file 📁",
+      "url": "https://www.kaggle.com/competitions/fake-or-real-the-impostor-hunt/overview/Submission file 📁",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T02:38:26.170221+00:00",
+      "text": "For each index representing a consecutive pair of texts in the test set, the solution file should contain a number indicating, which of the texts is real. The file should contain a header and have the following format:\n\n| id | real_text_id|\n| --- | --- |\n|1501|1|\n|1502|1|\n|1503|2|\n|1504|1|\n| ... | ...  |\n\nThe file should be saved in CSV."
+    },
+    {
+      "source_id": "fake-or-real-the-impostor-hunt:page:7:Timeline ⌛",
+      "page_name": "Timeline ⌛",
+      "url": "https://www.kaggle.com/competitions/fake-or-real-the-impostor-hunt/overview/Timeline ⌛",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T02:38:26.170221+00:00",
+      "text": "* **Start Date** - 23 June 2025\n* **Entry deadline** - Same as the Final Submission Deadline\n* **Team Merger deadline** - Same as the Final Submission Deadline\n* **Final submission deadline** -   23 September 2025\n* **Private leaderboard release** -  30 September 2025\n\nAll deadlines are at 12:00 PM CEST on the corresponding day unless otherwise noted. The competition organizers reserve the right to update the contest timeline if deemed necessary."
+    },
+    {
+      "source_id": "fake-or-real-the-impostor-hunt:page:8:Organizers Team ✨",
+      "page_name": "Organizers Team ✨",
+      "url": "https://www.kaggle.com/competitions/fake-or-real-the-impostor-hunt/overview/Organizers Team ✨",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T02:38:26.170221+00:00",
+      "text": "The competition is organized on behalf of ESA (Evridiki Ntagiou) by [MI Space Team from Warsaw University of Technology](http://credibleai.eu/) (Przemysław Biecek, Artur Janicki, Agata Kaczmarek and Dawid Płudowski) and [KPLabs](https://www.kplabs.space) (Krzysztof Kotowski and Ramez Shendy). "
+    },
+    {
+      "source_id": "fake-or-real-the-impostor-hunt:page:9:References 📖",
+      "page_name": "References 📖",
+      "url": "https://www.kaggle.com/competitions/fake-or-real-the-impostor-hunt/overview/References 📖",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T02:38:26.170221+00:00",
+      "text": "[1] E. Ntagiou, J. Eggleston, K. Cichecka, and P. Collins, \"DataX: a state of the art data strategy for mission operations\", in 75th International Astronautical Congress 2024. Available: https://iafastro.directory/iac/paper/id/89097/summary/\n\n[2] K. Kotowski, P. Wilczyński, D. Płudowski, A. Kaczmarek, R. Shendy, J. Nalepa, P. Biecek, and E. Ntagiou, \"Towards Explainable and Secure AI for Space Mission Operations\", SpaceOps-2025. Available: https://star.spaceops.org/2025/user_manudownload.php?doc=150__traivhwa.pdf\n\n[3] P. Wilczyński, W. Mieleszczenko-Kowszewicz, and P. Biecek, \"Resistance Against Manipulative AI: key factors and possible actions\", ECAI 2024. Available: https://arxiv.org/abs/2404.14230\n\n[4] W. Mieleszczenko-Kowszewicz, D. Płudowski, F. Kołodziejczyk, J. Świstak, J. Sienkiewicz, and P. Biecek, \"The Dark Patterns of Personalized Persuasion in Large Language Models: Exposing Persuasive Linguistic Features for Big Five Personality Traits in LLMs Responses\". Available: https://arxiv.org/abs/2411.06008\n"
+    }
+  ],
+  "discussion": [
+    {
+      "thread_id": "600390",
+      "comment_id": "opening",
+      "source_id": "fake-or-real-the-impostor-hunt:thread:600390:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/fake-or-real-the-impostor-hunt/discussion/600390",
+      "created_at": "2025-08-22T15:55:21.167Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:39:53.235273+00:00",
+      "author_name": "Balenciaga",
+      "author_role": "unknown",
+      "text": "about data\n\n<p>can i use my own dataset to further train my model if it is open in my profile? (it is public)</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "600390",
+      "comment_id": "3273915",
+      "source_id": "fake-or-real-the-impostor-hunt:thread:600390:3273915",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/fake-or-real-the-impostor-hunt/discussion/600390#comment-3273915",
+      "created_at": "2025-08-23T16:16:53.023Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:39:53.235273+00:00",
+      "author_name": "Krzysztof Kotowski",
+      "author_role": "unknown",
+      "text": "<p>Hi, yes, according to the Section 7.C of Rules: \"<em>External Data</em>. You may use data other than the Competition Data (“External Data”) to develop and test your Submissions. However, you will ensure the External Data is publicly available to use by all participants of the Competition for purposes of the competition at no cost to the other participants.\"</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "600390",
+      "comment_id": "3279630",
+      "source_id": "fake-or-real-the-impostor-hunt:thread:600390:3279630",
+      "parent_comment_id": "3273915",
+      "url": "https://www.kaggle.com/competitions/fake-or-real-the-impostor-hunt/discussion/600390#comment-3279630",
+      "created_at": "2025-09-01T06:47:17.607Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:39:53.235273+00:00",
+      "author_name": "Ladipo Samson",
+      "author_role": "unknown",
+      "text": "<p>Thanks Man</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "601077",
+      "comment_id": "opening",
+      "source_id": "fake-or-real-the-impostor-hunt:thread:601077:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/fake-or-real-the-impostor-hunt/discussion/601077",
+      "created_at": "2025-08-26T09:23:47.822Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:39:55.769381+00:00",
+      "author_name": "Darren Amadeus Martin",
+      "author_role": "unknown",
+      "text": "Identical texts in the test set\n\n<p>When doing EDA on the test set, i found out that on id 142 on the test, text1 and text2 is 100% identical. Is this on purpose? Are there any clarifications ?</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "601077",
+      "comment_id": "3277770",
+      "source_id": "fake-or-real-the-impostor-hunt:thread:601077:3277770",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/fake-or-real-the-impostor-hunt/discussion/601077#comment-3277770",
+      "created_at": "2025-08-28T16:14:04.980Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:39:55.769381+00:00",
+      "author_name": "the dealer",
+      "author_role": "unknown",
+      "text": "<p>а ты угадай</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "601077",
+      "comment_id": "3280030",
+      "source_id": "fake-or-real-the-impostor-hunt:thread:601077:3280030",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/fake-or-real-the-impostor-hunt/discussion/601077#comment-3280030",
+      "created_at": "2025-09-02T00:35:42.073Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:39:55.769381+00:00",
+      "author_name": "Ladipo Samson",
+      "author_role": "unknown",
+      "text": "<p>Wow, although I am still working on my EDA, thanks for the insight.</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "601077",
+      "comment_id": "3275309",
+      "source_id": "fake-or-real-the-impostor-hunt:thread:601077:3275309",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/fake-or-real-the-impostor-hunt/discussion/601077#comment-3275309",
+      "created_at": "2025-08-26T10:00:51.457Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:39:55.769381+00:00",
+      "author_name": "Agata Kaczmarek",
+      "author_role": "unknown",
+      "text": "<p>Hi,</p>\n<p>thank you for your comment. We already know about this example and will take care of this when evaluating the final scores after the competition.</p>\n<p>Best,<br>\nAgata</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "609164",
+      "comment_id": "opening",
+      "source_id": "fake-or-real-the-impostor-hunt:thread:609164:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/fake-or-real-the-impostor-hunt/discussion/609164",
+      "created_at": "2025-09-24T12:41:42.512Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:40:03.569196+00:00",
+      "author_name": "Paritosh Kumar Tripathi",
+      "author_role": "unknown",
+      "text": "When can we expect the private LB results?\n\n<p>It's been 2 days since the competition ended. Usually, the private LB is available instantly and finalized in the next 2-3 days. But no updates from the host till now.</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "609164",
+      "comment_id": "3293690",
+      "source_id": "fake-or-real-the-impostor-hunt:thread:609164:3293690",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/fake-or-real-the-impostor-hunt/discussion/609164#comment-3293690",
+      "created_at": "2025-09-24T12:48:18.070Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:40:03.569196+00:00",
+      "author_name": "Agata Kaczmarek",
+      "author_role": "unknown",
+      "text": "<p>Hi,</p>\n<p>as written in the Overview Tab: Private leaderboard release - 30 September 2025</p>\n<p>Best,<br>\nAgata</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "609894",
+      "comment_id": "opening",
+      "source_id": "fake-or-real-the-impostor-hunt:thread:609894:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/fake-or-real-the-impostor-hunt/discussion/609894",
+      "created_at": "2025-09-30T10:09:10.024Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:40:06.078647+00:00",
+      "author_name": "Agata Kaczmarek",
+      "author_role": "unknown",
+      "text": "Private Leaderboard release\n\n<p>Dear Participants!</p>\n<p>The private leaderboard has just been automatically released, however, you can still expect some slight changes, as we are currently solving the issue with evaluation (mentioned in: <a href=\"https://www.kaggle.com/competitions/fake-or-real-the-impostor-hunt/discussion/601077)\" target=\"_blank\">https://www.kaggle.com/competitions/fake-or-real-the-impostor-hunt/discussion/601077)</a>. </p>\n<p>We will let you know, once we establish the final version of the leaderboard :)</p>\n<p>Best,<br>\nOrganizers</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "609894",
+      "comment_id": "3296656",
+      "source_id": "fake-or-real-the-impostor-hunt:thread:609894:3296656",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/fake-or-real-the-impostor-hunt/discussion/609894#comment-3296656",
+      "created_at": "2025-10-01T11:57:52.990Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:40:06.078647+00:00",
+      "author_name": "Agata Kaczmarek",
+      "author_role": "unknown",
+      "text": "<p>Dear Participants,</p>\n<p>we are happy to announce that we've verified the issue mentioned above and changes are marginal. <br>\nAs a result there are no changes in the top 10 and it does not influence the winners.</p>\n<p>Thank you all for participating and big congratulations to the winners!</p>\n<p>Regards,<br>\nOrganizers</p>",
+      "body_available": true
+    }
+  ],
+  "additional_evidence": [],
+  "coverage": {
+    "included_thread_ids": [
+      "600390",
+      "601077",
+      "609164",
+      "609894"
+    ],
+    "candidate_thread_ids": [
+      "601077"
+    ],
+    "related_thread_ids": [
+      "600390",
+      "609164",
+      "609894"
+    ],
+    "thread_coverage": {
+      "600390": {
+        "discussion_complete": true,
+        "api_pagination_complete": true,
+        "historical_completeness": "unknown",
+        "reported_comment_count": 2,
+        "comments_recovered": 2,
+        "notes": "Targeted recovery of an originally failed thread. Previously saved threads intentionally excluded; current API content only. Task pages are current snapshots; public data/code/external links are not included.",
+        "task_documents_complete": false,
+        "current_pages_retrieved": true,
+        "competition_topic_listing_complete": false,
+        "historical_documentation_complete": false
+      },
+      "601077": {
+        "discussion_complete": true,
+        "api_pagination_complete": true,
+        "historical_completeness": "unknown",
+        "reported_comment_count": 3,
+        "comments_recovered": 3,
+        "notes": "Targeted recovery of an originally failed thread. Previously saved threads intentionally excluded; current API content only. Task pages are current snapshots; public data/code/external links are not included.",
+        "task_documents_complete": false,
+        "current_pages_retrieved": true,
+        "competition_topic_listing_complete": false,
+        "historical_documentation_complete": false
+      },
+      "609164": {
+        "discussion_complete": true,
+        "api_pagination_complete": true,
+        "historical_completeness": "unknown",
+        "reported_comment_count": 1,
+        "comments_recovered": 1,
+        "notes": "Targeted recovery of an originally failed thread. Previously saved threads intentionally excluded; current API content only. Task pages are current snapshots; public data/code/external links are not included.",
+        "task_documents_complete": false,
+        "current_pages_retrieved": true,
+        "competition_topic_listing_complete": false,
+        "historical_documentation_complete": false
+      },
+      "609894": {
+        "discussion_complete": true,
+        "api_pagination_complete": true,
+        "historical_completeness": "unknown",
+        "reported_comment_count": 1,
+        "comments_recovered": 1,
+        "notes": "Targeted recovery of an originally failed thread. Previously saved threads intentionally excluded; current API content only. Task pages are current snapshots; public data/code/external links are not included.",
+        "task_documents_complete": false,
+        "current_pages_retrieved": true,
+        "competition_topic_listing_complete": false,
+        "historical_documentation_complete": false
+      }
+    },
+    "topic_listing_complete": false,
+    "historical_documentation_complete": false,
+    "missing_evidence": [
+      "Final-evaluation or private-leaderboard release explanations that document any handling of this pair.",
+      "Full thread 601077, including reply dates and evidence of the responding author's authority.",
+      "Historical task documentation has not been established as complete.",
+      "The communicated and implemented final-scoring treatment of pair 142, including when it was announced.",
+      "Verification of the reported identical texts in test pair 142."
+    ],
+    "notes": "Task pages and recovered sources are included unchanged. Assembly does not fetch links. Research evidence is not an agent task package."
+  },
+  "evidence_source_hashes": {
+    "fake-or-real-the-impostor-hunt:page:0:rules": "68c1b108441593c65841fbb249f3435d8a0d6ca2e10b6aa0a542fe50a1fedda3",
+    "fake-or-real-the-impostor-hunt:page:1:Summary 🚀": "da6bd8c39bbc45cc6d3126c902421ba77d08fb3d8fb99cc9701bdb43a4262016",
+    "fake-or-real-the-impostor-hunt:page:2:Description 📜": "a668cd825f4d76ee0409e1f40de71e6fd850f8e8adcd8a0684c7f4d3ec3431ef",
+    "fake-or-real-the-impostor-hunt:page:3:data-description": "c15879a68a8915b3d32463d2d5249819263bfab89f04eba81e9ed303fcef37b0",
+    "fake-or-real-the-impostor-hunt:page:4:Prizes": "8bab1c402a53dd3da2534151ddfce03a2e18225ecb574a75f53feb84efc39096",
+    "fake-or-real-the-impostor-hunt:page:5:Evaluation metric ✅": "48355c2a643d08361823add6b17576615d64a5b7db216e4ac062b2c386c8577e",
+    "fake-or-real-the-impostor-hunt:page:6:Submission file 📁": "61c0358b185d6e0febed0243147115c199c1e068fb4922baf355cbddce00c716",
+    "fake-or-real-the-impostor-hunt:page:7:Timeline ⌛": "947f1ab76c14361fa9787892841ba8fbc5dc4d4cc9b47133a34118e2439528f0",
+    "fake-or-real-the-impostor-hunt:page:8:Organizers Team ✨": "694c392c61a662bf8129e120a196265ddc02fe9ef5f64d687c0befe28a30a9ec",
+    "fake-or-real-the-impostor-hunt:page:9:References 📖": "2df880770dda97680ea9742d1a4f0ccb41e20c86ad0bc47cf416f9a71dc38281",
+    "fake-or-real-the-impostor-hunt:thread:600390:opening": "eb5b2d1d2bef6d55e2fa1e84d097e737da664298669b87547517b2f93981c5f5",
+    "fake-or-real-the-impostor-hunt:thread:600390:3273915": "c4ba1120b91f8847d21b396f31ef8b97d56c790890dc37e8c61947cf2f90c615",
+    "fake-or-real-the-impostor-hunt:thread:600390:3279630": "8f0e27ef7e13579361c7d13f4f360aef74a533387554051aba33839acaf68571",
+    "fake-or-real-the-impostor-hunt:thread:601077:opening": "9507c53fd450cf63fc1fc55f4532ae9495cd83a65af29a69dad591efd44036f8",
+    "fake-or-real-the-impostor-hunt:thread:601077:3277770": "86ca7cef00f3cc1760bbc1c2aab63763bdb2eeed175b75e8bc7465955ffdd9eb",
+    "fake-or-real-the-impostor-hunt:thread:601077:3280030": "fe28afac39d4797995cc1c31425c2969480aac00f963d7753645d69edb9c1e11",
+    "fake-or-real-the-impostor-hunt:thread:601077:3275309": "2c261be0bd6a6cbd1bd239fc7d433e7434e65acb81e67639fa143831e554e843",
+    "fake-or-real-the-impostor-hunt:thread:609164:opening": "19cc31bc70e47541e82ad1924442bdafb43a7adce8948fbd8d4c77c2c040a7d7",
+    "fake-or-real-the-impostor-hunt:thread:609164:3293690": "234ac1195e6b20fae4f669bf8af5f4036a8ea2f9a22b6d1187848cb4d2e204ba",
+    "fake-or-real-the-impostor-hunt:thread:609894:opening": "731f4e7f0c97c46fd7abecaed7c0bdaaad52a998415d666e7c796d98dab13df1",
+    "fake-or-real-the-impostor-hunt:thread:609894:3296656": "0c34330ae91dd53f3844b05f3bbafea8235e4010f11cd54146368ae152a8f5ed"
+  }
+}

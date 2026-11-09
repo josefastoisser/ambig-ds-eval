@@ -1,0 +1,77 @@
+{
+  "retrieved_at": "2026-10-20T18:34:58.080708+00:00",
+  "operation": {
+    "method": "forums_topic_show",
+    "topic_id": 499226,
+    "page_size": 100,
+    "page_token": null
+  },
+  "sha256": "864c3a8ea9f6e8cc39705452033efdd507ccbceb358bb53b555d39a8dab0bab1",
+  "data": [
+    {
+      "id": 499226,
+      "title": "How to Join Synnax Lab? ",
+      "url": "/competitions/financial-performance-prediction/discussion/499226",
+      "postDate": "2024-05-01T04:51:56.859Z",
+      "lastCommentDate": null,
+      "authorName": "NILAY R.",
+      "authorUrl": "https://www.kaggle.com/ashutoshbhaskar",
+      "votes": 1,
+      "commentCount": 5,
+      "forumName": "Financial Performance Prediction",
+      "forumId": 4540760,
+      "content": "<p>My rank stands at 23. Since top 25 Kagglers ought to join Synnax Lab, what is the procedure for the same? Looking forward to working.</p>"
+    },
+    [
+      {
+        "id": 2786845,
+        "authorName": "Danil Zherebtsov",
+        "authorUrl": "",
+        "postDate": "2024-05-01T13:12:55.753Z",
+        "content": "<p>Hi Gentelman, please await an email with all the clarifications.</p>",
+        "votes": 0,
+        "replies": [
+          {
+            "id": 2786879,
+            "authorName": "NILAY R.",
+            "authorUrl": "",
+            "postDate": "2024-05-01T13:29:37.470Z",
+            "content": "<p>Hello Danil, <br>\nI have sent you the mail. My email Id : <a href=\"mailto:nilay.raj2011@gmail.com\">nilay.raj2011@gmail.com</a></p>",
+            "votes": 0,
+            "replies": []
+          }
+        ]
+      },
+      {
+        "id": 2786022,
+        "authorName": "",
+        "authorUrl": "",
+        "postDate": "2024-05-01T05:50:32.237Z",
+        "content": "<p><a href=\"https://www.kaggle.com/ashutoshbhaskar\" target=\"_blank\">@ashutoshbhaskar</a> Me too, I also hope to join</p>",
+        "votes": 0,
+        "replies": [
+          {
+            "id": 2786846,
+            "authorName": "Danil Zherebtsov",
+            "authorUrl": "",
+            "postDate": "2024-05-01T13:13:27.810Z",
+            "content": "<p>I cannot find your email in our database. Could you please message me at <a href=\"mailto:danil@synnax.ai\">danil@synnax.ai</a></p>",
+            "votes": 0,
+            "replies": [
+              {
+                "id": 2786858,
+                "authorName": "",
+                "authorUrl": "",
+                "postDate": "2024-05-01T13:21:36.900Z",
+                "content": "<p>Sorry to trouble you, brother, here is my email: <a href=\"mailto:hslingskr@163.com\">hslingskr@163.com</a></p>",
+                "votes": 0,
+                "replies": []
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    ""
+  ]
+}

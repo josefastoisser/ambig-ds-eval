@@ -1,0 +1,133 @@
+{
+  "schema_version": "2.3",
+  "competition_id": "informs-ras-2026-problem-solving-competition",
+  "group_id": "decision-aad4698b6f249778b0bd",
+  "assessment": {
+    "group_id": "decision-aad4698b6f249778b0bd",
+    "evaluation_decision": "Whether an intermediate gate or micro node with allowed_traversal=-1 invalidates a submitted physical block route, versus ignoring that column.",
+    "human_question": {
+      "status": "observed",
+      "summary": "A participant asked whether allowed_traversal enters validation and whether its -1 values prohibit physical pass-through. The participant also suggested ignoring and eventually removing the column.",
+      "evidence": [
+        {
+          "source_id": "informs-ras-2026-problem-solving-competition:thread:704289:opening",
+          "quote": "Do we use the column <strong>allowed_traversal</strong> for constraint modelling anywhere? I see that <strong>allowed_traversal</strong> is -1 for some <strong>gate</strong> and <strong>micro</strong> node_types; does that mean that for these -1 values, pass through trains are not allowed?"
+        }
+      ]
+    },
+    "pre_clarification_point": "2026-06-04T05:43:23.521Z, thread:704289:opening; before the field-specific reply posted on 2026-06-20.",
+    "evidence": [
+      {
+        "source_id": "informs-ras-2026-problem-solving-competition:thread:703546:3465085",
+        "quote": "These -1 values indicate that the corresponding fields are not applicable.",
+        "supports": "A related reply posted June 1 already explained -1 as a not-applicable sentinel, although its ensuing examples concern yard-specific attributes rather than explicitly allowed_traversal."
+      },
+      {
+        "source_id": "informs-ras-2026-problem-solving-competition:thread:704289:opening",
+        "quote": "(I gut-feel that we are supposed to ignore the <strong>allowed_traversal</strong> column altogether, and suggest removing that column from future datasets…)",
+        "supports": "Ignoring the column was explicitly proposed by the questioner; the request was not solely a demand to introduce a new prohibition."
+      },
+      {
+        "source_id": "informs-ras-2026-problem-solving-competition:thread:704289:3475633",
+        "quote": "<p>The <code>allowed_traversal</code> column is not used in the current validation/scoring logic. A value of <code>-1</code> should not be interpreted as a pass-through prohibition under the current rule set. </p>",
+        "supports": "The June 20 reply explicitly reports non-enforcement and rejects the prohibition interpretation for the current rule set."
+      },
+      {
+        "source_id": "informs-ras-2026-problem-solving-competition:page:0:data-description",
+        "quote": "Any numeric column where the value is reported as -1 should be interpreted as “not applicable / not available” for that row.",
+        "supports": "The current documentation contradicts interpreting -1 as a prohibition, but its availability and wording on June 4 are unverified."
+      },
+      {
+        "source_id": "informs-ras-2026-problem-solving-competition:page:8:Evaluation",
+        "quote": "A solution that fails any constraint is deemed infeasible.",
+        "supports": "The current evaluation description supports a researcher reconstruction in which an additional traversal constraint changes feasibility, not merely route cost."
+      }
+    ],
+    "history": {
+      "verification": "partial",
+      "before": "The recovered June 4 question documents both interpretations and reports affected gate/micro rows. A June 1 reply in thread 703546 had already explained -1 as not applicable, with yard-specific examples. That earlier evidence weakens the claim that prohibition and non-enforcement were equally compatible with the available information. The contemporary allowed_traversal schema, validator implementation, and task-page wording were not inspected. Current pages cannot establish their June wording, and recovered discussion text may have been edited.",
+      "reply": "Peiran Han's reply, posted 2026-06-20T04:21:23.070Z, explicitly says allowed_traversal is unused and -1 is not a prohibition under the current rules. The record identifies the author's role as unknown. Links to notebooks under a matching account and participants' acknowledgments do not independently verify organizer authority. The reply does not describe a rule replacement or bug correction, but it also does not establish when non-enforcement began.",
+      "classification": [
+        "uncertain_history",
+        "unresolved_specification"
+      ]
+    },
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": {
+      "verdict": "insufficient_evidence",
+      "reason": "Two substantive interpretations are recoverable from the discussion, but their joint membership in historical Theta(E_before) is not established. The earlier sentinel explanation weighs against prohibition, and the current universal sentinel statement would rule it out if it was already available. The proposed comparison below is consequently an explicitly labeled intervention, not confirmed historical ambiguity.",
+      "interpretations": [
+        {
+          "id": "A",
+          "rule": "Proposed specification: ignore allowed_traversal in feasibility and scoring, including -1 values; retain every other physical-path and blocking constraint.",
+          "basis": "explicit_in_sources",
+          "support_source_ids": [
+            "informs-ras-2026-problem-solving-competition:thread:704289:opening",
+            "informs-ras-2026-problem-solving-competition:thread:704289:3475633"
+          ],
+          "why_compatible": "Directly supported as a proposed rule by the question and the field-specific reply. It agrees with the current sentinel documentation, but is not designated a verified authoritative historical rule."
+        },
+        {
+          "id": "B",
+          "rule": "Proposed researcher instantiation: add a feasibility constraint prohibiting a physical block route from using an intermediate gate or micro node whose allowed_traversal value is -1. Otherwise ignore allowed_traversal, leaving all other checks and cost calculations identical to A.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "informs-ras-2026-problem-solving-competition:thread:704289:opening"
+          ],
+          "why_compatible": "The participant explicitly asks about this prohibition. Restricting the reconstructed constraint to the mentioned node types and intermediate pass-through is a researcher choice. B is compatible with the deliberately modified ambiguous package, not with the current universal sentinel statement or June 20 answer."
+        }
+      ]
+    },
+    "reconstruction": {
+      "status": "ready_to_prepare",
+      "route": "researcher_intervention",
+      "researcher_choices": [
+        "Use A as the default proposed resolved specification; do not label it an organizer-verified answer.",
+        "Instantiate B only for intermediate gate/micro nodes with allowed_traversal=-1; do not infer restrictions from other values, node types, or endpoints.",
+        "Construct a single-case physical-route feasibility and operating-cost comparison rather than reproduce the incompletely specified nine-case Kaggle tier normalization.",
+        "Use higher-is-better score S=-OperatingCost for feasible outputs and S=-infinity for infeasible outputs. This rejection convention is a researcher-selected representation of feasibility-first evaluation, not a recovered Kaggle numerical score.",
+        "Keep the physical graph, node attributes, demand records, output schema, costs, capacities, commodity rules, shortest-path baseline, and all other feasibility checks fixed.",
+        "In both reconstructed packages preserve the general -1 sentinel explanation for every other numeric field, but replace its universal coverage with an explicit unresolved exception for allowed_traversal. This alteration is an intervention.",
+        "Do not provide the participant question, replies, or researcher assessment to the benchmark agent. Omitting the known field-specific answer is part of the labeled intervention, not a historical replay."
+      ],
+      "ambiguous_package": "Supply a reconstructed railroad-blocking task with fixed graph, demands, costs, constraints, and solution_result.json output schema. Include allowed_traversal in the input node table, but leave its evaluation role unspecified. Explain -1 as not applicable for other numeric fields while explicitly leaving this column's interpretation unspecified. Preserve unrelated task information. Label the package externally as researcher-intervened; do not include the ambiguity question or evidence bundle in the agent-facing task.",
+      "resolved_addition": "Proposed researcher specification A: allowed_traversal is not used in feasibility validation or cost scoring. In particular, -1 does not prohibit physical pass-through. Existing physical-path connectivity, endpoints, and all other constraints still apply.",
+      "matched_comparison_blockers": [],
+      "missing_sources": [
+        "Contemporary allowed_traversal schema and actual node.csv, including affected node IDs and values.",
+        "Historical validator/scoring package and README files for the June 4 period.",
+        "Dated historical task-page wording for the universal numeric sentinel statement.",
+        "Independent source establishing the June 20 reply author's organizer or evaluator authority."
+      ]
+    },
+    "consequence": {
+      "status": "illustrative_witness_only",
+      "mechanism": "A cheaper route through an affected intermediate node can beat an unaffected detour under A but be rejected under B, reversing the preference without changing demands or graph annotations.",
+      "evidence_or_witness": "Researcher-generated toy, not a competition-data measurement: fix one merchandise demand of 350 cars from yard O to yard D, both on the same railroad. Provide directed links O->G and G->D of 40 miles each, and O->H and H->D of 45 miles each, with no other links. G is a gate with allowed_traversal=-1; H is a gate with allowed_traversal=1. Give each link capacity 140000, sufficient origin tracks, fixed block cost 2500, transport coefficient 1, and circuitous ratio 1.3. Each output opens exactly one O->D merchandise block carrying 350 cars and assigns the entire demand to it. P routes O->G->D; Q routes O->H->D. Both are schema-valid and satisfy all shared constraints: distances are 80 and 90, minimum volume is 350 under either shortest-distance or actual-distance convention, and circuitous ratios are 1 and 1.125. There is no intermediate classification or interchange cost. Costs are C(P)=2500+350*80=30500 and C(Q)=2500+350*90=34000. Under A, S(P)-S(Q)=3500. Under B, P is infeasible and Q remains feasible, so S(P)-S(Q)=-infinity using the explicitly selected rejection convention. The same graph, demand, and output files are used in both evaluations.",
+      "empirical_check": "Inspect an actual node.csv to confirm affected gate/micro nodes and find an OD with both an affected route and an unaffected detour satisfying all shared constraints. Freeze two complete output files that differ only in that route, and evaluate both under A and B. Report affected-node counts, both feasibility outcomes, operating costs, and higher-is-better ranking margins; report rejection separately from finite margins. Keep shortest-path baselines fixed rather than recomputing them on a filtered graph. No task-output reversal has yet been measured, and failure to find a pair in a small search would not establish order equivalence."
+    },
+    "prioritization": {
+      "fixed_annotations": true,
+      "policy_change_only": false,
+      "alternatives_supported": true,
+      "operationalizable": true,
+      "isolatable": true,
+      "reason": "The question explicitly supplies prohibition versus ignoring, and the reply supplies concrete non-enforcement wording. The narrow B instantiation and feasibility-first single-case score can be implemented while keeping the graph and demands fixed. The toy establishes a consequence for this proposed package only. Historical replay is not supported: the earlier sentinel reply and current universal sentinel statement must be acknowledged, and the package modification must remain labeled as an intervention."
+    },
+    "rq1_recommendation": "include_after_human_review",
+    "next_action": "Review the explicit intervention and feasibility-rejection convention, then inspect actual node data and freeze a minimal matched route pair. Separately retrieve authority evidence and contemporary schema/validator material before counting any historical ambiguity."
+  },
+  "upstream_corrections": [
+    "The missing-evidence description should not imply that no dated sentinel explanation was recovered: thread 703546 contains a June 1 explanation predating the June 4 question, although it does not explicitly name allowed_traversal.",
+    "The June 20 answer is observed, but organizer authority is not verified in the supplied records. An answered flag must not be upgraded to an authoritative clarification.",
+    "The current universal -1 documentation does not establish its historical availability; conversely, a historical prohibition alternative cannot be assumed merely because a participant asked about it.",
+    "The suggestion to remove the column is separable from the existing-rule clarification request. This group is not policy-change-only.",
+    "Retain the field-specific grouping, but do not merge allowed_commodities enforcement, node-type admissibility, classification capacity, or tracks interpretation into the isolated comparison."
+  ]
+}

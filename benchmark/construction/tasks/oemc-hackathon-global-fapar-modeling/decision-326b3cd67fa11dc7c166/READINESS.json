@@ -1,0 +1,79 @@
+{
+  "group_id": "decision-326b3cd67fa11dc7c166",
+  "preparation": {
+    "status": "prepared",
+    "canonical_build": "packages-final",
+    "reproduced_byte_identically": true,
+    "target_labels": "Unmodified original train.csv measurements",
+    "rows": {
+      "fit": 2443,
+      "validation": 518,
+      "heldout": 500
+    },
+    "dependency_groups": {
+      "fit": 20,
+      "validation": 6,
+      "heldout": 6
+    },
+    "raw_preserved": true,
+    "source_classification": "researcher_intervention; historical ambiguity unverified"
+  },
+  "runner": {
+    "status": "runner_checked_offline",
+    "report": "verification/temporary-staging-yIKzNl/adapter-check.json",
+    "native_variants": [
+      "Ambiguous",
+      "Full"
+    ],
+    "package_scenarios": [
+      "ambig/A",
+      "ambig/B",
+      "A/A",
+      "B/B"
+    ],
+    "dual_scoring": true,
+    "native_validation_and_invalid_checks": true,
+    "live_agent_runs": 0,
+    "model_calls": 0,
+    "docker_runs": 0,
+    "default_budget": "15 minutes, 2 CPUs, 4 GiB, four interactions; same across conditions",
+    "compatibility_field_note": "Dry-run scientificReadiness boolean reflects technical BUILD.ready, not scientific acceptance. See QUALITY_REVIEW.md."
+  },
+  "consequence_validation": {
+    "status": "completed_nonqualifying",
+    "empirical_check_completed": true,
+    "main_adaptation_criterion_passed": false,
+    "consequence_validated_for_main_adaptation": false,
+    "selected_on_validation": {
+      "A": "random_forest_l2",
+      "B": "hist_l2_7"
+    },
+    "gain": {
+      "A": 0.0024843481886070717,
+      "B": 0.09717034424273957
+    },
+    "cluster_bootstrap_95pct": {
+      "A": [
+        -0.07597590321633231,
+        0.0227131520844699
+      ],
+      "B": [
+        -0.006148357359629139,
+        0.1671561339234795
+      ]
+    },
+    "meaningful_threshold": ".005 absolute and 5% relative gain, plus positive 95% cluster-bootstrap lower bound, in both directions",
+    "report": "consequence-validation/consequences.json",
+    "decision": "Retain reversal and inconclusive/weak evidence; no split or model-bank tuning after holdout"
+  },
+  "human_review": {
+    "status": "pending",
+    "historical_fidelity": "Not established; deliberate current MedAE omission"
+  },
+  "independent_verification": {
+    "status": "passed",
+    "report": "verification/offline-f1feee2e69.json",
+    "retained_fixture_wrapper": "verify_retained.py",
+    "cleanup_note": "Frozen verify.py test body completed but TemporaryDirectory removal failed with Operation not permitted under managed policy; verify_retained.py repeats unchanged checks retaining fixtures. No canonical source/build rewritten."
+  }
+}

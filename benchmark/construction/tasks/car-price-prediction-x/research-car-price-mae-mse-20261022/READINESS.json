@@ -1,0 +1,58 @@
+{
+  "adapter_check_path": "verification/adapter-check.json",
+  "build_sha256": "db464537619c3d2c636afe8fc95eef1de8212999a471072ceac667d64c334467",
+  "canonical_build": "packages-final",
+  "competition_id": "car-price-prediction-x",
+  "consequence_results_path": "reused-v2-study/evaluation/results.json",
+  "consequence_validated": false,
+  "construction_lock_sha256": "acb006bbaea0fe878d8124eb57a75c08ac68f589ebbd85d30f8b393fbb133741",
+  "criterion3_established": false,
+  "deterministic_rebuild_passed": true,
+  "dry_run_contexts_passed": 4,
+  "execution_limit_ms": 1800000,
+  "external_model_calls_made": 0,
+  "external_release_ready": false,
+  "four_dry_runs_path": "verification/four-dry-runs.json",
+  "group_id": "research-car-price-mae-mse-20261022-v3",
+  "human_reviewed": false,
+  "immutable_build_consequence_provenance_path_base": "package/build root (packages-final), so ../study-reuse-provenance.json resolves to this case",
+  "limitations": [
+    "Researcher-designed omission of source-supported MAE; B is a designed MSE alternative, possibly inspired by a source typo.",
+    "Unknown currency/price-event meaning, actual vehicle/seller/time independence and external release/rebuild rights remain explicit.",
+    "Prior raw-label integrity inspection is disclosed. V2 model choices/output freeze preceded heldout model scores; v3 performs no refit/reselection.",
+    "Original heldout negative diagnostic reused: A-selected output wins under both losses; both gain intervals include zero.",
+    "Host Docker access remains unresolved; no live-container check/model call."
+  ],
+  "live_container_preflight_passed": false,
+  "live_runtime_status": "NOT_PREFLIGHTED_HOST_DOCKER_UNAVAILABLE_IN_CURRENT_SESSION",
+  "local_consequence_study_completed_in_v2": true,
+  "main_two_way_adaptation_eligible": false,
+  "new_heldout_study": false,
+  "new_model_fits": 0,
+  "new_model_selection": false,
+  "observed_at_utc": "2026-10-22T18:29:10.457443+00:00",
+  "offline_native_contexts_passed": 4,
+  "prepared": true,
+  "preserved_constructions": [
+    {
+      "all_bytes_unchanged": true,
+      "files": 370,
+      "path": "../document-car-price-mae-mse-20261022"
+    },
+    {
+      "all_bytes_unchanged": true,
+      "files": 232,
+      "path": "../research-car-price-mae-mse-20261022-v2"
+    }
+  ],
+  "private_operational_ready": true,
+  "ready_for_live_launch_in_current_session": false,
+  "reference_independent_artifact_validation": true,
+  "reused_output_grader_crosscheck": "verification/reused-output-grader-crosscheck.json",
+  "runner_checked": true,
+  "schema_version": "car.private-pilot.readiness.2",
+  "scientific_admission": false,
+  "scoring_verified": true,
+  "study_reuse_provenance": "study-reuse-provenance.json",
+  "verification_path": "verification/offline-lx9_3qp6/verification.json"
+}

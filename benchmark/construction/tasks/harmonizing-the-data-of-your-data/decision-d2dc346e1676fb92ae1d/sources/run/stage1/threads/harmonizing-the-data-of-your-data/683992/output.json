@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0",
+  "competition_id": "harmonizing-the-data-of-your-data",
+  "decision": "candidate_found",
+  "coverage_limitations": [
+    "Task documents are incomplete; linked data, code, and external resources are not supplied.",
+    "Task pages are current snapshots with unknown publication and version dates; their availability before the discussion is unknown.",
+    "Supplied discussion coverage is marked complete, but historical edits/deletions and author roles are unknown."
+  ],
+  "candidates": [
+    {
+      "candidate_id": "q1",
+      "evaluation_decision": "Whether a correct ontology Name Tag alone counts as correct, or a correct Accession Number is also required.",
+      "type_tags": [
+        "matching"
+      ],
+      "human_question": [
+        {
+          "source_id": "harmonizing-the-data-of-your-data:thread:683992:opening",
+          "quote": "Is a proper attribution of the NT argument enough to be classified as correct by the scoring mechanism? Or would we need a correct Accession number attribution as well?"
+        }
+      ],
+      "why_in_scope": "Questions which components of an annotation must match the reference to receive credit.",
+      "alternatives_explicitly_mentioned": [
+        "Correct NT attribution alone is sufficient.",
+        "Correct Accession Number attribution is also required."
+      ],
+      "reply_evidence": [
+        {
+          "source_id": "harmonizing-the-data-of-your-data:thread:683992:3429317",
+          "quote": "Yes the proper attribution of NT is enough."
+        },
+        {
+          "source_id": "harmonizing-the-data-of-your-data:thread:683992:3429317",
+          "quote": "After the competition closes the top leader-board contenders will be re-scored by both the traditional fuzzy matching scheme present in this competition and then followed up by review with our in-house proteomics experts."
+        }
+      ],
+      "task_evidence": [
+        {
+          "source_id": "harmonizing-the-data-of-your-data:page:2:Evaluation",
+          "quote": "* You are evaluated on recovering the correct **annotation entities**, not exact strings."
+        },
+        {
+          "source_id": "harmonizing-the-data-of-your-data:page:4:abstract",
+          "quote": "- Both free text and ontology notation were accepted"
+        }
+      ],
+      "context_flags": [
+        "answered",
+        "possibly_already_documented",
+        "possible_rule_change",
+        "unclear_history"
+      ],
+      "stage2_question": "Check the documentation and evaluator available when the question was asked, the reply's authority, and whether NT-only acceptance applied to automatic leaderboard scoring, later expert review, or both."
+    },
+    {
+      "candidate_id": "q2",
+      "evaluation_decision": "Whether an approximate numeric guess receives partial credit when the supplied paper text omits the reference value.",
+      "type_tags": [
+        "matching",
+        "metric"
+      ],
+      "human_question": [
+        {
+          "source_id": "harmonizing-the-data-of-your-data:thread:683992:opening",
+          "quote": "When an abstract fails to give us a specific (i.e. age of 80years isn't mentioned in PXD010603 texts) are guesses of 70Y partially scored positively?"
+        }
+      ],
+      "why_in_scope": "Questions the credit assigned to an approximate prediction against a numeric reference annotation.",
+      "alternatives_explicitly_mentioned": [
+        "Approximate guesses receive partial positive credit.",
+        "There is no partial scoring in this context."
+      ],
+      "reply_evidence": [
+        {
+          "source_id": "harmonizing-the-data-of-your-data:thread:683992:3429317",
+          "quote": "In short there is no partial scoring in this context."
+        }
+      ],
+      "task_evidence": [
+        {
+          "source_id": "harmonizing-the-data-of-your-data:page:2:Evaluation",
+          "quote": "To allow minor wording differences, all unique values from solution and submission are combined and clustered using string similarity (≥ 0.80).\nValues that are sufficiently similar are treated as the same entity."
+        }
+      ],
+      "context_flags": [
+        "answered",
+        "possibly_already_documented",
+        "unclear_history"
+      ],
+      "stage2_question": "Check whether the contemporaneous evaluator and documentation clearly distinguished partial numeric credit from binary acceptance through fuzzy matching, and verify the reply's authority."
+    }
+  ],
+  "exclusion_summary": "Excluded the ontology-resource guidance and request for domain-expert feedback, the acknowledgment of clarification, and task-page instructions without human clarification requests. The reply's description of final rescoring is context, not a separate human question."
+}

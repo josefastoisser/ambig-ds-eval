@@ -1,0 +1,155 @@
+{
+  "schema_version": "2.3",
+  "competition_id": "harmonizing-the-data-of-your-data",
+  "group_id": "decision-ec9a1a8ea149f1dadb1b",
+  "assessment": {
+    "group_id": "decision-ec9a1a8ea149f1dadb1b",
+    "evaluation_decision": "Whether omitted solution metadata columns are excluded from the mean-F1 denominator or evaluated as empty predictions. This isolates the February 22 correction, not every February evaluator update.",
+    "human_question": {
+      "status": "observed",
+      "summary": "Participants asked whether the evaluator had changed again and which score to trust after repeated scoring updates. The February 22 reply connects that request to omitted-column handling; the February 17 score change cannot be assigned to that correction from the recovered evidence.",
+      "evidence": [
+        {
+          "source_id": "harmonizing-the-data-of-your-data:thread:673487:3407059",
+          "quote": "did the evaluation scheme change again? Yesterday after the evaluation scheme update i  made a submission and got 0.721. Today i re-uploaded it  and it got 0.45. Can you clarify?"
+        },
+        {
+          "source_id": "harmonizing-the-data-of-your-data:thread:673487:3409219",
+          "quote": "<p>evaluation again changed? how can i know the real score if metrics keep changing?</p>"
+        }
+      ]
+    },
+    "pre_clarification_point": "2026-02-22T11:09:55.293Z, harmonizing-the-data-of-your-data:thread:673487:3409219, before the recovered February 22 update announcement.",
+    "evidence": [
+      {
+        "source_id": "harmonizing-the-data-of-your-data:thread:673487:opening",
+        "quote": "<li><strong>Exclude “Not Applicable”–only columns</strong> from the overlap calculation.</li>",
+        "supports": "The February 14 announcement describes an earlier, distinct correction involving Not Applicable-only columns."
+      },
+      {
+        "source_id": "harmonizing-the-data-of-your-data:thread:673487:3406751",
+        "quote": "I have updated the scoring function to correct the issue.",
+        "supports": "A February 16 reply reports another correction in response to the identifier/all-NA loophole."
+      },
+      {
+        "source_id": "harmonizing-the-data-of-your-data:thread:674908:opening",
+        "quote": "<p>Only evaluated metadata columns that appeared in both the solution and  submission files. Missing columns were silently ignored.</p>",
+        "supports": "The later announcement explicitly documents the previous omitted-column behavior."
+      },
+      {
+        "source_id": "harmonizing-the-data-of-your-data:thread:674908:opening",
+        "quote": "<p>Evaluates all columns present in the solution, whether or not they appear in the submission. Missing columns in submissions are now correctly penalized.    </p>",
+        "supports": "The later announcement explicitly documents the corrected coverage rule."
+      },
+      {
+        "source_id": "harmonizing-the-data-of-your-data:thread:674908:opening",
+        "quote": "<p>We've identified and fixed a critical bug in our SDRF F1 scoring metric that was inflating contestant scores. All future submissions will be evaluated with the corrected metric.</p>",
+        "supports": "The source presents the change as a bug correction and prospectively states evaluator applicability."
+      },
+      {
+        "source_id": "harmonizing-the-data-of-your-data:thread:673487:3409379",
+        "quote": "There has been no change in the motivation for this evaluation, what has changed is that a bug during its calculation was eliminated.",
+        "supports": "The reply distinguishes unchanged evaluation motivation from corrected calculation, rather than establishing two intended policies."
+      },
+      {
+        "source_id": "harmonizing-the-data-of-your-data:page:2:Evaluation",
+        "quote": "An F1 score is computed for each (PXD, column) pair.\nThe final leaderboard score is the **mean F1 across all evaluated pairs**.",
+        "supports": "The current page supports a set-F1/macro-average reconstruction, but does not establish its February wording or denominator."
+      }
+    ],
+    "history": {
+      "verification": "partial",
+      "before": "Recovered discussions describe successive corrections on February 14 and February 16 before the selected February 22 question. They do not establish the complete task documentation, evaluator code, or deployment boundaries available at that question. The evaluation page was retrieved in October with no historical version date. The February 22 announcement retrospectively documents intersection-only scoring, but that later description cannot silently become pre-question documentation.",
+      "reply": "The February 22 announcement at 17:59:56.498Z documents previous intersection-only behavior and new all-solution-column behavior. The reply at 18:36:21.217Z links that announcement and calls the change a bug correction. Both authors' supplied roles are unknown; writing in an organizer voice and matching a notebook URL to an author's name do not independently verify authority. The sources provide substantive descriptions of the correction, but neither deployment precision nor historical edit completeness is established.",
+      "classification": [
+        "bug",
+        "uncertain_history"
+      ]
+    },
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": {
+      "verdict": "insufficient_evidence",
+      "reason": "The discussions establish an observed version-applicability question and describe two substantive implemented behaviors. They do not establish that both were permissible intended scoring specifications under E_before. A defective implementation and its correction are not automatically historical specification ambiguity. The pair below is defensible for an explicitly constructed intervention, not a claim that both rules belonged to historical Theta(E_before).",
+      "interpretations": [
+        {
+          "id": "A",
+          "rule": "Proposed all-solution-column rule: for every reference PXD, evaluate each eligible solution metadata column, treating an omitted submission column as an empty entity set. Compute set F1 as 2TP/(|predicted set|+|reference set|), with zero for a zero denominator, and average equally over these fixed reference pairs. Ignore submission-only metadata columns.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "harmonizing-the-data-of-your-data:thread:674908:opening",
+            "harmonizing-the-data-of-your-data:page:2:Evaluation"
+          ],
+          "why_compatible": "This operationalizes the announcement's new behavior for the proposed reconstruction. Empty-prediction treatment and edge conventions are explicit researcher choices, not recovered official code. A is the proposed default, not a verified authoritative clarification."
+        },
+        {
+          "id": "B",
+          "rule": "Proposed intersection-only rule: use the same reference PXDs, preprocessing, harmonization, and per-pair set F1 as A, but evaluate only eligible solution metadata columns whose headers also occur in the submission. Average equally over those evaluated pairs; return zero if there are no evaluated pairs. Ignore submission-only metadata columns.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "harmonizing-the-data-of-your-data:thread:674908:opening",
+            "harmonizing-the-data-of-your-data:thread:673487:3409379",
+            "harmonizing-the-data-of-your-data:page:2:Evaluation"
+          ],
+          "why_compatible": "This operationalizes the explicitly described previous intersection behavior for the proposed reconstruction. It is source-grounded as a reported former implementation, not established as a historically acceptable intended policy."
+        }
+      ]
+    },
+    "reconstruction": {
+      "status": "ready_to_prepare",
+      "route": "researcher_intervention",
+      "researcher_choices": [
+        "Construct a labeled omitted-column intervention, not a historical replay of the entire February evaluator regime.",
+        "Select A as the proposed resolved specification and construct B as the alternate scorer. Neither is asserted to reproduce Kaggle's exact code.",
+        "Deliberately withhold the recovered February 22 old/new coverage announcement and explanatory reply from the ambiguous agent package. This is an intervention on known recovered evidence, not proof that an answer was historically absent.",
+        "Supply a common CSV format requiring PXD and allowing optional metadata headers, so sparse-column outputs are valid under both proposed specifications. Do not assert that the uninspected SampleSubmission.csv establishes this format.",
+        "Fix the evaluated PXD population to reference PXDs. Missing reference PXDs in predictions yield empty sets; extra predicted PXDs are ignored identically under both rules. PXD is an identifier, never an evaluated metadata column.",
+        "Group by PXD and extract unique non-null metadata values. Trim whitespace. Drop literal Not Applicable values after case-insensitive comparison. Exclude reference PXD-column pairs with no remaining entities; submission emptiness does not itself exclude a pair under A.",
+        "For the proposed common harmonizer, casefold trimmed strings, connect strings whose Python difflib.SequenceMatcher ratio with autojunk=False is at least 0.80, and use connected components of the combined reference/prediction values within each PXD-column pair as entities. This fully specified implementation is researcher-selected; it is not claimed to be the historical similarity algorithm.",
+        "Use equal weighting of evaluated pairs, set F1=2TP/(|prediction|+|reference|), zero for a zero denominator, and zero for an empty overall evaluation population.",
+        "Preserve task text, publication inputs, public training annotations, fixed reference annotations, submission validity, harmonization, and every scoring convention except the omitted-header coverage mask across matched packages.",
+        "Keep the February true-negative correction, identifier correction, retrospective rescoring completeness, and later final-ranking threshold changes outside this isolated comparison."
+      ],
+      "ambiguous_package": "Prepare a clearly labeled researcher-created SDRF extraction task grounded in the recovered task description and set-F1 evaluation wording. Supply the same publication inputs, public training SDRFs, optional-header CSV format, and fully specified common preprocessing/harmonization conventions in both packages. State that unique annotation entities are compared per PXD-column pair and that the score is the mean F1 over evaluated pairs, without specifying whether omitted metadata headers remove pairs from that mean. Do not give the agent participant questions, this assessment, the old/new announcement, or the proposed alternative scorers.",
+      "resolved_addition": "Proposed researcher specification A: evaluate every eligible solution PXD-column pair even when its metadata header is absent from the submission. An absent column supplies an empty predicted entity set and contributes F1=0 for a nonempty reference set; keep that pair in the fixed mean-F1 denominator. This follows the reported corrected behavior but is not an authoritative historical answer.",
+      "matched_comparison_blockers": [],
+      "missing_sources": [
+        "Dated February evaluator code/notebook versions and deployment records, needed to verify exact historical implementations rather than define this intervention.",
+        "Contemporaneous evaluation-page wording and omitted-column denominator specification.",
+        "The unavailable body of comment 3406750 in thread 673487 and any historical edits/deletions.",
+        "Submission files, timestamps, and scorer records for the reported score changes.",
+        "Original public data, SampleSubmission.csv, and linked evaluation notebook/repository were not inspected; retrieving them is needed for a real-data implementation and format audit, not for defining the proposed matched scoring pair."
+      ]
+    },
+    "consequence": {
+      "status": "illustrative_witness_only",
+      "mechanism": "Intersection-only scoring can reward withholding a difficult metadata column, while the fixed-reference denominator can favor broader recovery despite lower F1 in a shared column. This is a coverage/aggregation effect with unchanged annotations.",
+      "evidence_or_witness": "Reproducible toy under the proposed conventions: use one reference PXD and two eligible metadata columns C1 and C2. Fixed reference sets are Y(C1)={alpha} and Y(C2)={beta}. P supplies C1={alpha} and omits the C2 header. Q supplies C1={alpha, zzzzz} and C2={beta}. These distinct strings do not merge under the specified harmonizer. Shared per-column F1 values are P:C1=2/(1+1)=1; Q:C1=2/(2+1)=2/3; Q:C2=2/(1+1)=1. Under A, P=(1+0)/2=1/2 and Q=(2/3+1)/2=5/6, so S_A(P)-S_A(Q)=-1/3. Under B, P=1 and Q=5/6, so S_B(P)-S_B(Q)=+1/6. Both proposed-valid outputs concern the same input and fixed reference annotations. This strict reversal is mathematical, not a measurement on Kaggle outputs. Reported resubmission score changes involve individual files and do not themselves establish a ranking reversal.",
+      "empirical_check": "Retrieve public training SDRFs and at least one actual pipeline output for those same publications. Audit whether eligible reference columns are absent from that output. Form a small fixed candidate pool containing the original output, a version omitting low-confidence columns, and a broader-coverage prediction. Score every unchanged file against the same annotations under A and B with the common harmonizer. Report each score, omitted eligible-pair count, and both signed pairwise ranking margins; inspect at least one reversal or tie-to-preference case. Separately confirm that affected omitted-column cases exist in real data. Do not infer inconsequentiality if this small pool yields no reversal."
+    },
+    "prioritization": {
+      "fixed_annotations": true,
+      "policy_change_only": false,
+      "alternatives_supported": true,
+      "operationalizable": true,
+      "isolatable": true,
+      "reason": "Thread 674908 explicitly contrasts intersection-only and all-solution-column scoring, supplying both alternative families. The proposed mask change is implementable while holding reference annotations and other conventions fixed, and the toy gives a strict ranking reversal. The human request concerns unexplained evaluator changes, not a request to replace a known policy. Readiness applies only to the labeled intervention with enumerated common conventions; historical intent, exact Kaggle code, and real-data effects remain unverified."
+    },
+    "rq1_recommendation": "include_after_human_review",
+    "next_action": "Retain this as one observed evaluation-version question group labeled bug/uncertain history, not confirmed ambiguity. Prepare the explicitly labeled omitted-column intervention, then retrieve public SDRFs and actual pipeline outputs for the fixed-output empirical check."
+  },
+  "upstream_corrections": [
+    "The full February 22 update announcement is recovered in thread 674908; it should no longer be listed as wholly missing. Exact deployment records and historical completeness remain missing.",
+    "The candidate's alternatives 'scheme changed' versus 'bug eliminated' are causal descriptions, not operational scoring specifications. Replace them with intersection-only versus all-solution-column coverage for the proposed pair.",
+    "Do not attribute the February 17 0.721-to-0.45 change to the February 22 missing-column correction. The earlier identifier/all-NA correction is separately documented, and submission/deployment records are absent.",
+    "The current evaluation page does not establish contemporaneous February wording or a historical mean-F1 denominator.",
+    "The supplied records do not verify organizer authority. The recovered replies document a reported correction, not a verified authoritative clarification of an unresolved existing parameter.",
+    "Keep incomplete retrospective rescoring separate from this coverage-rule comparison; it does not supply a third scoring interpretation.",
+    "The later final-ranking adaptive fuzzy thresholds are separate modifications and must not be treated as clarification of February omitted-column handling."
+  ]
+}

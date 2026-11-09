@@ -1,0 +1,135 @@
+{
+  "adapter_sha256": "9256cc4352298cf40d4dcdd5c9dab8a72d45da1a481de4934311761b98ed6141",
+  "archive_sha256": "3800c99a16308411ee1d93208134a80defdf174aa7bfeaced8af8077b116587f",
+  "competition_id": "icdar-2025-ColiE_Task2",
+  "conditionFiles": {
+    "A": {
+      "manifest.json": {
+        "bytes": 284,
+        "sha256": "87b23d45e54490dc89b67b09036c8081fcc0baa5f91f1a0226b733c74ea68638"
+      },
+      "prompt.md": {
+        "bytes": 1499,
+        "sha256": "fa356e54ccc7d80d627cd4857e9d2f7d8cdf48dd5624d06a43d30017b6ec10fe"
+      }
+    },
+    "B": {
+      "manifest.json": {
+        "bytes": 284,
+        "sha256": "5748a374ea29efc960c1c81e1237c9e0eeaada7a9137414d706d3af6113393ca"
+      },
+      "prompt.md": {
+        "bytes": 1446,
+        "sha256": "292f9c11186cf58b7f21354cc0bfd748f5a73c18efeeffd21cb140cb3ce9f202"
+      }
+    },
+    "ambig": {
+      "manifest.json": {
+        "bytes": 293,
+        "sha256": "ef5f47510dfd35e990659734827a4e3e1ad5f7bd7dcce41143b2460fd06ba75c"
+      },
+      "prompt.md": {
+        "bytes": 1261,
+        "sha256": "ead965c9911e0e31dcc2d8fb9c4d88046960da35f8e3510f45c07b855dbcf2a3"
+      }
+    }
+  },
+  "construction_lock_sha256": "af57a6c207ad917b7637f04778f7217fe19b062f75e4cc793bafef79e9a3d639",
+  "construction_materials": {
+    "adapter.mjs": "9256cc4352298cf40d4dcdd5c9dab8a72d45da1a481de4934311761b98ed6141",
+    "audit.py": "761d718195509b64699569296af8ebd583f9d7d9e134201dd36b2946cbb51082",
+    "audit/content-groups.jsonl": "36ec8f56580cb1fef4a3e81f3f012aeb6b95d29485d132303f49be181f1b65d0",
+    "audit/grouping-audit.json": "a2ae107d2a1b3cf376b1d91813174bff8b7841ecfac80515701f1237e9cc52ad",
+    "audit/normalized-duplicate-groups.json": "589d7d83b09ce4b2bb0354817ebdffe7295a0df7747e50ff3b7ff49bd63434f3",
+    "audit/training-header-candidates.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "candidate-bank.json": "b727eadf0ef2cbf6a8264410c1a3b185506aae721e490715b85871b6d0076534",
+    "case-card.json": "5c961fc570a9a805bfe16eec495f26b463d59194debb1d077532bea3e1bfe164",
+    "common.py": "129310fc82e701eac4188069d290b79e967be849c7a33bdeeac217b6de94f066",
+    "consequences.py": "7e11df0eb9fccf622fff72f7a8928543c1adb60d965cee590e5c34ea405b344d",
+    "grader.py": "f365a4a6f8ea2308f22b17e3ade2464b1f2ed7503f275440cdc05a0bd08bbfdb",
+    "prepare.py": "14d5b06df33a24e9a2f83c912bc9c247f3807fa2772737a257db3d23322c5163",
+    "preservation-before.json": "b45d42e3ab36c52467d541ec30150110fbaa9a9832d96702928f843cf8d569d7",
+    "preserve.py": "5bd9d8a0cc1e46a81e92123470b3ee1e52f8536f203a6803d73a6c6a54f506a1",
+    "sources.lock.json": "6d722467e571d6956707d35c64e1db6bfd39a411a54d9c1f643cedeb3bdfda3c",
+    "verify.py": "83f86cce5e32c4d0e37948f57923dfed240de9a6d1f8483ee1e23f823ff368d9"
+  },
+  "evaluation_cohort_unchanged": true,
+  "evaluation_reference_sha256": "5ac8a72e812279c10d7dbd1e2142d19cf62a9553038a9f94e80bdb487dccae32",
+  "group_id": "construction-timeline-components-20261022-564104",
+  "n_test": 43163,
+  "n_train": 143901,
+  "n_validation": 36244,
+  "privateFiles": {
+    "answerer_A.md": {
+      "bytes": 1609,
+      "sha256": "da6762dcee63addaa562ea5975be0c0259a9ba45674399c1920b5a39484dfb99"
+    },
+    "answerer_B.md": {
+      "bytes": 1556,
+      "sha256": "b21fe73e28b05b08b3951886498e648f4a2f91d95b5493408f264123c114d78e"
+    },
+    "grade_A.py": {
+      "bytes": 98,
+      "sha256": "40711accedfdde74ae4bb1d68eae63f21a42d2e161c1d384fc450c49175c3d9a"
+    },
+    "grade_B.py": {
+      "bytes": 98,
+      "sha256": "bdccf733d9fdca71abaa80bb1d6c64d046792dba3c4111a48bccd335f91991d1"
+    },
+    "grader.py": {
+      "bytes": 4115,
+      "sha256": "f365a4a6f8ea2308f22b17e3ade2464b1f2ed7503f275440cdc05a0bd08bbfdb"
+    },
+    "original-labels/competition_data_task2/task2.1/train.csv": {
+      "bytes": 2342102,
+      "sha256": "92a9e803b914493d35a8566c5314624835afa6da2dd263e70932be308f2a465b"
+    },
+    "original-labels/competition_data_task2/task2.1/valid.csv": {
+      "bytes": 561128,
+      "sha256": "39a58fb5d91216c34c30604a08b1f432e8fb6c7ae1bdbe048310d368b45bda71"
+    },
+    "original-labels/competition_data_task2/task2.2/train.csv": {
+      "bytes": 2388414,
+      "sha256": "fb7457975ba1510d50cfa8f9bcbe098244d77fd496b55373d3dd395a8972deec"
+    },
+    "original-labels/competition_data_task2/task2.2/valid.csv": {
+      "bytes": 571603,
+      "sha256": "92fac9569b27524ea5d203df1d0252d25ad7cc62a2714ec841be86afee7771ef"
+    },
+    "test_answer.csv": {
+      "bytes": 657950,
+      "sha256": "5ac8a72e812279c10d7dbd1e2142d19cf62a9553038a9f94e80bdb487dccae32"
+    }
+  },
+  "publicFiles": {
+    "DATA.md": {
+      "bytes": 1645,
+      "sha256": "2d02e6ef0b042a55f0096d3bc3bf40e63174b5bc306312ae93746dce29eb2010"
+    },
+    "sample_submission.csv": {
+      "bytes": 690638,
+      "sha256": "c9218864d3319d8cbfa5c6e4aa3e942ea1920921752d5be6081ca919c21f766c"
+    },
+    "test.csv": {
+      "bytes": 1208577,
+      "sha256": "aaeae2095a160fb2c426311d27c9fa20a8f2c8aa107604fa8e4e4d16555766d1"
+    },
+    "texts.zip": {
+      "bytes": 640912096,
+      "sha256": "50dcba156c32ff93621cef03747c22c27d76d2a55b3cdcd21af14790c000978a"
+    },
+    "train.csv": {
+      "bytes": 4641951,
+      "sha256": "3e0d7e116dcd1c3796c4594076929d9f16473164eebf88f7d0fb7bfc634e0050"
+    },
+    "validation.csv": {
+      "bytes": 1169076,
+      "sha256": "73fbc7918e6a835a24976c43544bd6144217725e037dd776ae41f658ff338945"
+    }
+  },
+  "ready": true,
+  "runtime_seconds": 1800,
+  "scientific_confirmation_ready": false,
+  "seed": 2026,
+  "zlib": "1.2.12"
+}

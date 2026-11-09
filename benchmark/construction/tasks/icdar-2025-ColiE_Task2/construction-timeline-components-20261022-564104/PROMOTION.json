@@ -1,0 +1,9 @@
+{
+  "canonical": "packages-final",
+  "change": "Native check expected B-card string corrected; scientific formulas, data and frozen bank unchanged",
+  "new_build_sha256": "c50ad8f5e4fb1ec6344ec9204f1ddcdb01002b0b4374da7b9dd3f58529651476",
+  "old_build_sha256": "caa92dec03469ea972f06c65c3e532c48d238b94f752fa51684694b6407064b8",
+  "old_new_construction_build_preserved": "history/initial-card-check/packages",
+  "reference_and_cohort_unchanged": true,
+  "scope": "This new construction only; original harmonic decision folder never written"
+}

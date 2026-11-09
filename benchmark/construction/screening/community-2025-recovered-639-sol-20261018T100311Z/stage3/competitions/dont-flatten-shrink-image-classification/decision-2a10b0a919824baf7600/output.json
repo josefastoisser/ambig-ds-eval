@@ -1,0 +1,140 @@
+{
+  "schema_version": "2.3",
+  "competition_id": "dont-flatten-shrink-image-classification",
+  "group_id": "decision-2a10b0a919824baf7600",
+  "assessment": {
+    "group_id": "decision-2a10b0a919824baf7600",
+    "evaluation_decision": "Whether model shrinkage uses each submission's architecture-matched conventional-linear counterpart or a single shared reference model.",
+    "human_question": {
+      "status": "observed",
+      "summary": "A participant asked what model the competition meant by its baseline, separately from submission format and performance eligibility.",
+      "evidence": [
+        {
+          "source_id": "dont-flatten-shrink-image-classification:thread:584338:opening",
+          "quote": "Further when we describe the baseline model, what exactly are we talking about?"
+        }
+      ]
+    },
+    "pre_clarification_point": "2025-06-12T18:04:48.286Z, dont-flatten-shrink-image-classification:thread:584338:opening; before the recovered baseline-related reply of 2025-06-24.",
+    "evidence": [
+      {
+        "source_id": "dont-flatten-shrink-image-classification:page:4:Evaluation",
+        "quote": "Model Shrink (%) = ((Your Model Parameter Count - Baseline Model Parameter Count) / Baseline Model Parameter Count) * 100",
+        "supports": "The current evaluation page explicitly makes the reported shrinkage depend on a baseline parameter count."
+      },
+      {
+        "source_id": "dont-flatten-shrink-image-classification:page:4:Evaluation",
+        "quote": "compared to the baseline reference model.",
+        "supports": "The singular reference-model wording supplies a basis for a proposed shared-reference interpretation, but does not identify its architecture or establish historical availability."
+      },
+      {
+        "source_id": "dont-flatten-shrink-image-classification:thread:584338:3231188",
+        "quote": "Here I am designing a model using conventional linear layers (baseline) and another with the same architecture but using ndlinear.",
+        "supports": "A later participant describes an architecture-matched conventional-linear baseline. This is an implementation description, not a verified official rule."
+      },
+      {
+        "source_id": "dont-flatten-shrink-image-classification:thread:585747:opening",
+        "quote": "The main goal of this competition is not accuracy per se, but rather to compare the performance of traditional linear layers with the ndlinear layer.",
+        "supports": "The related thread reinforces the layer-comparison motivation, without specifying an official baseline."
+      },
+      {
+        "source_id": "dont-flatten-shrink-image-classification:page:4:Evaluation",
+        "quote": "**The key evaluation metric is the Top-1 accuracy your model achieves.**",
+        "supports": "The current page prioritizes accuracy; it does not give a scalar aggregation rule connecting accuracy and shrinkage."
+      }
+    ],
+    "history": {
+      "verification": "partial",
+      "before": "The dated question establishes that the participant wanted the baseline identified. The supplied current pages mention a baseline parameter count without naming an architecture or count, but were retrieved in October 2026 and have no established historical version. Their wording cannot be placed in E_before. Public notebooks, linked code, earlier documentation and the complete topic listing were not inspected, so an overlooked contemporary specification remains possible.",
+      "reply": "On 2025-06-24, AMBROSIO described a conventional-linear model paired with an NdLinear model of the same architecture. The recovered author role is unknown. In the related thread, AMBROSIO asks how organizers will inspect architectures, and Jihad Omed gives general verification and complexity advice; neither source establishes organizer authority or identifies a shared reference model. These later discussions cannot silently enter the June 12 evidence state.",
+      "classification": [
+        "uncertain_history"
+      ]
+    },
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": {
+      "verdict": "insufficient_evidence",
+      "reason": "The recovered material supports two baseline families for a labeled reconstruction, but does not establish that both were compatible with documentation accessible on June 12. Participant uncertainty and an unknown-role implementation reply do not establish a historical omission. The shared-reference family is inferred from current task wording, not an explicitly documented historical alternative.",
+      "interpretations": [
+        {
+          "id": "A",
+          "rule": "Proposed architecture-matched rule: for submitted model M, construct its conventional-linear counterpart using a frozen replacement mapping, count that counterpart's parameters as b(M), and score shrinkage as S_A(M) = 100 * (1 - n(M)/b(M)), with higher better.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "dont-flatten-shrink-image-classification:thread:584338:3231188",
+            "dont-flatten-shrink-image-classification:thread:585747:opening",
+            "dont-flatten-shrink-image-classification:page:4:Evaluation"
+          ],
+          "why_compatible": "Compatible with a proposed discussion-grounded package because the reply explicitly describes a same-architecture conventional-linear counterpart. Applying that procedure to every submission and defining an exact replacement mapping are researcher choices. Historical membership in Theta(E_before) is unverified."
+        },
+        {
+          "id": "B",
+          "rule": "Proposed shared-reference rule: use one frozen conventional reference model with parameter count b0 for every submission, and score shrinkage as S_B(M) = 100 * (1 - n(M)/b0), with higher better.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "dont-flatten-shrink-image-classification:page:4:Evaluation"
+          ],
+          "why_compatible": "The current page's singular baseline-reference wording supports this family for a proposed reconstruction, but does not specify a shared architecture or count. Those substantive parameters still require justification and selection. This is not a claim about Kaggle's actual policy or historical availability."
+        }
+      ]
+    },
+    "reconstruction": {
+      "status": "needs_researcher_specification",
+      "route": "discussion_grounded",
+      "researcher_choices": [
+        "Use A as the proposed resolved baseline family, explicitly labeled as a researcher specification rather than an authoritative answer.",
+        "Freeze the exact NdLinear-to-conventional-linear replacement mapping, including tensor reshaping, input/output dimensions and bias handling; the phrase same architecture does not supply these details.",
+        "Select and justify a concrete shared reference architecture and parameter count for B; an arbitrary denominator would not constitute a defensible reconstruction.",
+        "Freeze whether parameter counting includes all registered parameters or only trainable parameters, and how tied parameters are counted.",
+        "Orient the page's signed percentage so higher is better by taking its negative: 100 * (1 - n/b). This changes reporting orientation, not the baseline distinction.",
+        "Keep test inputs, labels, predictions, trained model artifacts and counting conventions fixed across evaluators. Predictions alone cannot identify model parameter counts.",
+        "Specify whether the benchmark evaluates only the documented shrinkage component or a justified overall score. Do not invent accuracy, FLOPs or novelty weights. Any restriction to shrinkage-only comparisons must be labeled as a researcher scenario, not an official leaderboard reconstruction.",
+        "Supply reconstructed task evidence to agents, not participant questions or this assessment; preserve unrelated task information and output requirements."
+      ],
+      "ambiguous_package": "Proposed package outline: retain the CIFAR-10 classification task, NdLinear requirement, model-artifact requirements, public data, fixed annotations and documented evaluation components. Describe parameter reduction relative to a baseline without selecting shared versus architecture-matched reference. Provide the same model artifacts and predictions to both evaluators. This outline is not yet a complete benchmark package because the reference architecture, counterpart mapping and comparison endpoint remain unfrozen.",
+      "resolved_addition": "Proposed researcher clarification for A, not an official answer: calculate each submitted model's shrinkage against its own conventional-linear counterpart under the replacement mapping and parameter-counting convention supplied with the completed package. The exact mapping and counting convention remain to be specified.",
+      "matched_comparison_blockers": [
+        "No concrete, justified shared reference architecture or count has been frozen for B.",
+        "No executable counterpart-construction mapping has been frozen for A.",
+        "The score endpoint is unresolved: the supplied sources do not define how shrinkage affects an overall ranking alongside accuracy, FLOPs and qualitative criteria.",
+        "No fixed candidate model artifacts and corresponding predictions are supplied."
+      ],
+      "missing_sources": [
+        "Contemporaneous baseline documentation or public baseline code, if recoverable.",
+        "Evidence establishing the role and authority of reply author 3231188.",
+        "Uninspected public data and code needed to check model artifacts and output requirements.",
+        "The missing body of comment 3230328 in thread 585747; its relevance is unknown."
+      ]
+    },
+    "consequence": {
+      "status": "plausible_unverified",
+      "mechanism": "Under a shared positive denominator, shrinkage strictly prefers fewer parameters. Under architecture-matched denominators, it prefers a smaller retained fraction of counterpart parameters. Thus a larger submitted model can outrank a smaller one when its matched conventional counterpart is proportionally much larger. Different shared baseline counts alone would not reverse shrinkage rankings. Whether this component affects actual competition rankings is unknown.",
+      "evidence_or_witness": "Mathematical mechanism, not a toy witness or task measurement: for fixed models P and Q, the shared-reference margin is 100 * (n(Q) - n(P))/b0, whereas the matched-reference margin is 100 * (n(Q)/b(Q) - n(P)/b(P)). These signs differ if n(P) > n(Q) but n(P)/b(P) < n(Q)/b(Q). No valid task models establishing these inequalities have been recovered.",
+      "empirical_check": "After freezing both reference procedures and the score endpoint, recover two valid NdLinear model artifacts with predictions on the same test inputs and labels. Compute n(P), n(Q), b(P), b(Q) and b0, then report both signed margins using the formulas above. Check accuracy and any other retained evaluation components without changing outputs. Prefer equal-accuracy candidates if testing shrinkage as a tie-breaker, but do not assume such a tie-breaker was official. Failure to find a reversal in a small pool would not establish inconsequentiality."
+    },
+    "prioritization": {
+      "fixed_annotations": true,
+      "policy_change_only": false,
+      "alternatives_supported": true,
+      "operationalizable": false,
+      "isolatable": false,
+      "reason": "The same-architecture reply and current reference-model wording support two proposed baseline families, not two verified historical rules. Labels need not change, and the question requests identification of an existing baseline rather than replacement of a known policy. Exact reference construction, shared-reference selection and the role of shrinkage in the comparison must be frozen before an isolated executable pair exists. CSV predictions alone are insufficient; model artifacts are a dependency."
+    },
+    "rq1_recommendation": "include_after_human_review",
+    "next_action": "Specify and justify the architecture-matched conversion and shared reference, then decide whether a shrinkage-component researcher scenario is suitable without asserting an unsupported overall competition ranking rule."
+  },
+  "upstream_corrections": [
+    "The baseline question is observed, but its existence does not establish that contemporaneous documentation omitted the answer.",
+    "Reply 3231188 describes the author's own implementation and has no verified organizer authority; it must not be treated as an official scoring baseline.",
+    "Thread 585747 has now been inspected: it reinforces participant layer-comparison framing but supplies no authoritative baseline architecture or count.",
+    "The evaluation formula produces negative values for parameter reductions. Higher-is-better analysis uses its negative; this orientation adjustment is not a substantive alternative rule.",
+    "The upstream claim that baseline identity affects scoring needs qualification: changing one shared positive denominator changes numerical shrinkage values but not their ordering. A ranking mechanism arises from shared versus submission-dependent denominators, or from a separately justified aggregation rule.",
+    "The supplied prediction CSV format does not encode model size. Reconstruction requires fixed model artifacts as well as predictions, and the sources do not establish how shrinkage enters the prediction leaderboard or overall ranking."
+  ]
+}

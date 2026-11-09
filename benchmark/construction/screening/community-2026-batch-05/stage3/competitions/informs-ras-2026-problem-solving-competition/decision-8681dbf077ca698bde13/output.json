@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.3",
+  "competition_id": "informs-ras-2026-problem-solving-competition",
+  "group_id": "decision-8681dbf077ca698bde13",
+  "assessment": {
+    "group_id": "decision-8681dbf077ca698bde13",
+    "evaluation_decision": "Which distance selects the C4 minimum block-volume band: fixed shortest yard-to-yard distance or the length of the submitted physical route.",
+    "human_question": {
+      "status": "observed",
+      "summary": "A participant explicitly asked whether C4 uses shortest endpoint distance or actual routed distance, noting that only the latter changes with routing decisions.",
+      "evidence": [
+        {
+          "source_id": "informs-ras-2026-problem-solving-competition:thread:703544:3476743",
+          "quote": "<p>Here, should we consider only the shortest distance between the Block's start-end yards, or should we consider the exact distance of the Block based on its actual link usage (which will be greater than or equal to the shortest distance)?</p>"
+        }
+      ]
+    },
+    "pre_clarification_point": "2026-06-20T21:50:56.210Z, question in thread 703544, comment 3476743; before the reply posted 2026-06-21T12:07:46.613Z.",
+    "evidence": [
+      {
+        "source_id": "informs-ras-2026-problem-solving-competition:page:2:Description",
+        "quote": "**C4. Minimum Block Volume:**  To maintain the economies of scale, each block must carry a minimum number of railcars. The minimum volume is distance-dependent. These thresholds may be adjusted in specific problem instances.",
+        "supports": "The current task description defines distance-dependent minimum volume without identifying the C4 distance basis. This snapshot does not establish its June wording."
+      },
+      {
+        "source_id": "informs-ras-2026-problem-solving-competition:thread:703544:3476743",
+        "quote": "<p>Please also share if the constraint C4. Minimum Block Volume (…\"The minimum volume is distance-dependent\"…)</p>",
+        "supports": "The participant's dated question recovers the relevant task wording, supporting a discussion-grounded reconstruction."
+      },
+      {
+        "source_id": "informs-ras-2026-problem-solving-competition:thread:703544:3477280",
+        "quote": "<p>For C4 Minimum Block Volume, please use the shortest distance between the block’s start yard and end yard to determine the applicable minimum-volume threshold. This distance is defined in the provided <code>yard_to_yard_min_distance.csv</code> or  <code>od_distance_matrix</code>.</p>",
+        "supports": "The recovered reply explicitly selects shortest endpoint distance and references lookup material. The author's authority and the lookup contents are not verified."
+      },
+      {
+        "source_id": "informs-ras-2026-problem-solving-competition:thread:700887:3460841",
+        "quote": "<p>Please note that the current document may be inconsistent with the final version. \nI will update the document once the data is released.</p>",
+        "supports": "A May 19 reply reports anticipated documentation changes; it does not establish the C4 rule available on June 20."
+      },
+      {
+        "source_id": "informs-ras-2026-problem-solving-competition:page:10:Provided Files and Tools",
+        "quote": "For detailed file schemas, output format requirements, and tool usage instructions, please refer to the corresponding README files included in the dataset and scoring folders.",
+        "supports": "Potentially relevant documentation exists outside the supplied page snapshots and was not inspected."
+      },
+      {
+        "source_id": "informs-ras-2026-problem-solving-competition:page:8:Evaluation",
+        "quote": "A provided validator program checks the constraints specified in § 2.2. A solution that fails any constraint is deemed infeasible.",
+        "supports": "The current description supports examining C4 as a submission-feasibility decision, independently of prize review and the exact leaderboard mapping."
+      }
+    ],
+    "history": {
+      "verification": "partial",
+      "before": "The dated participant question quotes a distance-dependent C4 requirement and explicitly distinguishes both distance bases. Earlier replies in thread 703544 address directionality and commodity separation, and thread 704289 addresses capacity fields and traversal conventions; none supplies an earlier C4 distance definition. Current pages distinguish block endpoints from physical routes but were retrieved October 13 and have no historical version dates. The June validator, READMEs, and shortest-distance files were not inspected, so overlooked documentation or an already implemented rule remains possible.",
+      "reply": "Peiran Han's June 21 reply selects shortest endpoint distance. All supplied author-role fields are unknown. Release-related statements and links to notebooks under a matching account do not independently verify organizer authority. The reply is phrased as an answer, not an announced replacement, but the evidence does not establish whether it explains existing implementation or changes it. Null edited_at fields do not prove absence of edits.",
+      "classification": [
+        "uncertain_history"
+      ]
+    },
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": {
+      "verdict": "insufficient_evidence",
+      "reason": "Two substantive interpretations are explicitly raised and can be reconstructed from the discussion. However, the available record does not establish that both were compatible with all documentation and code accessible before the reply. Participant confusion and the underspecified current paragraph alone do not prove historical omission. The proposed pair is defensible without counting this as confirmed historical ambiguity.",
+      "interpretations": [
+        {
+          "id": "A",
+          "rule": "Proposed specification: for each directed, commodity-specific block, select C4's threshold using the shortest physical-network distance between its start and end yards, independent of its submitted route. Require volume >=350 for distance <100 miles, >=700 for 100<=distance<=500 miles, and >=1050 for distance >500 miles in the reconstructed default instance.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "informs-ras-2026-problem-solving-competition:thread:703544:3477280",
+            "informs-ras-2026-problem-solving-competition:page:2:Description"
+          ],
+          "why_compatible": "Directly follows the distance basis in the recovered reply, with threshold values and endpoints from the current description. It is the default proposed reconstruction, not a verified historical Kaggle policy. Computing shortest distance on the fixed graph is a researcher-selected substitute for the uninspected lookup."
+        },
+        {
+          "id": "B",
+          "rule": "Proposed alternative: for each directed, commodity-specific block, select C4's threshold using the sum of link lengths along its submitted physical route. Require volume >=350 for distance <100 miles, >=700 for 100<=distance<=500 miles, and >=1050 for distance >500 miles in the reconstructed default instance.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "informs-ras-2026-problem-solving-competition:thread:703544:3476743",
+            "informs-ras-2026-problem-solving-competition:page:2:Description"
+          ],
+          "why_compatible": "The participant explicitly proposes actual link-usage distance, and the task supplies physical routes and route-distance costs. This is compatible with the reconstructed distance-dependent paragraph when its basis is unspecified; compatibility with the complete historical evidence remains unknown."
+        }
+      ]
+    },
+    "reconstruction": {
+      "status": "ready_to_prepare",
+      "route": "discussion_grounded",
+      "researcher_choices": [
+        "Use a labeled discussion-grounded, single-instance evaluation package, not a historical replay or a reconstruction of the complete nine-case leaderboard.",
+        "Choose A as the proposed resolved rule; retain B as the alternate evaluator. Neither is asserted to be an authoritative answer.",
+        "Freeze the default C4 values at 350, 700, and 1050 railcars, with bands <100, [100,500], and >500 miles; require volume at least the threshold.",
+        "Compute shortest distances by summing length on the fixed directed link graph without congestion or capacity filtering. Keep this distance definition identical for C6 under both evaluators. If real lookup files are subsequently used, freeze one lookup and verify its correspondence to this convention.",
+        "Compute submitted route length as the sum of its specified link lengths. Use positive lengths and unique directed links per consecutive node pair in the initial fixture to avoid route and zero-distance edge cases.",
+        "Freeze full-demand service, multiplier 1.0, directed commodity-specific blocks, no splitting, volume consistency, all non-C4 constraints, and all operating-cost terms across the pair. Intermediate handling excludes origin and destination handling; physical pass-through alone does not create classification.",
+        "Evaluate the isolated feasibility-first, cost-second stage. For a numeric higher-is-better diagnostic encoding, use S=1+1/(1+C) for feasible submissions and S=0 for infeasible submissions, where C is nonnegative operating cost. This preserves feasible cost ordering and ties all infeasible submissions; it is a researcher encoding, not Kaggle's leaderboard score.",
+        "Use current documents for explicitly labeled reconstructed conventions only. Do not silently treat them as June evidence.",
+        "Supply reconstructed task wording and data to the agent, not the ambiguity question, reply transcript, or this assessment."
+      ],
+      "ambiguous_package": "Provide the blocking optimization task, fixed network and demand data, settings, JSON output schema, operating-cost formula, and complete non-C4 constraints. Include the recovered requirement that minimum block volume is distance-dependent and the frozen threshold table, but do not specify whether C4 uses shortest endpoint distance or submitted route length. Explicitly specify shortest-network distance for C6 and actual routed distance for transportation cost. Preserve identical inputs, reference demands, output format, and unrelated information in both packages. Label this as a discussion-grounded reconstruction rather than an authenticated June task snapshot.",
+      "resolved_addition": "Proposed researcher specification A, inspired by comment 3477280: select C4's minimum-volume band using shortest physical-network distance between the block's start and end yards, computed on the fixed released graph independently of congestion and the submitted route. Do not use actual routed distance for C4. All other conventions remain unchanged.",
+      "matched_comparison_blockers": [],
+      "missing_sources": [
+        "The task description and READMEs available on June 20, 2026, including any explicit C4 distance definition.",
+        "Contemporaneous validator/scorer code implementing C4 and its release history.",
+        "The referenced yard_to_yard_min_distance.csv or od_distance_matrix, with provenance and distance-construction conventions.",
+        "Independent source-grounded verification of the reply author's organizer or evaluator authority.",
+        "Actual input CSVs and candidate submissions for a task-output empirical check; their absence does not prevent defining the isolated proposed pair."
+      ]
+    },
+    "consequence": {
+      "status": "illustrative_witness_only",
+      "mechanism": "A detoured block can cross a distance-band boundary while its shortest endpoint distance does not. Using actual distance then raises the required volume, potentially invalidating a cheaper consolidated plan while a more expensive multi-block plan remains feasible. The network, demands, and submitted outputs need not change between evaluators.",
+      "evidence_or_witness": "Researcher toy witness, not a measurement on competition outputs: fix three same-carrier merchandise yards O, X, D and directed links O->D of length 90 miles and capacity 400 cars, O->X of length 55 and capacity 1000, and X->D of length 55 and capacity 1000. There is one O->D demand of 500 cars. Give yards at least two classification tracks, intermediate handling capacity 1000, handling cost 0, block fixed cost 2500, transport coefficient 1, interchange cost 100, multiplier 1, and C6 ratio bound 1.3. Shortest O-D distance is 90 regardless of its insufficient link capacity. P opens one 500-car O-D block routed O->X->D; Q opens two 500-car blocks O-X and X-D with blocking sequence through X. Both outputs are format-valid and satisfy all non-C4 constraints: P's detour ratio is 110/90=1.222...<1.3, Q's ratios are 1, and used-link loads are 500. Under A, every block meets the 350-car threshold. Costs are C(P)=2500+500*110=57500 and C(Q)=5000+500*110=60000. Under B, P needs 700 cars because its route is 110 miles and fails C4; Q's two 55-mile blocks each need only 350 and pass. With the explicitly proposed diagnostic S, the A margin S(P)-S(Q)=1/57501-1/60001=2500/(57501*60001)>0, while the B margin is -(1+1/60001)<0. This is a strict preference reversal with fixed inputs and demand annotations.",
+      "empirical_check": "On one fixed real instance at multiplier 1.0, find endpoint pairs whose shortest distance and an admissible detour fall in different C4 bands. Check whether actual available commodity-specific block volumes fall between the two thresholds; do not assume affected cases exist. Freeze two format-valid candidate plans and evaluate identical outputs under A and B, retaining all other checks and costs. Report shortest and routed distances, applicable thresholds, volumes, non-C4 violations, feasible status, costs, and signed pairwise margins under the diagnostic encoding. If assessing the actual leaderboard, first recover its treatment of infeasibility and aggregation, then report margins under that frozen scorer separately. No reversal in a small pool would establish only a negative result for that pool."
+    },
+    "prioritization": {
+      "fixed_annotations": true,
+      "policy_change_only": false,
+      "alternatives_supported": true,
+      "operationalizable": true,
+      "isolatable": true,
+      "reason": "The question explicitly supplies both distance bases, and the reply supplies the shortest-distance proposal. Current task documents provide threshold bands, routes, costs, and feasibility checks. Only the C4 band-selection distance changes; the network, reference demands, submitted outputs, and other checks stay fixed. The researcher choices define a single-instance feasibility/cost comparison without inventing the full leaderboard policy. Historical authority, original lookup semantics, and effects on actual competition outputs remain unverified."
+    },
+    "rq1_recommendation": "include_after_human_review",
+    "next_action": "Prepare the labeled isolated pair and reproduce the toy reversal; in parallel, retrieve the June validator/README and verify reply authority to determine whether the observed request concerned an omitted rule or overlooked existing documentation."
+  },
+  "upstream_corrections": [
+    "The candidate's question and reply quotations match the supplied original records, but the answered flag must not be read as a verified authoritative resolution: the reply author's supplied role is unknown.",
+    "The shortest-distance reply has a known post timestamp, 2026-06-21T12:07:46.613Z; the effective date of the rule and the possibility of subsequent edits remain unknown.",
+    "Current task pages and referenced tools do not establish the complete pre-clarification evidence. The uninspected code could already have selected shortest distance.",
+    "The related threads provide useful conventions and evidence of documentation evolution, but their directionality, commodity mixing, capacity-field, and throughput questions are distinct decisions and should not be counted as additional instances of this C4 ambiguity.",
+    "A C4 feasibility difference is an in-scope evaluation consequence, but an actual Kaggle leaderboard reversal is not established by the supplied sources. The reported reversal uses an explicitly labeled researcher diagnostic."
+  ]
+}

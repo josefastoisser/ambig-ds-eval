@@ -1,0 +1,19 @@
+{
+  "checked_on": "2026-11-02",
+  "checks": [
+    {
+      "url": "https://www.kaggle.com/competitions/wine-quality-good-vs-bad-team/overview/Evaluation",
+      "result": "Not accessible through web tool; frozen original task inspected."
+    },
+    {
+      "url": "https://www.kaggle.com/competitions/wine-quality-good-vs-bad-team/discussion/449059",
+      "result": "No readable lines returned; full saved original thread inspected."
+    },
+    {
+      "url": "https://www.kaggle.com/m000sey/wine-eda-w-model-baseline",
+      "result": "Linked notebook inaccessible; no notebook implementation or predictions are claimed recovered."
+    }
+  ],
+  "new_authoritative_rule_recovered": false,
+  "scope": "All currently inventoried comments in both relevant threads are already supplied and inspected. Historical edits/versions and organizer authority remain unknown."
+}

@@ -1,0 +1,38 @@
+{
+  "retrieved_at": "2026-10-20T09:56:14.763094+00:00",
+  "operation": {
+    "method": "forums_topic_show",
+    "topic_id": 536515,
+    "page_size": 100,
+    "page_token": null
+  },
+  "sha256": "460239c15bd6b8455b0835bfd94d56cf805006b53039219faab4f4aa6fb14c4d",
+  "data": [
+    {
+      "id": 536515,
+      "title": "Does host get mistake about train and test data?",
+      "url": "/competitions/2024-flame-ai-challenge/discussion/536515",
+      "postDate": "2024-09-28T00:45:39.147Z",
+      "lastCommentDate": null,
+      "authorName": "Sam Bui",
+      "authorUrl": "https://www.kaggle.com/sambui22022517",
+      "votes": 0,
+      "commentCount": 1,
+      "forumName": "2024 FLAME AI Challenge",
+      "forumId": 5911403,
+      "content": "<p>I just see that train data only contains 9 samples while test contains 27 samples. Do you host just make a mistake ? </p>"
+    },
+    [
+      {
+        "id": 3000762,
+        "authorName": "Jen Zen Ho",
+        "authorUrl": "",
+        "postDate": "2024-09-28T04:13:26.867Z",
+        "content": "<p>Hi Sam, thanks for your query! This is intended - the training dataset consists of 150 sequences per case, but we request that you make predictions over a much smaller time window than that. This means in terms of number of sequences it is well balanced between train/test.</p>",
+        "votes": 0,
+        "replies": []
+      }
+    ],
+    ""
+  ]
+}

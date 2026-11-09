@@ -1,0 +1,327 @@
+{
+  "access": {
+    "human_release_review": "pending",
+    "rebuild": "Existing local Kaggle archive only; no acquisition performed.",
+    "release_permission": "No general redistribution permission established. Source competition rules remain frozen host-only. Review rights/participation terms before public release."
+  },
+  "downloads": 0,
+  "metric_source": "Current Evaluation prose, retrieved 2026-10-17T01:04:59.178152+00:00. No official executable metric implementation recovered; linked images uninspected.",
+  "paid_agent_runs": 0,
+  "quote_verification": "Saved original task/discussion bodies in screening-evidence.json inspected; no new network requests.",
+  "raw_archive": {
+    "members_consumed": [
+      "train/new_house_transactions.csv",
+      "test.csv",
+      "sample_submission.csv"
+    ],
+    "other_members": "Excluded from construction and forecasting; archive retained unchanged.",
+    "path": "downloads/china-real-estate-demand-prediction/china-real-estate-demand-prediction.zip",
+    "sha256": "6a53614159d065197d5f1d574a8386ce2e10732feeea63079c2a1eee9c07b124"
+  },
+  "screening": {
+    "preparation_queues/prepare.json": {
+      "bytes": 63392,
+      "sha256": "df7b35ba2cc1d3fa7a3531f78145a34e880207deba1c84f82713563592aed6bd"
+    },
+    "stage1/threads/china-real-estate-demand-prediction/603372/output.json": {
+      "bytes": 2397,
+      "sha256": "a512f9f0bdc74407b17cd2abf4aaa33d7f27128563d2fe2b2ee67426066efcda"
+    },
+    "stage2/competitions/china-real-estate-demand-prediction/evidence/decision-b81506ba031e1fc17e1c.json": {
+      "bytes": 100440,
+      "sha256": "5897724c933d78e8b011ea6e2b70505ec46a2898c393af6e3704d24db5464d91"
+    },
+    "stage2/competitions/china-real-estate-demand-prediction/groups.json": {
+      "bytes": 7572,
+      "sha256": "6eb1a1fb053a4574a63bb163e19690822481f837edfb4809f7d464d17d76abb7"
+    },
+    "stage3/competitions/china-real-estate-demand-prediction/decision-b81506ba031e1fc17e1c/output.json": {
+      "bytes": 14349,
+      "sha256": "47b8d3da796bd39eae7daa4b553e3f823d842e310bfcb1f16a7387cff64e6c87"
+    }
+  },
+  "screening_hash_note": "Queue evidence_sha256 is an assembly identity; preparation_spec.json fixes actual on-disk bytes. Current queue, active group index and original evidence byte hashes are all pinned.",
+  "source_records": [
+    {
+      "author_name": null,
+      "author_role": null,
+      "created_at": null,
+      "page_name": "data-description",
+      "retrieved_at": "2026-10-17T01:04:59.178152+00:00",
+      "source_id": "china-real-estate-demand-prediction:page:0:data-description",
+      "url": "https://www.kaggle.com/competitions/china-real-estate-demand-prediction/overview/data-description"
+    },
+    {
+      "author_name": null,
+      "author_role": null,
+      "created_at": null,
+      "page_name": "Description",
+      "retrieved_at": "2026-10-17T01:04:59.178152+00:00",
+      "source_id": "china-real-estate-demand-prediction:page:1:Description",
+      "url": "https://www.kaggle.com/competitions/china-real-estate-demand-prediction/overview/Description"
+    },
+    {
+      "author_name": null,
+      "author_role": null,
+      "created_at": null,
+      "page_name": "Evaluation",
+      "retrieved_at": "2026-10-17T01:04:59.178152+00:00",
+      "source_id": "china-real-estate-demand-prediction:page:2:Evaluation",
+      "url": "https://www.kaggle.com/competitions/china-real-estate-demand-prediction/overview/Evaluation"
+    },
+    {
+      "author_name": null,
+      "author_role": null,
+      "created_at": null,
+      "page_name": "rules",
+      "retrieved_at": "2026-10-17T01:04:59.178152+00:00",
+      "source_id": "china-real-estate-demand-prediction:page:3:rules",
+      "url": "https://www.kaggle.com/competitions/china-real-estate-demand-prediction/overview/rules"
+    },
+    {
+      "author_name": null,
+      "author_role": null,
+      "created_at": null,
+      "page_name": "abstract",
+      "retrieved_at": "2026-10-17T01:04:59.178152+00:00",
+      "source_id": "china-real-estate-demand-prediction:page:4:abstract",
+      "url": "https://www.kaggle.com/competitions/china-real-estate-demand-prediction/overview/abstract"
+    },
+    {
+      "author_name": null,
+      "author_role": null,
+      "created_at": null,
+      "page_name": "Prizes",
+      "retrieved_at": "2026-10-17T01:04:59.178152+00:00",
+      "source_id": "china-real-estate-demand-prediction:page:5:Prizes",
+      "url": "https://www.kaggle.com/competitions/china-real-estate-demand-prediction/overview/Prizes"
+    },
+    {
+      "author_name": null,
+      "author_role": null,
+      "created_at": null,
+      "page_name": "foundational-rules",
+      "retrieved_at": "2026-10-17T01:04:59.178152+00:00",
+      "source_id": "china-real-estate-demand-prediction:page:6:foundational-rules",
+      "url": "https://www.kaggle.com/competitions/china-real-estate-demand-prediction/overview/foundational-rules"
+    },
+    {
+      "author_name": "AmbrosM",
+      "author_role": "unknown",
+      "created_at": "2025-08-24T11:19:41.849Z",
+      "page_name": null,
+      "retrieved_at": "2026-10-17T21:33:25.706272+00:00",
+      "source_id": "china-real-estate-demand-prediction:thread:600671:opening",
+      "url": "https://www.kaggle.com/competitions/china-real-estate-demand-prediction/discussion/600671"
+    },
+    {
+      "author_name": "Lazylo",
+      "author_role": "unknown",
+      "created_at": "2025-08-25T03:52:14.747Z",
+      "page_name": null,
+      "retrieved_at": "2026-10-17T21:33:25.706272+00:00",
+      "source_id": "china-real-estate-demand-prediction:thread:600671:3274579",
+      "url": "https://www.kaggle.com/competitions/china-real-estate-demand-prediction/discussion/600671#comment-3274579"
+    },
+    {
+      "author_name": "MaxUhl98",
+      "author_role": "unknown",
+      "created_at": "2025-09-20T08:11:27.073Z",
+      "page_name": null,
+      "retrieved_at": "2026-10-17T21:33:25.706272+00:00",
+      "source_id": "china-real-estate-demand-prediction:thread:600671:3291728",
+      "url": "https://www.kaggle.com/competitions/china-real-estate-demand-prediction/discussion/600671#comment-3291728"
+    },
+    {
+      "author_name": "Racing DNA",
+      "author_role": "unknown",
+      "created_at": "2025-09-16T06:09:13.387Z",
+      "page_name": null,
+      "retrieved_at": "2026-10-17T21:33:25.706272+00:00",
+      "source_id": "china-real-estate-demand-prediction:thread:600671:3289495",
+      "url": "https://www.kaggle.com/competitions/china-real-estate-demand-prediction/discussion/600671#comment-3289495"
+    },
+    {
+      "author_name": "L13",
+      "author_role": "unknown",
+      "created_at": "2025-09-02T04:49:46.615Z",
+      "page_name": null,
+      "retrieved_at": "2026-10-17T21:33:28.305373+00:00",
+      "source_id": "china-real-estate-demand-prediction:thread:603372:opening",
+      "url": "https://www.kaggle.com/competitions/china-real-estate-demand-prediction/discussion/603372"
+    },
+    {
+      "author_name": "Lazylo",
+      "author_role": "unknown",
+      "created_at": "2025-09-02T06:31:44.997Z",
+      "page_name": null,
+      "retrieved_at": "2026-10-17T21:33:28.305373+00:00",
+      "source_id": "china-real-estate-demand-prediction:thread:603372:3280128",
+      "url": "https://www.kaggle.com/competitions/china-real-estate-demand-prediction/discussion/603372#comment-3280128"
+    },
+    {
+      "author_name": "Meet Babariya",
+      "author_role": "unknown",
+      "created_at": "2025-09-19T21:17:06.023Z",
+      "page_name": null,
+      "retrieved_at": "2026-10-17T21:33:28.305373+00:00",
+      "source_id": "china-real-estate-demand-prediction:thread:603372:3291528",
+      "url": "https://www.kaggle.com/competitions/china-real-estate-demand-prediction/discussion/603372#comment-3291528"
+    },
+    {
+      "author_name": "Mirko Ferretti",
+      "author_role": "unknown",
+      "created_at": "2025-09-20T08:50:21.203Z",
+      "page_name": null,
+      "retrieved_at": "2026-10-17T21:33:28.305373+00:00",
+      "source_id": "china-real-estate-demand-prediction:thread:603372:3291737",
+      "url": "https://www.kaggle.com/competitions/china-real-estate-demand-prediction/discussion/603372#comment-3291737"
+    },
+    {
+      "author_name": "Paritosh Kumar Tripathi",
+      "author_role": "unknown",
+      "created_at": "2025-10-25T07:23:07.523Z",
+      "page_name": null,
+      "retrieved_at": "2026-10-17T21:33:49.096303+00:00",
+      "source_id": "china-real-estate-demand-prediction:thread:613232:opening",
+      "url": "https://www.kaggle.com/competitions/china-real-estate-demand-prediction/discussion/613232"
+    },
+    {
+      "author_name": "Lazylo",
+      "author_role": "unknown",
+      "created_at": "2025-10-27T02:37:57.593Z",
+      "page_name": null,
+      "retrieved_at": "2026-10-17T21:33:49.096303+00:00",
+      "source_id": "china-real-estate-demand-prediction:thread:613232:3307442",
+      "url": "https://www.kaggle.com/competitions/china-real-estate-demand-prediction/discussion/613232#comment-3307442"
+    },
+    {
+      "author_name": "Sam Bui",
+      "author_role": "unknown",
+      "created_at": "2025-10-26T16:51:27.053Z",
+      "page_name": null,
+      "retrieved_at": "2026-10-17T21:33:49.096303+00:00",
+      "source_id": "china-real-estate-demand-prediction:thread:613232:3307308",
+      "url": "https://www.kaggle.com/competitions/china-real-estate-demand-prediction/discussion/613232#comment-3307308"
+    },
+    {
+      "author_name": "Mirko Ferretti",
+      "author_role": "unknown",
+      "created_at": "2025-10-26T16:58:04.913Z",
+      "page_name": null,
+      "retrieved_at": "2026-10-17T21:33:49.096303+00:00",
+      "source_id": "china-real-estate-demand-prediction:thread:613232:3307313",
+      "url": "https://www.kaggle.com/competitions/china-real-estate-demand-prediction/discussion/613232#comment-3307313"
+    },
+    {
+      "author_name": "Paritosh Kumar Tripathi",
+      "author_role": "unknown",
+      "created_at": "2025-10-26T17:05:01.337Z",
+      "page_name": null,
+      "retrieved_at": "2026-10-17T21:33:49.096303+00:00",
+      "source_id": "china-real-estate-demand-prediction:thread:613232:3307318",
+      "url": "https://www.kaggle.com/competitions/china-real-estate-demand-prediction/discussion/613232#comment-3307318"
+    },
+    {
+      "author_name": "Mirko Ferretti",
+      "author_role": "unknown",
+      "created_at": "2025-10-26T17:12:37.597Z",
+      "page_name": null,
+      "retrieved_at": "2026-10-17T21:33:49.096303+00:00",
+      "source_id": "china-real-estate-demand-prediction:thread:613232:3307321",
+      "url": "https://www.kaggle.com/competitions/china-real-estate-demand-prediction/discussion/613232#comment-3307321"
+    },
+    {
+      "author_name": "Paritosh Kumar Tripathi",
+      "author_role": "unknown",
+      "created_at": "2025-10-26T17:17:04.757Z",
+      "page_name": null,
+      "retrieved_at": "2026-10-17T21:33:49.096303+00:00",
+      "source_id": "china-real-estate-demand-prediction:thread:613232:3307323",
+      "url": "https://www.kaggle.com/competitions/china-real-estate-demand-prediction/discussion/613232#comment-3307323"
+    },
+    {
+      "author_name": "Sam Bui",
+      "author_role": "unknown",
+      "created_at": "2025-10-26T17:22:41.437Z",
+      "page_name": null,
+      "retrieved_at": "2026-10-17T21:33:49.096303+00:00",
+      "source_id": "china-real-estate-demand-prediction:thread:613232:3307325",
+      "url": "https://www.kaggle.com/competitions/china-real-estate-demand-prediction/discussion/613232#comment-3307325"
+    },
+    {
+      "author_name": "paperxd",
+      "author_role": "unknown",
+      "created_at": "2025-10-27T03:36:06.980Z",
+      "page_name": null,
+      "retrieved_at": "2026-10-17T21:33:49.096303+00:00",
+      "source_id": "china-real-estate-demand-prediction:thread:613232:3307456",
+      "url": "https://www.kaggle.com/competitions/china-real-estate-demand-prediction/discussion/613232#comment-3307456"
+    },
+    {
+      "author_name": "Mirko Ferretti",
+      "author_role": "unknown",
+      "created_at": "2025-10-27T08:30:28.480Z",
+      "page_name": null,
+      "retrieved_at": "2026-10-17T21:33:49.096303+00:00",
+      "source_id": "china-real-estate-demand-prediction:thread:613232:3307540",
+      "url": "https://www.kaggle.com/competitions/china-real-estate-demand-prediction/discussion/613232#comment-3307540"
+    },
+    {
+      "author_name": "Paritosh Kumar Tripathi",
+      "author_role": "unknown",
+      "created_at": "2025-10-26T17:03:02.710Z",
+      "page_name": null,
+      "retrieved_at": "2026-10-17T21:33:49.096303+00:00",
+      "source_id": "china-real-estate-demand-prediction:thread:613232:3307316",
+      "url": "https://www.kaggle.com/competitions/china-real-estate-demand-prediction/discussion/613232#comment-3307316"
+    },
+    {
+      "author_name": "Sam Bui",
+      "author_role": "unknown",
+      "created_at": "2025-10-26T17:21:58.143Z",
+      "page_name": null,
+      "retrieved_at": "2026-10-17T21:33:49.096303+00:00",
+      "source_id": "china-real-estate-demand-prediction:thread:613232:3307324",
+      "url": "https://www.kaggle.com/competitions/china-real-estate-demand-prediction/discussion/613232#comment-3307324"
+    },
+    {
+      "author_name": "Mirko Ferretti",
+      "author_role": "unknown",
+      "created_at": "2025-10-26T13:34:33.563Z",
+      "page_name": null,
+      "retrieved_at": "2026-10-17T21:33:49.096303+00:00",
+      "source_id": "china-real-estate-demand-prediction:thread:613232:3307213",
+      "url": "https://www.kaggle.com/competitions/china-real-estate-demand-prediction/discussion/613232#comment-3307213"
+    },
+    {
+      "author_name": "Paritosh Kumar Tripathi",
+      "author_role": "unknown",
+      "created_at": "2025-10-26T14:43:06.720Z",
+      "page_name": null,
+      "retrieved_at": "2026-10-17T21:33:49.096303+00:00",
+      "source_id": "china-real-estate-demand-prediction:thread:613232:3307235",
+      "url": "https://www.kaggle.com/competitions/china-real-estate-demand-prediction/discussion/613232#comment-3307235"
+    },
+    {
+      "author_name": "Mirko Ferretti",
+      "author_role": "unknown",
+      "created_at": "2025-10-26T14:47:48.053Z",
+      "page_name": null,
+      "retrieved_at": "2026-10-17T21:33:49.096303+00:00",
+      "source_id": "china-real-estate-demand-prediction:thread:613232:3307239",
+      "url": "https://www.kaggle.com/competitions/china-real-estate-demand-prediction/discussion/613232#comment-3307239"
+    },
+    {
+      "author_name": "Lazylo",
+      "author_role": "unknown",
+      "created_at": "2025-10-30T03:00:54.974Z",
+      "page_name": null,
+      "retrieved_at": "2026-10-17T21:33:54.396737+00:00",
+      "source_id": "china-real-estate-demand-prediction:thread:613821:opening",
+      "url": "https://www.kaggle.com/competitions/china-real-estate-demand-prediction/discussion/613821"
+    }
+  ],
+  "uninspected_attachment": "Thread 613821 announced whole test data; attachment not recovered, downloaded or used.",
+  "zero_target_source": "data-description explicitly defines absent month/sector entries as zero; numerical zero-denominator convention is a separate shared researcher completion."
+}

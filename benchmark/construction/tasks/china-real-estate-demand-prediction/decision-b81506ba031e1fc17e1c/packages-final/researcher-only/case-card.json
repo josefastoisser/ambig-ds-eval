@@ -1,0 +1,97 @@
+{
+  "A": {
+    "date": "2025-09-19T21:17:06.023Z",
+    "final_mask": "All August2023-July2024 months, 1152 rows",
+    "source_id": "china-real-estate-demand-prediction:thread:603372:3291528",
+    "validation_mask": "All August2022-July2023 months, 1152 rows"
+  },
+  "A_authority": {
+    "established": false,
+    "reason": "Participant proposal and tentative unauthenticated reply; no verified official private scoring horizon."
+  },
+  "B": {
+    "basis": "Researcher temporal complement inferred from separate public/private test-set family in generic foundational rules, not explicitly stated in discussion.",
+    "final_mask": "February-July2024, 576 rows",
+    "validation_mask": "February-July2023, 576 rows"
+  },
+  "acceptance": "Package creation does not establish robust two-way gains, historical fidelity, human acceptance or release permission.",
+  "adaptations": [
+    "Earlier labeled twelve-month periods replace original unlabeled Aug2024-Jul2025 horizon.",
+    "Univariate/panel subset excludes raw nearby-sector files, contemporaneous transaction features, retrospective POI, annual statistics and publication timing not established.",
+    "All public inputs reduced to target histories and known sector/calendar features.",
+    "Implicit zero targets follow source statement, not inferred or model-generated labels.",
+    "Missing-record provenance kept host-only to avoid exposing future zeros."
+  ],
+  "competition_id": "china-real-estate-demand-prediction",
+  "construction_route": "discussion_grounded_reconstruction_with_declared_interventions",
+  "data": {
+    "full_grid_rows": 6432,
+    "implicit_zero_rows_all_partitions": 999,
+    "provenance": "Each frozen split.json row records observed versus source-documented zero. Provenance flags are never staged for test.",
+    "sectors": 96,
+    "source_observed_rows": 5433,
+    "test": "Aug2023-Jul2024, 1152 rows",
+    "test_id_order": "Original sample order with years shifted back by one, identical to frozen split test order.",
+    "train": "Jan2019-Jul2022, 4128 rows",
+    "validation": "Aug2022-Jul2023, 1152 rows"
+  },
+  "downstream_meaning": {
+    "A": "Whole planning year",
+    "B": "Later procurement/budgeting horizon",
+    "status": "Researcher-proposed motivations, not verified organizer intentions."
+  },
+  "event_classification": "uncertain_history; proposed full-versus-complementary forecast coverage, not documented rule change",
+  "forecast_contract": {
+    "availability_assumption": "Local provided history through origin is treated as known; real historical release lags were not verified.",
+    "future_actuals": "No test-month targets, contemporaneous transactions, target-derived quantities or early-test updates for later predictions.",
+    "test_fit": "May refit train+validation through Jul2023. All 12 test months forecast at that fixed origin.",
+    "test_origin": "2023-07",
+    "validation_fit": "Train through Jul2022 only; validation labels select settings.",
+    "validation_origin": "2022-07"
+  },
+  "group_id": "decision-b81506ba031e1fc17e1c",
+  "metric": {
+    "direction": "maximize",
+    "formula": "e=abs(p-y)/y for y>0; if y=0 then e=0 when p=0 else infinity. If fraction(e>1)>0.30 return 0; otherwise 1-mean(e among e<=1)/fraction(e<=1).",
+    "quirk": "Negative valid scores are retained; zero gate failure can outrank a negative passing score.",
+    "range": [
+      -0.42857142857142855,
+      1
+    ],
+    "source_status": "Two-stage expression documented by recovered Evaluation; zero-target handling is researcher-selected and common.",
+    "superseded_stage3_choice": "Do not use max(abs(y),1e-8); later handoff specifies exact zero/infinity convention.",
+    "utility": ".7*rawScore+.3, diagnostic fixed before results"
+  },
+  "prior_exposure": "Exploratory reconstruction from publicly available/already inspected training labels; not untouched confirmatory data.",
+  "related_groups": [
+    {
+      "group_id": "decision-efe4d0d996b5bc38f11d",
+      "relationship": "Separate zero-convention question; held fixed here and not treated as a second independent clarification."
+    }
+  ],
+  "resolution": {
+    "authority": "unknown",
+    "date": "2025-09-20T08:50:21.203Z",
+    "status": "no_verified_clarification",
+    "tentative_reply": "china-real-estate-demand-prediction:thread:603372:3291737"
+  },
+  "scope": "discussion_grounded_forecast_horizon_reconstruction",
+  "shared_conventions": [
+    "All 1152 output rows required in frozen sample order under both masks",
+    "Finite nonnegative predictions; invalid separate from numerical score; no clipping of negative valid metric scores",
+    "Same source targets, zero fill, features, calendar, origin dates, runtime budgets and output mapping",
+    "Equal row weighting within selected mask; no month averaging",
+    "30 minutes, 2 CPUs, 4 GiB"
+  ],
+  "source_coverage": [
+    "Current pages have unknown historical publication/revision dates.",
+    "Later publication timing and attachment-release posts do not establish September scoring membership.",
+    "Attachment and metric images uninspected; source metric is reconstructed from explicit prose."
+  ],
+  "target": {
+    "public_and_output_column": "new_house_transaction_amount",
+    "source_column": "amount_new_house_transactions",
+    "source_typo": "Data-description target paragraph uses singular amount_new_house_transaction; actual CSV uses plural. Evaluation total amount governs, not price per m2.",
+    "units": "10,000 Chinese yuan total transaction amount"
+  }
+}

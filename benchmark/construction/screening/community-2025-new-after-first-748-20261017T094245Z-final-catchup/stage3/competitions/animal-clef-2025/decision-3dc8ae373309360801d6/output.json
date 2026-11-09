@@ -1,0 +1,128 @@
+{
+  "schema_version": "2.3",
+  "competition_id": "animal-clef-2025",
+  "group_id": "decision-3dc8ae373309360801d6",
+  "assessment": {
+    "group_id": "decision-3dc8ae373309360801d6",
+    "evaluation_decision": "Geometric versus arithmetic aggregation of fixed BAKS and BAUS components in a proposed reconstruction of final prediction scoring.",
+    "human_question": {
+      "status": "observed",
+      "summary": "A participant asked whether final evaluation would use BAKS and BAUS. The reply additionally specified their geometric-mean combination; the participant did not explicitly ask geometric versus arithmetic averaging.",
+      "evidence": [
+        {
+          "source_id": "animal-clef-2025:thread:575849:3191107",
+          "quote": "Can you please tell whether the final evaluation will be done using BAKS and BAUS ?"
+        }
+      ]
+    },
+    "pre_clarification_point": "2025-05-01T11:49:14.203Z, animal-clef-2025:thread:575849:3191107",
+    "evidence": [
+      {
+        "source_id": "animal-clef-2025:thread:575849:3191110",
+        "quote": "Yes, it will use <a href=\"https://www.kaggle.com/code/wildlifedatasets/balanced-accuracy\" target=\"_blank\">this script</a> which computes the geometric mean of BAKS and BAUS.",
+        "supports": "The recovered reply explicitly states the geometric combination and links an evaluator."
+      },
+      {
+        "source_id": "animal-clef-2025:page:6:Evaluation",
+        "quote": "The final accuracy is the *geometric* mean of the two accuracies.",
+        "supports": "The current Evaluation page specifies the aggregation, but its earlier availability is unverified."
+      },
+      {
+        "source_id": "animal-clef-2025:page:6:Evaluation",
+        "quote": "We decided to use the geometric mean `np.sqrt(x*y)` instead of the arithmetic mean `0.5*(x+y)` because the submission predicting all images as new individuals achieves 0% BAKS but 100% BAUS and its arithmetic mean would be 50% even though the model is useless.",
+        "supports": "The current task document explicitly contrasts two substantive aggregation rules and identifies an output trade-off. Arithmetic averaging is a rejected design alternative, not an established historical interpretation."
+      },
+      {
+        "source_id": "animal-clef-2025:thread:575838:3191104",
+        "quote": "You can use the <a href=\"https://www.kaggle.com/code/wildlifedatasets/balanced-accuracy\" target=\"_blank\">provided script</a> to compute the score on the training data.",
+        "supports": "A reply posted before the selected question already points to the same evaluator. Its actual contents and historical version were not recovered."
+      }
+    ],
+    "history": {
+      "verification": "partial",
+      "before": "The dated discussion establishes a participant request concerning final metrics. Before that request, another thread linked the balanced-accuracy evaluator, and the candidate thread opening mentioned balanced-accuracy code. Thus accessible code may already have answered the question. The supplied current Evaluation page clearly specifies geometric averaging, but its publication and revision history are unknown and cannot be inserted into E_before.",
+      "reply": "The reply by wildlifedatasets is dated 2025-05-01T11:53:48.093Z and states that final scoring uses the linked script computing the geometric mean of BAKS and BAUS. Its author_role is unknown; the account name, signature and organizer-like behavior do not independently verify authority. Current records do not establish whether the text was subsequently edited. Related deadline and solution-sharing threads provide no evidence of a metric replacement.",
+      "classification": [
+        "uncertain_history"
+      ]
+    },
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": {
+      "verdict": "insufficient_evidence",
+      "reason": "The human question does not establish omission or two rules compatible with E_before. Earlier discussion already referred participants to an evaluator whose historical contents are missing. The current page rejects arithmetic averaging and the recovered reply states geometric averaging. Consequently historical ambiguity is unconfirmed. Nevertheless, the document's explicit geometric/arithmetic contrast supports a labeled researcher intervention, not a historical replay.",
+      "interpretations": [
+        {
+          "id": "A",
+          "rule": "For each true known identity, compute the fraction of its query images predicted with that identity, then average these fractions equally across known identities to obtain BAKS. For each true unknown identity, compute the fraction predicted as new_individual, then average equally across unknown identities to obtain BAUS. Pool identities across species without an additional species average. The higher-is-better final score is sqrt(BAKS*BAUS).",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "animal-clef-2025:page:6:Evaluation",
+            "animal-clef-2025:thread:575849:3191110",
+            "animal-clef-2025:page:0:data-description"
+          ],
+          "why_compatible": "This is the proposed default specification, following the recovered geometric formula and class-balanced component descriptions. Pooling across species is explicitly researcher-selected. It is compatible with the proposed package, but neither complete evaluator equivalence nor membership in historical Theta(E_before) is verified."
+        },
+        {
+          "id": "B",
+          "rule": "Compute BAKS and BAUS exactly as in A, retaining the same inputs, annotations, identity balancing and species pooling. The higher-is-better final score is 0.5*(BAKS+BAUS).",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "animal-clef-2025:page:6:Evaluation"
+          ],
+          "why_compatible": "Arithmetic averaging is explicitly discussed as a rejected design alternative. It becomes compatible only with the researcher-intervention package that withholds the aggregation choice and its revealing rationale. It is not claimed to have been a plausible interpretation of the actual historical documentation."
+        }
+      ]
+    },
+    "reconstruction": {
+      "status": "ready_to_prepare",
+      "route": "researcher_intervention",
+      "researcher_choices": [
+        "Construct a synthetic aggregation-underspecification scenario rather than claim a historical replay.",
+        "Retain the task objective, database/query distinction, public inputs, reference identities, image_id rows and existing submission format unchanged across packages.",
+        "Freeze the component definitions as identity-macro accuracies: exact identity correctness for known animals and new_individual correctness for unknown animals.",
+        "Pool identity-level component accuracies across species, with no additional species weighting; this convention is researcher-selected rather than verified against the linked evaluator.",
+        "Require both known and unknown reference identity groups to be nonempty; preserve the same evaluation population in both packages.",
+        "Remove the aggregation sentence, the geometric-versus-arithmetic rationale and answer-revealing evaluator material from the ambiguous package. This is artificial removal of a currently documented answer and must be labeled an intervention.",
+        "Use A, geometric averaging, as the proposed resolved rule; B is the document-grounded rejected arithmetic alternative, not an authoritative historical policy.",
+        "Supply reconstructed task evidence to the agent, not the participant question or this assessment."
+      ],
+      "ambiguous_package": "An explicitly labeled researcher-intervention version of the supplied animal-identification task. Preserve unrelated task information, public data, fixed hidden identity annotations and submission format. State the frozen BAKS and BAUS definitions from A and that the two components determine a higher-is-better final score, but leave their combination unspecified. Do not expose the participant question, reply, aggregation rationale or evaluator content that supplies the combination.",
+      "resolved_addition": "Proposed researcher specification A: The final score is the geometric mean of the two fixed component accuracies, sqrt(BAKS*BAUS). This follows the recovered task document and reply but is not presented as an authority-verified historical clarification.",
+      "matched_comparison_blockers": [],
+      "missing_sources": [
+        "Evaluation page snapshot and revision history preceding 2025-05-01T11:49:14.203Z, needed to establish historical availability rather than to define this intervention.",
+        "Versioned contents of https://www.kaggle.com/code/wildlifedatasets/balanced-accuracy at the selected time, needed to verify historical implementation and prior disclosure.",
+        "Independent source identifying wildlifedatasets as an authorized competition representative."
+      ]
+    },
+    "consequence": {
+      "status": "illustrative_witness_only",
+      "mechanism": "Arithmetic averaging can prefer an output that succeeds only at rejecting unknown animals, while geometric averaging prefers an output with moderate success on both known and unknown animals.",
+      "evidence_or_witness": "Reproducible toy witness, not a measurement on Kaggle outputs: use ten fixed query images, five annotated as one database identity k and five annotated as one unknown identity u. Valid output P predicts new_individual on all ten images. Valid output Q predicts k on known images 1–2 and new_individual on known images 3–5; it predicts new_individual on unknown images 1–2 and k on unknown images 3–5. Thus P has (BAKS,BAUS)=(0,1), and Q has (0.4,0.4). Under A, S(P)=0 and S(Q)=0.4, giving margin S(P)-S(Q)=-0.4. Under B, S(P)=0.5 and S(Q)=0.4, giving margin +0.1. Inputs and true identities are unchanged; unknown correctness uses rejection without changing identity annotations. The current Evaluation page supplies the all-new prediction rationale, while Q and the calculations are researcher constructions.",
+      "empirical_check": "On a fixed labeled validation query set containing database-known and unknown identities, retain actual prediction files from a small unknown-rejection threshold sweep and an all-new baseline. Compute both scores using the frozen component conventions, then report each pair's geometric and arithmetic margins and any sign changes. Record the affected identities and species. This measures consequences on task-derived outputs; the toy witness and the single published solution score do not establish such effects."
+    },
+    "prioritization": {
+      "fixed_annotations": true,
+      "policy_change_only": false,
+      "alternatives_supported": true,
+      "operationalizable": true,
+      "isolatable": true,
+      "reason": "The Evaluation page explicitly contrasts sqrt(x*y) and 0.5*(x+y), grounding both rules for an intervention. They can be implemented while keeping component definitions, species pooling, inputs, identity annotations and predictions fixed. A strict toy reversal supplies a consequence mechanism. The human did not request replacement of a confirmed policy; the artificial removal is a researcher choice. Historical availability, author authority and real-output ranking effects remain unverified."
+    },
+    "rq1_recommendation": "include_after_human_review",
+    "next_action": "Review inclusion as an observed final-metric clarification request, without counting it as confirmed historical ambiguity. Prepare the explicitly labeled aggregation intervention using the frozen conventions; retrieve historical evaluator/page versions separately if historical classification is required."
+  },
+  "upstream_corrections": [
+    "The complete discussion supplies the reply timestamp: animal-clef-2025:thread:575849:3191110 was created at 2025-05-01T11:53:48.093Z. Earlier missing-evidence statements that the exact timestamp is unknown are outdated; author authority remains unknown.",
+    "The participant asked whether BAKS and BAUS apply to final evaluation, not explicitly whether their geometric mean is used. Aggregation enters through the reply and task document.",
+    "The current Evaluation page also explicitly discusses and rejects arithmetic averaging. This grounds an intervention alternative, but does not prove that both aggregation rules were compatible with historical E_before.",
+    "An earlier reply in thread 575838 linked the same evaluator before the selected question. Historical assessment must consider possible prior specification in that code rather than treat participant uncertainty as proof of omission.",
+    "The related deadline-update and solution-sharing threads were supplied and inspected here, not merely retrieval suggestions. Neither documents a scoring-rule change."
+  ]
+}

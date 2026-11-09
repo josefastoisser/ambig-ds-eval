@@ -1,0 +1,14 @@
+{
+  "status": "blocked",
+  "seed": 2026,
+  "prepare_sha256": "36f3208d4f2ac384de0596793dc6d510837df1914fdcbe3d3b6c54fe4fe81876",
+  "review_module_sha256": "d780fe6acc4c2edeb6e3b3fc0b15e3dcd6213845c24b68ae17086f171b3c3055",
+  "frozen_review_sha256": "24501c68018e294d2f3850375ea0e227eee61a1efb30bbb58f4ddadc2c0b6ae4",
+  "report_hashes": {
+    "case-card.json": "3bb981d36ca8e31f2f3e1f01857ed12a9db752af09d0e5e89dcc3e8003289527",
+    "sources.json": "89a376110aeb9bbe4a776c059397a73fd316f7a132698a5746dd6f459fd7b5b9",
+    "checks.json": "8e188c1a7fa82a37bc1d78e4c5a4a6175e7869273e8b0d6d32afe1453eebc8ea"
+  },
+  "packages_generated": false,
+  "package_hashes": null
+}

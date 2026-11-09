@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "all_common_T1_T2_instance_crops_equal": 19312,
+  "independent_numpy_slice_crop_probes": [
+    "train_pen1_orb_cam1_20250108_085204_0000",
+    "train_pen2_orb_cam1_20250108_082255_0004",
+    "train_pen2_tur_cam1_20250124_093638_0008",
+    "train_pen1_orb_cam1_20250108_085204_0000",
+    "train_pen2_orb_cam1_20250108_082255_0002",
+    "train_pen2_tur_cam2_20250120_082753_0008",
+    "train_pen1_tur_cam2_20250220_070021_0000",
+    "train_pen1_tur_cam2_20250220_091030_0003",
+    "train_pen2_tur_cam1_20250215_095748_0008"
+  ],
+  "native_boxes_and_row_ids_preserved": true
+}

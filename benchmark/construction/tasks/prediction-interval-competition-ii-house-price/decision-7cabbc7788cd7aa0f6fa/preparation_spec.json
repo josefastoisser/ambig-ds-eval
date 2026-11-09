@@ -1,0 +1,36 @@
+{
+  "date": "2026-10-18",
+  "competition_id": "prediction-interval-competition-ii-house-price",
+  "group_id": "decision-7cabbc7788cd7aa0f6fa",
+  "status": "ready_to_prepare_offline",
+  "scope": "main_candidate",
+  "construction_route": "discussion_grounded_reconstruction_with_declared_interventions",
+  "A_authority": {
+    "established": false,
+    "scope": "Actual Kaggle coverage unknown; both exact masks are proposed reconstructions."
+  },
+  "seed": 2026,
+  "inputs": [
+    {
+      "path": "RQ1/results/community-2025-new-after-first-748-20261017T094245Z/stage2/competitions/prediction-interval-competition-ii-house-price/evidence/decision-7cabbc7788cd7aa0f6fa.json",
+      "bytes": 110087,
+      "sha256": "27800a1ee08bba9bda372556a0b9ab4cdfd83d2546e0a3ec5012a8fa7405fc76"
+    },
+    {
+      "path": "downloads/prediction-interval-competition-ii-house-price/prediction-interval-competition-ii-house-price.zip",
+      "bytes": 21619027,
+      "sha256": "4cd42cdfe746ea64aaa434c49372a37446388ac23b6821d3a84d3223c0765d91"
+    },
+    {
+      "path": "RQ1/dataset/prediction-interval-competition-ii-house-price/decision-7cabbc7788cd7aa0f6fa/preparation-inputs/split.json",
+      "bytes": 2105653,
+      "sha256": "b9240e78eb7eece27ca78334b38b26422d07428c79c48709e46d7b5e29c22e51"
+    }
+  ],
+  "specification": "PREPARATION.md",
+  "specification_sha256": "e60c73e5c8e704fbc8b8f5d0189a493a5855fe9fd6a1b356ecd91559a6d7769d",
+  "packages_created": false,
+  "runner_checked": false,
+  "empirical_consequences": "pending",
+  "independent_human_review": "pending"
+}

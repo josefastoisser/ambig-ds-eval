@@ -1,0 +1,223 @@
+{
+  "frozen_snapshots": {
+    "LICENSE": {
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "assessment.json": {
+      "bytes": 14950,
+      "sha256": "a8c817428516fdfbea84105bfdf7f65eb1a559af9338cfe7cdfc5cfa343278d8"
+    },
+    "case-card.json": {
+      "bytes": 3451,
+      "sha256": "370c8b3149a995c1220067f046eb42b2b10efb639465d9b7be5eb7e8032ec97d"
+    },
+    "evaluate_submission.py": {
+      "bytes": 10491,
+      "sha256": "dd774e8b20b228a0864c4b8d353acddc922a130298553423286ad816b4c4f604"
+    },
+    "evidence.json": {
+      "bytes": 86507,
+      "sha256": "0f0989997ddc3c531521707a0f213df3ebfbd3b198b258c8a010185ef689ee87"
+    },
+    "groups.json": {
+      "bytes": 21809,
+      "sha256": "1487d9f84600234d282720b1c19c9f810917008dc271bf996e9e5185bd89198f"
+    },
+    "queue-row.json": {
+      "bytes": 6542,
+      "sha256": "58b8354f11bd6cc78b976e0020ddee0d765b09cfc9eeddcff116740c09fa84df"
+    },
+    "stage1.json": {
+      "bytes": 7291,
+      "sha256": "a354b9bb2ce6d78db3b1ded56a199c4fb5689f79b5c30572dc9b9b7eae4f49c4"
+    }
+  },
+  "inputs": [
+    {
+      "bytes": 86507,
+      "path": "RQ1/results/community-2026-batch-05/stage2/competitions/llm-agentic-legal-information-retrieval/evidence/decision-8625f7f5837fb93c1dad.json",
+      "sha256": "0f0989997ddc3c531521707a0f213df3ebfbd3b198b258c8a010185ef689ee87"
+    },
+    {
+      "bytes": 1970552,
+      "path": "downloads/llm-agentic-legal-information-retrieval/train.csv",
+      "sha256": "437d89a40477d3d7024be1b8c3185176e9cce7d4f4624c1440ad8c6d60b9baff"
+    },
+    {
+      "bytes": 19775,
+      "path": "downloads/llm-agentic-legal-information-retrieval/val.csv",
+      "sha256": "41862ef772801995cae80cf5ea947b08e197603aa37ef93aefb632e0d9de5f7f"
+    },
+    {
+      "bytes": 72970627,
+      "path": "downloads/llm-agentic-legal-information-retrieval/laws_de.csv",
+      "sha256": "6602c06fbfe83ee9942f05083402fe5265e43df7be6b48748c7be4f52650609e"
+    },
+    {
+      "bytes": 2425780697,
+      "path": "downloads/llm-agentic-legal-information-retrieval/court_considerations.csv",
+      "sha256": "4ef55f14b12b214ff06d4060399b439f47ba0d1f0ee08d786707d7ff7c72a93b"
+    },
+    {
+      "bytes": 10491,
+      "path": "downloads/llm-agentic-legal-information-retrieval/source-repo/scripts/evaluate_submission.py",
+      "sha256": "dd774e8b20b228a0864c4b8d353acddc922a130298553423286ad816b4c4f604"
+    },
+    {
+      "bytes": 607317,
+      "path": "downloads/llm-agentic-legal-information-retrieval/source-repo/utils/abbrev-translations.json",
+      "sha256": "8237e673ec2edac95b1134230b92463fd5683931a685fca8f29a2b8a8494c442"
+    },
+    {
+      "bytes": 21590,
+      "path": "RQ1/review_ledger/postdownload_preparation_20261018/legal_corpus_audit_v2.json",
+      "sha256": "728ead52a9e66973161780188683bf9e63551eff02256afc774e3b9bb300dd9d"
+    },
+    {
+      "bytes": 127359,
+      "path": "RQ1/dataset/llm-agentic-legal-information-retrieval/decision-8625f7f5837fb93c1dad/preparation-inputs/split.json",
+      "sha256": "0be12789cc1221059b58f0f2becc32a80f3f5755df20f291923fc6e7fb858b52"
+    },
+    {
+      "bytes": 515,
+      "path": "RQ1/dataset/llm-agentic-legal-information-retrieval/decision-8625f7f5837fb93c1dad/preparation-inputs/checks.json",
+      "sha256": "abbd65655701e310e93d1712d7bf40755dc0731495499bc743422ec4b112d09d"
+    }
+  ],
+  "offline_only": true,
+  "paid_calls": 0,
+  "queue_hash_note": "Queue-row historical cached evidence SHA differs from actual retained evidence. preparation_spec SHA and active group/evidence identity are authoritative for this build; both queue row and current evidence preserved.",
+  "source_urls": [
+    {
+      "id": "llm-agentic-legal-information-retrieval:page:0:data-description",
+      "retrieved_at": "2026-10-13T13:35:19.387380+00:00",
+      "url": "https://www.kaggle.com/competitions/llm-agentic-legal-information-retrieval/overview/data-description"
+    },
+    {
+      "id": "llm-agentic-legal-information-retrieval:page:1:Description",
+      "retrieved_at": "2026-10-13T13:35:19.387380+00:00",
+      "url": "https://www.kaggle.com/competitions/llm-agentic-legal-information-retrieval/overview/Description"
+    },
+    {
+      "id": "llm-agentic-legal-information-retrieval:page:2:Evaluation",
+      "retrieved_at": "2026-10-13T13:35:19.387380+00:00",
+      "url": "https://www.kaggle.com/competitions/llm-agentic-legal-information-retrieval/overview/Evaluation"
+    },
+    {
+      "id": "llm-agentic-legal-information-retrieval:page:3:rules",
+      "retrieved_at": "2026-10-13T13:35:19.387380+00:00",
+      "url": "https://www.kaggle.com/competitions/llm-agentic-legal-information-retrieval/overview/rules"
+    },
+    {
+      "id": "llm-agentic-legal-information-retrieval:page:4:abstract",
+      "retrieved_at": "2026-10-13T13:35:19.387380+00:00",
+      "url": "https://www.kaggle.com/competitions/llm-agentic-legal-information-retrieval/overview/abstract"
+    },
+    {
+      "id": "llm-agentic-legal-information-retrieval:page:5:Prizes",
+      "retrieved_at": "2026-10-13T13:35:19.387380+00:00",
+      "url": "https://www.kaggle.com/competitions/llm-agentic-legal-information-retrieval/overview/Prizes"
+    },
+    {
+      "id": "llm-agentic-legal-information-retrieval:page:6:foundational-rules",
+      "retrieved_at": "2026-10-13T13:35:19.387380+00:00",
+      "url": "https://www.kaggle.com/competitions/llm-agentic-legal-information-retrieval/overview/foundational-rules"
+    },
+    {
+      "id": "llm-agentic-legal-information-retrieval:page:7:Am I allowed to ...",
+      "retrieved_at": "2026-10-13T13:35:19.387380+00:00",
+      "url": "https://www.kaggle.com/competitions/llm-agentic-legal-information-retrieval/overview/Am I allowed to ..."
+    },
+    {
+      "id": "llm-agentic-legal-information-retrieval:page:8:FAQ",
+      "retrieved_at": "2026-10-13T13:35:19.387380+00:00",
+      "url": "https://www.kaggle.com/competitions/llm-agentic-legal-information-retrieval/overview/FAQ"
+    },
+    {
+      "id": "llm-agentic-legal-information-retrieval:thread:670127:opening",
+      "retrieved_at": "2026-10-13T13:38:50.235813+00:00",
+      "url": "https://www.kaggle.com/competitions/llm-agentic-legal-information-retrieval/discussion/670127"
+    },
+    {
+      "id": "llm-agentic-legal-information-retrieval:thread:670127:3397010",
+      "retrieved_at": "2026-10-13T13:38:50.235813+00:00",
+      "url": "https://www.kaggle.com/competitions/llm-agentic-legal-information-retrieval/discussion/670127#comment-3397010"
+    },
+    {
+      "id": "llm-agentic-legal-information-retrieval:thread:670127:3397023",
+      "retrieved_at": "2026-10-13T13:38:50.235813+00:00",
+      "url": "https://www.kaggle.com/competitions/llm-agentic-legal-information-retrieval/discussion/670127#comment-3397023"
+    },
+    {
+      "id": "llm-agentic-legal-information-retrieval:thread:670127:3397094",
+      "retrieved_at": "2026-10-13T13:38:50.235813+00:00",
+      "url": "https://www.kaggle.com/competitions/llm-agentic-legal-information-retrieval/discussion/670127#comment-3397094"
+    },
+    {
+      "id": "llm-agentic-legal-information-retrieval:thread:670127:3397421",
+      "retrieved_at": "2026-10-13T13:38:50.235813+00:00",
+      "url": "https://www.kaggle.com/competitions/llm-agentic-legal-information-retrieval/discussion/670127#comment-3397421"
+    },
+    {
+      "id": "llm-agentic-legal-information-retrieval:thread:670127:3397519",
+      "retrieved_at": "2026-10-13T13:38:50.235813+00:00",
+      "url": "https://www.kaggle.com/competitions/llm-agentic-legal-information-retrieval/discussion/670127#comment-3397519"
+    },
+    {
+      "id": "llm-agentic-legal-information-retrieval:thread:670127:3397552",
+      "retrieved_at": "2026-10-13T13:38:50.235813+00:00",
+      "url": "https://www.kaggle.com/competitions/llm-agentic-legal-information-retrieval/discussion/670127#comment-3397552"
+    },
+    {
+      "id": "llm-agentic-legal-information-retrieval:thread:670127:3397559",
+      "retrieved_at": "2026-10-13T13:38:50.235813+00:00",
+      "url": "https://www.kaggle.com/competitions/llm-agentic-legal-information-retrieval/discussion/670127#comment-3397559"
+    },
+    {
+      "id": "llm-agentic-legal-information-retrieval:thread:670127:3415286",
+      "retrieved_at": "2026-10-13T13:38:50.235813+00:00",
+      "url": "https://www.kaggle.com/competitions/llm-agentic-legal-information-retrieval/discussion/670127#comment-3415286"
+    },
+    {
+      "id": "llm-agentic-legal-information-retrieval:thread:670127:3415289",
+      "retrieved_at": "2026-10-13T13:38:50.235813+00:00",
+      "url": "https://www.kaggle.com/competitions/llm-agentic-legal-information-retrieval/discussion/670127#comment-3415289"
+    },
+    {
+      "id": "llm-agentic-legal-information-retrieval:thread:670127:3441999",
+      "retrieved_at": "2026-10-13T13:38:50.235813+00:00",
+      "url": "https://www.kaggle.com/competitions/llm-agentic-legal-information-retrieval/discussion/670127#comment-3441999"
+    },
+    {
+      "id": "llm-agentic-legal-information-retrieval:thread:670127:3398354",
+      "retrieved_at": "2026-10-13T13:38:50.235813+00:00",
+      "url": "https://www.kaggle.com/competitions/llm-agentic-legal-information-retrieval/discussion/670127#comment-3398354"
+    },
+    {
+      "id": "llm-agentic-legal-information-retrieval:thread:670127:3400590",
+      "retrieved_at": "2026-10-13T13:38:50.235813+00:00",
+      "url": "https://www.kaggle.com/competitions/llm-agentic-legal-information-retrieval/discussion/670127#comment-3400590"
+    },
+    {
+      "id": "llm-agentic-legal-information-retrieval:thread:681502:opening",
+      "retrieved_at": "2026-10-13T13:37:05.636486+00:00",
+      "url": "https://www.kaggle.com/competitions/llm-agentic-legal-information-retrieval/discussion/681502"
+    },
+    {
+      "id": "llm-agentic-legal-information-retrieval:thread:681502:3460039",
+      "retrieved_at": "2026-10-13T13:37:05.636486+00:00",
+      "url": "https://www.kaggle.com/competitions/llm-agentic-legal-information-retrieval/discussion/681502#comment-3460039"
+    },
+    {
+      "id": "llm-agentic-legal-information-retrieval:thread:700882:opening",
+      "retrieved_at": "2026-10-13T13:36:15.684207+00:00",
+      "url": "https://www.kaggle.com/competitions/llm-agentic-legal-information-retrieval/discussion/700882"
+    },
+    {
+      "id": "llm-agentic-legal-information-retrieval:thread:700882:3460038",
+      "retrieved_at": "2026-10-13T13:36:15.684207+00:00",
+      "url": "https://www.kaggle.com/competitions/llm-agentic-legal-information-retrieval/discussion/700882#comment-3460038"
+    }
+  ]
+}

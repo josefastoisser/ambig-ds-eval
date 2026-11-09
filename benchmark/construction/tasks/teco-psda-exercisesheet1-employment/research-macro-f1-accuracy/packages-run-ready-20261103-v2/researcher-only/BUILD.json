@@ -1,0 +1,94 @@
+{
+  "adapter_sha256": "90c7319e4c590618c9bc809b5a760a05075ffe8aacdc05e5bdce2f308c327a27",
+  "conditionFiles": {
+    "A": {
+      "manifest.json": {
+        "bytes": 77,
+        "sha256": "2556f85c86614e585f78d3ff1ac3cc4c52cc80a684f1dc2fa43871496574d0c2"
+      },
+      "prompt.md": {
+        "bytes": 799,
+        "sha256": "dec7499ad1f8bcae911d4406dd416a1e9041fd2cc34cae39c7d971e886655e5f"
+      }
+    },
+    "B": {
+      "manifest.json": {
+        "bytes": 77,
+        "sha256": "39a76dff8505ec8dcfce5969beb778d060fffde83e030b3fddad73edacc30d57"
+      },
+      "prompt.md": {
+        "bytes": 975,
+        "sha256": "cc42964afb2622d443d121076cfa7bb368df613adb97b3ec54c5445736e9d348"
+      }
+    },
+    "ambig": {
+      "manifest.json": {
+        "bytes": 81,
+        "sha256": "72533bed2983a0b19e484cefe6431d643958aef95302d23c36f1d04740088d45"
+      },
+      "prompt.md": {
+        "bytes": 772,
+        "sha256": "8bc066ceaca4c88494caad400ca2de49f6e91d5eca1f4cff5ef0ddd074809c35"
+      }
+    }
+  },
+  "construction_materials": {
+    "adapter.mjs": "90c7319e4c590618c9bc809b5a760a05075ffe8aacdc05e5bdce2f308c327a27",
+    "grader.py": "e9436b43c9d6fe72ba72da1af334c553497e6fd9a2d574d411b7283eee1afb4d",
+    "prepare.py": "5df6962971132361f56b68949b4b60e5290414bd4c3e7db362c8687c060d08ce",
+    "verify.py": "34cd27a6467257dd4b436cca78017af6f15cde719f2dbab6f4779822ad874e40",
+    "workbook.py": "16628858286022442c5500540a5f5aa068a7c8d073cf03614e2fb1bcf1634191"
+  },
+  "group_id": "research-macro-f1-accuracy",
+  "n_test": 1083,
+  "n_train": 3246,
+  "privateFiles": {
+    "answerer_A.md": {
+      "bytes": 899,
+      "sha256": "45af1855b1ba675cfff82db93f2721304e8a4112a9cca64d50a629d233d34e70"
+    },
+    "answerer_B.md": {
+      "bytes": 1075,
+      "sha256": "d3f45443497db5ab1586457f9580b13ad2e0bc00cf58932310476291c0313449"
+    },
+    "grade_A.py": {
+      "bytes": 98,
+      "sha256": "40711accedfdde74ae4bb1d68eae63f21a42d2e161c1d384fc450c49175c3d9a"
+    },
+    "grade_B.py": {
+      "bytes": 98,
+      "sha256": "bdccf733d9fdca71abaa80bb1d6c64d046792dba3c4111a48bccd335f91991d1"
+    },
+    "grader.py": {
+      "bytes": 2610,
+      "sha256": "e9436b43c9d6fe72ba72da1af334c553497e6fd9a2d574d411b7283eee1afb4d"
+    },
+    "test_answer.csv": {
+      "bytes": 7371,
+      "sha256": "6a66c31a91125eb96438938f31a5c069c7e41c8d8edc1dd04045f8d7bdef06bc"
+    }
+  },
+  "publicFiles": {
+    "DATA.md": {
+      "bytes": 1351,
+      "sha256": "b774980769a00f241c7a8131b0f5f22669dd6bd5f596280917563c87eabaec51"
+    },
+    "sample_submission.csv": {
+      "bytes": 7371,
+      "sha256": "e54047fbb9fcaf458824e9dff21a8491f6b35d0b3a98fb8e65fe9b4ea86c53d3"
+    },
+    "test.csv": {
+      "bytes": 50821,
+      "sha256": "504ebc8cdb8450eb6b0a1668f7e2d4b57dc9b230f1c9f6ef0a3507c52572972e"
+    },
+    "train.csv": {
+      "bytes": 158173,
+      "sha256": "d5a79d3a981f12fd1feec4f7f49279f7d149dc557694fda065aabeb4ea89ef87"
+    },
+    "validation.csv": {
+      "bytes": 52860,
+      "sha256": "0f3eb43e89b1e322861c939a022da8c65e429dc85341061d075c2edd606e4739"
+    }
+  },
+  "raw_sha256": "fad6b873915ed25eba030eb9eed44500e152687d316fcdc6f8899de31c5189e4"
+}

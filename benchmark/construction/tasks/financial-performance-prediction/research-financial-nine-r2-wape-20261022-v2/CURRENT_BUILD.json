@@ -1,0 +1,7 @@
+{
+  "build_sha256": "f9d08b8230b05da27922625c07193514f8d27e183cd2d787d16a0c68223435fb",
+  "canonical_build": "packages-ready",
+  "readiness_path": "READINESS.json",
+  "scientific_admission": false,
+  "validation_status": "offline_runner_checked"
+}

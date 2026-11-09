@@ -1,0 +1,21 @@
+{
+  "identities": {
+    "assets_equals_liabilities_plus_equity": {
+      "abs_residual_le_one_source_unit": 928,
+      "median_abs_residual": 0.0,
+      "n": 1624
+    },
+    "gross_profit_equals_revenue_minus_cost": {
+      "abs_residual_le_one_source_unit": 1428,
+      "median_abs_residual": 0.0,
+      "n": 1624
+    },
+    "operating_income_equals_gross_minus_expenses": {
+      "abs_residual_le_one_source_unit": 983,
+      "median_abs_residual": 0.0,
+      "n": 1624
+    }
+  },
+  "limits": "Accounting identities do not all hold exactly. No Q0 target may be inferred from other true Q0 targets during prediction. Candidate consistency projections must use nine forecasts only and be selected on validation, never repaired with held-out truth.",
+  "scope": "audit only, no repair or conditioning on held-out prediction performance"
+}

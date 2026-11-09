@@ -1,0 +1,63 @@
+{
+  "ambiguity": "insufficient_evidence",
+  "assessment_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage3/competitions/llm-agentic-legal-information-retrieval/decision-8625f7f5837fb93c1dad/output.json",
+  "assessment_sha256": "7b18f2ec724c93f513c5951c8df1cf50f2925b05356bb3c1b17373994b78d3f5",
+  "blockers": [],
+  "candidate_uids": [
+    "llm-agentic-legal-information-retrieval::670127::q2"
+  ],
+  "competition_id": "llm-agentic-legal-information-retrieval",
+  "consequence": "illustrative_witness_only",
+  "evaluation_decision": "Whether valid predicted citation IDs absent from the fixed gold citation set contribute false-positive penalties to per-query scoring.",
+  "evidence_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage2/competitions/llm-agentic-legal-information-retrieval/evidence/decision-8625f7f5837fb93c1dad.json",
+  "evidence_sha256": "9a6436874c5a40c53724386b4f1e3736467821fc6b42f7a3d3c65afe3cf010ec",
+  "fixed_annotations": true,
+  "group_id": "decision-8625f7f5837fb93c1dad",
+  "historical_verification": "partial",
+  "missing_sources": [
+    "Evaluation-page version available before the January 26 question, needed to determine historical ambiguity rather than to define the intervention.",
+    "Contemporary evaluator implementation or scored examples, needed to verify actual scoring behavior rather than to implement the proposed pair.",
+    "Missing body of comment 3397519 and unrecoverable historical edits or deletions; its relevance to this penalty decision is unknown."
+  ],
+  "next_action": "Prepare the explicitly labeled intervention with the frozen A/B rules, then retrieve validation data and fixed predictions to measure paired ranking margins. Separately seek the January evaluation-page or evaluator version to distinguish an omission from an already-specified F1 rule.",
+  "policy_change_only": false,
+  "preparation_priority": "high",
+  "priority_reason": "The opening question supports penalty versus no-penalty families, while the host reply and current evaluation page support A. B's exact denominator is explicitly researcher-selected. The comparison changes only the treatment of unmatched valid predictions, keeping labels, matching, output format, and aggregation fixed. Both formulas are implementable and a toy tie-to-preference witness is given. Preparation is for a labeled intervention; neither historical ambiguity nor consequences on competition data are confirmed.",
+  "queue": "prepare",
+  "reconstruction": "ready_to_prepare",
+  "reconstruction_route": "researcher_intervention",
+  "requires_human_review": true,
+  "researcher_choices": [
+    "Construct a labeled scoring-specification intervention, not a historical replay: deliberately replace explicit F1 and false-positive statements with an underspecified set-overlap scoring description.",
+    "Use A as the resolved rule, retaining the host's documented penalty decision and operationalizing it as current-document per-query F1.",
+    "Instantiate B by removing only the FP term from the F1 denominator; this precise formula is a researcher choice within the question-supported no-penalty family.",
+    "Treat semicolon-separated predictions as sets of canonical corpus IDs, deduplicate them, ignore their order, and use exact-ID equality in both rules.",
+    "Hold citation-ID equivalence issues outside this comparison; do not introduce identical-text matching.",
+    "Keep the same queries, gold annotations, retrieval corpus, valid-output constraints, and equally weighted query population in both conditions.",
+    "For A, score a jointly empty prediction and gold set as 1; for B, score an empty gold set as 1 regardless of predictions. Other zero-match, nonempty-gold cases score 0.",
+    "Do not supply the participant's question, discussion reply, or researcher evidence bundle to the benchmark agent. Preserve unrelated task facts and output-format requirements."
+  ],
+  "resolution": {
+    "authority_basis": "Competition page 7 explicitly identifies ari.jordan@omnilex.ai as the competition host. In comment 3397094, the same discussion author who supplied comment 3397010 identifies that exact address as their own. This is an explicit contact-identity linkage, not merely matching the displayed name. The penalty is directly clarified; the full F1 formula is its mathematical operationalization using the current evaluation document, and the empty-set convention is a researcher choice rather than an organizer quotation.",
+    "date": "2026-01-26T09:32:21.797Z",
+    "evidence": [
+      {
+        "quote": "<p>3) Yes, extra false positives be penalized and hurt the score.</p>",
+        "source_id": "llm-agentic-legal-information-retrieval:thread:670127:3397010"
+      }
+    ],
+    "rule": "Score each query by 2TP/(2TP+FP+FN), where TP=|P intersect Y|, FP=|P minus Y|, and FN=|Y minus P|, and average equally across queries; unmatched valid predicted citation IDs count as false positives. For the reconstructed package, assign score 1 when both sets are empty.",
+    "status": "authoritative_clarification"
+  },
+  "resolution_status": "authoritative_clarification",
+  "rq1_recommendation": "include_after_human_review",
+  "shortlisted": true,
+  "upstream_corrections": [
+    "The upstream historical period need not leave the clarification endpoint undated: comment 3397010 is recorded at 2026-01-26T09:32:21.797Z.",
+    "The current F1 page cannot establish that false-positive penalties were omitted before the question. Participant confusion and a reported documentation update do not prove historical ambiguity.",
+    "Although the API author_role is unknown, supplied evidence corroborates host authority through the author's explicitly stated email and the competition page's explicit identification of that email as the host contact; displayed-name matching alone would not suffice.",
+    "The no-penalty possibility supports a discussion-inspired alternative family, not a verified historical scoring rule. Its exact operational formula must be labeled as researcher-selected.",
+    "Later Recall@K discussion is retrieval benchmarking, not evidence that the competition used recall-only scoring. Later threshold advice is a mechanism lead, not a measured ranking reversal.",
+    "Hidden-query reevaluation and notebook-policy discussion in the same thread are separate decisions and are not part of this fixed-annotation citation-penalty comparison."
+  ]
+}

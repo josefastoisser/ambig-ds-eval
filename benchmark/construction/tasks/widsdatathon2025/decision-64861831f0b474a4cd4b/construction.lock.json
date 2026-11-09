@@ -1,0 +1,18 @@
+{
+  "seed": 2026,
+  "frozen_before_consequences": false,
+  "materials": {
+    "data.py": "ec255233c342340a3e19c98031e43dd886fe999ef9c253e512811582ed909752",
+    "grader.py": "9d48d178a458749b24b08348be1fcc2a6f2f21e55658a4f402044602a57c21a9",
+    "prepare.py": "e2658dbd77c3615a5bce54cd5c8475533cc736b0fb67ee317031e901663ebf3e",
+    "adapter.mjs": "07362ace4cda299b4863b2769df2fb2b44ad6a1d100873ff5b93c63f1ad0d7df",
+    "verify.py": "685b1272791187389f1db2765bb6ea9a4d516b19244f420c4eb9658b5ea72970",
+    "candidates.py": "11919fd9842340414dadf0e88058b491049c85de3ac3e556abf0be8da6995f22",
+    "case-card.json": "757a0e6ce76d4d136c2ce99966c9e507b13fdc0de4aa5abfa2ef17fbaed43773",
+    "candidate-protocol.json": "e345995a6ce7001ca6abe9390045dc534b059a8b1f3e6942f7d572de080459e0",
+    "data-audit.json": "9079044072d62ae82e5c89b21d38d204ef0450f65957c9d1875c70a1457b42d9",
+    "sources.json": "f1e06ebae4db9a686ea0b00b051353ab4a6c888193658264b90d183a017b879a"
+  },
+  "scientific_materials_frozen_before_consequences": true,
+  "post_consequence_revision": "Adapter-only JSON mapping equality repair; original lock retained in sources/initial-construction, original studied build in packages-old/pre-runner-fix; candidates, protocol, data, graders and prepare.py unchanged."
+}

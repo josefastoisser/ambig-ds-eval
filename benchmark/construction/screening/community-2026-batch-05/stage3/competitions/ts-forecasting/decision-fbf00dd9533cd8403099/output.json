@@ -1,0 +1,150 @@
+{
+  "schema_version": "2.3",
+  "competition_id": "ts-forecasting",
+  "group_id": "decision-fbf00dd9533cd8403099",
+  "assessment": {
+    "group_id": "decision-fbf00dd9533cd8403099",
+    "evaluation_decision": "Selection of the fixed test-row coverage masks for public and private scoring: chronological partition by ts_index versus random partition.",
+    "human_question": {
+      "status": "observed",
+      "summary": "Onur Koç asked whether the 25% public/75% private leaderboard partition was random or sequential by ts_index.",
+      "evidence": [
+        {
+          "source_id": "ts-forecasting:thread:667906:opening",
+          "quote": "<p>For the leaderboard split (25% public, 75% private), is the test data divided randomly or in sequential order according to ts_index?</p>"
+        }
+      ]
+    },
+    "pre_clarification_point": "2026-01-14T14:35:43.598Z, ts-forecasting:thread:667906:opening, before the reply posted at 2026-01-14T16:48:26.513Z",
+    "evidence": [
+      {
+        "source_id": "ts-forecasting:thread:667906:3391278",
+        "quote": "<p>The public 25% of the test data immediately follows the training data chronologically (by ts_index). The private 75% then immediately follows the public 25%, maintaining the sequential order.</p>",
+        "supports": "The recovered reply explicitly describes a chronological partition, but its author's authority is not verified."
+      },
+      {
+        "source_id": "ts-forecasting:page:2:Evaluation ",
+        "quote": "with I a set of lines that will be 25% of the test for the public leaderboard and the remaining 75% for the private leaderboard.",
+        "supports": "The current evaluation snapshot specifies coverage proportions without specifying the partition algorithm."
+      },
+      {
+        "source_id": "ts-forecasting:thread:667906:opening",
+        "quote": "<p>My validation on the last 10% of training data (ts_index 3241-3601) gives a score of 0.19, which closely matches my public LB score of 0.20.</p>",
+        "supports": "The participant reported validation/leaderboard comparisons, not a matched comparison under two partition rules."
+      },
+      {
+        "source_id": "ts-forecasting:thread:669586:opening",
+        "quote": "<p>Note to all participants, we would like to remind you that a top ranking notebook on the public leaderboard does not necessarily equate to a good private score.</p>",
+        "supports": "A later thread warns about public/private performance differences; this does not establish the partition algorithm."
+      },
+      {
+        "source_id": "ts-forecasting:thread:684808:opening",
+        "quote": "<p>Are the data of the public list and the private list equally distributed</p>",
+        "supports": "A later participant asked about distributional similarity, a related but distinct issue."
+      },
+      {
+        "source_id": "ts-forecasting:page:7:Tips",
+        "quote": "Another difficulty lies in the fact that the underlying process is probably not completely stable with ts_index/time.",
+        "supports": "The current task material supplies a discussion-grounded reason to investigate time-dependent performance differences, not proof of historical availability or an observed reversal."
+      },
+      {
+        "source_id": "ts-forecasting:page:5:foundational-rules",
+        "quote": "Which data belongs to which set will not be made available to Participants.",
+        "supports": "The current foundational rules contain a membership-nondisclosure provision that creates tension with an identifiable chronological mask; its contemporaneous wording and applicability have not been established."
+      }
+    ],
+    "history": {
+      "verification": "partial",
+      "before": "The dated question establishes that the participant knew the 25%/75% proportions and considered random and chronological splitting. No contemporaneous task-page version or partition implementation is supplied. October snapshots cannot establish January wording. Sequential prediction requirements concern permitted information use, not necessarily leaderboard partitioning.",
+      "reply": "A data COMPANY replied on January 14, 2026 with an explicit chronological description. All supplied author-role fields are unknown, and the coverage notes say organizer roles are not recoverable from this endpoint. Later posts by the same named author do not independently verify authority. The January 23 warning supplies no algorithm; the March horizon discussion concerns temporal meaning and leakage, and the March distribution question has no recovered reply. None can silently enter the January pre-reply evidence.",
+      "classification": [
+        "uncertain_history"
+      ]
+    },
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": {
+      "verdict": "insufficient_evidence",
+      "reason": "Two substantive partition families are explicitly raised, and the recovered answer describes one. However, the evidence does not establish whether January documentation already specified the split or whether the reply was authoritative. Thus historical membership of both rules in Theta(E_before) is unverified. Both are defensible alternatives for a labeled discussion-grounded reconstruction, not established Kaggle policies. The current nondisclosure provision also requires contextual care rather than treating potentially conflicting instructions as proof of multiple compatible rules.",
+      "interpretations": [
+        {
+          "id": "A",
+          "rule": "Proposed chronological specification: sort the same test rows by ascending ts_index with a frozen tie-breaker; assign the first k rows to public scoring and the remaining rows to private scoring. Compute the same frozen weighted score separately on each mask. The quota k and boundary convention remain to be frozen.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "ts-forecasting:thread:667906:opening",
+            "ts-forecasting:thread:667906:3391278",
+            "ts-forecasting:page:2:Evaluation "
+          ],
+          "why_compatible": "The chronological family directly follows the recovered reply. Row-level tie handling and exact quota are researcher specifications for the proposed package, not recovered historical details."
+        },
+        {
+          "id": "B",
+          "rule": "Proposed random-row specification: select k test rows uniformly without replacement, independently of labels, predictions and ts_index, for a public mask fixed across submissions; use its complement for private scoring. Compute the same frozen weighted score on each mask. The pseudorandom algorithm, seed and quota remain to be frozen.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "ts-forecasting:thread:667906:opening",
+            "ts-forecasting:page:2:Evaluation "
+          ],
+          "why_compatible": "Random division is explicitly proposed by the participant. Uniform row sampling is a researcher instantiation of that source-supported family, compatible with a reconstruction that supplies proportions but omits the partition method. Historical compatibility is not verified."
+        }
+      ]
+    },
+    "reconstruction": {
+      "status": "needs_researcher_specification",
+      "route": "discussion_grounded",
+      "researcher_choices": [
+        "Use A as the proposed default resolved specification; do not attribute it to a verified organizer.",
+        "Hold every test input, reference target, row weight and submitted prediction fixed; change only leaderboard coverage masks.",
+        "Use row-level rather than entity-level or timestamp-block random sampling for proposed B; this is a researcher instantiation, not a recovered implementation.",
+        "Pending: freeze the exact quota and rounding rule, and whether A may divide rows sharing the boundary ts_index. If it may, freeze a deterministic id tie-breaker.",
+        "Pending: freeze B's pseudorandom algorithm and seed before inspecting labels or candidate score differences; retain its mask across all submissions.",
+        "Freeze the current displayed score as a reconstruction convention: sqrt(1 - clip(sum(w*(y-p)^2)/sum(w*y^2), 0, 1)), with higher scores better. This does not establish the metric used in January.",
+        "Pending: freeze treatment of zero denominators and invalid numeric outputs, identically for A and B.",
+        "Preserve the supplied output contract, public features and unrelated sequential-prediction constraints. Keep researcher access to evaluation annotations separate from agent-visible task evidence.",
+        "Do not turn the current membership-nondisclosure language into an invented historical omission. If that language must be altered for the proposed package, explicitly label the alteration as a researcher intervention."
+      ],
+      "ambiguous_package": "Prepare a labeled reconstruction containing the task objective, public-data schema, CSV id/prediction output contract, permitted-information constraints, a frozen weighted score, and the public/private proportions. Leave only the coverage-mask algorithm unspecified. Do not provide the participant's question, reply thread, or this assessment to the benchmark agent. Preserve identical data and unrelated wording between packages, and disclose any intervention needed to handle membership-nondisclosure language.",
+      "resolved_addition": "Proposed researcher specification, not a verified historical answer: A uses the earliest approximately 25% of test rows ordered by ts_index for public scoring and the chronological remainder for private scoring, with quota and tie handling to be frozen.",
+      "matched_comparison_blockers": [
+        "Exact quota, chronological boundary/tie convention, and random-mask algorithm and seed are not yet frozen.",
+        "Identical denominator-zero and invalid-output handling must be specified.",
+        "The treatment of membership-nondisclosure wording must be explicit so the proposed package does not contain an unexamined instruction conflict."
+      ],
+      "missing_sources": [
+        "Contemporaneous January evaluation and partition documentation, for historical verification.",
+        "Source-grounded author-role or competition-host verification for the January 14 reply.",
+        "Actual partition implementation or mask, for historical implementation verification.",
+        "Public data files and labeled evaluation outputs, not supplied here, for empirical assessment."
+      ]
+    },
+    "consequence": {
+      "status": "plausible_unverified",
+      "mechanism": "A chronological private mask emphasizes the latest test period, whereas a random private mask samples across the full test period. Two fixed, valid predictors with crossing time-dependent weighted squared-error profiles could exchange preferences. Clipping can also turn a preference into a tie. This is a coverage effect with unchanged annotations, not construction of new labels.",
+      "evidence_or_witness": "The participant's validation comparisons in ts-forecasting:thread:667906:opening and the current instability warning in ts-forecasting:page:7:Tips motivate the mechanism. They do not demonstrate a same-output reversal. No reproducible toy witness or measurements on task outputs are supplied.",
+      "empirical_check": "After freezing the pair, score at least two independently generated, sequentially valid prediction files against the same labeled holdout rows and weights under both masks. Report public and private margins Delta_A=S_A(P)-S_A(Q) and Delta_B=S_B(P)-S_B(Q), including clipping-induced ties; no margins have yet been measured. Plot weighted residual differences by ts_index and repeat the random-family analysis across prespecified draws to distinguish systematic temporal-population effects from accidental sampling variation. Use one precommitted mask for the benchmark comparison. A failure to find reversal in this small pool would not prove equivalence."
+    },
+    "prioritization": {
+      "fixed_annotations": true,
+      "policy_change_only": false,
+      "alternatives_supported": true,
+      "operationalizable": false,
+      "isolatable": true,
+      "reason": "The question explicitly supplies random and chronological families, and the reply supplies chronological direction. Both can be isolated as coverage masks while fixing annotations, predictions and the metric. Operationalization remains pending exact boundary/quota conventions and a precommitted random procedure; a favorable selected random realization alone would not establish systematic consequences. Historical authority uncertainty is separate from these preparation judgments."
+    },
+    "rq1_recommendation": "include_after_human_review",
+    "next_action": "Freeze and document the quota, boundary/tie convention, random-mask procedure, shared numeric edge handling, and membership-nondisclosure treatment. Seek authority and contemporary-document verification separately, without making archive completeness a prerequisite for the labeled reconstruction."
+  },
+  "upstream_corrections": [
+    "The candidate's answered flag records an explicit reply, not a verified authoritative resolution; supplied author-role metadata remain unknown.",
+    "The October evaluation snapshot establishes neither January wording nor the implemented partition.",
+    "Public/private score warnings, horizon semantics and distributional-similarity questions do not independently determine the partition algorithm.",
+    "The group description references a February scoring-update thread, but that thread is not supplied and cannot establish a metric history here.",
+    "The participant's validation scores compare different validation populations and do not demonstrate consequential ambiguity for fixed outputs and fixed annotations."
+  ]
+}

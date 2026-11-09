@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "competition_id": "filament-segmentation-2026",
+  "decision": "candidate_found",
+  "coverage_limitations": [
+    "Task documents are incomplete current snapshots; historical page versions are not supplied.",
+    "Discussion coverage is reported complete for the current API content, but historical edits, deletions, and author roles are not recoverable.",
+    "Linked notebooks, public data, code, and external sources are not included."
+  ],
+  "candidates": [
+    {
+      "candidate_id": "q1",
+      "evaluation_decision": "How submitted empty masks contribute to the evaluation score.",
+      "type_tags": [
+        "metric"
+      ],
+      "human_question": [
+        {
+          "source_id": "filament-segmentation-2026:thread:728474:opening",
+          "quote": "This suggests that the current metric may incorrectly reward empty predictions. Could the organizers please check how empty masks and unmatched ground-truth instances are handled by the evaluator?"
+        },
+        {
+          "source_id": "filament-segmentation-2026:thread:728474:3504183",
+          "quote": "Can you check this out?"
+        }
+      ],
+      "why_in_scope": "The request directly questions how empty submitted predictions are scored, prompted by reported high scores for all-empty masks.",
+      "alternatives_explicitly_mentioned": [],
+      "reply_evidence": [
+        {
+          "source_id": "filament-segmentation-2026:thread:728474:3514997",
+          "quote": "<p>For future readers, we have addresses this issue. The updated text in <strong>Overview</strong> shows the changes.</p>"
+        }
+      ],
+      "task_evidence": [
+        {
+          "source_id": "filament-segmentation-2026:page:1:Announcements",
+          "quote": "- **[Aug 7, 2026]** We are going to update our evaluation methodology to address the raised issues. The details are explained below. The new scoring metric will be in effect soon; all previous submissions will be updated as well. The exact time the leaderboard is to be updated depends on when Kaggle resets the scoring mechanism."
+        }
+      ],
+      "context_flags": [
+        "answered",
+        "possible_bug",
+        "possible_rule_change",
+        "unclear_history"
+      ],
+      "stage2_question": "What rule and implementation governed empty masks on July 23, and did the subsequent update fix an implementation bug, change the scoring specification, or both?"
+    },
+    {
+      "candidate_id": "q2",
+      "evaluation_decision": "Whether and how ground-truth instances without matching predictions are penalized.",
+      "type_tags": [
+        "matching",
+        "metric"
+      ],
+      "human_question": [
+        {
+          "source_id": "filament-segmentation-2026:thread:728474:opening",
+          "quote": "Could the organizers please check how empty masks and unmatched ground-truth instances are handled by the evaluator?"
+        },
+        {
+          "source_id": "filament-segmentation-2026:thread:728474:3503901",
+          "quote": "It would be great if the organizers to fix the scoring system. The less filaments I predict, the higher my score gets."
+        }
+      ],
+      "why_in_scope": "The comments question the scoring treatment of missed reference instances rather than merely expressing leaderboard disappointment.",
+      "alternatives_explicitly_mentioned": [],
+      "reply_evidence": [
+        {
+          "source_id": "filament-segmentation-2026:thread:728474:3514997",
+          "quote": "<p>For future readers, we have addresses this issue. The updated text in <strong>Overview</strong> shows the changes.</p>"
+        }
+      ],
+      "task_evidence": [
+        {
+          "source_id": "filament-segmentation-2026:page:10:Leaderboard Ranking",
+          "quote": "\\text{PQ}(Y, \\hat{Y}) = \\frac{\\sum_{(\\mathbf{y}, \\hat{\\mathbf{y}}) \\in TP} \\text{IoU}(\\mathbf{y}, \\hat{\\mathbf{y}})}{|TP| + 0.5 |FP| + 0.5 |FN|}"
+        }
+      ],
+      "context_flags": [
+        "answered",
+        "possible_bug",
+        "possible_rule_change",
+        "unclear_history"
+      ],
+      "stage2_question": "Did the contemporaneous specification define penalties for unmatched ground-truth instances, did the evaluator implement them, and how did that treatment change with the announced PQ update?"
+    }
+  ],
+  "exclusion_summary": "Acknowledgments and repeated score reports were not treated as separate clarification requests. Task-page metric descriptions and rubric provisions without corresponding human questions were not independently nominated."
+}

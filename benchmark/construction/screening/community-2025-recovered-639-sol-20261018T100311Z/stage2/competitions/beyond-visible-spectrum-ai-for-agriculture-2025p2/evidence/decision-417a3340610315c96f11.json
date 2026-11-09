@@ -1,0 +1,286 @@
+{
+  "schema_version": "2.0",
+  "competition_id": "beyond-visible-spectrum-ai-for-agriculture-2025p2",
+  "decision_group": {
+    "evaluation_decision": "Which class comparisons, sample counts, or repeated sampling runs the requested FID submission values represent.",
+    "candidate_uids": [
+      "beyond-visible-spectrum-ai-for-agriculture-2025p2::575897::q2"
+    ],
+    "historical_period": {
+      "start": null,
+      "end": null,
+      "description": "Rules applicable to the question asked on 2025-05-04T14:03:41.000Z; the timing and nature of the reported dataset-description update are unknown. Later retrieved task text is supporting evidence, not an established contemporaneous regime."
+    },
+    "additional_thread_ids": [],
+    "document_source_ids": [
+      "beyond-visible-spectrum-ai-for-agriculture-2025p2:page:0:data-description",
+      "beyond-visible-spectrum-ai-for-agriculture-2025p2:page:5:Evaluation"
+    ],
+    "uncertainty_notes": [
+      "Submission-value count, class comparisons, and repeated sampling are grouped because the question asks what evaluations produce 20 values from 10 files, rather than independently asking about sampling precision.",
+      "The two-repeat sampling explanation was explicitly withdrawn; it is not treated as an established rule.",
+      "The retrieved data description states 10 FID values and 50 generated images per class, while the Evaluation page states 20 FID values. Their historical applicability is unknown.",
+      "No separate later-regime group is created because no supplied candidate independently asks about a verified later rule regime."
+    ],
+    "missing_evidence": [
+      "Historical versions of the data description and Evaluation page applicable on 2025-05-04.",
+      "Timestamp and substance of the reported dataset-description update and the reply edit withdrawing the sampling explanation.",
+      "Contemporaneous evaluation code, submission examples, or authoritative clarification mapping each required FID value to its class comparison and sampling procedure."
+    ],
+    "group_id": "decision-417a3340610315c96f11"
+  },
+  "candidate_questions": [
+    {
+      "candidate_id": "q2",
+      "evaluation_decision": "What class-level comparisons or repeated sampling runs account for the required 20 FID values when there are only 10 evaluation files.",
+      "type_tags": [
+        "coverage",
+        "metric"
+      ],
+      "human_question": [
+        {
+          "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025p2:thread:575897:3193518",
+          "quote": "and also i dont undertstand there are only 10 files, how are we supposed to generate 20 values."
+        }
+      ],
+      "why_in_scope": "In context, this asks which evaluations produce the submitted scores, not merely how to format a CSV. The reply interprets it as a question about per-class sampling and repeated FID computations.",
+      "alternatives_explicitly_mentioned": [
+        "For each of 10 classes, sample 10 real cubes and generate 10 synthetic cubes, then repeat once to produce 20 FID values; the reply later labels this explanation invalid.",
+        "Generate 50 images for each disease level and calculate FID per class, with 10 FID values stated in the current data description.",
+        "Submit 20 FID values, as stated in the current Evaluation page."
+      ],
+      "reply_evidence": [
+        {
+          "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025p2:thread:575897:3193568",
+          "quote": "for each class, we randomly sample 10 real cubes, generate 10 synthetic ones, and compute FID. We repeat this process once more, so 10 classes × 2 repeats = 20 FID values."
+        },
+        {
+          "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025p2:thread:575897:3193568",
+          "quote": "<p>edit: the hosts updated the dataset description without notification. the above explanation is invalid</p>"
+        }
+      ],
+      "task_evidence": [
+        {
+          "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025p2:page:0:data-description",
+          "quote": "2. Generate 50 new images corresponding to the number of evaluation images, maintaining the target class characteristics."
+        },
+        {
+          "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025p2:page:0:data-description",
+          "quote": "· 10 FID values corresponding to 10 disease level."
+        },
+        {
+          "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025p2:page:5:Evaluation",
+          "quote": "· 20 FID values."
+        }
+      ],
+      "context_flags": [
+        "possible_rule_change",
+        "unclear_history"
+      ],
+      "stage2_question": "What did contemporaneous documentation and evaluation code require each of the 20 values to represent? Verify the reported update and its timing, distinguishing a scoring-rule change from a documentation or submission-count correction; the supplied sampling explanation was explicitly withdrawn.",
+      "candidate_uid": "beyond-visible-spectrum-ai-for-agriculture-2025p2::575897::q2",
+      "competition_id": "beyond-visible-spectrum-ai-for-agriculture-2025p2",
+      "thread_id": "575897",
+      "question_dates": [
+        {
+          "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025p2:thread:575897:3193518",
+          "created_at": "2025-05-04T14:03:41.000Z"
+        }
+      ]
+    }
+  ],
+  "task_documents": [
+    {
+      "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025p2:page:0:data-description",
+      "page_name": "data-description",
+      "url": "https://www.kaggle.com/competitions/beyond-visible-spectrum-ai-for-agriculture-2025p2/overview/data-description",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T06:00:30.980083+00:00",
+      "text": "Task Description\n\nDetailed submission in \nhttps://www.kaggle.com/code/eenysh/fid-computing-and-submission?kernelSessionId=238182542\n\nParticipants are required to develop the generative AI that generate the hyperspectral images of disease infected crop by prompt of given disease ratio.\n\nThe training data and evaluation data are classified into 10 disease level, percentage intervals of 10% each:\n\n· Level 1: 0–10%\n\n· Level 2: 10–20%\n\n· Level 3: 20–30%\n\n· ...\n\n· Level 10: 90–100%\n\nFor each disease level, participants must:\n\n2. Generate 50 new images corresponding to the number of evaluation images, maintaining the target class characteristics.\n\n3. Calculate the Fréchet Inception Distance (FID) between the generated images and the evaluation images for each class.\n\nSubmission Format\n\nSubmission Format\n\nParticipants must submit a CSV file containing:\n\n· 10 FID values corresponding to 10 disease level.\n\n· Columns should be named as Prediction\n\n· Values must be real numbers (float).\n\nID\tPrediction\n1\tFID\n2\tFID\n3\tFID\n4\tFID\n5\tFID\n6\tFID\n7\tFID\n8\tFID\n9\tFID\n10\tFID\n11\tFID\n12\tFID\n13\tFID\n14\tFID\n15\tFID\n16\tFID\n17\tFID\n18\tFID\n19\tFID\n20\tFID\n\n"
+    },
+    {
+      "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025p2:page:1:Winner Announcement",
+      "page_name": "Winner Announcement",
+      "url": "https://www.kaggle.com/competitions/beyond-visible-spectrum-ai-for-agriculture-2025p2/overview/Winner Announcement",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T06:00:30.980083+00:00",
+      "text": "@aryan208  @bobonlolo  @loricbobon @niniaaaa @xypercuber @bodhisattamaiti @suayptalha\n\nCongratulations on your performance on the private leaderboard.\n\nBased on the private leaderboard. Please send me (robeson1010@gmail.com) the following materials to confirm your score and finalize the competition report:\n\nYour trained model for inference. (Or source code)\nAn introduction doc of the model you used and training strategies, you can also publish it on Kaggle discussion or Code.\nInformation about you or your team is used to create certification.\nWe will announce the result after confirmation\n"
+    },
+    {
+      "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025p2:page:2:Description",
+      "page_name": "Description",
+      "url": "https://www.kaggle.com/competitions/beyond-visible-spectrum-ai-for-agriculture-2025p2/overview/Description",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T06:00:30.980083+00:00",
+      "text": "This task challenges participants to generate high-quality synthetic hyperspectral data that replicates the spectral features of real-world agricultural imagery. By creating realistic synthetic datasets, participants will help address data scarcity and enhance the performance of deep learning models. This task aims to reduce the reliance on costly and time-intensive data collection, paving the way for scalable AI-driven solutions in precision agriculture."
+    },
+    {
+      "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025p2:page:3:rules",
+      "page_name": "rules",
+      "url": "https://www.kaggle.com/competitions/beyond-visible-spectrum-ai-for-agriculture-2025p2/overview/rules",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T06:00:30.980083+00:00",
+      "text": "# Introduction\n\nParticipants from all over the world can take part in the challenge. \nYou must be over 18, or of legal age in your jurisdiction, in order to participate.\n\n\n# Timing and duration\nThe Crop disease challenge will take place online from **20 April to 20 May 2025**.\n\n\n# Creating and submitting a solution\n\n\n\n1. For the challenge, you will have access to the training datasets and a range of tools in the form of a Jupyter notebook (Starter Pack). No other datasets can be used for the development of your solution. However, pre-trained models are allowed.\n\n- The data for this competition is available in the Kaggle webpage. It can be downloaded or processed using Kaggle's computing services.\n\n- Here is a short code example for data reading and processing the data ([Starter](https://www.kaggle.com/code/robeson/starter)).\n\n2. Each participant will be allowed to upload their solutions every 12 hours (to avoid overload and unfair behaviors).\n\n3. The final submission of your solution must be made by **20 July, 2025**, and each valid submission must consist of a Jupyter notebook with the implementation of their final algorithm to allow the Organizers to reproduce the predictions.\n\n# Challenge evaluation\nThe evaluation of the solutions submitted will be performed in two stages:\n\n1. Quantitative analysis: live scoring of the quality of your solution throughout the challenge, which will be visible on the leaderboard on this platform; \n\n2. Qualitative analysis of your code performed by the Organizers. The qualitative analysis is performed only for proving the validity and reproducibility of your solution.\n\nThe final score is based solely on the quantitative evaluation. However, if the solution turns out to be not reproducible, or if any concerns about its validity arise, the organizers reserve the right to contact the team leader of the corresponding team to resolve such issues. If the issues cannot be resolved, the team will not be eligible to receive prizes.\n\nFor more details on the metrics, see the Metrics section in the Data page.\n"
+    },
+    {
+      "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025p2:page:4:abstract",
+      "page_name": "abstract",
+      "url": "https://www.kaggle.com/competitions/beyond-visible-spectrum-ai-for-agriculture-2025p2/overview/abstract",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T06:00:30.980083+00:00",
+      "text": "The \"Beyond Visible Spectrum: AI for Sustainable Agriculture\" challenge unites cutting-edge hyperspectral imaging with advanced AI techniques to revolutionize precision farming. This initiative invites researchers, industry experts, and students from around the globe to develop innovative solutions that address the pressing issues of crop disease detection and data scarcity in agriculture. There are two main tasks in the challenge. \n\n# Hyperspectral Data Analysis for Crop Disease Classification\n\nThe first task focuses on hyperspectral data analysis for crop disease classification. Participants are tasked with designing deep learning models that accurately distinguish between diseased and healthy crop areas using real hyperspectral imagery. This approach leverages the unique capability of hyperspectral sensors—which capture detailed spectral information beyond the visible spectrum—to detect subtle physiological changes in crops. By enabling early and precise disease detection, the task aims to reduce yield losses and mitigate the economic impacts of crop diseases.\n\n# Exploring Synthetic Hyperspectral Data Generation\n\nThe second task centers on synthetic hyperspectral data generation. Here, participants explore the potential of generative models such as GANs, VAEs, and diffusion models to create high-fidelity synthetic datasets that mirror the spectral characteristics of real agricultural imagery. This synthetic data serves as a critical augmentation tool, helping to overcome the challenges posed by limited annotated datasets and enhancing the robustness and generalization capabilities of AI models. The ability to simulate a range of crop conditions, including varying stages of disease progression, is expected to foster the development of more resilient and scalable AI-driven solutions.\n\nThe challenge is built on the success of previous competitions, which have shown growing participation and interest.  In last year, a total of 190 people from more than 10 countries in Europe, Asia and North America entered the competition by the deadline date, with a total of 126 submissions of results.\n\nParticipants will work with comprehensive, pre-processed hyperspectral remote sensing datasets obtained via UAV-mounted sensors covering wavelengths from 450 to 950 nm. These datasets, comprising high-resolution patches with rich spectral detail, provide a realistic testing ground for innovative techniques aimed at addressing modern agricultural challenges.\n\nUltimately, the \"Beyond Visible Spectrum\" challenge is more than just a competition—it is a dynamic forum for interdisciplinary collaboration that bridges the gap between state-of-the-art AI research and real-world agricultural applications. By driving advancements in crop disease monitoring and synthetic data generation, the initiative aspires to contribute significantly to global food security and sustainable farming practices, paving the way for a smarter, more resilient future in agriculture.\n\n# Workshop/conference\nThis challenge is part of the conference on \"IEEE International Conference on Image Processing, IEEE ICIP 2025\". \n"
+    },
+    {
+      "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025p2:page:5:Evaluation",
+      "page_name": "Evaluation",
+      "url": "https://www.kaggle.com/competitions/beyond-visible-spectrum-ai-for-agriculture-2025p2/overview/Evaluation",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T06:00:30.980083+00:00",
+      "text": "Submission File\n\nParticipants must submit a CSV file containing:\n\n· 20 FID values.\n\n· Columns should be named as Prediction\n\n· Values must be real numbers (float).\n\nID\tPrediction\n1\tFID\n2\tFID\n3\tFID\n4\tFID\n5\tFID\n6\tFID\n7\tFID\n8\tFID\n9\tFID\n10\tFID\n11\tFID\n12\tFID\n13\tFID\n14\tFID\n15\tFID\n16\tFID\n17\tFID\n18\tFID\n19\tFID\n20\tFID"
+    },
+    {
+      "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025p2:page:6:foundational-rules",
+      "page_name": "foundational-rules",
+      "url": "https://www.kaggle.com/competitions/beyond-visible-spectrum-ai-for-agriculture-2025p2/overview/foundational-rules",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T06:00:30.980083+00:00",
+      "text": "The following Kaggle Competition Foundational Rules (“ Foundational Rules ”) apply to every competition regardless of whether the Sponsor creates competition-specific rules. Any competition-specific rules provided by the Sponsor are in addition to these rules, and in the case of any conflict or inconsistency, these Foundational Rules control and nullify contrary competition-specific rules.\n###GENERAL COMPETITION RULES - BINDING AGREEMENT\n####1. ELIGIBILITY\na. To be eligible to enter the Competition, you must be:</h5>\n1. a registered account holder at Kaggle.com; </h6>\n2. the older of 18 years old or the age of majority in your jurisdiction of residence (unless otherwise agreed to by Competition Sponsor and appropriate parental/guardian consents have been obtained by Competition Sponsor); </h6>\n3. not a resident of Crimea, so-called Donetsk People's Republic (DNR) or Luhansk People's Republic (LNR), Cuba, Iran, Syria, or North Korea; and</h6>\n4. not a person or representative of an entity under U.S. export controls or sanctions (see: [https://www.treasury.gov/resourcecenter/sanctions/Programs/Pages/Programs.aspx][1]).</h6>\n\nb. Competitions are open to residents of the United States and worldwide, except that if you are a resident of Crimea, so-called Donetsk People's Republic (DNR) or Luhansk People's Republic (LNR), Cuba, Iran, Syria, North Korea, or are subject to U.S. export controls or sanctions, you may not enter the Competition. Other local rules and regulations may apply to you, so please check your local laws to ensure that you are eligible to participate in skills-based competitions. The Competition Host reserves the right to forego or award alternative Prizes where needed to comply with local laws. If a winner is located in a country where prizes cannot be awarded, then they are not eligible to receive a prize.</h5>\n\nc. If you are entering as a representative of a company, educational institution or other legal entity, or on behalf of your employer, these rules are binding on you, individually, and the entity you represent or where you are an employee. If you are acting within the scope of your employment, or as an agent of another party, you warrant that such party or your employer has full knowledge of your actions and has consented thereto, including your potential receipt of a Prize. You further warrant that your actions do not violate your employer's or entity's policies and procedures.</h5>   \n\nd. The Competition Sponsor reserves the right to verify eligibility and to adjudicate on any dispute at any time. If you provide any false information relating to the Competition concerning your identity, residency, mailing address, telephone number, email address, ownership of right, or information required for entering the Competition, you may be immediately disqualified from the Competition.</h5>\n\n####2. SPONSOR AND HOSTING PLATFORM\n\na. The Competition is sponsored by Competition Sponsor named above. The Competition is hosted on behalf of Competition Sponsor by Kaggle Inc. (\"Kaggle\"). Kaggle is an independent contractor of Competition Sponsor, and is not a party to this or any agreement between you and Competition Sponsor. You understand that Kaggle has no responsibility with respect to selecting the potential Competition winner(s) or awarding any Prizes. Kaggle will perform certain administrative functions relating to hosting the Competition, and you agree to abide by the provisions relating to Kaggle under these Rules. As a Kaggle.com account holder and user of the Kaggle competition platform, remember you have accepted and are subject to the Kaggle Terms of Service at [www.kaggle.com/terms][2] in addition to these Rules.</h5>\n\n####3. COMPETITION PERIOD\na. For the purposes of Prizes, the Competition will run from the Start Date and time to the Final Submission Deadline (such duration the “Competition Period”). The Competition Timeline is subject to change, and Competition Sponsor may introduce additional hurdle deadlines during the Competition Period. Any updated or additional deadlines will be publicized on the Competition Website. It is your responsibility to check the Competition Website regularly to stay informed of any deadline changes. YOU ARE RESPONSIBLE FOR DETERMINING THE CORRESPONDING TIME ZONE IN YOUR LOCATION.</h5>\n\n####4. COMPETITION ENTRY\na. NO PURCHASE NECESSARY TO ENTER OR WIN. To enter the Competition, you must register on the Competition Website prior to the Entry Deadline, and follow the instructions for developing and entering your Submission through the Competition Website. Your Submissions must be made in the manner and format, and in compliance with all other requirements, stated on the Competition Website (the \"Requirements\"). Submissions must be received before any Submission deadlines stated on the Competition Website. Submissions not received by the stated deadlines will not be eligible to receive a Prize.</h5>\nb. Submissions may not use or incorporate information from hand labeling or human prediction of the validation dataset or test data records.</h5>\nc. If the Competition is a multi-stage competition with temporally separate training and/or test data, one or more valid Submissions may be required during each Competition stage in the manner described on the Competition Website in order for the Submissions to be Prize eligible.</h5>\nd. Submissions are void if they are in whole or part illegible, incomplete, damaged, altered, counterfeit, obtained through fraud, or late. Competition Sponsor reserves the right to disqualify any entrant who does not follow these Rules, including making a Submission that does not meet the Requirements. </h5>\n\n####5. INDIVIDUALS AND TEAMS\na. Individual Account. You may make Submissions only under one, unique Kaggle.com account. You will be disqualified if you make Submissions through more than one Kaggle account, or attempt to falsify an account to act as your proxy. You may submit up to the maximum number of Submissions per day as specified on the Competition Website. </h5>\nb. Teams. If permitted under the Competition Website guidelines, multiple individuals may collaborate as a Team; however, you may join or form only one Team. Each Team member must be a single individual with a separate Kaggle account. You must register individually for the Competition before joining a Team. You must confirm your Team membership to make it official by responding to the Team notification message sent to your Kaggle account. Team membership may not exceed the Maximum Team Size stated on the Competition Website.</h5>\nc. Team Merger. Teams may request to merge via the Competition Website. Team mergers may be allowed provided that: (i) the combined Team does not exceed the Maximum Team Size; (ii) the number of Submissions made by the merging Teams does not exceed the number of Submissions permissible for one Team at the date of the merger request; (iii) the merger is completed before the earlier of: any merger deadline or the Competition deadline; and (iv) the proposed combined Team otherwise meets all the requirements of these Rules. </h5>\nd. Private Sharing. No private sharing outside of Teams. Privately sharing code or data outside of Teams is not permitted. It's okay to share code if made available to all Participants on the forums.</h5>\n\n####6. SUBMISSION CODE REQUIREMENTS\na. Private Code Sharing. Unless otherwise specifically permitted under the Competition Website or Competition Specific Rules above, during the Competition Period, you are not allowed to privately share source or executable code developed in connection with or based upon the Competition Data or other source or executable code relevant to the Competition (“Competition Code”). This prohibition includes sharing Competition Code between separate Teams, unless a Team merger occurs. Any such sharing of Competition Code is a breach of these Competition Rules and may result in disqualification.</h5>\nb. Public Code Sharing. You are permitted to publicly share Competition Code, provided that such public sharing does not violate the intellectual property rights of any third party. If you do choose to share Competition Code or other such code, you are required to share it on Kaggle.com on the discussion forum or notebooks associated specifically with the Competition for the benefit of all competitors. By so sharing, you are deemed to have licensed the shared code under an Open Source Initiative-approved license (see [www.opensource.org][3]) that in no event limits commercial use of such Competition Code or model containing or depending on such Competition Code.</h5>\nc. Use of Open Source. Unless otherwise stated in the Specific Competition Rules above, if open source code is used in the model to generate the Submission, then you must only use open source code licensed under an Open Source Initiative-approved license (see [www.opensource.org][4]) that in no event limits commercial use of such code or model containing or depending on such code.</h5>\n\n####7. DETERMINING WINNERS\na. Each Submission will be scored and ranked by the evaluation metric stated on the Competition Website. During the Competition Period, the current ranking will be visible on the Competition Website's Public Leaderboard. The potential winner(s) are determined solely by the leaderboard ranking on the Private Leaderboard, subject to compliance with these Rules. The Public Leaderboard will be based on the public test set and the Private Leaderboard will be based on the private test set.</h5>\nb. In the event of a tie, the Submission that was entered first to the Competition will be the winner. In the event a potential winner is disqualified for any reason, the Submission that received the next highest score rank will be chosen as the potential winner.</h5>\n\n####8. NOTIFICATION OF WINNERS & DISQUALIFICATION\na. The potential winner(s) will be notified by email.</h5> \nb. If a potential winner (i) does not respond to the notification attempt within one (1) week from the first notification attempt or (ii) notifies Kaggle within one week after the Final Submission Deadline that the potential winner does not want to be nominated as a winner or does not want to receive a Prize, then, in each case (i) and (ii) such potential winner will not receive any Prize, and an alternate potential winner will be selected from among all eligible entries received based on the Competition’s judging criteria.</h5>\nc. In case (i) and (ii) above Kaggle may disqualify the Participant.  However, in case (ii) above, if requested by Kaggle, such potential winner may provide code and documentation to verify the Participant’s compliance with these Rules. If the potential winner provides code and documentation to the satisfaction of Kaggle, the Participant will not be disqualified pursuant to this paragraph.</h5>\nd. Competition Sponsor reserves the right to disqualify any Participant from the Competition if the Competition Sponsor reasonably believes that the Participant has attempted to undermine the legitimate operation of the Competition by cheating, deception, or other unfair playing practices or abuses, threatens or harasses any other Participants, Competition Sponsor or Kaggle.</h5>\ne. A disqualified Participant may be removed from the Competition leaderboard, at Kaggle's sole discretion. If a Participant is removed from the Competition Leaderboard, additional winning features associated with the Kaggle competition platform, for example Kaggle points or medals, may also not be awarded.</h5>\nf. The final leaderboard list will be publicly displayed at Kaggle.com. Determinations of Competition Sponsor are final and binding.</h5>\n\n####9. PRIZES\na. Prize(s) are as described on the Competition Website and are only available for winning during the time period described on the Competition Website. The odds of winning any Prize depends on the number of eligible Submissions received during the Competition Period and the skill of the Participants. </h5>\nb. All Prizes are subject to Competition Sponsor's review and verification of the Participant’s eligibility and compliance with these Rules, and the compliance of the winning Submissions with the Submissions Requirements. In the event that the Submission demonstrates non-compliance with these Competition Rules, Competition Sponsor may at its discretion take either of the following actions: (i) disqualify the Submission(s); or (ii) require the potential winner to remediate within one week after notice all issues identified in the Submission(s) (including, without limitation, the resolution of license conflicts, the fulfillment of all obligations required by software licenses, and the removal of any software that violates the software restrictions).</h5>\nc. A potential winner may decline to be nominated as a Competition winner in accordance with Section 3.8.</h5>\nd. Potential winners must return all required Prize acceptance documents within two (2) weeks following notification of such required documents, or such potential winner will be deemed to have forfeited the prize and another potential winner will be selected. Prize(s) will be awarded within approximately thirty (30) days after receipt by Competition Sponsor or Kaggle of the required Prize acceptance documents. Transfer or assignment of a Prize is not allowed. </h5>\ne. You are not eligible to receive any Prize if you do not meet the Eligibility requirements in Section 2.7 and Section 3.1 above.</h5>\nf. If a Team wins a monetary Prize, the Prize money will be allocated in even shares between the eligible Team members, unless the Team unanimously opts for a different Prize split and notifies Kaggle before Prizes are issued.</h5>\n\n####10. TAXES\na. ALL TAXES IMPOSED ON PRIZES ARE THE SOLE RESPONSIBILITY OF THE WINNERS. Payments to potential winners are subject to the express requirement that they submit all documentation requested by Competition Sponsor or Kaggle for compliance with applicable state, federal, local and foreign (including provincial) tax reporting and withholding requirements. Prizes will be net of any taxes that Competition Sponsor is required by law to withhold. If a potential winner fails to provide any required documentation or comply with applicable laws, the Prize may be forfeited and Competition Sponsor may select an alternative potential winner. Any winners who are U.S. residents will receive an IRS Form-1099 in the amount of their Prize.</h5>\n\n####11. GENERAL CONDITIONS\na. All federal, state, provincial and local laws and regulations apply.</h5>\n\n####12. PUBLICITY\na. You agree that Competition Sponsor, Kaggle and its affiliates may use your name and likeness for advertising and promotional purposes without additional compensation, unless prohibited by law.</h5>\n\n####13. PRIVACY\na. You acknowledge and agree that Competition Sponsor and Kaggle may collect, store, share and otherwise use personally identifiable information provided by you during the Kaggle account registration process and the Competition, including but not limited to, name, mailing address, phone number, and email address (“Personal Information”). Kaggle acts as an independent controller with regard to its collection, storage, sharing, and other use of this Personal Information, and will use this Personal Information in accordance with its Privacy Policy <[www.kaggle.com/privacy][6]>, including for administering the Competition. As a Kaggle.com account holder, you have the right to request access to, review, rectification, portability or deletion of any personal data held by Kaggle about you by logging into your account and/or contacting Kaggle Support at <[www.kaggle.com/contact][7]>.</h5>\nb. As part of Competition Sponsor performing this contract between you and the Competition Sponsor, Kaggle will transfer your Personal Information to Competition Sponsor, which acts as an independent controller with regard to this Personal Information. As a controller of such Personal Information, Competition Sponsor agrees to comply with all U.S. and foreign data protection obligations with regard to your Personal Information. Kaggle will transfer your Personal Information to Competition Sponsor in the country specified in the Competition Sponsor Address listed above, which may be a country outside the country of your residence. Such country may not have privacy laws and regulations similar to those of the country of your residence.</h5>\n\n####14. WARRANTY, INDEMNITY AND RELEASE \na. You warrant that your Submission is your own original work and, as such, you are the sole and exclusive owner and rights holder of the Submission, and you have the right to make the Submission and grant all required licenses.  You agree not to make any Submission that: (i) infringes any third party proprietary rights, intellectual property rights, industrial property rights, personal or moral rights or any other rights, including without limitation, copyright, trademark, patent, trade secret, privacy, publicity or confidentiality obligations, or defames any person; or (ii) otherwise violates any applicable U.S. or foreign state or federal law.</h5>\nb. To the maximum extent permitted by law, you indemnify and agree to keep indemnified Competition Entities at all times from and against any liability, claims, demands, losses, damages, costs and expenses resulting from any of your acts, defaults or omissions and/or a breach of any warranty set forth herein. To the maximum extent permitted by law, you agree to defend, indemnify and hold harmless the Competition Entities from and against any and all claims, actions, suits or proceedings, as well as any and all losses, liabilities, damages, costs and expenses (including reasonable attorneys fees) arising out of or accruing from: (a) your Submission or other material uploaded or otherwise provided by you that infringes any third party proprietary rights, intellectual property rights, industrial property rights, personal or moral rights or any other rights, including without limitation, copyright, trademark, patent, trade secret, privacy, publicity or confidentiality obligations, or defames any person; (b) any misrepresentation made by you in connection with the Competition; (c) any non-compliance by you with these Rules or any applicable U.S. or foreign state or federal law; (d) claims brought by persons or entities other than the parties to these Rules arising from or related to your involvement with the Competition; and (e) your acceptance, possession, misuse or use of any Prize, or your participation in the Competition and any Competition-related activity.</h5>\nc. You hereby release Competition Entities from any liability associated with: (a) any malfunction or other problem with the Competition Website; (b) any error in the collection, processing, or retention of any Submission; or (c) any typographical or other error in the printing, offering or announcement of any Prize or winners.</h5>\n\n####15. INTERNET\na. Competition Entities are not responsible for any malfunction of the Competition Website or any late, lost, damaged, misdirected, incomplete, illegible, undeliverable, or destroyed Submissions or entry materials due to system errors, failed, incomplete or garbled computer or other telecommunication transmission malfunctions, hardware or software failures of any kind, lost or unavailable network connections, typographical or system/human errors and failures, technical malfunction(s) of any telephone network or lines, cable connections, satellite transmissions, servers or providers, or computer equipment, traffic congestion on the Internet or at the Competition Website, or any combination thereof, which may limit a Participant’s ability to participate.</h5>\n\n####16. RIGHT TO CANCEL, MODIFY OR DISQUALIFY\na. If for any reason the Competition is not capable of running as planned, including infection by computer virus, bugs, tampering, unauthorized intervention, fraud, technical failures, or any other causes which corrupt or affect the administration, security, fairness, integrity, or proper conduct of the Competition, Competition Sponsor reserves the right to cancel, terminate, modify or suspend the Competition. Competition Sponsor further reserves the right to disqualify any Participant who tampers with the submission process or any other part of the Competition or Competition Website.  Any attempt by a Participant to deliberately damage any website, including the Competition Website, or undermine the legitimate operation of the Competition is a violation of criminal and civil laws. Should such an attempt be made, Competition Sponsor and Kaggle each reserves the right to seek damages from any such Participant to the fullest extent of the applicable law.</h5>\n\n####17. NOT AN OFFER OR CONTRACT OF EMPLOYMENT\na. Under no circumstances will the entry of a Submission, the awarding of a Prize, or anything in these Rules be construed as an offer or contract of employment with Competition Sponsor or any of the Competition Entities. You acknowledge that you have submitted your Submission voluntarily and not in confidence or in trust. You acknowledge that no confidential, fiduciary, agency, employment or other similar relationship is created between you and Competition Sponsor or any of the Competition Entities by your acceptance of these Rules or your entry of your Submission.</h5>\n\n####18. DEFINITIONS\na. \"Competition Data\" are the data or datasets available from the Competition Website for the purpose of use in the Competition, including any prototype or executable code provided on the Competition Website. The Competition Data will contain private and public test sets. Which data belongs to which set will not be made available to Participants. </h5>\nb. An “Entry” is when a Participant has joined, signed up, or accepted the rules of a competition. Entry is required to make a Submission to a competition.</h5>\nc. A “Final Submission” is the Submission selected by the user, or automatically selected by Kaggle in the event not selected by the user, that is/are used for final placement on the competition leaderboard.</h5>\nd. A “Participant” or “Participant User” is an individual who participates in a competition by entering the competition and making a Submission.</h5>\ne. The “Private Leaderboard” is a ranked display of Participants’ Submission scores against the private test set. The Private Leaderboard determines the final standing in the competition.</h5>\nf. The “Public Leaderboard” is a ranked display of Participants’ Submission scores against a representative sample of the test data. This leaderboard is visible throughout the competition.</h5>\ng. A “Sponsor” is responsible for hosting the competition, which includes but is not limited to providing the data for the competition, determining winners, and enforcing competition rules.</h5>\nh. A “Submission” is anything provided by the Participant to the Sponsor to be evaluated for competition purposes and determine leaderboard position. A Submission may be made as a model, notebook, prediction file, or other format as determined by the Sponsor.</h5>\ni. A “Team” is one or more Participants participating together in a Kaggle competition, by officially merging together as a Team within the competition platform.</h5>\n\n  [1]: https://www.treasury.gov/resource-center/sanctions/Programs/Pages/Programs.aspx\n  [2]: http://www.kaggle.com/terms\n  [3]: http://www.opensource.org\n  [4]: http://www.opensource.org\n  [5]: https://www.kaggle.com/WinningModelDocumentationGuidelines\n  [6]: http://www.kaggle.com/privacy\n  [7]: http://www.kaggle.com/contact\n"
+    },
+    {
+      "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025p2:page:7:Prizes",
+      "page_name": "Prizes",
+      "url": "https://www.kaggle.com/competitions/beyond-visible-spectrum-ai-for-agriculture-2025p2/overview/Prizes",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T06:00:30.980083+00:00",
+      "text": "Describe how many participants will win and what they'll receive. You can edit the list below.\n\nTotal Prizes Available: 3\n- **1st Place** - £100\n- **2nd Place** - £60\n- **3rd Place** - £ 40\n\n# Organisers\nProf. Liangxiu Han, Manchester Metropolitan University\nProf. Wenjiang Huang, Aerospace Information Research Institute, Chinese Academy of Sciences\n\n# Technical Chairs\nDr. Xin Zhang, Manchester Metropolitan University\nDr. Yingying, Dong Aerospace Information Research Institute, Chinese Academy of Sciences\nDr. Yue Shi, Manchester Metropolitan University\nTam Sobieh, Manchester Metropolitan University\n\n# Primary contact\nLiangxiu Han - Email: l.han@mmu.ac.uk\nWenjiang Huang - Email: huangwj@aircas.ac.cn"
+    }
+  ],
+  "discussion": [
+    {
+      "thread_id": "575897",
+      "comment_id": "opening",
+      "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025p2:thread:575897:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/beyond-visible-spectrum-ai-for-agriculture-2025p2/discussion/575897",
+      "created_at": "2025-05-01T11:52:03.464Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:32:05.493954+00:00",
+      "author_name": "g john rao",
+      "author_role": "unknown",
+      "text": "Which specific feature extractor model should be used for calculating FID?\n\n<p>need to compute local FID scores that match the public leaderboard.</p>\n<p>specific architecture + pretrained weights or evaluation script you’ve used to extract features for FID computation. </p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "575897",
+      "comment_id": "3191541",
+      "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025p2:thread:575897:3191541",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/beyond-visible-spectrum-ai-for-agriculture-2025p2/discussion/575897#comment-3191541",
+      "created_at": "2025-05-01T20:34:23.143Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:32:05.493954+00:00",
+      "author_name": "eenysh",
+      "author_role": "unknown",
+      "text": "<p>Hey there</p>\n<p>To adapt the Fréchet Inception Distance (FID) to hyperspectral data, we first transform each 125-band cube (spanning 450–950 nm) into a three-band image that Inception V3 can accept. Rather than discarding most of the spectrum by naively choosing three arbitrary bands, every pixel’s spectrum is convolved with the official Sentinel-2 spectral-response functions for bands B3 (Green, centred ≈ 560 nm), B4 (Red, ≈ 665 nm) and B8 (NIR, ≈ 842 nm). Because the SRF weights are normalised, this operation is an energy-preserving integral that faithfully simulates the radiance those Sentinel-2 detectors would record, compressing all 125 wavelengths into physically interpretable Bule, Green, Red and NIR channels. </p>\n<p>We choose Green, Red, and NIR bands to organise a false-color 3-band image. The resulting false-color image is resized to 299 × 299 px and normalised with ImageNet means and standard deviations before being passed through Inception V3 up to the global-average-pool layer, yielding a 2048-dimensional embedding for each sample. For the real and generated hyperspectral data we compute the mean vector and covariance of these embeddings and plug them into the standard FID formula, which measures the Fréchet distance between the two multivariate Gaussians. This pipeline preserves the full spectral information, links the bands to well-understood remote-sensing physics, and still leverages the widely used Inception feature space, giving a single quantitative score that reflects how closely the synthetic cubes resemble real hyperspectral data in both spectral and spatial structure.</p>\n<p>The code can be find below:</p>\n<p>*import torch<br>\nimport torch.nn as nn<br>\nimport torch.nn.functional as F<br>\nfrom torchvision.models import inception_v3, Inception_V3_Weights<br>\nfrom torchvision import transforms<br>\nimport numpy as np<br>\nfrom scipy.linalg import sqrtm</p>\n<p>SRF_GREEN = torch.tensor([<br>\n    0.0000,0.0000,0.0000,0.0000,0.0001,0.0002,0.0005,0.0008,0.0014,0.0024,0.0041,<br>\n    0.0069,0.0113,0.0180,0.0279,0.0414,0.0583,0.0783,0.1008,0.1252,0.1507,0.1766,<br>\n    0.2023,0.2271,0.2505,0.2721,0.2913,0.3079,0.3216,0.3324,0.3404,0.3459,0.3495,<br>\n    0.3516,0.3528,0.3533,0.3535,0.3536,0.3538,0.3539,0.3541,0.3542,0.3542,0.3541,<br>\n    0.3535,0.3520,0.3491,0.3443,0.3373,0.3277,0.3152,0.2997,0.2811,0.2595,0.2349,<br>\n    0.2076,0.1778,0.1462,0.1140,0.0823,0.0524,0.0259,0.0037,0.0003,0.0000,0.0000,<br>\n    0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,<br>\n]).float()</p>\n<p>SRF_RED = torch.tensor([<br>\n    0.0000,0.0000,0.0000,0.0000,0.0001,0.0002,0.0003,0.0006,0.0012,0.0024,0.0047,<br>\n    0.0087,0.0154,0.0255,0.0395,0.0575,0.0786,0.1020,0.1265,0.1505,0.1732,0.1940,<br>\n    0.2121,0.2269,0.2381,0.2454,0.2491,0.2494,0.2466,0.2409,0.2326,0.2219,0.2093,<br>\n    0.1952,0.1799,0.1639,0.1476,0.1314,0.1157,0.1008,0.0870,0.0744,0.0629,0.0525,<br>\n    0.0430,0.0344,0.0266,0.0195,0.0129,0.0070,0.0018,0.0003,0.0000,0.0000,0.0000,<br>\n    0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,<br>\n]).float()</p>\n<p>SRF_NIR = torch.tensor([<br>\n    0.0000,0.0000,0.0000,0.0000,0.0000,0.0001,0.0002,0.0003,0.0006,0.0011,0.0022,<br>\n    0.0041,0.0073,0.0125,0.0204,0.0317,0.0470,0.0666,0.0905,0.1185,0.1500,0.1841,<br>\n    0.2196,0.2554,0.2900,0.3219,0.3495,0.3715,0.3870,0.3950,0.3950,0.3872,0.3721,<br>\n    0.3503,0.3228,0.2912,0.2573,0.2228,0.1888,0.1563,0.1261,0.0990,0.0755,0.0557,<br>\n    0.0395,0.0265,0.0162,0.0082,0.0023,0.0003,0.0000,0.0000,0.0000,0.0000,0.0000,<br>\n    0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,<br>\n]).float()</p>\n<p>SRF_TABLE = {<br>\n    'green': SRF_GREEN / SRF_GREEN.sum(),<br>\n    'red'  : SRF_RED   / SRF_RED.sum(),<br>\n    'nir'  : SRF_NIR   / SRF_NIR.sum(),<br>\n}</p>\n<p>WAVELENGTHS = torch.linspace(450.0, 950.0, 125)  # [125]</p>\n<p>def resample_srf(srf_1d: torch.Tensor,<br>\n                 wl_axis: torch.Tensor) -&gt; torch.Tensor:<br>\n    wl_start, wl_stop = 450.0, 950.0<br>\n    N = srf_1d.numel()                              <br>\n    xp = np.linspace(wl_start, wl_stop, N)          <br>\n    fp = srf_1d.cpu().numpy()                       <br>\n    values = np.interp(wl_axis.cpu().numpy(), xp, fp)<br>\n    out = torch.from_numpy(values).float()<br>\n    return out / out.sum()                              # re-normalise</p>\n<p>SRF_RESAMPLED = {k: resample_srf(v, WAVELENGTHS) for k, v in SRF_TABLE.items()}</p>\n<p>def hs_to_s2_rgb(hs_img: torch.Tensor) -&gt; torch.Tensor:</p>\n<pre><code> hs_img.shape[] != :\n     ValueError()\nH, W = hs_img.shape[:]\n = []\n  (, , ):\n    w = SRF_RESAMPLED[key].(, , ).(hs_img.device)  \n    .append((hs_img * w).sum())                           \n torch.stack()                                       \n</code></pre>\n<p>class InceptionPool3(nn.Module):</p>\n<pre><code> ():\n    ().__init__()\n\n    \n    weights = Inception_V3_Weights.IMAGENET1K_V1\n    net = inception_v3(weights=weights,\n                       aux_logits=,          \n                       transform_input=).to(device)\n    net.()\n\n    net.AuxLogits = nn.Identity()\n\n    .stem_and_blocks = nn.Sequential(*(net.children())[:-])  \n    .avgpool         = net.avgpool                               \n    .norm = transforms.Normalize(mean=[, , ],\n                                     std =[, , ])\n\n\n ():                  \n    x = .norm(x)\n    x = .stem_and_blocks(x)         \n    x = .avgpool(x)                 \n     torch.flatten(x, )         \n</code></pre>\n<p>def get_activations(hs_list, model, device='cpu', batch=8):<br>\n    feats = []<br>\n    with torch.no_grad():<br>\n        for i in range(0, len(hs_list), batch):<br>\n            hs = torch.stack(hs_list[i:i+batch]).to(device)   <br>\n            rgb = torch.stack([hs_to_s2_rgb(img) for img in hs])          <br>\n            rgb = F.interpolate(rgb, size=(299, 299), mode='bilinear', align_corners=False)<br>\n            feats.append(model(rgb).cpu().numpy())<br>\n    return np.concatenate(feats, axis=0)</p>\n<p>def stats(a): return a.mean(0), np.cov(a, rowvar=False)</p>\n<p>def fid(mu1, sigma1, mu2, sigma2):<br>\n    diff = mu1 - mu2<br>\n    covmean, _ = sqrtm(sigma1 @ sigma2, disp=False)<br>\n    if np.iscomplexobj(covmean):<br>\n        covmean = covmean.real<br>\n    return diff @ diff + np.trace(sigma1 + sigma2 - 2.0 * covmean)</p>\n<p>if <strong>name</strong> == '<strong>main</strong>':<br>\n    device = 'cuda' if torch.cuda.is_available() else 'cpu'</p>\n<pre><code>gen_images = samples\nreal_images = image\n\ninc = InceptionPool3(device)\n\nact_real = get_activations(real_images, inc, device)\nact_gen  = get_activations(gen_images,  inc, device)\n\nmu_r, sig_r = stats(act_real)\nmu_g, sig_g = stats(act_gen)\n\nprint(f'FID : {fid(mu_r, sig_r, mu_g, sig_g):.4f}')*\n</code></pre>",
+      "body_available": true
+    },
+    {
+      "thread_id": "575897",
+      "comment_id": "3193518",
+      "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025p2:thread:575897:3193518",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/beyond-visible-spectrum-ai-for-agriculture-2025p2/discussion/575897#comment-3193518",
+      "created_at": "2025-05-04T14:03:41.000Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:32:05.493954+00:00",
+      "author_name": "Loric Bobon",
+      "author_role": "unknown",
+      "text": "<p>hey, i was wondering what steps did you undergo in order to obtain such a score, my FID scores seem to be stagnating, and also i dont undertstand there are only 10 files, how are we supposed to generate 20 values. nonetheless, its very impressive and i am eager to learn </p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "575897",
+      "comment_id": "3193568",
+      "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025p2:thread:575897:3193568",
+      "parent_comment_id": "3193518",
+      "url": "https://www.kaggle.com/competitions/beyond-visible-spectrum-ai-for-agriculture-2025p2/discussion/575897#comment-3193568",
+      "created_at": "2025-05-04T15:33:10.500Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:32:05.493954+00:00",
+      "author_name": "g john rao",
+      "author_role": "unknown",
+      "text": "<p>hi, my score is still far from optimal. i tried VAE as the generator, I'll be trying diffusion and other techniques next. </p>\n<p>regarding the 20 FID values: there are 10 evaluation directories (class 0 to 9), each representing a different disease severity range and containing 50 real samples. for each class, we randomly sample 10 real cubes, generate 10 synthetic ones, and compute FID. We repeat this process once more, so 10 classes × 2 repeats = 20 FID values.</p>\n<p>edit: the hosts updated the dataset description without notification. the above explanation is invalid</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "575897",
+      "comment_id": "3191114",
+      "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025p2:thread:575897:3191114",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/beyond-visible-spectrum-ai-for-agriculture-2025p2/discussion/575897#comment-3191114",
+      "created_at": "2025-05-01T12:04:39.337Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:32:05.493954+00:00",
+      "author_name": "robeson",
+      "author_role": "unknown",
+      "text": "<p>We will provide a guide to generate solution soon</p>",
+      "body_available": true
+    }
+  ],
+  "additional_evidence": [],
+  "coverage": {
+    "included_thread_ids": [
+      "575897"
+    ],
+    "candidate_thread_ids": [
+      "575897"
+    ],
+    "related_thread_ids": [],
+    "thread_coverage": {
+      "575897": {
+        "discussion_complete": true,
+        "api_pagination_complete": true,
+        "historical_completeness": "unknown",
+        "reported_comment_count": 4,
+        "comments_recovered": 4,
+        "notes": "Targeted recovery of an originally failed thread. Previously saved threads intentionally excluded; current API content only. Task pages are current snapshots; public data/code/external links are not included.",
+        "task_documents_complete": false,
+        "current_pages_retrieved": true,
+        "competition_topic_listing_complete": false,
+        "historical_documentation_complete": false
+      }
+    },
+    "topic_listing_complete": false,
+    "historical_documentation_complete": false,
+    "missing_evidence": [
+      "Contemporaneous evaluation code, submission examples, or authoritative clarification mapping each required FID value to its class comparison and sampling procedure.",
+      "Historical task documentation has not been established as complete.",
+      "Historical versions of the data description and Evaluation page applicable on 2025-05-04.",
+      "Timestamp and substance of the reported dataset-description update and the reply edit withdrawing the sampling explanation."
+    ],
+    "notes": "Task pages and recovered sources are included unchanged. Assembly does not fetch links. Research evidence is not an agent task package."
+  },
+  "evidence_source_hashes": {
+    "beyond-visible-spectrum-ai-for-agriculture-2025p2:page:0:data-description": "aa23f973adb6a242b2ae3618c0b5cdfa03f859924a93cb111d230a12598a5b50",
+    "beyond-visible-spectrum-ai-for-agriculture-2025p2:page:1:Winner Announcement": "125bfc3bebed2924473215ef1f81f0c5d27d33403fb936cf83ec095a834ce4b7",
+    "beyond-visible-spectrum-ai-for-agriculture-2025p2:page:2:Description": "ca632d74ab1c505415e70a65f0df67a79138f9e3d72561f2417dc66dba3fe3e6",
+    "beyond-visible-spectrum-ai-for-agriculture-2025p2:page:3:rules": "ddfad30e03fca9a38e8a51ef0455e7da8815df20fbfca49f6f7160200459a3c7",
+    "beyond-visible-spectrum-ai-for-agriculture-2025p2:page:4:abstract": "0f16f1d65e2a0f594a0b9a8415f5333a9228b34eb70f30365dda4eac5ba067c6",
+    "beyond-visible-spectrum-ai-for-agriculture-2025p2:page:5:Evaluation": "a418be489deaf74c99401143d574e84ca3d4e0f17cbf6149d0e3369559a5ddb6",
+    "beyond-visible-spectrum-ai-for-agriculture-2025p2:page:6:foundational-rules": "cffcecf5e53855b6675f0a34891be6062c4c6e29edaecb0e8e3dce7af4199c76",
+    "beyond-visible-spectrum-ai-for-agriculture-2025p2:page:7:Prizes": "02f0a1761eeeedb628a592eef9bc9b9ea79ef5841d23966954fd09cd5d406fe8",
+    "beyond-visible-spectrum-ai-for-agriculture-2025p2:thread:575897:opening": "1017b52df561ee1bd570b62fc3be987e7bc3df42216bcb1e42e0caeb5994ef9b",
+    "beyond-visible-spectrum-ai-for-agriculture-2025p2:thread:575897:3191541": "a78f13a8acdffcadf535a221dca3162a5e349a1a3089ac10f785d49fd4432670",
+    "beyond-visible-spectrum-ai-for-agriculture-2025p2:thread:575897:3193518": "2a9cf094cbfc5259afe5f13cee2a1a55d20ce3f9e5c57bd199ee7ee496bd8816",
+    "beyond-visible-spectrum-ai-for-agriculture-2025p2:thread:575897:3193568": "fec9fff47bdb15f099c66aee317861b875bdc3031a5e948c9ab6c9b9488f26fa",
+    "beyond-visible-spectrum-ai-for-agriculture-2025p2:thread:575897:3191114": "b4280863fa73b02d297231abdf64d0490fa77915d717e808ea54c735ca7566b5"
+  }
+}

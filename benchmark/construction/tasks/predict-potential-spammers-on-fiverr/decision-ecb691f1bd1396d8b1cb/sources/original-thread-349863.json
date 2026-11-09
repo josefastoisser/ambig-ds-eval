@@ -1,0 +1,87 @@
+{
+  "competition_id": "predict-potential-spammers-on-fiverr",
+  "thread_id": "349863",
+  "discussion": [
+    {
+      "thread_id": "349863",
+      "comment_id": "opening",
+      "source_id": "predict-potential-spammers-on-fiverr:thread:349863:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/predict-potential-spammers-on-fiverr/discussion/349863",
+      "created_at": "2022-09-03T06:25:14.178Z",
+      "edited_at": null,
+      "retrieved_at": "2026-11-01T21:59:35.794781+00:00",
+      "author_name": "Carl McBride Ellis",
+      "author_role": "unknown",
+      "text": "Fiverr: A look at my best submission result so far...\n\n<p>In this competition we are tasked with predicting whether a particular user is a spammer or not. We are provided with around 460k training examples, and have to make 25k predictions. From looking at the <code>user_id</code> column we can see that the test data was taken via a fairly uniform random sample (1 in 20) from the same dataset as the training data. In view of this one can take a closer look at how ones predictions performing in more detail than can be given by the overall competition metric (which in this case is the macro-F1 score). Here is a plot of my best submission file predictions (Public LB score  = 0.90070) compared to the training data labels, which we treat as an ersatz ground truth:</p>\n<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F4051350%2Fcffacb5affa9606c03576b9fd029862f%2FFiverr_results_03.png?generation=1662716297483664&amp;alt=media\" alt=\"\"></p>\n<p>We can immediately see (blue line) that Fiverr provided us with chunks of data consisting of markedly different user behaviors. For example in sections A1, A4, B1 and B4 we are given users that virtually never spam (either that or they never spam but have been mislabeled), whereas in sections A2, B3 and particularly B2 we have examples users that decidedly inclined to spam the site. It over this that I have plotted the results of my best scoring submission file (green line).</p>\n<p>It is firstly clear that the predictions are noisy. This is potentially because, in the end, once the 25k test data has been divided into subsections we actually have fairly few predictions in each individual subsection, and the magnitude of the fluctuations being proportional to the number of samples. Secondly it is clear that my model is performing very badly in the all important B2 section, where it  is predicting way too many spammers (740, whereas the prevision is around 400).  Ideally, given that the test data is from the same dataset as the training data, the predictions should ideally have the same distributions as the labels. (It is worth mentioning that despite having almost 25k rows of test data, only a small number of around 1750 of those rows actually correspond to the highly influential  B2 section).</p>\n<p>It was pointed out by Lucas Morin that the choice of <a href=\"https://www.kaggle.com/competitions/predict-potential-spammers-on-fiverr/discussion/344167\" target=\"_blank\">discrimination threshold</a> that converts the probabilities provided by our estimators into the binary spam/not spam label is very important. Form this one can surmise that the discrimination threshold in region B2 is quite possibly too low, thus assigning way too many  predictions to the spam class.<br>\nPotentially a solution to this is to have a different discrimination threshold for each section rather than one global value. However the problem that I am having at the moment is that I am using gradient boosted decision trees, which in general do not necessarily  provide <a href=\"https://scikit-learn.org/stable/modules/calibration.html\" target=\"_blank\">correctly calibrated probabilities</a> and it is only on such probabilities that the discrimination threshold works properly. For example one thing is perhaps to try using <a href=\"https://scikit-learn.org/stable/modules/generated/sklearn.calibration.CalibratedClassifierCV.html\" target=\"_blank\">Platt scaling</a>. (also, using an estimator such as TabNet, which is based on neural networks and designed for tabular data, may well improve the situation, or simply good old Logistic regression whose output should already be calibrated).</p>\n<p>Another potential reason for the noisy results is that it is possible that the spammers behavior is actually mostly captured in the extreme outliers of the features along with their corresponding cross-interactions with other features. A comparison between the training vs. test feature distributions does seem to indicate that the test set, being smaller, did not sample many, or for some features even any of these outlier cases thus loosing perhaps some of the most valuable predictive data in the process (the train and test sets become no longer <a href=\"https://en.wikipedia.org/wiki/Independent_and_identically_distributed_random_variables\" target=\"_blank\">iid</a>). For example, I have tried creating a new train dataset that drops all of the outlier regions that are not ever seen in the test data, then fit a model, then look at the predictions for both the test data <em>and</em> the model predictions for the training data itself, and the results are strikingly similar.</p>\n<p>TL;DR: The submission file has a total of 1069 minority class (<em>i.e.</em> <code>1</code>) predictions, whereas the expectation value is around 648 so something is clearly going wrong (I have models models that do seem to perform better in the A2, A3, B2 and B3 regions, but their overall final macro-F1 scores are very un-competitive, perhaps because this models do not pay enough attention to the very low spam regions).</p>\n<p>All the best,<br>\ncarl</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "349863",
+      "comment_id": "1934040",
+      "source_id": "predict-potential-spammers-on-fiverr:thread:349863:1934040",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/predict-potential-spammers-on-fiverr/discussion/349863#comment-1934040",
+      "created_at": "2022-09-11T05:28:04.383Z",
+      "edited_at": null,
+      "retrieved_at": "2026-11-01T21:59:35.794781+00:00",
+      "author_name": "Elias",
+      "author_role": "unknown",
+      "text": "<p>Dear <a href=\"https://www.kaggle.com/carlmcbrideellis\" target=\"_blank\">@carlmcbrideellis</a> , it's a great idea to look at prediction vs user_id. It seems that user_id has more in it than just identifying the user. Can it be that user_ids have been recorded in chronological order of account creation, and the spikes correspond to some periods of Spam attacks ?<br>\n This is my graph of user_id/prediction (moving average 50) which shows similar regions of spam spikes.<br>\n<img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F9718188%2F39ed58836fd131bf8dfaafbd0b01078a%2Fname%20(2).png?generation=1662874472309974&amp;alt=media\" alt=\"\"></p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "349863",
+      "comment_id": "1934059",
+      "source_id": "predict-potential-spammers-on-fiverr:thread:349863:1934059",
+      "parent_comment_id": "1934040",
+      "url": "https://www.kaggle.com/competitions/predict-potential-spammers-on-fiverr/discussion/349863#comment-1934059",
+      "created_at": "2022-09-11T05:46:32.420Z",
+      "edited_at": null,
+      "retrieved_at": "2026-11-01T21:59:35.794781+00:00",
+      "author_name": "Carl McBride Ellis",
+      "author_role": "unknown",
+      "text": "<p>Dear <a href=\"https://www.kaggle.com/gehallak\" target=\"_blank\">@gehallak</a> </p>\n<blockquote>\n  <p>\"<em>Can it be that user_ids have been recorded in chronological order of account creation</em>\"</p>\n</blockquote>\n<p>Indeed as the <code>user_id</code> is monotonically increasing it did initially cross my mind to add a time series dimension to my approaches. However the plot suggests otherwise; one would expect a smoother more homogeneous distribution, with spam increasing as Fiverr becomes more and more popular (such is life), but here we are seeing distinct discontinuities. Also, the B section seems to be somewhat an amplified analogue of the A section (although the ratios of A2:B2 and A3:B3 are not the same). One hypothesis I have is that the underlying raw data in both sections is perhaps very similar, but a different criteria for labeling spam/no spam was used in sections A and B? (I have tried a multi-class classification approach, treating the A section as class 1 and the B section as class 2. I have also tried adding a binary \"marker\" feature column (0 for section A and 1 for section B) and also tried a two-model approach, fitting and predicting for sections A and B distinctly and concatenating the results, but the LB results for each of these approaches were, again, un-competitive).</p>\n<p>All the best,<br>\ncarl</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "349863",
+      "comment_id": "1932061",
+      "source_id": "predict-potential-spammers-on-fiverr:thread:349863:1932061",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/predict-potential-spammers-on-fiverr/discussion/349863#comment-1932061",
+      "created_at": "2022-09-09T08:40:04.883Z",
+      "edited_at": null,
+      "retrieved_at": "2026-11-01T21:59:35.794781+00:00",
+      "author_name": "Aidan D",
+      "author_role": "unknown",
+      "text": "<p><a href=\"https://www.kaggle.com/carlmcbrideellis\" target=\"_blank\">@carlmcbrideellis</a> this is awesome, thank you for sharing! </p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "349863",
+      "comment_id": "1932093",
+      "source_id": "predict-potential-spammers-on-fiverr:thread:349863:1932093",
+      "parent_comment_id": "1932061",
+      "url": "https://www.kaggle.com/competitions/predict-potential-spammers-on-fiverr/discussion/349863#comment-1932093",
+      "created_at": "2022-09-09T09:51:53.830Z",
+      "edited_at": null,
+      "retrieved_at": "2026-11-01T21:59:35.794781+00:00",
+      "author_name": "Carl McBride Ellis",
+      "author_role": "unknown",
+      "text": "<p>Dear <a href=\"https://www.kaggle.com/aidand82\" target=\"_blank\">@aidand82</a> </p>\n<p>My pleasure, and thank you and your data science team very much for providing us with this dataset; I must say am enjoying this competition immensely! </p>\n<p>PS: I have taken this opportunity to update the above graphic with new nomenclature after performing a closer inspection of the \"low spam\" regions. </p>\n<p>All the best,<br>\ncarl</p>",
+      "body_available": true
+    }
+  ],
+  "raw_pages": [
+    "raw/predict-potential-spammers-on-fiverr/threads/349863/000001.json"
+  ],
+  "coverage": {
+    "discussion_complete": true,
+    "api_pagination_complete": true,
+    "historical_completeness": "unknown",
+    "reported_comment_count": 4,
+    "comments_recovered": 4,
+    "notes": "Current API content; edits/deletions and organizer roles are not recoverable from this endpoint."
+  }
+}

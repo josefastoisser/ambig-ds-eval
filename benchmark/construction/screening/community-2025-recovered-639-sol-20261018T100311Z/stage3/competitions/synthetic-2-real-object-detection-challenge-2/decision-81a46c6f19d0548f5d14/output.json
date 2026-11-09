@@ -1,0 +1,122 @@
+{
+  "schema_version": "2.3",
+  "competition_id": "synthetic-2-real-object-detection-challenge-2",
+  "group_id": "decision-81a46c6f19d0548f5d14",
+  "assessment": {
+    "group_id": "decision-81a46c6f19d0548f5d14",
+    "evaluation_decision": "Which fixed test-image subsets contribute to the public and private leaderboard scores, and whether their proportions were specified.",
+    "human_question": {
+      "status": "observed",
+      "summary": "A participant asked why public and private scores differed in either direction. The reply attributed the differences to evaluation on complementary test subsets. The participant's separate question about local versus Kaggle mAP calculations is not assessed here.",
+      "evidence": [
+        {
+          "source_id": "synthetic-2-real-object-detection-challenge-2:thread:580945:opening",
+          "quote": "I noticed that the Public and Private scores differ, sometimes one being higher than the other, in both directions. What is the reason for that ?"
+        }
+      ]
+    },
+    "pre_clarification_point": "Immediately before the reply in thread 580945 at 2025-05-27T14:06:25.093Z; the question was posted at 2025-05-27T11:15:24.281Z.",
+    "evidence": [
+      {
+        "source_id": "synthetic-2-real-object-detection-challenge-2:page:1:Description",
+        "quote": "- **Public Leaderboard**: Uses a **50%** of the test set for real-time rankings.\n- **Private Leaderboard**: Final ranking based on other **50%** hidden test labels.",
+        "supports": "The current Description explicitly specifies complementary 50% subsets, but its wording on the question date is unverified."
+      },
+      {
+        "source_id": "synthetic-2-real-object-detection-challenge-2:thread:580945:3210650",
+        "quote": "The Public Score is calculated using a subset of the test data (usually around 40-50%), while the Private Score uses the remaining portion (typically 50-60%).",
+        "supports": "The reply explains complementary subsets using generic approximate ranges rather than an exact competition-specific configuration."
+      },
+      {
+        "source_id": "synthetic-2-real-object-detection-challenge-2:thread:580945:3210650",
+        "quote": "This split can cause noticeable differences between the two scores, especially if certain samples are easier or harder to detect, or if there's distributional variation across the test set.",
+        "supports": "The reply supplies a mechanism for different scores, not evidence of an alternative scoring policy."
+      },
+      {
+        "source_id": "synthetic-2-real-object-detection-challenge-2:page:5:foundational-rules",
+        "quote": "Which data belongs to which set will not be made available to Participants.",
+        "supports": "The current foundational rules explicitly describe hidden split membership; undisclosed membership is not by itself an omitted scoring specification."
+      },
+      {
+        "source_id": "synthetic-2-real-object-detection-challenge-2:thread:580705:opening",
+        "quote": "But I should point out the ground truths for the test images were provided in your complementary datasets.",
+        "supports": "The related thread reports label leakage but does not specify an alternative coverage mask or a split change."
+      }
+    ],
+    "history": {
+      "verification": "partial",
+      "before": "The dated participant question is recovered. Current task pages establish a 50/50 complementary split and hidden membership, but were retrieved in October 2026 with no historical version dates. Their availability and wording on 2025-05-27 remain unknown. No inspected pre-question source establishes a competing split rule.",
+      "reply": "The reply posted on 2025-05-27 explains public/private subset evaluation and uses typical percentage ranges. Its author name is empty and role is unknown; organizer authority cannot be verified from its first-person wording. The recovered kickoff thread only invites attendance, the leakage thread reports exposed labels, and the later validation thread concerns compliance and rewards. None supplies an exact alternative split or documented split update. Unknown edit histories also limit claims about contemporary wording.",
+      "classification": [
+        "uncertain_history"
+      ]
+    },
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": {
+      "verdict": "insufficient_evidence",
+      "reason": "Historical documentation is incomplete, so prior specification cannot be verified. Nevertheless, the recovered sources do not justify two substantive competing rules: the reply's approximate 40–50% public range includes the Description's 50%, and describes typical practice rather than committing this competition to 40%. Different public and private scores are expected under one complementary-split specification. Arbitrarily choosing another percentage or hidden mask would manufacture an alternative, not establish historical ambiguity.",
+      "interpretations": [
+        {
+          "id": "A",
+          "rule": "Proposed source-grounded coverage specification: for an even-sized fixed test set T with fixed annotations Y and a frozen public mask M containing half its images, compute the public score using only predictions and annotations on M and the private score using only those on T minus M. Apply the same frozen higher-is-better mAP@50 evaluator to each subset.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "synthetic-2-real-object-detection-challenge-2:page:1:Description",
+            "synthetic-2-real-object-detection-challenge-2:thread:580945:3210650"
+          ],
+          "why_compatible": "This is compatible with the current Description and the reply's complementary-subset explanation. The mask, even-sized reconstruction, and common evaluator are explicit reconstruction assumptions, not recovered historical configuration. No benchmark pair is proposed because a second defensible rule is absent."
+        }
+      ]
+    },
+    "reconstruction": {
+      "status": "exclude",
+      "route": "undetermined",
+      "researcher_choices": [
+        "The lone proposed rule A formalizes the current 50/50 description using an even-sized test set, a frozen coverage mask, and an identical evaluator on both subsets; none of these assumptions establishes the historical mask or evaluator implementation.",
+        "Do not instantiate 40/60 from a generic range as a second competition-specific rule.",
+        "Do not compare arbitrarily selected random masks as though random sampling variation demonstrated ambiguity between scoring policies.",
+        "Keep the local-versus-Kaggle preprocessing question separate from this coverage decision."
+      ],
+      "ambiguous_package": null,
+      "resolved_addition": null,
+      "matched_comparison_blockers": [
+        "No defensible second substantive scoring specification is supported by the supplied sources."
+      ],
+      "missing_sources": [
+        "Description and foundational-rule versions available on 2025-05-27.",
+        "Competition-specific split configuration or a dated statement of its proportions and selection procedure.",
+        "Source-grounded identity and authority information for the author of comment 3210650."
+      ]
+    },
+    "consequence": {
+      "status": "plausible_unverified",
+      "mechanism": "Two fixed detectors could have opposing strengths on difficult versus easy images, allowing their ranking to differ between the existing public and private subsets. This is a plausible subset-composition effect under one rule, not a demonstrated reversal between supported alternative interpretations.",
+      "evidence_or_witness": "Comment 3210650 explicitly mentions differences in difficulty and distribution across subsets. The participant reports score differences for submissions, but supplies no fixed prediction files, reference annotations, masks, paired model rankings, or ranking margins. No toy witness or task-output reversal is established.",
+      "empirical_check": "To test the reported mechanism, obtain two fixed valid submission files, the unchanged test annotations, the actual public/private masks, and one frozen evaluator. Report public and private margins S(P;Y)-S(Q;Y). To test consequential ambiguity, first recover a defensible alternative coverage policy and then rescore the same files and annotations under both policies. If policies involve sampling, examine repeated draws and population composition rather than treating one selected split realization as a systematic policy effect."
+    },
+    "prioritization": {
+      "fixed_annotations": true,
+      "policy_change_only": false,
+      "alternatives_supported": false,
+      "operationalizable": false,
+      "isolatable": false,
+      "reason": "Coverage masks can operate on unchanged test annotations, and the participant requests an explanation rather than a policy replacement. However, the Description supports one complementary 50/50 specification, while the reply gives overlapping generic ranges. There is no supported pair to implement or isolate. Exclusion rests on the absent second alternative, not merely on missing archives or unverified reply authority."
+    },
+    "rq1_recommendation": "include_after_human_review",
+    "next_action": "Retain the observed coverage clarification request in the question corpus with uncertain history, but exclude it from the prediction-scoring ambiguity benchmark unless dated evidence establishes a substantive competing coverage specification."
+  },
+  "upstream_corrections": [
+    "The coverage and decision-group missing-evidence lists still describe the kickoff, leakage, and score-validation thread contents as missing. Their complete current records are supplied here; historical completeness remains unknown, but their recovered contents do not establish another split rule.",
+    "The reply's typical 40–50% public and 50–60% private ranges do not contradict the current 50/50 Description or establish a competition-specific 40/60 alternative.",
+    "An answered participant question does not establish verified organizer clarification: comment 3210650 has an empty author name and an unknown role.",
+    "The current Description cannot establish that the split was already documented when the question was posted.",
+    "The participant asked why scores differed, not explicitly for split percentages or disclosure of individual test-image membership. Those details are explanatory context supplied by the reply and current documents.",
+    "Different public/private scores alone do not demonstrate consequential ambiguity or a ranking reversal under competing scoring specifications."
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "competition_id": "harmonizing-the-data-of-your-data",
+  "group_id": "decision-532f9ff99ead99d324fd",
+  "materials": {
+    "DATA.md": "f9712b10ed777819a4e58cbb0218ac35f6e20a457ff72c659acae104e95b3025",
+    "adapter.mjs": "31a8ce1122ee5bbc6ee3bc9fea871d1b133edd74d9f7bde13fe03836994a769b",
+    "answerer_A.md": "2b9d69d2970f0c2fffca2c782c7535c95ad3337857dbf6fc6f79a12b73ba7dd5",
+    "answerer_B.md": "7419b105551c7dc3a0fda90152ccdbaa6af56180c927981b14b18f77c5b8a8af",
+    "archive-before.json": "3c2b08bbe18936be4d2a2b88c6f0cafbce88db0acaa51a7674d1ff737d4ccf39",
+    "case-card.json": "74c8dac6ed5e04d5a10ddb4b5f6839b8149c0455cb4143a56b2890491035b9e7",
+    "grader.py": "3a977438b8f96fb4bf92029535ccf2f034620a99babf27fe0dd4f0f3d0e80b49",
+    "metric_checks.py": "0a77601a3e168250fa7a3dd6b595508b6b1a736f740de08ef2e7c4b110d0c7e2",
+    "missing-assets.json": "64ee159504479996a6f78d320fa804c7714c26ea6f3d54c32cdba4cc57a89ef4",
+    "prepare.py": "79bb022bf7255ffee3c43984deef1b475f6b2c0f0f8bc12b8bc1b8738002680d",
+    "prompt-common.md": "bf1ba88576cdf98483d8f72e749bff6bda580b5bd5c205b1e45ad29708952c0c",
+    "resolution_A.md": "741efafdf61607dca16a682dcced0e9e0a1823f9a805ff2e53f891aa1ffdb73d",
+    "resolution_B.md": "3fb15208a0d79c48e5b19743e8df3267da5d8d99d47bc1c7210c0aff81350d1d",
+    "screening.lock.json": "ec60d070ba83f06055deb3945ffea89cad3c17b7965d7f001e1f1482c44e01d1",
+    "sources/merged-evidence.json": "1ee1a1a9d3a3645d064dddb451765b8bc70c959ea0c52a159e5144b5bb24f2e0",
+    "sources/scorer-inspection.json": "d1f442dd23335390ae3af3e33547f4f46c3248b2abbabb346ca8c55a0e1b6ef9",
+    "verify.py": "0c42f21f4996f28dd71e973a47320854f5b6c8f1760b2cb2052cfceb75a5da3c"
+  },
+  "seed": 2026
+}

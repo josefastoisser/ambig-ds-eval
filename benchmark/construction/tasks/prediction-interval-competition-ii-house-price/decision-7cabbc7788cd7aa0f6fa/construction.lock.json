@@ -1,0 +1,183 @@
+{
+  "competition_id": "prediction-interval-competition-ii-house-price",
+  "dependencies": {
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "threadpoolctl": "3.7.0"
+  },
+  "group_id": "decision-7cabbc7788cd7aa0f6fa",
+  "materials": {
+    "PREPARATION.md": "e60c73e5c8e704fbc8b8f5d0189a493a5855fe9fd6a1b356ecd91559a6d7769d",
+    "adapter.mjs": "fd458af8519d342493c090a14e7c5fcd2187cdcf50209019c63e888445c18429",
+    "bounded_sweep.py": "5551e80dcd5345ce69b12c5acb39c5e2d5d37327d58bb84f2ab7f57f14fc0168",
+    "candidate-protocol.json": "6d2e09b4fb0e4bc733fe8c0501b4dc1f40576b0e3ad96f497f13fa850136fa0f",
+    "candidates.py": "6ba7d96248557052aa8bf28ec35257dd0108c697043241b4b5d1216cb5835299",
+    "data.py": "756289bcb9d77af9dc969fa50b1e7c4ec43f1ab4e3deebb16e8981feec7f248e",
+    "grader.py": "0497474a6aff91703efc3830630e2e01106efd9a9cb72e0ca94a1032b05ddda6",
+    "preparation-inputs/split.json": "b9240e78eb7eece27ca78334b38b26422d07428c79c48709e46d7b5e29c22e51",
+    "preparation_spec.json": "4027699eadbb5dfd27377528062ec640fe14bd58d24c92e74ccd6bea6df0f867",
+    "prepare.py": "627c7cbb40f55611acdcd348412e6dd5509e2f3122c60681a68b44d7094c4329",
+    "verify.py": "6f23a00873aba7d17d9e0d54f181df079e012cd0c2adf2793946ee12636b3712"
+  },
+  "retrieval_audit_sha256": "f7e08545050f38e7af2d7fa2cd142a207ce957610c8bfe7f98a6d5fba497b155",
+  "seed": 2026,
+  "sources": [
+    {
+      "bytes": 313405,
+      "path": "run/decision_groups.json",
+      "sha256": "30cebe915de2090ae494b356d96b7258c2ac155db347d10666179b2a2a4ba1bc"
+    },
+    {
+      "bytes": 608584,
+      "path": "run/human_review_queue.json",
+      "sha256": "d2b6420f3bcf0cb287777fc7bb1edf22d49c104431f629583c4a35afa74fc7f5"
+    },
+    {
+      "bytes": 42273,
+      "path": "run/stage1/threads/prediction-interval-competition-ii-house-price/574706/input.json",
+      "sha256": "07ef7e63a9741dc60764c5148b1f860e662d2e6bfa91329419969a61c5f043e6"
+    },
+    {
+      "bytes": 1068,
+      "path": "run/stage1/threads/prediction-interval-competition-ii-house-price/574706/output.json",
+      "sha256": "66bc8350b26a6403cf52991b7594e952010d527bead0e6a3023b30e7c10a0d1b"
+    },
+    {
+      "bytes": 674,
+      "path": "run/stage1/threads/prediction-interval-competition-ii-house-price/574706/state.json",
+      "sha256": "a18e7e635fa9e8a8dec9cd9cc29eb0f468f0ca390d0dfba244b9e11e2c59f407"
+    },
+    {
+      "bytes": 39396,
+      "path": "run/stage1/threads/prediction-interval-competition-ii-house-price/582760/input.json",
+      "sha256": "83d0adf7cad1305ddd26a4ffa3b47fa146842003373d5d3cb7d1cf4d031207ae"
+    },
+    {
+      "bytes": 1027,
+      "path": "run/stage1/threads/prediction-interval-competition-ii-house-price/582760/output.json",
+      "sha256": "f36d0808a14c686e5d97b266c0ccada8059311298d3d7f1f20f183b3785472cd"
+    },
+    {
+      "bytes": 674,
+      "path": "run/stage1/threads/prediction-interval-competition-ii-house-price/582760/state.json",
+      "sha256": "b55ea344dcaeed13c1c685119f509147b03fb51eab2a4ee4ce9bba5855daef49"
+    },
+    {
+      "bytes": 35717,
+      "path": "run/stage1/threads/prediction-interval-competition-ii-house-price/588017/input.json",
+      "sha256": "bd99ad7cf4af066cf09951ff7deaee46df544f9ad2ad57e6a4f068907229a615"
+    },
+    {
+      "bytes": 2725,
+      "path": "run/stage1/threads/prediction-interval-competition-ii-house-price/588017/output.json",
+      "sha256": "4d5414a018321e189830100aacbde8e2161cd1e437165c8a9c6547fa77c309e7"
+    },
+    {
+      "bytes": 674,
+      "path": "run/stage1/threads/prediction-interval-competition-ii-house-price/588017/state.json",
+      "sha256": "d68a0a1b2c9509e5a1e18f52fc11f4a1ffe074ff2ce4d29743a2f269c0a83408"
+    },
+    {
+      "bytes": 37148,
+      "path": "run/stage1/threads/prediction-interval-competition-ii-house-price/588229/input.json",
+      "sha256": "ac944e262f8c566b55c7dc74ebac8434f596b1a511f8db58299f096702a5784f"
+    },
+    {
+      "bytes": 976,
+      "path": "run/stage1/threads/prediction-interval-competition-ii-house-price/588229/output.json",
+      "sha256": "7d3a804e3c08666380ad26f73fa1ddf8699806aa0492789a8b21716a07598a01"
+    },
+    {
+      "bytes": 674,
+      "path": "run/stage1/threads/prediction-interval-competition-ii-house-price/588229/state.json",
+      "sha256": "8ecee6e28ee0243a7298e7d9fb8f4f54857f814ca1f2ddff333c9c4d7ffd0f71"
+    },
+    {
+      "bytes": 58876,
+      "path": "run/stage1/threads/prediction-interval-competition-ii-house-price/591388/input.json",
+      "sha256": "e71d59a9b21997f066215b9ca72b8b8e239905c5ad9e6eaaa3dc9bebfc875246"
+    },
+    {
+      "bytes": 1145,
+      "path": "run/stage1/threads/prediction-interval-competition-ii-house-price/591388/output.json",
+      "sha256": "fe8dac57308a76157f012baa350c72250df85751966d2e36110c4106a5941ce2"
+    },
+    {
+      "bytes": 674,
+      "path": "run/stage1/threads/prediction-interval-competition-ii-house-price/591388/state.json",
+      "sha256": "a39e996b61b34106099e42d82c51a85f57d7c7c2cfd709007b48a3b53adb8b47"
+    },
+    {
+      "bytes": 35041,
+      "path": "run/stage1/threads/prediction-interval-competition-ii-house-price/591434/input.json",
+      "sha256": "201fcb3f21d3ae66fbf3dcc60e47b90bfbe5557707a607bab87bb9480880b3c3"
+    },
+    {
+      "bytes": 911,
+      "path": "run/stage1/threads/prediction-interval-competition-ii-house-price/591434/output.json",
+      "sha256": "ffcd3a7fcacce4456e74a9433d6889a0fa0666a1bc5c7fe6e41ea6139c35222d"
+    },
+    {
+      "bytes": 674,
+      "path": "run/stage1/threads/prediction-interval-competition-ii-house-price/591434/state.json",
+      "sha256": "4d695efc80ebd3880bb7831b3fb7dc7c8a8cc8d615a0597d440be8ef8c351d9c"
+    },
+    {
+      "bytes": 4756,
+      "path": "run/stage2/competitions/prediction-interval-competition-ii-house-price/candidates.json",
+      "sha256": "b3a5f60c6557bf0ff23135f35d7f6b18481499d8b1a27a0ac44b0fc58c70f64c"
+    },
+    {
+      "bytes": 110087,
+      "path": "run/stage2/competitions/prediction-interval-competition-ii-house-price/evidence/decision-7cabbc7788cd7aa0f6fa.json",
+      "sha256": "27800a1ee08bba9bda372556a0b9ab4cdfd83d2546e0a3ec5012a8fa7405fc76"
+    },
+    {
+      "bytes": 4980,
+      "path": "run/stage2/competitions/prediction-interval-competition-ii-house-price/groups.json",
+      "sha256": "b6d5a1130670c56417f0afc2aab5ce3433ddef54f31f702886da62619978776f"
+    },
+    {
+      "bytes": 21295,
+      "path": "run/stage2/competitions/prediction-interval-competition-ii-house-price/input.json",
+      "sha256": "07b2ea82160c840668f6bc617751159549d4ac2267abdc0bec29116bd94084e1"
+    },
+    {
+      "bytes": 4828,
+      "path": "run/stage2/competitions/prediction-interval-competition-ii-house-price/output.json",
+      "sha256": "b6b8bcb9bb4bc1fdc641c940d11d6429aca76d6dda27294b7b65a605114a82f3"
+    },
+    {
+      "bytes": 674,
+      "path": "run/stage2/competitions/prediction-interval-competition-ii-house-price/state.json",
+      "sha256": "d17450d20977e061803e17c05cdae7163fdc08c13648bd10eb41ff17f357bc4e"
+    },
+    {
+      "bytes": 110087,
+      "path": "run/stage3/competitions/prediction-interval-competition-ii-house-price/decision-7cabbc7788cd7aa0f6fa/input.json",
+      "sha256": "27800a1ee08bba9bda372556a0b9ab4cdfd83d2546e0a3ec5012a8fa7405fc76"
+    },
+    {
+      "bytes": 15638,
+      "path": "run/stage3/competitions/prediction-interval-competition-ii-house-price/decision-7cabbc7788cd7aa0f6fa/output.json",
+      "sha256": "971d6f0619ff86c59bec6deccbac16c80f2896b32a21e82aea2571870f0e0570"
+    },
+    {
+      "bytes": 674,
+      "path": "run/stage3/competitions/prediction-interval-competition-ii-house-price/decision-7cabbc7788cd7aa0f6fa/state.json",
+      "sha256": "974ea392cecb95abd6a39bfba74db64a25577edeaa26ed189a69fec2fe0d58db"
+    },
+    {
+      "bytes": 21619027,
+      "path": "raw/prediction-interval-competition-ii-house-price.zip",
+      "sha256": "4cd42cdfe746ea64aaa434c49372a37446388ac23b6821d3a84d3223c0765d91"
+    },
+    {
+      "bytes": 40660,
+      "path": "RQ1/review_ledger/offline_preparation_20261018/specify.py",
+      "sha256": "4ce4e0627944b65f43c1ab37bf140d69e8f71aba6b256a1df38ce24b3e40d0e8"
+    }
+  ]
+}

@@ -1,0 +1,482 @@
+{
+  "schema_version": "2.0",
+  "competition_id": "optimizingdefaultmodelbyfirstpaymentdefault",
+  "decision_group": {
+    "evaluation_decision": "Which records constitute the scored test set, including whether submissions should cover the whole supplied dataset.",
+    "candidate_uids": [
+      "optimizingdefaultmodelbyfirstpaymentdefault::566789::q1"
+    ],
+    "historical_period": {
+      "start": null,
+      "end": null,
+      "description": "Questions were posted March 6–7, 2025. The applicable rule period and contemporaneous task-document versions are not established."
+    },
+    "additional_thread_ids": [
+      "567014"
+    ],
+    "document_source_ids": [
+      "optimizingdefaultmodelbyfirstpaymentdefault:page:0:data-description",
+      "optimizingdefaultmodelbyfirstpaymentdefault:page:1:Description",
+      "optimizingdefaultmodelbyfirstpaymentdefault:page:2:Evaluation",
+      "optimizingdefaultmodelbyfirstpaymentdefault:page:3:rules"
+    ],
+    "uncertainty_notes": [
+      "The questions about a missing test dataset, test IDs, and whole-dataset predictions are grouped as one decision about scored-record coverage.",
+      "The quoted direct submission of ID and target columns does not establish which records the evaluator scored or whether that submission followed the intended setup.",
+      "Thread 567014, titled 'Can I win second prize?', is a tentative retrieval suggestion for possible scoring or leaderboard context based only on its title and proximity in time; its contents are not established here."
+    ],
+    "missing_evidence": [
+      "Contemporaneous data files and any sample submission identifying required test IDs.",
+      "Documentation or organizer clarification establishing which submitted records were scored in March 2025.",
+      "Historical versions or publication dates of the data-description and Evaluation pages; their October 2026 retrieval dates do not establish availability when the questions were asked.",
+      "Full context of thread 566789, including remaining replies, to distinguish accepted submission content from intended evaluator coverage."
+    ],
+    "group_id": "decision-72a9b0209782ce04dcc5"
+  },
+  "candidate_questions": [
+    {
+      "candidate_id": "q1",
+      "evaluation_decision": "Which records constitute the test set for scored submissions, including whether predictions should cover the whole supplied dataset.",
+      "type_tags": [
+        "coverage"
+      ],
+      "human_question": [
+        {
+          "source_id": "optimizingdefaultmodelbyfirstpaymentdefault:thread:566789:3143057",
+          "quote": "<p>what about the test dataset? I don't see one provided by the competition. </p>"
+        },
+        {
+          "source_id": "optimizingdefaultmodelbyfirstpaymentdefault:thread:566789:3143112",
+          "quote": "How to find test IDs?"
+        },
+        {
+          "source_id": "optimizingdefaultmodelbyfirstpaymentdefault:thread:566789:3143114",
+          "quote": "<p>I guess you have submitted whole dataset predictions as test data,  am i correct?</p>"
+        }
+      ],
+      "why_in_scope": "In context, these questions concern which examples receive submitted predictions and are judged, rather than merely how to format a CSV.",
+      "alternatives_explicitly_mentioned": [
+        "A test dataset provided by the competition",
+        "The whole supplied dataset used as test data"
+      ],
+      "reply_evidence": [
+        {
+          "source_id": "optimizingdefaultmodelbyfirstpaymentdefault:thread:566789:3143117",
+          "quote": "<p>No prediction, just submitted directly df[[ID ',' target ']]</p>"
+        }
+      ],
+      "task_evidence": [
+        {
+          "source_id": "optimizingdefaultmodelbyfirstpaymentdefault:page:0:data-description",
+          "quote": "* **dataset.csv** - The full dataset containing all available features. Participants must split this into training and test sets as needed."
+        },
+        {
+          "source_id": "optimizingdefaultmodelbyfirstpaymentdefault:page:2:Evaluation",
+          "quote": "For each ID in the test set, you are required to predict a probability for the TARGET variable, which represents the likelihood of default on the first payment."
+        }
+      ],
+      "context_flags": [
+        "unclear_history"
+      ],
+      "stage2_question": "What records did the evaluator actually score, and did contemporaneous documentation or supplied data identify them? Check whether the reported direct submission reflects the intended evaluation setup or merely accepted submission content.",
+      "candidate_uid": "optimizingdefaultmodelbyfirstpaymentdefault::566789::q1",
+      "competition_id": "optimizingdefaultmodelbyfirstpaymentdefault",
+      "thread_id": "566789",
+      "question_dates": [
+        {
+          "source_id": "optimizingdefaultmodelbyfirstpaymentdefault:thread:566789:3143057",
+          "created_at": "2025-03-06T22:29:44.380Z"
+        },
+        {
+          "source_id": "optimizingdefaultmodelbyfirstpaymentdefault:thread:566789:3143112",
+          "created_at": "2025-03-07T00:34:57.660Z"
+        },
+        {
+          "source_id": "optimizingdefaultmodelbyfirstpaymentdefault:thread:566789:3143114",
+          "created_at": "2025-03-07T00:42:34.957Z"
+        }
+      ]
+    }
+  ],
+  "task_documents": [
+    {
+      "source_id": "optimizingdefaultmodelbyfirstpaymentdefault:page:0:data-description",
+      "page_name": "data-description",
+      "url": "https://www.kaggle.com/competitions/optimizingdefaultmodelbyfirstpaymentdefault/overview/data-description",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T09:58:34.506293+00:00",
+      "text": "# Data Description\n\n## Overview\nThis dataset provides fully anonymized features derived from multiple sources to enable participants to develop predictive models while ensuring data privacy. The goal is to predict `target` (first payment default) using various financial, employment, behavioral, and location-based features.\n\n## Files\n* **dataset.csv** - The full dataset containing all available features. Participants must split this into training and test sets as needed.\n\n## Data Sources\nThe dataset consists of fully anonymized features derived from multiple domains, including:\n- **Transaction Data**: Aggregated transaction behavior.\n- **Employment and Income History**: Work tenure, salary trends, and job change history.\n- **Financial Behavior**: Salary variations, employer consistency, and financial stability indicators.\n- **Business and Location Characteristics**: Business-related attributes from public data sources.\n- **Digital Presence & Behavioral Metrics**: Online activity and behavioral risk indicators.\n- **Identity Verification & Communication Activity**: Signals from email and phone number validation.\n\n## Columns\nBelow are the anonymized columns present in `dataset.csv`:\n\n* `hashed_id` - Unique identifier for each entity, derived from CURP using a secure hashing method.\n* `feature_i` - Anonymized i-feature\n.\n* `target` - Binary target variable (1 = first payment default, 0 = no default).\n\n## Usage\nParticipants should split the dataset into training and test sets as needed. The goal is to predict the `target` column while ensuring model robustness and generalizability.\n\nEvaluation criteria:\n- **KS (Kolmogorov-Smirnov) Statistic ≥ 0.3**\n- **ROC AUC ≥ 0.7**\n- **Accuracy ≥ 0.9**\n\n## Notes\n- Features are anonymized and encoded where applicable.\n- The `hashed_id` column remains for linking records but should not be used for prediction.\n- The dataset is already cleaned and preprocessed, ensuring consistency across experiments.\n\nFor any clarifications, refer to the competition guidelines or discussion forums.\n\n"
+    },
+    {
+      "source_id": "optimizingdefaultmodelbyfirstpaymentdefault:page:1:Description",
+      "page_name": "Description",
+      "url": "https://www.kaggle.com/competitions/optimizingdefaultmodelbyfirstpaymentdefault/overview/Description",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T09:58:34.506293+00:00",
+      "text": "The First Payment Default (FPD) prediction problem is a critical challenge in the financial industry, where accurately predicting whether a customer will default on their first payment can greatly improve risk management and decision-making processes. For this competition, you are tasked with building a machine learning model to predict First Payment Default using an anonymized dataset that contains various features related to financial, employment, transactional, and behavioral data.\n\nProblem Domain\n\nIn many financial institutions, accurately predicting the likelihood of default at an early stage is crucial for minimizing risk and improving profitability. Financial institutions often rely on credit scoring models to assess the risk associated with lending to individuals. These models are typically built using historical data and incorporate factors such as:\n\t•\tTransaction history: This includes a record of payments, balances, and other financial transactions over time.\n\t•\tEmployment and income history: Information related to an individual’s job status, salary, and job stability is often predictive of their ability to repay loans.\n\t•\tBehavioral metrics: Online behavior, social media presence, and other behavioral data are increasingly used to assess financial risk.\n\t•\tBusiness and location characteristics: The business type and location can provide important contextual information, especially in lending decisions related to small businesses or loans tied to specific geographic areas.\n\nDataset Overview\n\nThe provided dataset consists of multiple anonymized features derived from various sources. These features include a range of data points such as:\n\t•\tTransactional Data: The historical records of transactions made by customers, including purchases, payments, and transfers.\n\t•\tEmployment and Income Data: This includes features such as salary trends, job stability, and income fluctuations over time.\n\t•\tFinancial Behavior: Features such as spending habits, income patterns, and savings behavior.\n\t•\tDigital Presence: Metrics derived from online activity, including social media engagement, online transactions, and other forms of digital footprints.\n\t•\tIdentity Verification: Data on the steps taken to verify an individual’s identity, such as document validation or biometric data.\n\t•\tCommunication Activity: The level and frequency of communication between the customer and the lending institution, including customer service interactions, emails, or calls.\n\nChallenge\n\nYour challenge is to build a machine learning model that can predict whether an individual will default on their first payment, using the data provided. The key elements to focus on are:\n\t•\tFeature Engineering: You will need to carefully select, create, and transform features that capture the most important information for the prediction task. This could involve creating new features from existing data or selecting the most relevant ones.\n\t•\tData Preprocessing: The dataset is likely to contain noisy, missing, or imbalanced data. Your model should be able to handle these issues effectively and ensure that the data is properly prepared before being fed into the machine learning algorithm.\n\t•\tGeneralization: The model should not just perform well on the training data, but also on unseen data. Building a model that generalizes well is crucial for success in this competition.\n\nPerformance Metrics\n\nYour model will be evaluated based on the following metrics:\n\t•\tKolmogorov-Smirnov (KS) Score: This score evaluates how well your model differentiates between defaulters and non-defaulters. A KS score greater than 0.3 indicates that your model is distinguishing between the two classes effectively.\n\t•\tROC AUC Score: The Receiver Operating Characteristic Area Under the Curve (AUC) should be above 0.7, which indicates a good balance between true positive rate and false positive rate.\n\t•\tAccuracy: A high accuracy (greater than 0.9) ensures that your model is correctly classifying the majority of cases.\n\nSubmission Requirements\n\nTo participate, your submission must include:\n\t•\tReproducible Code: Your model and the entire process, from data preprocessing to final predictions, should be fully reproducible. Ensure that anyone can run your code and achieve the same results.\n\t•\tHyperparameter Tuning: You should include any hyperparameter tuning strategies used to improve the model’s performance.\n\t•\tOut-of-Sample Performance: You must evaluate your model on an out-of-sample test set to demonstrate how well it generalizes to unseen data.\n\t•\tFinal Submission: The final submission should include the model, evaluation metrics, and the code used to train and evaluate the model."
+    },
+    {
+      "source_id": "optimizingdefaultmodelbyfirstpaymentdefault:page:2:Evaluation",
+      "page_name": "Evaluation",
+      "url": "https://www.kaggle.com/competitions/optimizingdefaultmodelbyfirstpaymentdefault/overview/Evaluation",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T09:58:34.506293+00:00",
+      "text": "Submissions will be evaluated based on three key performance metrics that reflect the accuracy and effectiveness of your model in predicting First Payment Default. These metrics are designed to assess the model’s ability to distinguish between defaulters and non-defaulters, while maintaining a high level of precision and reliability.\n\nEvaluation Metrics\n\t1.\tKolmogorov-Smirnov (KS) Score\nThe KS score measures the maximum difference between the cumulative distributions of predicted probabilities for the two classes (defaulters and non-defaulters). The higher the KS score, the better the model can differentiate between the two groups. A KS score above 0.3 is considered a good benchmark.\n\t2.\tROC AUC Score\nThe Receiver Operating Characteristic Area Under the Curve (AUC) evaluates the model’s ability to discriminate between the two classes. A value of 0.7 or higher indicates good predictive performance. The ROC AUC curve plots the true positive rate against the false positive rate, and the AUC score quantifies the overall ability of the model to correctly classify the instances.\n\t3.\tAccuracy\nAccuracy is the percentage of correctly predicted instances out of the total number of predictions made. A high accuracy (greater than 0.9) indicates that your model is making correct predictions on the majority of the data.\n\nThese metrics will be used to evaluate the quality of the model based on its performance on the test data. The final leaderboard will be ranked according to the weighted average of these metrics.\n\nSubmission Format\n\nFor each ID in the test set, you are required to predict a probability for the TARGET variable, which represents the likelihood of default on the first payment. Your submission file should follow the format outlined below:\n\nID,TARGET\n2,0.23\n5,0.56\n6,0.12\n...\n\n\t•\tID: The unique identifier for each test set entry.\n\t•\tTARGET: The predicted probability that the customer will default on their first payment, ranging from 0 to 1.\n\nYour submission file must be a CSV file with a header, where each row corresponds to a single test instance, and the target variable contains the predicted probability of default.\n\nSubmission Instructions\n\t•\tEnsure your model is fully reproducible and that the code is well-documented.\n\t•\tSubmit the predictions file for the test set with the format described above.\n\t•\tThe predictions must be in the range [0,1], representing the predicted probability of default.\n\t•\tBe sure to report the evaluation metrics based on your final model when submitting.\n\nThe model’s performance on the leaderboard will be based on how well it meets the evaluation criteria listed above. Good luck building your model!"
+    },
+    {
+      "source_id": "optimizingdefaultmodelbyfirstpaymentdefault:page:3:rules",
+      "page_name": "rules",
+      "url": "https://www.kaggle.com/competitions/optimizingdefaultmodelbyfirstpaymentdefault/overview/rules",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T09:58:34.506293+00:00",
+      "text": "ENTRY IN THIS COMPETITION CONSTITUTES YOUR ACCEPTANCE OF THESE OFFICIAL COMPETITION RULES.\n\nThe Competition named below is a skills-based competition to promote and further the field of data science. You must register via the Competition Website to enter. To enter the Competition, you must agree to these Official Competition Rules, which incorporate by reference the provisions and content of the Competition Website and any Specific Competition Rules herein (collectively, the “Rules”). Please read these Rules carefully before entry to ensure you understand and agree. You further agree that Submission in the Competition constitutes agreement to these Rules. You may not submit to the Competition and are not eligible to receive the prizes associated with this Competition unless you agree to these Rules. These Rules form a binding legal agreement between you and the Competition Sponsor with respect to the Competition. Your competition Submissions must conform to the requirements stated on the Competition Website. Your Submissions will be scored based on the evaluation metric described on the Competition Website. Subject to compliance with the Competition Rules, Prizes, if any, will be awarded to Participants with the best scores, based on the merits of the data science models submitted. See below for the complete Competition Rules.\n\nYou cannot sign up to Kaggle from multiple accounts and therefore you cannot enter or submit from multiple accounts.\n\n1. COMPETITION-SPECIFIC TERMS\n\n1.1 COMPETITION TITLE\n\nOptimizing Default Prediction Models\n\n1.2 COMPETITION SPONSOR\n\nFinvero, S.A.P.I. de C.V.\n\n1.3 COMPETITION SPONSOR ADDRESS\n\nMexico City, Mexico\n\n1.4 COMPETITION WEBSITE\n\nhttps://www.kaggle.com/competitions/optimizing-default-prediction-models\n\nThe prizes are subject to reaching the minimum goal of the requested KS, Recall, Accuracy, Precision and ROC.\nMinimum \nKS: 0.33\nROC: .75\nRecall: 60\nAccuracy: 90\nPrecision: 70\n\n\n1.5 TOTAL PRIZES AVAILABLE: $10,000\n\t•\tFirst Prize: $5,000\n\t•\tSecond Prize: $3,000\n\t•\tThird Prize: $2,000\n\nNon-monetary prizes may be awarded at the discretion of the Competition Sponsor.\n\n1.6 WINNER LICENSE TYPE\n\nNon-Exclusive License\n\n1.7 DATA ACCESS AND USE\n\nYou may access and use the Competition Data only for participating in the Competition and on Kaggle.com forums. The Competition Sponsor reserves the right to disqualify any Participant who uses the Competition Data other than as permitted by the Competition Website and these Rules.\n\n2. COMPETITION-SPECIFIC RULES\n\nIn addition to the provisions of the General Competition Rules below, you understand and agree to these Competition-Specific Rules required by the Competition Sponsor:\n\n2.1 TEAM LIMITS\n\t•\ta. The maximum Team size is five (5).\n\t•\tb. Team mergers are allowed and can be performed by the Team leader. In order to merge, the combined Team must have a total Submission count less than or equal to the maximum allowed as of the Team Merger Deadline. The maximum allowed is the number of Submissions per day multiplied by the number of days the competition has been running.\n\n2.2 SUBMISSION LIMITS\n\t•\ta. You may submit a maximum of five (5) Submissions per day.\n\t•\tb. You may select up to two (2) Final Submissions for judging.\n\n2.3 COMPETITION TIMELINE\n\nCompetition Timeline dates (including Entry Deadline, Final Submission Deadline, Start Date, and Team Merger Deadline, as applicable) are reflected on the competition’s Overview > Timeline page.\n\n2.4 COMPETITION DATA\n\t•\ta. Data Access and Use: You may access and use the Competition Data only for participating in the Competition and on Kaggle.com forums. The Competition Sponsor reserves the right to disqualify any Participant who uses the Competition Data other than as permitted by the Competition Website and these Rules.\n\t•\tb. Data Security: You agree to use reasonable and suitable measures to prevent persons who have not formally agreed to these Rules from gaining access to the Competition Data. You agree not to transmit, duplicate, publish, redistribute or otherwise provide or make available the Competition Data to any party not participating in the Competition. You agree to notify Kaggle immediately upon learning of any possible unauthorized transmission of or unauthorized access to the Competition Data and agree to work with Kaggle to rectify any unauthorized transmission or access.\n\n2.5 WINNER LICENSE\n\t•\ta. Under Section 2.8 (Winner’s Obligations) of the General Rules below, you hereby grant and will grant the Competition Sponsor the following license(s) with respect to your Submission if you are a Competition winner:\n\t•\tNon-Exclusive: You hereby grant and will grant to Competition Sponsor and its designees a worldwide, non-exclusive, sub-licensable, transferable, fully paid-up, royalty-free, perpetual, irrevocable right to use, reproduce, distribute, create derivative works of, publicly perform, publicly display, digitally perform, make, have made, sell, offer for sale and import your winning Submission and the source code used to generate the Submission, in any media now known or developed in the future, for any purpose whatsoever, commercial or otherwise, without further approval by or payment to you.\n\n2.6 EXTERNAL DATA AND TOOLS\n\t•\ta. You may use data other than the Competition Data (“External Data”) to develop and test your Submissions. However, you will ensure the External Data is either publicly available and equally accessible to use by all Participants of the Competition for purposes of the competition at no cost to the other Participants, or satisfies the Reasonableness criteria as outlined in Section 2.6.b below. The ability to use External Data under this Section does not limit your other obligations under these Competition Rules, including but not limited to Section 2.8 (Winner’s Obligations).\n\t•\tb. The use of external data and models is acceptable unless specifically prohibited by the Host. Because of the potential costs or restrictions (e.g., “geo restrictions”) associated with obtaining rights to use external data or certain software and associated tools, their use must be “reasonably accessible to all” and of “minimal cost”. Also, regardless of the cost challenges as they might affect all Participants during the course of the competition, the costs of potentially procuring a license for software used to generate a Submission, must also be considered. The Host will employ an assessment of whether or not the following criteria can exclude the use of the particular LLM, data set(s), or tool(s):\n\t•\tAre Participants being excluded from a competition because of the “excessive” costs for access to certain LLMs, external data, or tools that might be used by other Participants. The Host will assess the excessive cost concern by applying a “Reasonableness” standard (the “Reasonableness Standard”). The Reasonableness Standard will be determined and applied by the Host in light of things like cost thresholds and accessibility.\n\t•\tBy way of example only, a small subscription charge to use additional elements of a large language model, dataset, or tool will be considered reasonable if the subscription fee does not exclude the majority of Participants from using it. However, if the cost of accessing a tool or dataset is prohibitive for a significant portion of the competition participants, the use of that tool or dataset will likely be deemed unreasonable.\n\n2.7 CODE OF CONDUCT AND ETHICAL STANDARDS\n\t•\ta. Participants must conduct themselves in accordance with professional, ethical, and legal standards throughout the Competition. The Competition Sponsor reserves the right to disqualify any Participant for any action that violates these standards or is deemed unethical, unprofessional, or damaging to the integrity of the competition.\n\t•\tb. All participants are expected to use only legitimate, legal methods and tools in developing their submissions. Any form of cheating, including but not limited to data theft, plagiarism, or using unauthorized tools, will lead to immediate disqualification.\n\n2.8 WINNER’S OBLIGATIONS\n\t•\ta. Winners agree to cooperate with the Competition Sponsor in the verification of their Submission, including providing access to the code and model used to generate the Submission.\n\t•\tb. The winners may be required to participate in promotional activities and media appearances as part of their prize, and they grant permission for the use of their name, likeness, and details of their submission in such activities.\n\n3. GENERAL COMPETITION RULES\n\n3.1 ELIGIBILITY\n\t•\ta. The Competition is open to individuals who are 18 years of age or older at the time of entry, except where prohibited by law. Employees of the Competition Sponsor, its affiliates, subsidiaries, or agents, or any other person directly involved in the management of this Competition, are not eligible to participate.\n\t•\tb. By entering the Competition, Participants represent and warrant that they meet the eligibility criteria, and agree to comply with all applicable laws and regulations.\n\n3.2 INTELLECTUAL PROPERTY\n\t•\ta. Each Participant retains ownership of the intellectual property rights to their Submission. However, by entering the Competition, Participants grant the Competition Sponsor the rights as specified under Section 2.5 regarding the use of their Submission.\n\n3.3 DISCLAIMERS AND LIMITATION OF LIABILITY\n\t•\ta. The Competition Sponsor will not be held liable for any technical issues, interruptions, or delays affecting the Submission process. The Competition Sponsor makes no representations or warranties regarding the accuracy or completeness of the competition data or results.\n\t•\tb. To the fullest extent permitted by law, the Competition Sponsor is not responsible for any damages arising from participation in the competition or the acceptance of any prize.\n\n3.4 COMPLIANCE WITH LAWS\n\t•\ta. By entering the Competition, participants agree to comply with all applicable laws and regulations, including data privacy laws.\n\n3.5 DISQUALIFICATION\n\t•\ta. The Competition Sponsor reserves the right to disqualify any Participant who violates these Rules or engages in fraudulent activity or unethical behavior.\n\n3.6 GOVERNING LAW\n\t•\ta. These Rules will be governed by and construed in accordance with the laws of the jurisdiction in which the Competition Sponsor is incorporated.\n\n3.7 AMENDMENTS\n\t•\ta. The Competition Sponsor reserves the right to amend these Rules at any time. Any amendments will be posted on the Competition Website, and Participants are encouraged to check the Rules regularly.\n\n3.8 DISPUTE RESOLUTION\n\t•\ta. Any disputes arising from participation in the Competition will be resolved through binding arbitration under the rules of the relevant arbitration organization, and any legal action will be taken in the jurisdiction where the Competition Sponsor is incorporated.\n\n3.9 PRIVACY\n\t•\ta. The personal data provided by participants will be processed and stored by the Competition Sponsor in accordance with its privacy policy, which can be found on the Competition Website."
+    },
+    {
+      "source_id": "optimizingdefaultmodelbyfirstpaymentdefault:page:4:abstract",
+      "page_name": "abstract",
+      "url": "https://www.kaggle.com/competitions/optimizingdefaultmodelbyfirstpaymentdefault/overview/abstract",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T09:58:34.506293+00:00",
+      "text": "Welcome to the Optimizing Default Prediction Models competition! The goal of this challenge is to develop the most accurate and effective machine learning model to predict First Payment Default using an anonymized dataset that includes a wide variety of features, including financial, employment, transactional, and behavioral data.\n\nGoal\n\nYour objective is to create a machine learning model that predicts whether a customer will default on their first payment. The model should leverage the provided dataset and generalize well to new, unseen data.\n\nEvaluation Criteria\n\nSubmissions will be evaluated based on the following performance benchmarks:\n\t•\tKolmogorov-Smirnov (KS) Score: > 0.3\n\t•\tROC AUC Score: > 0.7\n\t•\tAccuracy: > 0.9\n\nDataset Overview\n\nThe dataset consists of fully anonymized features gathered from multiple data sources, including:\n\t•\tTransaction Data: Historical financial transactions and payment behavior.\n\t•\tEmployment and Income History: Job status, salary trends, and income-related information.\n\t•\tFinancial Behavior and Salary Trends: Patterns in spending, income fluctuations, and saving behaviors.\n\t•\tBusiness and Location Characteristics: Information related to business operations and geographic influences.\n\t•\tDigital Presence and Behavioral Metrics: Online activity, social media presence, and user behavior analysis.\n\t•\tIdentity Verification and Communication Activity: Verification steps, communication channels, and interaction history.\n\nChallenge\n\nTo succeed in this challenge, participants must build a robust, scalable model that is capable of generalizing well to unseen data. Feature selection, engineering, and preprocessing strategies will play a crucial role in achieving high performance.\n\nSubmission Requirements\n\t•\tYour model must be fully reproducible and well-documented.\n\t•\tHyperparameter tuning strategies must be included in your submission.\n\t•\tPerformance must be reported on an out-of-sample test set.\n\t•\tThe final submission should include the code, model, and evaluation metrics.\n"
+    },
+    {
+      "source_id": "optimizingdefaultmodelbyfirstpaymentdefault:page:5:Prizes",
+      "page_name": "Prizes",
+      "url": "https://www.kaggle.com/competitions/optimizingdefaultmodelbyfirstpaymentdefault/overview/Prizes",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T09:58:34.506293+00:00",
+      "text": "Total Prizes Available: $10,000\n\t•\t1st Place - $5,000\n\t•\t2nd Place - $3,000\n\t•\t3rd Place - $2,000\n\nIn addition to the monetary prizes, the top winners will receive recognition and exclusive opportunities within the competition community."
+    },
+    {
+      "source_id": "optimizingdefaultmodelbyfirstpaymentdefault:page:6:foundational-rules",
+      "page_name": "foundational-rules",
+      "url": "https://www.kaggle.com/competitions/optimizingdefaultmodelbyfirstpaymentdefault/overview/foundational-rules",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T09:58:34.506293+00:00",
+      "text": "The following Kaggle Competition Foundational Rules (“ Foundational Rules ”) apply to every competition regardless of whether the Sponsor creates competition-specific rules. Any competition-specific rules provided by the Sponsor are in addition to these rules, and in the case of any conflict or inconsistency, these Foundational Rules control and nullify contrary competition-specific rules.\n###GENERAL COMPETITION RULES - BINDING AGREEMENT\n####1. ELIGIBILITY\na. To be eligible to enter the Competition, you must be:</h5>\n1. a registered account holder at Kaggle.com; </h6>\n2. the older of 18 years old or the age of majority in your jurisdiction of residence (unless otherwise agreed to by Competition Sponsor and appropriate parental/guardian consents have been obtained by Competition Sponsor); </h6>\n3. not a resident of Crimea, so-called Donetsk People's Republic (DNR) or Luhansk People's Republic (LNR), Cuba, Iran, Syria, or North Korea; and</h6>\n4. not a person or representative of an entity under U.S. export controls or sanctions (see: [https://www.treasury.gov/resourcecenter/sanctions/Programs/Pages/Programs.aspx][1]).</h6>\n\nb. Competitions are open to residents of the United States and worldwide, except that if you are a resident of Crimea, so-called Donetsk People's Republic (DNR) or Luhansk People's Republic (LNR), Cuba, Iran, Syria, North Korea, or are subject to U.S. export controls or sanctions, you may not enter the Competition. Other local rules and regulations may apply to you, so please check your local laws to ensure that you are eligible to participate in skills-based competitions. The Competition Host reserves the right to forego or award alternative Prizes where needed to comply with local laws. If a winner is located in a country where prizes cannot be awarded, then they are not eligible to receive a prize.</h5>\n\nc. If you are entering as a representative of a company, educational institution or other legal entity, or on behalf of your employer, these rules are binding on you, individually, and the entity you represent or where you are an employee. If you are acting within the scope of your employment, or as an agent of another party, you warrant that such party or your employer has full knowledge of your actions and has consented thereto, including your potential receipt of a Prize. You further warrant that your actions do not violate your employer's or entity's policies and procedures.</h5>   \n\nd. The Competition Sponsor reserves the right to verify eligibility and to adjudicate on any dispute at any time. If you provide any false information relating to the Competition concerning your identity, residency, mailing address, telephone number, email address, ownership of right, or information required for entering the Competition, you may be immediately disqualified from the Competition.</h5>\n\n####2. SPONSOR AND HOSTING PLATFORM\n\na. The Competition is sponsored by Competition Sponsor named above. The Competition is hosted on behalf of Competition Sponsor by Kaggle Inc. (\"Kaggle\"). Kaggle is an independent contractor of Competition Sponsor, and is not a party to this or any agreement between you and Competition Sponsor. You understand that Kaggle has no responsibility with respect to selecting the potential Competition winner(s) or awarding any Prizes. Kaggle will perform certain administrative functions relating to hosting the Competition, and you agree to abide by the provisions relating to Kaggle under these Rules. As a Kaggle.com account holder and user of the Kaggle competition platform, remember you have accepted and are subject to the Kaggle Terms of Service at [www.kaggle.com/terms][2] in addition to these Rules.</h5>\n\n####3. COMPETITION PERIOD\na. For the purposes of Prizes, the Competition will run from the Start Date and time to the Final Submission Deadline (such duration the “Competition Period”). The Competition Timeline is subject to change, and Competition Sponsor may introduce additional hurdle deadlines during the Competition Period. Any updated or additional deadlines will be publicized on the Competition Website. It is your responsibility to check the Competition Website regularly to stay informed of any deadline changes. YOU ARE RESPONSIBLE FOR DETERMINING THE CORRESPONDING TIME ZONE IN YOUR LOCATION.</h5>\n\n####4. COMPETITION ENTRY\na. NO PURCHASE NECESSARY TO ENTER OR WIN. To enter the Competition, you must register on the Competition Website prior to the Entry Deadline, and follow the instructions for developing and entering your Submission through the Competition Website. Your Submissions must be made in the manner and format, and in compliance with all other requirements, stated on the Competition Website (the \"Requirements\"). Submissions must be received before any Submission deadlines stated on the Competition Website. Submissions not received by the stated deadlines will not be eligible to receive a Prize.</h5>\nb. Submissions may not use or incorporate information from hand labeling or human prediction of the validation dataset or test data records.</h5>\nc. If the Competition is a multi-stage competition with temporally separate training and/or test data, one or more valid Submissions may be required during each Competition stage in the manner described on the Competition Website in order for the Submissions to be Prize eligible.</h5>\nd. Submissions are void if they are in whole or part illegible, incomplete, damaged, altered, counterfeit, obtained through fraud, or late. Competition Sponsor reserves the right to disqualify any entrant who does not follow these Rules, including making a Submission that does not meet the Requirements. </h5>\n\n####5. INDIVIDUALS AND TEAMS\na. Individual Account. You may make Submissions only under one, unique Kaggle.com account. You will be disqualified if you make Submissions through more than one Kaggle account, or attempt to falsify an account to act as your proxy. You may submit up to the maximum number of Submissions per day as specified on the Competition Website. </h5>\nb. Teams. If permitted under the Competition Website guidelines, multiple individuals may collaborate as a Team; however, you may join or form only one Team. Each Team member must be a single individual with a separate Kaggle account. You must register individually for the Competition before joining a Team. You must confirm your Team membership to make it official by responding to the Team notification message sent to your Kaggle account. Team membership may not exceed the Maximum Team Size stated on the Competition Website.</h5>\nc. Team Merger. Teams may request to merge via the Competition Website. Team mergers may be allowed provided that: (i) the combined Team does not exceed the Maximum Team Size; (ii) the number of Submissions made by the merging Teams does not exceed the number of Submissions permissible for one Team at the date of the merger request; (iii) the merger is completed before the earlier of: any merger deadline or the Competition deadline; and (iv) the proposed combined Team otherwise meets all the requirements of these Rules. </h5>\nd. Private Sharing. No private sharing outside of Teams. Privately sharing code or data outside of Teams is not permitted. It's okay to share code if made available to all Participants on the forums.</h5>\n\n####6. SUBMISSION CODE REQUIREMENTS\na. Private Code Sharing. Unless otherwise specifically permitted under the Competition Website or Competition Specific Rules above, during the Competition Period, you are not allowed to privately share source or executable code developed in connection with or based upon the Competition Data or other source or executable code relevant to the Competition (“Competition Code”). This prohibition includes sharing Competition Code between separate Teams, unless a Team merger occurs. Any such sharing of Competition Code is a breach of these Competition Rules and may result in disqualification.</h5>\nb. Public Code Sharing. You are permitted to publicly share Competition Code, provided that such public sharing does not violate the intellectual property rights of any third party. If you do choose to share Competition Code or other such code, you are required to share it on Kaggle.com on the discussion forum or notebooks associated specifically with the Competition for the benefit of all competitors. By so sharing, you are deemed to have licensed the shared code under an Open Source Initiative-approved license (see [www.opensource.org][3]) that in no event limits commercial use of such Competition Code or model containing or depending on such Competition Code.</h5>\nc. Use of Open Source. Unless otherwise stated in the Specific Competition Rules above, if open source code is used in the model to generate the Submission, then you must only use open source code licensed under an Open Source Initiative-approved license (see [www.opensource.org][4]) that in no event limits commercial use of such code or model containing or depending on such code.</h5>\n\n####7. DETERMINING WINNERS\na. Each Submission will be scored and ranked by the evaluation metric stated on the Competition Website. During the Competition Period, the current ranking will be visible on the Competition Website's Public Leaderboard. The potential winner(s) are determined solely by the leaderboard ranking on the Private Leaderboard, subject to compliance with these Rules. The Public Leaderboard will be based on the public test set and the Private Leaderboard will be based on the private test set.</h5>\nb. In the event of a tie, the Submission that was entered first to the Competition will be the winner. In the event a potential winner is disqualified for any reason, the Submission that received the next highest score rank will be chosen as the potential winner.</h5>\n\n####8. NOTIFICATION OF WINNERS & DISQUALIFICATION\na. The potential winner(s) will be notified by email.</h5> \nb. If a potential winner (i) does not respond to the notification attempt within one (1) week from the first notification attempt or (ii) notifies Kaggle within one week after the Final Submission Deadline that the potential winner does not want to be nominated as a winner or does not want to receive a Prize, then, in each case (i) and (ii) such potential winner will not receive any Prize, and an alternate potential winner will be selected from among all eligible entries received based on the Competition’s judging criteria.</h5>\nc. In case (i) and (ii) above Kaggle may disqualify the Participant.  However, in case (ii) above, if requested by Kaggle, such potential winner may provide code and documentation to verify the Participant’s compliance with these Rules. If the potential winner provides code and documentation to the satisfaction of Kaggle, the Participant will not be disqualified pursuant to this paragraph.</h5>\nd. Competition Sponsor reserves the right to disqualify any Participant from the Competition if the Competition Sponsor reasonably believes that the Participant has attempted to undermine the legitimate operation of the Competition by cheating, deception, or other unfair playing practices or abuses, threatens or harasses any other Participants, Competition Sponsor or Kaggle.</h5>\ne. A disqualified Participant may be removed from the Competition leaderboard, at Kaggle's sole discretion. If a Participant is removed from the Competition Leaderboard, additional winning features associated with the Kaggle competition platform, for example Kaggle points or medals, may also not be awarded.</h5>\nf. The final leaderboard list will be publicly displayed at Kaggle.com. Determinations of Competition Sponsor are final and binding.</h5>\n\n####9. PRIZES\na. Prize(s) are as described on the Competition Website and are only available for winning during the time period described on the Competition Website. The odds of winning any Prize depends on the number of eligible Submissions received during the Competition Period and the skill of the Participants. </h5>\nb. All Prizes are subject to Competition Sponsor's review and verification of the Participant’s eligibility and compliance with these Rules, and the compliance of the winning Submissions with the Submissions Requirements. In the event that the Submission demonstrates non-compliance with these Competition Rules, Competition Sponsor may at its discretion take either of the following actions: (i) disqualify the Submission(s); or (ii) require the potential winner to remediate within one week after notice all issues identified in the Submission(s) (including, without limitation, the resolution of license conflicts, the fulfillment of all obligations required by software licenses, and the removal of any software that violates the software restrictions).</h5>\nc. A potential winner may decline to be nominated as a Competition winner in accordance with Section 3.8.</h5>\nd. Potential winners must return all required Prize acceptance documents within two (2) weeks following notification of such required documents, or such potential winner will be deemed to have forfeited the prize and another potential winner will be selected. Prize(s) will be awarded within approximately thirty (30) days after receipt by Competition Sponsor or Kaggle of the required Prize acceptance documents. Transfer or assignment of a Prize is not allowed. </h5>\ne. You are not eligible to receive any Prize if you do not meet the Eligibility requirements in Section 2.7 and Section 3.1 above.</h5>\nf. If a Team wins a monetary Prize, the Prize money will be allocated in even shares between the eligible Team members, unless the Team unanimously opts for a different Prize split and notifies Kaggle before Prizes are issued.</h5>\n\n####10. TAXES\na. ALL TAXES IMPOSED ON PRIZES ARE THE SOLE RESPONSIBILITY OF THE WINNERS. Payments to potential winners are subject to the express requirement that they submit all documentation requested by Competition Sponsor or Kaggle for compliance with applicable state, federal, local and foreign (including provincial) tax reporting and withholding requirements. Prizes will be net of any taxes that Competition Sponsor is required by law to withhold. If a potential winner fails to provide any required documentation or comply with applicable laws, the Prize may be forfeited and Competition Sponsor may select an alternative potential winner. Any winners who are U.S. residents will receive an IRS Form-1099 in the amount of their Prize.</h5>\n\n####11. GENERAL CONDITIONS\na. All federal, state, provincial and local laws and regulations apply.</h5>\n\n####12. PUBLICITY\na. You agree that Competition Sponsor, Kaggle and its affiliates may use your name and likeness for advertising and promotional purposes without additional compensation, unless prohibited by law.</h5>\n\n####13. PRIVACY\na. You acknowledge and agree that Competition Sponsor and Kaggle may collect, store, share and otherwise use personally identifiable information provided by you during the Kaggle account registration process and the Competition, including but not limited to, name, mailing address, phone number, and email address (“Personal Information”). Kaggle acts as an independent controller with regard to its collection, storage, sharing, and other use of this Personal Information, and will use this Personal Information in accordance with its Privacy Policy <[www.kaggle.com/privacy][6]>, including for administering the Competition. As a Kaggle.com account holder, you have the right to request access to, review, rectification, portability or deletion of any personal data held by Kaggle about you by logging into your account and/or contacting Kaggle Support at <[www.kaggle.com/contact][7]>.</h5>\nb. As part of Competition Sponsor performing this contract between you and the Competition Sponsor, Kaggle will transfer your Personal Information to Competition Sponsor, which acts as an independent controller with regard to this Personal Information. As a controller of such Personal Information, Competition Sponsor agrees to comply with all U.S. and foreign data protection obligations with regard to your Personal Information. Kaggle will transfer your Personal Information to Competition Sponsor in the country specified in the Competition Sponsor Address listed above, which may be a country outside the country of your residence. Such country may not have privacy laws and regulations similar to those of the country of your residence.</h5>\n\n####14. WARRANTY, INDEMNITY AND RELEASE \na. You warrant that your Submission is your own original work and, as such, you are the sole and exclusive owner and rights holder of the Submission, and you have the right to make the Submission and grant all required licenses.  You agree not to make any Submission that: (i) infringes any third party proprietary rights, intellectual property rights, industrial property rights, personal or moral rights or any other rights, including without limitation, copyright, trademark, patent, trade secret, privacy, publicity or confidentiality obligations, or defames any person; or (ii) otherwise violates any applicable U.S. or foreign state or federal law.</h5>\nb. To the maximum extent permitted by law, you indemnify and agree to keep indemnified Competition Entities at all times from and against any liability, claims, demands, losses, damages, costs and expenses resulting from any of your acts, defaults or omissions and/or a breach of any warranty set forth herein. To the maximum extent permitted by law, you agree to defend, indemnify and hold harmless the Competition Entities from and against any and all claims, actions, suits or proceedings, as well as any and all losses, liabilities, damages, costs and expenses (including reasonable attorneys fees) arising out of or accruing from: (a) your Submission or other material uploaded or otherwise provided by you that infringes any third party proprietary rights, intellectual property rights, industrial property rights, personal or moral rights or any other rights, including without limitation, copyright, trademark, patent, trade secret, privacy, publicity or confidentiality obligations, or defames any person; (b) any misrepresentation made by you in connection with the Competition; (c) any non-compliance by you with these Rules or any applicable U.S. or foreign state or federal law; (d) claims brought by persons or entities other than the parties to these Rules arising from or related to your involvement with the Competition; and (e) your acceptance, possession, misuse or use of any Prize, or your participation in the Competition and any Competition-related activity.</h5>\nc. You hereby release Competition Entities from any liability associated with: (a) any malfunction or other problem with the Competition Website; (b) any error in the collection, processing, or retention of any Submission; or (c) any typographical or other error in the printing, offering or announcement of any Prize or winners.</h5>\n\n####15. INTERNET\na. Competition Entities are not responsible for any malfunction of the Competition Website or any late, lost, damaged, misdirected, incomplete, illegible, undeliverable, or destroyed Submissions or entry materials due to system errors, failed, incomplete or garbled computer or other telecommunication transmission malfunctions, hardware or software failures of any kind, lost or unavailable network connections, typographical or system/human errors and failures, technical malfunction(s) of any telephone network or lines, cable connections, satellite transmissions, servers or providers, or computer equipment, traffic congestion on the Internet or at the Competition Website, or any combination thereof, which may limit a Participant’s ability to participate.</h5>\n\n####16. RIGHT TO CANCEL, MODIFY OR DISQUALIFY\na. If for any reason the Competition is not capable of running as planned, including infection by computer virus, bugs, tampering, unauthorized intervention, fraud, technical failures, or any other causes which corrupt or affect the administration, security, fairness, integrity, or proper conduct of the Competition, Competition Sponsor reserves the right to cancel, terminate, modify or suspend the Competition. Competition Sponsor further reserves the right to disqualify any Participant who tampers with the submission process or any other part of the Competition or Competition Website.  Any attempt by a Participant to deliberately damage any website, including the Competition Website, or undermine the legitimate operation of the Competition is a violation of criminal and civil laws. Should such an attempt be made, Competition Sponsor and Kaggle each reserves the right to seek damages from any such Participant to the fullest extent of the applicable law.</h5>\n\n####17. NOT AN OFFER OR CONTRACT OF EMPLOYMENT\na. Under no circumstances will the entry of a Submission, the awarding of a Prize, or anything in these Rules be construed as an offer or contract of employment with Competition Sponsor or any of the Competition Entities. You acknowledge that you have submitted your Submission voluntarily and not in confidence or in trust. You acknowledge that no confidential, fiduciary, agency, employment or other similar relationship is created between you and Competition Sponsor or any of the Competition Entities by your acceptance of these Rules or your entry of your Submission.</h5>\n\n####18. DEFINITIONS\na. \"Competition Data\" are the data or datasets available from the Competition Website for the purpose of use in the Competition, including any prototype or executable code provided on the Competition Website. The Competition Data will contain private and public test sets. Which data belongs to which set will not be made available to Participants. </h5>\nb. An “Entry” is when a Participant has joined, signed up, or accepted the rules of a competition. Entry is required to make a Submission to a competition.</h5>\nc. A “Final Submission” is the Submission selected by the user, or automatically selected by Kaggle in the event not selected by the user, that is/are used for final placement on the competition leaderboard.</h5>\nd. A “Participant” or “Participant User” is an individual who participates in a competition by entering the competition and making a Submission.</h5>\ne. The “Private Leaderboard” is a ranked display of Participants’ Submission scores against the private test set. The Private Leaderboard determines the final standing in the competition.</h5>\nf. The “Public Leaderboard” is a ranked display of Participants’ Submission scores against a representative sample of the test data. This leaderboard is visible throughout the competition.</h5>\ng. A “Sponsor” is responsible for hosting the competition, which includes but is not limited to providing the data for the competition, determining winners, and enforcing competition rules.</h5>\nh. A “Submission” is anything provided by the Participant to the Sponsor to be evaluated for competition purposes and determine leaderboard position. A Submission may be made as a model, notebook, prediction file, or other format as determined by the Sponsor.</h5>\ni. A “Team” is one or more Participants participating together in a Kaggle competition, by officially merging together as a Team within the competition platform.</h5>\n\n  [1]: https://www.treasury.gov/resource-center/sanctions/Programs/Pages/Programs.aspx\n  [2]: http://www.kaggle.com/terms\n  [3]: http://www.opensource.org\n  [4]: http://www.opensource.org\n  [5]: https://www.kaggle.com/WinningModelDocumentationGuidelines\n  [6]: http://www.kaggle.com/privacy\n  [7]: http://www.kaggle.com/contact\n"
+    }
+  ],
+  "discussion": [
+    {
+      "thread_id": "566789",
+      "comment_id": "opening",
+      "source_id": "optimizingdefaultmodelbyfirstpaymentdefault:thread:566789:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/optimizingdefaultmodelbyfirstpaymentdefault/discussion/566789",
+      "created_at": "2025-03-06T20:37:58.069Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:49:13.973835+00:00",
+      "author_name": "Chandrashekhar",
+      "author_role": "unknown",
+      "text": "Submission help\n\n<p>Do we need to submit only code file for this ?</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "566789",
+      "comment_id": "3143053",
+      "source_id": "optimizingdefaultmodelbyfirstpaymentdefault:thread:566789:3143053",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/optimizingdefaultmodelbyfirstpaymentdefault/discussion/566789#comment-3143053",
+      "created_at": "2025-03-06T22:21:27.400Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:49:13.973835+00:00",
+      "author_name": "RajatBhardwaj11",
+      "author_role": "unknown",
+      "text": "<p>You need to submit submission.csv also, use the dataset that they have provided to build it. They have provided the submission format in the overview <br>\n\"Submission Format</p>\n<p>For each ID in the test set, you are required to predict a probability for the TARGET variable, which represents the likelihood of default on the first payment. Your submission file should follow the format outlined below:</p>\n<p>ID,TARGET<br>\n2,0.23<br>\n5,0.56<br>\n6,0.12\"</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "566789",
+      "comment_id": "3143057",
+      "source_id": "optimizingdefaultmodelbyfirstpaymentdefault:thread:566789:3143057",
+      "parent_comment_id": "3143053",
+      "url": "https://www.kaggle.com/competitions/optimizingdefaultmodelbyfirstpaymentdefault/discussion/566789#comment-3143057",
+      "created_at": "2025-03-06T22:29:44.380Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:49:13.973835+00:00",
+      "author_name": "Younes Benalia",
+      "author_role": "unknown",
+      "text": "<p>what about the test dataset? I don't see one provided by the competition. </p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "566789",
+      "comment_id": "3143071",
+      "source_id": "optimizingdefaultmodelbyfirstpaymentdefault:thread:566789:3143071",
+      "parent_comment_id": "3143053",
+      "url": "https://www.kaggle.com/competitions/optimizingdefaultmodelbyfirstpaymentdefault/discussion/566789#comment-3143071",
+      "created_at": "2025-03-06T22:56:00.007Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:49:13.973835+00:00",
+      "author_name": "Nicholas Vettor",
+      "author_role": "unknown",
+      "text": "<p>I'm also confused here - do we submit the ID or the index? The ID's in the dataset are formatted like this: \"4b40dd0dd9d20f49\", while in the Submission format they are just single numbers. Which do we submit?</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "566789",
+      "comment_id": "3143112",
+      "source_id": "optimizingdefaultmodelbyfirstpaymentdefault:thread:566789:3143112",
+      "parent_comment_id": "3143071",
+      "url": "https://www.kaggle.com/competitions/optimizingdefaultmodelbyfirstpaymentdefault/discussion/566789#comment-3143112",
+      "created_at": "2025-03-07T00:34:57.660Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:49:13.973835+00:00",
+      "author_name": "yunsuxiaozi",
+      "author_role": "unknown",
+      "text": "<p><a href=\"https://www.kaggle.com/nicholasvettor\" target=\"_blank\">@nicholasvettor</a> I see that you have successfully submitted, may I ask what needs to be submitted?How to find test IDs?</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "566789",
+      "comment_id": "3143114",
+      "source_id": "optimizingdefaultmodelbyfirstpaymentdefault:thread:566789:3143114",
+      "parent_comment_id": "3143071",
+      "url": "https://www.kaggle.com/competitions/optimizingdefaultmodelbyfirstpaymentdefault/discussion/566789#comment-3143114",
+      "created_at": "2025-03-07T00:42:34.957Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:49:13.973835+00:00",
+      "author_name": "Chandrashekhar",
+      "author_role": "unknown",
+      "text": "<p>I guess you have submitted whole dataset predictions as test data,  am i correct?</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "566789",
+      "comment_id": "3143117",
+      "source_id": "optimizingdefaultmodelbyfirstpaymentdefault:thread:566789:3143117",
+      "parent_comment_id": "3143071",
+      "url": "https://www.kaggle.com/competitions/optimizingdefaultmodelbyfirstpaymentdefault/discussion/566789#comment-3143117",
+      "created_at": "2025-03-07T00:46:45.810Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:49:13.973835+00:00",
+      "author_name": "yunsuxiaozi",
+      "author_role": "unknown",
+      "text": "<p>No prediction, just submitted directly df[[ID ',' target ']]</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "566789",
+      "comment_id": "3143122",
+      "source_id": "optimizingdefaultmodelbyfirstpaymentdefault:thread:566789:3143122",
+      "parent_comment_id": "3143071",
+      "url": "https://www.kaggle.com/competitions/optimizingdefaultmodelbyfirstpaymentdefault/discussion/566789#comment-3143122",
+      "created_at": "2025-03-07T00:50:22.350Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:49:13.973835+00:00",
+      "author_name": "",
+      "author_role": "unknown",
+      "text": "",
+      "body_available": false
+    },
+    {
+      "thread_id": "566789",
+      "comment_id": "3143124",
+      "source_id": "optimizingdefaultmodelbyfirstpaymentdefault:thread:566789:3143124",
+      "parent_comment_id": "3143071",
+      "url": "https://www.kaggle.com/competitions/optimizingdefaultmodelbyfirstpaymentdefault/discussion/566789#comment-3143124",
+      "created_at": "2025-03-07T00:56:46.637Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:49:13.973835+00:00",
+      "author_name": "yunsuxiaozi",
+      "author_role": "unknown",
+      "text": "<p>I don't think this is a serious competition. If the organizers really want to get a good model, 15 hours is too short. Many talented players may not have seen this competition or ended it in time to do it. I feel like there's probably no money for this competition.</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "566789",
+      "comment_id": "3143126",
+      "source_id": "optimizingdefaultmodelbyfirstpaymentdefault:thread:566789:3143126",
+      "parent_comment_id": "3143071",
+      "url": "https://www.kaggle.com/competitions/optimizingdefaultmodelbyfirstpaymentdefault/discussion/566789#comment-3143126",
+      "created_at": "2025-03-07T01:02:04.287Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:49:13.973835+00:00",
+      "author_name": "",
+      "author_role": "unknown",
+      "text": "",
+      "body_available": false
+    },
+    {
+      "thread_id": "566789",
+      "comment_id": "3143128",
+      "source_id": "optimizingdefaultmodelbyfirstpaymentdefault:thread:566789:3143128",
+      "parent_comment_id": "3143071",
+      "url": "https://www.kaggle.com/competitions/optimizingdefaultmodelbyfirstpaymentdefault/discussion/566789#comment-3143128",
+      "created_at": "2025-03-07T01:04:12.853Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:49:13.973835+00:00",
+      "author_name": "Chandrashekhar",
+      "author_role": "unknown",
+      "text": "<p>Atleast someone should take accountable for this challenge</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "566789",
+      "comment_id": "3143143",
+      "source_id": "optimizingdefaultmodelbyfirstpaymentdefault:thread:566789:3143143",
+      "parent_comment_id": "3143071",
+      "url": "https://www.kaggle.com/competitions/optimizingdefaultmodelbyfirstpaymentdefault/discussion/566789#comment-3143143",
+      "created_at": "2025-03-07T01:55:13.070Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:49:13.973835+00:00",
+      "author_name": "Chandrashekhar",
+      "author_role": "unknown",
+      "text": "<p>Exactly ,                      </p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "566789",
+      "comment_id": "3143266",
+      "source_id": "optimizingdefaultmodelbyfirstpaymentdefault:thread:566789:3143266",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/optimizingdefaultmodelbyfirstpaymentdefault/discussion/566789#comment-3143266",
+      "created_at": "2025-03-07T04:11:17.677Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:49:13.973835+00:00",
+      "author_name": "",
+      "author_role": "unknown",
+      "text": "",
+      "body_available": false
+    },
+    {
+      "thread_id": "567014",
+      "comment_id": "opening",
+      "source_id": "optimizingdefaultmodelbyfirstpaymentdefault:thread:567014:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/optimizingdefaultmodelbyfirstpaymentdefault/discussion/567014",
+      "created_at": "2025-03-07T23:22:35.392Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:49:16.548931+00:00",
+      "author_name": "newbyy",
+      "author_role": "unknown",
+      "text": "Can I win second prize?\n\n<p>I really wonder</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "567014",
+      "comment_id": "3144095",
+      "source_id": "optimizingdefaultmodelbyfirstpaymentdefault:thread:567014:3144095",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/optimizingdefaultmodelbyfirstpaymentdefault/discussion/567014#comment-3144095",
+      "created_at": "2025-03-07T23:52:29.610Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:49:16.548931+00:00",
+      "author_name": "yunsuxiaozi",
+      "author_role": "unknown",
+      "text": "<p>You may have to wait until the private leaderboard is released to find out if you are in second place. But I feel like there were no prizes in this competition in the first place.</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "567014",
+      "comment_id": "3144162",
+      "source_id": "optimizingdefaultmodelbyfirstpaymentdefault:thread:567014:3144162",
+      "parent_comment_id": "3144095",
+      "url": "https://www.kaggle.com/competitions/optimizingdefaultmodelbyfirstpaymentdefault/discussion/567014#comment-3144162",
+      "created_at": "2025-03-08T03:22:12.980Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:49:16.548931+00:00",
+      "author_name": "newbyy",
+      "author_role": "unknown",
+      "text": "<p>the organizer is uncertain whether they are legally obligated to award the prize money. If there is no change after a week, I am considering reaching out to the official Kaggle team. What about you?</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "567014",
+      "comment_id": "3144171",
+      "source_id": "optimizingdefaultmodelbyfirstpaymentdefault:thread:567014:3144171",
+      "parent_comment_id": "3144162",
+      "url": "https://www.kaggle.com/competitions/optimizingdefaultmodelbyfirstpaymentdefault/discussion/567014#comment-3144171",
+      "created_at": "2025-03-08T03:40:03.460Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:49:16.548931+00:00",
+      "author_name": "yunsuxiaozi",
+      "author_role": "unknown",
+      "text": "<p>As far as I know,the community competition is not under the official management.</p>",
+      "body_available": true
+    }
+  ],
+  "additional_evidence": [],
+  "coverage": {
+    "included_thread_ids": [
+      "566789",
+      "567014"
+    ],
+    "candidate_thread_ids": [
+      "566789"
+    ],
+    "related_thread_ids": [
+      "567014"
+    ],
+    "thread_coverage": {
+      "566789": {
+        "discussion_complete": false,
+        "api_pagination_complete": true,
+        "historical_completeness": "unknown",
+        "reported_comment_count": 12,
+        "comments_recovered": 12,
+        "notes": "Targeted recovery of an originally failed thread. Previously saved threads intentionally excluded; current API content only. Task pages are current snapshots; public data/code/external links are not included.",
+        "task_documents_complete": false,
+        "current_pages_retrieved": true,
+        "competition_topic_listing_complete": false,
+        "historical_documentation_complete": false
+      },
+      "567014": {
+        "discussion_complete": true,
+        "api_pagination_complete": true,
+        "historical_completeness": "unknown",
+        "reported_comment_count": 3,
+        "comments_recovered": 3,
+        "notes": "Targeted recovery of an originally failed thread. Previously saved threads intentionally excluded; current API content only. Task pages are current snapshots; public data/code/external links are not included.",
+        "task_documents_complete": false,
+        "current_pages_retrieved": true,
+        "competition_topic_listing_complete": false,
+        "historical_documentation_complete": false
+      }
+    },
+    "topic_listing_complete": false,
+    "historical_documentation_complete": false,
+    "missing_evidence": [
+      "Contemporaneous data files and any sample submission identifying required test IDs.",
+      "Documentation or organizer clarification establishing which submitted records were scored in March 2025.",
+      "Full context of thread 566789, including remaining replies, to distinguish accepted submission content from intended evaluator coverage.",
+      "Historical task documentation has not been established as complete.",
+      "Historical versions or publication dates of the data-description and Evaluation pages; their October 2026 retrieval dates do not establish availability when the questions were asked.",
+      "Thread 566789 has incomplete/missing API body evidence."
+    ],
+    "notes": "Task pages and recovered sources are included unchanged. Assembly does not fetch links. Research evidence is not an agent task package."
+  },
+  "evidence_source_hashes": {
+    "optimizingdefaultmodelbyfirstpaymentdefault:page:0:data-description": "b6a6b61fc1d69e6de1f4539ae76db1b39769cb5862cc7fbcdb44d73d6044de4d",
+    "optimizingdefaultmodelbyfirstpaymentdefault:page:1:Description": "b15c5568e4760f758337fbb8b2363c5bb713f1d4324f0d13c1c53c1f6020e6af",
+    "optimizingdefaultmodelbyfirstpaymentdefault:page:2:Evaluation": "02040a8cf15fc5191bf5aeec9c22615bf73d431096bbcef4c16dd45f7632a0ad",
+    "optimizingdefaultmodelbyfirstpaymentdefault:page:3:rules": "317453d54f6ead80b15e23f6d490b82b068f182370057fdd1d1fd3e18ba087fd",
+    "optimizingdefaultmodelbyfirstpaymentdefault:page:4:abstract": "dfa70ae3f2e17790936d3944d272a8893e7b21d16f0f9a20fd956574fbff8f9f",
+    "optimizingdefaultmodelbyfirstpaymentdefault:page:5:Prizes": "84b07269130bc63a17c21ec5715bbdad89536a271863b11ac6267a8bda81cee1",
+    "optimizingdefaultmodelbyfirstpaymentdefault:page:6:foundational-rules": "1370d2a56a186ed3d9e271cfe0c3d7ecb24c66acbd1c8d3390772d3af93e781c",
+    "optimizingdefaultmodelbyfirstpaymentdefault:thread:566789:opening": "f93429e77621f23d31b7e7bd1e0d62249cf34a56c0fcdcf63ba946c469f5afe8",
+    "optimizingdefaultmodelbyfirstpaymentdefault:thread:566789:3143053": "5c56805bdccf55d4da70656e49a7b7bf0c836774ba99e8652d8e91a448337fdd",
+    "optimizingdefaultmodelbyfirstpaymentdefault:thread:566789:3143057": "e9637ac02d2d8b904dcc18f874720dc7ae2fe41d7ea7b94d7a5311e487dd731a",
+    "optimizingdefaultmodelbyfirstpaymentdefault:thread:566789:3143071": "5a7641e66aaa46220f145dfe88cf734bfd19d155b7f4f2abfbc3ec0eeeaa9b59",
+    "optimizingdefaultmodelbyfirstpaymentdefault:thread:566789:3143112": "163f467892afc0bf5377e9b49600a2e4beef0af8195afa0c0ac048608d9bac9f",
+    "optimizingdefaultmodelbyfirstpaymentdefault:thread:566789:3143114": "f655687256e23b7889f2620d7d7e534cd43c1b2176c803df7eb2b2fee01b1220",
+    "optimizingdefaultmodelbyfirstpaymentdefault:thread:566789:3143117": "8f827bcdd736937d90ec3d4248773137c022019d49606570bf3d2bb0e8cb2670",
+    "optimizingdefaultmodelbyfirstpaymentdefault:thread:566789:3143122": "408c9135104c03e43bfda3bb0090d91dc8de36ad813b71fd6c9627054050baad",
+    "optimizingdefaultmodelbyfirstpaymentdefault:thread:566789:3143124": "4c1b845fa2571f4c265e6abab1c0d7f0c85b7b9725b67656382533af840e6ebf",
+    "optimizingdefaultmodelbyfirstpaymentdefault:thread:566789:3143126": "73312007f3470a9572c9187993d80f498e12614f45fcda127713c9d397e6b076",
+    "optimizingdefaultmodelbyfirstpaymentdefault:thread:566789:3143128": "09bcd3b04bd985976054b2e2db74f61bf9ac3094bd46ed2795cd701882a77d0e",
+    "optimizingdefaultmodelbyfirstpaymentdefault:thread:566789:3143143": "ed0b2d30a9e814dd9a2e083ce87b290c58b8956b07f505ac14e234262711708f",
+    "optimizingdefaultmodelbyfirstpaymentdefault:thread:566789:3143266": "3f5d90dbd07cd500570cb23120f7c9ce751e7f799c863ee04efebc4834dc109d",
+    "optimizingdefaultmodelbyfirstpaymentdefault:thread:567014:opening": "693bd8d024c516bc9407ac4e7ac340f20b6ddcec4a75a026d6990ca17a6acc9c",
+    "optimizingdefaultmodelbyfirstpaymentdefault:thread:567014:3144095": "8394de00832a5ca3849684810c748422bba70eb503a7581167ff6faed813bbbd",
+    "optimizingdefaultmodelbyfirstpaymentdefault:thread:567014:3144162": "91386ca842764b61ce9223a81367ff2bf76ec4d4d31670c7f4f6ee1bdfa5e3be",
+    "optimizingdefaultmodelbyfirstpaymentdefault:thread:567014:3144171": "e969592d4a3d94f2049d462367f0e5a6f89e49305f9a5eff075b8149e07f5574"
+  }
+}

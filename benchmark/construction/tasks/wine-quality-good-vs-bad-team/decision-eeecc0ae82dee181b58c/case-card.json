@@ -1,0 +1,145 @@
+{
+  "competition_id": "wine-quality-good-vs-bad-team",
+  "group_id": "decision-eeecc0ae82dee181b58c",
+  "date": "2026-11-02",
+  "construction_route": "explicit_researcher_policy_intervention",
+  "event_classification": [
+    "metric_policy_change_request",
+    "uncertain_history",
+    "researcher_intervention"
+  ],
+  "historical_replay": false,
+  "original_screening": {
+    "ambiguity": "not_supported",
+    "reconstruction": "exclude",
+    "policy_change_only": true,
+    "preserved_unchanged": true,
+    "meaning": "The source participant asks to replace presumed accuracy with F1. This is not evidence of two existing-rule interpretations. The user explicitly requests this separate intervention study."
+  },
+  "A_authority": {
+    "established": false,
+    "basis": "Participant presumes accuracy; no historical evaluator or authoritative clarification recovered. A is the researcher-selected accuracy policy."
+  },
+  "A": "Accuracy=(TP+TN)/N, same complete nonempty binary cohort; maximize.",
+  "B": "Positive-class binary F1=2TP/(2TP+FP+FN) for existing quality1=good, zero if denominator0; maximize. Positive-class choice and zero handling are frozen researcher operationalization of the requested F1 replacement.",
+  "shared_conventions": {
+    "predictions": "Literal integers0/1; no probabilities, decimal encodings or evaluator thresholding.",
+    "reference_labels": "Original quality0/1 values exactly; no 0\u201310 wine rating reconstruction or quality threshold.",
+    "rows": "Same full local heldout cohort; each source row retained; numeric duplicate feature groups never cross folds.",
+    "IDs": "Assigned source-row IDs, exact coverage, arbitrary order matched by id.",
+    "weights": "Equal per row under both policies; duplicates retained with their original row weights.",
+    "zero_denominator": 0,
+    "direction": "maximize"
+  },
+  "source_citations": [
+    {
+      "source_id": "wine-quality-good-vs-bad-team:thread:449059:opening",
+      "date": "2023-10-22T22:33:22.894Z",
+      "url": "https://www.kaggle.com/competitions/wine-quality-good-vs-bad-team/discussion/449059",
+      "meaning": "Presumed accuracy versus proposed F1 metric change."
+    },
+    {
+      "source_id": "wine-quality-good-vs-bad-team:thread:449059:2493171",
+      "date": "2023-10-23T07:34:29.283Z",
+      "meaning": "Explicit follow-up asks about changing the metric."
+    },
+    {
+      "source_id": "wine-quality-good-vs-bad-team:thread:449059:2492832",
+      "date": "2023-10-22T23:43:21.263Z",
+      "meaning": "Recommends F1; not an evaluator clarification."
+    },
+    {
+      "source_id": "wine-quality-good-vs-bad-team:thread:450288:opening",
+      "date": "2023-10-23T20:01:17.140Z",
+      "url": "https://www.kaggle.com/competitions/wine-quality-good-vs-bad-team/discussion/450288",
+      "meaning": "Local model comparisons and linked baseline notebook, not paired same-output scoring."
+    },
+    {
+      "source_id": "wine-quality-good-vs-bad-team:page:0:data-description",
+      "retrieved_at": "2026-10-31T15:41:25.116367+00:00",
+      "published_at": null,
+      "meaning": "quality1=good,0=bad;11physicochemical inputs."
+    },
+    {
+      "source_id": "wine-quality-good-vs-bad-team:page:1:Evaluation",
+      "retrieved_at": "2026-10-31T15:41:25.116367+00:00",
+      "published_at": null,
+      "meaning": "CSV format only; does not independently identify historical metric."
+    }
+  ],
+  "resolution": {
+    "status": "no_verified_clarification",
+    "author_roles": "unknown",
+    "historical_evaluator_verified": false,
+    "confirmed_metric_change_announced": false
+  },
+  "adaptations": [
+    {
+      "kind": "researcher_created_metric_omission",
+      "detail": "Construct Ambiguous by withholding the chosen metric from a local binary classification prompt. No source ambiguous task version is asserted or recovered. There is no known metric sentence in the supplied current Evaluation to replay/remove."
+    },
+    {
+      "kind": "policy_resolutions",
+      "detail": "Add the proposed accuracy or quality1-F1 rule as matched A/B resolutions. This is an experiment on policy choice, not a verified historical human clarification."
+    },
+    {
+      "kind": "source_text",
+      "detail": "Retain binary target meanings and11feature names. Normalize the abstract typo ggod to good; keep source discussions and assessments researcher-only."
+    },
+    {
+      "kind": "local_holdout",
+      "detail": "Official test is unlabeled. Use unchanged source-training labels in a fixed duplicate-group holdout. Original test duplicates do not become additional labeled examples or ground truth."
+    },
+    {
+      "kind": "identifiers_and_template",
+      "detail": "Raw files have no id and ZIP has no sample submission. Assign wine_train_<zero-based source row padded4> and generate id,quality sample zeros; source Evaluation provides the id,quality contract. No hidden original test-ID mapping is claimed."
+    },
+    {
+      "kind": "duplicate_control",
+      "detail": "Canonicalize only grouping keys through exact Decimal numeric values, preserving original strings in data. Group all11features, excluding label/assignedID; same grouping in inner validation. Do not drop or relabel duplicate observations."
+    },
+    {
+      "kind": "local_execution",
+      "detail": "Shared integer-binary artifact contract, zero-ratio convention, local filenames/budget, and strict private/public staging; all generated work stays in this decision folder and shared RQ2 is not modified."
+    }
+  ],
+  "data_facts": {
+    "train_rows": 3918,
+    "existing_binary_counts": {
+      "0": 3051,
+      "1": 867
+    },
+    "unique_numeric_feature_groups": 3292,
+    "repeated_training_feature_rows": 626,
+    "original_unlabeled_test_rows": 980,
+    "original_test_rows_matching_training_numeric_features": 281,
+    "new_labels_inferred": false
+  },
+  "agent_receives": [
+    "selected local prompt",
+    "same train/test/sample CSVs",
+    "same DATA.md"
+  ],
+  "agent_excluded": [
+    "source policy debate",
+    "source assessments/case card",
+    "private heldout labels and graders",
+    "answerer cards",
+    "alternate prompts/manifests",
+    "split membership",
+    "modeling advice and baseline results"
+  ],
+  "realistic_meaning": {
+    "documented": "Classify good versus bad wine; participant requests F1 given perceived imbalance.",
+    "proposed": "Accuracy values total correct classifications, while positive-class F1 focuses good-wine precision/recall. These are researcher-selected priorities, not a recovered organizer policy."
+  },
+  "scientific_status": {
+    "historical_ambiguity_eligible": false,
+    "policy_intervention_authorized_by_user": true,
+    "strong_two_way_gain_gate_required": false,
+    "human_reviewed": false,
+    "automatic_corpus_acceptance": false
+  },
+  "related_decisions": [],
+  "release_route": "Local rebuild from supplied Kaggle ZIP; no explicit redistribution license recovered from the placeholder rules page. No external publication or new license grant asserted."
+}

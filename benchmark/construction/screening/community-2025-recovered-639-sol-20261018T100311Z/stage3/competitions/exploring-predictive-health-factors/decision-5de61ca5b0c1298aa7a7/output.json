@@ -1,0 +1,111 @@
+{
+  "schema_version": "2.3",
+  "competition_id": "exploring-predictive-health-factors",
+  "group_id": "decision-5de61ca5b0c1298aa7a7",
+  "assessment": {
+    "group_id": "decision-5de61ca5b0c1298aa7a7",
+    "evaluation_decision": "The selection method for the public-leaderboard coverage mask identified by the participant as 21% of the test data, not the subsequently reported increase to 26%.",
+    "human_question": {
+      "status": "observed",
+      "summary": "Abish Pius asked whether the examples scored on the public leaderboard had been deliberately handpicked to encourage cross-validation.",
+      "evidence": [
+        {
+          "source_id": "exploring-predictive-health-factors:thread:559473:3107052",
+          "quote": "<p>Real question: Did you handpick the 21% being evaluated on for public to force me to do CV?</p>"
+        }
+      ]
+    },
+    "pre_clarification_point": "2025-01-25T20:35:34.090Z, exploring-predictive-health-factors:thread:559473:3107052; before the recovered reply, which does not answer the selection-method question.",
+    "evidence": [
+      {
+        "source_id": "exploring-predictive-health-factors:thread:559473:3107263",
+        "quote": "<p>The previous data sample was too small. I have changed the proportion of the public leaderboard data to 26%.</p>",
+        "supports": "A reply reports a coverage increase, but supplies neither the selection algorithm nor an answer about handpicking."
+      },
+      {
+        "source_id": "exploring-predictive-health-factors:page:1:Evaluation",
+        "quote": "Submissions are evaluated on [area under the ROC curve](http://en.wikipedia.org/wiki/Receiver_operating_characteristic) between the predicted probability and the observed target.",
+        "supports": "The current evaluation page specifies ROC AUC; its availability and wording at the question date are not established."
+      },
+      {
+        "source_id": "exploring-predictive-health-factors:page:5:foundational-rules",
+        "quote": "The “Public Leaderboard” is a ranked display of Participants’ Submission scores against a representative sample of the test data.",
+        "supports": "Current foundational rules describe representativeness, not a particular random or manual selection algorithm."
+      },
+      {
+        "source_id": "exploring-predictive-health-factors:page:5:foundational-rules",
+        "quote": "Which data belongs to which set will not be made available to Participants.",
+        "supports": "Current rules distinguish concealed membership from documentation of how membership is selected."
+      },
+      {
+        "source_id": "exploring-predictive-health-factors:thread:562946:opening",
+        "quote": "<li>Used <code>LogisticRegression</code> with <code>StratifiedKFold</code>  (5 splits)</li>",
+        "supports": "The related approach thread describes participant cross-validation, not the public-test selection method."
+      }
+    ],
+    "history": {
+      "verification": "partial",
+      "before": "The dated question establishes that a participant reported 21% coverage and questioned deliberate selection. It does not independently verify that proportion or establish two compatible scoring specifications. The supplied task pages are October 2026 snapshots with unknown historical versions. No contemporary sampling documentation is recovered. Thread 561791 concerns synthetic-data generation, while thread 562946 describes a modeling approach; neither supplies the missing public-subset rule.",
+      "reply": "The recovered reply was posted by yunsuxiaozi on 2025-01-26T07:43:20.687Z and reports changing coverage to 26%. The record marks the author's role unknown. Neither organizer authority nor the effective time or implementation of the change is verified. This is a reported rule change, not a clarification of the earlier selection method. Current API text and absent edit timestamps do not establish immutable historical wording.",
+      "classification": [
+        "uncertain_history",
+        "rule_change"
+      ]
+    },
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": {
+      "verdict": "insufficient_evidence",
+      "reason": "The question is genuine, but suspicion of handpicking does not establish a substantive alternative scoring algorithm. 'Representative sample' does not commit to uniform random sampling, and 'handpicked' supplies no inclusion criteria. Thus the sources do not identify two operational rules compatible with the historical evidence. The reported 26% regime is subsequent and cannot be used as a second interpretation of the earlier 21% regime.",
+      "interpretations": []
+    },
+    "reconstruction": {
+      "status": "exclude",
+      "route": "undetermined",
+      "researcher_choices": [
+        "Assess selection at the participant-reported 21% coverage; do not substitute the later reported 26% coverage as an ambiguity alternative.",
+        "Do not invent a uniform-random default, a handpicking objective, a subgroup-selection criterion, or two arbitrary mask realizations.",
+        "Any future matched comparison must retain the complete test inputs, reference labels, predictions, and output format, varying only a defensibly sourced scoring mask or selection rule."
+      ],
+      "ambiguous_package": null,
+      "resolved_addition": null,
+      "matched_comparison_blockers": [
+        "No sourced pair of operational selection rules is available.",
+        "The handpicking hypothesis lacks any criterion defining which cases would be included; selecting one would invent the substantive scoring policy rather than isolate a recovered decision."
+      ],
+      "missing_sources": [
+        "Contemporaneous documentation or discussion specifying the public-subset selection algorithm at the January 25 question date.",
+        "A direct response explaining whether handpicking occurred and, if so, the actual inclusion criteria.",
+        "Source-grounded verification of yunsuxiaozi's organizer authority and the effective implementation time of the reported coverage increase.",
+        "Historical versions or publication dates of the supplied evaluation and foundational-rules pages."
+      ]
+    },
+    "consequence": {
+      "status": "not_established",
+      "mechanism": "With labels and full prediction vectors fixed, different coverage masks can change the positive-negative pairs entering ROC AUC. Models with different subgroup-specific ranking errors could therefore exchange preference. However, no defensible pair of selection rules or measurements on task outputs is supplied, and changing random mask realizations alone would not demonstrate systematic selection-policy effects.",
+      "evidence_or_witness": null,
+      "empirical_check": "If two source-supported selection rules are recovered, score the same two or more valid prediction vectors against the same labeled test set under both rules, holding ROC AUC and tie handling fixed. Report each margin S_A(P)-S_A(Q) and S_B(P)-S_B(Q), their signs, mask composition, and class counts. For stochastic rules, repeat selection across prespecified seeds to distinguish systematic evaluation-population effects from sampling variation. No margins are currently available."
+    },
+    "prioritization": {
+      "fixed_annotations": true,
+      "policy_change_only": false,
+      "alternatives_supported": false,
+      "operationalizable": false,
+      "isolatable": false,
+      "reason": "The observed request concerns an existing scoring mask, so it is in scope with fixed annotations and is not merely a request to replace a known rule. Nevertheless, neither representative sampling nor suspected handpicking defines a sourced operational pair. Mask selection could theoretically be isolated while holding AUC and labels fixed, but that matched pair is not presently defensible."
+    },
+    "rq1_recommendation": "include_after_human_review",
+    "next_action": "Retain the selection-method question in the human-question corpus with uncertain-history labeling, without counting it as confirmed ambiguity. Reconsider benchmark exclusion only if a direct selection-method answer or contemporary algorithm documentation is recovered."
+  },
+  "upstream_corrections": [
+    "The reply timestamp is not missing: the original discussion record gives 2025-01-26T07:43:20.687Z. The author's authority and the change's effective time remain unknown.",
+    "The reported move to 26% is evidence of a claimed subsequent coverage change, not a second interpretation of the earlier 21% selection rule or an answer to whether cases were handpicked.",
+    "The recovered related threads do not document public-subset selection: thread 561791 concerns synthetic-data generation and thread 562946 describes participant modeling and cross-validation.",
+    "The current foundational-rules phrase 'representative sample' does not establish uniform random selection or historical availability at the January 2025 question date."
+  ]
+}

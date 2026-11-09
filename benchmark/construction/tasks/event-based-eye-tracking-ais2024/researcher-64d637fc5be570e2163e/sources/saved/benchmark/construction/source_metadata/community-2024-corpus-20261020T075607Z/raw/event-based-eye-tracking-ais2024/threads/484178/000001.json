@@ -1,0 +1,28 @@
+{
+  "retrieved_at": "2026-10-20T18:49:13.758450+00:00",
+  "operation": {
+    "method": "forums_topic_show",
+    "topic_id": 484178,
+    "page_size": 100,
+    "page_token": null
+  },
+  "sha256": "a49fdac1792f12f7f5eb2b6a550e35863000c1fc044aba75556d238f13bd94c1",
+  "data": [
+    {
+      "id": 484178,
+      "title": "Please enable email sharing to host",
+      "url": "/competitions/event-based-eye-tracking-ais2024/discussion/484178",
+      "postDate": "2024-03-15T16:16:28.102Z",
+      "lastCommentDate": null,
+      "authorName": "Zuowen Wang",
+      "authorUrl": "https://www.kaggle.com/zuowenwang0000",
+      "votes": 0,
+      "commentCount": 0,
+      "forumName": "Event-based Eye Tracking - AIS2024 CVPR Workshop",
+      "forumId": 4434816,
+      "content": "<p>Dear Challengers,<br>\nCould you please enable <strong>'Share your email address with the host'</strong> button under the <strong>'Team'</strong> section in the Kaggle system, and don't forget to <strong>'save changes'</strong> after enabling it. So we can send notifications and communicate with you via email. Many thanks!</p>\n<p>The challenge host</p>"
+    },
+    [],
+    ""
+  ]
+}

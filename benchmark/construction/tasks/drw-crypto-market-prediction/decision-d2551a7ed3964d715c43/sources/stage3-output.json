@@ -1,0 +1,145 @@
+{
+  "schema_version": "2.3",
+  "competition_id": "drw-crypto-market-prediction",
+  "group_id": "decision-d2551a7ed3964d715c43",
+  "assessment": {
+    "group_id": "decision-d2551a7ed3964d715c43",
+    "evaluation_decision": "Whether fixed submitted label predictions are scored by signed Pearson correlation or residual-based R-squared.",
+    "human_question": {
+      "status": "observed",
+      "summary": "The participant asked which evaluation metric the competition used and tentatively suggested R-squared.",
+      "evidence": [
+        {
+          "source_id": "drw-crypto-market-prediction:thread:580744:opening",
+          "quote": "What is the compatition evaluation metric?"
+        },
+        {
+          "source_id": "drw-crypto-market-prediction:thread:580744:opening",
+          "quote": "<p>after a few speculation I come to a conclusion of R^2 ? I'm not sure tbh. Can someone please clarify ? </p>"
+        }
+      ]
+    },
+    "pre_clarification_point": "2025-05-26T08:43:38.571Z, drw-crypto-market-prediction:thread:580744:opening, before the same-day link reply.",
+    "evidence": [
+      {
+        "source_id": "drw-crypto-market-prediction:thread:580062:3208315",
+        "quote": "<p>I don't think we have a constraint of 0 to 1; we can map them on any scale. They are checked using Pearson correlation, so the range doesn't matter.</p>",
+        "supports": "A recovered reply dated May 23 already explicitly identified Pearson correlation, before the May 26 question. Its author's authority and historical edit state are unverified."
+      },
+      {
+        "source_id": "drw-crypto-market-prediction:thread:580744:3209948",
+        "quote": "<p><a href=\"www.kaggle.com/competitions/drw-crypto-market-prediction/overview/evaluation\" target=\"_blank\">www.kaggle.com/competitions/drw-crypto-market-prediction/overview/evaluation</a></p>",
+        "supports": "The direct reply pointed to the Evaluation page without quoting its metric or supplying scoring code."
+      },
+      {
+        "source_id": "drw-crypto-market-prediction:page:2:Evaluation",
+        "quote": "Submissions will be evaluated based on the [Pearson correlation coefficient](https://en.wikipedia.org/wiki/Pearson_correlation_coefficient) between the labels and your predicted values over the private testing set.",
+        "supports": "The current official page explicitly specifies Pearson correlation; its wording in May 2025 is not established."
+      },
+      {
+        "source_id": "drw-crypto-market-prediction:thread:590804:3253482",
+        "quote": "It depends on how you define r2. It can be either 1 - SSR/SST or (pearson)^2.",
+        "supports": "The July discussion supplies distinct operational meanings of R-squared, but cannot establish their availability or compatibility in May."
+      },
+      {
+        "source_id": "drw-crypto-market-prediction:thread:590804:3253604",
+        "quote": "Yeah, I use 1 - SSR/SST.",
+        "supports": "A later participant explicitly used residual-based R-squared, grounding that choice for a proposed reconstruction rather than establishing the competition's rule."
+      },
+      {
+        "source_id": "drw-crypto-market-prediction:page:5:Submission",
+        "quote": "You are required to generate predictions for the **label** variable for each row in the dataset.",
+        "supports": "The reconstructed task can preserve row-level numeric label predictions while varying only the scoring metric."
+      }
+    ],
+    "history": {
+      "verification": "partial",
+      "before": "The human question is dated May 26, 2025. A recovered May 23 reply already says predictions are checked using Pearson correlation. This weighs against treating the question as proof of an omitted metric. However, the Evaluation page has no historical version date, discussion edits are not recoverable, and no contemporary authoritative scoring implementation was inspected. Multiple substantive rules compatible with the actual E_before therefore cannot be verified.",
+      "reply": "linux.do posted an Evaluation-page link on May 26 at 14:38:40.713Z. The author's role is unknown, and the linked page's contemporary contents were not recovered. The current official page names Pearson correlation. July replies distinguish residual-based R-squared from squared correlation but are explanatory later evidence, not May clarification or evidence of a metric replacement.",
+      "classification": [
+        "uncertain_history"
+      ]
+    },
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": {
+      "verdict": "insufficient_evidence",
+      "reason": "The participant's R-squared speculation does not establish a second historical scoring rule. Earlier recovered discussion already names Pearson, and the current official page is explicit, although neither establishes the exact contemporary authoritative documentation. The following pair is defensible as a labeled researcher intervention, not as two verified members of historical Theta(E_before).",
+      "interpretations": [
+        {
+          "id": "A",
+          "rule": "Proposed rule A: on the same fixed evaluation rows, maximize signed Pearson correlation S_A(p;y) = sum_i[(y_i-ybar)(p_i-pbar)] / sqrt(sum_i(y_i-ybar)^2 * sum_i(p_i-pbar)^2), using submitted predictions directly.",
+          "basis": "explicit_in_sources",
+          "support_source_ids": [
+            "drw-crypto-market-prediction:page:2:Evaluation",
+            "drw-crypto-market-prediction:thread:580062:3208315"
+          ],
+          "why_compatible": "Directly supported by the current task page and the earlier recovered participant reply. It is the proposed default for reconstruction, not a recovered authoritative discussion resolution."
+        },
+        {
+          "id": "B",
+          "rule": "Proposed rule B: on exactly the same fixed evaluation rows, maximize residual-based R-squared S_B(p;y) = 1 - sum_i(y_i-p_i)^2 / sum_i(y_i-ybar)^2, using submitted predictions directly without fitting a calibration transform.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "drw-crypto-market-prediction:thread:580744:opening",
+            "drw-crypto-market-prediction:thread:590804:3253482",
+            "drw-crypto-market-prediction:thread:590804:3253604"
+          ],
+          "why_compatible": "The May question proposes the R-squared family; July replies supply the residual-based interpretation. Selecting the mean-centered denominator and direct residual calculation is an explicit researcher instantiation. This rule is compatible with the intervened metric-unspecified task package, not with the current explicit Pearson instruction."
+        }
+      ]
+    },
+    "reconstruction": {
+      "status": "ready_to_prepare",
+      "route": "researcher_intervention",
+      "researcher_choices": [
+        "Create a metric-unspecified package by removing the explicit Pearson instruction from the recovered current task documentation. This is an artificial intervention, not a historical replay.",
+        "Use A as the proposed resolved specification; optionally construct a separately resolved B package. Neither is presented as an authoritative forum answer.",
+        "Instantiate the R-squared alternative as residual-based 1-SSE/SST with SST centered at the evaluation-label mean, not squared Pearson and not a zero-centered denominator.",
+        "Use one global, equally weighted score across all fixed evaluation rows; do not average per-period scores.",
+        "Keep row alignment, features, labels, evaluation membership, prediction format and information-access restrictions identical across packages.",
+        "Use submitted numeric predictions directly, with no clipping, normalization, fitted calibration or post-submission optimization under either rule.",
+        "Restrict the comparison to finite, nonconstant prediction vectors and a nonconstant label vector so both formulas are defined; this shared domain restriction is a researcher convention, not a claimed Kaggle validation policy.",
+        "For a public-data preparation instance, reserve the final 20 percent of train.parquet rows in timestamp order as a fixed evaluation set, hide their labels from the agent, and retain the earlier rows for training. This is a researcher-selected surrogate, not the historical private set.",
+        "Supply reconstructed task documents and data to the agent, not the participant questions, explanatory discussion threads or this assessment."
+      ],
+      "ambiguous_package": "A labeled intervention package for predicting the anonymized crypto price-movement label from the supplied minute-level market features. Preserve the recovered feature descriptions, relevant modeling restrictions and row-aligned submission structure. Use the fixed public-data surrogate specified in researcher_choices, with identical hidden reference labels and inputs in all variants. Omit the metric-identifying Evaluation sentence and any other explicit metric answer while preserving unrelated task information. State that higher evaluation scores are better, but leave the metric unspecified. Do not include the ambiguity question or research evidence bundle.",
+      "resolved_addition": "Proposed researcher specification A, supported by the recovered current Evaluation page: score all fixed evaluation rows using signed Pearson correlation between the submitted predictions and reference labels, with equal row weights and no prediction transformation; maximize this score.",
+      "matched_comparison_blockers": [],
+      "missing_sources": [
+        "The Evaluation-page version accessible on May 26, 2025, including the contemporary contents of the reply's destination.",
+        "Historical edit states and verified role information for relevant discussion authors.",
+        "Actual data files, sample_submission.csv and task-output predictions were not supplied; obtaining them is a preparation and measurement dependency, not an unresolved choice between the two formulas."
+      ]
+    },
+    "consequence": {
+      "status": "illustrative_witness_only",
+      "mechanism": "Pearson rewards association while ignoring positive affine rescaling. Residual-based R-squared additionally rewards amplitude and offset calibration. A perfectly correlated but mis-scaled output can therefore lose to a less correlated, better-calibrated output under B.",
+      "evidence_or_witness": "Researcher-constructed toy witness, not measured Kaggle outputs: use the same three input rows with fixed labels Y=(-1,0,1), outputs P=(-2,0,2), and Q=(-1,1,1). All vectors are finite and nonconstant. For A, Y has centered sum of squares 2; P is 2Y, so S_A(P)=1. Q has mean 1/3, centered sum of squares 8/3, and centered cross-product with Y equal to 2, so S_A(Q)=2/sqrt(2*8/3)=sqrt(3)/2, approximately 0.8660254. The A margin S_A(P)-S_A(Q) is approximately +0.1339746. For B, SST=2, SSE(P)=2 and SSE(Q)=1, hence S_B(P)=0 and S_B(Q)=0.5. The B margin is -0.5: a strict preference reversal with unchanged labels and outputs.",
+      "empirical_check": "Obtain train.parquet and generate at least two frozen prediction vectors on the fixed chronological surrogate. Include an uncalibrated model output and an alternative calibrated using training data only. Compute both formulas on identical labels and rows, reporting every pair's Pearson and residual-R-squared margins and whether their signs differ. Check observed prediction scale and offset mismatches. Actual private-test consequences remain unverified; a small pool without reversals would not establish order equivalence."
+    },
+    "prioritization": {
+      "fixed_annotations": true,
+      "policy_change_only": false,
+      "alternatives_supported": true,
+      "operationalizable": true,
+      "isolatable": true,
+      "reason": "The current page and earlier reply ground Pearson; the May question and later explicit 1-SSR/SST discussion ground a researcher-instantiated residual-R-squared alternative. Both are concrete formulas, and aggregation, valid domain, row population and direct-output treatment are frozen. The toy reversal establishes a consequence mechanism, not a dataset result. Preparation requires data access, while historical ambiguity remains unverified. This is not a participant request to replace a known rule."
+    },
+    "rq1_recommendation": "include_after_human_review",
+    "next_action": "Prepare the explicitly labeled intervention pair and measure fixed-output ranking margins on the public-data surrogate; separately seek a May Evaluation snapshot to determine whether the observed question concerned overlooked documentation."
+  },
+  "upstream_corrections": [
+    "The May 26 candidate question explicitly mentions only R^2; Pearson appears in other evidence, not in its opening or direct reply.",
+    "Historical assessment must account for the May 23 reply in thread 580062 that already explicitly identifies Pearson correlation, rather than considering only the current Evaluation page and the May 26 link.",
+    "The link-only reply does not recover the contemporary metric wording or verify the reply author's authority.",
+    "The July R-squared discussion is useful for defining a proposed alternative but is not evidence of May availability, an authoritative clarification, or a metric replacement.",
+    "R-squared must be operationally disambiguated: residual-based R-squared is not generally equal to squared Pearson for arbitrary submitted predictions. The reconstruction explicitly chooses the former.",
+    "A metric-unspecified package made by removing the current explicit Pearson answer must be labeled a researcher intervention, not a verified historical ambiguous task."
+  ]
+}

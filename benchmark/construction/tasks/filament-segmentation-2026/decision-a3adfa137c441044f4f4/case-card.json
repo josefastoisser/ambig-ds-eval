@@ -1,0 +1,152 @@
+{
+  "A": {
+    "basis": "inferred_from_sources",
+    "id": "A",
+    "rule": "For each physical image, take the pixelwise union of all annotator instance masks, partition that foreground into 4-connected components, and treat those components as the merged reference instances. Score the submitted instance set once using the fixed PQ evaluator, then average equally across physical images.",
+    "support_source_ids": [
+      "filament-segmentation-2026:thread:729487:opening",
+      "filament-segmentation-2026:page:10:Leaderboard Ranking"
+    ],
+    "why_compatible": "The proposed reconstruction instantiates the participant's merged-reference and union possibilities. Connected-component construction and the fixed PQ conventions are researcher selections; neither this construction nor its July historical use is established."
+  },
+  "A_authority": {
+    "basis": "Union is explicitly proposed by the July25 participant; 4-connected construction and common PQ conventions are researcher selections frozen by the user. No organizer aggregation answer recovered.",
+    "established": false,
+    "status": "proposed_researcher_rule"
+  },
+  "B": {
+    "basis": "inferred_from_sources",
+    "id": "B",
+    "rule": "For each physical image, retain each annotator's original reference instance set. Score the identical submitted instance set independently against each reference using the fixed PQ evaluator; take an unweighted arithmetic mean over annotators, followed by an equal-weight mean over physical images.",
+    "support_source_ids": [
+      "filament-segmentation-2026:thread:729487:opening",
+      "filament-segmentation-2026:page:0:data-description",
+      "filament-segmentation-2026:page:10:Leaderboard Ranking"
+    ],
+    "why_compatible": "Separate reference sets with averaged scores are explicitly proposed in the question. Equal annotator and physical-image weighting, and use of later PQ, are researcher-selected operational conventions for the reconstruction, not authoritative historical answers."
+  },
+  "classification": "discussion_grounded_researcher_reconstruction",
+  "competition_id": "filament-segmentation-2026",
+  "data_split": {
+    "all_test_images_multiply_annotated": true,
+    "grouping": "Observing date + physical filename; all707 original training JPEG byte hashes checked, no duplicates. Exact selected pixel duplicates fail preparation.",
+    "limit": "Persistent physical solar structures across dates are not supplied as track IDs; date disjointness is not proven solar-object disjointness.",
+    "method": "First12 multiply annotated filenames ranked by SHA256(2026:filename), first24 filenames outside heldout observing dates ranked identically. Whole physical images and all annotator records retained.",
+    "seed": 2026,
+    "test_annotator_records": 29,
+    "test_multiplicity": {
+      "2": 7,
+      "3": 5
+    },
+    "test_original_instances": 223,
+    "test_physical_images": 12,
+    "train_physical_images": 24
+  },
+  "dependencies": {
+    "existing_solar_pilot_reused": false,
+    "independent_human_clarification_events": false,
+    "raw_training_data_available": true,
+    "shared_evidence_groups": [
+      "decision-0d4672ccde67e8109e73",
+      "decision-24b8563bd7e45c5be1a3",
+      "decision-b055c1dac09c8b09c255"
+    ]
+  },
+  "group_id": "decision-a3adfa137c441044f4f4",
+  "historical_ambiguity_established": false,
+  "historical_replay": false,
+  "history": {
+    "before": "The July question recovers the distinction between annotator-specific training records and one submission set per physical image. Current pages corroborate that structure. Their July wording and the contemporaneous evaluator are not verified. The recovered old metric wording refers to Dice; later PQ documentation cannot enter July E_before. No inspected source establishes whether test references were merged, selected, or evaluated separately.",
+    "classification": [
+      "unresolved_specification",
+      "uncertain_history"
+    ],
+    "reply": "The candidate thread has no recovered replies. The July 21 discussion concerns leaderboard filtering and judging; the July 27 reply concerns external annotations; August replies concern missing annotations and training metadata; September discussion concerns annotation variability and judging. None specifies annotator aggregation. All discussion author roles are supplied as unknown; matching a name to the current organizers page does not verify a historical organizer role. Current retrieval also cannot exclude edits or deletions.",
+    "verification": "partial"
+  },
+  "old_blocker_superseded": {
+    "code": "authoritative_A_missing",
+    "policy": "Current SKILL section2 allows source-grounded proposed rules with A_authority.established=false.",
+    "prior_audit": "prior-authority-audit/"
+  },
+  "precise_missing_decision": "Constructing one merged reference per physical test image versus scoring the same predicted instance set against each annotator separately and averaging.",
+  "reconstruction_route": "discussion_grounded",
+  "remaining_inclusion_gates": [
+    "Human review and final dataset acceptance.",
+    "Historical scorer, July page version and official test-annotator mapping remain unavailable; no historical/organizer answer claim.",
+    "Real-output consequences are from a small fixed image-only heuristic, not competitive trained segmentation models or official leaderboard outputs.",
+    "Cross-date solar-object tracks absent; source-object independence beyond date/physical-image grouping unverified."
+  ],
+  "researcher_adaptations": [
+    "Authority-only audit gate superseded by current skill and explicit user construction; prior audit preserved.",
+    "Common later PQ task explicitly reconstructed; no historical July Dice replay or official aggregation answer claimed.",
+    "Local heldout training data instead of unavailable official test truth; fixed evaluation pool chosen by metadata before outputs.",
+    "Original JPEG and full source annotation JSON bytes preserved; original annotation objects retained with reproducible COCO polygon-to-mask conversion.",
+    "One prediction set per physical-image filename stem; masks and every unrelated convention fixed across all three packages.",
+    "No participant question, discussion bundle, private scorer or alternate prompt is supplied to agents.",
+    "Image-only highpass baseline and predefined pruning/dilation candidates for empirical consequences; no fitted model or label-based tuning."
+  ],
+  "resolution": {
+    "rule": null,
+    "status": "no_verified_aggregation_answer"
+  },
+  "shared_conventions": {
+    "annotators_B": "Every supplied record kept, equal weight within physical image; no annotator deduplication or selection",
+    "domain": "Full2048-square original grayscale images, no scoring crop/resample/coverage or class weighting",
+    "empty": "Both sets empty1; one set empty0",
+    "images": "Equal weight for each of12 fixed physical images",
+    "matching": "Exact one-to-one maximum summed IoU, only IoU>0.5. Sorted reference IDs and sorted submitted IDs; lexicographically earliest optimum, unmatched last.",
+    "metric": "Class-agnostic PQ=sum matched IoU/(TP+.5FP+.5FN)",
+    "prediction_contract": "Original filament_id,segmentation_rle; physical filename stem plus unique nonempty suffix; canonical column-major COCO ASCII counts over2048x2048; at most256 nonempty predicted instances per image; overlapping and duplicate geometry allowed with distinct IDs. Omitted images mean no predictions; header-only valid.",
+    "union_A": "All original instance foreground pixels unioned; exact4-connected components, no size filtering; components ordered by smallest column-major pixel."
+  },
+  "source_citations": [
+    {
+      "quote": "<p>(1) Is the ground truth a single merged mask per image, or are the per-annotator sets kept separate with the score averaged over them?</p>",
+      "source_id": "filament-segmentation-2026:thread:729487:opening"
+    },
+    {
+      "quote": "<p>In the training annotations, the same physical image can appear under multiple image_id values, each corresponding to an independent annotator (e.g. 010101-… and 010102-…), as described in the Data Description. For the test set, however, the submission format uses a single image id per image (_1, _2, …), so each image has exactly one predicted set of filaments.</p>",
+      "source_id": "filament-segmentation-2026:thread:729487:opening",
+      "supports": "The participant identifies the mismatch between annotator-specific training records and physical-image submission keys."
+    },
+    {
+      "quote": "You may treat those images simply as \"different\" images.",
+      "source_id": "filament-segmentation-2026:page:0:data-description",
+      "supports": "The current data description permits treating annotator-specific records separately, but does not explicitly prescribe test-reference scoring."
+    },
+    {
+      "quote": "<p>(2) If merged, are the annotations combined by union, or is a consensus/agreement rule applied?</p>",
+      "source_id": "filament-segmentation-2026:thread:729487:opening",
+      "supports": "Union is a source-supported possible merge construction, not an established answer."
+    },
+    {
+      "quote": "- **[Aug 7, 2026]** We are going to update our evaluation methodology to address the raised issues.",
+      "source_id": "filament-segmentation-2026:page:1:Announcements",
+      "supports": "The later evaluation methodology is documented as an update, not merely an answer about an old aggregation parameter."
+    },
+    {
+      "quote": "The submissions will be evaluated against the ground-truth data (MAGFiLO) using the **Panoptic Quality** metric which is defined as follows:",
+      "source_id": "filament-segmentation-2026:page:10:Leaderboard Ranking",
+      "supports": "The later page supplies a PQ scoring family that can be explicitly selected for a reconstructed scenario."
+    },
+    {
+      "quote": "You are right that such cases of false-positives will be penalized when measuring Panoptic Quality, however, the judging committee will also look at the distribution of many-to-many relations (among several factors).",
+      "source_id": "filament-segmentation-2026:thread:735256:3512956",
+      "supports": "The August reply discusses false-positive penalties and broader judging, but does not answer annotator aggregation."
+    },
+    {
+      "quote": "<p>The metric requires matching a loose, multiple-annotated consensus, not finding the filament.",
+      "source_id": "filament-segmentation-2026:thread:740400:opening",
+      "supports": "A September participant describes a consensus, but supplies no verified evaluator specification."
+    }
+  ],
+  "source_dates": {
+    "active_assessment_complete": "2026-10-08",
+    "human_question": "2026-07-25T18:26:06.883Z",
+    "metric_update": "2026-08-07",
+    "rescoring_announcement": "2026-08-12",
+    "snapshot": "2026-10-07"
+  },
+  "title": "Multi-annotator reference aggregation under common reconstructed PQ"
+}

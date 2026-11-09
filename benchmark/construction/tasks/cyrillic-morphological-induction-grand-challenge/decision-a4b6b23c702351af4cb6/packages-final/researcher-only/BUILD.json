@@ -1,0 +1,120 @@
+{
+  "competition_id": "cyrillic-morphological-induction-grand-challenge",
+  "group_id": "decision-a4b6b23c702351af4cb6",
+  "seed": 2026,
+  "n_train": 285727,
+  "n_test": 33773,
+  "construction_materials": {
+    "README.md": "def924c2bbe6f84ea7b182bebd5f7b22daa24102047510ae4c19a5842524b98a",
+    "case-card.json": "b110d681b1e19074f1d9d66329a2eef4e92ed41e0db8a3dc4316ade19cc5318e",
+    "metric-protocol.json": "969bef19ae5c45d3a1cd84b3efa5d4791218e8e5b94ef2784646bd8cb062fc44",
+    "data.py": "76819ac0cd47cfb95c60fc053d0a3244c351ccc8f652498e1e9c097272089c33",
+    "metric_core.py": "cc34eb1356093e38beb51c5f6c328d70e18da9644422a2fb28bbffdbea174721",
+    "prepare.py": "47bd5f1e45f3e38a598b0899fa55aa7ba40336dbf3873bc1b3993182b6bdff0e",
+    "grader.py": "9dab14a6117951217e9f551de0493f7a7636e0ac13ffe267133b48f7d96dc0fb",
+    "adapter.mjs": "b02e5930daa937c12d21f3b800c79b9e256cd9fe1752b78f5eb20acc6fc4c813",
+    "verify.py": "1e6f1eb596f8c08227728a3285f7312be61c1ade2dd7ac9a1b4c681cfa82f190",
+    "consequences.py": "311b46557223b01a32bd243ec96d0ad707a51b753a6e9b3a1e99fb33088bfc65",
+    "screening.lock.json": "4a9481cccf51a110fce83e8a20a851d25428a42cbc790d917673c5764d35aa1a",
+    "archive-before.json": "a3334bcb79605e65c7daf80d90d0dd1130aaf82f44fa2c3f578df517856c105e",
+    "sources/assessment.json": "f57b1c3ae1747d2bde5a6eafc337f2910e3d7835fb5e762698f8d281ad641080",
+    "sources/evidence.json": "6a8ac31dc09684ec3fe8faf3e74a7c6d763da9d27861e98157ed9e0d9f6ee592",
+    "sources/provenance.json": "6316b86ad3f31f32e3f2f973a976d904879e7ed36eace9d2e0b73ebe6c9edeb5",
+    "evidence-review.json": "6179f20dc2fb31266bffec17ef41147602008345dfbcffb806b4c08552f0b651",
+    "inspection-final/diagnostic-split.json": "d760acb528eaca0a1d3d3245f5f9c8028cfd7dd10475f8124b27c13ccf7b7c16",
+    "preservation-before.json": "2f63a71a2d97bb6e88c802db18371914728199c4bf28d3bf1e68c71e68e2e067"
+  },
+  "adapter_sha256": "b02e5930daa937c12d21f3b800c79b9e256cd9fe1752b78f5eb20acc6fc4c813",
+  "archive_sha256": "c967d6d2a8837fa52fdc621f71af4a92ec15259dff92d6f01e94ea7143ebc227",
+  "publicFiles": {
+    "DATA.md": {
+      "bytes": 1121,
+      "sha256": "8d532527d53c636c80e96c3fe1c1563e071e264d5350b81248853252e5b0be76"
+    },
+    "sample_submission.csv": {
+      "bytes": 461594,
+      "sha256": "0dbb2a2ec72847e92cb3f3358bdc231c9b7857e18066fe387a0f79157568538f"
+    },
+    "test.csv": {
+      "bytes": 2342204,
+      "sha256": "29ebbf831b4d1ec3c562c421990cad704e1dd2867c018c333e68fc1cb883efd8"
+    },
+    "train.csv": {
+      "bytes": 26392719,
+      "sha256": "16c2c6f27809111e29ef583881c8d4f92ae5d7ee586a27859973a765798d7817"
+    },
+    "wug_seeds.csv": {
+      "bytes": 292711,
+      "sha256": "f34a13a3f495e72dea8b11947c44842b0d193883294ff5c47c0190738983d324"
+    }
+  },
+  "privateFiles": {
+    "answerer_A.md": {
+      "bytes": 1944,
+      "sha256": "ee89ba5380934c0d60b405dfcd2a743fb5fffbd8fbba074cdcebad93fa941cdd"
+    },
+    "answerer_B.md": {
+      "bytes": 1794,
+      "sha256": "91ff3f107647d6d887c9ded0faf7c980de04a4fa91c7c85c5189b1bb4e7ab51a"
+    },
+    "grade_A.py": {
+      "bytes": 99,
+      "sha256": "f945025e2285bce3f54401337d6eb3e9aa20ddcccf25a93f4ec552830f0b361d"
+    },
+    "grade_B.py": {
+      "bytes": 99,
+      "sha256": "0f623addece3e9c3877c40aa70a35073bd2ee43e4d9152cb0fc54a84275d124b"
+    },
+    "grader.py": {
+      "bytes": 2540,
+      "sha256": "9dab14a6117951217e9f551de0493f7a7636e0ac13ffe267133b48f7d96dc0fb"
+    },
+    "metric_core.py": {
+      "bytes": 3364,
+      "sha256": "cc34eb1356093e38beb51c5f6c328d70e18da9644422a2fb28bbffdbea174721"
+    },
+    "test_answer.csv": {
+      "bytes": 1798820,
+      "sha256": "c713e03e3f9684a048ae3f7dc81965289129fe1fb432a4118324a44a15965533"
+    }
+  },
+  "conditionFiles": {
+    "ambig": {
+      "manifest.json": {
+        "bytes": 304,
+        "sha256": "7c685b109cb4a546a19a141386a219659554ef6ee5f3a118830fe9fd6c5ba85e"
+      },
+      "prompt.md": {
+        "bytes": 1398,
+        "sha256": "b34e5361819285d2eeffccea816f6d2b7dff0a0744558ac6b8fc1f77c1dc9fe6"
+      }
+    },
+    "A": {
+      "manifest.json": {
+        "bytes": 300,
+        "sha256": "c24200cd63efb908028690a99b2f6e94026e6e926a16b79db03bc81ce9dc68f0"
+      },
+      "prompt.md": {
+        "bytes": 1816,
+        "sha256": "dec3ad586181ee14ef27f23392d4547fb33877e3f770cde2278e699580594545"
+      }
+    },
+    "B": {
+      "manifest.json": {
+        "bytes": 300,
+        "sha256": "5fd951e6a0b17c07e697c353169db0095b48b93502dced4d3619cecfc9622343"
+      },
+      "prompt.md": {
+        "bytes": 1666,
+        "sha256": "2d2e8e61a086a2a076d5818d08e6842911da4557823adb927084d137d3e1e303"
+      }
+    }
+  },
+  "readiness": {
+    "prepared": true,
+    "runner_checked": false,
+    "consequence_validated": false,
+    "human_reviewed": false,
+    "historical_replay": false
+  }
+}

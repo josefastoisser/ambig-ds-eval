@@ -1,0 +1,260 @@
+{
+  "schema": "P16.coordinate-audit.v1",
+  "created_at": "2026-10-22T11:00:00.742023+00:00",
+  "competition_id": "cvpr-metafood-3d-food-reconstruction-challenge",
+  "group_id": "decision-4096bca8c7bd8895dde9",
+  "scope": "Public-input metric scale/frame audit, then explicitly authorized shared host-only rigid registration implementation. No private GT mesh used for candidate construction. No real-output consequence study performed by this audit.",
+  "original_contract_problem": {
+    "finding": "Public physical references support meter-scale reconstruction in an input-derived frame, but a verified public rigid map from that frame into corrected scanner-GT coordinates was not recovered. Identity transform would be an arbitrary assumption.",
+    "source_history": "May13reply promised per-image evaluation parameters and manually image-aligned scanner meshes. May26update reported automatic alignment failure and moved to participant registration after GT release.",
+    "assets": "Checkerboard.pdf is a dimensioned physical pattern; mat.pdf is an AprilTag36h11 sheet, not camera calibration. No camera-parameter file was identified in archive member inventory; xls metadata was not parsed in this audit, so absence of embedded parameters is not proved.",
+    "uninspected": "data_meta.xls cell contents were not interpreted. Optional external-runtime package-directory enumeration was rejected by automatic approval review and omitted."
+  },
+  "physical_scale": {
+    "checkerboard": "Exact public Checkerboard.pdf page1visually and textually specifies1.2cm square edges, hence0.012m.",
+    "mat": "Exact public mat.pdf page1shows7columns x9rows of AprilTag36h11 markers with IDs001–03f; physical marker-edge size is not annotated. Do not assume printed PDF dimensions determine real mat dimensions.",
+    "volume_script": "Public phase1script multiplies mesh.volume by1e6, consistent with meter³→cm³. This is supporting inference, not a recovered scanner-coordinate specification.",
+    "depth": "Archived helper documents meter-valued depth from HSV JPEGs. Record3Dauthor primary docs give normalizedHue0–1times3meters, invalid/out-of-range depth as red; supplied OpenCVuint8HSV/255helper uses another numerical range. Any correction or decoder-family comparison needs explicit input-only provenance; no GT-based scale calibration.",
+    "camera": "No verified K/distortion/per-framepose recovered. A metric depth value alone does not fully determine XYZ without camera intrinsics or an explicitly declared planar/top-view approximation."
+  },
+  "public_candidate_options": [
+    {
+      "option": "Metric checkerboard-based multiview reconstruction",
+      "procedure": "Use corrected April18RGB views and masks, solve multiview cameras/structure from public images, estimate scale from known0.012m checkerboard edges, reconstruct the food surface and export meters. Choose one input-derived frame and store its provenance. Host H removes global rigid-frame mismatch.",
+      "status": "Source rules explicitly propose COLMAP/checkerboard reconstruction; implementation/quality not verified here.",
+      "limitations": "Single-view hard objects remain underdetermined; metric calibration, occlusion, reconstruction completeness and image-registration failures require explicit diagnostics."
+    },
+    {
+      "option": "Public depth/mask height-field or silhouette mesh baseline",
+      "procedure": "Decode normalized hue from public depth JPEGs with a documented rule, infer a table plane and xy scale from the dimensioned checkerboard, combine masks/depth into an actual input-dependent surface/closed silhouette mesh, export meters in the input frame. Host H handles rigid pose only.",
+      "status": "Concrete modest baseline option; parent assigned independent public-only implementation.",
+      "limitations": "No recovered intrinsics: pinhole XYZ must use recovered/self-calibrated K or declare weak-perspective/top-view approximation. JPEG hue, invalid reds, parallax, underside completion and depth/table assumptions can dominate errors. Do not call such a bank a strong reconstruction benchmark without stronger controls."
+    },
+    {
+      "option": "Recover original submitted meshes and matching historical matrices",
+      "procedure": "Use verifiable original artifacts and exact matrix provenance.",
+      "status": "Not currently available; historical matrices followed GT release.",
+      "limitations": "Historical GT/leaderboard exposure must be disclosed. Scores are not untouched held-out adaptation evidence."
+    }
+  ],
+  "authorized_common_alignment": {
+    "status": "Implemented as a newly authorized researcher adaptation; does not recover the missing historical public pose map.",
+    "source_path": "Ambig-DS-v3/RQ1/dataset/cvpr-metafood-3d-food-reconstruction-challenge/decision-4096bca8c7bd8895dde9/registration.py",
+    "source_sha256": "683a1d6be5050b1bc2f98df6811a1636042de94759170ecf4e92a790707a0233",
+    "interface": "align(candidate_mesh, reference_mesh, ref_record=None, cache_root=None, candidate_transform=None) -> (H, diagnostics)",
+    "composition": "Apply submitted proper-rigid T first, then host H. Column vectors: total=H@T. Use exactly this H for every scoring representation.",
+    "protocol": {
+      "id": "P16.common-rigid.area4096.pca24-plus-identity.icp20.v1",
+      "landmark_count": 4096,
+      "landmarks": "file-order positive fan triangles; area-CDF stratified midpoints; mesh-byte SHA256 barycentric variates",
+      "landmark_domain_hex": "005031362e726567697374726174696f6e2e61726561343039362e763100",
+      "pca": "centered landmark covariance; eigenvalues descending; right-handed basis; all24proper signed axis permutations",
+      "additional_start": "identity rotation with centroid translation",
+      "icp": "untrimmed nearest-reference point-to-point Kabsch; at most20iterations per start; no scaling",
+      "max_iterations": 20,
+      "rotation_stopping_max_abs": 1e-11,
+      "translation_stopping_max_abs": 1e-11,
+      "selection": "minimum symmetric unsquared mean nearest-neighbor sum on the SAME4096landmarks, among every start before and after ICP; exact ties retain first",
+      "tree": "scipy cKDTree k=1,p=2,eps=0,workers=1",
+      "transform": "proper rigid [R,t;0,1], applied as points@R.T+t",
+      "reference": "unchanged source mesh; no simplification, coordinate normalization or scale fitting"
+    },
+    "cache": "Content-addressed exact original mesh bytes, actual parsed vertices/triangles/areas/positive arrays, submitted T, code/protocol and NumPy/SciPy versions. Cache verifies matrix hash and recomputed common landmark objective. Keep runtime caches researcher-only outside frozen private inventory and agent inputs.",
+    "private_reference_usage": "Host registration necessarily reads the private reference to compute H. Candidate generation does not. The same fitted nuisance transform is frozen once per candidate/reference pair and reused for A/B. No scoring-rule-specific fit or GT-informed scale selection.",
+    "limitations": "Finite PCA/ICP search does not guarantee global registration optimum; symmetric/partial geometry can have local minima. Surface landmarks choose a shared area-based nuisance objective, a disclosed convention. Do not infer a two-way ranking reversal from alignment or unit checks."
+  },
+  "verification": {
+    "report_path": "Ambig-DS-v3/RQ1/dataset/cvpr-metafood-3d-food-reconstruction-challenge/decision-4096bca8c7bd8895dde9/verification/coordinate-audit-20261022/registration-unit-checks.json",
+    "tests_passed": 7,
+    "test_status": "Synthetic numerical fixtures only, not executable consequence witnesses or real reconstruction results.",
+    "independent_review": "Sibling agent reviewed composition/cache and found consistency; root handles structured numerical-failure reporting and integration."
+  },
+  "true_blocking_choices_remaining": {
+    "coordinate_contract": "No new user choice required after explicit shared-host-alignment authorization. Public-to-scanner map remains unrecovered as a historical fact, but common host-only rigid registration is the selected researcher substitute.",
+    "scientific_readiness": "Candidate provenance/metric calibration, grader integration, matched prompts/cards, real candidate bank strength, public-validation selection versus untouched held-out design, both-direction uncertainty and human review remain separate requirements. Infrastructure readiness does not establish criterion3.",
+    "do_not_do": [
+      "Do not rescale or deform using private GT.",
+      "Do not fit A against stored vertices and B against surface samples.",
+      "Do not fit/regenerate transforms after inspecting which rule wins.",
+      "Do not expose reference meshes, cached matrices, host fitting traces or private scores to candidate constructors.",
+      "Do not label the18historically released objects an untouched held-out cohort."
+    ]
+  },
+  "saved_evidence": [
+    {
+      "source_id": "cvpr-metafood-3d-food-reconstruction-challenge:thread:494250:2770384",
+      "thread_id": "494250",
+      "created_at": "2024-04-23T20:10:37.310Z",
+      "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/cvpr-metafood-3d-food-reconstruction-challenge/threads/494250.json",
+      "quote": "we used Record3D app to capture the images and depth.",
+      "record_sha256": "4649cda78ac9491cc6e0a9642be79d2c89fb07ecbd16d02774b6c949c9832886"
+    },
+    {
+      "source_id": "cvpr-metafood-3d-food-reconstruction-challenge:thread:501788:2809756",
+      "thread_id": "501788",
+      "created_at": "2024-05-13T01:22:00.713Z",
+      "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/cvpr-metafood-3d-food-reconstruction-challenge/threads/501788.json",
+      "quote": "we will be providing our evaluation camera parameters for each image.",
+      "record_sha256": "7832f00c46cbe83472106703f7aacc06ad0a502ae8adb5e188a7eba0eb32f45d"
+    },
+    {
+      "source_id": "cvpr-metafood-3d-food-reconstruction-challenge:thread:501788:2809756",
+      "thread_id": "501788",
+      "created_at": "2024-05-13T01:22:00.713Z",
+      "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/cvpr-metafood-3d-food-reconstruction-challenge/threads/501788.json",
+      "quote": "The rotation and translation of our ground truth object are manually labeled to align with the object in the image.",
+      "record_sha256": "7832f00c46cbe83472106703f7aacc06ad0a502ae8adb5e188a7eba0eb32f45d"
+    },
+    {
+      "source_id": "cvpr-metafood-3d-food-reconstruction-challenge:thread:507475:opening",
+      "thread_id": "507475",
+      "created_at": "2024-05-26T01:25:08.171Z",
+      "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/cvpr-metafood-3d-food-reconstruction-challenge/threads/507475.json",
+      "quote": "we were unable to find a fair and automatic way to align the pose between the submissions and the ground truth objects.",
+      "record_sha256": "9cc5116e282095f1a61cea8c51d329965d691a891d52e1b5d50fc12e9173e5b0"
+    },
+    {
+      "source_id": "cvpr-metafood-3d-food-reconstruction-challenge:thread:507475:opening",
+      "thread_id": "507475",
+      "created_at": "2024-05-26T01:25:08.171Z",
+      "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/cvpr-metafood-3d-food-reconstruction-challenge/threads/507475.json",
+      "quote": "Align the models yourself and prepare a transform matrix for each object you submitted.",
+      "record_sha256": "9cc5116e282095f1a61cea8c51d329965d691a891d52e1b5d50fc12e9173e5b0"
+    },
+    {
+      "source_id": "cvpr-metafood-3d-food-reconstruction-challenge:thread:508282:opening",
+      "thread_id": "508282",
+      "created_at": "2024-05-29T02:14:42.052Z",
+      "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/cvpr-metafood-3d-food-reconstruction-challenge/threads/508282.json",
+      "quote": "Please find the best transform matrix for your submitted objects to align with the ground truth objects.",
+      "record_sha256": "170938413af9739e15f1258e0b564b8db6560bfc850d4b182a38f2460cd0708e"
+    },
+    {
+      "source_id": "cvpr-metafood-3d-food-reconstruction-challenge:thread:508768:opening",
+      "thread_id": "508768",
+      "created_at": "2024-05-31T03:06:00.048Z",
+      "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/cvpr-metafood-3d-food-reconstruction-challenge/threads/508768.json",
+      "quote": "We have re-uploaded the ground truth meshes in the <code>ground_truth_scaled</code> folder.",
+      "record_sha256": "73b8d3c28673ff3aa967fd5a553ea9bbf6d859524377684b831e654b61e17a59"
+    },
+    {
+      "source_id": "cvpr-metafood-3d-food-reconstruction-challenge:page:3:rules",
+      "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/cvpr-metafood-3d-food-reconstruction-challenge/task.json",
+      "quote": "calibrate scale using a checkerboard pattern, and adjust the 3D model to real-world dimensions for accurate scene representation.",
+      "record_sha256": "e5596ed1695594d74dd28b9f27d8cc13eb058824ca4feb90ea59fcc15369eee4"
+    }
+  ],
+  "archive_sources": [
+    {
+      "member": "convert_depth/convert_depth.py",
+      "sha256": "a8eae5d94c44bc812fe0a43ed669ed0123cb69ac32a9dbe9c31132ec4a7355bb",
+      "exact_code": "hsv_depth = cv2.cvtColor(rgb_depth_data, cv2.COLOR_BGR2HSV) / 255.\ndepth = hsv_depth[:, :, 0] * 3",
+      "interpretation": "Archive documents meter depth but applies a255divisor to default uint8 OpenCV hue. This differs from primary normalized-hue recipe; do not silently mix conversions."
+    },
+    {
+      "member": "phase_2_data_and_scripts/phase_2_eval_scripts/eval_obj_cd_with_transform.py",
+      "sha256": "16663bbac8b30a9832f6eda832a028d4c259abbcd96a0a3239856a772b17750c",
+      "finding": "Applies provided4x4matrix to predicted points; no inference of camera/scanner mapping, no rigid-only validation and no automatic ICP in this particular recovered script."
+    }
+  ],
+  "non_image_non_mesh_inventory": [
+    {
+      "member": "MTF_Challenge-20240418T205428Z-001/MTF_Challenge/source-files/Checkerboard.pdf",
+      "bytes": 17894
+    },
+    {
+      "member": "MTF_Challenge-20240418T205428Z-001/MTF_Challenge/source-files/data_meta.xls",
+      "bytes": 53760
+    },
+    {
+      "member": "MTF_Challenge-20240418T205428Z-001/MTF_Challenge/source-files/eval/challenge_volume_calculation.py",
+      "bytes": 1439
+    },
+    {
+      "member": "MTF_Challenge-20240418T205428Z-001/MTF_Challenge/source-files/eval/environment.yml",
+      "bytes": 102
+    },
+    {
+      "member": "MTF_Challenge-20240418T205428Z-001/MTF_Challenge/source-files/eval/sample_solution.csv",
+      "bytes": 223
+    },
+    {
+      "member": "MTF_Challenge-20240418T205428Z-001/MTF_Challenge/source-files/eval/volume_calculation_instructions.docx",
+      "bytes": 20840
+    },
+    {
+      "member": "MTF_Challenge-20240418T205428Z-001/MTF_Challenge/source-files/mat.pdf",
+      "bytes": 185888
+    },
+    {
+      "member": "MTF_Challenge/MTF_Challenge/source-files/Checkerboard.pdf",
+      "bytes": 17894
+    },
+    {
+      "member": "MTF_Challenge/MTF_Challenge/source-files/data_meta.xls",
+      "bytes": 53760
+    },
+    {
+      "member": "MTF_Challenge/MTF_Challenge/source-files/eval/challenge_volume_calculation.py",
+      "bytes": 1439
+    },
+    {
+      "member": "MTF_Challenge/MTF_Challenge/source-files/eval/environment.yml",
+      "bytes": 102
+    },
+    {
+      "member": "MTF_Challenge/MTF_Challenge/source-files/eval/sample_solution.csv",
+      "bytes": 223
+    },
+    {
+      "member": "MTF_Challenge/MTF_Challenge/source-files/eval/volume_calculation_instructions.docx",
+      "bytes": 20840
+    },
+    {
+      "member": "MTF_Challenge/MTF_Challenge/source-files/mat.pdf",
+      "bytes": 185888
+    },
+    {
+      "member": "convert_depth/convert_depth.py",
+      "bytes": 1489
+    },
+    {
+      "member": "ground_truth_scaled/test.mlp",
+      "bytes": 1008
+    },
+    {
+      "member": "ground_truth_scaled/vis_pcl.py",
+      "bytes": 3098
+    },
+    {
+      "member": "phase_2_data_and_scripts/example_transform/transform.json",
+      "bytes": 1574
+    },
+    {
+      "member": "phase_2_data_and_scripts/example_transform/transform_commented.json",
+      "bytes": 2365
+    },
+    {
+      "member": "phase_2_data_and_scripts/phase_2_eval_scripts/eval_obj_cd.py",
+      "bytes": 2031
+    },
+    {
+      "member": "phase_2_data_and_scripts/phase_2_eval_scripts/eval_obj_cd_with_transform.py",
+      "bytes": 2845
+    }
+  ],
+  "external_primary_sources": [
+    {
+      "url": "https://github.com/marek-simonik/record3d-simple-wifi-streaming-demo",
+      "accessed_at": "2026-10-22",
+      "finding": "RGBD export encodes0–3m through normalized hue; invalid depth red; exported mp4/metadata.json carries camera intrinsics; lossy export degrades depth. Current README also has a2026update, so it is a current technical reference, not proof of exact2024file contents.",
+      "short_quote": "depth_value_in_meters = 3.0 * hue_component"
+    },
+    {
+      "url": "https://docs.opencv.org/4.13.0/df/d9d/tutorial_py_colorspaces.html",
+      "accessed_at": "2026-10-22",
+      "finding": "Default uint8 HSV hue spans0–179; saturation/value span0–255. This exposes the normalization mismatch in the archived helper."
+    }
+  ],
+  "writes_by_this_subagent": "Only new registration.py plus this coordinate-audit directory; original archive, source evidence and existing package build not edited by this subagent. Root owns concurrent integration."
+}

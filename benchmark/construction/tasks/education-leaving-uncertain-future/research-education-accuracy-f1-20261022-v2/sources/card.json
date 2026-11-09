@@ -1,0 +1,193 @@
+{
+  "rank": 2,
+  "competition_id": "education-leaving-uncertain-future",
+  "name": "Education leaving",
+  "2024_enabled_at": "2024-12-11T16:59:28.663Z",
+  "A": {
+    "rule": "Maximize accuracy on the same binary hard labels.",
+    "authority": "Repeated saved Evaluation definition/ranking and metadata; actual executed scorer not recovered."
+  },
+  "B": {
+    "rule": "Maximize binary F1 with positive leaving=1 on identical hard labels.",
+    "authority": "F1 explicitly named; binary positive-class averaging is a disclosed researcher specification."
+  },
+  "root_priority_reason": "One binary decision trades population correctness against leaving-category precision/recall; useful guidance purpose is stated.",
+  "first_action": "Permission, original CSVs and feature/label timing first; positive-label F1 is an explicit researcher specification.",
+  "status": "prospective_research_preparation_only",
+  "prepared_for_this_comparison": false,
+  "natural_ambiguity_verified": false,
+  "two_way_consequences_demonstrated": false,
+  "track": "researcher_designed_or_explicitly_disclosed_document_conflict_reconstruction",
+  "historical_status": "Document conflict, no saved metric question; no verified natural-ambiguity admission.",
+  "critical_gates": [
+    "Resolve authorized research/rebuild/release route: saved rules retain conflicting license templates and forbid redistribution to nonparticipants.",
+    "Obtain original CSVs, exact byte inventory and unique-person/duplicate/time provenance under10GB. No actual file-size/access certification.",
+    "Freeze hard-label contract, positive1 F1, absent-positive/zero-division handling; conflicting probability/delimiter boilerplate is not another scoring case.",
+    "Confirm data timing before any prospective-outreach claim; otherwise describe observed leaving-status classification.",
+    "Use validation-selected policies and independent person/time groups; require meaningful two-way gains with uncertainty."
+  ],
+  "data": {
+    "local_labeled_payload_present": false,
+    "under_10GB_verified": false,
+    "additional_bytes": null,
+    "documented_files": [
+      "train.csv",
+      "test.csv",
+      "sample_submission.csv"
+    ],
+    "permission_status": "unresolved_conflicting_templates_and_nonparticipant_redistribution_restriction"
+  },
+  "evidence": [
+    {
+      "source_id": "education-leaving-uncertain-future:page:2:Evaluation",
+      "competition_id": "education-leaving-uncertain-future",
+      "thread_id": null,
+      "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/education-leaving-uncertain-future/task.json",
+      "quote": "The primary evaluation metric for this competition will be the **F1 Score**.",
+      "source_url": "https://www.kaggle.com/competitions/education-leaving-uncertain-future/overview/Evaluation",
+      "purpose": "Named F1",
+      "source_file_sha256": "07d1e2acde0e87a352a70151339ca46258e6afc7d29908a4b4de79ee854fdbd9",
+      "source_text_sha256": "b06e5932dd367acff415592039ad274c12394f7de4efd0c75ed8522df890bc1d"
+    },
+    {
+      "source_id": "education-leaving-uncertain-future:page:2:Evaluation",
+      "competition_id": "education-leaving-uncertain-future",
+      "thread_id": null,
+      "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/education-leaving-uncertain-future/task.json",
+      "quote": "Each submission will be evaluated and ranked based on the **Accuracy Score**",
+      "source_url": "https://www.kaggle.com/competitions/education-leaving-uncertain-future/overview/Evaluation",
+      "purpose": "Conflicting explicit ranking metric",
+      "source_file_sha256": "07d1e2acde0e87a352a70151339ca46258e6afc7d29908a4b4de79ee854fdbd9",
+      "source_text_sha256": "b06e5932dd367acff415592039ad274c12394f7de4efd0c75ed8522df890bc1d"
+    },
+    {
+      "source_id": "education-leaving-uncertain-future:page:0:data-description",
+      "competition_id": "education-leaving-uncertain-future",
+      "thread_id": null,
+      "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/education-leaving-uncertain-future/task.json",
+      "quote": "`leaving` - 1 if you have already dropped out of school.",
+      "source_url": "https://www.kaggle.com/competitions/education-leaving-uncertain-future/overview/data-description",
+      "purpose": "Positive label and observation-time limitation",
+      "source_file_sha256": "07d1e2acde0e87a352a70151339ca46258e6afc7d29908a4b4de79ee854fdbd9",
+      "source_text_sha256": "cbc2f738e77547bb7691ae15877484df4b975c02ac09aa43b17814b85dad4764"
+    },
+    {
+      "source_id": "education-leaving-uncertain-future:page:1:Description",
+      "competition_id": "education-leaving-uncertain-future",
+      "thread_id": null,
+      "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/education-leaving-uncertain-future/task.json",
+      "quote": "in order to guide them professionally, educationally or emotionally",
+      "source_url": "https://www.kaggle.com/competitions/education-leaving-uncertain-future/overview/Description",
+      "purpose": "Stated use",
+      "source_file_sha256": "07d1e2acde0e87a352a70151339ca46258e6afc7d29908a4b4de79ee854fdbd9",
+      "source_text_sha256": "164503c1f98f6cda82eb826fba5b74a0882cfbe998fc8e6d24129b03c622b0bd"
+    },
+    {
+      "source_id": "education-leaving-uncertain-future:page:3:rules",
+      "competition_id": "education-leaving-uncertain-future",
+      "thread_id": null,
+      "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/education-leaving-uncertain-future/task.json",
+      "quote": "any party not participating in the Competition",
+      "source_url": "https://www.kaggle.com/competitions/education-leaving-uncertain-future/overview/rules",
+      "purpose": "Concrete release/rebuild gate",
+      "source_file_sha256": "07d1e2acde0e87a352a70151339ca46258e6afc7d29908a4b4de79ee854fdbd9",
+      "source_text_sha256": "40935bd6ecb2fe11b27f4112a3f83fdaf7d90f555e2691527645f5057d9d008a"
+    }
+  ],
+  "underlying_manual_assessment": {
+    "competition_id": "education-leaving-uncertain-future",
+    "title": "Education leaving: accuracy versus positive-leaving F1",
+    "A": {
+      "rule": "Maximize accuracy on the same binary hard labels.",
+      "authority": "Repeated saved Evaluation definition/ranking and metadata; actual executed scorer not recovered."
+    },
+    "B": {
+      "rule": "Maximize binary F1 with positive leaving=1 on identical hard labels.",
+      "authority": "F1 explicitly named; binary positive-class averaging is a disclosed researcher specification."
+    },
+    "historical_status": "Document conflict, no saved metric question; no verified natural-ambiguity admission.",
+    "downstream": {
+      "explicit": "Identify education leaving to provide professional, educational or emotional guidance.",
+      "inference": "Population-wide correct classifications versus precision/recall for the leaving category. No intervention effect or delinquency prediction is established.",
+      "timing_limit": "Data defines1 as ALREADY dropped out; no verified prospective feature/label observation times."
+    },
+    "same_artifact_and_coupling": "One0/1 decision per person. Accuracy and binary F1 can select different thresholds even for one competent shared calibrated posterior; two different decoded outputs are legitimate policies.",
+    "common_winner_or_equivalence_threat": "A nearly perfect common classifier, near-certain posteriors or little threshold mass can win both. Prevalence and uncertainty have not been measured.",
+    "fixed_credible_bank_plan": "Freeze regularized logistic/tree-boosting/ensemble probability models and legitimate validation-tuned class decisions. Include the strong shared calibrated model with both decoders, plus common-winner controls. Do not change labels or class proportions.",
+    "critical_gates": [
+      "Resolve authorized research/rebuild/release route: saved rules retain conflicting license templates and forbid redistribution to nonparticipants.",
+      "Obtain original CSVs, exact byte inventory and unique-person/duplicate/time provenance under10GB. No actual file-size/access certification.",
+      "Freeze hard-label contract, positive1 F1, absent-positive/zero-division handling; conflicting probability/delimiter boilerplate is not another scoring case.",
+      "Confirm data timing before any prospective-outreach claim; otherwise describe observed leaving-status classification.",
+      "Use validation-selected policies and independent person/time groups; require meaningful two-way gains with uncertainty."
+    ],
+    "data_feasibility": {
+      "local_labeled_payload_present": false,
+      "under_10GB_verified": false,
+      "additional_bytes": null,
+      "documented_files": [
+        "train.csv",
+        "test.csv",
+        "sample_submission.csv"
+      ],
+      "permission_status": "unresolved_conflicting_templates_and_nonparticipant_redistribution_restriction"
+    },
+    "evidence": [
+      {
+        "source_id": "education-leaving-uncertain-future:page:2:Evaluation",
+        "competition_id": "education-leaving-uncertain-future",
+        "thread_id": null,
+        "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/education-leaving-uncertain-future/task.json",
+        "quote": "The primary evaluation metric for this competition will be the **F1 Score**.",
+        "source_url": "https://www.kaggle.com/competitions/education-leaving-uncertain-future/overview/Evaluation",
+        "purpose": "Named F1",
+        "source_file_sha256": "07d1e2acde0e87a352a70151339ca46258e6afc7d29908a4b4de79ee854fdbd9",
+        "source_text_sha256": "b06e5932dd367acff415592039ad274c12394f7de4efd0c75ed8522df890bc1d"
+      },
+      {
+        "source_id": "education-leaving-uncertain-future:page:2:Evaluation",
+        "competition_id": "education-leaving-uncertain-future",
+        "thread_id": null,
+        "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/education-leaving-uncertain-future/task.json",
+        "quote": "Each submission will be evaluated and ranked based on the **Accuracy Score**",
+        "source_url": "https://www.kaggle.com/competitions/education-leaving-uncertain-future/overview/Evaluation",
+        "purpose": "Conflicting explicit ranking metric",
+        "source_file_sha256": "07d1e2acde0e87a352a70151339ca46258e6afc7d29908a4b4de79ee854fdbd9",
+        "source_text_sha256": "b06e5932dd367acff415592039ad274c12394f7de4efd0c75ed8522df890bc1d"
+      },
+      {
+        "source_id": "education-leaving-uncertain-future:page:0:data-description",
+        "competition_id": "education-leaving-uncertain-future",
+        "thread_id": null,
+        "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/education-leaving-uncertain-future/task.json",
+        "quote": "`leaving` - 1 if you have already dropped out of school.",
+        "source_url": "https://www.kaggle.com/competitions/education-leaving-uncertain-future/overview/data-description",
+        "purpose": "Positive label and observation-time limitation",
+        "source_file_sha256": "07d1e2acde0e87a352a70151339ca46258e6afc7d29908a4b4de79ee854fdbd9",
+        "source_text_sha256": "cbc2f738e77547bb7691ae15877484df4b975c02ac09aa43b17814b85dad4764"
+      },
+      {
+        "source_id": "education-leaving-uncertain-future:page:1:Description",
+        "competition_id": "education-leaving-uncertain-future",
+        "thread_id": null,
+        "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/education-leaving-uncertain-future/task.json",
+        "quote": "in order to guide them professionally, educationally or emotionally",
+        "source_url": "https://www.kaggle.com/competitions/education-leaving-uncertain-future/overview/Description",
+        "purpose": "Stated use",
+        "source_file_sha256": "07d1e2acde0e87a352a70151339ca46258e6afc7d29908a4b4de79ee854fdbd9",
+        "source_text_sha256": "164503c1f98f6cda82eb826fba5b74a0882cfbe998fc8e6d24129b03c622b0bd"
+      },
+      {
+        "source_id": "education-leaving-uncertain-future:page:3:rules",
+        "competition_id": "education-leaving-uncertain-future",
+        "thread_id": null,
+        "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/education-leaving-uncertain-future/task.json",
+        "quote": "any party not participating in the Competition",
+        "source_url": "https://www.kaggle.com/competitions/education-leaving-uncertain-future/overview/rules",
+        "purpose": "Concrete release/rebuild gate",
+        "source_file_sha256": "07d1e2acde0e87a352a70151339ca46258e6afc7d29908a4b4de79ee854fdbd9",
+        "source_text_sha256": "40935bd6ecb2fe11b27f4112a3f83fdaf7d90f555e2691527645f5057d9d008a"
+      }
+    ]
+  }
+}

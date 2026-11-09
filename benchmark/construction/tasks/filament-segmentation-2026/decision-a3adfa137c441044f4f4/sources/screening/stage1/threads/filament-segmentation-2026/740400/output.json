@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "competition_id": "filament-segmentation-2026",
+  "decision": "no_candidate_found",
+  "coverage_limitations": [
+    "Task documents are incomplete current snapshots; historical versions and their availability at discussion time are unknown.",
+    "Public data, code, and external-link contents are not supplied.",
+    "The supplied current discussion is complete according to coverage metadata, but historical edits, deletions, and author roles are not recoverable."
+  ],
+  "candidates": [],
+  "exclusion_summary": "The opening post criticizes scoring against variable annotations but does not request clarification of the evaluation rule. Questions about whether high leaderboard scores are legitimate and whether illegitimate submissions will be removed concern submission legitimacy and leaderboard cleanup, not how predictions are scored against reference annotations. Replies and task documents discuss evaluation criteria and metric changes, but do not themselves establish a relevant human clarification request."
+}

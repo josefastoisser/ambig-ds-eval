@@ -1,0 +1,46 @@
+{
+  "competition_id": "barista-bench",
+  "group_id": "decision-10ff4d2e255da3ae4e03",
+  "canonical_build": "packages-final",
+  "prepared": true,
+  "runner_checked": true,
+  "human_reviewed": false,
+  "final_inclusion_approved": false,
+  "historical_ambiguity_verified": false,
+  "A_authority_established": false,
+  "A_status": "Proposed; reply-account authority and official scorer unverified",
+  "source_orders_generated": true,
+  "new_reference_targets_generated": false,
+  "model_launches": 0,
+  "datasets_downloaded": false,
+  "raw_zip_preserved": true,
+  "completed_screening_inputs_unchanged": true,
+  "n_train": 402,
+  "n_test": 98,
+  "observable_groups": 477,
+  "consequence_validated": {
+    "mathematical_witness": true,
+    "controlled_source_row_case_sensitivity": true,
+    "naturally_generated_model_output_rankings": false,
+    "strict_reversal_observed": false
+  },
+  "missing_public_files": [],
+  "checks": "verification/checks-trenta-fix.json",
+  "native_checks": "packages-final/researcher-only/runner-checks/latest.json",
+  "dry_run_plans_verified": 4,
+  "package_paths": {
+    "Ambiguous": "packages-final/ambig",
+    "Resolved A": "packages-final/A",
+    "Resolved B": "packages-final/B"
+  },
+  "lowercase_runtime": {
+    "implementation": "CPython",
+    "python": [
+      3,
+      12
+    ],
+    "unicode": "15.0.0"
+  },
+  "previous_build": "verification/before-trenta-fix/packages-final",
+  "shared_size_rule": "Trenta allowed for every drink at the existing +$1.50 adjustment; explicit task override, original menu and labels preserved."
+}

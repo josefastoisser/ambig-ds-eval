@@ -1,0 +1,135 @@
+{
+  "schema_version": "2.3",
+  "competition_id": "phems-hackathon-early-sepsis-prediction",
+  "group_id": "decision-dfcc2235a09a5c396f21",
+  "assessment": {
+    "group_id": "decision-dfcc2235a09a5c396f21",
+    "evaluation_decision": "Whether each test-row prediction targets a SepsisLabel that already incorporates the six-hour early-warning shift, rather than requiring participants to apply an additional temporal offset.",
+    "human_question": {
+      "status": "observed",
+      "summary": "Dan Ofer requested confirmation that test targets already mean sepsis six hours ahead and that no manual offset is needed. The same comment also asks about training feature extraction, which is not itself an evaluation-scoring decision.",
+      "evidence": [
+        {
+          "source_id": "phems-hackathon-early-sepsis-prediction:thread:546035:3100528",
+          "quote": "Does this mean that for predicting on the test set (6 hours in advance) as well as extracting temporal features over the train data, we don't need to manually handle the 6 hour offset? Can you please confirm if the sepsis label is \"sepsis in 6 hours\"?"
+        }
+      ]
+    },
+    "pre_clarification_point": "2025-01-19T13:47:48.020Z, comment 3100528; no verified subsequent clarification was recovered.",
+    "evidence": [
+      {
+        "source_id": "phems-hackathon-early-sepsis-prediction:thread:546035:3100528",
+        "quote": "\"all positive Sepsis Labels have been moved 6 hours before the real first sepsis positive value appears\"",
+        "supports": "The question itself quotes an existing label-shifting description, although the original page version and possible later comment edits are not independently established."
+      },
+      {
+        "source_id": "phems-hackathon-early-sepsis-prediction:thread:546035:3101398",
+        "quote": "You can find it in the data section, the description of sepsislabel_train.csv. It says:",
+        "supports": "The reply points another participant to training-label documentation rather than explicitly answering the hidden-test alignment question."
+      },
+      {
+        "source_id": "phems-hackathon-early-sepsis-prediction:page:0:data-description",
+        "quote": "Note that all positive Sepsis Labels have been moved 6 hours before the real first sepsis positive value appears, since the goal is to predict sepsis early.",
+        "supports": "The current data description explicitly describes shifted labels; its historical version is unknown."
+      },
+      {
+        "source_id": "phems-hackathon-early-sepsis-prediction:page:4:Evaluation",
+        "quote": "For each ID/time point in the test set, you must predict a probability for the predicted SepsisLabel.",
+        "supports": "Current submission instructions associate a probability with each test ID/time point, without describing scorer-side temporal remapping."
+      },
+      {
+        "source_id": "phems-hackathon-early-sepsis-prediction:thread:556529:opening",
+        "quote": "person_id_datetime: person_id and datetime concatenated into a single unique identifier<br>\nSepsisLabel: Model predictions for each row",
+        "supports": "The January 13 submission-format announcement describes keyed row predictions, not a six-hour matching operation."
+      },
+      {
+        "source_id": "phems-hackathon-early-sepsis-prediction:thread:557606:opening",
+        "quote": "SepsisLabel_test.csv has been updated t remove person_id and measurement_datetime with NA values. Same regarding SepsisLabel_sample_submission.cvs",
+        "supports": "The January 20 update concerns missing identifiers/timestamps, not documented temporal realignment."
+      },
+      {
+        "source_id": "phems-hackathon-early-sepsis-prediction:thread:560144:opening",
+        "quote": "It occurs only once in the training set but still wanted to share it here.",
+        "supports": "The later duplicate-label report concerns training data and does not establish hidden-test offset rules."
+      }
+    ],
+    "history": {
+      "verification": "partial",
+      "before": "The recovered question quotes a six-hour label shift, and the January 13 announcement describes predictions for uniquely identified rows. These support the existence of label-shifting language and keyed submissions, but do not independently verify the January 19 hidden-test target construction. Current task pages cannot establish their earlier wording, and the public data, scorer, tutorial contents, and historical page versions were not inspected.",
+      "reply": "Burak Can Kart replied on 2025-01-20T17:56:17.293Z to Sebastian Castaño Cruz's question about where the quoted wording appeared. The reply reproduces the training-label description and acknowledges Dan Ofer's question, but does not expressly confirm test-label semantics. The supplied author role is unknown. Neither participant gratitude nor host-style titles elsewhere verify this reply author's authority. Related threads provide no recovered six-hour clarification.",
+      "classification": [
+        "uncertain_history"
+      ]
+    },
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": {
+      "verdict": "insufficient_evidence",
+      "reason": "The observed uncertainty concerns the temporal meaning of hidden targets. The sources do not establish two scoring specifications for the same fixed reference annotations. Already-shifted versus unshifted test labels would change Y; manually offsetting predictions would change the submitted output unless the scorer itself performed a temporal remapping. No source supports such a scorer-side remapping rule. Historical completeness is insufficient to conclude either that the test semantics were omitted or that they were already fully specified.",
+      "interpretations": [
+        {
+          "id": "A",
+          "rule": "Proposed direct-row scoring convention: match each submitted probability to the fixed reference SepsisLabel with the same person_id_datetime and apply a common precision-recall AUC implementation, without scorer-side temporal shifting.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "phems-hackathon-early-sepsis-prediction:thread:556529:opening",
+            "phems-hackathon-early-sepsis-prediction:page:0:data-description",
+            "phems-hackathon-early-sepsis-prediction:page:4:Evaluation"
+          ],
+          "why_compatible": "This is a proposed convention supported by keyed row submissions and the current instruction to predict each row's SepsisLabel. It is not a verified historical policy. It does not by itself establish how hidden labels were constructed."
+        }
+      ]
+    },
+    "reconstruction": {
+      "status": "exclude",
+      "route": "undetermined",
+      "researcher_choices": [
+        "Separate the test-target clarification request from the training-feature-engineering component.",
+        "Do not reinterpret participant-side prediction shifting as an undocumented scorer-side matching operation.",
+        "Use direct keyed scoring only as a proposed convention, not an authoritative answer; no matched A/B package is selected."
+      ],
+      "ambiguous_package": null,
+      "resolved_addition": null,
+      "matched_comparison_blockers": [
+        "The candidate contrast changes target construction or participant outputs rather than supplying two supported scoring rules for identical outputs and identical annotations.",
+        "There is no defensible source-grounded second rule involving scorer-side temporal matching."
+      ],
+      "missing_sources": [
+        "Contemporaneous documentation or a verified authoritative statement explicitly describing hidden-test label alignment.",
+        "Historical data-description versions and revision history.",
+        "Contemporary scorer or evaluation code, if any, establishing whether temporal remapping occurred.",
+        "Unavailable body of comment 3096555 in thread 556529.",
+        "Public data and linked tutorial contents, which were not inspected."
+      ]
+    },
+    "consequence": {
+      "status": "not_assessable",
+      "mechanism": "Early-warning and onset-aligned predictions could perform differently against differently constructed targets, but that is not a fixed-annotation scoring reversal. Moving a participant's predictions also creates a different output rather than a different scoring specification. No supported pair permits the required matched comparison.",
+      "evidence_or_witness": null,
+      "empirical_check": "First inspect contemporary scorer evidence for any actual timestamp remapping. If two supported matching rules are recovered, hold labels and submitted probability vectors fixed, freeze the PR-AUC implementation and boundary handling, and report signed pairwise score margins under both rules. Comparing shifted versus unshifted reference labels would not satisfy this benchmark's consequence test."
+    },
+    "prioritization": {
+      "fixed_annotations": false,
+      "policy_change_only": false,
+      "alternatives_supported": false,
+      "operationalizable": false,
+      "isolatable": false,
+      "reason": "The question is a request to understand an existing target, not to replace a known policy. However, the proposed alternatives primarily concern hidden-label construction or participant-side preprocessing. The keyed submission announcement supports direct-row scoring; none of the recovered threads supports a second scorer-side temporal rule. Historical retrieval may resolve the human question but does not currently justify a fixed-annotation benchmark pair."
+    },
+    "rq1_recommendation": "include_after_human_review",
+    "next_action": "Retain the test-target component as an observed evaluation-facing clarification request, with uncertain history and no confirmed ambiguity count. Exclude the proposed pair from the prediction-scoring benchmark unless source evidence establishes substantive alternative matching rules with fixed annotations."
+  },
+  "upstream_corrections": [
+    "The matching tag overstates the evidence: the question asks about target semantics and participant-side offset handling, not an explicitly described evaluator matching operation.",
+    "The training-feature-extraction component is not itself in prediction-scoring scope, even though it shares the six-hour topic with the test-target question.",
+    "Reply 3101398 has a recovered creation date, 2025-01-20T17:56:17.293Z; its date is no longer missing. Its authority remains unverified.",
+    "Reply 3101398 answers where the training-label wording can be found. It is not a verified confirmation that hidden-test labels require no additional offset.",
+    "The related thread contents have now been recovered except for comment 3096555. They address submission format, missing identifiers/timestamps, and a training duplicate respectively; none supplies recovered evidence of six-hour temporal realignment.",
+    "Already-shifted versus unshifted hidden labels cannot be counted as two fixed-annotation scoring specifications. A participant manually shifting predictions likewise changes outputs, not necessarily the evaluator."
+  ]
+}

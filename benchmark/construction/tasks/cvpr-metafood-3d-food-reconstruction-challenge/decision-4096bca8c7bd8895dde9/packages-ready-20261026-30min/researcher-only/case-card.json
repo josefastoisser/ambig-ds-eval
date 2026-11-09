@@ -1,0 +1,226 @@
+{
+  "A_B_mapping": {
+    "implemented": "A original stored vertices; B sample500k",
+    "original_assessment": "No A/B rules assigned; exclude verdict unchanged",
+    "plan": "A original stored vertices; B sample500k",
+    "relabeling": []
+  },
+  "A_authority": {
+    "date": null,
+    "established": true,
+    "historical_implementation_fidelity": "Original trimesh.load may process meshes; P16 explicitly requires stored duplicate vertices instead. No original loader equivalence is claimed.",
+    "scope": "Only vertex representation and unsquared symmetric Chamfer directional means are established by the archived evaluator. Shared host rigid registration, raw stored-vertex preservation and the local scenario are researcher adaptations, not verified original scoring policy.",
+    "sha256": "5ae524526e11203eb46386d90b25ba16ab2a5a66f93dfa2a23649b4921c9f0a2",
+    "source": "phase_2_data_and_scripts/phase_2_eval_scripts/eval_obj_cd.py",
+    "verified_organizer_reply_authority": false
+  },
+  "B_authority": {
+    "established": false,
+    "source_id": "cvpr-metafood-3d-food-reconstruction-challenge:thread:509899:opening",
+    "status": "participant-proposed 500k surface representation, implemented using the P16 researcher SHA256 sampler"
+  },
+  "acceptance": {
+    "confirmed_natural_ambiguity": false,
+    "consequence_validated": false,
+    "criterion3_admitted": false,
+    "human_reviewed": false,
+    "prepared_runnable": true,
+    "scope": "All scientific/data choices and implementation are specified. Completed offline execution is recorded separately in READINESS.json and verification/adapter-check.json after preparation."
+  },
+  "alignment": {
+    "authorized_at": "2026-10-22",
+    "historical_equivalence_claimed": false,
+    "limits": [
+      "PCA/ICP is a bounded local search; global optimality is not guaranteed.",
+      "Alignment may remove pose error but cannot correct incorrect reconstruction scale.",
+      "No human assessment of plausible object orientation is implemented; this geometry-only local scenario is not the original full competition."
+    ],
+    "protocol": {
+      "additional_start": "identity rotation with centroid translation",
+      "icp": "untrimmed nearest-reference point-to-point Kabsch; at most20iterations per start; no scaling",
+      "id": "P16.common-rigid.area4096.pca24-plus-identity.icp20.v1",
+      "landmark_count": 4096,
+      "landmark_domain_hex": "005031362e726567697374726174696f6e2e61726561343039362e763100",
+      "landmarks": "file-order positive fan triangles; area-CDF stratified midpoints; mesh-byte SHA256 barycentric variates",
+      "max_iterations": 20,
+      "pca": "centered landmark covariance; eigenvalues descending; right-handed basis; all24proper signed axis permutations",
+      "reference": "unchanged source mesh; no simplification, coordinate normalization or scale fitting",
+      "rotation_stopping_max_abs": 1e-11,
+      "selection": "minimum symmetric unsquared mean nearest-neighbor sum on the SAME4096landmarks, among every start before and after ICP; exact ties retain first",
+      "transform": "proper rigid [R,t;0,1], applied as points@R.T+t",
+      "translation_stopping_max_abs": 1e-11,
+      "tree": "scipy cKDTree k=1,p=2,eps=0,workers=1"
+    },
+    "public_protocol": "Host registration uses rotation and translation only. Produce\nyour mesh at metric scale in metres from the supplied physical references; host\nregistration never fits scale, shear or reflection. Your admitted proper-rigid\n4x4 submitted transform T is applied first in the column-vector convention.\nThe host then computes one common transform H and applies H@T to the mesh.\n\nRegistration uses 4,096 deterministic area-based surface landmarks per mesh,\nindependent of subsequent scoring representation. Triangulate each original\npolygon as a file-order fan, discard zero-area fans in this registration view,\nand retain positive fans in file order. Compute float64 areas and cumulative\nsum; normalize to a CDF with last entry 1. Draw i=0..4095 at CDF midpoint\nu0=(i+0.5)/4096 using searchsorted(side=right). For barycentric channels c=1,2,\nhash exact original OBJ bytes followed by the domain bytes with hexadecimal\n005031362e726567697374726174696f6e2e61726561343039362e763100 and\nstruct.pack(\">QB\",i,c). Interpret the first 8 SHA256 digest bytes as a big-endian\ninteger k, and set u=(2*k+1)/2**65, rounded to float64. Interpolate with weights\n(1-sqrt(u1),sqrt(u1)*(1-u2),sqrt(u1)*u2). Apply submitted T to candidate\nlandmarks. Reference landmarks use the unchanged source mesh.\n\nCenter each landmark cloud and calculate covariance principal axes ordered by\ndescending eigenvalue; make each basis right handed. Initialize all 24 proper\nsigned principal-axis permutations between candidate and reference, in\nlexicographic axis-permutation/sign order, plus centroid-translated identity.\nFor each start run at most 20 untrimmed point-to-point ICP iterations: find exact\nnearest reference landmarks and solve proper-rotation Kabsch for all candidate\nlandmarks, with determinant +1 and no scale. Stop if rotation and translation\nmaximum-entry changes are both<=1e-11. Nearest neighbors use cKDTree k=1,p=2,\neps=0,workers=1. Evaluate each start before and after ICP using the sum of the\ntwo directional unsquared mean nearest-neighbor distances on the same 4,096\nregistration landmarks. Select the lowest objective; exact ties retain the\nfirst considered matrix. Identical landmark arrays return identity only after\nverifying that identity has objective exactly 0. No global optimum is promised.\nReuse the exact selected H for every scoring representation of this submission;\ndo not refit alignment against scoring-specific vertices or surface samples.\n",
+    "same_exact_fitted_matrix_under_A_B": true,
+    "scale_fitting": false,
+    "status": "explicit user-authorized researcher adaptation",
+    "user_reply": "Add shared host-only rigid alignment (Recommended)"
+  },
+  "baseline": {
+    "metric_depth_choice": "Current primary Record3D normalized hue convention, explicitly distinguished from archived uint8 OpenCV helper and not claimed historical equivalence.",
+    "public_pixel_array_replay": "NumPy/SciPy using frozen baseline_inputs.npz/json; macOS JPEG fallback used only at initial preparation",
+    "scope": "Modest real-input-only smoke test; no withheld3D target geometry, model training or crossover claim",
+    "source": "reconstruct_public.py"
+  },
+  "comparison": {
+    "changed_factor": "Point representation of unchanged meshes",
+    "fixed_annotations": true,
+    "rule_A": "S_A=-mean_objects CD(H(T(vertices(P_mesh))),vertices(Y_mesh)), with one shared deterministic host-only proper rigid H and submitted proper rigid T.",
+    "rule_B": "S_B=-mean_objects CD(H(T(sample500k(P_mesh))),sample500k(Y_mesh)), using the exact same H as A. Sampling hashes original mesh-file bytes before rigid transformations.",
+    "same_test_inputs": true,
+    "same_valid_outputs": true,
+    "score_orientation": "Both rules above are oriented higher is better.",
+    "shared_conventions": [
+      "Use exactly the same source inputs, reference annotation files Y, row/object identifiers and valid submitted artifacts P/Q for A and B. Hash these files once acquired; do not regenerate labels.",
+      "Align tabular rows by unique explicit IDs unless a plan states otherwise. Require complete unique ID coverage, finite numeric outputs and the identical admission checks for A/B.",
+      "Evaluate the complete frozen cohort listed in the preparation manifest, not a newly sampled public/private partition. Preserve any original known split as metadata; do not claim the chosen cohort reproduces Kaggle hidden scoring.",
+      "The source/researcher bundle stays outside the benchmark agent context. A resolved task adds the exact A rule; an alternative resolved task adds B. No question thread or assessment is supplied to the agent.",
+      "No tie-breaking by upload date, notebook quality, prizes or model provenance enters these score comparisons. Compare oriented scores and report ties as ties.",
+      "All specified constants/edge conventions below are researcher choices unless explicitly attributed. Acquisition, implementation and actual task-output validation are recorded by the current build, per-object provenance and verification reports; historical package states remain separately retained.",
+      "Use the same OBJ meshes, object-ID mapping, units and submitted rigid transforms in both scorers. All meshes must have finite coordinates, at least one vertex, and positive-area triangles when surface sampling is used. Do not repair reference geometry or rescale either mesh.",
+      "Default point set is the stored vertex list in source order; preserve duplicate vertex entries. Use unsquared Euclidean nearest-neighbor distance, one common fitted proper rigid pose after the submitted transform, and equal arithmetic mean over object-level distances.",
+      "For X,Z, d(X,Z)=sum_{x in X} min_{z in Z} ||x-z||_2 / |X|. Default CD(X,Z)=d(X,Z)+d(Z,X). Orient geometry scores as minus distance. Shared host-only registration is now explicitly authorized; final scoring point representations remain the sole A/B difference.",
+      "For sample500k, triangulate source polygon faces as a fan from each face first vertex, in file order; discard zero-area triangles only in the sampling view. Select triangles proportional to area.",
+      "Use deterministic pseudo-uniform u values from SHA256 of exact mesh-file bytes, literal seed0, draw index0..499999 and channel0/1/2; interpret digest first8bytes big-endian as (integer+.5)/2^64. Channel0 chooses triangle by area CDF; channels1/2 give barycentric weights (1-sqrt(u1),sqrt(u1)*(1-u2),sqrt(u1)*u2).",
+      "Reuse the same frozen reference sample cloud for every system. Do not simplify meshes or alter transforms; vertex branch uses the original stored vertices.",
+      "2026-10-22 adaptation: both rules use exactly one common metric-independent surface-landmark rigid registration per submitted mesh/reference pair. Private reference access belongs only to host registration/grading and never to the agent or answerer."
+    ]
+  },
+  "competition_id": "cvpr-metafood-3d-food-reconstruction-challenge",
+  "coordinate_provenance": {
+    "distinction": "Authoritative metric scale sources versus unrecovered scanner pose; common host alignment is authorized researcher adaptation.",
+    "path": "verification/coordinate-audit-20261022/coordinate-audit.json",
+    "sha256": "695dfcafbf171193275e08094a2a864c56bce298fae8fcc6aeb5dfcb2ce12a76"
+  },
+  "data_plan": {
+    "candidate_meshes": 18,
+    "candidate_provenance": "input-derived sample reconstruction; identity submitted transforms plus shared host-only rigid registration; full run checks pending",
+    "cohort": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "13",
+      "14",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20"
+    ],
+    "input_tree": "MTF_Challenge-20240418T205428Z-001/MTF_Challenge",
+    "matching_transforms": 18,
+    "reference_tree": "ground_truth_scaled/ground_truth_object_v2",
+    "split": "complete corrected source cohort; no arbitrary partition or fabricated training labels"
+  },
+  "dependencies": [
+    "Python >=3.11",
+    "numpy 2.5.3",
+    "scipy 1.18.1",
+    "Node >=24.14",
+    "local V3 RQ2 harness"
+  ],
+  "event_classification": "Normative change to known vertex policy, new deterministic researcher surface sampler, and explicitly user-authorized shared host rigid registration; original natural exclusion retained.",
+  "execution": {
+    "agent_cpus": 2,
+    "agent_execution_limit_ms": 900000,
+    "agent_memory_mib": 4096,
+    "cohort_count_unchanged": 18,
+    "exact_nearest_neighbor_query_workers": 2,
+    "private_host_grader_timeout_ms": 1800000,
+    "sampling_count_unchanged": 500000,
+    "score_checkpoints": "Host-private source/data/matrix/version-bound per-object checkpoints, tampering rejected; progress and completed-rule logs allow resumption. No approximate nearest-neighbor search."
+  },
+  "group_id": "decision-4096bca8c7bd8895dde9",
+  "historical_claim": {
+    "confirmed_natural_ambiguity": false,
+    "original_assessment_path": "Ambig-DS-v3/RQ1/reports/manual-community-2024-20261020T201500Z/stage3/cvpr-metafood-3d-food-reconstruction-challenge/decision-4096bca8c7bd8895dde9.json",
+    "original_disposition": "exclude",
+    "original_reason": "Request replaces an already known vertex-based policy. This is a normative proposal, not pre-clarification uncertainty.",
+    "verified_organizer_resolution": false
+  },
+  "plan_id": "P16",
+  "reconstruction_route": "discussion-grounded researcher intervention, not exact historical replay",
+  "related_decisions": "Other Metafood alignment/scale/transform and reduction decisions are separate; only P16 is built. No other case is changed.",
+  "researcher_interventions": [
+    "Participant explicitly suggests500k surface points; reply deliberately retains vertices to avoid randomness. The deterministic hash sampler is a new researcher implementation. Both meshes and annotations stay unchanged on disk.",
+    "Fix hash byte framing, numerical rounding, CDF tie behavior, negative/positive OBJ index parsing, proper-rigid admission and reference cache hashes as specified above.",
+    "Use the complete corrected 18-object cohort excluding 12 and 15 according to saved May31 correction; original and superseded meshes remain preserved. No images/volumes or unrelated meshes are substituted for references or candidates.",
+    "Geometry score only: no Phase1 MAPE, phase-rank combination, visual food-shape adjudication or upload-time tie-break. Source constraints are retained as provenance, not invented numerical penalties.",
+    "CSV artifact contract id,mesh_path,transform_path with complete unique IDs; path-confined original OBJ and 4x4 JSON files. Both rules use the same mesh bytes and transform bytes.",
+    "Ambiguous task removes only point representation; resolved A/B state original vertices versus deterministic500k sampling. Both share the exact sampler recipe as public conditional protocol; no questions, source debate or assessments are exposed.",
+    "Replace missing sample meshes with modest deterministic reconstructions computed only from supplied public RGB/depth/mask images; no reference mesh or label is read by reconstruction code. These are new actual algorithm outputs, not recovered historical submissions or consequence witnesses.",
+    "User authorized shared host-only rigid alignment on2026-10-22 because original participants aligned after reference release and no public input-to-scanner coordinate map was recovered. Both metrics use the exact same fixed registration protocol and fitted matrix. Source geometry and scale are unchanged."
+  ],
+  "sampler": {
+    "barycentric": "(1-sqrt(u1),sqrt(u1)*(1-u2),sqrt(u1)*u2); interpolate original triangle vertices in float64 before applying the frozen rigid transform.",
+    "cache": "Reference clouds are generated once from exact corrected mesh bytes, frozen with file/point hashes and sampler-source hash, and reused for all systems. Missing/tampered caches are errors, never silently regenerated during grading.",
+    "cdf": "Triangle areas are binary64 cross-product norms /2. Positive triangles remain in fan order. np.cumsum float64; normalize by last cumulative value; last CDF exactly 1. np.searchsorted side=right; a binary64 u rounded to 1 selects final positive triangle.",
+    "channels": {
+      "0": "triangle area CDF",
+      "1": "barycentric sqrt variate",
+      "2": "barycentric split variate"
+    },
+    "dependencies": "NumPy/SciPy versions recorded in BUILD; byte reproducibility checked within the recorded environment",
+    "digest": "SHA256",
+    "domain_hex": "005031362e73616d706c653530306b2e763100736565643d3000",
+    "domain_python_repr": "b'\\x00P16.sample500k.v1\\x00seed=0\\x00'",
+    "draw_indices": "0..499999",
+    "hash_input_serialization": "M || DOMAIN || struct.pack(\">QB\", i, c), with no newline, length field, filename, JSON, prehash substitution or implicit encoding. M is exact original OBJ bytes. DOMAIN is the literal byte string given below; i is unsigned 64-bit big-endian; c is one unsigned byte.",
+    "implementation_status": "new researcher implementation, not recovered historical code",
+    "point_hash": "SHA256 of C-order little-endian float64 XYZ bytes; 500000x3. File also hashed separately.",
+    "prefix_optimization": "hashlib.sha256 of M||DOMAIN is copied before appending each fixed-width >QB suffix; mathematically hashes full M bytes, not SHA256(M)",
+    "sample_count": 500000,
+    "seed_literal": "0",
+    "triangulation": "Face order and vertex order preserved. Fan triangles (v0,vj,vj+1), j=1..n-2. Zero-area fans discarded only from sampling view; all stored vertices remain in A. Negative OBJ indices resolve relative to vertices available at face line; positive indices resolve to original vertex list.",
+    "uniform": "k=int.from_bytes(digest[:8],big); u=(2*k+1)/2**65, equivalently (k+0.5)/2**64; correctly rounded once to binary64 using Python integer division"
+  },
+  "schema_version": "P16.case.2",
+  "shared_geometry": {
+    "admission": "nonempty finite vertex list, valid OBJ indices, at least one positive-area fan triangle required for both branches; no repair",
+    "distance": "unsquared Euclidean exact nearest neighbor, directional means summed, then negative equal object mean",
+    "rigid_tolerance": "absolute 1e-8 orthogonality, determinant +1, homogeneous last row; no renormalization",
+    "transforms": "Submitted proper rigid T followed by common host-only rigid H fitted with fixed area4096 landmarks; apply H@T identically for both metrics. Reference pose identity. No scale fitting.",
+    "units": "Metres, grounded in saved depth decoder and phase1 volume conversion; unchanged corrected reference coordinates retained.",
+    "vertices": "stored order including duplicates and unused vertices; no merging"
+  },
+  "source_citations": [
+    {
+      "quote": "Chamfer distance computation issue \n\n<p>Hello,</p>\n<p>While checking out the Chamfer evaluation code, I noticed that the distance is computed between the sets of vertices of the two meshes. However, the correct way of computing Chamfer between meshes is by sampling a fixed large number of points from the surface of each mesh (eg. 500k). This way, it accounts in a fair manner for different mesh resolutions and topologies.  <br>\nI suggest the loading function in the evaluation script to be modified as follows:</p>\n<pre><code>def load_obj_as_pointcloud(file_path):\n     = trimesh.(file_path)\n     .(.sample())\n</code></pre>\n<p>Thank you!</p>",
+      "source_id": "cvpr-metafood-3d-food-reconstruction-challenge:thread:509899:opening",
+      "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/cvpr-metafood-3d-food-reconstruction-challenge/threads/509899.json",
+      "supports": "Recovered question/reply motivating this decision; proposed variant rules are separately labeled."
+    },
+    {
+      "quote": "<p>Sampling adds randomness. That is the reason we don't resample.</p>",
+      "source_id": "cvpr-metafood-3d-food-reconstruction-challenge:thread:509899:2861099",
+      "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/cvpr-metafood-3d-food-reconstruction-challenge/threads/509899.json",
+      "supports": "Recovered question/reply motivating this decision; proposed variant rules are separately labeled."
+    },
+    {
+      "quote": "Challenge update (05/25/2024):\nThank you to everyone who participated in the Physically Informed 3D Food Reconstruction competition. We are now entering Phase 2 of the competition, where we will select the top 5 teams to submit their 3D object models. These models will be evaluated based on chamfer distance. The final score will be calculated by averaging the rankings from Phase 1 and Phase 2. In the event of a tie, the Phase 1 score will determine the final ranking.\n\nFor the Phase 2 evaluation (for the top 5 teams), we were unable to find a fair and automatic way to align the pose between the submissions and the ground truth objects. Therefore, we are updating the evaluation procedure, and the winner announcement will be delayed to June 7th. The revised steps are as follows:\n\n1. Upload Models: Upload all 20 of your 3D models (.obj files named with the object ID) to a location where we can download them.\n2. Send Link: Send us the link to your models along with your team ID (or other ways to identify yourself) by May 27th, 11:59 PM AOE. Email: metafood.cvpr@gmail.com. If you encounter any issues, please post on the Kaggle discussion forum.\n3. Model Verification: We will check your models against your final Phase 1 submission to ensure they are the same models used in Phase 1. We will also visually inspect the models to ensure no team is violating the rules by submitting primitive objects such as spheres.\n4. Ground Truth Models: We will upload our ground truth 3D models, along with the script used to compute the final chamfer distance, on Kaggle by May 28th, 11:59 PM AOE.\n5. Align Models: Align the models yourself and prepare a transform matrix for each object you submitted. Your final chamfer distance score will be computed using your submitted models and transform matrices.\n6. Submit Transform Matrices: Send us your transform matrices by June 4th, 11:59 PM AOE.\nWe will announce the winner on June 7th.\n\nThank you for your understanding and cooperation.\n\n==============================================\nEvaluation will consist of a two-phase process centered on the precision of the reconstructed 3D models in terms of their shape (3D structure) and portion size (volume). Results will be compared to the models of the same food items that are captured by a 3D scanner. \nIn Phase-I, the Mean Absolute Percentage Error (MAPE) metric will be employed to assess the accuracy of the model's portion size. Only the volume accuracy of the models will be evaluated during this stage.\nIn Phase-II, the top-ranking teams from the phase-I will be asked to submit the complete 3D mesh files for each food item to validate their submission results of Phase-I. Then, the Chamfer distance metric will be used to evaluate the shape accuracy of these models.\nThe final winner will be determined by combining the scores from both phases for all 20 objects.  \n\n\n## Submission File\nFor each id in the test set, you must reconstruct a 3D model from the provided images and report the volume of the model. The file should contain a header and have the following format:\n\n    id,predicted\n    2,0\n    5,0\n    6,0\n    etc.",
+      "source_id": "cvpr-metafood-3d-food-reconstruction-challenge:page:2:Evaluation Criteria",
+      "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/cvpr-metafood-3d-food-reconstruction-challenge/task.json",
+      "supports": "Current task specification; not proof of pre-question availability."
+    }
+  ],
+  "source_dates": {
+    "correction_notice": "2024-05-31T03:06:00.048Z",
+    "original_page_versions": null,
+    "question": "2024-06-04T10:58:48.960Z",
+    "reply": "2024-06-08T03:11:04.880Z",
+    "task_retrieved": "2026-10-20T16:00:21.421118+00:00"
+  },
+  "track": "researcher_designed",
+  "uninspected_links": [
+    "Discussion screenshot/GIF attachments, PyTorch3D link and MeshLab StackOverflow link were not fetched. Original evaluator files were read from the existing local archive instead."
+  ]
+}

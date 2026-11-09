@@ -1,0 +1,110 @@
+{
+  "review_date": "2026-10-10",
+  "A_authority_established": false,
+  "resolution_status": "no_verified_clarification",
+  "finding": "No recovered answer establishes the original Dice include_background setting. August 6 reply announces a metric modification; August 7 task update replaces Dice with PQ. PQ is not A for this original-Dice reconstruction.",
+  "source_checks": [
+    {
+      "url": "https://www.kaggle.com/competitions/filament-segmentation-2026/overview/announcements",
+      "finding": "Official search-rendered page explicitly strikes out Mean Dice and dates update Aug 7, leaderboard re-score Aug 12; verifies replacement, not original Dice arguments."
+    },
+    {
+      "url": "https://www.kaggle.com/competitions/filament-segmentation-2026/discussion/727186",
+      "finding": "Web open returns no inspectable body. Quotes verified against recovered original API thread and assembled evidence; discussion edit history and roles remain unknown."
+    },
+    {
+      "url": "https://www.kaggle.com/code/azimahmadzadeh/self-evaluation-notebook",
+      "finding": "Web open returns no inspectable notebook body. Not claimed checked or used; recovered reply describes PQ, not original Dice configuration."
+    },
+    {
+      "url": "https://lightning.ai/docs/torchmetrics/stable/segmentation/dice.html",
+      "finding": "Live documentation required JavaScript; inspected pinned upstream functional source v1.8.2 instead. It sums numerator/denominator across classes for micro. Does not establish Kaggle use/version."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Lightning-AI/torchmetrics/v1.8.2/src/torchmetrics/functional/segmentation/dice.py",
+      "finding": "Pinned source confirms micro reduction as sums before division. Explicit reconstructed formulas avoid defaults. Browser recovery is a flattened source record, not imported grader code."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ppwwyyxx/cocoapi/master/common/maskApi.c",
+      "finding": "Browser-recovered source frozen with file hash; polygon rasterization and compressed RLE port compared to compiled source; present snapshot, not a historical competition evaluator."
+    }
+  ],
+  "dependency_policy": "Attempt to install pycocotools/Pillow rejected by automatic approval review: Python dependency changes not permitted. No package changes made. Existing NumPy/Pillow environment used for image decoding; standalone codec and graders require no new dependencies. Compiled upstream C used only for verification.",
+  "coverage": {
+    "included_thread_ids": [
+      "724492",
+      "727186",
+      "728474",
+      "729809"
+    ],
+    "candidate_thread_ids": [
+      "727186"
+    ],
+    "related_thread_ids": [
+      "724492",
+      "728474",
+      "729809"
+    ],
+    "thread_coverage": {
+      "724492": {
+        "discussion_complete": false,
+        "api_pagination_complete": true,
+        "historical_completeness": "unknown",
+        "reported_comment_count": 2,
+        "comments_recovered": 2,
+        "notes": "Current API content; edits/deletions and organizer roles are not recoverable from this endpoint. Task pages are current snapshots; public data/code/external links are not included.",
+        "task_documents_complete": false,
+        "current_pages_retrieved": true,
+        "competition_topic_listing_complete": true,
+        "historical_documentation_complete": false
+      },
+      "727186": {
+        "discussion_complete": false,
+        "api_pagination_complete": true,
+        "historical_completeness": "unknown",
+        "reported_comment_count": 8,
+        "comments_recovered": 8,
+        "notes": "Current API content; edits/deletions and organizer roles are not recoverable from this endpoint. Task pages are current snapshots; public data/code/external links are not included.",
+        "task_documents_complete": false,
+        "current_pages_retrieved": true,
+        "competition_topic_listing_complete": true,
+        "historical_documentation_complete": false
+      },
+      "728474": {
+        "discussion_complete": true,
+        "api_pagination_complete": true,
+        "historical_completeness": "unknown",
+        "reported_comment_count": 6,
+        "comments_recovered": 6,
+        "notes": "Current API content; edits/deletions and organizer roles are not recoverable from this endpoint. Task pages are current snapshots; public data/code/external links are not included.",
+        "task_documents_complete": false,
+        "current_pages_retrieved": true,
+        "competition_topic_listing_complete": true,
+        "historical_documentation_complete": false
+      },
+      "729809": {
+        "discussion_complete": true,
+        "api_pagination_complete": true,
+        "historical_completeness": "unknown",
+        "reported_comment_count": 2,
+        "comments_recovered": 2,
+        "notes": "Current API content; edits/deletions and organizer roles are not recoverable from this endpoint. Task pages are current snapshots; public data/code/external links are not included.",
+        "task_documents_complete": false,
+        "current_pages_retrieved": true,
+        "competition_topic_listing_complete": true,
+        "historical_documentation_complete": false
+      }
+    },
+    "topic_listing_complete": true,
+    "historical_documentation_complete": false,
+    "missing_evidence": [
+      "Evaluator and notebook versions available August 6, including the include_background argument.",
+      "Historical task documentation has not been established as complete.",
+      "Thread 724492 has incomplete/missing API body evidence.",
+      "Thread 727186 has incomplete/missing API body evidence.",
+      "Timing of the old evaluator's retirement."
+    ],
+    "notes": "Task pages and recovered sources are included unchanged. Assembly does not fetch links. Research evidence is not an agent task package."
+  },
+  "license": "Retain COCO Simplified BSD license for adapted codec and original MAGFiLO NSO/GONG license metadata. No new data license asserted."
+}

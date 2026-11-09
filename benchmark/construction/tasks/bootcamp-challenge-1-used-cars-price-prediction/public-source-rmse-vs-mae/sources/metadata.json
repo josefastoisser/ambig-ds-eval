@@ -1,0 +1,40 @@
+{
+  "id": 36490,
+  "ref": "https://www.kaggle.com/competitions/bootcamp-challenge-1-used-cars-price-prediction",
+  "title": "Bootcamp Challenge 1 - Used Cars Price Prediction ",
+  "url": "https://www.kaggle.com/competitions/bootcamp-challenge-1-used-cars-price-prediction",
+  "description": "Welcome to the first of many competitions to come for the ML/DL Bootcamp.",
+  "organizationName": null,
+  "organizationRef": null,
+  "category": "Community",
+  "reward": "Kudos",
+  "tags": [
+    {
+      "ref": "rmse",
+      "name": "rmse",
+      "description": "Square root of the average of the squared errors.",
+      "fullPath": "",
+      "competitionCount": 0,
+      "datasetCount": 0,
+      "scriptCount": 0,
+      "totalCount": 0
+    }
+  ],
+  "deadline": "2022-05-07T23:59:00.000Z",
+  "kernelCount": 0,
+  "teamCount": 7,
+  "userHasEntered": false,
+  "userRank": null,
+  "mergerDeadline": "2022-05-07T23:59:00.000Z",
+  "newEntrantDeadline": null,
+  "enabledDate": "2022-05-02T17:10:12.710Z",
+  "maxDailySubmissions": 7,
+  "maxTeamSize": 1,
+  "evaluationMetric": "Root Mean Squared Error",
+  "awardsPoints": false,
+  "isKernelsSubmissionsOnly": false,
+  "submissionsDisabled": false,
+  "thumbnailImageUrl": null,
+  "hostName": "",
+  "dateCreated": "2022-05-01T10:33:36.675Z"
+}

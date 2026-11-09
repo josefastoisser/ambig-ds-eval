@@ -1,0 +1,103 @@
+{
+  "schema_version": "2.3",
+  "competition_id": "phems-hackathon-early-sepsis-prediction",
+  "group_id": "decision-7104a77abbb0f504a29c",
+  "assessment": {
+    "group_id": "decision-7104a77abbb0f504a29c",
+    "evaluation_decision": "Whether to replace the reported one-final-submission selection limit with permission to select multiple submissions for final ranking.",
+    "human_question": {
+      "status": "observed",
+      "summary": "A participant asked why only one final submission was allowed and whether organizers would reconsider that decision. The request treats the single-submission limit as an existing rule rather than asking which limit applies.",
+      "evidence": [
+        {
+          "source_id": "phems-hackathon-early-sepsis-prediction:thread:546035:3101586",
+          "quote": "I would like to ask the organizers about the reasoning behind the decision to allow only a single final submission for the final ranking, and whether there are any plans to reconsider or change this decision."
+        }
+      ]
+    },
+    "pre_clarification_point": "2025-01-21T03:12:28.290Z, source phems-hackathon-early-sepsis-prediction:thread:546035:3101586; no verified subsequent clarification recovered.",
+    "evidence": [
+      {
+        "source_id": "phems-hackathon-early-sepsis-prediction:thread:546035:3101586",
+        "quote": "Hello, in most Kaggle competitions, participants are usually allowed to select two or more final submissions for the calculation of the final ranking.",
+        "supports": "The participant contrasts the reported current limit with a multiple-selection policy. This is evidence of the participant's comparison, not independent verification of other competitions' rules."
+      },
+      {
+        "source_id": "phems-hackathon-early-sepsis-prediction:thread:546035:3102879",
+        "quote": "<p>yeah one for the CV and one for the LB</p>",
+        "supports": "The only recovered reply to this request mentions CV and LB but does not announce a selection limit, explain aggregation, or confirm a policy change."
+      },
+      {
+        "source_id": "phems-hackathon-early-sepsis-prediction:page:2:rules",
+        "quote": "A maximum of 100 submissions per day per team is allowed.",
+        "supports": "The current rules snapshot specifies a daily submission allowance, which is distinct from the number selectable for final ranking."
+      },
+      {
+        "source_id": "phems-hackathon-early-sepsis-prediction:thread:556529:opening",
+        "quote": "<p>An example submission file is now provided: SepsisLabel_sample_submission.csv<br>\nThis illustrates how the submission file should be formatted:</p>",
+        "supports": "The related thread concerns submission-file formatting, not final-submission selection limits."
+      }
+    ],
+    "history": {
+      "verification": "partial",
+      "before": "The January 21 question reports an existing single-final-submission limit and explicitly requests reconsideration. Its contemporaneous publication and actual configuration are not independently verified. Task pages were retrieved in October 2026 with unknown publication and version dates; they cannot establish January 2025 wording. Their daily submission allowance does not establish the final-selection allowance.",
+      "reply": "The reply by g john rao is dated 2025-01-22T18:21:56.707Z and is linked to the request through its parent_comment_id. The author's role is unknown. Its short CV/LB remark neither resolves uncertainty about an existing rule nor documents a replacement. The inspected submission-update thread supplies no relevant selection-limit answer; one comment body there is unavailable.",
+      "classification": [
+        "rule_change",
+        "uncertain_history"
+      ]
+    },
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": {
+      "verdict": "not_supported",
+      "reason": "The observed request is to explain and potentially replace a reported known limit. It does not supply evidence that one-selection and multiple-selection rules were simultaneously plausible interpretations of the existing task. Missing historical configuration leaves the reported limit incompletely verified, but does not turn the requested replacement into historical ambiguity. Moreover, a selection cap alone does not define two scoring functions for the same valid outputs against fixed annotations.",
+      "interpretations": []
+    },
+    "reconstruction": {
+      "status": "exclude",
+      "route": "undetermined",
+      "researcher_choices": [],
+      "ambiguous_package": null,
+      "resolved_addition": null,
+      "matched_comparison_blockers": [
+        "The source asks to replace a reported existing selection policy, triggering the policy-change-only exclusion gate.",
+        "A one-selection versus multiple-selection comparison changes which submissions may be selected; the sources do not define alternative scoring or aggregation rules for the same submitted outputs."
+      ],
+      "missing_sources": [
+        "Contemporaneous final-submission selection settings or published instructions in force on 2025-01-21.",
+        "Any authoritative response to the reconsideration request and the effective date of any resulting change.",
+        "Source-grounded verification of the role or authority of the author of comment 3102879.",
+        "Unavailable body of comment 3096555 in thread 556529; its relevance is unknown."
+      ]
+    },
+    "consequence": {
+      "status": "not_assessable",
+      "mechanism": "Allowing multiple final selections could change a team's selection strategy and potentially its final rank. That is a policy effect, not an established preference reversal when the same valid prediction outputs are scored against the same annotations. No rule for combining or choosing among multiple selected submissions is supplied, so a best-of-multiple scoring mechanism cannot be assumed.",
+      "evidence_or_witness": null,
+      "empirical_check": "For a separate policy study, first retrieve the selection and final-ranking procedure, then compare fixed submission portfolios under explicitly documented policies. Report rank changes and score margins, distinguishing selection effects from changes to per-output scoring. Such a study would not make this policy-change request eligible for the matched prediction-scoring benchmark."
+    },
+    "prioritization": {
+      "fixed_annotations": true,
+      "policy_change_only": true,
+      "alternatives_supported": false,
+      "operationalizable": false,
+      "isolatable": false,
+      "reason": "The proposed cap change does not alter reference annotations, but the participant explicitly asks to reconsider a reported existing policy. One versus multiple selectable submissions are sourced policy options, not two operational scoring specifications for the same valid outputs. The multiple-selection ranking procedure is unspecified. Exclude from benchmark preparation independently of the historical documentation gaps."
+    },
+    "rq1_recommendation": "include_after_human_review",
+    "next_action": "Retain the observed evaluation-policy request in the human-question corpus with a rule_change label, but exclude it from confirmed ambiguity and prediction-scoring benchmark counts. Retrieve contemporary selection settings only if validating the reported policy for that corpus."
+  },
+  "upstream_corrections": [
+    "The candidate's coverage/aggregation framing and why_in_scope statement are too broad for the prediction-scoring benchmark: selecting additional prediction sets is not itself an alternative way to score the same valid outputs.",
+    "The question's explicit request to reconsider or change the reported single-submission decision supports a rule_change classification, not confirmed ambiguity about the applicable limit.",
+    "The earlier missing-evidence entry for reply 3102879's date and context is partly resolved: the recovered record gives 2025-01-22T18:21:56.707Z and parent_comment_id 3101586. Author authority remains unknown.",
+    "Inspection of thread 556529 establishes that its opening concerns submission-file formatting, not selection limits. Its missing comment body remains unknown and should not be treated as evidence of a final-selection update.",
+    "The current rule allowing 100 submissions per day must not be conflated with the number of submissions selectable for final ranking."
+  ]
+}

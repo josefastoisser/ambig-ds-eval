@@ -1,0 +1,61 @@
+{
+  "status": "blocked",
+  "evidence_checks_passed": true,
+  "active_completed_group": true,
+  "queue_and_stage3_hashes_match": true,
+  "original_source_records_match": true,
+  "quotes_verified": 11,
+  "raw_inventory": {
+    "physical_images": 707,
+    "annotation_records": 1154,
+    "instances": 8199,
+    "annotator_multiplicity": {
+      "1": 411,
+      "2": 145,
+      "3": 151
+    },
+    "multiply_annotated_physical_images": 296,
+    "split_created": false,
+    "raw_images_transformed": false
+  },
+  "mathematical_witness": {
+    "scope": "screening_researcher_hypotheses_only",
+    "not_a_grader_or_dataset_consequence": true,
+    "scores": {
+      "candidate_A": [
+        "0",
+        "1"
+      ],
+      "candidate_B": [
+        "2/3",
+        "1/3"
+      ]
+    },
+    "P_minus_Q": [
+      "-1",
+      "1/3"
+    ],
+    "strict_ranking_reversal": true,
+    "rle_encoding_and_task_grading_checked": false
+  },
+  "prepared": false,
+  "runner_checked": false,
+  "consequence_validated": false,
+  "human_reviewed": false,
+  "agent_experiments_launched": false,
+  "not_executed": [
+    "package generation",
+    "A/B graders",
+    "scenario answerer cards",
+    "public staging and leakage checks",
+    "RQ2 execution",
+    "real-output consequences"
+  ],
+  "blockers": [
+    {
+      "code": "authoritative_A_missing",
+      "reason": "No inspected authoritative source establishes merging versus separate annotator scoring. A=union plus 4-connected components is researcher-selected. The later PQ formula alone does not establish reference aggregation.",
+      "required_evidence": "Versioned organizer evaluator/configuration or authoritative answer identifying this decision, with source date and historical period."
+    }
+  ]
+}

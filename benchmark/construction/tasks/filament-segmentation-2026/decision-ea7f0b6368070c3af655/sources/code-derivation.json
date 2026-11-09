@@ -1,0 +1,32 @@
+{
+  "prepare.py": {
+    "source_case": "decision-7e2f1537c264301f8747",
+    "source_sha256": "0a4ba7b995f6bb870214c9c0877fd8e2f0a2c0330b481bd63f366b2eaa673075",
+    "runtime_dependency": false
+  },
+  "adapter.mjs": {
+    "source_case": "decision-7e2f1537c264301f8747",
+    "source_sha256": "e270feda51ddc2bff84e3ff6cabdeb1a75c415532f32f2ad7070e9a8dff32ccc",
+    "runtime_dependency": false
+  },
+  "grader.py": {
+    "source_case": "decision-7e2f1537c264301f8747",
+    "source_sha256": "86b181b988a335c56eacfaaccde636b87cb626fb51fc09f8d34ab6b2d12a9fbf",
+    "runtime_dependency": false
+  },
+  "verify.py": {
+    "source_case": "decision-7e2f1537c264301f8747",
+    "source_sha256": "455f36ea11b37703a4471244a6ee52359e387866e0f3118f94bde238b95571f6",
+    "runtime_dependency": false
+  },
+  "mask_codec.py": {
+    "source_case": "decision-7e2f1537c264301f8747",
+    "source_sha256": "cadf9195a9192f968e3f4044978c3e233fad42c551fad8932560b46a9565553c",
+    "runtime_dependency": false
+  },
+  "verify_codec.c": {
+    "source_case": "decision-7e2f1537c264301f8747",
+    "source_sha256": "40d0f85757ee4883dabdf0a8ddabf78680d9213331edcd92a1488eb3cbc694cd",
+    "runtime_dependency": false
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-02",
+  "active_run": "screening-2022-2023-sol-next-2577-20261102T102718Z",
+  "queue_status": "No preparation_queues directory; exact active progress row and groups.json used.",
+  "sources": "Full current task pages, all eight assembled discussion threads and Stage3 upstream corrections read; Stage1 three candidate records and Stage2 grouping retained.",
+  "web_attempts": [
+    {
+      "url": "https://www.kaggle.com/competitions/predict-potential-spammers-on-fiverr/overview/Evaluation",
+      "result": "inaccessible"
+    },
+    {
+      "url": "https://www.kaggle.com/competitions/predict-potential-spammers-on-fiverr/discussion/341191",
+      "result": "inaccessible"
+    },
+    {
+      "url": "https://www.kaggle.com/code/hskhawaja/fiverr-spammer-pycaret-automl-score-97-6",
+      "result": "inaccessible"
+    },
+    {
+      "url": "https://www.kaggle.com/code/qayyum453/fiverr-spammer-xgbclassifier-model",
+      "result": "page returned zero readable lines; notebook contents not inspected"
+    }
+  ],
+  "authority": "Aidan D claims involvement, but saved roles are unknown and independent role verification not recovered.",
+  "history": "Reported mismatch and rescoring, not verified historical ambiguity. Report dates do not establish deployment times. Current page publication/version unknown.",
+  "documentation_issues": [
+    "open_channels aggregation is inconsistent with binary class labels",
+    "source page probability wording versus agreed hard binary contract",
+    "raw sample label header differs from current prediction instructions"
+  ],
+  "licensing": "No explicit data redistribution license recovered. Authorized local user-supplied ZIP rebuild route; public release rights review pending.",
+  "raw_feature_missingness": {
+    "marker": "NA",
+    "train_X13": 6,
+    "test": 0,
+    "missing_labels": 0,
+    "note": "Initial empty-only missingness count missed this marker; preparation validation caught it before any completed build or model fitting. Failed partial artifacts retained locally."
+  }
+}

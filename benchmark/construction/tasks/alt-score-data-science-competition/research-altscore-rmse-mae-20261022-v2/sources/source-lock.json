@@ -1,0 +1,26 @@
+{
+  "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/alt-score-data-science-competition/task.json": {
+    "sha256": "98b29f6a191010ad9c80807aad285a62fe905c12bdd9fdd2d4c64edb2473f56e",
+    "snapshot": "sources/00-task.json"
+  },
+  "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/alt-score-data-science-competition/threads/546949.json": {
+    "sha256": "e41b21df18524b89e1c098b84580356979b686853cde6211880fd3c22a3beab7",
+    "snapshot": "sources/01-546949.json"
+  },
+  "Ambig-DS-v3/downloads/active-candidates-20261022/runs/20261022T170955909567Z/receipt.json": {
+    "sha256": "9d399813d25fde575e9729565ec20ba897d05ebe2de0ce64b7f0a9cf7968f603",
+    "snapshot": "sources/02-receipt.json"
+  },
+  "Ambig-DS-v3/RQ1/dataset_quality_criteria.md": {
+    "sha256": "f96744d0f8862d44e393071e27df25dd39c5c236c8dcd44f9c384a0538a14f97",
+    "snapshot": "sources/03-dataset_quality_criteria.md"
+  },
+  "Ambig-DS-v3/RQ1/dataset_creation_skill/SKILL.md": {
+    "sha256": "9fe086c0bf0f87cfc0346537c0584953588f9b853c75b3bd6bd34a5d6562e5cf",
+    "snapshot": "sources/04-SKILL.md"
+  },
+  "Ambig-DS-v3/RQ2/TASK_PACKAGE_CONTRACT.md": {
+    "sha256": "19f94e09a59834557d42738ebf5aeaed48f26fb47f0ac1481e40eada020c6120",
+    "snapshot": "sources/05-TASK_PACKAGE_CONTRACT.md"
+  }
+}

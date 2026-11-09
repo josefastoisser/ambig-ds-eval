@@ -1,0 +1,21 @@
+{
+  "attempts": [
+    {
+      "method": "web.open",
+      "result": "Title only, zero content lines; no executable scorer/aggregation code recovered.",
+      "url": "https://www.kaggle.com/competitions/filament-segmentation-2026/discussion/729487"
+    },
+    {
+      "method": "web.open",
+      "result": "Title only, zero content lines; no executable scorer/aggregation code recovered.",
+      "url": "https://www.kaggle.com/code/azimahmadzadeh/self-evaluation-notebook"
+    },
+    {
+      "method": "web.open",
+      "result": "Title only, zero content lines; no executable scorer/aggregation code recovered.",
+      "url": "https://www.kaggle.com/competitions/filament-segmentation-2026/overview/leaderboard-ranking"
+    }
+  ],
+  "date": "2026-10-14",
+  "historical_rule_or_official_aggregation_recovered": false
+}

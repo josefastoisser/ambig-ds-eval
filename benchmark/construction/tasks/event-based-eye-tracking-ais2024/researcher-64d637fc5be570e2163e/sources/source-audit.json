@@ -1,0 +1,174 @@
+{
+  "original_group_id": null,
+  "observed_human_question": false,
+  "source_ids": [
+    "event-based-eye-tracking-ais2024:page:0:data-description",
+    "event-based-eye-tracking-ais2024:page:1:Description",
+    "event-based-eye-tracking-ais2024:page:2:Evaluation",
+    "event-based-eye-tracking-ais2024:page:3:rules",
+    "event-based-eye-tracking-ais2024:page:4:abstract",
+    "event-based-eye-tracking-ais2024:thread:484138:opening",
+    "event-based-eye-tracking-ais2024:thread:484178:opening",
+    "event-based-eye-tracking-ais2024:thread:484188:opening",
+    "event-based-eye-tracking-ais2024:thread:485301:opening",
+    "event-based-eye-tracking-ais2024:thread:485711:opening",
+    "event-based-eye-tracking-ais2024:thread:485824:opening",
+    "event-based-eye-tracking-ais2024:thread:487756:opening",
+    "event-based-eye-tracking-ais2024:thread:490741:opening",
+    "event-based-eye-tracking-ais2024:thread:491349:opening"
+  ],
+  "verified_quotes": [
+    {
+      "source_id": "event-based-eye-tracking-ais2024:page:2:Evaluation",
+      "quote": "There are two evaluation metrics for the challenge:\n**p10 accuracy** and **mean euclidean distances**."
+    },
+    {
+      "source_id": "event-based-eye-tracking-ais2024:page:2:Evaluation",
+      "quote": "The p10 accuracy is defined as the percentage of the predictions that are within 10 pixels of the ground truths (in the downsampled 80x60 spatial space). The mean Euclidean distance is defined as the average Euclidean distance between the predictions and the ground truths."
+    }
+  ],
+  "compact_record_hashes": {
+    "event-based-eye-tracking-ais2024:page:0:data-description": "61a6ef957008991ffc7040350a96e4ee03591a5ab5cf11037e9dec24420dd438",
+    "event-based-eye-tracking-ais2024:page:1:Description": "b3e78cedd0f33ed5418bae12aa3add212dd980192d088164f5426890c5cc8983",
+    "event-based-eye-tracking-ais2024:page:2:Evaluation": "4ce026e452cf8cc5481bb8da3f72a89dab9f412a006a199c3de2761bacc4dbd6",
+    "event-based-eye-tracking-ais2024:page:3:rules": "b99a72ab42c51a74a38a674308e2e305ed0c121672b525f13abacbf5ff1fb683",
+    "event-based-eye-tracking-ais2024:page:4:abstract": "9b892cf77481b1d1f5ecf68852e8514557aef8219358be99e3f174e16391485e",
+    "event-based-eye-tracking-ais2024:thread:484138:opening": "50a089a7ca847e1800228c475384dc11baa1621537888500c5cfb0ea6467955f",
+    "event-based-eye-tracking-ais2024:thread:484178:opening": "3c3eb4a2b7398eafd37c2a64e5ad1d3427f06b86d90c67f119b5be3a05f21be2",
+    "event-based-eye-tracking-ais2024:thread:484188:opening": "bb3bb5de135f8a9d65075537fdf8e1573164bf11e350c3f739f013ee15dfca95",
+    "event-based-eye-tracking-ais2024:thread:485301:opening": "6978da56ea42784367be1db103f6554cf9a7eb84975891af6e2c1a0eb82244f1",
+    "event-based-eye-tracking-ais2024:thread:485711:opening": "9a8f7072b4250807f54e7f2c928be7ac5aab3ef67fd3c6d6da38c7d6bccfb301",
+    "event-based-eye-tracking-ais2024:thread:485824:opening": "1dc01a0bee6aa86b91dd547a3ff8ae54bb46671805fc51cacc1882e60bf4226e",
+    "event-based-eye-tracking-ais2024:thread:487756:opening": "e6580e2ae404c2faaa8a0bbe98b3144773a1629996b9405d4309a914db91ef70",
+    "event-based-eye-tracking-ais2024:thread:490741:opening": "c518c16687ab1c0197da10964657715e6b490cb9741e3f1ee8cf574582600303",
+    "event-based-eye-tracking-ais2024:thread:491349:opening": "53a2a672f3b606cfcbfac066d981e3b0a139eb128eda70908877d6c4af53f661"
+  },
+  "legacy_spaced_record_hashes": {
+    "event-based-eye-tracking-ais2024:page:0:data-description": "0cf2731e2591a0963fc12e0ef3933ee1e498782f5bad44f38110ed3d3aa4668f",
+    "event-based-eye-tracking-ais2024:page:1:Description": "424a87771769554ec73135edbe110398bf1bbdd705431e9939843debef7e3156",
+    "event-based-eye-tracking-ais2024:page:2:Evaluation": "d2bf6b3742f2db8659682e1edb60c7dad6df7c6640ca4be23d38aaa994298b9b",
+    "event-based-eye-tracking-ais2024:page:3:rules": "9887d97fbba098fc9739fbf998ed03a93f71c7cc0d6d096ccf794efb8b19370c",
+    "event-based-eye-tracking-ais2024:page:4:abstract": "1248c78b84a54c0419071acb97a56b14f6f4d804341f99d9b1fab5d1c76bf5a5",
+    "event-based-eye-tracking-ais2024:thread:484138:opening": "6cdce9e2c9847ea99e8e0f0eefc30dc2cc7ced50298e4c5c1c646376f5e991e5",
+    "event-based-eye-tracking-ais2024:thread:484178:opening": "3315e962313069493cd8d507a9db9988cf76b3f8749cfca539476694ec5f8654",
+    "event-based-eye-tracking-ais2024:thread:484188:opening": "9957740a51481e86d0a0b54f5a29302c7d20a4df46773dae7bd818b4d80ba547",
+    "event-based-eye-tracking-ais2024:thread:485301:opening": "499499e2806cb24fe537d0e2d56a906c28de1fc6a171d4be37b453bf0c2f3fbf",
+    "event-based-eye-tracking-ais2024:thread:485711:opening": "77e1d06ee2dec8ee17a0eabfb8770c5e6dcb4199234d72fdf2cc23ed0800b505",
+    "event-based-eye-tracking-ais2024:thread:485824:opening": "7a717389465b70d58d2c881c7853eaf532deadd43bad5c6dfed18f89e18af070",
+    "event-based-eye-tracking-ais2024:thread:487756:opening": "9a1b64ae4470050886814a249e886b9be429a2d5c94a3582caf48de86b76de86",
+    "event-based-eye-tracking-ais2024:thread:490741:opening": "eb2b95a79723e05f8881265b264ec204832c24b5e47ca6e68bd03521e55a653a",
+    "event-based-eye-tracking-ais2024:thread:491349:opening": "9cdc1f904b796343e709f854342116df4e9030bfb7cf3d4eccd6de1f9aac7961"
+  },
+  "raw_payload_checks": [
+    {
+      "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/raw/event-based-eye-tracking-ais2024/pages.json",
+      "embedded_payload_sha256": "e633bd7b18ce2c07448659f611967bae91a88e4ad58efbcfbdcaa6278c5a119e",
+      "serialization": [
+        "spaced"
+      ]
+    },
+    {
+      "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/raw/event-based-eye-tracking-ais2024/threads/484138/000001.json",
+      "embedded_payload_sha256": "2edd5cfc1966193de87f95dffb37418b76486dc3940943edc22ea0e3d00ae048",
+      "serialization": [
+        "spaced"
+      ]
+    },
+    {
+      "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/raw/event-based-eye-tracking-ais2024/threads/484178/000001.json",
+      "embedded_payload_sha256": "a49fdac1792f12f7f5eb2b6a550e35863000c1fc044aba75556d238f13bd94c1",
+      "serialization": [
+        "spaced"
+      ]
+    },
+    {
+      "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/raw/event-based-eye-tracking-ais2024/threads/484188/000001.json",
+      "embedded_payload_sha256": "7cd76e62419b25251520fce171c7280bb5bec507c31702baba4b2edd4c2ed222",
+      "serialization": [
+        "spaced"
+      ]
+    },
+    {
+      "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/raw/event-based-eye-tracking-ais2024/threads/485301/000001.json",
+      "embedded_payload_sha256": "405231400af5a13c8c8beae38cfe29e753e2cfd53bab7539d0e2b5159125f079",
+      "serialization": [
+        "spaced"
+      ]
+    },
+    {
+      "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/raw/event-based-eye-tracking-ais2024/threads/485711/000001.json",
+      "embedded_payload_sha256": "615587074b165f86b4462b4184f32763809afd2997947a8bd6c34c4718d7e4aa",
+      "serialization": [
+        "spaced"
+      ]
+    },
+    {
+      "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/raw/event-based-eye-tracking-ais2024/threads/485824/000001.json",
+      "embedded_payload_sha256": "037a03548e30e779d77e0c7e06d870686219664ec89396abca392d4926fb8a2f",
+      "serialization": [
+        "spaced"
+      ]
+    },
+    {
+      "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/raw/event-based-eye-tracking-ais2024/threads/487756/000001.json",
+      "embedded_payload_sha256": "6e1035c742e81bdbcbc062a76f01fea64327b5aba64b0c5a28f5f9291027b842",
+      "serialization": [
+        "spaced"
+      ]
+    },
+    {
+      "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/raw/event-based-eye-tracking-ais2024/threads/490741/000001.json",
+      "embedded_payload_sha256": "8bf536fe8406a8088571c167041a21a1855936aeaa527aef763d090bcb195fdb",
+      "serialization": [
+        "spaced"
+      ]
+    },
+    {
+      "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/raw/event-based-eye-tracking-ais2024/threads/491349/000001.json",
+      "embedded_payload_sha256": "10e42f348b59464cab7fe930275339ab656a46b299cca30691888d3d6c7dcff5",
+      "serialization": [
+        "spaced"
+      ]
+    },
+    {
+      "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/raw/event-based-eye-tracking-ais2024/topic_index/000001.json",
+      "embedded_payload_sha256": "d92ace9c918cb145aaebc267abb1508417ca5ba0b32d3f45a72285895bb73b06",
+      "serialization": [
+        "spaced"
+      ]
+    }
+  ],
+  "inputs": {
+    "Ambig-DS-v3/RQ1/reports/community-2024-quality-rereview-20261021T105415Z/ranked_cases/03_event-based-eye-tracking-ais2024.json": "0fd6c7321f9880735939041271688be3630539094cee60f7398e4cff1ea32d49",
+    "Ambig-DS-v3/RQ1/reports/community-2024-quality-rereview-20261021T105415Z/shard_2/document_observations.json": "fdb7e0690b49549609c2fef29cc017b93ce6a1e3416b35ab06c4086f87c23de3",
+    "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/event-based-eye-tracking-ais2024/task.json": "190e59c28a8dc8c68d6f9f04c9313fb9fe035124fa40e9a19e3af8fc7bbfc588",
+    "Ambig-DS-v3/RQ1/reports/community-2024-quality-rereview-20261021T105415Z/shard_2/document_evidence/event-based-eye-tracking-ais2024.json": "42068671782abc5bd766c46247f472d904ace26e080897c20df1c83bd0fc3684",
+    "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/event-based-eye-tracking-ais2024/threads/484138.json": "237717a8f37b6bb7a0cc25788ec877922084bde9a3f04e4ee2027aeb00ca3aa3",
+    "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/event-based-eye-tracking-ais2024/threads/484178.json": "a54f6b8813f773429b6cc35057ad76d0298aea79adaa0ca2118c4e061f92e828",
+    "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/event-based-eye-tracking-ais2024/threads/484188.json": "b8dd6bea5e8bacf9477b44676fc2d2c1978e9e9db74c59dd456286479688d1d6",
+    "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/event-based-eye-tracking-ais2024/threads/485301.json": "b4f23422fc8d42b7bda1083d558eda3e5efd4945704f9859515ec0537418c1b9",
+    "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/event-based-eye-tracking-ais2024/threads/485711.json": "dd36b42a875318d589097f73a2b3b8a104899973112c21d2dc82034be44d0d0e",
+    "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/event-based-eye-tracking-ais2024/threads/485824.json": "adfdd8f6fa9e087c1f756554ebc70432410a89a7406e7a5aa384aeae09a92fe7",
+    "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/event-based-eye-tracking-ais2024/threads/487756.json": "5e552f070c97579ff13abad7153b6ef9f4f8246a0dedce2688a7c30d2e1ff946",
+    "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/event-based-eye-tracking-ais2024/threads/490741.json": "f00b84c177eb30127341012c57000dd7efdf76634d6e5d3512b1689cbf62727b",
+    "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/event-based-eye-tracking-ais2024/threads/491349.json": "895cf98467832620289befe9eb7d21cb37b4c75c6f4ea9b39025a95a2ce0f3ae",
+    "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/raw/event-based-eye-tracking-ais2024/competition.json": "942dbae69a1dc35fad8a633f2acc857fb99335590e91813eee0465d0bf74c057",
+    "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/raw/event-based-eye-tracking-ais2024/pages.json": "0461ba048776ee80a342d0a680970cd91d1ba5ccedf2437c39769663ecd1d2e9",
+    "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/raw/event-based-eye-tracking-ais2024/threads/484138/000001.json": "75d2fcbfc706c565ad1c1cdd8391e5c10153ecc862e0ae7ef1418eb20af22808",
+    "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/raw/event-based-eye-tracking-ais2024/threads/484178/000001.json": "892d671fbf643b88261435a3a84d27d71d5840201137f1cc47c7d846552eb80e",
+    "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/raw/event-based-eye-tracking-ais2024/threads/484188/000001.json": "0733f5c87221d13d8646dbc0b5a6e6bc048a050c9f17eb24392fe2a7e610cf35",
+    "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/raw/event-based-eye-tracking-ais2024/threads/485301/000001.json": "8cca9dc92cab8d0b24815132e89d9bdb73d339e85ea6df404d10e89d814c3edb",
+    "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/raw/event-based-eye-tracking-ais2024/threads/485711/000001.json": "c44bfc114fc927a8efc0d08ea4a430af7f11e83b2422c1e3d6bc7b333e5b2a13",
+    "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/raw/event-based-eye-tracking-ais2024/threads/485824/000001.json": "5538888b00d4ce96e000c1183c56eaa0d8edb096ef5cbec8a04a9e9642b6bafa",
+    "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/raw/event-based-eye-tracking-ais2024/threads/487756/000001.json": "94e70eec5666c2459781b9ecd43035f4cff0bb3d44d2876e07de18230b3e9b38",
+    "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/raw/event-based-eye-tracking-ais2024/threads/490741/000001.json": "d9f49ae45bb9c0d5e5a44b8f0454bfc1bc7024b06c151ac3e9e5733d1cc2734c",
+    "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/raw/event-based-eye-tracking-ais2024/threads/491349/000001.json": "53deaf6e8f157bb092f6beedd2472a826e639ad67e3e68e770d9d8752ca7d554",
+    "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/raw/event-based-eye-tracking-ais2024/topic_index/000001.json": "b165297a3efe84663a08814c30c31040eb4f2705e7bf9bfde4289abe9074d3c9",
+    "Ambig-DS-v3/RQ1/reports/manual-community-2024-20261020T201500Z/source_index.json": "a0605c8558e0002ae71afedd1fd5d54f31a3f86d1d11a505fa1dbc2d43a6239a",
+    "Ambig-DS-v3/RQ1/reports/manual-community-2024-20261020T201500Z/assessment_index.json": "d1965ff2bf4aa422d3d5bb497b77022bc9a93e85cbacd851bac541dc05075ea2",
+    "Ambig-DS-v3/downloads/kaggle-top4/acquisition-20261021T124433Z/results.json": "fa9ccb2e5b1bb70f3e7fb3cd906f60ce41c4580c8ddb64d81053ee8b280e989f",
+    "Ambig-DS-v3/downloads/kaggle-top4/acquisition-20261021T124433Z/verification.json": "fe3659a8ab7fd70a9f2a85140683a8fb13a5c26c3856dda91364e6627fb1bae9"
+  },
+  "coverage": "Nine saved openings; current API pagination complete, historical edits/deletions unknown. No original screened metric-priority group or original manual assessment exists.",
+  "recovered_primary_priority": "Organizers report arXiv:2404.11770v1 (2024-04-17), sections 2.2 and 3: p10 primary. Browser transcript, not raw Git blob; commit SHA unavailable because shell DNS fails."
+}

@@ -1,0 +1,75 @@
+{
+  "A_authority": {
+    "established": true,
+    "retrieved_at": "2026-10-17T06:31:12.908308+00:00",
+    "scope": "Metric family and minimize direction documented in the official competition Evaluation snapshot; not a verified historical evaluator implementation or independently authenticated reply author.",
+    "source_id": "you-are-bot:page:2:Evaluation",
+    "url": "https://www.kaggle.com/competitions/you-are-bot/overview/Evaluation"
+  },
+  "B_evidence": {
+    "date": "2025-04-21T12:44:14.147Z",
+    "rule": "Participant explicitly named ROC AUC. Its maximize direction and tie handling are selected standard mathematical conventions, not claimed Kaggle policy.",
+    "source_id": "you-are-bot:thread:572987:3183917"
+  },
+  "adaptations": [
+    "Metric-unspecified English task reconstructed from recovered Russian task pages; remove explicit LogLoss guidance from every ambiguous public document",
+    "Local held-out labeled source-training subset replaces original unlabeled test; ytest.csv never treated as labels",
+    "Public train.csv, validation.csv, test.csv plus complete dialogues; both participants predicted",
+    "Output ID and dialog_id are join keys, not features",
+    "No external links/evaluators/discussions/source archive staged",
+    "Later handoff supersedes Stage3 negative-loss orientation and both-metric clipping: raw positive LogLoss minimized and B no clipping",
+    "QC 2026-10-18 v2: label-independent fitting purge and connected-component calibration groups; original source data, validation/test membership and outcomes preserved; prior held-out exposure remains exploratory."
+  ],
+  "competition_id": "you-are-bot",
+  "construction_route": "discussion_grounded_reconstruction_with_declared_interventions",
+  "dependencies_on_other_groups": [],
+  "downstream_meaning": {
+    "A": "Proposed calibrated probabilities for downstream decisions",
+    "B": "Proposed participant ranking for human review",
+    "status": "Researcher-proposed use distinction, not documented organizer deployment"
+  },
+  "event_classification": "reported_description_correction; historical_before_state_unverified; metric_omission_researcher_intervention",
+  "group_id": "decision-e4c9047d6a77b63180e0",
+  "historical_fidelity": "Not an exact replay. Current Evaluation already specifies LogLoss. No evaluator rule change is inferred.",
+  "missing_decision": "LogLoss minimized versus ROC AUC maximized for the same participant probabilities",
+  "prior_exposure": "Exploratory; already public/inspected source labels, no claim of untouched confirmatory holdout",
+  "readiness_at_construction": {
+    "consequence_validated": false,
+    "human_reviewed": false,
+    "prepared": false,
+    "runner_checked": false
+  },
+  "release_status": "Redistribution permission not established; rebuild from existing authorized local archive; human release review pending",
+  "resolution": {
+    "author_role": "unknown in recovered record",
+    "date": "2025-04-21T19:44:58.010Z",
+    "historical_resolution_verified": false,
+    "reported_reply": "you-are-bot:thread:572987:3184230",
+    "summary": "Reply says the displayed metric is LogLoss and the description was corrected."
+  },
+  "rules": {
+    "A": "Unweighted participant mean binary LogLoss, natural logs, clip only for A to [1e-15,1-1e-15], minimize; diagnostic utility exp(-loss) fixed before results.",
+    "B": "Pooled binary ROC AUC on RAW submitted p, positive=bot=1, exact ties get half credit, maximize."
+  },
+  "shared_conventions": [
+    "Identical complete original dialogues and labeled train/validation in all packages",
+    "No exactly-one-bot constraint; 247 both-human dialogues in the labeled source",
+    "Both participants held out together",
+    "Finite probabilities in [0,1]; exact ID coverage, UTF-8 ID,is_bot, any row order; invalid separate from numerical score",
+    "No thresholds, forced pairing, class weights, dialogue averages or prize-time tie-breaks in scoring",
+    "Both reference classes required; otherwise construction_error"
+  ],
+  "split": {
+    "changes": "QC v2: purge two training near-duplicates; test/validation unchanged",
+    "excluded_training_dialogues": [
+      "40a97e8fc0dd4a0d9feb267a47859c26",
+      "849225e390784ceb8ffb7e873df82f00"
+    ],
+    "grouping": "Frozen NFKC/casefold/space normalized transcripts, global speaker swaps canonicalized",
+    "near_duplicate_policy": "Purge only training members in transitive text-near-duplicate components touching validation/test; retain every original source record and all validation/test IDs. Group train calibration folds by the same components.",
+    "seed": 2026,
+    "test_dialogues": 150,
+    "train_dialogues": 489,
+    "validation_dialogues": 145
+  }
+}

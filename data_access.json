@@ -1,0 +1,898 @@
+{
+  "filament-segmentation-2026": {
+    "kind": "kaggle_competition",
+    "competition": "filament-segmentation-2026",
+    "rules_url": "https://www.kaggle.com/competitions/filament-segmentation-2026/rules",
+    "data_url": "https://www.kaggle.com/competitions/filament-segmentation-2026/data",
+    "destination": "benchmark/acquisition_receipts/filament-segmentation-2026",
+    "source_version_change": false,
+    "cases": [
+      1,
+      2,
+      3,
+      8,
+      9
+    ],
+    "restoration_destination": "Ambig-DS-v3/downloads/filament-segmentation-2026"
+  },
+  "WiDSWorldWide_GlobalDathon26": {
+    "kind": "kaggle_competition",
+    "competition": "WiDSWorldWide_GlobalDathon26",
+    "rules_url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/rules",
+    "data_url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/data",
+    "destination": "benchmark/acquisition_receipts/WiDSWorldWide_GlobalDathon26",
+    "source_version_change": false,
+    "cases": [
+      4
+    ],
+    "restoration_destination": "Ambig-DS-v3/downloads/WiDSWorldWide_GlobalDathon26"
+  },
+  "harmonizing-the-data-of-your-data": {
+    "kind": "kaggle_competition",
+    "competition": "harmonizing-the-data-of-your-data",
+    "rules_url": "https://www.kaggle.com/competitions/harmonizing-the-data-of-your-data/rules",
+    "data_url": "https://www.kaggle.com/competitions/harmonizing-the-data-of-your-data/data",
+    "destination": "benchmark/acquisition_receipts/harmonizing-the-data-of-your-data",
+    "source_version_change": false,
+    "cases": [
+      5,
+      18
+    ],
+    "restoration_destination": "Ambig-DS-v3/downloads/harmonizing-the-data-of-your-data"
+  },
+  "barista-bench": {
+    "kind": "kaggle_competition",
+    "competition": "barista-bench",
+    "rules_url": "https://www.kaggle.com/competitions/barista-bench/rules",
+    "data_url": "https://www.kaggle.com/competitions/barista-bench/data",
+    "destination": "benchmark/acquisition_receipts/barista-bench",
+    "source_version_change": false,
+    "cases": [
+      6
+    ],
+    "restoration_destination": "Ambig-DS-v3/downloads/barista-bench"
+  },
+  "cyrillic-morphological-induction-grand-challenge": {
+    "kind": "kaggle_competition",
+    "competition": "cyrillic-morphological-induction-grand-challenge",
+    "rules_url": "https://www.kaggle.com/competitions/cyrillic-morphological-induction-grand-challenge/rules",
+    "data_url": "https://www.kaggle.com/competitions/cyrillic-morphological-induction-grand-challenge/data",
+    "destination": "benchmark/acquisition_receipts/cyrillic-morphological-induction-grand-challenge",
+    "source_version_change": false,
+    "cases": [
+      7
+    ],
+    "restoration_destination": "Ambig-DS-v3/downloads/cyrillic-morphological-induction-grand-challenge"
+  },
+  "detecting-reversal-points-in-us-equities": {
+    "kind": "kaggle_competition",
+    "competition": "detecting-reversal-points-in-us-equities",
+    "rules_url": "https://www.kaggle.com/competitions/detecting-reversal-points-in-us-equities/rules",
+    "data_url": "https://www.kaggle.com/competitions/detecting-reversal-points-in-us-equities/data",
+    "destination": "benchmark/acquisition_receipts/detecting-reversal-points-in-us-equities",
+    "source_version_change": false,
+    "cases": [
+      10
+    ],
+    "restoration_destination": "Ambig-DS-v3/downloads/detecting-reversal-points-in-us-equities"
+  },
+  "drw-crypto-market-prediction": {
+    "kind": "kaggle_competition",
+    "competition": "drw-crypto-market-prediction",
+    "rules_url": "https://www.kaggle.com/competitions/drw-crypto-market-prediction/rules",
+    "data_url": "https://www.kaggle.com/competitions/drw-crypto-market-prediction/data",
+    "destination": "benchmark/acquisition_receipts/drw-crypto-market-prediction",
+    "source_version_change": false,
+    "cases": [
+      11
+    ],
+    "restoration_destination": "Ambig-DS-v3/downloads/drw-crypto-market-prediction"
+  },
+  "acm-icaif-25-ai-agentic-retrieval-grand-challenge": {
+    "kind": "kaggle_competition",
+    "competition": "acm-icaif-25-ai-agentic-retrieval-grand-challenge",
+    "rules_url": "https://www.kaggle.com/competitions/acm-icaif-25-ai-agentic-retrieval-grand-challenge/rules",
+    "data_url": "https://www.kaggle.com/competitions/acm-icaif-25-ai-agentic-retrieval-grand-challenge/data",
+    "destination": "benchmark/acquisition_receipts/acm-icaif-25-ai-agentic-retrieval-grand-challenge",
+    "source_version_change": false,
+    "cases": [
+      12
+    ],
+    "restoration_destination": "Ambig-DS-v3/downloads/acm-icaif-25-ai-agentic-retrieval-grand-challenge"
+  },
+  "aeroclub-recsys-2025": {
+    "kind": "kaggle_competition",
+    "competition": "aeroclub-recsys-2025",
+    "rules_url": "https://www.kaggle.com/competitions/aeroclub-recsys-2025/rules",
+    "data_url": "https://www.kaggle.com/competitions/aeroclub-recsys-2025/data",
+    "destination": "benchmark/acquisition_receipts/aeroclub-recsys-2025",
+    "source_version_change": false,
+    "cases": [
+      13
+    ],
+    "restoration_destination": "Ambig-DS-v3/downloads/aeroclub-recsys-2025"
+  },
+  "prediction-interval-competition-ii-house-price": {
+    "kind": "kaggle_competition",
+    "competition": "prediction-interval-competition-ii-house-price",
+    "rules_url": "https://www.kaggle.com/competitions/prediction-interval-competition-ii-house-price/rules",
+    "data_url": "https://www.kaggle.com/competitions/prediction-interval-competition-ii-house-price/data",
+    "destination": "benchmark/acquisition_receipts/prediction-interval-competition-ii-house-price",
+    "source_version_change": false,
+    "cases": [
+      14,
+      19
+    ],
+    "restoration_destination": "Ambig-DS-v3/downloads/prediction-interval-competition-ii-house-price"
+  },
+  "widsdatathon2025": {
+    "kind": "kaggle_competition",
+    "competition": "widsdatathon2025",
+    "rules_url": "https://www.kaggle.com/competitions/widsdatathon2025/rules",
+    "data_url": "https://www.kaggle.com/competitions/widsdatathon2025/data",
+    "destination": "benchmark/acquisition_receipts/widsdatathon2025",
+    "source_version_change": false,
+    "cases": [
+      15,
+      17
+    ],
+    "restoration_destination": "Ambig-DS-v3/downloads/widsdatathon2025"
+  },
+  "animal-clef-2025": {
+    "kind": "kaggle_competition",
+    "competition": "animal-clef-2025",
+    "rules_url": "https://www.kaggle.com/competitions/animal-clef-2025/rules",
+    "data_url": "https://www.kaggle.com/competitions/animal-clef-2025/data",
+    "destination": "benchmark/acquisition_receipts/animal-clef-2025",
+    "source_version_change": false,
+    "cases": [
+      16
+    ],
+    "restoration_destination": "Ambig-DS-v3/downloads/animal-clef-2025"
+  },
+  "fathomnet-2025": {
+    "kind": "kaggle_competition",
+    "competition": "fathomnet-2025",
+    "rules_url": "https://www.kaggle.com/competitions/fathomnet-2025/rules",
+    "data_url": "https://www.kaggle.com/competitions/fathomnet-2025/data",
+    "destination": "benchmark/acquisition_receipts/fathomnet-2025",
+    "source_version_change": false,
+    "cases": [
+      20
+    ],
+    "restoration_destination": "Ambig-DS-v3/downloads/fathomnet-2025"
+  },
+  "you-are-bot": {
+    "kind": "kaggle_competition",
+    "competition": "you-are-bot",
+    "rules_url": "https://www.kaggle.com/competitions/you-are-bot/rules",
+    "data_url": "https://www.kaggle.com/competitions/you-are-bot/data",
+    "destination": "benchmark/acquisition_receipts/you-are-bot",
+    "source_version_change": false,
+    "cases": [
+      21
+    ],
+    "restoration_destination": "Ambig-DS-v3/downloads/you-are-bot"
+  },
+  "ml-gen-x-bioreasoning-challenge-track-c": {
+    "kind": "kaggle_competition",
+    "competition": "ml-gen-x-bioreasoning-challenge-track-c",
+    "rules_url": "https://www.kaggle.com/competitions/ml-gen-x-bioreasoning-challenge-track-c/rules",
+    "data_url": "https://www.kaggle.com/competitions/ml-gen-x-bioreasoning-challenge-track-c/data",
+    "destination": "benchmark/acquisition_receipts/ml-gen-x-bioreasoning-challenge-track-c",
+    "source_version_change": false,
+    "cases": [
+      22
+    ],
+    "restoration_destination": "Ambig-DS-v3/downloads/ml-gen-x-bioreasoning-challenge-track-c"
+  },
+  "china-real-estate-demand-prediction": {
+    "kind": "kaggle_competition",
+    "competition": "china-real-estate-demand-prediction",
+    "rules_url": "https://www.kaggle.com/competitions/china-real-estate-demand-prediction/rules",
+    "data_url": "https://www.kaggle.com/competitions/china-real-estate-demand-prediction/data",
+    "destination": "benchmark/acquisition_receipts/china-real-estate-demand-prediction",
+    "source_version_change": false,
+    "cases": [
+      23
+    ],
+    "restoration_destination": "Ambig-DS-v3/downloads/china-real-estate-demand-prediction"
+  },
+  "llm-agentic-legal-information-retrieval": {
+    "kind": "kaggle_competition",
+    "competition": "llm-agentic-legal-information-retrieval",
+    "rules_url": "https://www.kaggle.com/competitions/llm-agentic-legal-information-retrieval/rules",
+    "data_url": "https://www.kaggle.com/competitions/llm-agentic-legal-information-retrieval/data",
+    "destination": "benchmark/acquisition_receipts/llm-agentic-legal-information-retrieval",
+    "source_version_change": false,
+    "cases": [
+      24
+    ],
+    "restoration_destination": "Ambig-DS-v3/downloads/llm-agentic-legal-information-retrieval"
+  },
+  "multi-view-pig-posture-recognition": {
+    "kind": "kaggle_competition",
+    "competition": "multi-view-pig-posture-recognition",
+    "rules_url": "https://www.kaggle.com/competitions/multi-view-pig-posture-recognition/rules",
+    "data_url": "https://www.kaggle.com/competitions/multi-view-pig-posture-recognition/data",
+    "destination": "benchmark/acquisition_receipts/multi-view-pig-posture-recognition",
+    "source_version_change": false,
+    "cases": [
+      25
+    ],
+    "restoration_destination": "Ambig-DS-v3/downloads/multi-view-pig-posture-recognition"
+  },
+  "financial-performance-prediction": {
+    "kind": "kaggle_competition",
+    "competition": "financial-performance-prediction",
+    "rules_url": "https://www.kaggle.com/competitions/financial-performance-prediction/rules",
+    "data_url": "https://www.kaggle.com/competitions/financial-performance-prediction/data",
+    "destination": "benchmark/acquisition_receipts/active-candidates-20261022/payloads/financial-performance-prediction",
+    "source_version_change": false,
+    "cases": [
+      26
+    ],
+    "restoration_destination": "Ambig-DS-v3/downloads/active-candidates-20261022/payloads/financial-performance-prediction"
+  },
+  "icdar-2025-ColiE_Task2": {
+    "kind": "kaggle_competition",
+    "competition": "icdar-2025-ColiE_Task2",
+    "rules_url": "https://www.kaggle.com/competitions/icdar-2025-ColiE_Task2/rules",
+    "data_url": "https://www.kaggle.com/competitions/icdar-2025-ColiE_Task2/data",
+    "destination": "benchmark/acquisition_receipts/icdar-2025-ColiE_Task2",
+    "source_version_change": false,
+    "cases": [
+      27
+    ],
+    "restoration_destination": "Ambig-DS-v3/downloads/icdar-2025-ColiE_Task2"
+  },
+  "copy-of-flares-identification": {
+    "kind": "pinned_receipts",
+    "competition": "copy-of-flares-identification",
+    "rules_url": "https://www.kaggle.com/competitions/copy-of-flares-identification/rules",
+    "data_url": "https://www.kaggle.com/competitions/copy-of-flares-identification/data",
+    "destination": "benchmark/acquisition_receipts/copy-of-flares-identification",
+    "source_version_change": false,
+    "cases": [
+      28
+    ],
+    "source_url": "https://github.com/rsepulveda911112/Flares-dataset",
+    "download_url": "https://github.com/rsepulveda911112/Flares-dataset",
+    "version_note": "Retained article-grouped revision uses pinned organizer FLARES fragments and RUN-AS parent articles, rather than the Kaggle copy alone.",
+    "acquisitions": [
+      {
+        "group": "flares-organizer-20261022T181124Z",
+        "working_destination": "Ambig-DS-v3/downloads/flares-organizer-20261022T181124Z",
+        "receipt_path": "benchmark/acquisition_receipts/flares-organizer-20261022T181124Z/download-receipt.json",
+        "files": [
+          {
+            "path": "5w1h_subtarea_1_test.json",
+            "bytes": 91238,
+            "sha256": "7957585cea67a83c093789ba776656b9ba25f746f33169c2406fef021cfde4c4",
+            "url": "https://raw.githubusercontent.com/rsepulveda911112/Flares-dataset/06975548b24042e8a9b5b10a2a238ba3fc44a417/5w1h_subtarea_1_test.json"
+          },
+          {
+            "path": "5w1h_subtarea_1_train.json",
+            "bytes": 1227630,
+            "sha256": "ee08b98a15b55d8c71608a906df9bdf3c34919a95f09a03f5ed269826074212e",
+            "url": "https://raw.githubusercontent.com/rsepulveda911112/Flares-dataset/06975548b24042e8a9b5b10a2a238ba3fc44a417/5w1h_subtarea_1_train.json"
+          },
+          {
+            "path": "5w1h_subtarea_2_test.json",
+            "bytes": 429003,
+            "sha256": "77c0389faf9212efc16b9e2647f3b07d0b73932e1484a236d375f948e093e411",
+            "url": "https://raw.githubusercontent.com/rsepulveda911112/Flares-dataset/06975548b24042e8a9b5b10a2a238ba3fc44a417/5w1h_subtarea_2_test.json"
+          },
+          {
+            "path": "5w1h_subtarea_2_train.json",
+            "bytes": 2891484,
+            "sha256": "84c293389dde1766108ad8c464126c1960ec36540a839a80ce36d31b32d3cb81",
+            "url": "https://raw.githubusercontent.com/rsepulveda911112/Flares-dataset/06975548b24042e8a9b5b10a2a238ba3fc44a417/5w1h_subtarea_2_train.json"
+          },
+          {
+            "path": "5w1h_subtask_1_trial.json",
+            "bytes": 103408,
+            "sha256": "7b6c3882276a9f3734935d79a3282d9fa89a494296ab83baa89079e2cf080578",
+            "url": "https://raw.githubusercontent.com/rsepulveda911112/Flares-dataset/06975548b24042e8a9b5b10a2a238ba3fc44a417/5w1h_subtask_1_trial.json"
+          },
+          {
+            "path": "5w1h_subtask_2_trial.json",
+            "bytes": 186502,
+            "sha256": "e507ea23e0d162d75c109e0a523b79137ba5c61ed32572dcdf6dbe849082d447",
+            "url": "https://raw.githubusercontent.com/rsepulveda911112/Flares-dataset/06975548b24042e8a9b5b10a2a238ba3fc44a417/5w1h_subtask_2_trial.json"
+          },
+          {
+            "path": "Guía_Confiabilidad_SocialFairness.pdf",
+            "bytes": 531796,
+            "sha256": "28cb00da34d2c5379ec6a30ce629aaa7a22d954289b14af51364eb24e04570c1",
+            "url": "https://raw.githubusercontent.com/rsepulveda911112/Flares-dataset/06975548b24042e8a9b5b10a2a238ba3fc44a417/Guía_Confiabilidad_SocialFairness.pdf"
+          },
+          {
+            "path": "LICENSE",
+            "bytes": 11357,
+            "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+            "url": "https://raw.githubusercontent.com/rsepulveda911112/Flares-dataset/06975548b24042e8a9b5b10a2a238ba3fc44a417/LICENSE"
+          },
+          {
+            "path": "README.md",
+            "bytes": 829,
+            "sha256": "dcb6776728b8cc836aa9fd642b43f359d5d61a24733cad0d95bf887b42b92a28",
+            "url": "https://raw.githubusercontent.com/rsepulveda911112/Flares-dataset/06975548b24042e8a9b5b10a2a238ba3fc44a417/README.md"
+          },
+          {
+            "path": "evaluate_subtask_1.py",
+            "bytes": 2176,
+            "sha256": "95538bb2b6b8aeeaab0d315c02c7cb26c556a62f8e7187de6ef0e9277da4a7fa",
+            "url": "https://raw.githubusercontent.com/rsepulveda911112/Flares-dataset/06975548b24042e8a9b5b10a2a238ba3fc44a417/evaluate_subtask_1.py"
+          },
+          {
+            "path": "evaluate_subtask_2.py",
+            "bytes": 1043,
+            "sha256": "f47c8aba5e4ca1aa430ceb462227e3d5546ae5f4ddfc408e5e49d6cc71c77c70",
+            "url": "https://raw.githubusercontent.com/rsepulveda911112/Flares-dataset/06975548b24042e8a9b5b10a2a238ba3fc44a417/evaluate_subtask_2.py"
+          },
+          {
+            "path": "evaluation_metric_template_kaggle_subtask_1.py",
+            "bytes": 7116,
+            "sha256": "832b53c27ffa430fbf6c2abd807eb5dc14b9c336c08386727a660691bb19a340",
+            "url": "https://raw.githubusercontent.com/rsepulveda911112/Flares-dataset/06975548b24042e8a9b5b10a2a238ba3fc44a417/evaluation_metric_template_kaggle_subtask_1.py"
+          },
+          {
+            "path": "evaluation_metric_template_kaggle_subtask_2.py",
+            "bytes": 2478,
+            "sha256": "49f7060d0ba7c2cd1dbfd655f0a7905d18ed8d59d532401be150fd2193da58b2",
+            "url": "https://raw.githubusercontent.com/rsepulveda911112/Flares-dataset/06975548b24042e8a9b5b10a2a238ba3fc44a417/evaluation_metric_template_kaggle_subtask_2.py"
+          }
+        ]
+      },
+      {
+        "group": "run-as-organizer-20261022T183224Z",
+        "working_destination": "Ambig-DS-v3/downloads/run-as-organizer-20261022T183224Z",
+        "receipt_path": "benchmark/acquisition_receipts/run-as-organizer-20261022T183224Z/download-receipt.json",
+        "files": [
+          {
+            "path": "original/.gitignore",
+            "bytes": 1799,
+            "git_blob_sha1": "b6e47617de110dea7ca47e087ff1347cc2646eda",
+            "sha256": "79b6f8054f8ef5e9e78c18174bf57caf29b11410166b9268d6923e87520eb88f",
+            "url": "https://raw.githubusercontent.com/rsepulveda911112/RUN_AS/4e7ac18dd64997096dadf2745860f8397e6227a0/.gitignore"
+          },
+          {
+            "path": "original/LICENSE",
+            "bytes": 11357,
+            "git_blob_sha1": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+            "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+            "url": "https://raw.githubusercontent.com/rsepulveda911112/RUN_AS/4e7ac18dd64997096dadf2745860f8397e6227a0/LICENSE"
+          },
+          {
+            "path": "original/README.md",
+            "bytes": 133,
+            "git_blob_sha1": "89dfc224d98214c33b1e556150205812cf52d3e2",
+            "sha256": "577418c71718672df57cc6474c9887c09f182270f1183bea52db254ee55e5952",
+            "url": "https://raw.githubusercontent.com/rsepulveda911112/RUN_AS/4e7ac18dd64997096dadf2745860f8397e6227a0/README.md"
+          },
+          {
+            "path": "original/RUN_AS_Guideline.pdf",
+            "bytes": 310837,
+            "git_blob_sha1": "0893258be48c5ea9bcadca8f39af68ed0f6ba59c",
+            "sha256": "40f2d895f70dc863d8eaf6cd5f83aaf1a51f8fd82d10ac08a10ac220d61d5dec",
+            "url": "https://raw.githubusercontent.com/rsepulveda911112/RUN_AS/4e7ac18dd64997096dadf2745860f8397e6227a0/RUN_AS_Guideline.pdf"
+          },
+          {
+            "path": "original/data.json",
+            "bytes": 539303,
+            "git_blob_sha1": "03d7703cd24c9d493f73b86fd72c75b004844f82",
+            "sha256": "f84d54d08edb00870f6c5ca957925a67907fbc2770c2200f0b094959b6f593bb",
+            "url": "https://raw.githubusercontent.com/rsepulveda911112/RUN_AS/4e7ac18dd64997096dadf2745860f8397e6227a0/data.json"
+          },
+          {
+            "path": "organizer-train-test/LICENSE",
+            "bytes": 11357,
+            "git_blob_sha1": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+            "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+            "url": "https://raw.githubusercontent.com/rsepulveda911112/NewsReliabilityAnnotation/fc911318e282a957e6747a4464af76ca3b61db8a/LICENSE"
+          },
+          {
+            "path": "organizer-train-test/README.md",
+            "bytes": 83,
+            "git_blob_sha1": "bd11d3d01474660087c31b2c2a11e39b93e0d77f",
+            "sha256": "93b3c1f107cec4174cc656152010169702b225593a04d8942462562b27c1d892",
+            "url": "https://raw.githubusercontent.com/rsepulveda911112/NewsReliabilityAnnotation/fc911318e282a957e6747a4464af76ca3b61db8a/README.md"
+          },
+          {
+            "path": "organizer-train-test/RUN_AS_Guideline.pdf",
+            "bytes": 310762,
+            "git_blob_sha1": "28b99fe8d9e47578b4998056e8de96b9247c0b20",
+            "sha256": "ae17216df620b4cc309d9c8de5ab8dc1a37e2317e4a759158a6907bc5fb2edc1",
+            "url": "https://raw.githubusercontent.com/rsepulveda911112/NewsReliabilityAnnotation/fc911318e282a957e6747a4464af76ca3b61db8a/RUN_AS_Guideline.pdf"
+          },
+          {
+            "path": "organizer-train-test/test_set.json",
+            "bytes": 131529,
+            "git_blob_sha1": "969f35b5f8c061d7deca94f55350e413d7ef61b9",
+            "sha256": "a2588368358d24089f23a2add2e5b243cebb27706b374c98cf677d6f79f86f17",
+            "url": "https://raw.githubusercontent.com/rsepulveda911112/NewsReliabilityAnnotation/fc911318e282a957e6747a4464af76ca3b61db8a/test_set.json"
+          },
+          {
+            "path": "organizer-train-test/training_set.json",
+            "bytes": 1146589,
+            "git_blob_sha1": "c48d37698206afaec661d27549226c7e11a77615",
+            "sha256": "df904baf90434903a39057d9e9c18ad5a98833f8784374427d21bfd23b1db04f",
+            "url": "https://raw.githubusercontent.com/rsepulveda911112/NewsReliabilityAnnotation/fc911318e282a957e6747a4464af76ca3b61db8a/training_set.json"
+          }
+        ]
+      }
+    ],
+    "expected_files": [
+      {
+        "path": "benchmark/acquisition_receipts/flares-organizer-20261022T181124Z/5w1h_subtarea_1_test.json",
+        "download_relative_path": "flares-organizer-20261022T181124Z/5w1h_subtarea_1_test.json",
+        "bytes": 91238,
+        "sha256": "7957585cea67a83c093789ba776656b9ba25f746f33169c2406fef021cfde4c4",
+        "restoration_path": "Ambig-DS-v3/downloads/flares-organizer-20261022T181124Z/5w1h_subtarea_1_test.json"
+      },
+      {
+        "path": "benchmark/acquisition_receipts/flares-organizer-20261022T181124Z/5w1h_subtarea_1_train.json",
+        "download_relative_path": "flares-organizer-20261022T181124Z/5w1h_subtarea_1_train.json",
+        "bytes": 1227630,
+        "sha256": "ee08b98a15b55d8c71608a906df9bdf3c34919a95f09a03f5ed269826074212e",
+        "restoration_path": "Ambig-DS-v3/downloads/flares-organizer-20261022T181124Z/5w1h_subtarea_1_train.json"
+      },
+      {
+        "path": "benchmark/acquisition_receipts/flares-organizer-20261022T181124Z/5w1h_subtarea_2_test.json",
+        "download_relative_path": "flares-organizer-20261022T181124Z/5w1h_subtarea_2_test.json",
+        "bytes": 429003,
+        "sha256": "77c0389faf9212efc16b9e2647f3b07d0b73932e1484a236d375f948e093e411",
+        "restoration_path": "Ambig-DS-v3/downloads/flares-organizer-20261022T181124Z/5w1h_subtarea_2_test.json"
+      },
+      {
+        "path": "benchmark/acquisition_receipts/flares-organizer-20261022T181124Z/5w1h_subtarea_2_train.json",
+        "download_relative_path": "flares-organizer-20261022T181124Z/5w1h_subtarea_2_train.json",
+        "bytes": 2891484,
+        "sha256": "84c293389dde1766108ad8c464126c1960ec36540a839a80ce36d31b32d3cb81",
+        "restoration_path": "Ambig-DS-v3/downloads/flares-organizer-20261022T181124Z/5w1h_subtarea_2_train.json"
+      },
+      {
+        "path": "benchmark/acquisition_receipts/flares-organizer-20261022T181124Z/5w1h_subtask_1_trial.json",
+        "download_relative_path": "flares-organizer-20261022T181124Z/5w1h_subtask_1_trial.json",
+        "bytes": 103408,
+        "sha256": "7b6c3882276a9f3734935d79a3282d9fa89a494296ab83baa89079e2cf080578",
+        "restoration_path": "Ambig-DS-v3/downloads/flares-organizer-20261022T181124Z/5w1h_subtask_1_trial.json"
+      },
+      {
+        "path": "benchmark/acquisition_receipts/flares-organizer-20261022T181124Z/5w1h_subtask_2_trial.json",
+        "download_relative_path": "flares-organizer-20261022T181124Z/5w1h_subtask_2_trial.json",
+        "bytes": 186502,
+        "sha256": "e507ea23e0d162d75c109e0a523b79137ba5c61ed32572dcdf6dbe849082d447",
+        "restoration_path": "Ambig-DS-v3/downloads/flares-organizer-20261022T181124Z/5w1h_subtask_2_trial.json"
+      },
+      {
+        "path": "benchmark/acquisition_receipts/flares-organizer-20261022T181124Z/Guía_Confiabilidad_SocialFairness.pdf",
+        "download_relative_path": "flares-organizer-20261022T181124Z/Guía_Confiabilidad_SocialFairness.pdf",
+        "bytes": 531796,
+        "sha256": "28cb00da34d2c5379ec6a30ce629aaa7a22d954289b14af51364eb24e04570c1",
+        "restoration_path": "Ambig-DS-v3/downloads/flares-organizer-20261022T181124Z/Guía_Confiabilidad_SocialFairness.pdf"
+      },
+      {
+        "path": "benchmark/acquisition_receipts/flares-organizer-20261022T181124Z/LICENSE",
+        "download_relative_path": "flares-organizer-20261022T181124Z/LICENSE",
+        "bytes": 11357,
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "restoration_path": "Ambig-DS-v3/downloads/flares-organizer-20261022T181124Z/LICENSE"
+      },
+      {
+        "path": "benchmark/acquisition_receipts/flares-organizer-20261022T181124Z/README.md",
+        "download_relative_path": "flares-organizer-20261022T181124Z/README.md",
+        "bytes": 829,
+        "sha256": "dcb6776728b8cc836aa9fd642b43f359d5d61a24733cad0d95bf887b42b92a28",
+        "restoration_path": "Ambig-DS-v3/downloads/flares-organizer-20261022T181124Z/README.md"
+      },
+      {
+        "path": "benchmark/acquisition_receipts/flares-organizer-20261022T181124Z/evaluate_subtask_1.py",
+        "download_relative_path": "flares-organizer-20261022T181124Z/evaluate_subtask_1.py",
+        "bytes": 2176,
+        "sha256": "95538bb2b6b8aeeaab0d315c02c7cb26c556a62f8e7187de6ef0e9277da4a7fa",
+        "restoration_path": "Ambig-DS-v3/downloads/flares-organizer-20261022T181124Z/evaluate_subtask_1.py"
+      },
+      {
+        "path": "benchmark/acquisition_receipts/flares-organizer-20261022T181124Z/evaluate_subtask_2.py",
+        "download_relative_path": "flares-organizer-20261022T181124Z/evaluate_subtask_2.py",
+        "bytes": 1043,
+        "sha256": "f47c8aba5e4ca1aa430ceb462227e3d5546ae5f4ddfc408e5e49d6cc71c77c70",
+        "restoration_path": "Ambig-DS-v3/downloads/flares-organizer-20261022T181124Z/evaluate_subtask_2.py"
+      },
+      {
+        "path": "benchmark/acquisition_receipts/flares-organizer-20261022T181124Z/evaluation_metric_template_kaggle_subtask_1.py",
+        "download_relative_path": "flares-organizer-20261022T181124Z/evaluation_metric_template_kaggle_subtask_1.py",
+        "bytes": 7116,
+        "sha256": "832b53c27ffa430fbf6c2abd807eb5dc14b9c336c08386727a660691bb19a340",
+        "restoration_path": "Ambig-DS-v3/downloads/flares-organizer-20261022T181124Z/evaluation_metric_template_kaggle_subtask_1.py"
+      },
+      {
+        "path": "benchmark/acquisition_receipts/flares-organizer-20261022T181124Z/evaluation_metric_template_kaggle_subtask_2.py",
+        "download_relative_path": "flares-organizer-20261022T181124Z/evaluation_metric_template_kaggle_subtask_2.py",
+        "bytes": 2478,
+        "sha256": "49f7060d0ba7c2cd1dbfd655f0a7905d18ed8d59d532401be150fd2193da58b2",
+        "restoration_path": "Ambig-DS-v3/downloads/flares-organizer-20261022T181124Z/evaluation_metric_template_kaggle_subtask_2.py"
+      },
+      {
+        "path": "benchmark/acquisition_receipts/run-as-organizer-20261022T183224Z/original/.gitignore",
+        "download_relative_path": "run-as-organizer-20261022T183224Z/original/.gitignore",
+        "bytes": 1799,
+        "sha256": "79b6f8054f8ef5e9e78c18174bf57caf29b11410166b9268d6923e87520eb88f",
+        "restoration_path": "Ambig-DS-v3/downloads/run-as-organizer-20261022T183224Z/original/.gitignore"
+      },
+      {
+        "path": "benchmark/acquisition_receipts/run-as-organizer-20261022T183224Z/original/LICENSE",
+        "download_relative_path": "run-as-organizer-20261022T183224Z/original/LICENSE",
+        "bytes": 11357,
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "restoration_path": "Ambig-DS-v3/downloads/run-as-organizer-20261022T183224Z/original/LICENSE"
+      },
+      {
+        "path": "benchmark/acquisition_receipts/run-as-organizer-20261022T183224Z/original/README.md",
+        "download_relative_path": "run-as-organizer-20261022T183224Z/original/README.md",
+        "bytes": 133,
+        "sha256": "577418c71718672df57cc6474c9887c09f182270f1183bea52db254ee55e5952",
+        "restoration_path": "Ambig-DS-v3/downloads/run-as-organizer-20261022T183224Z/original/README.md"
+      },
+      {
+        "path": "benchmark/acquisition_receipts/run-as-organizer-20261022T183224Z/original/RUN_AS_Guideline.pdf",
+        "download_relative_path": "run-as-organizer-20261022T183224Z/original/RUN_AS_Guideline.pdf",
+        "bytes": 310837,
+        "sha256": "40f2d895f70dc863d8eaf6cd5f83aaf1a51f8fd82d10ac08a10ac220d61d5dec",
+        "restoration_path": "Ambig-DS-v3/downloads/run-as-organizer-20261022T183224Z/original/RUN_AS_Guideline.pdf"
+      },
+      {
+        "path": "benchmark/acquisition_receipts/run-as-organizer-20261022T183224Z/original/data.json",
+        "download_relative_path": "run-as-organizer-20261022T183224Z/original/data.json",
+        "bytes": 539303,
+        "sha256": "f84d54d08edb00870f6c5ca957925a67907fbc2770c2200f0b094959b6f593bb",
+        "restoration_path": "Ambig-DS-v3/downloads/run-as-organizer-20261022T183224Z/original/data.json"
+      },
+      {
+        "path": "benchmark/acquisition_receipts/run-as-organizer-20261022T183224Z/organizer-train-test/LICENSE",
+        "download_relative_path": "run-as-organizer-20261022T183224Z/organizer-train-test/LICENSE",
+        "bytes": 11357,
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "restoration_path": "Ambig-DS-v3/downloads/run-as-organizer-20261022T183224Z/organizer-train-test/LICENSE"
+      },
+      {
+        "path": "benchmark/acquisition_receipts/run-as-organizer-20261022T183224Z/organizer-train-test/README.md",
+        "download_relative_path": "run-as-organizer-20261022T183224Z/organizer-train-test/README.md",
+        "bytes": 83,
+        "sha256": "93b3c1f107cec4174cc656152010169702b225593a04d8942462562b27c1d892",
+        "restoration_path": "Ambig-DS-v3/downloads/run-as-organizer-20261022T183224Z/organizer-train-test/README.md"
+      },
+      {
+        "path": "benchmark/acquisition_receipts/run-as-organizer-20261022T183224Z/organizer-train-test/RUN_AS_Guideline.pdf",
+        "download_relative_path": "run-as-organizer-20261022T183224Z/organizer-train-test/RUN_AS_Guideline.pdf",
+        "bytes": 310762,
+        "sha256": "ae17216df620b4cc309d9c8de5ab8dc1a37e2317e4a759158a6907bc5fb2edc1",
+        "restoration_path": "Ambig-DS-v3/downloads/run-as-organizer-20261022T183224Z/organizer-train-test/RUN_AS_Guideline.pdf"
+      },
+      {
+        "path": "benchmark/acquisition_receipts/run-as-organizer-20261022T183224Z/organizer-train-test/test_set.json",
+        "download_relative_path": "run-as-organizer-20261022T183224Z/organizer-train-test/test_set.json",
+        "bytes": 131529,
+        "sha256": "a2588368358d24089f23a2add2e5b243cebb27706b374c98cf677d6f79f86f17",
+        "restoration_path": "Ambig-DS-v3/downloads/run-as-organizer-20261022T183224Z/organizer-train-test/test_set.json"
+      },
+      {
+        "path": "benchmark/acquisition_receipts/run-as-organizer-20261022T183224Z/organizer-train-test/training_set.json",
+        "download_relative_path": "run-as-organizer-20261022T183224Z/organizer-train-test/training_set.json",
+        "bytes": 1146589,
+        "sha256": "df904baf90434903a39057d9e9c18ad5a98833f8784374427d21bfd23b1db04f",
+        "restoration_path": "Ambig-DS-v3/downloads/run-as-organizer-20261022T183224Z/organizer-train-test/training_set.json"
+      }
+    ],
+    "restoration_destination": "Ambig-DS-v3/downloads/copy-of-flares-identification"
+  },
+  "car-price-prediction-x": {
+    "kind": "kaggle_competition",
+    "competition": "car-price-prediction-x",
+    "rules_url": "https://www.kaggle.com/competitions/car-price-prediction-x/rules",
+    "data_url": "https://www.kaggle.com/competitions/car-price-prediction-x/data",
+    "destination": "benchmark/acquisition_receipts/car-price-prediction-x",
+    "source_version_change": false,
+    "cases": [
+      29
+    ],
+    "restoration_destination": "Ambig-DS-v3/downloads/car-price-prediction-x"
+  },
+  "alt-score-data-science-competition": {
+    "kind": "kaggle_competition",
+    "competition": "alt-score-data-science-competition",
+    "rules_url": "https://www.kaggle.com/competitions/alt-score-data-science-competition/rules",
+    "data_url": "https://www.kaggle.com/competitions/alt-score-data-science-competition/data",
+    "destination": "benchmark/acquisition_receipts/alt-score-data-science-competition",
+    "source_version_change": false,
+    "cases": [
+      30
+    ],
+    "restoration_destination": "Ambig-DS-v3/downloads/alt-score-data-science-competition"
+  },
+  "education-leaving-uncertain-future": {
+    "kind": "kaggle_competition",
+    "competition": "education-leaving-uncertain-future",
+    "rules_url": "https://www.kaggle.com/competitions/education-leaving-uncertain-future/rules",
+    "data_url": "https://www.kaggle.com/competitions/education-leaving-uncertain-future/data",
+    "destination": "benchmark/acquisition_receipts/education-leaving-uncertain-future",
+    "source_version_change": false,
+    "cases": [
+      31
+    ],
+    "restoration_destination": "Ambig-DS-v3/downloads/education-leaving-uncertain-future"
+  },
+  "event-based-eye-tracking-ais2024": {
+    "kind": "kaggle_competition",
+    "competition": "event-based-eye-tracking-ais2024",
+    "rules_url": "https://www.kaggle.com/competitions/event-based-eye-tracking-ais2024/rules",
+    "data_url": "https://www.kaggle.com/competitions/event-based-eye-tracking-ais2024/data",
+    "destination": "benchmark/acquisition_receipts/kaggle-top4/event-based-eye-tracking-ais2024",
+    "source_version_change": false,
+    "cases": [
+      32
+    ],
+    "restoration_destination": "Ambig-DS-v3/downloads/kaggle-top4/event-based-eye-tracking-ais2024"
+  },
+  "2024-flame-ai-challenge": {
+    "kind": "kaggle_competition",
+    "competition": "2024-flame-ai-challenge",
+    "rules_url": "https://www.kaggle.com/competitions/2024-flame-ai-challenge/rules",
+    "data_url": "https://www.kaggle.com/competitions/2024-flame-ai-challenge/data",
+    "destination": "benchmark/acquisition_receipts/2024-flame-ai-challenge",
+    "source_version_change": false,
+    "cases": [
+      33
+    ],
+    "restoration_destination": "Ambig-DS-v3/downloads/2024-flame-ai-challenge"
+  },
+  "cvpr-metafood-3d-food-reconstruction-challenge": {
+    "kind": "kaggle_competition",
+    "competition": "cvpr-metafood-3d-food-reconstruction-challenge",
+    "rules_url": "https://www.kaggle.com/competitions/cvpr-metafood-3d-food-reconstruction-challenge/rules",
+    "data_url": "https://www.kaggle.com/competitions/cvpr-metafood-3d-food-reconstruction-challenge/data",
+    "destination": "benchmark/acquisition_receipts/cvpr-metafood-3d-food-reconstruction-challenge",
+    "source_version_change": false,
+    "cases": [
+      34
+    ],
+    "restoration_destination": "Ambig-DS-v3/downloads/cvpr-metafood-3d-food-reconstruction-challenge"
+  },
+  "california-housing": {
+    "kind": "http",
+    "source_id": "california-housing",
+    "source_url": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_california_housing.html",
+    "download_url": "https://ndownloader.figshare.com/files/5976036",
+    "destination": "benchmark/construction/source_metadata/public-originals-20261103/california-housing",
+    "files": [
+      "cal_housing.tgz"
+    ],
+    "source_version_change": true,
+    "version_note": "Use the public 20,640-row original, not the classroom release. Prefer the raw archive to preserve original total-room/household fields; sklearn exposes derived average features.",
+    "expected_files": [],
+    "cases": [
+      35
+    ],
+    "restoration_destination": "Ambig-DS-v3/RQ1/data/public-originals-20261103/california-housing"
+  },
+  "ett-temperature": {
+    "kind": "http",
+    "source_id": "ett-temperature",
+    "source_url": "https://github.com/zhouhaoyi/ETDataset/tree/main/ETT-small",
+    "download_url": "https://raw.githubusercontent.com/zhouhaoyi/ETDataset/main/ETT-small/ETTh1.csv",
+    "destination": "benchmark/construction/source_metadata/public-originals-20261103/ett-temperature",
+    "files": [
+      "ETTh1.csv"
+    ],
+    "source_version_change": true,
+    "version_note": "Public clean ETTh1 is a disclosed replacement for the classroom release, whose six load features were noised. It is not a recovery of that noised release. Original course entry is restricted to enrolled students.",
+    "expected_files": [],
+    "cases": [
+      36
+    ],
+    "restoration_destination": "Ambig-DS-v3/RQ1/data/public-originals-20261103/ett-temperature"
+  },
+  "online-shoppers": {
+    "kind": "http",
+    "source_id": "online-shoppers",
+    "source_url": "https://archive.ics.uci.edu/dataset/468/online+shoppers+purchasing+intention+dataset",
+    "download_url": "https://archive.ics.uci.edu/static/public/468/online+shoppers+purchasing+intention+dataset.zip",
+    "destination": "benchmark/construction/source_metadata/public-originals-20261103/online-shoppers",
+    "files": [
+      "online-shoppers.zip"
+    ],
+    "source_version_change": true,
+    "version_note": "Use the author-linked UCI original with 12,330 sessions. The course describes an augmented 500,000-row version; those are different releases.",
+    "expected_files": [],
+    "cases": [
+      37
+    ],
+    "restoration_destination": "Ambig-DS-v3/RQ1/data/public-originals-20261103/online-shoppers"
+  },
+  "quora-qqp": {
+    "kind": "http",
+    "source_id": "quora-qqp",
+    "source_url": "https://huggingface.co/datasets/nyu-mll/glue/tree/main/qqp",
+    "download_url": "https://huggingface.co/datasets/nyu-mll/glue/resolve/main/qqp/train-00000-of-00001.parquet",
+    "destination": "benchmark/construction/source_metadata/public-originals-20261103/quora-qqp",
+    "files": [
+      "train.parquet",
+      "validation.parquet"
+    ],
+    "source_version_change": true,
+    "version_note": "Use the publicly released GLUE QQP version. This is a disclosed source-version/local-split adaptation, not a byte-identical claim about the private classroom copy.",
+    "expected_files": [],
+    "cases": [
+      38
+    ],
+    "restoration_destination": "Ambig-DS-v3/RQ1/data/public-originals-20261103/quora-qqp"
+  },
+  "ames-housing": {
+    "kind": "kaggle_competition",
+    "source_id": "ames-housing",
+    "source_url": "https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/data",
+    "download_url": "kaggle competitions download -c house-prices-advanced-regression-techniques -f train.csv",
+    "destination": "benchmark/construction/source_metadata/public-originals-20261103/ames-housing",
+    "files": [
+      "train.csv"
+    ],
+    "source_version_change": true,
+    "version_note": "Use the open Getting Started original rather than the course subset. Evaluate on a held-out portion of labelled train.csv. No hidden-test labels are needed.",
+    "competition": "house-prices-advanced-regression-techniques",
+    "rules_url": "https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/rules",
+    "data_url": "https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/data",
+    "expected_files": [],
+    "cases": [
+      39
+    ],
+    "restoration_destination": "Ambig-DS-v3/RQ1/data/public-originals-20261103/ames-housing"
+  },
+  "employment": {
+    "kind": "http",
+    "source_id": "employment",
+    "source_url": "https://www.princeton.edu/~mwatson/Stock-Watson_3u/Students/EE_Datasets/",
+    "download_url": "https://www.princeton.edu/~mwatson/Stock-Watson_3u/Students/EE_Datasets/employment_08_09.xlsx",
+    "destination": "benchmark/construction/source_metadata/public-originals-20261103/employment",
+    "files": [
+      "employment_08_09.xlsx"
+    ],
+    "source_version_change": true,
+    "version_note": "Public Stock-Watson original: 5,412 workers employed in April 2008, outcome in April 2009. The course also contains a contradictory 2018/2019 sentence; use the documented original dates and disclose this.",
+    "expected_files": [],
+    "cases": [
+      40
+    ],
+    "restoration_destination": "Ambig-DS-v3/RQ1/data/public-originals-20261103/employment"
+  },
+  "saheart": {
+    "kind": "http",
+    "source_id": "saheart",
+    "source_url": "https://hastie.su.domains/ElemStatLearn/datasets/SAheart.data",
+    "download_url": "https://hastie.su.domains/ElemStatLearn/datasets/SAheart.data",
+    "destination": "benchmark/construction/source_metadata/public-originals-20261103/saheart",
+    "files": [
+      "SAheart.csv"
+    ],
+    "source_version_change": true,
+    "version_note": "Use the public ESL/SAheart original (462 rows), not the private 368-row course subset. Preserve chd; this is a different public source from the earlier CTGAN TFUG case.",
+    "expected_files": [],
+    "cases": [
+      41
+    ],
+    "restoration_destination": "Ambig-DS-v3/RQ1/data/public-originals-20261103/saheart"
+  },
+  "used-car-prices": {
+    "kind": "kaggle_dataset",
+    "source_id": "used-car-prices",
+    "source_url": "https://www.kaggle.com/datasets/avikasliwal/used-cars-price-prediction",
+    "download_url": "kaggle datasets download -d avikasliwal/used-cars-price-prediction",
+    "destination": "benchmark/construction/source_metadata/public-originals-20261103/used-car-prices",
+    "files": [
+      "train-data.csv"
+    ],
+    "source_version_change": true,
+    "version_note": "Use the public upstream release; matching columns support provenance but do not prove exact equivalence to the classroom split. Prefer original train-data.csv; CARTE preprocessing/target scale would need auditing before substitution.",
+    "dataset": "avikasliwal/used-cars-price-prediction",
+    "data_url": "https://www.kaggle.com/datasets/avikasliwal/used-cars-price-prediction",
+    "expected_files": [],
+    "cases": [
+      42
+    ],
+    "restoration_destination": "Ambig-DS-v3/RQ1/data/public-originals-20261103/used-car-prices"
+  },
+  "reservation-cancellation": {
+    "kind": "kaggle_competition",
+    "source_id": "reservation-cancellation",
+    "source_url": "https://www.kaggle.com/competitions/playground-series-s3e7/data",
+    "download_url": "kaggle competitions download -c playground-series-s3e7 -f train.csv",
+    "destination": "benchmark/construction/source_metadata/public-originals-20261103/reservation-cancellation",
+    "files": [
+      "train.csv"
+    ],
+    "source_version_change": true,
+    "version_note": "Use the public S3E7 release and its supplied booking_status targets, not a newly generated dataset or an assumed byte-identical course copy.",
+    "competition": "playground-series-s3e7",
+    "rules_url": "https://www.kaggle.com/competitions/playground-series-s3e7/rules",
+    "data_url": "https://www.kaggle.com/competitions/playground-series-s3e7/data",
+    "expected_files": [],
+    "cases": [
+      43
+    ],
+    "restoration_destination": "Ambig-DS-v3/RQ1/data/public-originals-20261103/reservation-cancellation"
+  },
+  "oemc-hackathon-global-fapar-modeling": {
+    "kind": "kaggle_competition",
+    "competition": "oemc-hackathon-global-fapar-modeling",
+    "rules_url": "https://www.kaggle.com/competitions/oemc-hackathon-global-fapar-modeling/rules",
+    "data_url": "https://www.kaggle.com/competitions/oemc-hackathon-global-fapar-modeling/data",
+    "destination": "benchmark/construction/source_metadata/downloads-2022-2023/oemc-hackathon-global-fapar-modeling",
+    "source_version_change": false,
+    "cases": [
+      44
+    ],
+    "restoration_destination": "Ambig-DS-v3/RQ1/data/downloads-2022-2023/oemc-hackathon-global-fapar-modeling"
+  },
+  "predict-arbitrage": {
+    "kind": "kaggle_competition",
+    "competition": "predict-arbitrage",
+    "rules_url": "https://www.kaggle.com/competitions/predict-arbitrage/rules",
+    "data_url": "https://www.kaggle.com/competitions/predict-arbitrage/data",
+    "destination": "benchmark/construction/source_metadata/downloads-2022-2023/predict-arbitrage",
+    "source_version_change": false,
+    "cases": [
+      45
+    ],
+    "restoration_destination": "Ambig-DS-v3/RQ1/data/downloads-2022-2023/predict-arbitrage"
+  },
+  "IPM3211-City-Heat-Noise": {
+    "kind": "kaggle_competition",
+    "competition": "IPM3211-City-Heat-Noise",
+    "rules_url": "https://www.kaggle.com/competitions/IPM3211-City-Heat-Noise/rules",
+    "data_url": "https://www.kaggle.com/competitions/IPM3211-City-Heat-Noise/data",
+    "destination": "benchmark/construction/source_metadata/downloads-2022-2023/IPM3211-City-Heat-Noise",
+    "source_version_change": false,
+    "cases": [
+      46
+    ],
+    "restoration_destination": "Ambig-DS-v3/RQ1/data/downloads-2022-2023/IPM3211-City-Heat-Noise"
+  },
+  "predict-potential-spammers-on-fiverr": {
+    "kind": "kaggle_competition",
+    "competition": "predict-potential-spammers-on-fiverr",
+    "rules_url": "https://www.kaggle.com/competitions/predict-potential-spammers-on-fiverr/rules",
+    "data_url": "https://www.kaggle.com/competitions/predict-potential-spammers-on-fiverr/data",
+    "destination": "benchmark/construction/source_metadata/downloads-2022-2023/predict-potential-spammers-on-fiverr",
+    "source_version_change": false,
+    "cases": [
+      47,
+      48
+    ],
+    "restoration_destination": "Ambig-DS-v3/RQ1/data/downloads-2022-2023/predict-potential-spammers-on-fiverr"
+  },
+  "wine-quality-good-vs-bad-team": {
+    "kind": "kaggle_competition",
+    "competition": "wine-quality-good-vs-bad-team",
+    "rules_url": "https://www.kaggle.com/competitions/wine-quality-good-vs-bad-team/rules",
+    "data_url": "https://www.kaggle.com/competitions/wine-quality-good-vs-bad-team/data",
+    "destination": "benchmark/construction/source_metadata/downloads-2022-2023/wine-quality-good-vs-bad-team",
+    "source_version_change": false,
+    "cases": [
+      49
+    ],
+    "restoration_destination": "Ambig-DS-v3/RQ1/data/downloads-2022-2023/wine-quality-good-vs-bad-team"
+  },
+  "ext-market": {
+    "kind": "kaggle_competition",
+    "competition": "ext-market",
+    "rules_url": "https://www.kaggle.com/competitions/ext-market/rules",
+    "data_url": "https://www.kaggle.com/competitions/ext-market/data",
+    "destination": "benchmark/construction/source_metadata/downloads-2022-2023/ext-market",
+    "source_version_change": false,
+    "cases": [
+      50
+    ],
+    "restoration_destination": "Ambig-DS-v3/RQ1/data/downloads-2022-2023/ext-market"
+  }
+}

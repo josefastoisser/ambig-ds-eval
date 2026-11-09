@@ -1,0 +1,299 @@
+{
+  "schema_version": "2.0",
+  "competition_id": "cvpr-metafood-3d-food-reconstruction-challenge",
+  "groups": [
+    {
+      "group_id": "g1",
+      "evaluation_decision": "Whether Chamfer uses mesh vertices or sampled surface points",
+      "candidate_uids": [
+        "cvpr-metafood-3d-food-reconstruction-challenge::509899::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "After June 4, known vertex evaluator challenged."
+      },
+      "additional_thread_ids": [
+        "507475",
+        "508768"
+      ],
+      "document_source_ids": [
+        "cvpr-metafood-3d-food-reconstruction-challenge:page:0:data-description",
+        "cvpr-metafood-3d-food-reconstruction-challenge:page:1:Description",
+        "cvpr-metafood-3d-food-reconstruction-challenge:page:2:Evaluation Criteria",
+        "cvpr-metafood-3d-food-reconstruction-challenge:page:3:rules",
+        "cvpr-metafood-3d-food-reconstruction-challenge:page:4:abstract"
+      ],
+      "uncertainty_notes": [
+        "Current page dates/edits and organizer roles are unverified. Reports of earlier specifications are attributed to participants, not treated as recovered archives."
+      ],
+      "missing_evidence": [
+        "Contemporaneous Evaluation/Description versions and linked evaluator files, mesh outputs, reference meshes and submission-specific transformation files."
+      ]
+    },
+    {
+      "group_id": "g2",
+      "evaluation_decision": "How reference volumes are computed for non-watertight meshes",
+      "candidate_uids": [
+        "cvpr-metafood-3d-food-reconstruction-challenge::508768::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "May 31 reference-volume question, after corrected meshes."
+      },
+      "additional_thread_ids": [
+        "508282"
+      ],
+      "document_source_ids": [
+        "cvpr-metafood-3d-food-reconstruction-challenge:page:0:data-description",
+        "cvpr-metafood-3d-food-reconstruction-challenge:page:1:Description",
+        "cvpr-metafood-3d-food-reconstruction-challenge:page:2:Evaluation Criteria",
+        "cvpr-metafood-3d-food-reconstruction-challenge:page:3:rules",
+        "cvpr-metafood-3d-food-reconstruction-challenge:page:4:abstract"
+      ],
+      "uncertainty_notes": [
+        "Current page dates/edits and organizer roles are unverified. Reports of earlier specifications are attributed to participants, not treated as recovered archives."
+      ],
+      "missing_evidence": [
+        "Contemporaneous Evaluation/Description versions and linked evaluator files, mesh outputs, reference meshes and submission-specific transformation files."
+      ]
+    },
+    {
+      "group_id": "g3",
+      "evaluation_decision": "How submitted transform matrices are applied before Chamfer scoring",
+      "candidate_uids": [
+        "cvpr-metafood-3d-food-reconstruction-challenge::508282::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "May 29-31 transformation implementation dispute; distinct from earlier automatic pose-alignment policy."
+      },
+      "additional_thread_ids": [
+        "508768"
+      ],
+      "document_source_ids": [
+        "cvpr-metafood-3d-food-reconstruction-challenge:page:0:data-description",
+        "cvpr-metafood-3d-food-reconstruction-challenge:page:1:Description",
+        "cvpr-metafood-3d-food-reconstruction-challenge:page:2:Evaluation Criteria",
+        "cvpr-metafood-3d-food-reconstruction-challenge:page:3:rules",
+        "cvpr-metafood-3d-food-reconstruction-challenge:page:4:abstract"
+      ],
+      "uncertainty_notes": [
+        "Current page dates/edits and organizer roles are unverified. Reports of earlier specifications are attributed to participants, not treated as recovered archives."
+      ],
+      "missing_evidence": [
+        "Contemporaneous Evaluation/Description versions and linked evaluator files, mesh outputs, reference meshes and submission-specific transformation files."
+      ]
+    },
+    {
+      "group_id": "g4",
+      "evaluation_decision": "Which scale/units of reference meshes define Chamfer scoring",
+      "candidate_uids": [
+        "cvpr-metafood-3d-food-reconstruction-challenge::508282::q2"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "May 29 reference-scale bug."
+      },
+      "additional_thread_ids": [
+        "508768"
+      ],
+      "document_source_ids": [
+        "cvpr-metafood-3d-food-reconstruction-challenge:page:0:data-description",
+        "cvpr-metafood-3d-food-reconstruction-challenge:page:1:Description",
+        "cvpr-metafood-3d-food-reconstruction-challenge:page:2:Evaluation Criteria",
+        "cvpr-metafood-3d-food-reconstruction-challenge:page:3:rules",
+        "cvpr-metafood-3d-food-reconstruction-challenge:page:4:abstract"
+      ],
+      "uncertainty_notes": [
+        "Current page dates/edits and organizer roles are unverified. Reports of earlier specifications are attributed to participants, not treated as recovered archives."
+      ],
+      "missing_evidence": [
+        "Contemporaneous Evaluation/Description versions and linked evaluator files, mesh outputs, reference meshes and submission-specific transformation files."
+      ]
+    },
+    {
+      "group_id": "g5",
+      "evaluation_decision": "Whether scene 12/15 mismatched reference meshes should be scored",
+      "candidate_uids": [
+        "cvpr-metafood-3d-food-reconstruction-challenge::508282::q3"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "May 29-31 missing/incorrect reference objects."
+      },
+      "additional_thread_ids": [
+        "508768",
+        "511478"
+      ],
+      "document_source_ids": [
+        "cvpr-metafood-3d-food-reconstruction-challenge:page:0:data-description",
+        "cvpr-metafood-3d-food-reconstruction-challenge:page:1:Description",
+        "cvpr-metafood-3d-food-reconstruction-challenge:page:2:Evaluation Criteria",
+        "cvpr-metafood-3d-food-reconstruction-challenge:page:3:rules",
+        "cvpr-metafood-3d-food-reconstruction-challenge:page:4:abstract"
+      ],
+      "uncertainty_notes": [
+        "Current page dates/edits and organizer roles are unverified. Reports of earlier specifications are attributed to participants, not treated as recovered archives."
+      ],
+      "missing_evidence": [
+        "Contemporaneous Evaluation/Description versions and linked evaluator files, mesh outputs, reference meshes and submission-specific transformation files."
+      ]
+    },
+    {
+      "group_id": "g6",
+      "evaluation_decision": "Whether Phase 1 should include public objects after the rule was restated",
+      "candidate_uids": [
+        "cvpr-metafood-3d-food-reconstruction-challenge::507926::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "After May 27 all-20 rule restatement; requests reconsideration."
+      },
+      "additional_thread_ids": [
+        "507943",
+        "507859",
+        "507737"
+      ],
+      "document_source_ids": [
+        "cvpr-metafood-3d-food-reconstruction-challenge:page:0:data-description",
+        "cvpr-metafood-3d-food-reconstruction-challenge:page:1:Description",
+        "cvpr-metafood-3d-food-reconstruction-challenge:page:2:Evaluation Criteria",
+        "cvpr-metafood-3d-food-reconstruction-challenge:page:3:rules",
+        "cvpr-metafood-3d-food-reconstruction-challenge:page:4:abstract"
+      ],
+      "uncertainty_notes": [
+        "Current page dates/edits and organizer roles are unverified. Reports of earlier specifications are attributed to participants, not treated as recovered archives."
+      ],
+      "missing_evidence": [
+        "Contemporaneous Evaluation/Description versions and linked evaluator files, mesh outputs, reference meshes and submission-specific transformation files."
+      ]
+    },
+    {
+      "group_id": "g7",
+      "evaluation_decision": "Whether final ranking combines phase ranks or phase scores",
+      "candidate_uids": [
+        "cvpr-metafood-3d-food-reconstruction-challenge::507737::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "May 27 question after May 26 announcement of averaging ranks; participant reports earlier score-combination wording."
+      },
+      "additional_thread_ids": [
+        "507475",
+        "511478",
+        "508768"
+      ],
+      "document_source_ids": [
+        "cvpr-metafood-3d-food-reconstruction-challenge:page:0:data-description",
+        "cvpr-metafood-3d-food-reconstruction-challenge:page:1:Description",
+        "cvpr-metafood-3d-food-reconstruction-challenge:page:2:Evaluation Criteria",
+        "cvpr-metafood-3d-food-reconstruction-challenge:page:3:rules",
+        "cvpr-metafood-3d-food-reconstruction-challenge:page:4:abstract"
+      ],
+      "uncertainty_notes": [
+        "Current page dates/edits and organizer roles are unverified. Reports of earlier specifications are attributed to participants, not treated as recovered archives."
+      ],
+      "missing_evidence": [
+        "Contemporaneous Evaluation/Description versions and linked evaluator files, mesh outputs, reference meshes and submission-specific transformation files."
+      ]
+    },
+    {
+      "group_id": "g8",
+      "evaluation_decision": "Whether Phase 1 final evaluation covers only five private objects or all 20 objects",
+      "candidate_uids": [
+        "cvpr-metafood-3d-food-reconstruction-challenge::507737::q2"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Before May 27 14:35 reply; distinguish later policy dispute from this first coverage question."
+      },
+      "additional_thread_ids": [
+        "507943",
+        "507859",
+        "508768"
+      ],
+      "document_source_ids": [
+        "cvpr-metafood-3d-food-reconstruction-challenge:page:0:data-description",
+        "cvpr-metafood-3d-food-reconstruction-challenge:page:1:Description",
+        "cvpr-metafood-3d-food-reconstruction-challenge:page:2:Evaluation Criteria",
+        "cvpr-metafood-3d-food-reconstruction-challenge:page:3:rules",
+        "cvpr-metafood-3d-food-reconstruction-challenge:page:4:abstract"
+      ],
+      "uncertainty_notes": [
+        "Current page dates/edits and organizer roles are unverified. Reports of earlier specifications are attributed to participants, not treated as recovered archives."
+      ],
+      "missing_evidence": [
+        "Contemporaneous Evaluation/Description versions and linked evaluator files, mesh outputs, reference meshes and submission-specific transformation files."
+      ]
+    },
+    {
+      "group_id": "g9",
+      "evaluation_decision": "Whether Chamfer reductions use sums or means",
+      "candidate_uids": [
+        "cvpr-metafood-3d-food-reconstruction-challenge::507475::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "May 27 15:28 question before 19:53 reply; code upload promised for May 28."
+      },
+      "additional_thread_ids": [
+        "508282",
+        "509899"
+      ],
+      "document_source_ids": [
+        "cvpr-metafood-3d-food-reconstruction-challenge:page:0:data-description",
+        "cvpr-metafood-3d-food-reconstruction-challenge:page:1:Description",
+        "cvpr-metafood-3d-food-reconstruction-challenge:page:2:Evaluation Criteria",
+        "cvpr-metafood-3d-food-reconstruction-challenge:page:3:rules",
+        "cvpr-metafood-3d-food-reconstruction-challenge:page:4:abstract"
+      ],
+      "uncertainty_notes": [
+        "Current page dates/edits and organizer roles are unverified. Reports of earlier specifications are attributed to participants, not treated as recovered archives."
+      ],
+      "missing_evidence": [
+        "Contemporaneous Evaluation/Description versions and linked evaluator files, mesh outputs, reference meshes and submission-specific transformation files."
+      ]
+    },
+    {
+      "group_id": "g10",
+      "evaluation_decision": "What pose alignment is applied to meshes before Chamfer evaluation",
+      "candidate_uids": [
+        "cvpr-metafood-3d-food-reconstruction-challenge::501788::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "May 10 question before May 13 reply; earlier automatic-alignment regime, before May 26 participant-alignment revision."
+      },
+      "additional_thread_ids": [
+        "507475"
+      ],
+      "document_source_ids": [
+        "cvpr-metafood-3d-food-reconstruction-challenge:page:0:data-description",
+        "cvpr-metafood-3d-food-reconstruction-challenge:page:1:Description",
+        "cvpr-metafood-3d-food-reconstruction-challenge:page:2:Evaluation Criteria",
+        "cvpr-metafood-3d-food-reconstruction-challenge:page:3:rules",
+        "cvpr-metafood-3d-food-reconstruction-challenge:page:4:abstract"
+      ],
+      "uncertainty_notes": [
+        "Current page dates/edits and organizer roles are unverified. Reports of earlier specifications are attributed to participants, not treated as recovered archives."
+      ],
+      "missing_evidence": [
+        "Contemporaneous Evaluation/Description versions and linked evaluator files, mesh outputs, reference meshes and submission-specific transformation files."
+      ]
+    }
+  ],
+  "unassigned_candidates": [],
+  "grouping_notes": [
+    "All saved threads for this competition directly read. All task pages retained in each evidence bundle. Unknown author roles remain unknown."
+  ]
+}

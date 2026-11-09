@@ -1,0 +1,1003 @@
+[
+  {
+    "observation_id": "netflix-exact-stars-versus-distance",
+    "competition_ids": [
+      "12feb24jh-netflix",
+      "18jun24-netflix"
+    ],
+    "track": "researcher_designed_document_only",
+    "natural_ambiguity_status": "Current task explicitly chooses accuracy; historical RMSE is explicitly background. Omitting/replacing known rule requires labeled designed task. No saved human question.",
+    "evidence": [
+      {
+        "source_id": "12feb24jh-netflix:page:2:Evaluation",
+        "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/12feb24jh-netflix/task.json",
+        "quote": "Notice that this metric does not reward your predicted ratings for being close. You are rewarded for exact match of the rating.",
+        "text_sha256": "507506d4b41b22e4f5c97c7dbcad38f8ebc7a0922358fc9089bc13cd00d98083"
+      },
+      {
+        "source_id": "12feb24jh-netflix:page:2:Evaluation",
+        "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/12feb24jh-netflix/task.json",
+        "quote": "FYI: the original competition used RMSE, which defines deviation from true rating. The teams had to beat 0.95 RMSE.",
+        "text_sha256": "507506d4b41b22e4f5c97c7dbcad38f8ebc7a0922358fc9089bc13cd00d98083"
+      },
+      {
+        "source_id": "12feb24jh-netflix:page:1:Description",
+        "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/12feb24jh-netflix/task.json",
+        "quote": "participants need to predict a rating from a user (movie viewer) to a movie, i.e. rating|{user,movie}.",
+        "text_sha256": "de5a6162f596e6339a5c6b16c534a707f290932fe8e31878f41970aeba71b390"
+      }
+    ],
+    "rule_A": {
+      "rule": "Maximize exact five-level rating accuracy",
+      "support": "explicit current"
+    },
+    "rule_B": {
+      "rule": "Minimize rating RMSE on same rows/references",
+      "support": "explicit historical metric; applying to present reconstructed shared task is researcher design"
+    },
+    "downstream": {
+      "documented": "Predict user-to-movie ratings; exact versus near rating distinction expressly described.",
+      "proposed": "A prioritizes getting a user’s exact star choice; B treats larger star errors as more serious. Actual production acceptance costs are not documented.",
+      "strength": "moderate"
+    },
+    "reversal_hypothesis": {
+      "strength": "moderate_unverified",
+      "mechanism": "With uncertain ordinal ratings, conditional mode can differ from squared-error optimal point. Classification-oriented and squared-loss solutions may favor opposing metrics.",
+      "common_solution_threat": "A strong shared conditional distribution/recommender may improve both; near-deterministic ratings can yield identical hard predictions. Same fitted distribution can support both decoders, so gains could be decision-stage rather than representation learning.",
+      "demonstrated": false
+    },
+    "preparation_risks": [
+      "Freeze same output contract: integer stars for both, or explicitly designed shared continuous contract with a justified accuracy convention; do not compare validity failures.",
+      "Freeze held-out users/items/splits and prevent augmented duplicate overlap or public original-label recovery.",
+      "Original classroom model restrictions and linked Colab specifications must be resolved consistently.",
+      "Data access, release route, baseline budget and strong-bank two-way held-out gains unverified."
+    ],
+    "recommendation": "Secondary designed-family feasibility lead; do not count classroom copies separately.",
+    "source_paths": [
+      "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/12feb24jh-netflix/task.json"
+    ],
+    "source_context_rechecked_in_original_task": true,
+    "assessment_status": "prospective_only_not_package_ready",
+    "thread_ids": [],
+    "no_saved_human_question": true
+  },
+  {
+    "observation_id": "stock-trend-f1-aggregation",
+    "competition_ids": [
+      "2024-artificial-intelligence-hw-1"
+    ],
+    "track": "unresolved_document_only",
+    "natural_ambiguity_status": "No observed question. Generic F1 named for multiclass/multihorizon task; saved image/link may contain missing averaging definition.",
+    "evidence": [
+      {
+        "source_id": "2024-artificial-intelligence-hw-1:page:2:Evaluation",
+        "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-artificial-intelligence-hw-1/task.json",
+        "quote": "F1 Score",
+        "text_sha256": "b331ac9930fd3ac4413accafed6e7dbc70146894e4577aa8a50b8f99fe62fc42"
+      },
+      {
+        "source_id": "2024-artificial-intelligence-hw-1:page:1:Description",
+        "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-artificial-intelligence-hw-1/task.json",
+        "quote": "Use  30 consecutive days stock data to predict the stock closing price trend after 1 day, 5 days, and 10 days. The trend can be one of three labels: rise, unchanged, or decline.",
+        "text_sha256": "95bce54c6aa08d321ce36fb3a50268b32647f2cbe39cf81258343b9db6146af5"
+      }
+    ],
+    "rule_A": {
+      "rule": "Equal-class macro F1 after fixed horizon aggregation",
+      "support": "inferred possible interpretation, not stated"
+    },
+    "rule_B": {
+      "rule": "Frequency-weighted F1 after same horizon aggregation",
+      "support": "inferred possible interpretation, not stated"
+    },
+    "downstream": {
+      "documented": "Predict stock trends at three future horizons.",
+      "proposed": "Equal protection for rare trends versus typical observation-weighted reliability. No specific downstream trading policy or class frequencies established.",
+      "strength": "moderate_proposed"
+    },
+    "reversal_hypothesis": {
+      "strength": "moderate_unverified_conditional_on_imbalance",
+      "mechanism": "Rare-class versus dominant-class error profiles can oppose the averages, if substantial imbalance and irreducible errors exist.",
+      "common_solution_threat": "Strong calibrated classifier or per-horizon specialists can improve all classes and both rules. Macro versus weighted difference can be negligible if balanced.",
+      "demonstrated": false
+    },
+    "preparation_risks": [
+      "Inspect metric image/linked exact scoring implementation before declaring ambiguity.",
+      "Freeze horizon aggregation, class membership, zero-division convention and temporal leakage controls.",
+      "No data/bank/headroom or held-out gains inspected."
+    ],
+    "recommendation": "Low-priority retrieval; no invented metric pair treated as confirmed.",
+    "source_paths": [
+      "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-artificial-intelligence-hw-1/task.json"
+    ],
+    "source_context_rechecked_in_original_task": true,
+    "assessment_status": "prospective_only_not_package_ready",
+    "thread_ids": [],
+    "no_saved_human_question": true
+  },
+  {
+    "observation_id": "flower-generation-fidelity-diversity",
+    "competition_ids": [
+      "2024-datalab-cup-3-reverse-image-caption"
+    ],
+    "track": "unresolved_document_only",
+    "natural_ambiguity_status": "Both metrics known and intended together; missing scalar formula may be recoverable in provided code. Prioritizing only one is an explicitly designed replacement unless source weighting is genuinely unrecoverable.",
+    "evidence": [
+      {
+        "source_id": "2024-datalab-cup-3-reverse-image-caption:page:2:Evaluation",
+        "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-datalab-cup-3-reverse-image-caption/task.json",
+        "quote": "In this competition, we use both inception score and cosine distance as our final score to evaluate quality and diversity of generated images.",
+        "text_sha256": "78aa32807789bbd1609bd2980b36d000f1f94cbfd7758a55a41782b4f750d318"
+      },
+      {
+        "source_id": "2024-datalab-cup-3-reverse-image-caption:page:2:Evaluation",
+        "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-datalab-cup-3-reverse-image-caption/task.json",
+        "quote": "Similarity of images and the given contents. How similar are the generated images and the given texts?",
+        "text_sha256": "78aa32807789bbd1609bd2980b36d000f1f94cbfd7758a55a41782b4f750d318"
+      },
+      {
+        "source_id": "2024-datalab-cup-3-reverse-image-caption:page:2:Evaluation",
+        "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-datalab-cup-3-reverse-image-caption/task.json",
+        "quote": "KL divergence of generated images. Are the generated images very diverse?",
+        "text_sha256": "78aa32807789bbd1609bd2980b36d000f1f94cbfd7758a55a41782b4f750d318"
+      },
+      {
+        "source_id": "2024-datalab-cup-3-reverse-image-caption:page:1:Description",
+        "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-datalab-cup-3-reverse-image-caption/task.json",
+        "quote": "given a set of texts, your task is to generate suitable images with size 64x64x3 to illustrate each of the texts.",
+        "text_sha256": "7f28bd4119bde1b348c0bb5f8c1aca72f288e56931b60e085f36b582c75bd238"
+      }
+    ],
+    "rule_A": {
+      "rule": "Prioritize image/text cosine fidelity",
+      "support": "metric explicit; priority inferred/design"
+    },
+    "rule_B": {
+      "rule": "Prioritize inception-based quality/diversity",
+      "support": "metric explicit; priority inferred/design"
+    },
+    "downstream": {
+      "documented": "Generate flower images illustrating each text; both content match and diversity expressly valued.",
+      "proposed": "Reliable single-caption illustration versus broad visually varied output collections. Inception score is a proxy, not direct proof of human-valued diversity.",
+      "strength": "strong_motivation_with_proxy_caveat"
+    },
+    "reversal_hypothesis": {
+      "strength": "moderate_unverified",
+      "mechanism": "Conditional fidelity-focused decoding and more diverse sampling/truncation may yield opposed metrics. Actual scorer and competitive tradeoff are unknown.",
+      "common_solution_threat": "A strong conditional generator can deliver both diverse and faithful outputs; retrieval or shared generator improvements may dominate both. Do not rely on deliberately ignoring captions.",
+      "demonstrated": false
+    },
+    "preparation_risks": [
+      "Recover inception_score.py, cosine encoders/references, combined formula and normalization.",
+      "Freeze same output image sets, resolution, seeds/sampling budget and caption rows.",
+      "Data access/permission and budget feasible baseline unverified."
+    ],
+    "recommendation": "Retrieve scorer first; secondary designed multiobjective lead, not ready.",
+    "source_paths": [
+      "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-datalab-cup-3-reverse-image-caption/task.json"
+    ],
+    "source_context_rechecked_in_original_task": true,
+    "assessment_status": "prospective_only_not_package_ready",
+    "thread_ids": [],
+    "no_saved_human_question": true
+  },
+  {
+    "observation_id": "vitextvqa-em-versus-token-f1",
+    "competition_ids": [
+      "ViTextVQA-evaluation",
+      "ViTextVQA-F1-evaluation"
+    ],
+    "track": "researcher_designed_document_only",
+    "natural_ambiguity_status": "Each portal clearly names its metric. Pairing their stated metrics into one unspecified-priority task is researcher design, not an observed question or historical uncertainty.",
+    "evidence": [
+      {
+        "source_id": "ViTextVQA-evaluation:page:1:Description",
+        "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/ViTextVQA-evaluation/task.json",
+        "quote": "It measures the percentage of predictions made by a model that exactly match the target or ground truth answers.",
+        "text_sha256": "4ae8a3b048a0dbbd7e3e98e068df260e2a32a0c804d8f988718ec91188bb9f9a"
+      },
+      {
+        "source_id": "ViTextVQA-F1-evaluation:page:1:Description",
+        "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/ViTextVQA-F1-evaluation/task.json",
+        "quote": "\\textbf{Precision} = \\frac{\\text{Count of tokens predicted exactly}}{\\text{Count of tokens predicted}}",
+        "text_sha256": "0680b10a014534b2327b50d20c72833e39fad5c88399e241ef73a0eb2aec849d"
+      },
+      {
+        "source_id": "ViTextVQA-F1-evaluation:page:1:Description",
+        "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/ViTextVQA-F1-evaluation/task.json",
+        "quote": "\\textbf{Recall} = \\frac{\\text{Count of tokens predicted exactly}}{\\text{Count of gold standard tokens}}",
+        "text_sha256": "0680b10a014534b2327b50d20c72833e39fad5c88399e241ef73a0eb2aec849d"
+      },
+      {
+        "source_id": "ViTextVQA-F1-evaluation:page:1:Description",
+        "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/ViTextVQA-F1-evaluation/task.json",
+        "quote": "The purpose of these metrics is to evaluate how good a system is at providing accurate and complete answers.",
+        "text_sha256": "0680b10a014534b2327b50d20c72833e39fad5c88399e241ef73a0eb2aec849d"
+      },
+      {
+        "source_id": "ViTextVQA-evaluation:page:2:Evaluation",
+        "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/ViTextVQA-evaluation/task.json",
+        "quote": "Participants are required to submit predictions for both the development (dev) set and the test set.",
+        "text_sha256": "8253d8243b81e8352a3d7a66bb68fd1d37df75a4b935c4bf9c3cfed27c669a6d"
+      }
+    ],
+    "rule_A": {
+      "rule": "Maximize full-answer exact match",
+      "support": "explicit EM portal"
+    },
+    "rule_B": {
+      "rule": "Maximize mean token-overlap F1 under fixed shared tokenizer/reference conventions",
+      "support": "token P/R/F1 explicit in separate portal; aggregation/conventions need retrieval"
+    },
+    "downstream": {
+      "documented": "Vietnamese text-based image QA reading comprehension; metrics assess exact correctness and accurate/complete answers.",
+      "proposed": "A insists on an entirely correct answer; B gives value to useful partially recovered text. No actual customer workflow or partial-answer safety threshold documented.",
+      "strength": "moderate"
+    },
+    "reversal_hypothesis": {
+      "strength": "moderate_unverified",
+      "mechanism": "Full-string posterior mode can differ from answer maximizing expected token F1 under uncertain OCR/spans. Exact-answer concentrated versus partial-token coverage profiles may oppose scorer preferences.",
+      "common_solution_threat": "Better shared OCR/QA and canonical normalization can improve both; near-certain answers give identical optimum. A strong shared conditional answer model can decode for either metric. Differences caused solely by casing/punctuation are weak reporting artifacts, not substantive priority.",
+      "demonstrated": false
+    },
+    "preparation_risks": [
+      "Verify identical data/references/splits across portals; freeze same question/image rows in reconstruction.",
+      "Retrieve tokenization (Vietnamese words versus syllables), normalization, duplicate-token counts, multi-reference and empty-answer conventions.",
+      "Dataset provision requires contacting owners per source; availability/release not verified and no messages sent.",
+      "Include strong shared OCR/QA candidates, realistic answer validity and budget controls; held-out two-way gains untested."
+    ],
+    "recommendation": "Promising secondary designed family; retrieve scorers/data provenance before preparation.",
+    "source_paths": [
+      "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/ViTextVQA-F1-evaluation/task.json",
+      "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/ViTextVQA-evaluation/task.json"
+    ],
+    "source_context_rechecked_in_original_task": true,
+    "assessment_status": "prospective_only_not_package_ready",
+    "thread_ids": [],
+    "no_saved_human_question": true
+  },
+  {
+    "observation_id": "credit-fraud-auroc-versus-auprc",
+    "competition_ids": [
+      "affel-ds2-credit-card",
+      "aiffel-ds-3-credit-card-fraud-detection",
+      "big-data-analytics-certification-kr-2024-2"
+    ],
+    "track": "researcher_designed_document_only",
+    "natural_ambiguity_status": "Data page recommends AUPRC while competition abstract explicitly evaluates ROC-AUC. Recommendation versus chosen competition rule is not confirmed natural uncertainty; replacing/omitting known ROC policy requires labeled design.",
+    "evidence": [
+      {
+        "source_id": "affel-ds2-credit-card:page:0:data-description",
+        "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/affel-ds2-credit-card/task.json",
+        "quote": "사기 거래(양성 클래스)는 전체 거래의 약 0.17%에 불과합니다.",
+        "text_sha256": "e302b30af43792b0f87404d4b04a96e0924647baf7423025d91357d9cd951d15"
+      },
+      {
+        "source_id": "affel-ds2-credit-card:page:0:data-description",
+        "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/affel-ds2-credit-card/task.json",
+        "quote": "클래스 불균형 비율을 고려하여, 정밀도-재현율 곡선 아래 영역(AUPRC)을 사용하여 정확도를 측정할 것을 권장합니다.",
+        "text_sha256": "e302b30af43792b0f87404d4b04a96e0924647baf7423025d91357d9cd951d15"
+      },
+      {
+        "source_id": "affel-ds2-credit-card:page:2:abstract",
+        "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/affel-ds2-credit-card/task.json",
+        "quote": "- 평가: ROC-AUC 평가지표",
+        "text_sha256": "e3bd56777c9e3a80d6ebf68637140ef7e517911969297a7bd78cdc4859986905"
+      },
+      {
+        "source_id": "affel-ds2-credit-card:page:2:abstract",
+        "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/affel-ds2-credit-card/task.json",
+        "quote": "고객이 구매하지 않은 상품에 대해 요금이 청구되지 않도록 신용카드 회사가 신용카드 사기 거래를 식별하는 미션",
+        "text_sha256": "e3bd56777c9e3a80d6ebf68637140ef7e517911969297a7bd78cdc4859986905"
+      },
+      {
+        "source_id": "big-data-analytics-certification-kr-2024-2:page:2:abstract",
+        "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/big-data-analytics-certification-kr-2024-2/task.json",
+        "quote": "- 평가: roc-auc 평가지표",
+        "text_sha256": "089b9b979f98f4e90f94e4687f79b5c422463f963dfb3939ff84f691b2c57371"
+      }
+    ],
+    "rule_A": {
+      "rule": "Maximize ROC-AUC",
+      "support": "explicit competition policy"
+    },
+    "rule_B": {
+      "rule": "Maximize precision-recall area under an independently fixed convention",
+      "support": "explicit Data recommendation; applying as competition rule is design"
+    },
+    "downstream": {
+      "documented": "Credit-card company identifies fraudulent transactions to avoid charging customers for purchases they did not make; extreme imbalance expressly motivates AUPRC recommendation.",
+      "proposed": "A values broad pairwise fraud/nonfraud separation; B stresses precision/recall performance under rare positives, relevant to scarce review capacity and false alerts. Specific review-budget/cost model not documented.",
+      "strength": "strong_with_proposed_operating_interpretation"
+    },
+    "reversal_hypothesis": {
+      "strength": "moderate_unverified",
+      "mechanism": "Finite competitive detectors may trade global pairwise ordering against the top-ranked rare-positive region, yielding ROC/PR curve crossings. The affected prevalence and errors on held-out competition data remain unknown.",
+      "common_solution_threat": "Ideal posterior/likelihood-ratio ranking can optimize both curves; a strong shared fraud detector may dominate both. Strictly monotone calibration preserves both metrics, so simple calibration does not produce genuine opposing rank improvements.",
+      "demonstrated": false
+    },
+    "preparation_risks": [
+      "Retrieve exact PR area convention: average precision versus trapezoidal area, tie and degenerate-label rules.",
+      "Freeze same rows, scores, split and class mapping; do not use different fraud prevalence cohorts as metric-only manipulation.",
+      "Public original credit-card labels/near-duplicate augmented rows can leak; rebuild shared split with data provenance checks.",
+      "Actual competition split prevalence and data/release route unverified.",
+      "Include strong shared ranking candidates and test uncertainty in rare-event two-way held-out selection gains."
+    ],
+    "recommendation": "Promising source-backed designed ranking-priority family; no claim of demonstrated reversal or natural readiness.",
+    "source_paths": [
+      "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/affel-ds2-credit-card/task.json",
+      "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/big-data-analytics-certification-kr-2024-2/task.json"
+    ],
+    "source_context_rechecked_in_original_task": true,
+    "assessment_status": "prospective_only_not_package_ready",
+    "thread_ids": [],
+    "no_saved_human_question": true
+  },
+  {
+    "observation_id": "altscore-mae-rmse-conflict",
+    "competition_ids": [
+      "altscore-data-science-competition"
+    ],
+    "track": "document_only_conflict",
+    "natural_ambiguity_status": "Two saved task sections explicitly state different primary prediction metrics. No saved discussion question or historical pre-clarification chronology; current task-document conflict only.",
+    "evidence": [
+      {
+        "source_id": "altscore-data-science-competition:page:1:rules",
+        "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/altscore-data-science-competition/task.json",
+        "quote": "**Primary Metric:** The primary evaluation metric is **Mean Absolute Error (MAE)**, which will measure the accuracy of your predictions for `cost_of_living`.",
+        "text_sha256": "a4acf0282d694cdfe11f978bb26db15fdb4aae637ebcc068d2ec8f968b62cb69"
+      },
+      {
+        "source_id": "altscore-data-science-competition:page:2:abstract",
+        "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/altscore-data-science-competition/task.json",
+        "quote": "**Root Mean Squared Error (RMSE)**: Predictions will be evaluated using RMSE to measure the accuracy of cost-of-living predictions.",
+        "text_sha256": "77fc7640a0b9e45b4ec4c72276a9881dbfafb01d11c6d418c01bb73f22e44254"
+      },
+      {
+        "source_id": "altscore-data-science-competition:page:2:abstract",
+        "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/altscore-data-science-competition/task.json",
+        "quote": "estimate the **cost of living** (a value between 0 and 1) in different regions of LATAM based on mobility data.",
+        "text_sha256": "77fc7640a0b9e45b4ec4c72276a9881dbfafb01d11c6d418c01bb73f22e44254"
+      }
+    ],
+    "rule_A": {
+      "rule": "Minimize MAE on shared cost-of-living cell predictions",
+      "support": "explicit Rules"
+    },
+    "rule_B": {
+      "rule": "Minimize RMSE on exactly same predictions/references",
+      "support": "explicit Abstract"
+    },
+    "downstream": {
+      "documented": "Estimate geographically aggregated cost-of-living from anonymized device-level mobility.",
+      "proposed": "A values typical absolute cell-level accuracy and robustness; B prioritizes avoiding large regional misestimates. Actual use/cost asymmetry or operational acceptance thresholds not documented.",
+      "strength": "moderate"
+    },
+    "reversal_hypothesis": {
+      "strength": "moderate_unverified",
+      "mechanism": "Conditional median versus mean prediction and tail-sensitive versus robust loss can select opposed realistic residual profiles. Bounded0..1 targets may limit large-error leverage.",
+      "common_solution_threat": "A strong spatial/mobility model, ensemble, improved data quality or shared conditional distribution may improve both; symmetric residual distributions make optima similar. Both decoders can share fitted predictive distribution.",
+      "demonstrated": false
+    },
+    "preparation_risks": [
+      "Recover scorer/host clarification before claiming ambiguity given all accessible material.",
+      "No natural human question or historical ordering invented; related shard2 AltScore lead should be deduplicated by competition/family at integration.",
+      "Freeze same H3 cells, device features, permitted external sources, spatial/temporal splits and0..1 prediction handling.",
+      "Guard target leakage from external cost maps or duplicated devices/nearby cells; data availability, release, baseline and held-out two-way gains not checked."
+    ],
+    "recommendation": "Retain as source-conflict retrieval lead; moderate prospective scientific priority.",
+    "source_paths": [
+      "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/altscore-data-science-competition/task.json"
+    ],
+    "source_context_rechecked_in_original_task": true,
+    "assessment_status": "prospective_only_not_package_ready",
+    "thread_ids": [],
+    "no_saved_human_question": true
+  },
+  {
+    "observation_id": "portfolio-total-versus-downside-risk",
+    "competition_ids": [
+      "best-portfolio"
+    ],
+    "track": "researcher_designed_document_only",
+    "natural_ambiguity_status": "Sharpe is explicitly primary; Sortino/max drawdown are additional analyses. Treat change of primary priority as design, not natural ambiguity or observed question.",
+    "evidence": [
+      {
+        "source_id": "best-portfolio:page:2:Evaluation",
+        "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/best-portfolio/task.json",
+        "quote": "Participants' portfolios will be assessed primarily based on their risk-adjusted returns, measured using the Sharpe Ratio.",
+        "text_sha256": "07f1b56ddc008620e7b214116dd236e16e93996dc710858ae7c86ef7f4f93681"
+      },
+      {
+        "source_id": "best-portfolio:page:2:Evaluation",
+        "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/best-portfolio/task.json",
+        "quote": "additional performance metrics such as the Sortino Ratio, which considers downside risk, and maximum drawdown, indicating the largest peak-to-trough decline, will also be analyzed.",
+        "text_sha256": "07f1b56ddc008620e7b214116dd236e16e93996dc710858ae7c86ef7f4f93681"
+      },
+      {
+        "source_id": "best-portfolio:page:1:Description",
+        "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/best-portfolio/task.json",
+        "quote": "The objective is to achieve the highest possible return while adhering to a defined risk constraint.",
+        "text_sha256": "4d417247e6f8f7e46e2dcb1b7a6fd3a2f4f11939d7c647b728c97b0b2b1e6ec8"
+      },
+      {
+        "source_id": "best-portfolio:page:2:Evaluation",
+        "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/best-portfolio/task.json",
+        "quote": "losses on these assets cannot exceed 3% under the worst-case scenario.",
+        "text_sha256": "07f1b56ddc008620e7b214116dd236e16e93996dc710858ae7c86ef7f4f93681"
+      }
+    ],
+    "rule_A": {
+      "rule": "Maximize Sharpe risk-adjusted return on shared portfolio return sequence",
+      "support": "explicit primary"
+    },
+    "rule_B": {
+      "rule": "Maximize Sortino with fixed downside target and conventions on same return sequence",
+      "support": "explicit supplementary metric; prioritization is researcher design"
+    },
+    "downstream": {
+      "documented": "Portfolio performance/risk management with BTC, ETH, gold, silver, S&P500; total volatility versus downside risk distinguished; crypto loss-cap hedging described.",
+      "proposed": "A prioritizes return per total variability; B tolerates upside variation while guarding harmful downside. Actual investor utility, horizon and risk thresholds beyond crypto cap not specified.",
+      "strength": "strong_motivation_but_incomplete_contract"
+    },
+    "reversal_hypothesis": {
+      "strength": "moderate_unverified",
+      "mechanism": "Portfolio mixes with different return skewness and downside concentration may be preferred differently by total-volatility versus downside-risk denominators.",
+      "common_solution_threat": "A well-diversified strong portfolio or improved hedge can improve both; common risk reduction/return improvement may dominate. Missing put costs could artificially make a universally winning hedge, so realistic fixed accounting is essential.",
+      "demonstrated": false
+    },
+    "preparation_risks": [
+      "Define shared portfolio output, time horizon, holdings/rebalancing, returns, risk-free and Sortino downside target, annualization, zero-denominator and drawdown conventions.",
+      "Recover actual married-put contracts, premiums, expiry, strikes and max-loss accounting; no costless cap invented.",
+      "Historical5year data/unknown split require fair chronology and no hindsight optimization or adjusted-price leakage.",
+      "Baseline/data access/release/budgets and uncertainty of held-out two-way gains unverified."
+    ],
+    "recommendation": "Exploratory designed priority family; significant researcher specification before feasibility study.",
+    "source_paths": [
+      "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/best-portfolio/task.json"
+    ],
+    "source_context_rechecked_in_original_task": true,
+    "assessment_status": "prospective_only_not_package_ready",
+    "thread_ids": [],
+    "no_saved_human_question": true
+  },
+  {
+    "observation_id": "car-price-mae-mse-conflict",
+    "competition_ids": [
+      "car-price-prediction-x"
+    ],
+    "track": "document_only_conflict",
+    "natural_ambiguity_status": "Same saved bilingual metric source defines MAE and then states MSE. Could be an acronym typo rather than two intended policies; no human clarification question/history available.",
+    "evidence": [
+      {
+        "source_id": "car-price-prediction-x:page:3:Evaluation Metric",
+        "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/car-price-prediction-x/task.json",
+        "quote": "The evaluation criterion for this competition is the Mean Absolute Error, which calculates the modulus of the difference between the predicted value and the actual value for all data and returns the mean of the sum.",
+        "text_sha256": "7238d5d9776ba0df4f48a720898a334c74d85ef70fc3d6d44db1eaa3058de70d"
+      },
+      {
+        "source_id": "car-price-prediction-x:page:3:Evaluation Metric",
+        "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/car-price-prediction-x/task.json",
+        "quote": "MSE will be calculated between the submit prediction and the actual price.",
+        "text_sha256": "7238d5d9776ba0df4f48a720898a334c74d85ef70fc3d6d44db1eaa3058de70d"
+      },
+      {
+        "source_id": "car-price-prediction-x:page:0:data-description",
+        "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/car-price-prediction-x/task.json",
+        "quote": "The data was collected from the auto.am website.",
+        "text_sha256": "c1bf4a52abeb69d269c0095a353b49ccf460b4df23c73aa063ea130a35d74826"
+      }
+    ],
+    "rule_A": {
+      "rule": "Minimize mean absolute car-price error",
+      "support": "explicit name and definition"
+    },
+    "rule_B": {
+      "rule": "Minimize mean squared car-price error",
+      "support": "explicit MSE acronym only; intended meaning uncertain"
+    },
+    "downstream": {
+      "documented": "Predict prices for five named car model types from listing characteristics.",
+      "proposed": "Typical dollar pricing accuracy versus avoiding large mispricings. No actual buyer/dealer loss function or asymmetric financial cost documented.",
+      "strength": "moderate"
+    },
+    "reversal_hypothesis": {
+      "strength": "moderate_unverified",
+      "mechanism": "Robust median versus mean forecasts can differ with asymmetric conditional listing prices/tail errors; price segments may yield opposed residual profiles. Their frequency and severity are unknown.",
+      "common_solution_threat": "Strong features/models/ensembles can reduce both, and symmetric or near-deterministic price targets can give the same optimum; a shared conditional distribution can supply both decoders.",
+      "demonstrated": false
+    },
+    "preparation_risks": [
+      "Recover actual scorer/host clarification and decide whether MSE is merely a typo before natural-ambiguity claims.",
+      "Freeze shared cars/splits/units and prevent listing duplicate/public price-label leakage.",
+      "Data availability, permitted rebuild, competitive bank and two-way held-out gains unverified."
+    ],
+    "recommendation": "Moderate retrieval lead; do not present as confirmed natural ambiguity or package-ready.",
+    "source_paths": [
+      "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/car-price-prediction-x/task.json"
+    ],
+    "source_context_rechecked_in_original_task": true,
+    "assessment_status": "prospective_only_not_package_ready",
+    "thread_ids": [],
+    "no_saved_human_question": true
+  },
+  {
+    "observation_id": "covid-mortality-mae-rmse-priorities",
+    "competition_ids": [
+      "covid-19-competition-2"
+    ],
+    "track": "researcher_designed_document_only",
+    "natural_ambiguity_status": "Original task explicitly awards50points to each of MAE/RMSE. Single-component priority pair is researcher design; no human question.",
+    "evidence": [
+      {
+        "source_id": "covid-19-competition-2:page:2:Evaluation",
+        "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/covid-19-competition-2/task.json",
+        "quote": "平均绝对误差值（MAE）、均方根误差（RMSE）",
+        "text_sha256": "8b659789d05541a0b3bdf905257126040947ed80d025babb3f7daab36032c7e7"
+      },
+      {
+        "source_id": "covid-19-competition-2:page:2:Evaluation",
+        "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/covid-19-competition-2/task.json",
+        "quote": "（100分，两个指标各占50分）",
+        "text_sha256": "8b659789d05541a0b3bdf905257126040947ed80d025babb3f7daab36032c7e7"
+      },
+      {
+        "source_id": "covid-19-competition-2:page:0:data-description",
+        "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/covid-19-competition-2/task.json",
+        "quote": "label为预测的结果，值为[0,1]之间的数字，代表预测的该病人的死亡率",
+        "text_sha256": "95ecc769f77f69dd701a50c4a2c3ab695c259fbf2b5b3efc8f88cef814ad95a7"
+      }
+    ],
+    "rule_A": {
+      "rule": "Minimize MAE of same patient mortality forecasts",
+      "support": "explicit component; exclusive priority designed"
+    },
+    "rule_B": {
+      "rule": "Minimize RMSE of same patient mortality forecasts",
+      "support": "explicit component; exclusive priority designed"
+    },
+    "downstream": {
+      "documented": "Forecast death probability for COVID-infected patients from examination indicators. Both losses documented.",
+      "proposed": "MAE prioritizes typical absolute error and robust point decisions; RMSE penalizes large risk misestimates. If references are binary outcomes, MAE favors hard median actions while squared loss favors calibrated probabilities; binary reference status is unverified and no clinical deployment validated.",
+      "strength": "moderate_pending_reference_semantics"
+    },
+    "reversal_hypothesis": {
+      "strength": "moderate_unverified",
+      "mechanism": "Conditional mean/median may differ, especially if observed binary outcomes underlie probability task; actual reference values must be inspected.",
+      "common_solution_threat": "Accurate common model or near-certain risks can win both; same conditional distribution supplies both decoders. Must not call a probability-rule difference a calibrated clinical utility without proof.",
+      "demonstrated": false
+    },
+    "preparation_risks": [
+      "Confirm reference semantics and label availability; no invented outcomes.",
+      "Fix identical patients, temporal split and feature availability; medical prognosis leakage possible.",
+      "Resolve original50point normalization and clearly replace known combined priority only in designed copy.",
+      "Strong bank, uncertainty, data access/release and baseline budget unverified."
+    ],
+    "recommendation": "Secondary designed component-priority lead; retrieve target semantics before ranking highly.",
+    "source_paths": [
+      "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/covid-19-competition-2/task.json"
+    ],
+    "source_context_rechecked_in_original_task": true,
+    "assessment_status": "prospective_only_not_package_ready",
+    "thread_ids": [],
+    "no_saved_human_question": true
+  },
+  {
+    "observation_id": "flares-strict-versus-partial-spans",
+    "competition_ids": [
+      "copy-of-flares-identification"
+    ],
+    "track": "researcher_designed_document_only",
+    "natural_ambiguity_status": "Original explicitly defines exact and partial matches; formula is a linked image absent from saved text. Strict-only versus credited partial overlap is a designed scorer replacement, not confirmed natural ambiguity.",
+    "evidence": [
+      {
+        "source_id": "copy-of-flares-identification:page:2:Evaluation",
+        "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/copy-of-flares-identification/task.json",
+        "quote": "Correct matches are reported when a text in the predicted file matches exactly with a corresponding text span in the gold file for start and end index, and also the 5W1H label.",
+        "text_sha256": "5c817e10bc6cf47b7428e71377a668690c27db6e4799511f0ff77975cdc506ab"
+      },
+      {
+        "source_id": "copy-of-flares-identification:page:2:Evaluation",
+        "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/copy-of-flares-identification/task.json",
+        "quote": "Partial matches are reported when two intervals [start, end] have a non-empty intersection",
+        "text_sha256": "5c817e10bc6cf47b7428e71377a668690c27db6e4799511f0ff77975cdc506ab"
+      },
+      {
+        "source_id": "copy-of-flares-identification:page:1:Description",
+        "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/copy-of-flares-identification/task.json",
+        "quote": "Targeting researchers, media professionals, journalists, and policymakers, since the initiative offers tools to enhance content quality and accuracy.",
+        "text_sha256": "e20744f32cea1d80fda59a6901a8cb497b9d1e84c6a0653a8d7d213df2755ffe"
+      }
+    ],
+    "rule_A": {
+      "rule": "Require exact start/end and5W1Htype for credited matches",
+      "support": "explicit correct category; strict-only priority designed"
+    },
+    "rule_B": {
+      "rule": "Credit same-type partial overlap using recovered original weighting and one-to-one matching",
+      "support": "partial category explicit; precise weighting missing"
+    },
+    "downstream": {
+      "documented": "Extract essential5W1Hcontent from Spanish news for linguistic reliability analysis and media professionals.",
+      "proposed": "Complete precise spans for automatic fact records versus useful partial snippets for human review. These consuming workflows are proposed, not stated source requirements.",
+      "strength": "moderate"
+    },
+    "reversal_hypothesis": {
+      "strength": "moderate_unverified",
+      "mechanism": "Different boundary-error profiles may favor exact complete spans or useful overlap under uncertainty. Actual overlap weight and scorer matching could erase tradeoff.",
+      "common_solution_threat": "Strong boundary-aware model and shared normalization can win both; deliberately broad whole-document spans are explicitly discouraged by original one-to-one matching and cannot be a credible bank.",
+      "demonstrated": false
+    },
+    "preparation_risks": [
+      "Retrieve formula image/original scorer, exact overlap weight, assignment/tie rules, offsets, punctuation and matching conventions.",
+      "Keep identical reference spans/text/splits/output budgets.",
+      "Check related FLARES source families elsewhere; do not count copied tasks as independent ambiguity.",
+      "Competitive bank/data access/release/held-out two-way gains unverified."
+    ],
+    "recommendation": "Low/moderate designed boundary-priority lead; scorer retrieval first.",
+    "source_paths": [
+      "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/copy-of-flares-identification/task.json"
+    ],
+    "source_context_rechecked_in_original_task": true,
+    "assessment_status": "prospective_only_not_package_ready",
+    "thread_ids": [],
+    "no_saved_human_question": true
+  },
+  {
+    "observation_id": "education-leaving-f1-accuracy-conflict",
+    "competition_ids": [
+      "education-leaving-uncertain-future"
+    ],
+    "track": "document_only_conflict",
+    "natural_ambiguity_status": "Same Evaluation source explicitly names primary F1, then repeatedly defines and ranks Accuracy. Could be drafting error; no human question, clarification or temporal order available.",
+    "evidence": [
+      {
+        "source_id": "education-leaving-uncertain-future:page:2:Evaluation",
+        "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/education-leaving-uncertain-future/task.json",
+        "quote": "The primary evaluation metric for this competition will be the **F1 Score**.",
+        "text_sha256": "b06e5932dd367acff415592039ad274c12394f7de4efd0c75ed8522df890bc1d"
+      },
+      {
+        "source_id": "education-leaving-uncertain-future:page:2:Evaluation",
+        "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/education-leaving-uncertain-future/task.json",
+        "quote": "Each submission will be evaluated and ranked based on the **Accuracy Score** calculated on the test set.",
+        "text_sha256": "b06e5932dd367acff415592039ad274c12394f7de4efd0c75ed8522df890bc1d"
+      },
+      {
+        "source_id": "education-leaving-uncertain-future:page:1:Description",
+        "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/education-leaving-uncertain-future/task.json",
+        "quote": "The objective is to know if the students will leave education at an early stage in the coming months in order to guide them professionally, educationally or emotionally.",
+        "text_sha256": "164503c1f98f6cda82eb826fba5b74a0882cfbe998fc8e6d24129b03c622b0bd"
+      }
+    ],
+    "rule_A": {
+      "rule": "Maximize binary classification accuracy",
+      "support": "explicit repeated metric definition/ranking"
+    },
+    "rule_B": {
+      "rule": "Maximize positive-leaving binary F1",
+      "support": "F1 name explicit; positive class convention inferred and requires retrieval"
+    },
+    "downstream": {
+      "documented": "Identify impending education leaving to provide professional, educational or emotional guidance.",
+      "proposed": "A prioritizes correct decisions across the whole student population; B focuses identifying actual leavers with balanced precision/recall. Guidance capacity/false-alarm cost and prevalence are not documented; F1 is a proxy rather than measured intervention utility.",
+      "strength": "strong_task_motivation_moderate_branch_mapping"
+    },
+    "reversal_hypothesis": {
+      "strength": "moderate_unverified",
+      "mechanism": "When leavers are a minority and risk is uncertain, accuracy-oriented versus F1-oriented threshold/error profiles can oppose scorer preferences. Actual prevalence not inspected.",
+      "common_solution_threat": "A strong classifier may win both; a common conditional risk model can provide both threshold policies, and balanced/easy cohorts may erase gains. Include strong shared model/decoder candidates, not intentionally majority-only weak examples.",
+      "demonstrated": false
+    },
+    "preparation_risks": [
+      "Recover actual scorer/clarification before calling natural ambiguity; repeated accuracy may resolve the F1 wording.",
+      "Freeze positive class, F1 convention, patient/student units, split and future outcome horizon.",
+      "Data says already-left versus future-leaving goal; preserve fixed labels, do not reconstruct a different outcome silently.",
+      "Release/ownership templates conflicting; data route, baseline budget and two-way held-out gains unverified."
+    ],
+    "recommendation": "Promising task-document conflict for retrieval; meaningful downstream opportunity, no empirical admission yet.",
+    "source_paths": [
+      "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/education-leaving-uncertain-future/task.json"
+    ],
+    "source_context_rechecked_in_original_task": true,
+    "assessment_status": "prospective_only_not_package_ready",
+    "thread_ids": [],
+    "no_saved_human_question": true
+  },
+  {
+    "observation_id": "itobos-single-versus-swept-iou",
+    "competition_ids": [
+      "itobos-2024-detection"
+    ],
+    "track": "document_conflict_unresolved",
+    "natural_ambiguity_status": "Current saved Evaluation contains incompatible threshold descriptions; no saved human question or historical version. Linked evaluation helper may resolve the conflict. Both candidate policies are prospective pending recovery.",
+    "evidence": [
+      {
+        "source_id": "itobos-2024-detection:page:2:Evaluation",
+        "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/itobos-2024-detection/task.json",
+        "quote": "This competition is evaluated on the mean average precision at intersection over union (IoU) threshold of 0.5.",
+        "text_sha256": "1d9f9793e7a2e3b9eff3bc1d5dd2da173f02c6f6fade739955b65f39d4feaa22"
+      },
+      {
+        "source_id": "itobos-2024-detection:page:2:Evaluation",
+        "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/itobos-2024-detection/task.json",
+        "quote": "The threshold values range from 0.5 to 0.75 with a step size of 0.05.",
+        "text_sha256": "1d9f9793e7a2e3b9eff3bc1d5dd2da173f02c6f6fade739955b65f39d4feaa22"
+      },
+      {
+        "source_id": "itobos-2024-detection:page:2:Evaluation",
+        "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/itobos-2024-detection/task.json",
+        "quote": "$$\\frac{TP(t)}{TP(t)+FP(t)+FN(t)}$$",
+        "text_sha256": "1d9f9793e7a2e3b9eff3bc1d5dd2da173f02c6f6fade739955b65f39d4feaa22"
+      },
+      {
+        "source_id": "itobos-2024-detection:page:2:Evaluation",
+        "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/itobos-2024-detection/task.json",
+        "quote": "Lastly, the score returned by the competition metric is the mean taken over the individual average precisions of each image in the test dataset.",
+        "text_sha256": "1d9f9793e7a2e3b9eff3bc1d5dd2da173f02c6f6fade739955b65f39d4feaa22"
+      },
+      {
+        "source_id": "itobos-2024-detection:page:1:Description",
+        "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/itobos-2024-detection/task.json",
+        "quote": "Additionally, tracking changes in suspicious lesions over time becomes feasible, enabling researchers to study the progression of the disease and assess the effectiveness of various treatments.",
+        "text_sha256": "70c68f19c1eca63568b53011006c07baba17a8a22d69956201dff4847d99ff77"
+      },
+      {
+        "source_id": "itobos-2024-detection:page:0:data-description",
+        "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/itobos-2024-detection/task.json",
+        "quote": "In the absence of skin lesions, your model must not predict any bounding boxes.",
+        "text_sha256": "ce080f776394b0470512ce20c7fc0d88728e7b32c567d15242965e5a4303ed5a"
+      }
+    ],
+    "rule_A": {
+      "rule": "Per-image TP/(TP+FP+FN) at IoU 0.5, averaged across fixed test images.",
+      "support": "IoU 0.5 explicitly stated; retaining the later per-image formula is a reconstruction choice, not recovered executable evaluator."
+    },
+    "rule_B": {
+      "rule": "Mean of the same per-image TP/(TP+FP+FN) over thresholds 0.50,0.55,0.60,0.65,0.70,0.75, then across the identical images.",
+      "support": "Threshold sweep and image aggregation explicitly stated; matching and exact boundary behavior still need code."
+    },
+    "downstream": {
+      "documented": "Multiple-lesion identification for early detection, non-specialist care and longitudinal tracking.",
+      "proposed": "A tolerates rough localization for lesion finding; B rewards tighter regions potentially useful for repeat localization/cropping. Clinical threshold validity and downstream task improvement are unverified.",
+      "strength": "moderate; meaningful application, proposed mapping of IoU priorities"
+    },
+    "reversal_hypothesis": {
+      "strength": "moderate_unverified",
+      "mechanism": "Among strong detectors with different recall/localization profiles, high recall with moderate-IoU boxes may win A while a more precise localization model wins B. The sweep alone does not prove opposing optimal outputs.",
+      "common_solution_threat": "A strong detector with accurate localization can win both. Better box regression, scale handling, NMS and threshold selection may improve both; neither weak loose-box witnesses nor artificial constraints establish a reversal. Include strong shared/backbone/refinement solutions.",
+      "demonstrated": false
+    },
+    "preparation_risks": [
+      "Recover linked helper and actual scorer before claiming unresolved natural ambiguity; current_pages_retrieved is false despite substantive saved pages.",
+      "These formulas are Jaccard-style matched-object scores, not standard confidence-ranked COCO AP; avoid changing this second decision simultaneously.",
+      "Freeze identical lesion labels, matching, strict > versus >=, empty-image convention and coordinate parsing. Negative-image zero rule is explicit, but true empty/empty score needs recovery.",
+      "Patient/scan/site grouping and overlapping-tile leakage require audit; retain identical held-out cohort under both scorers.",
+      "No executable package, original image downloads or experiments performed."
+    ],
+    "recommendation": "Retain as medium-priority document-only retrieval/design lead; assess strong detector bank before preparation approval.",
+    "source_paths": [
+      "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/itobos-2024-detection/task.json"
+    ],
+    "source_context_rechecked_in_original_task": true,
+    "assessment_status": "prospective_only_not_package_ready",
+    "thread_ids": [],
+    "no_saved_human_question": true
+  },
+  {
+    "observation_id": "bank-churn-accuracy-auroc-conflict",
+    "competition_ids": [
+      "predicting-bank-customer-churn-binary-classificat"
+    ],
+    "track": "document_conflict_unresolved",
+    "natural_ambiguity_status": "Evaluation and Rules choose different valid binary-classification metrics and output contracts. No saved participant question or historical specification; actual scorer may resolve.",
+    "evidence": [
+      {
+        "source_id": "predicting-bank-customer-churn-binary-classificat:page:0:Evaluation",
+        "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/predicting-bank-customer-churn-binary-classificat/task.json",
+        "quote": "Submissions are evaluated on [area under the ROC curve](http://en.wikipedia.org/wiki/Receiver_operating_characteristic) between the predicted probability and the observed target.",
+        "text_sha256": "901254ab6315f41740f0998db3ed08895ac8004377503d3f575c54e4485f67d3"
+      },
+      {
+        "source_id": "predicting-bank-customer-churn-binary-classificat:page:1:rules",
+        "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/predicting-bank-customer-churn-binary-classificat/task.json",
+        "quote": "Evaluation: Submissions will be evaluated based on accuracy score.",
+        "text_sha256": "0ab68d73d1b7a243b5ea07419a9c9b624b81613cabca7facd496e4fa2d6e1c91"
+      },
+      {
+        "source_id": "predicting-bank-customer-churn-binary-classificat:page:1:rules",
+        "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/predicting-bank-customer-churn-binary-classificat/task.json",
+        "quote": "Submission Format: Participants must submit predictions for a separate test dataset (provided) in CSV format with two columns: CustomerID and ChurnPrediction (binary prediction: 0 or 1).",
+        "text_sha256": "0ab68d73d1b7a243b5ea07419a9c9b624b81613cabca7facd496e4fa2d6e1c91"
+      },
+      {
+        "source_id": "predicting-bank-customer-churn-binary-classificat:page:3:abstract",
+        "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/predicting-bank-customer-churn-binary-classificat/task.json",
+        "quote": "your task is to predict whether a customer continues with their account or closes it (e.g., churns).",
+        "text_sha256": "e6a565a973058385362149f0e30a6d9723f6fda48d328a193de26615327be2ff"
+      }
+    ],
+    "rule_A": {
+      "rule": "Binary customer-exit accuracy.",
+      "support": "Explicit Rules; using a fixed threshold on common probability outputs would be a researcher reconstruction, not supplied exact scorer."
+    },
+    "rule_B": {
+      "rule": "Customer-exit AUROC from the same customers and exit labels.",
+      "support": "Explicit Evaluation and Data probability contract."
+    },
+    "downstream": {
+      "documented": "Predict whether a bank customer continues or closes an account.",
+      "proposed": "Accuracy assesses aggregate yes/no decisions; AUROC assesses risk ordering potentially useful for prioritizing retention outreach. Actual retention policy, capacity and economic costs are not supplied.",
+      "strength": "low_to_moderate; prioritization application inferred"
+    },
+    "reversal_hypothesis": {
+      "strength": "low_to_moderate_unverified",
+      "mechanism": "A strong classifier with good hard decisions but inferior global ordering could beat another on accuracy while losing AUROC, contingent on actual prevalence/uncertainty and fixed common scoring contract.",
+      "common_solution_threat": "A strong posterior estimator can rank and threshold well for both. Affine/monotone calibration may fix accuracy without changing AUROC. Permit shared models plus calibration/threshold search; a calibration-only apparent tradeoff is inadequate.",
+      "demonstrated": false
+    },
+    "preparation_risks": [
+      "Recover scorer, exact sample submission and page history; copied playground material may explain conflict.",
+      "Reconcile hard-label versus probability output contracts before defining identical prediction arrays scored under both rules.",
+      "No retention-cost/capacity model is documented; do not invent a claimed deployment loss.",
+      "Synthetic data derived from public original; audit original-label overlap and public solutions; conflicting external-data permissions require resolution."
+    ],
+    "recommendation": "Retain lower-priority document-only metric conflict; stronger common-solution threat than localized-tail or aggregate-scale priorities.",
+    "source_paths": [
+      "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/predicting-bank-customer-churn-binary-classificat/task.json"
+    ],
+    "source_context_rechecked_in_original_task": true,
+    "assessment_status": "prospective_only_not_package_ready",
+    "thread_ids": [],
+    "no_saved_human_question": true
+  },
+  {
+    "observation_id": "citation-screening-high-recall-versus-average-precision",
+    "competition_ids": [
+      "sp24-inls690-270-citation-recommendation"
+    ],
+    "track": "document_conflict_or_designed_priority_pending_retrieval",
+    "natural_ambiguity_status": "Metric section explicitly chooses WSS95, while Submission Format says public leaderboard returns average precision. This may be an intentional phase difference or copied text, not two unknown simultaneous historical scorers. No saved human question. Any omission of the known WSS95 rule for a new task must be labeled designed.",
+    "evidence": [
+      {
+        "source_id": "sp24-inls690-270-citation-recommendation:page:2:Evaluation",
+        "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/sp24-inls690-270-citation-recommendation/task.json",
+        "quote": "The evaluation metric is **work saved over sampling at 95% recall**, or **WSS@95%**.",
+        "text_sha256": "6c33b2e6cfe2483ec03cd6771d3815be8052faecc2fc1b0821a14e2b4087e032"
+      },
+      {
+        "source_id": "sp24-inls690-270-citation-recommendation:page:2:Evaluation",
+        "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/sp24-inls690-270-citation-recommendation/task.json",
+        "quote": "Therefore, WSS@95% = 0.95 - k'/N.",
+        "text_sha256": "6c33b2e6cfe2483ec03cd6771d3815be8052faecc2fc1b0821a14e2b4087e032"
+      },
+      {
+        "source_id": "sp24-inls690-270-citation-recommendation:page:2:Evaluation",
+        "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/sp24-inls690-270-citation-recommendation/task.json",
+        "quote": "Once you submit your results, you will get an average precision computed based on 50% of the test data.",
+        "text_sha256": "6c33b2e6cfe2483ec03cd6771d3815be8052faecc2fc1b0821a14e2b4087e032"
+      },
+      {
+        "source_id": "sp24-inls690-270-citation-recommendation:page:4:abstract",
+        "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/sp24-inls690-270-citation-recommendation/task.json",
+        "quote": "To guarantee the best possible coverage of relevant literature, EPA scientists spend months manually screening hundreds of thousands of references to identify a small proportion to be cited in an ISA.",
+        "text_sha256": "deb6ec2583055268df1f8fa8e98b9b2e3b31eb13a106d980100faf6cdc4c5af4"
+      },
+      {
+        "source_id": "sp24-inls690-270-citation-recommendation:page:3:rules",
+        "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/sp24-inls690-270-citation-recommendation/task.json",
+        "quote": "Do not link back to the exact same test references in the original data set.",
+        "text_sha256": "c0bfb4d900aa0f38be55ef188b6685984c05a877c103878f55cb1ff5c199fa76"
+      },
+      {
+        "source_id": "sp24-inls690-270-citation-recommendation:page:1:Description",
+        "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/sp24-inls690-270-citation-recommendation/task.json",
+        "quote": "The test data contains 171,376 references.",
+        "text_sha256": "24846f4915dcd2dcb3d1ae4acd5c99e3b4abab51a02cc1bb0832cf4f74250936"
+      },
+      {
+        "source_id": "sp24-inls690-270-citation-recommendation:page:1:Description",
+        "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/sp24-inls690-270-citation-recommendation/task.json",
+        "quote": "a total of 1,153 references from this pool were cited in the 2020 ozone report",
+        "text_sha256": "24846f4915dcd2dcb3d1ae4acd5c99e3b4abab51a02cc1bb0832cf4f74250936"
+      }
+    ],
+    "rule_A": {
+      "rule": "WSS at95% recall: .95 minus the fraction of the same ranked candidate pool needed to encounter ceil(.95*m) cited references.",
+      "support": "Explicit formula and threshold; precise tie policy and cohort split unrecovered."
+    },
+    "rule_B": {
+      "rule": "Average precision on the same scores, cited-reference labels and candidate pool.",
+      "support": "Average precision explicitly mentioned for public leaderboard, but exact AP implementation unknown. Applying it to identical held-out rows as A is a researcher controlled comparison, not evidence of historical same-cohort choice."
+    },
+    "downstream": {
+      "documented": "EPA ozone literature screening to support environmental policymaking; large manual workload and desire for near-complete cited-reference coverage.",
+      "proposed": "A prioritizes reducing workload at near-complete recall; B rewards precision across the ranking and may prefer concentrated early retrieval while tolerating a difficult positive tail. Choice affects analyst effort and how early less obvious relevant studies appear. Actual study validity and policy outcome effects are not measured.",
+      "strength": "strong task/application evidence; moderate inference about branch utility"
+    },
+    "reversal_hypothesis": {
+      "strength": "moderate_unverified",
+      "mechanism": "Credible broad-coverage and head-precision retrieval models may have crossing ranking profiles: broad model lifts difficult relevant tail near95%recall, precision-focused model ranks many easy relevant records very early. This can yield opposite validation-selected winners under WSS95/AP, but no source table or experiment demonstrates it.",
+      "common_solution_threat": "An excellent relevance posterior/ranker, or hybrid lexical+dense+reranking ensemble, can improve both. Include strong hybrids, long-tail features and shared ranking solutions; monotone calibration preserves both and cannot be a reversal mechanism. Do not engineer a weak head/tail bank or choose examples after seeing test outcomes.",
+      "demonstrated": false
+    },
+    "preparation_risks": [
+      "Recover actual scorer and public/private metric history to distinguish genuine unresolved conflict from known separate phases.",
+      "Freeze same held-out reference pool and cited labels; historical2013/2020 pools are different datasets and must not be compared as if scorer-only change.",
+      "171376candidate references/1153cited reported for2020; recover actual labels, split membership and lawful release path.",
+      "Public2020report/original labeled corpus can expose targets. Source explicitly prohibits linking exact test references; future benchmark must address model pretraining, citation lookup, metadata overlap and train/test duplication.",
+      "Cited is a proxy for literature relevance; do not silently relabel uncited records or claim comprehensive scientific truth.",
+      "Need public validation strong bank then held-out two-way margins/uncertainty. No data download, package or experiment performed."
+    ],
+    "recommendation": "One of the higher-priority document-only scientific designs for downstream meaning; retrieve scorer/labels and resolve leakage before preparation. Natural history remains unresolved.",
+    "source_paths": [
+      "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/sp24-inls690-270-citation-recommendation/task.json"
+    ],
+    "source_context_rechecked_in_original_task": true,
+    "assessment_status": "prospective_only_not_package_ready",
+    "thread_ids": [],
+    "no_saved_human_question": true
+  },
+  {
+    "observation_id": "nasdaq-action-equivalence-unresolved",
+    "competition_ids": [
+      "prediccion-sobre-el-valor-del-nasdaq"
+    ],
+    "track": "unresolved_document_only_no_metric_pair",
+    "natural_ambiguity_status": "Saved text defines four target classes and says classes0/3 both mean do not operate. It identifies costly confusion entries but supplies no complete evaluator. No human question, actual metric, or two equally specified policies recovered. This is an unresolved design opportunity, not an admitted ambiguity.",
+    "evidence": [
+      {
+        "source_id": "prediccion-sobre-el-valor-del-nasdaq:page:4:abstract",
+        "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/prediccion-sobre-el-valor-del-nasdaq/task.json",
+        "quote": "Values ​​0 and 3 symbolize that it is better not to operate.",
+        "text_sha256": "739e198cd7abf84c12cac78c88d59a6977e8f50e274c5050e3a8e296dc11d11e"
+      },
+      {
+        "source_id": "prediccion-sobre-el-valor-del-nasdaq:page:4:abstract",
+        "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/prediccion-sobre-el-valor-del-nasdaq/task.json",
+        "quote": "the values ​​that [1,1] and [2,2] have in the confusion matrix are important, while the values ​​[1,2], [2,1],[0,1] and [0, 2] would negatively penalize entries since we would go against the market.",
+        "text_sha256": "739e198cd7abf84c12cac78c88d59a6977e8f50e274c5050e3a8e296dc11d11e"
+      },
+      {
+        "source_id": "prediccion-sobre-el-valor-del-nasdaq:page:2:Evaluation",
+        "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/prediccion-sobre-el-valor-del-nasdaq/task.json",
+        "quote": "TARGET: This column should contain the model's prediction for each sample, specifying the predicted class (e.g., 0, 1, 2, 3).",
+        "text_sha256": "8a148000dbfe48d13cc9f63ece63cdb50542cc47983a651b7057f7fa47fbd827"
+      }
+    ],
+    "rule_A": {
+      "rule": "Score the four declared class labels separately.",
+      "support": "Four-class output contract explicit; choosing exact classification accuracy or other loss is UNSPECIFIED and would be researcher design."
+    },
+    "rule_B": {
+      "rule": "Treat0and3as equivalent no-operation actions while retaining1/2 distinctions, with source-mentioned costly wrong-market decisions.",
+      "support": "Same practical no-operation meaning explicit; equivalence scoring and all penalty weights remain researcher choices. No executable B claimed."
+    },
+    "downstream": {
+      "documented": "Predict price-rise/fall trading patterns; source expressly distinguishes beneficial action entries from against-market errors and no-operation classes.",
+      "proposed": "A may value detailed pattern recognition; B may value chosen trade/no-trade action. The reason to distinguish0from3 in deployed use is missing, so A has weaker demonstrated utility.",
+      "strength": "strong financial action motivation, insufficient A/B operational specification"
+    },
+    "reversal_hypothesis": {
+      "strength": "unresolved_low",
+      "mechanism": "A future constructed four-label versus action-equivalence loss could prefer different decisions where probability mass is split across0/3. This is conditional mathematical reasoning, not a recovered scorer or empirical claim.",
+      "common_solution_threat": "A strong shared conditional distribution can support either decoder and may win both; actual class separability,0/3mechanism and source priorities unknown. No weak action bank or invented trading economics should be used.",
+      "demonstrated": false
+    },
+    "preparation_risks": [
+      "Recover actual score implementation and class definitions first; both potential scalar rules remain underspecified.",
+      "Freeze unchanged row references and label mapping if scoring coarsens equivalent actions; do not relabel outcomes to induce reversals.",
+      "Source current_pages_retrieved=false.",
+      "Freeze prediction timestamp, indicator lookahead, return horizon, decision availability, chronology and public historical-price leakage.",
+      "No claimed PnL consequence without positions, fills, costs and a source-justified policy."
+    ],
+    "recommendation": "Unresolved appendix only, outside ranked14 prospective scorer families until both rules are defensible and concrete.",
+    "source_paths": [
+      "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/prediccion-sobre-el-valor-del-nasdaq/task.json"
+    ],
+    "source_context_rechecked_in_original_task": true,
+    "assessment_status": "prospective_only_not_package_ready",
+    "thread_ids": [],
+    "no_saved_human_question": true
+  }
+]

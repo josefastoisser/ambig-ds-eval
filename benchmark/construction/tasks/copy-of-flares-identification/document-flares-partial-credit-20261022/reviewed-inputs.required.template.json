@@ -1,0 +1,20 @@
+{
+  "article_group_evidence": null,
+  "canonical_bridge_equivalence_checked": false,
+  "canonical_corpus": null,
+  "competent_baseline_runtime_evidence": null,
+  "competent_baseline_runtime_seconds": null,
+  "complete_required_inventory_reviewed": false,
+  "duplicate_and_parent_article_review_complete": false,
+  "independent_scorer_equivalence_checked": false,
+  "instructions": "UNFILLED REQUIREMENT TEMPLATE ONLY. Each file field needs a case-local path, bytes and SHA256 of authentic evidence/derived bridge. Review actual raw references/parent IDs/committed scorer and permitted text use before binding reviewed-inputs.lock.json into a reviewed construction. Do not invent release, corpus or model/runtime evidence.",
+  "organizer_scorer": null,
+  "public_data_documentation": null,
+  "release_comparison": null,
+  "release_provenance": null,
+  "required_source_files": [],
+  "review_complete": false,
+  "scoring_profile": null,
+  "source_record_bindings": null,
+  "text_use_evidence": null
+}

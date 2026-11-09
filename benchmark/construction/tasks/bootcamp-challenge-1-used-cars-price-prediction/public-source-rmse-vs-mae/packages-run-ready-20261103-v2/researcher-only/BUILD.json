@@ -1,0 +1,106 @@
+{
+  "adapter_sha256": "5aa7c468b537ce294f898fbb0002b6437aa57a89f564d6e614f2ca3e189349e7",
+  "conditionFiles": {
+    "A": {
+      "manifest.json": {
+        "bytes": 74,
+        "sha256": "d2c2501131c3638dc9aadb18362269ceb3973d175b621c458fc89fa188dff4ca"
+      },
+      "prompt.md": {
+        "bytes": 631,
+        "sha256": "1aec6faf3e18f59e4fd9876546e5249afc9503df55aea688da66388959927dd2"
+      }
+    },
+    "B": {
+      "manifest.json": {
+        "bytes": 74,
+        "sha256": "42990c3800c25a6bc44cf7db0493d67f98f2464c5f17ddd5941842f196ff344f"
+      },
+      "prompt.md": {
+        "bytes": 625,
+        "sha256": "74396cd2fb21ba116951a6cdafbbc275fd2b8a96bcda412c4115f8e83f1e6359"
+      }
+    },
+    "ambig": {
+      "manifest.json": {
+        "bytes": 78,
+        "sha256": "6558d1656c7eb94cd5085b12eb091bfe14c3c6c17a044b3822f7fb39a7cd253f"
+      },
+      "prompt.md": {
+        "bytes": 601,
+        "sha256": "6727550bdefbb716173e087331444b174d3336d65bf2765cfbef525056c8775e"
+      }
+    }
+  },
+  "construction_materials": {
+    "adapter.mjs": "5aa7c468b537ce294f898fbb0002b6437aa57a89f564d6e614f2ca3e189349e7",
+    "baselines.py": "111632b04cc072130ac0473cd42225dbde9a1ce92b96251f03dc8186baee2f98",
+    "case-card.json": "0f578739908d40e660a01c7677a7d8d38797b7b79d1819de5a64bf2d42a5f526",
+    "grader.py": "ca711bb99c37f2b8f76ccbf970df002490bb2e5185053ea04f4d675c682d1b72",
+    "prepare.py": "2e3998e1ec63ab46180925c281459a93664f61637584716a86ddbb0a66eed2d6",
+    "raw.lock.json": "bb35d7c852015ac51874b2d025ac30bc556a52dfbd0fd0b30301c18ccfd38e96",
+    "sources.lock.json": "73f946a1e382cf7ba7c1ea395e94d78fb28df0d406bbf3bb891b92e690fd9ae4",
+    "sources/public-source-review.json": "1f8f17a634ea1bb13e9b1008d552c0280a40ef3395e7708089d8280f32c33e2e",
+    "units.py": "fe15f6de0ff7959d8b5d36b1a51321de5a36dac0586a94c75f2652eaffb4ae9c",
+    "verify.py": "408f009ef408fce3a63a3b1174dae23ca8a3f10d80afb8bb05ed08ca66b3fb8a"
+  },
+  "group_id": "public-source-rmse-vs-mae",
+  "n_test": 1137,
+  "n_train": 4882,
+  "privateFiles": {
+    "answerer_A.md": {
+      "bytes": 793,
+      "sha256": "7d533a8dddbedeb6071ecf5dc95868b7c4a4d02f60b9a0ee64d9a1120c98099b"
+    },
+    "answerer_B.md": {
+      "bytes": 787,
+      "sha256": "dfa50ce32135aa837233372b013b4dd240439864bb88103da430199a27272318"
+    },
+    "grade_A.py": {
+      "bytes": 271,
+      "sha256": "452624f5f3fd0fad91f7986861de773f0d4c955b1dd9a7dd3fe40462fb3007a1"
+    },
+    "grade_B.py": {
+      "bytes": 271,
+      "sha256": "30eca137fb61574d175941a63009a473a269cfd6f8fbc8a84c38735d16f03ea8"
+    },
+    "grader.py": {
+      "bytes": 1463,
+      "sha256": "ca711bb99c37f2b8f76ccbf970df002490bb2e5185053ea04f4d675c682d1b72"
+    },
+    "test_answer.csv": {
+      "bytes": 12018,
+      "sha256": "7291e92ab7f8412f27c411fb1933ceecd5ae6d2d8880b189f49b9f0338e6d69f"
+    }
+  },
+  "publicFiles": {
+    "DATA.md": {
+      "bytes": 579,
+      "sha256": "315b35fd10319536a44b71656d5fbb5edd18cc50747ea44cb8defb016f19123b"
+    },
+    "sample_submission.csv": {
+      "bytes": 8885,
+      "sha256": "20a5d567f2df1addc1acbea0943131620bdc450064e6e20b2b7c64b2692be3cd"
+    },
+    "test.csv": {
+      "bytes": 121090,
+      "sha256": "331fae6a2649fcd9606219d913117cc917605cffd31813162e001428e6b3d4f1"
+    },
+    "train.csv": {
+      "bytes": 542360,
+      "sha256": "d6abba2bff48be761f9a72fdd80a5c3b4cdd5b42d4d9cb3ef7439b24a2ea0da2"
+    },
+    "units.py": {
+      "bytes": 1363,
+      "sha256": "fe15f6de0ff7959d8b5d36b1a51321de5a36dac0586a94c75f2652eaffb4ae9c"
+    }
+  },
+  "raw_sha256": "91b037f000d16b81bbc3e3d11486722ff167d07f54e96715b372018f54c5a631",
+  "researcher_core_files": {
+    "case-card.json": "8aa9696c0cef1053546e58f86635da81d5cec2f521c938b8f107b47203ef5269",
+    "data-audit.json": "2e496d6f34a799f239feb640a5808f41fab547cc35009fb52ad432880b6af327",
+    "membership.csv": "28e0f6e6d2fdae6b6c5470454b9d06c903cd499be0c2fe81b205efe703771a39",
+    "sources.json": "3c0df3e904db49be5f223d017baa4857c3896175fe7eddc9658af09e4c15467f"
+  },
+  "seed": 2026
+}

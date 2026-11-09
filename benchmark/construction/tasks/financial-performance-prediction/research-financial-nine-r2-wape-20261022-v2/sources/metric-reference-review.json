@@ -1,0 +1,10 @@
+{
+  "MAPE_inspected": "uniform output averaging, relative-fraction reporting and epsilon-based zero behavior. Library behavior is not historical competition evidence and is NOT adopted at zero.",
+  "MAPE_reference": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.mean_absolute_percentage_error.html",
+  "R2_inspected": "uniform_average across outputs; default force_finite constant convention, N<2 undefined. Chosen explicitly as researcher edge convention.",
+  "R2_reference": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.r2_score.html",
+  "dataset_or_software_downloaded": false,
+  "date": "2026-10-22",
+  "raw_pages_downloaded": false,
+  "zero_decision": "User instructed keep B blocked pending a defensible policy."
+}

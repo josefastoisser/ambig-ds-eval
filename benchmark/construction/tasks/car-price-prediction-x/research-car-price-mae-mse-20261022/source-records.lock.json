@@ -1,0 +1,22 @@
+{
+  "car-price-prediction-x:page:0:data-description": {
+    "canonical_sha256": "2b971168fd37852699668e0e53dbb82d0497fe07b0384503f7ed56ccaa9406c1",
+    "text_sha256": "c1bf4a52abeb69d269c0095a353b49ccf460b4df23c73aa063ea130a35d74826"
+  },
+  "car-price-prediction-x:page:1:rules": {
+    "canonical_sha256": "f404d4b23417f66d58ae8c48b60ee00f491f914fdcfbb2740026d1853eb9684a",
+    "text_sha256": "1a18282bbbff03bc44e45f828f4b4abce84d3a9a148e14a80e0d88ca0f5121fe"
+  },
+  "car-price-prediction-x:page:2:abstract": {
+    "canonical_sha256": "556b89c23fcd8c64807ffa47e0a2390faa76ed7d620bcac840f80ec4f8204537",
+    "text_sha256": "75b5e1405cfe36e329760f30a2a79e06df1541d99adbbc4fa9382abf669cf12e"
+  },
+  "car-price-prediction-x:page:3:Evaluation Metric": {
+    "canonical_sha256": "bc74538c59c08c859f30e3613bf6b684121f7fe9ea380c1a6f419f0bb3981e93",
+    "text_sha256": "7238d5d9776ba0df4f48a720898a334c74d85ef70fc3d6d44db1eaa3058de70d"
+  },
+  "car-price-prediction-x:page:4:Gratitude": {
+    "canonical_sha256": "c1961d967f7df91b6c73e2208b2deea9c2e4721631b6e649a099369f4c807c2a",
+    "text_sha256": "06d6374e1e23bd42202647a0475d715b7745258ce2ed153ce0844271cb7826c7"
+  }
+}

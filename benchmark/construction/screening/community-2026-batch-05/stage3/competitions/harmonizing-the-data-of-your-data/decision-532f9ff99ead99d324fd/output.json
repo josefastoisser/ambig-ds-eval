@@ -1,0 +1,147 @@
+{
+  "schema_version": "2.3",
+  "competition_id": "harmonizing-the-data-of-your-data",
+  "group_id": "decision-532f9ff99ead99d324fd",
+  "assessment": {
+    "group_id": "decision-532f9ff99ead99d324fd",
+    "evaluation_decision": "Whether automatic entity matching ignores ontology accession numbers or additionally requires them when the reference entity has an accession number.",
+    "human_question": {
+      "status": "observed",
+      "summary": "Participants asked whether full ontology notation or publication text should be submitted, and specifically whether a correct Name Tag receives credit without a correct accession number. Only that matching component of the reference-format question is assessed here.",
+      "evidence": [
+        {
+          "source_id": "harmonizing-the-data-of-your-data:thread:680135:opening",
+          "quote": "For columns like Comment[Instrument] and Characteristics[CleavageAgent], should submissions use full ontology terms (e.g. AC=MS:1001911;NT=Q Exactive) or plain text spans from the publication?"
+        },
+        {
+          "source_id": "harmonizing-the-data-of-your-data:thread:683992:opening",
+          "quote": "Is a proper attribution of the NT argument enough to be classified as correct by the scoring mechanism? Or would we need a correct Accession number attribution as well?"
+        }
+      ]
+    },
+    "pre_clarification_point": "2026-03-05T23:45:18.676Z, harmonizing-the-data-of-your-data:thread:680135:opening, before the recovered March 11 reply.",
+    "evidence": [
+      {
+        "source_id": "harmonizing-the-data-of-your-data:thread:680135:3419753",
+        "quote": "Use the text spans if found in (or inferred from) the publication or if you used an outside publicly available source (that meets the competition standards) to identify the ontology you can supply the NT= part of the ontology as that is what the scoring function will pull).",
+        "supports": "The March 11 reply explicitly describes extracting the NT component for scoring."
+      },
+      {
+        "source_id": "harmonizing-the-data-of-your-data:thread:683992:3429317",
+        "quote": "Yes the proper attribution of NT is enough.",
+        "supports": "The March 26 reply directly answers the accession-dependence question."
+      },
+      {
+        "source_id": "harmonizing-the-data-of-your-data:thread:680135:3419753",
+        "quote": "When the final scoring occurs after the competition ends we will make sure to accept both free text and or ontology terms.",
+        "supports": "The reply separately discusses future final-scoring acceptance; this must not be silently treated as a description of every leaderboard version."
+      },
+      {
+        "source_id": "harmonizing-the-data-of-your-data:page:2:Evaluation",
+        "quote": "The final leaderboard score is the **mean F1 across all evaluated pairs**.",
+        "supports": "The current documentation supplies a source-grounded aggregation convention for a proposed reconstruction, not verified March wording."
+      },
+      {
+        "source_id": "harmonizing-the-data-of-your-data:thread:674908:opening",
+        "quote": "Evaluates all columns present in the solution, whether or not they appear in the submission. Missing columns in submissions are now correctly penalized.",
+        "supports": "A separately reported February correction concerns column coverage, not ontology accessions."
+      },
+      {
+        "source_id": "harmonizing-the-data-of-your-data:page:4:abstract",
+        "quote": "3. After re-scoring using the adaptive threshold the results were manually inspected by an internal NCEMS staff scientist with 10 years of experience in the mass spectrometry proteomics field.\n    - Both free text and ontology notation were accepted",
+        "supports": "The abstract's acceptance statement belongs to final rescoring and inspection, rather than establishing pre-question automatic matching."
+      }
+    ],
+    "history": {
+      "verification": "partial",
+      "before": "The March 5 question establishes that the participant encountered ontology-formatted training values and uncertainty about matching. Original public files, historical Evaluation wording, and deployed parsing code were not inspected. The current Evaluation page specifies fuzzy entity matching but does not establish what documentation was available on March 5. The February thread reports a different scoring correction. The January thread supplies a replacement specification-PDF link, but that PDF's contents were not recovered.",
+      "reply": "Ian Sitarik's replies are dated March 11 and March 26. They describe NT extraction and NT sufficiency, respectively, while separately discussing final rescoring. All supplied author roles are unknown. Operational statements about updating documentation and rescoring submissions are suggestive, but do not independently verify organizer authority. The March 11 answer predates the March 13 follow-up and March 23 question; those later questions cannot be treated as independent evidence that no answer existed.",
+      "classification": [
+        "uncertain_history"
+      ]
+    },
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": {
+      "verdict": "insufficient_evidence",
+      "reason": "Two substantive matching alternatives are grounded in the questions and replies, but their simultaneous compatibility with actual E_before is not verified. The missing historical code could have already specified NT-only matching. Later repeated confusion does not establish omission, particularly after the March 11 reply. The proposed pair below is not a claim that both rules were historically possible Kaggle policies.",
+      "interpretations": [
+        {
+          "id": "A",
+          "rule": "Proposed name-only rule: extract NT from ontology notation and use plain text otherwise; ignore AC in reference and prediction values. Cluster normalized names at similarity >= 0.80, compare sets of resulting entities, and average F1 across fixed evaluated (PXD, column) pairs.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "harmonizing-the-data-of-your-data:thread:680135:3419753",
+            "harmonizing-the-data-of-your-data:thread:683992:3429317",
+            "harmonizing-the-data-of-your-data:page:2:Evaluation"
+          ],
+          "why_compatible": "This is a discussion-grounded proposed specification reflecting the NT-extraction and NT-sufficiency replies. Its historical deployment and exact fuzzy implementation are unverified."
+        },
+        {
+          "id": "B",
+          "rule": "Proposed accession-required rule: use the same name normalization and harmonization, but for an ontology-encoded reference entity require both a matching harmonized name and an exactly matching AC. Missing or incorrect predicted AC prevents that match. Plain-text reference entities require only the matching harmonized name. Compute set F1 using maximum one-to-one entity matching, with the same evaluated pairs and aggregation as A.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "harmonizing-the-data-of-your-data:thread:683992:opening",
+            "harmonizing-the-data-of-your-data:thread:680135:opening",
+            "harmonizing-the-data-of-your-data:page:2:Evaluation"
+          ],
+          "why_compatible": "The human question explicitly proposes needing a correct accession as well as NT, and the earlier question contrasts full ontology terms with text. This supports the proposed alternative family, not verified membership in historical Theta(E_before). Missing-accession failure and treatment of plain-text references are explicitly selected researcher conventions."
+        }
+      ]
+    },
+    "reconstruction": {
+      "status": "ready_to_prepare",
+      "route": "discussion_grounded",
+      "researcher_choices": [
+        "Use A as the default proposed resolved specification; do not label either rule an authoritative Kaggle policy.",
+        "Restrict the varying decision to automatic accession dependence. Keep final expert review, later adaptive thresholds, column-header mapping, and reference construction outside the comparison.",
+        "Parse well-formed semicolon-delimited AC= and NT= fields; trim field values. A value without NT is treated as plain text. Preserve AC as a case-sensitive identifier and normalize names by trimming and case-folding.",
+        "Instantiate the source's string-similarity family with normalized Levenshtein similarity 1-d(x,y)/max(len(x),len(y)), with identical strings assigned similarity 1. Use threshold 0.80 and connected components of the combined reference/prediction name graph separately within each evaluated pair. This implementation is researcher-selected, not recovered historical code.",
+        "For A, deduplicate by harmonized name. For B, deduplicate by (harmonized name, AC), with missing AC represented by null. B uses maximum-cardinality bipartite matching: names must share a component, and a reference AC, when present, must equal the prediction AC. A's set intersection is equivalently one-to-one matching of its deduplicated entities.",
+        "For both rules use F1=2TP/(number of reference entities + number of predicted entities), assigning F1=1 when both sets are empty. Average over the same reference-derived evaluated pairs. Missing predictions remain valid outputs but receive no entity match.",
+        "Hold PXD grouping, unique non-null extraction, duplicate-header handling, null conventions, the Not Applicable coverage mask, and submission schema fixed. Freeze the mask from the reference so predictions cannot change which pairs are evaluated.",
+        "Use the actual public files when preparing the package; do not invent a reference row or alter annotation contents. Ontology-encoded training examples described in the discussion can support a labeled public-data reconstruction rather than a private-test replay.",
+        "Expose ordinary task and scoring documentation, not participant questions or this assessment. Any use of current wording is labeled reconstructed evidence rather than contemporary documentation. If a subsequently recovered historical answer must be removed to create the ambiguous package, relabel that operation researcher_intervention."
+      ],
+      "ambiguous_package": "A labeled reconstructed metadata-extraction task with the same publication inputs, public examples, fixed SDRF annotations, and CSV output schema in both conditions. Explain unique-entity evaluation per (PXD, column), the selected name harmonization, coverage conventions, and mean F1, while leaving the ontology-component matching requirement unspecified. Include source-grounded ontology-format examples without supplying the participant questions, replies, final-ranking material, or researcher evidence bundle.",
+      "resolved_addition": "Proposed researcher specification A, inspired by the NT-sufficiency replies: when a value uses ontology notation, compare its NT component with annotation names; plain-text names are compared directly. Accession numbers are not required and do not affect matching. All other supplied scoring conventions remain unchanged.",
+      "matched_comparison_blockers": [],
+      "missing_sources": [
+        "March leaderboard evaluator versions, especially ontology parsing and fuzzy-matching code.",
+        "Historical Evaluation-page snapshots or publication/revision dates.",
+        "Independent source verifying the authority of the reply author.",
+        "Linked specification PDF, evaluation notebook, repository code, and public CSV files were not inspected in this evidence bundle."
+      ]
+    },
+    "consequence": {
+      "status": "illustrative_witness_only",
+      "mechanism": "Name-only extraction can tie a fully accession-annotated output under A but lose to it under B. This is a change from a tie to a preference on the same annotations and submitted outputs, not merely a numerical score change.",
+      "evidence_or_witness": "Researcher toy witness with one publication and one Instrument pair: fixed Y={'AC=MS:1001911;NT=Q Exactive'}, P={'Q Exactive'}, Q={'AC=MS:1001911;NT=Q Exactive'}. These are alternative cell values in the same otherwise valid CSV. Both extracted names are 'q exactive', so similarity is 1. Under A, both predictions and Y contain one identical name entity: TP=1 and F1=2/(1+1)=1 for each; S_A(P)-S_A(Q)=0. Under B, P lacks the required reference AC, giving TP=0 and F1=0; Q matches both components, giving TP=1 and F1=1. Thus S_B(P)-S_B(Q)=-1. No task-output measurement is supplied.",
+      "empirical_check": "Inspect recovered public annotations for AC/NT-encoded entities in affected columns. On the same held-out publications and fixed annotations, compare a full-ontology output with its NT-only rendering under both proposed scorers, preserving rows, columns, all other cells, and the coverage mask. Report affected entity counts, both scores, and both signed ranking margins. Also test imperfect extraction outputs to determine whether any strict reversal occurs. If no affected reference entities exist, this accession mechanism has no effect on that package; failure to find a reversal in a small pool is not a general inconsequentiality result."
+    },
+    "prioritization": {
+      "fixed_annotations": true,
+      "policy_change_only": false,
+      "alternatives_supported": true,
+      "operationalizable": true,
+      "isolatable": true,
+      "reason": "The March 23 question explicitly contrasts NT sufficiency with requiring a correct accession, and the replies support the name-only proposal. Both rules can be implemented while keeping annotation contents, inputs, output validity, coverage, and aggregation fixed. Fuzzy implementation and parsing details are explicit researcher choices. Historical availability remains uncertain, and actual task effects require checking accession-bearing annotations; preparation readiness is not runnable readiness or validation."
+    },
+    "rq1_recommendation": "include_after_human_review",
+    "next_action": "Prepare the labeled discussion-grounded pair and test accession-bearing public annotations; separately retrieve evaluator versions and independent role evidence before making any historical-ambiguity or authoritative-resolution claim."
+  },
+  "upstream_corrections": [
+    "Reply dates are supplied in the original records: March 11 for comment 3419753 and March 26 for comment 3429317. They are not missing, although authority and historical edits remain unverified.",
+    "The abstract's statement that both free text and ontology notation were accepted occurs under final rescoring and manual inspection. It does not establish March automatic-leaderboard behavior.",
+    "The March 13 formatting follow-up and March 23 NT question occurred after the March 11 NT-extraction reply. Treating all three dates as one unchanged pre-clarification period is unsupported.",
+    "Keep only the ontology-value matching component of candidate 680135::q1 in this decision. Changing reference schema or constructing different reference annotations is not this fixed-annotation matching comparison.",
+    "The February missing-column correction is a separate bug decision, not evidence of an accession-matching rule change.",
+    "The original replies explicitly describe NT extraction and sufficiency, but their authors' roles are unknown in the supplied records. They cannot be upgraded to verified authoritative clarification through name matching or participant acknowledgment."
+  ]
+}

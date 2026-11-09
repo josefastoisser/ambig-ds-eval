@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "competition_id": "ext-market",
+  "decision": "candidate_found",
+  "coverage_limitations": [
+    "Task documents are current snapshots with unknown publication and version dates; their wording at the time of the discussion is unknown.",
+    "Historical discussion completeness is unknown, and edits, deletions, and organizer roles are not recoverable from the supplied endpoint.",
+    "Public data, code, and external links are not included."
+  ],
+  "candidates": [
+    {
+      "candidate_id": "q1",
+      "evaluation_decision": "Whether the test examples used for scoring have the stated class-0 proportion, given unexpected scores for constant predictions.",
+      "type_tags": [
+        "coverage"
+      ],
+      "human_question": [
+        {
+          "source_id": "ext-market:thread:419324:opening",
+          "quote": "However, the score seems to be different from what I exepected."
+        },
+        {
+          "source_id": "ext-market:thread:419324:opening",
+          "quote": "I am not sure if the distribution of 0 in the test is correct."
+        }
+      ],
+      "why_in_scope": "The author questions the test-label distribution underlying evaluation, citing unexpected constant-prediction scores rather than merely expressing leaderboard disappointment.",
+      "alternatives_explicitly_mentioned": [],
+      "reply_evidence": [],
+      "task_evidence": [
+        {
+          "source_id": "ext-market:page:2:Evaluation",
+          "quote": "Also I want to say that distribution of test set is this:\n\n2    98.987625\n1     0.802046\n0     0.210330"
+        },
+        {
+          "source_id": "ext-market:page:2:Evaluation",
+          "quote": "The evaluation metric for this competition is Mean F1-Score."
+        }
+      ],
+      "context_flags": [
+        "possible_bug",
+        "unclear_history"
+      ],
+      "stage2_question": "Check which test subset the reported scores evaluate, whether its class proportions match the published distribution, and whether the implemented F1 averaging explains the discrepancy. Establish what documentation was available when the question was posted before attributing it to specification ambiguity."
+    }
+  ],
+  "exclusion_summary": "No separate question about F1 averaging is explicit. The task pages' modeling advice and requests to report per-class F1 scores are not human clarification requests."
+}

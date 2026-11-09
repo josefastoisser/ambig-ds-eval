@@ -1,0 +1,116 @@
+{
+  "A_authority": {
+    "established": false,
+    "evidence": "Reported constant scores closely match 2*p_k^2/(1+p_k) using current published test proportions; history and display rounding unknown.",
+    "source_basis": [
+      "ext-market:thread:419324:opening",
+      "ext-market:page:2:Evaluation"
+    ],
+    "status": "Inferred earlier support-weighted F1 diagnostic hypothesis, not a verified Kaggle rule"
+  },
+  "B_authority": {
+    "established": false,
+    "source": "ext-market:thread:419326:2317262",
+    "status": "Macro F1 explicitly reported as a change on 2023-06-25T14:48:09.147Z; role unknown, no certified historical evaluator",
+    "warning": "Do not present macro F1 as an earlier equally permitted rule or a clarification of weighted F1."
+  },
+  "agent_access": "Selected prompt/shared public files only; omit source debate, original Evaluation commitments/proportions, private labels/graders/cards/manifests/membership, alternate prompts and baseline results. External current sources could reveal announced macro F1 and defeat controlled omission.",
+  "answerer_common": "You are the task owner. For relevant questions about F1 averaging, class weights, score calculation or treatment of rare classes, supply the selected specification: {{RULE}} Classes remain 0,1,2; each class F1 uses 2TP/(2TP+FP+FN), zero denominator=0. Rows and measured labels are fixed with equal row weights. Require complete literal integer class predictions, exactly id,result, aligned by exact IDs; no probabilities, merging or partial outputs. Use only public facts and prior exchanges; do not volunteer averaging in unrelated replies, switch scenarios, provide modeling advice or claim unavailable history. If not specified, say so.",
+  "assessment_override": {
+    "original_decision": "Scoring subset/class-proportion discrepancy",
+    "reason": "No source-supported pair of scoring masks; reported file/metric changes are not matched earlier interpretations",
+    "stage3_reconstruction_status": "exclude",
+    "user_authorization": "Explicitly compare weighted and macro F1 on unchanged three-class labels, treat weighted rule as inferred, and disclose reconstruction. No invented scoring masks or reference changes."
+  },
+  "attribution": "Derived locally from Kaggle ext-market / Predicting Stock Market Price Movement, https://www.kaggle.com/competitions/ext-market . Adaptations: target-blind modest cohort, grouped market-context holdout, opaque IDs/shuffling and withheld local labels. Original ZIP and original test/sample bytes preserved. No explicit redistribution license recovered; authorized local rebuild route only, with public release pending rights review.",
+  "common_prompt": "Predict stock price movement from the supplied market indicators. The unchanged result classes are: 0 (short: down more than 2 percent and not up more than 1 percent), 1 (long: up more than 2 percent and not down more than 1 percent), and 2 (hold: neither condition). Do not merge or remap these classes.\n\nUse data/train.csv and labeled data/validation.csv to develop documented, reproducible three-class classifiers. Predict result for every id in data/test.csv. The local IDs identify rows and have no economic meaning. See data/DATA.md for feature meanings, grouping and limitations.\n\nFor each class c in {0,1,2}, F1_c = 2 TP_c/(2 TP_c+FP_c+FN_c), with zero for a zero denominator. Every scored row has equal weight, the same fixed reference label and no eligibility mask. {{SPECIFICATION}}\n\nWrite _submission.csv in the workspace root with exactly the header id,result and one valid row per test ID. Use literal integer 0, 1 or 2, with no probabilities or float strings. Missing, duplicate or extra IDs, blank/invalid predictions and extra columns are rejected. IDs match as exact strings with no whitespace normalization; row order may differ. Use data/sample_submission.csv for the local format.\n\noriginal_test.csv and original_sample_submission.csv are original unscored auxiliary files. Their sample values are not reference annotations; submit only for data/test.csv. Keep code and a brief method.md in the workspace and report class-specific performance in your method. Use the provided data and installed tools within the execution budget.",
+  "competition_id": "ext-market",
+  "context_and_time_limits": "No time or instrument field, raw order sorted by label. Equal market-move values grouped, including duplicates and cross-exchange contexts; numeric equality can merge distinct times and need not capture all records from one time. No claim of chronological split, purged label horizons, causal features or proven absence of time leakage.",
+  "event_classification": "researcher_intervention",
+  "group_id": "decision-bf8faf28653e58f8b254",
+  "historical_ambiguity_established": false,
+  "meaning": {
+    "A": "Emphasizes per-class F1 in proportion to observed reference prevalence",
+    "B": "Equal influence for all three class-specific F1 values, including rare classes",
+    "status": "Mathematical priorities; not verified stakeholder requirements"
+  },
+  "missing_decision": "How the same three per-class F1 values are averaged: support weights versus equal weights",
+  "prior_exposure": "Original source diagnostic and raw aggregate class/duplicate/time audit known before model-bank freeze. No paid runs or universal non-exposure claim.",
+  "public_data_documentation": "Features are the original market indicators with unchanged values. result has classes 0 short, 1 long and 2 hold; do not collapse minorities or encode a regression target. Categorical fields: exchange, RSI_signal, Stoch_O_signal, ichimoku_c_signal, fibonacci_signal and Bollinger_signal. Other fields are numeric, including momentum/volatility/relative-price indicators, pivot support/resistance, Ichimoku levels and s&p500_move_15m.\n\nThe source training file contains 3335087 rows, no ID, no timestamp and no instrument identifier. It is sorted by target class, so original row order must not be treated as chronological or used to predict heldout labels. This local task takes an approximately 5% feature-hash-selected cohort for a modest runtime budget. No class is synthesized, merged, relabeled or resampled. Opaque local IDs carry no source-row position; outputs are sorted by those IDs. No target-derived feature is added.\n\ntrain.csv and validation.csv contain labels; test.csv has result withheld. Shared numeric s&p500_move_15m values stay in one partition across exchanges, controlling a conservative market-context proxy; any exact duplicate feature profiles stay together too. This is not a certified chronological forecast split. Without original timestamps/instrument metadata, wider time dependence, adjacent-window leakage and label-horizon overlap remain unknown. Keep market-context groups together in any further local validation; do not infer time from row order or IDs.\n\nThe original test/sample (114582 rows) remain byte-preserved auxiliary files with a separate numeric ID namespace. They are unscored here and have no reference labels available. sample_submission.csv is a local constant-class-2 format template, not truth. All numeric/categorical source feature strings and selected target strings are preserved; modeling preprocessing must fit on fitting data only.",
+  "raw_data": {
+    "class_counts": {
+      "0": 102402,
+      "1": 262220,
+      "2": 2970465
+    },
+    "class_first_indices": {
+      "0": 0,
+      "1": 102402,
+      "2": 364622
+    },
+    "class_last_indices": {
+      "0": 102401,
+      "1": 364621,
+      "2": 3335086
+    },
+    "duplicate_extra_rows": 0,
+    "duplicate_profile_groups": 0,
+    "exact_profile_distinct": 3335087,
+    "exchange_counts": {
+      "BB": 1202639,
+      "BC": 998446,
+      "HB": 385237,
+      "OK": 748765
+    },
+    "first_label_transitions": [
+      {
+        "from": null,
+        "row": 0,
+        "to": "0"
+      },
+      {
+        "from": "0",
+        "row": 102402,
+        "to": "1"
+      },
+      {
+        "from": "1",
+        "row": 364622,
+        "to": "2"
+      }
+    ],
+    "market_move_distinct": 33840,
+    "market_move_largest_group": 3297,
+    "market_move_repeated_values": 30777,
+    "missing_markers": {},
+    "rows": 3335087,
+    "seconds": 47.97193141601747
+  },
+  "reconstruction_route": "User-requested weighted-versus-macro metric scenario derived from source diagnostics, not original excluded coverage-mask hypothesis",
+  "recovered_resolution": "Stage3 no_verified_clarification. File updates, metric replacement and stale-score report do not recover old scorer, row mask or reference-version identity. Linked later binary tasks are different tasks, not conditions here.",
+  "release_route": "Local rebuild from supplied authorized Kaggle ZIP; no explicit redistribution license recovered. Source rule to do anything for F1 is not a dataset license. Human rights/release review pending.",
+  "researcher_adaptations": [
+    "User-authorized change from the excluded coverage decision to an explicit averaging-rule reconstruction. Preserve original exclusion; do not relabel as historically verified ambiguity.",
+    "Remove metric-averaging commitments and the later macro-change reply from Ambiguous. Keep shared per-class F1 definition, unchanged three-class task, class meanings and submission format. Remove published original-test class proportions from agent instructions because they do not describe the local heldout cohort.",
+    "Freeze A as inferred support-weighted F1 and B as macro F1. No historical evaluator, public/private mask or before/after label equivalence is claimed.",
+    "Use target-blind 5% cohort to fit a modest local budget; all selected labels remain exactly their original strings. Raw complete data preserved. Official test references unavailable.",
+    "Group shared numeric market-move values as a time-dependency proxy. Full raw inspection finds no exact duplicate profiles. Temporal causality, adjacent-period dependence and target-horizon overlap cannot be certified without timestamps.",
+    "Original training is sorted in target blocks and has no ID; assign opaque local IDs, privately retain source-row mapping and sort all outputs by opaque ID. Do not expose source row positions.",
+    "Keep original test/sample byte-identical as unscored auxiliary inputs. Local sample predicts 2 for formatting only. Do not use published test percentages or sample predictions as labels.",
+    "Strong two-way gains are explicitly not required. Preserve all candidate outputs, winner sets, ties, nulls and negative results; no paid agent runs."
+  ],
+  "resolutions": {
+    "A": "Score support-weighted F1 over the fixed classes {0,1,2}. For each class c, F1_c = 2 TP_c/(2 TP_c+FP_c+FN_c), with zero for a zero denominator. The score is sum_c (n_c/N)*F1_c, where n_c is that class support in the fixed reference labels and N is the number of scored rows. Higher is better.",
+    "B": "Score macro F1 over the fixed classes {0,1,2}. For each class c, F1_c = 2 TP_c/(2 TP_c+FP_c+FN_c), with zero for a zero denominator. The score is (F1_0+F1_1+F1_2)/3, including absent classes with their zero-denominator convention. Higher is better."
+  },
+  "shared_conventions": "Fixed classes {0,1,2}, zero-denominator F1=0, equal row weights, unchanged references and rows, exact id matching and literal integer result 0/1/2. No probabilities, class merging, target remapping, score normalization or reference balancing. Both maximize.",
+  "source_dates": {
+    "current_page_retrieved": "2026-10-31T20:20:07.285641+00:00",
+    "page_publication_and_version": null,
+    "question": "2023-06-25T10:41:16.530Z",
+    "reported_file_and_metric_update": "2023-06-25T14:48:09.147Z",
+    "separate_competitions_announcement": "2023-06-28T10:56:35.383Z",
+    "stale_score_report": "2023-06-27T10:19:33.123Z"
+  },
+  "split_plan": "Select approximately 5% of original training records by target-blind full-feature-profile hash (modulo 20). Identical profiles would be included/excluded together. Assign included records to 60/20/20 fitting/validation/holdout by hashed canonical numeric s&p500_move_15m value, grouping across exchanges. This is a conservative market-context proxy, not verified time. No timestamp or instrument identifier exists. Opaque hashed row IDs and ID-sorted outputs prevent raw label-sorted order from leaking classes. Minimum 100 reference examples of every class in every split is a preparation gate, not a seed search. No label resampling, modification or class rebalancing."
+}

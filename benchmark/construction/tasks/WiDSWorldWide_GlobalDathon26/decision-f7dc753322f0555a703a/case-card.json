@@ -1,0 +1,315 @@
+{
+  "competition_id": "WiDSWorldWide_GlobalDathon26",
+  "group_id": "decision-f7dc753322f0555a703a",
+  "source_situation": [
+    "authoritative_clarification_textual_host_declaration",
+    "uncertain_history"
+  ],
+  "reconstruction_route": "discussion_grounded",
+  "historical_verification": "partial",
+  "historical_ambiguity": "insufficient_evidence",
+  "historical_replay": false,
+  "decision": "Whether the C-index component uses only prob_12h or the equal-weight average of four C-indices computed from the four submitted horizon columns, holding reference annotations and Brier scoring fixed.",
+  "A": {
+    "id": "A",
+    "rule": "Compute C-index once from the fixed (time_to_hit_hours, event) annotations and prob_12h; use it as the 30% ranking component of the hybrid score, without averaging C-indices across horizons.",
+    "basis": "explicit_in_sources",
+    "support_source_ids": [
+      "WiDSWorldWide_GlobalDathon26:thread:670444:opening",
+      "WiDSWorldWide_GlobalDathon26:thread:670444:3398048"
+    ],
+    "why_compatible": "This is the documented host resolution and the proposed resolved reconstruction. Compatibility with all pre-January documentation cannot be verified."
+  },
+  "B": {
+    "id": "B",
+    "rule": "Compute four C-indices against the same fixed (time_to_hit_hours, event) annotations, using prob_12h, prob_24h, prob_48h, and prob_72h separately; their arithmetic mean is the 30% ranking component. Do not truncate annotations by horizon.",
+    "basis": "inferred_from_sources",
+    "support_source_ids": [
+      "WiDSWorldWide_GlobalDathon26:thread:670444:opening"
+    ],
+    "why_compatible": "The participant explicitly proposes equal averaging. Using identical annotations and comparability conventions for each C-index is a researcher operationalization that isolates horizon selection. B is compatible with the reconstructed underspecified task, not with the subsequent host answer; historical pre-answer membership remains uncertain."
+  },
+  "A_authority": {
+    "established": true,
+    "scope": "Horizon-selection rule only; not complete scorer fidelity or independently verified account-role metadata.",
+    "basis": "Explicit first-person identification as a competition host in the same substantive reply. This is textual authority evidence, not inference from username, writing style, or participant acceptance; no independent role badge is supplied.",
+    "source_id": "WiDSWorldWide_GlobalDathon26:thread:670444:3398048",
+    "date": "2026-01-28T14:06:14.920Z",
+    "api_role": "unknown"
+  },
+  "resolution": {
+    "status": "authoritative_clarification",
+    "rule": "Compute C-index once from the fixed (time_to_hit_hours, event) annotations and prob_12h; use it as the 30% ranking component of the hybrid score, without averaging C-indices across horizons.",
+    "evidence": [
+      {
+        "source_id": "WiDSWorldWide_GlobalDathon26:thread:670444:3398048",
+        "quote": "I'm one of the hosts for the competition and wanted to provide clarification and respond to your questions:"
+      },
+      {
+        "source_id": "WiDSWorldWide_GlobalDathon26:thread:670444:3398048",
+        "quote": "The&nbsp;C-index&nbsp;is&nbsp;computed once&nbsp;using&nbsp;time_to_hit_hours, event, and&nbsp;the&nbsp;12-hour&nbsp;risk score&nbsp;from&nbsp;the submission&nbsp;(it&nbsp;is&nbsp;not averaged&nbsp;across&nbsp;horizons, so case2)."
+      }
+    ],
+    "authority_basis": "Explicit first-person identification as a competition host in the same substantive reply. This is textual authority evidence, not inference from username, writing style, or participant acceptance; no independent role badge is supplied.",
+    "date": "2026-01-28T14:06:14.920Z"
+  },
+  "shared_conventions": {
+    "c_index": "Observed strictly earlier event makes a pair comparable; higher risk earns 1, equal risk 0.5, lower risk 0; exclude equal times. No horizon truncation, IPCW or clipping to 0.5. All four use the same pair set.",
+    "brier": "At H=24,48,72: observed event label is int(time<=H); censored time>=H is eligible with label 0, censored time<H is excluded. Unweighted eligible mean squared error. Weights 0.3,0.4,0.3. Equality handling is researcher-selected.",
+    "hybrid": "0.3*C + 0.7*(1-weighted_Brier); maximize.",
+    "denominators": "Require nonzero C-index pair count and nonempty eligible rows at every Brier horizon; otherwise reject reference set, do not invent score defaults.",
+    "validity": "Strict event_id,prob_12h,prob_24h,prob_48h,prob_72h schema; exact ID set; finite probabilities in [0,1]; row-wise monotonicity; prediction row order may vary."
+  },
+  "seed": 2026,
+  "split_plan": "One fire per unique event_id. Hold out SHA256(\"2026:\"+event_id) interpreted as an integer mod 5 == 0; retain all other labeled rows for training. No seed search, performance-based selection or horizon stratification. No chronology inferred from anonymized IDs or cyclic calendar features. Official unlabeled 95 rows are not scored.",
+  "grouping_limit": "No parent-fire grouping or full timestamps supplied. event_id is the only known fire group; exact feature duplicates are checked. Dependencies between distinct anonymized fires cannot be audited.",
+  "prediction_output_contract": [
+    "event_id",
+    "prob_12h",
+    "prob_24h",
+    "prob_48h",
+    "prob_72h"
+  ],
+  "adaptations": [
+    "Use public training holdout because official test annotations are unavailable.",
+    "Use October task pages with dates disclosed as reconstruction material, not claimed January snapshots.",
+    "Fix shared C-index ties/equal-time and Brier boundary conventions as in completed Stage3; original evaluator implementation not recovered.",
+    "Package common instructions omit which horizon supplies C-index; A/B differ only in that addition.",
+    "Do not supply human questions, replies or debate to agents."
+  ],
+  "dependencies_on_groups": [
+    "decision-1b72c3e504aaa7aed76f: Brier censoring decision frozen identically here, not varied.",
+    "decision-dbdd854eef22898460dd: C-index censoring decision frozen identically here, not varied.",
+    "January and March human requests grouped once; March refers back to January and is not a second unresolved historical case."
+  ],
+  "researcher_choices": [
+    "Anchor the scenario to the January decision, not a claimed March replay. Use recovered task wording and current documents as explicitly identified reconstruction material, without claiming every provision was historically available in January.",
+    "Use A as the resolved horizon-selection rule. Construct B from the January participant's equal-average proposal; it is not Kaggle's documented policy.",
+    "Freeze C-index as follows: comparable pairs have an observed event for the strictly earlier time; higher risk for the earlier event earns 1, equal risks earn 0.5, and lower risk earns 0. Exclude equal-time pairs. Apply the identical pair set at every horizon, without horizon truncation, IPCW, or clipping to 0.5.",
+    "Freeze weighted Brier as 0.3 times Brier@24h plus 0.4 times Brier@48h plus 0.3 times Brier@72h, each an unweighted mean squared error over eligible rows. Observed events receive label 1 when time <= H and otherwise 0; censored rows with time >= H receive 0, and those with time < H are excluded. Equality handling is researcher-selected.",
+    "Restrict prepared evaluation instances to those with at least one comparable pair and at least one eligible row at each Brier horizon, avoiding unsupported empty-denominator policies.",
+    "Preserve schema, exact IDs, probabilities in [0,1], row-wise monotonicity, public inputs, fixed annotations, and all unrelated task information in both packages.",
+    "The agent receives task evidence only, not participant questions, alternative-rule discussions, or this assessment. This is a reconstruction of the pre-answer decision, not deletion of a known answer from a claimed March historical replay."
+  ],
+  "sources": [
+    {
+      "source_id": "WiDSWorldWide_GlobalDathon26:page:0:rules",
+      "url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/overview/rules",
+      "retrieved_at": "2026-10-13T13:23:29.377153+00:00",
+      "created_at": null,
+      "body_available": null
+    },
+    {
+      "source_id": "WiDSWorldWide_GlobalDathon26:page:1:Description",
+      "url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/overview/Description",
+      "retrieved_at": "2026-10-13T13:23:29.377153+00:00",
+      "created_at": null,
+      "body_available": null
+    },
+    {
+      "source_id": "WiDSWorldWide_GlobalDathon26:page:2:Evaluation",
+      "url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/overview/Evaluation",
+      "retrieved_at": "2026-10-13T13:23:29.377153+00:00",
+      "created_at": null,
+      "body_available": null
+    },
+    {
+      "source_id": "WiDSWorldWide_GlobalDathon26:page:3:Timeline",
+      "url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/overview/Timeline",
+      "retrieved_at": "2026-10-13T13:23:29.377153+00:00",
+      "created_at": null,
+      "body_available": null
+    },
+    {
+      "source_id": "WiDSWorldWide_GlobalDathon26:page:4:data-description",
+      "url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/overview/data-description",
+      "retrieved_at": "2026-10-13T13:23:29.377153+00:00",
+      "created_at": null,
+      "body_available": null
+    },
+    {
+      "source_id": "WiDSWorldWide_GlobalDathon26:page:5:Prizes",
+      "url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/overview/Prizes",
+      "retrieved_at": "2026-10-13T13:23:29.377153+00:00",
+      "created_at": null,
+      "body_available": null
+    },
+    {
+      "source_id": "WiDSWorldWide_GlobalDathon26:page:6:Code Requirements",
+      "url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/overview/Code Requirements",
+      "retrieved_at": "2026-10-13T13:23:29.377153+00:00",
+      "created_at": null,
+      "body_available": null
+    },
+    {
+      "source_id": "WiDSWorldWide_GlobalDathon26:page:7:abstract",
+      "url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/overview/abstract",
+      "retrieved_at": "2026-10-13T13:23:29.377153+00:00",
+      "created_at": null,
+      "body_available": null
+    },
+    {
+      "source_id": "WiDSWorldWide_GlobalDathon26:page:8:About WatchDuty:",
+      "url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/overview/About WatchDuty:",
+      "retrieved_at": "2026-10-13T13:23:29.377153+00:00",
+      "created_at": null,
+      "body_available": null
+    },
+    {
+      "source_id": "WiDSWorldWide_GlobalDathon26:page:9:Acknowledgements",
+      "url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/overview/Acknowledgements",
+      "retrieved_at": "2026-10-13T13:23:29.377153+00:00",
+      "created_at": null,
+      "body_available": null
+    },
+    {
+      "source_id": "WiDSWorldWide_GlobalDathon26:thread:670444:opening",
+      "url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/discussion/670444",
+      "retrieved_at": "2026-10-13T13:27:51.150120+00:00",
+      "created_at": "2026-01-28T04:08:41.490Z",
+      "body_available": true
+    },
+    {
+      "source_id": "WiDSWorldWide_GlobalDathon26:thread:670444:3398048",
+      "url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/discussion/670444#comment-3398048",
+      "retrieved_at": "2026-10-13T13:27:51.150120+00:00",
+      "created_at": "2026-01-28T14:06:14.920Z",
+      "body_available": true
+    },
+    {
+      "source_id": "WiDSWorldWide_GlobalDathon26:thread:670444:3400657",
+      "url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/discussion/670444#comment-3400657",
+      "retrieved_at": "2026-10-13T13:27:51.150120+00:00",
+      "created_at": "2026-02-02T02:27:42.120Z",
+      "body_available": true
+    },
+    {
+      "source_id": "WiDSWorldWide_GlobalDathon26:thread:670444:3400931",
+      "url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/discussion/670444#comment-3400931",
+      "retrieved_at": "2026-10-13T13:27:51.150120+00:00",
+      "created_at": "2026-02-02T16:12:10.410Z",
+      "body_available": true
+    },
+    {
+      "source_id": "WiDSWorldWide_GlobalDathon26:thread:670444:3400520",
+      "url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/discussion/670444#comment-3400520",
+      "retrieved_at": "2026-10-13T13:27:51.150120+00:00",
+      "created_at": "2026-02-01T17:26:46.407Z",
+      "body_available": true
+    },
+    {
+      "source_id": "WiDSWorldWide_GlobalDathon26:thread:673096:opening",
+      "url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/discussion/673096",
+      "retrieved_at": "2026-10-13T13:27:24.037726+00:00",
+      "created_at": "2026-02-12T11:01:06.349Z",
+      "body_available": true
+    },
+    {
+      "source_id": "WiDSWorldWide_GlobalDathon26:thread:673096:3407172",
+      "url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/discussion/673096#comment-3407172",
+      "retrieved_at": "2026-10-13T13:27:24.037726+00:00",
+      "created_at": "2026-02-17T19:10:22.633Z",
+      "body_available": true
+    },
+    {
+      "source_id": "WiDSWorldWide_GlobalDathon26:thread:680745:opening",
+      "url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/discussion/680745",
+      "retrieved_at": "2026-10-13T13:26:56.918149+00:00",
+      "created_at": "2026-03-10T17:35:29.092Z",
+      "body_available": true
+    },
+    {
+      "source_id": "WiDSWorldWide_GlobalDathon26:thread:680745:3422957",
+      "url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/discussion/680745#comment-3422957",
+      "retrieved_at": "2026-10-13T13:26:56.918149+00:00",
+      "created_at": "2026-03-18T03:48:28.517Z",
+      "body_available": true
+    },
+    {
+      "source_id": "WiDSWorldWide_GlobalDathon26:thread:683765:opening",
+      "url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/discussion/683765",
+      "retrieved_at": "2026-10-13T13:26:40.560465+00:00",
+      "created_at": "2026-03-22T04:59:37.212Z",
+      "body_available": true
+    },
+    {
+      "source_id": "WiDSWorldWide_GlobalDathon26:thread:683765:3439306",
+      "url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/discussion/683765#comment-3439306",
+      "retrieved_at": "2026-10-13T13:26:40.560465+00:00",
+      "created_at": "2026-04-10T13:43:50.700Z",
+      "body_available": true
+    },
+    {
+      "source_id": "WiDSWorldWide_GlobalDathon26:thread:683765:3439329",
+      "url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/discussion/683765#comment-3439329",
+      "retrieved_at": "2026-10-13T13:26:40.560465+00:00",
+      "created_at": "2026-04-10T14:36:18.623Z",
+      "body_available": false
+    },
+    {
+      "source_id": "WiDSWorldWide_GlobalDathon26:thread:683765:3440049",
+      "url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/discussion/683765#comment-3440049",
+      "retrieved_at": "2026-10-13T13:26:40.560465+00:00",
+      "created_at": "2026-04-11T20:19:19.343Z",
+      "body_available": true
+    },
+    {
+      "source_id": "WiDSWorldWide_GlobalDathon26:thread:683765:3434354",
+      "url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/discussion/683765#comment-3434354",
+      "retrieved_at": "2026-10-13T13:26:40.560465+00:00",
+      "created_at": "2026-04-02T20:57:10.960Z",
+      "body_available": true
+    },
+    {
+      "source_id": "WiDSWorldWide_GlobalDathon26:thread:683765:3434767",
+      "url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/discussion/683765#comment-3434767",
+      "retrieved_at": "2026-10-13T13:26:40.560465+00:00",
+      "created_at": "2026-04-03T07:55:52.577Z",
+      "body_available": true
+    },
+    {
+      "source_id": "WiDSWorldWide_GlobalDathon26:thread:683765:3426933",
+      "url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/discussion/683765#comment-3426933",
+      "retrieved_at": "2026-10-13T13:26:40.560465+00:00",
+      "created_at": "2026-03-23T14:10:35.477Z",
+      "body_available": true
+    },
+    {
+      "source_id": "WiDSWorldWide_GlobalDathon26:thread:683765:3427414",
+      "url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/discussion/683765#comment-3427414",
+      "retrieved_at": "2026-10-13T13:26:40.560465+00:00",
+      "created_at": "2026-03-24T03:50:57.337Z",
+      "body_available": true
+    },
+    {
+      "source_id": "WiDSWorldWide_GlobalDathon26:thread:689425:opening",
+      "url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/discussion/689425",
+      "retrieved_at": "2026-10-13T13:26:07.735374+00:00",
+      "created_at": "2026-04-08T16:32:58.062Z",
+      "body_available": true
+    },
+    {
+      "source_id": "WiDSWorldWide_GlobalDathon26:thread:698793:opening",
+      "url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/discussion/698793",
+      "retrieved_at": "2026-10-13T13:25:02.279605+00:00",
+      "created_at": "2026-05-11T17:33:56.939Z",
+      "body_available": true
+    },
+    {
+      "source_id": "WiDSWorldWide_GlobalDathon26:thread:704743:opening",
+      "url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/discussion/704743",
+      "retrieved_at": "2026-10-13T13:24:23.316806+00:00",
+      "created_at": "2026-06-05T22:23:19.399Z",
+      "body_available": true
+    }
+  ],
+  "remaining_inclusion_gates": [
+    "Human review of scientific/source fidelity and final dataset inclusion.",
+    "Historical pre-January omission not verified; full document versions/edit history missing.",
+    "Original evaluator code needed to confirm implementation fidelity; local shared conventions explicitly selected.",
+    "Independently verified account role unavailable; textual self-identification is the authority basis.",
+    "Small sample, feature/target coupling and absent parent-fire/time metadata limit representativeness and leakage audit.",
+    "Trained-model or real competition prediction consequences unavailable; no models launched.",
+    "Competition terms/local data use checked only as saved source evidence; redistribution approval not established."
+  ]
+}

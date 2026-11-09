@@ -1,0 +1,57 @@
+{
+  "retrieved_at": "2026-10-20T18:12:53.727765+00:00",
+  "operation": {
+    "method": "forums_topic_show",
+    "topic_id": 537245,
+    "page_size": 100,
+    "page_token": null
+  },
+  "sha256": "8d62742cb9a0806688ce1a9d5ec44e19d116dddc7d80469f3d3019d1cee1404c",
+  "data": [
+    {
+      "id": 537245,
+      "title": "The first time step of the linear_model.csv file is abnormal",
+      "url": "/competitions/2024-flame-ai-challenge/discussion/537245",
+      "postDate": "2024-10-02T05:34:38.624Z",
+      "lastCommentDate": null,
+      "authorName": "Zhuoqun Li",
+      "authorUrl": "https://www.kaggle.com/ucas0v0zhuoqunli",
+      "votes": 0,
+      "commentCount": 3,
+      "forumName": "2024 FLAME AI Challenge",
+      "forumId": 5911403,
+      "content": "<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F11486426%2Fc52de406318d267275912f1659367a57%2F2024-10-02%20133217.png?generation=1727847153379983&amp;alt=media\" alt=\"\">  <br>\nThe value of the first time step of each sample is 0. Can you explain why?</p>"
+    },
+    [
+      {
+        "id": 3005186,
+        "authorName": "Bassem Akoush",
+        "authorUrl": "",
+        "postDate": "2024-10-02T16:30:17.227Z",
+        "content": "<p>Good catch! Upon reviewing the first time step, we identified a syntax error in predicting the next fire location. We updated the line ‘for i in range(self.n_predictions):’ to ‘for i in range(1, self.n_predictions):’ in the generate_submission script. As a result, the corresponding score on the leaderboard has been updated.</p>",
+        "votes": 1,
+        "replies": [
+          {
+            "id": 3005618,
+            "authorName": "Zhuoqun Li",
+            "authorUrl": "",
+            "postDate": "2024-10-03T06:28:42.337Z",
+            "content": "<p>Thank you for your clarification</p>",
+            "votes": 0,
+            "replies": []
+          }
+        ]
+      },
+      {
+        "id": 3005034,
+        "authorName": "",
+        "authorUrl": "",
+        "postDate": "2024-10-02T13:45:30.917Z",
+        "content": "",
+        "votes": -3,
+        "replies": []
+      }
+    ],
+    ""
+  ]
+}

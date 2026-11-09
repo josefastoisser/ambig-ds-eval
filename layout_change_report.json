@@ -1,0 +1,14 @@
+{
+  "renamed_utc": "2026-11-09T16:58:07.535080+00:00",
+  "public_source_root": "benchmark",
+  "construction_directory": "benchmark/construction",
+  "runner_directory": "benchmark/runner",
+  "copied_source_files_byte_identical": 3002,
+  "original_research_files_modified": false,
+  "restoration_mapping": "release_manifest.jsonl: restoration_path",
+  "renamed_source_file_paths": 3002,
+  "public_name_checks": {
+    "version_label_in_names": 0,
+    "research_question_directory_labels": 0
+  }
+}

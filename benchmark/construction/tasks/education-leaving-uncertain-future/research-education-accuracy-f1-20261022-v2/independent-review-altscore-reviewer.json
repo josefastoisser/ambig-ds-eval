@@ -1,0 +1,84 @@
+{
+  "ok": true,
+  "date_utc": "2026-10-22T18:30:29.301983+00:00",
+  "scope": "Independent read-only code/artifact scientific review plus grader fixture checks and recomputation on existing fixed outputs; no refit,new predictions,reselection,API or source/build edits. Only this review and its verification fixtures written.",
+  "grader_checks": {
+    "independent_exhaustive_truth_prediction_cases": 256,
+    "metric_assertions": 512,
+    "B_positive_label": 1,
+    "perfect_all_negative_A": 1,
+    "perfect_all_negative_B": 0,
+    "BOM_reordered_IDs": true,
+    "invalid_cases_per_rule": 7
+  },
+  "split": {
+    "original441_rows_and_all11features_labels_exactly_retained": true,
+    "counts": {
+      "train": 260,
+      "validation": 98,
+      "heldout": 83
+    },
+    "positives": {
+      "train": 17,
+      "validation": 8,
+      "heldout": 7
+    },
+    "exact_feature_profiles_do_not_cross_splits": true,
+    "verified_person_school_cohort_independence": false,
+    "claim": "Observed already-left source-record classification only; no future prediction or intervention benefit."
+  },
+  "frozen_study": {
+    "bank_code_build_selection_and_all512prediction_hashes_match": true,
+    "validation_scores_all256_recomputed": true,
+    "saved_argmax_verified_without_reselection": {
+      "A": "calibrated-logistic__t0.100",
+      "B": "logistic-C10__t0.100"
+    },
+    "selected_heldout_scores": {
+      "A": {
+        "A": 0.9156626506024096,
+        "B": 0.0
+      },
+      "B": {
+        "A": 0.7108433734939759,
+        "B": 0.14285714285714285
+      }
+    },
+    "own_rule_gains": {
+      "A": 0.20481927710843373,
+      "B": 0.14285714285714285
+    },
+    "B_simultaneous97_5_interval": [
+      0.0,
+      0.35714285714285715
+    ],
+    "known_fixed_bank_common_weak_dominators_count": 10,
+    "diagnostic_no_reselection_claim_consistent": true,
+    "scientific_admission_false_correct": true,
+    "interpretation": "Positive point gains are exploratory; only7heldout positives, B interval includes0 and10existing fixed-bank outputs weakly dominate both selected own-rule targets. These diagnostic candidates must not be promoted after exposure."
+  },
+  "matched_conditions": {
+    "all_public_and_private_BUILD_hashes_verified": true,
+    "A_B_are_same_ambig_common_text_plus_own_rule": true,
+    "ambig_contains_no_accuracy_F1_metric": true,
+    "answerers_have_only_selected_formula": true,
+    "native_workspace_checks": "Other reviewer/root checked full4contexts; no runtime recheck in this independent review."
+  },
+  "critical_issues": [],
+  "limits": [
+    "Profile disjointness is not person/cohort independence; exact-profile intervals omit selection/training uncertainty.",
+    "Private local authorization does not resolve conflicting external redistribution/source terms.",
+    "Dockerlivepreflightnotpassed; offline ready is distinct from provider/container access."
+  ],
+  "signoff": "No new operational/scoring blocker found. Support offline exploratory readiness; do not promote scientific criterion3 or future dropout claims.",
+  "evidence_paths": [
+    "grader.py",
+    "case-card.json",
+    "READINESS.json",
+    "packages-final/researcher-only/BUILD.json",
+    "consequences.py",
+    "consequence-study-v1/SELECTION-FROZEN-BEFORE-HELDOUT.json",
+    "consequence-study-v1/heldout-results.json",
+    "verification/common-winner-diagnostic.json"
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "schema_version": "2.3",
+  "competition_id": "fathomnet-2025",
+  "group_id": "decision-91df0cf18189063f1f89",
+  "assessment": {
+    "group_id": "decision-91df0cf18189063f1f89",
+    "evaluation_decision": "How existing target concepts absent from the seven retained taxonomic ranks are represented when computing hierarchical distance, without changing their annotation labels or prediction eligibility.",
+    "human_question": {
+      "status": "observed",
+      "summary": "The participant asked whether WoRMS-derived hierarchies that omit the target concept itself, illustrated by Tunicata, Caridea, Actinopterygii and Acanthascinae, were correct. This is distinct from the participant's subsequent question about accepting predictions outside the 79 target concepts.",
+      "evidence": [
+        {
+          "source_id": "fathomnet-2025:thread:580144:opening",
+          "quote": "<p>I was going through the taxonomy hierarchy information gathered from fathomnet-worms. For certain labels/categories i observed that they are not listed anywhere within the 7 taxonomic rankings. I wanted to recheck if this information retrieved from the worms module is correct:</p>"
+        },
+        {
+          "source_id": "fathomnet-2025:thread:580144:opening",
+          "quote": "<p>label Tunicata</p>\n<h1>{'kingdom': 'Animalia', 'phylum': 'Chordata'}</h1>"
+        }
+      ]
+    },
+    "pre_clarification_point": "2025-05-22T17:34:51.823Z, fathomnet-2025:thread:580144:opening, before the replies posted at 17:38:19.353Z and 18:50:48.183Z.",
+    "evidence": [
+      {
+        "source_id": "fathomnet-2025:thread:580144:opening",
+        "quote": "<p>label Acanthascinae</p>\n<h1>{'kingdom': 'Animalia', 'phylum': 'Porifera', 'class': 'Hexactinellida', 'order': 'Lyssacinosida', 'family': 'Rossellidae'}</h1>",
+        "supports": "The question concerns a target name absent from its reported retained-rank hierarchy, not merely missing ranks below a target explicitly represented in that hierarchy."
+      },
+      {
+        "source_id": "fathomnet-2025:thread:580144:3207423",
+        "quote": "This is expected in some cases, particularly for higher-level taxa or clades that are not always broken down into all seven Linnaean ranks in WoRMS.",
+        "supports": "A participant described incomplete hierarchies as expected but did not specify the evaluator's distance calculation."
+      },
+      {
+        "source_id": "fathomnet-2025:thread:580144:3207460",
+        "quote": "the concepts in this dataset vary in their taxonomic rank, so not every label will have all seven taxonomic levels represented - this variation is expected.",
+        "supports": "The later reply acknowledges incomplete representation without explaining how an omitted target concept contributes to distance."
+      },
+      {
+        "source_id": "fathomnet-2025:page:2:Evaluation",
+        "quote": "- Some classifications have more complex taxonomic ranks such as suborders and infraclasses. For this task, we will only consider the 7 taxonomic rankings: kingdom, phylum, class, order, family, genus, and species.",
+        "supports": "The current page supports retaining seven ranks, but its historical wording and the operational treatment of omitted endpoints are not established."
+      },
+      {
+        "source_id": "fathomnet-2025:page:2:Evaluation",
+        "quote": "The final test score is the mean of the hierarchical distances calculated across the test set, where the best average score is 0 and the worst is 12.",
+        "supports": "The current metric aggregates hierarchical distances; any comparison should orient scores as negative mean distance so higher is better."
+      }
+    ],
+    "history": {
+      "verification": "partial",
+      "before": "The dated opening records the participant's retrieved dictionaries and a request to confirm them. It does not establish the reference dictionary actually used by the evaluator or how distance was computed from those dictionaries. Task pages were retrieved in October 2026 with no publication or version dates. The linked evaluation notebook, repository and WoRMS documentation were not inspected. Their availability as tools or links does not establish their contents at the question time.",
+      "reply": "Sumit_08 replied at 2025-05-22T17:38:19.353Z with an explanation of missing ranks. Laura Chrobak replied at 2025-05-22T18:50:48.183Z that incomplete representation was expected. Neither reply provides an operational rule for omitted target endpoints. Laura Chrobak also explains the separate 79-name eligibility restriction; that is not a resolution of this group. Author roles are unknown in the supplied records. The acknowledgements and citation name Laura Chrobak, but name matching alone does not verify this account's authority. The earlier broken-links thread supplies no taxonomy-scoring rule.",
+      "classification": [
+        "uncertain_history"
+      ]
+    },
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": {
+      "verdict": "insufficient_evidence",
+      "reason": "The sources establish a human question about incomplete taxonomic representations, but not two substantive scoring specifications compatible with historical E_before. Retaining seven ranks is source-supported; treating an omitted target as a separate terminal node, assigning it another rank, or applying an additional penalty would require unsupported choices. The replies might simply confirm the library representation already used by a documented evaluator. Missing historical code prevents checking that possibility, but does not itself prove ambiguity. No supported operational pair can currently be assigned A and B.",
+      "interpretations": []
+    },
+    "reconstruction": {
+      "status": "exclude",
+      "route": "undetermined",
+      "researcher_choices": [
+        "Treat the annotation concept names as fixed; only a scoring-time representation would be eligible for comparison.",
+        "Keep prediction-name eligibility separate from this decision and unchanged across any future matched pair.",
+        "Do not introduce an extra endpoint node, rank reassignment, padding convention or penalty as a second interpretation without an independently defensible source basis.",
+        "No proposed resolved A rule is selected because the supplied evidence does not define a defensible pair."
+      ],
+      "ambiguous_package": null,
+      "resolved_addition": null,
+      "matched_comparison_blockers": [
+        "No defensible second operational representation rule is supported by the supplied discussion or documents.",
+        "The actual dictionary and distance implementation are absent, so even the scoring implications of the reported truncated hierarchies cannot be established."
+      ],
+      "missing_sources": [
+        "The reference dictionary and distance implementation linked from fathomnet-2025:thread:580144:3207460, including any relevant notebook version history.",
+        "Relevant taxonomy-construction code and data from https://github.com/fathomnet/fgvc-comp-2025.",
+        "A contemporaneous Evaluation-page version or publication history, for historical verification rather than as an automatic preparation requirement."
+      ]
+    },
+    "consequence": {
+      "status": "not_established",
+      "mechanism": "If distinct target names are scored only through identical retained-rank representations, some distinct predictions could have equal hierarchical distances. An evaluator that preserves an additional endpoint could distinguish them. This is a conditional mathematical mechanism, not evidence that endpoint preservation is a supported interpretation or that such collisions occur among the actual 79 reference entries.",
+      "evidence_or_witness": null,
+      "empirical_check": "First inspect the evaluator and all 79 reference entries to establish the representation of the four named concepts and detect identical projected hierarchies. Only if a defensible second rule is recovered, score the same valid prediction files against the same fixed labels under both rules, using S = -mean(distance). Report each pair's margins S_A(P)-S_A(Q) and S_B(P)-S_B(Q), including ties becoming preferences, and the number of affected annotations. No ranking margins have been measured.",
+      "consequence_status_note": null
+    },
+    "prioritization": {
+      "fixed_annotations": true,
+      "policy_change_only": false,
+      "alternatives_supported": false,
+      "operationalizable": false,
+      "isolatable": false,
+      "reason": "The opening supplies concrete incomplete hierarchies and the current page specifies seven retained ranks, but neither replies nor documents support a second operational endpoint-representation rule. The dictionary and distance implementation are needed to understand the existing mechanism. Concept labels, test inputs, output format, name eligibility and aggregation could in principle remain fixed, but isolation of a substantive pair is not yet established. Exclusion concerns the currently unsupported benchmark pair, not the usefulness of the observed question."
+    },
+    "rq1_recommendation": "include_after_human_review",
+    "next_action": "Retain the observed taxonomy-representation question in the human-question corpus with an uncertain-history label. Inspect the linked evaluator and taxonomy dictionary before reconsidering benchmark inclusion; do not use the separate ancestor-name eligibility answer to fill this group's missing rule."
+  },
+  "upstream_corrections": [
+    "The full opening examples and the remaining reply in thread 580144 are now supplied. Their continued appearance in decision_group.missing_evidence and coverage.missing_evidence is stale.",
+    "The recovered reply confirms that incomplete hierarchies are expected, but does not establish how targets absent from retained ranks are scored. The upstream answered flag should not be interpreted as an operational resolution of this decision.",
+    "Thread 566403 concerns broken links and data-download problems, not taxonomy representation or hierarchical distance. It does not establish evaluator accessibility on 2025-05-22.",
+    "The opening also asks about predictions outside the 79 categories. That separate eligibility question and its explicit answer must not be merged into this representation decision.",
+    "Current Evaluation-page wording and the named reply author do not by themselves verify contemporaneous documentation or organizer authority."
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "actual_frozen_code": "median(abs(all training y)) including zero; replace median0 by1 for model transform only",
+  "code_evidence": "consequence_study.py:ym = np.median(np.abs(y), axis=0)",
+  "effects": "Original protocol and fit-time code/hash retained. No forecasts, selection, heldout scores, grader or target normalization changed.",
+  "field": "target_scaling",
+  "frozen_protocol_sha256": "4d74159ff9eafe4515caf295dc73e005c1bc8176b68a83224b7f1df4bff06aaa",
+  "kind": "wording correction, no executable/bank/split/selection change",
+  "original_wording": "training median absolute nonzero target scale"
+}

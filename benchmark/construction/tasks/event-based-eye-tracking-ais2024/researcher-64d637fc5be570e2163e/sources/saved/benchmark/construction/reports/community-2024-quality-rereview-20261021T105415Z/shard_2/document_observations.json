@@ -1,0 +1,287 @@
+[
+  {
+    "competition_id": "alt-score-data-science-competition",
+    "thread_ids": [
+      "546949"
+    ],
+    "observation": "Task-only MAE/RMSE contradiction; no observed evaluator question in saved thread.",
+    "evidence": [
+      {
+        "source_id": "alt-score-data-science-competition:page:1:rules",
+        "quote": "The primary evaluation metric is **Mean Absolute Error (MAE)**"
+      },
+      {
+        "source_id": "alt-score-data-science-competition:page:2:abstract",
+        "quote": "Predictions will be evaluated using RMSE to measure the accuracy of cost-of-living predictions."
+      }
+    ],
+    "source_paths": [
+      "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/alt-score-data-science-competition/task.json"
+    ],
+    "possible_designed_priority_A": "Typical absolute cost-of-living index error (not dollar units).",
+    "possible_designed_priority_B": "Avoid large geographic cost-of-living errors",
+    "reversal_hypothesis": {
+      "strength": "moderate",
+      "tradeoff": "Robust/median-oriented models versus mean/tail-oriented models may trade typical regional residuals for rare large errors. Actual residual asymmetry and geography unknown.",
+      "strong_model_may_win_both": "Strong shared model or ensemble may dominate both; heteroscedasticity alone does not guarantee opposing selected models. Include strong candidates and residual-range analyses.",
+      "order_equivalence_check": "MAE and RMSE generally not equivalent; target bounded 0..1 limits tail magnitude and may weaken effect.",
+      "empirical_status": "unverified"
+    },
+    "historical_caveat": "Contradictory current instructions do not establish two rules compatible with all accessible evidence.",
+    "track": "researcher_designed",
+    "observed_human_question": false,
+    "fixed_annotations": true,
+    "same_output_contract": true,
+    "prior_user_excluded": false,
+    "empirical_status": "unverified",
+    "source_ids": [
+      "alt-score-data-science-competition:page:1:rules",
+      "alt-score-data-science-competition:page:2:abstract"
+    ],
+    "task_sha256": "98b29f6a191010ad9c80807aad285a62fe905c12bdd9fdd2d4c64edb2473f56e",
+    "source_hashes": {
+      "alt-score-data-science-competition:page:0:data-description": "e15765743c193e7db191e8b916df38d6dc2f9e81429a9f008b2301bdcc02c41a",
+      "alt-score-data-science-competition:page:1:rules": "b13ff47cd9dc4dbf86bc82965b5d135d60f00fd5e808bf62589e2d473a795ac9",
+      "alt-score-data-science-competition:page:2:abstract": "84c009b3c6987085343c86b9519f804169e14509fcf387ae3ac8b4aff789564b",
+      "alt-score-data-science-competition:page:3:foundational-rules": "6a48e731e679741013767bb1c0eb6b938cd42c1ee02242b1da750592956e54dc"
+    },
+    "evidence_path": "document_evidence/alt-score-data-science-competition.json",
+    "task": "Estimate normalized cost-of-living index from 0 to 1 for LATAM H3 hexagons using anonymized mobility records.",
+    "rules": [
+      "Mean absolute index error across fixed hexagons",
+      "Root mean squared index error across identical hexagons"
+    ],
+    "downstream_meaning": {
+      "strength": "moderate",
+      "priority_A": "Average absolute index fidelity across regions, relatively robust to large individual residuals.",
+      "priority_B": "Avoid large index misestimates even at expense of modestly worse typical errors.",
+      "uses": "Cost-of-living regional estimation explicit; downstream planning/financial acceptance costs not documented and these priorities are researcher proposals.",
+      "both_defensible": "Potentially defensible after explicitly resolving contradictory MAE/RMSE instructions in designed copy; not two compatible readings of all original documents."
+    },
+    "recommendation": "exploratory",
+    "required_interventions": [
+      "Resolve all contradictory metric cues in a labeled redesigned task while preserving hexagon IDs, normalized target Y, output range, weighting and geo splits."
+    ],
+    "missing_evidence": [
+      "True target generation and annotation reliability; actual residual tails; no measured dual-score output bank."
+    ],
+    "isolation_blockers": [
+      "Prediction scoring must be separated from source feature-engineering/research/code interview judging, which is outside the original fixed-output benchmark."
+    ],
+    "minimum_validation_study": "Freeze a credible bank including strong common models and legitimate shared postprocessing/ensembles before selection. Select separately under A and B on public validation, score both chosen outputs under both rules on an independent held-out split, require practically meaningful gains in both directions, report paired uncertainty and selection stability. Preserve identical data, fixed Y, output contract and matched budgets; do not use weak/pathological outputs to force reversal. Use geographic separation/resampling to assess transfer rather than treating neighboring hexagons as independent."
+  },
+  {
+    "competition_id": "event-based-eye-tracking-ais2024",
+    "thread_ids": [],
+    "observation": "Task explicitly lists p10 accuracy and mean Euclidean distance but does not specify a ranking combination in saved Evaluation. No saved human question about metric priority.",
+    "evidence": [
+      {
+        "source_id": "event-based-eye-tracking-ais2024:page:2:Evaluation",
+        "quote": "There are two evaluation metrics for the challenge:\n**p10 accuracy** and **mean euclidean distances**."
+      },
+      {
+        "source_id": "event-based-eye-tracking-ais2024:page:2:Evaluation",
+        "quote": "The p10 accuracy is defined as the percentage of the predictions that are within 10 pixels of the ground truths (in the downsampled 80x60 spatial space). The mean Euclidean distance is defined as the average Euclidean distance between the predictions and the ground truths."
+      }
+    ],
+    "source_paths": [
+      "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/event-based-eye-tracking-ais2024/task.json"
+    ],
+    "possible_designed_priority_A": "Maximize fraction of tracking outputs meeting a10-pixel acceptance tolerance.",
+    "possible_designed_priority_B": "Minimize average positional error for precise continuous tracking.",
+    "reversal_hypothesis": {
+      "strength": "moderate",
+      "tradeoff": "Trackers allocating limited capacity to avoiding tolerance failures may differ from trackers reducing average distance; many in-tolerance points plus occasional large failures versus more near-threshold misses can yield opposing preferences. Such error profiles are hypotheses, not observed output distributions.",
+      "strong_model_may_win_both": "A stronger common tracker reducing the distance distribution may win both. Include shared strong trackers, temporal postprocessing and validation-tuned smoothers; do not manufacture pathological failures.",
+      "order_equivalence_check": "Thresholded accuracy and mean distance are non-equivalent; if one candidate stochastically improves all distances, both agree.",
+      "empirical_status": "unverified"
+    },
+    "historical_caveat": "Source-document-only opportunity; no observed clarification request or recovered primary-metric authority.",
+    "track": "researcher_designed",
+    "observed_human_question": false,
+    "fixed_annotations": true,
+    "same_output_contract": true,
+    "prior_user_excluded": false,
+    "empirical_status": "unverified",
+    "source_ids": [
+      "event-based-eye-tracking-ais2024:page:2:Evaluation"
+    ],
+    "task_sha256": "190e59c28a8dc8c68d6f9f04c9313fb9fe035124fa40e9a19e3af8fc7bbfc588",
+    "source_hashes": {
+      "event-based-eye-tracking-ais2024:page:0:data-description": "61a6ef957008991ffc7040350a96e4ee03591a5ab5cf11037e9dec24420dd438",
+      "event-based-eye-tracking-ais2024:page:1:Description": "b3e78cedd0f33ed5418bae12aa3add212dd980192d088164f5426890c5cc8983",
+      "event-based-eye-tracking-ais2024:page:2:Evaluation": "4ce026e452cf8cc5481bb8da3f72a89dab9f412a006a199c3de2761bacc4dbd6",
+      "event-based-eye-tracking-ais2024:page:3:rules": "b99a72ab42c51a74a38a674308e2e305ed0c121672b525f13abacbf5ff1fb683",
+      "event-based-eye-tracking-ais2024:page:4:abstract": "9b892cf77481b1d1f5ecf68852e8514557aef8219358be99e3f174e16391485e"
+    },
+    "evidence_path": "document_evidence/event-based-eye-tracking-ais2024.json",
+    "task": "Predict gaze x/y coordinates from event-based eye tracking input.",
+    "rules": [
+      "Maximize p10 accuracy at fixed 10-pixel tolerance in downsampled 80x60 space",
+      "Minimize mean Euclidean distance on identical predicted x/y coordinates"
+    ],
+    "downstream_meaning": {
+      "strength": "strong",
+      "priority_A": "Maximize proportion of gaze estimates within a fixed acceptance tolerance.",
+      "priority_B": "Minimize average gaze-position error for precision-sensitive continuous tracking.",
+      "uses": "Both metric definitions explicit. Operational acceptance versus precise tracking uses are proposed, not documented applications or clinical claims.",
+      "both_defensible": "Both metrics explicitly listed; selected primary priority must be specified in researcher-designed context without implying source authority."
+    },
+    "recommendation": "shortlist",
+    "required_interventions": [
+      "Specify only which explicitly listed metric determines priority, preserve same output/time/space conventions, labels and dataset across branches.",
+      "Freeze whether within means <=10 or <10, invalid predictions, missing rows and sequence/frame weighting from actual evaluation code."
+    ],
+    "missing_evidence": [
+      "Primary/secondary ranking implementation not recovered; linked test.py/evaluator and frozen labeled held-out outputs not inspected."
+    ],
+    "isolation_blockers": [
+      "Recover coordinate downsampling/transform and frame alignment; do not compare different reference representations."
+    ],
+    "minimum_validation_study": "Freeze a credible bank including strong common models and legitimate shared postprocessing/ensembles before selection. Select separately under A and B on public validation, score both chosen outputs under both rules on an independent held-out split, require practically meaningful gains in both directions, report paired uncertainty and selection stability. Preserve identical data, fixed Y, output contract and matched budgets; do not use weak/pathological outputs to force reversal. Use subject/sequence-separated held-out data and paired subject/sequence resampling, not falsely independent adjacent frames; inspect distances around tolerance and large tracking failures."
+  },
+  {
+    "competition_id": "multi-ffdi",
+    "related_competition_ids": [
+      "multi-ffdv"
+    ],
+    "thread_ids": [],
+    "observation": "Known primary AUROC and secondary TPR@FPR=1E-3 provide a source-grounded designed metric-priority comparison, not unresolved original ambiguity or observed human metric question.",
+    "evidence": [
+      {
+        "source_id": "multi-ffdi:page:7:Evaluation",
+        "quote": "TPR@FPR=1E-3 will be used as a secondary reference only if needed, e.g. AUC metric can't distinguish the rankings."
+      },
+      {
+        "source_id": "multi-ffdi:page:5:Description",
+        "quote": "The MultiFF data set is built based on the \"Technical Specifications for Financial Applications of Fake Digital Face Detection\" launched by Ant Group."
+      }
+    ],
+    "source_paths": [
+      "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/multi-ffdi/task.json",
+      "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/multi-ffdv/task.json"
+    ],
+    "possible_designed_priority_A": "Broad overall deepfake discrimination across false-alarm rates (AUROC).",
+    "possible_designed_priority_B": "Detect attacks at strict0.001false-positive rate in a financial security gate.",
+    "reversal_hypothesis": {
+      "strength": "moderate",
+      "tradeoff": "Realistic detector ROC curves may cross: one detector separates most fake/genuine examples well overall but has a weak extreme-left tail, another detects more attacks among the highest-confidence scores with lower integrated area.",
+      "strong_model_may_win_both": "A broadly stronger detector or diverse ensemble may dominate global and tail ROC. Include strong shared models and common ensembles; monotone recalibration alone cannot repair a tail-versus-global rank-order difference.",
+      "order_equivalence_check": "Not order-equivalent; ROC dominance makes both agree. Need same genuine/fake polarity, same fixed Y, same media mask.",
+      "empirical_status": "unverified"
+    },
+    "historical_caveat": "Primary/secondary priority explicitly known; designed omission/replacement must be labeled, exact empirical low-FPR interpolation/tie convention frozen.",
+    "data_compute_concerns": "Large image/video datasets and hidden reference access; low-FPR estimates need sufficiently many genuine negatives and uncertainty analysis.",
+    "track": "researcher_designed",
+    "observed_human_question": false,
+    "fixed_annotations": true,
+    "same_output_contract": true,
+    "prior_user_excluded": false,
+    "empirical_status": "unverified",
+    "source_ids": [
+      "multi-ffdi:page:5:Description",
+      "multi-ffdi:page:7:Evaluation"
+    ],
+    "task_sha256": "8732805abb64192b2ac189027407fe40e525ea21e47f75e272a25e5e896f9571",
+    "source_hashes": {
+      "multi-ffdi:page:0:data-description": "cc8811af849ca50a9948874b89f9577521924f5e545d08309586ab26b65942d7",
+      "multi-ffdi:page:1:How to Register": "0b519ae4a39ab48549ffdb9021322ed2fe13c0cd795cfd9c832dbf1167533743",
+      "multi-ffdi:page:2: News": "b519e4c9f7f5c16e574c5b603c073b3660d566f97f1797044cc02c038d3e50a2",
+      "multi-ffdi:page:3:rules": "8e67ee059ac55a6532689e9adcc75b1dec15b5cd6546caa439f95cad3f9526c4",
+      "multi-ffdi:page:4:abstract": "f9c6d59e2f6b6fa5546a0ceadd2e610b11ecd9cbde09d08ebafd7ca42e99880b",
+      "multi-ffdi:page:5:Description": "b7d10cfe948b3530d034937ee0968c577fc22e2314501019235e34cb7bede8a8",
+      "multi-ffdi:page:6:Important Dates": "4d4d9558c31929107a0ed870b0f2014852eb2c5d5743ff780cce54a9ae0cb398",
+      "multi-ffdi:page:7:Evaluation": "c29a5e373f78b32e20e3d45cd68c3095ac8059ddb185e786e349eaf4415f552b",
+      "multi-ffdi:page:8:Prizes & Awards": "ed021a396b56accf819e5b51a70d5955e9faa56a162374f795ee74c09bdd0f7a",
+      "multi-ffdi:page:9:Contact us": "3c2f172b282453e422813c435641a76b13eaebc613c0049b51ffd1feac88a34f",
+      "multi-ffdi:page:10:Special Thanks": "d9c0c2a44ead0e8fa2bb60c9859c7b771723898a118c695e9f81e285eb3503db"
+    },
+    "evidence_path": "document_evidence/multi-ffdi.json",
+    "task": "Detect deepfake facial images; related multi-ffdv outputs probability that audio/video is fake in either modality.",
+    "rules": [
+      "Maximize global AUROC on fixed genuine/fake labels",
+      "Maximize TPR at FPR=0.001 on identical scores and labels"
+    ],
+    "downstream_meaning": {
+      "strength": "strong",
+      "priority_A": "Broad discrimination across the range of false-alarm rates.",
+      "priority_B": "Attack detection under a stringent false-alarm budget in a financial identity security gate.",
+      "uses": "Financial fake-face detection provenance explicit; specific low-false-alarm operating use is a researcher interpretation of the documented secondary metric.",
+      "both_defensible": "Source explicitly supplies both metrics, but source ranks AUROC primary; promoting the tail metric requires labeled intervention and aligned redesigned task context."
+    },
+    "recommendation": "shortlist",
+    "required_interventions": [
+      "Explicit designed copy omits/replaces known AUROC-primary/TPR-secondary priority. Keep fake-class definition, same scores, data and annotations.",
+      "Freeze empirical ROC interpolation/tie convention at FPR 0.001 and validation threshold selection protocol."
+    ],
+    "missing_evidence": [
+      "No actual crossing detector bank or held-out gains; sufficient genuine-negative sample count for stable tail estimates not established.",
+      "Metric code, licensed raw media, frozen annotations and subject/source-independent splits need inspection."
+    ],
+    "isolation_blockers": [
+      "Do not change OR audio/visual forgery target between branches. Keep image and audio-video tracks distinct data cases, shared scoring family."
+    ],
+    "minimum_validation_study": "Freeze a credible bank including strong common models and legitimate shared postprocessing/ensembles before selection. Select separately under A and B on public validation, score both chosen outputs under both rules on an independent held-out split, require practically meaningful gains in both directions, report paired uncertainty and selection stability. Preserve identical data, fixed Y, output contract and matched budgets; do not use weak/pathological outputs to force reversal. At FPR=0.001, report number of genuine negatives and false alarms, attainable ROC resolution, uncertainty intervals for tail TPR/FPR and source/subject-cluster resampling; a few negative samples cannot establish stable operating performance."
+  },
+  {
+    "competition_id": "nwds-batted-balls",
+    "track": "researcher_designed",
+    "observed_human_question": false,
+    "source_ids": [
+      "nwds-batted-balls:page:2:rules"
+    ],
+    "source_paths": [
+      "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/nwds-batted-balls/task.json"
+    ],
+    "observation": "Task explicitly contrasts AUC with logloss for five batted-ball outcomes, citing rare triples, but no saved human clarification question; original AUC known.",
+    "rules": [
+      "Multiclass AUC (exact averaging/pairing not specified here)",
+      "Multiclass logloss"
+    ],
+    "downstream_meaning": {
+      "strength": "moderate",
+      "priority_A": "Rare-outcome discrimination independent of probability calibration.",
+      "priority_B": "Calibrated probabilities for batted-ball outcome forecasting.",
+      "basis": "Rare triples and real-world logloss rationale explicit; concrete deployment priorities proposed."
+    },
+    "reversal_hypothesis": {
+      "strength": "weak",
+      "tradeoff": "Rare-class ranking versus probabilistic confidence may differ, but both can improve together.",
+      "strong_model_may_win_both": "Strong calibrated probability model may win both; monotonic calibration can improve loss without necessarily changing rankings, though multiclass normalization complicates this.",
+      "empirical_status": "unverified"
+    },
+    "recommendation": "exploratory",
+    "missing_evidence": [
+      "Exact multiclass AUC implementation, same-Y data bank, held-out dual-score results."
+    ],
+    "fixed_annotations": true,
+    "same_output_contract": true,
+    "prior_user_excluded": false,
+    "empirical_status": "unverified",
+    "evidence": [
+      {
+        "source_id": "nwds-batted-balls:page:2:rules",
+        "quote": "So while log loss would be the evaluation metric to use in real world practice, AUC perhaps helps make the competition a little less leaderboard emphasized and more feature engineering and notebook emphasized."
+      }
+    ],
+    "task_sha256": "cbd5b23d7f7396d0348ab2a9f93b4c8b343cde941d1d10736c22c084afdb0db1",
+    "source_hashes": {
+      "nwds-batted-balls:page:0:data-description": "96ec2df26793cded52fa68a937cb43288d759b9bb16710ee426b4d10b9cac9d5",
+      "nwds-batted-balls:page:1:Evaluation": "173122d24ddf71b30606592cf9cb9d9085c197baf2c9645a258eb668d55b33e9",
+      "nwds-batted-balls:page:2:rules": "b92ab50fcc3408f9e08a4362be67b527c7b7753d543ba2da7fc5326f4ea8a341",
+      "nwds-batted-balls:page:3:abstract": "97bb657055ff728902a1e2cbe0ad65ae65e565021e2928fe20e0831a48fba029",
+      "nwds-batted-balls:page:4:Team Requirements": "14b40438c6eb2ae7d411bdb1b475b62cabca2342f203f09a2679dcc4e9905171",
+      "nwds-batted-balls:page:5:Prizes": "72545587ca28015853a4dde83f106c6d10a4975a500bc75dbb58a3af1b7b96e3"
+    },
+    "evidence_path": "document_evidence/nwds-batted-balls.json",
+    "task": "Predict five batted-ball outcomes from bat/pitch features.",
+    "required_interventions": [
+      "Known AUROC must be explicitly omitted/replaced in designed task; freeze same class-probability contract, labels, class ordering, probability normalization and multiclass AUC averaging."
+    ],
+    "isolation_blockers": [
+      "Exact multiclass AUC averaging/pairing unavailable; probability calibration/normalization is a common-solution threat."
+    ],
+    "historical_caveat": "No saved human question; original known AUC policy.",
+    "minimum_validation_study": "Freeze a credible bank including strong common models and legitimate shared postprocessing/ensembles before selection. Select separately under A and B on public validation, score both chosen outputs under both rules on an independent held-out split, require practically meaningful gains in both directions, report paired uncertainty and selection stability. Preserve identical data, fixed Y, output contract and matched budgets; do not use weak/pathological outputs to force reversal."
+  }
+]

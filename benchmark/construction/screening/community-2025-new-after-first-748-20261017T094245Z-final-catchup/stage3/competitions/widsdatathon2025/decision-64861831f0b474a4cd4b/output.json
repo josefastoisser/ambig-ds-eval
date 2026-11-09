@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.3",
+  "competition_id": "widsdatathon2025",
+  "group_id": "decision-64861831f0b474a4cd4b",
+  "assessment": {
+    "group_id": "decision-64861831f0b474a4cd4b",
+    "evaluation_decision": "Whether each target-column score is positive-class binary F1 with case weights or a support-weighted average of the two class-specific F1 scores, holding case weights and cross-column averaging fixed.",
+    "human_question": {
+      "status": "observed",
+      "summary": "A participant asked which F1 variant applies, explicitly distinguishing binary, weighted, macro, and micro F1.",
+      "evidence": [
+        {
+          "source_id": "widsdatathon2025:thread:568480:opening",
+          "quote": "Which F1-Score is being used for evaluation?"
+        },
+        {
+          "source_id": "widsdatathon2025:thread:568480:opening",
+          "quote": "<p>My first intuition is the first one but please advise if I'm mistaken</p>"
+        }
+      ]
+    },
+    "pre_clarification_point": "2025-03-16T07:12:33.407Z, widsdatathon2025:thread:568480:opening; selected question-time cutoff, not a verified historical documentation snapshot.",
+    "evidence": [
+      {
+        "source_id": "widsdatathon2025:thread:568480:opening",
+        "quote": "<li>Binary (Most common and default for most cases)</li>\n<li>Weighted F1-Score</li>\n<li>Macro F1-Score</li>\n<li>Micro F1-Score</li>",
+        "supports": "The question distinguishes class-averaging variants rather than merely asking about a reporting name."
+      },
+      {
+        "source_id": "widsdatathon2025:thread:568480:3156154",
+        "quote": "<p>binary since its binary classification problem the others are used for multi-class problems, however make sure to run it  separately on both columns then take the average, note dont forget about the weights!</p>",
+        "supports": "A March 21 reply supports the binary-F1-with-case-weights interpretation and averaging across columns; the author's authority is unknown."
+      },
+      {
+        "source_id": "widsdatathon2025:thread:568480:3161402",
+        "quote": "<p>You will want to use a weighted F1-score</p>",
+        "supports": "A March 27 reply uses weighted-F1 terminology without specifying class averaging or establishing author authority."
+      },
+      {
+        "source_id": "widsdatathon2025:page:6:Evaluation",
+        "quote": "we are assigning 2x weight to Female ADHD cases (ADHD_Outcome=1, Sex_F=1). In our implementation of the F1 Score, weighted F1 Score is calculated on each column, and those two individual scores are averaged to get the final Kaggle leaderboard score.",
+        "supports": "The current evaluation page supplies a case-weight rule and cross-column aggregation, but does not explicitly distinguish positive-class F1 from support-weighted class averaging."
+      },
+      {
+        "source_id": "widsdatathon2025:thread:555810:3151893",
+        "quote": "Btw. the above reported CV-Score was before appyling this competitions weighting scheme.",
+        "supports": "The reported CV scores in the related thread cannot be treated as measured outputs of a common, confirmed evaluator."
+      }
+    ],
+    "history": {
+      "verification": "partial",
+      "before": "The recovered opening establishes that the participant asked this question on March 16. No inspected, dated evaluation page or evaluator code establishes what the accessible documentation specified at that time. The current page was retrieved in October 2026 and includes a March 20 training-data update, so it cannot establish its March 16 wording. Related earlier threads provide CV reports and model-fitting advice, not a verified F1 averaging specification.",
+      "reply": "The March 21 reply says binary F1 while retaining weights; the March 24 contribution purports to implement the competition metric but its recovered code has missing tokens and is not executable evidence of precise arguments. The March 27 reply says weighted F1, followed on March 28 by a question about customized weights and an uninspected image. Every supplied author_role is unknown, including the account named widsdatathon. These replies do not establish a verified authoritative resolution. Later performance and solution threads add no precise evaluator definition.",
+      "classification": [
+        "uncertain_history"
+      ]
+    },
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": {
+      "verdict": "insufficient_evidence",
+      "reason": "Two substantive rules are defensible for a discussion-grounded reconstruction: the opening distinguishes binary from weighted F1, a reply explicitly recommends binary F1 with weights, and the page and another reply use weighted-F1 terminology. However, the question-time documentation and implementation are unavailable. Participant disagreement does not establish that both rules belonged to historical Theta(E_before). The two replies might also use weighted to mean case weighting, rather than disagree about class averaging.",
+      "interpretations": [
+        {
+          "id": "A",
+          "rule": "Proposed specification: for each column j, use fixed reference-derived row weights w_i=2 when both reference targets equal 1 and w_i=1 otherwise. Compute weighted TP_j, FP_j, and FN_j for positive label 1, then F1_j=2TP_j/(2TP_j+FP_j+FN_j), assigning 0 when the denominator is zero. Score S_A=(F1_ADHD+F1_Sex)/2.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "widsdatathon2025:thread:568480:3156154",
+            "widsdatathon2025:page:6:Evaluation"
+          ],
+          "why_compatible": "Compatible with the proposed reconstruction because the binary reply explicitly retains weights and separate column scores. The page supplies the fixed case-weight multiplier. Exact formula, positive label, and zero-denominator handling are researcher-specified; historical membership remains unverified."
+        },
+        {
+          "id": "B",
+          "rule": "Proposed specification: use the same reference-derived row weights as A. For each column j and class c in {0,1}, compute one-versus-rest weighted F1_jc=2TP_jc/(2TP_jc+FP_jc+FN_jc), assigning 0 for a zero denominator. Let n_jc=sum_i w_i*1[Y_ij=c] and W=sum_i w_i. Set F1_j=sum_c (n_jc/W)*F1_jc and score S_B=(F1_ADHD+F1_Sex)/2.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "widsdatathon2025:thread:568480:opening",
+            "widsdatathon2025:thread:568480:3161402",
+            "widsdatathon2025:page:6:Evaluation"
+          ],
+          "why_compatible": "The participant lists weighted F1 separately from binary F1, grounding a class-averaging alternative family. The weighted-F1 reply and page are compatible with, but do not prove, that interpretation. Support weighting using weighted reference counts is an explicit researcher instantiation, not a recovered evaluator argument or claimed library default."
+        }
+      ]
+    },
+    "reconstruction": {
+      "status": "ready_to_prepare",
+      "route": "discussion_grounded",
+      "researcher_choices": [
+        "Use A as the default proposed resolved specification; do not represent it as Kaggle's verified policy.",
+        "Instantiate B as support-weighted averaging over classes 0 and 1, with support measured using the same case weights used in confusion counts.",
+        "Fix row weights from both reference targets, applying the same vector to both columns; do not vary customized case weighting in this decision group.",
+        "Fix positive label 1 for A, both classes for B, zero-denominator F1 to 0, and equal averaging across target columns.",
+        "Require nonempty evaluation inputs and hard binary predictions for this reconstructed scenario, avoiding an unsupported threshold rule for real-valued submissions.",
+        "Preserve participant identifiers as supplied and require exact row alignment; do not introduce numeric conversion based on the page's inconsistent identifier prose and examples.",
+        "Freeze one annotation version, one evaluation mask, the public task inputs, and all unrelated task information across packages. Do not introduce the March 20 label/data update as an alternative.",
+        "Retain weighted-F1 terminology in the ambiguous package without adding a class-averaging definition. This is a labeled reconstruction from recovered sources, not a verified March 16 replay, and does not require deleting a recovered authoritative answer."
+      ],
+      "ambiguous_package": "Supply reconstructed task evidence describing prediction of ADHD_Outcome and Sex_F, their 0/1 meanings, unchanged public inputs and identifiers, and a three-column submission format. State that Female ADHD reference cases receive 2x row weight, weighted F1 is calculated separately for each target, and the two scores are averaged. Explicitly fix reference-derived row weighting, hard binary outputs, zero-denominator handling, evaluation mask, and row alignment, but leave the within-column class-averaging convention unspecified. Preserve unrelated task material identically across matched packages. Do not supply the participant question, forum replies, or this assessment to the benchmark agent.",
+      "resolved_addition": "Explicitly labeled proposed researcher specification A: for each target column, compute positive-label-1 binary F1 from case-weighted TP, FP, and FN; return 0 for a zero denominator, then average the two target-column scores. Case weights are 2 exactly when both reference labels equal 1 and 1 otherwise. This is not a verified organizer clarification.",
+      "matched_comparison_blockers": [],
+      "missing_sources": [
+        "Evaluation documentation or evaluator code demonstrably available on March 16, 2025, needed to verify historical ambiguity rather than to define the proposed pair.",
+        "The March 28 code image and any actual evaluator implementation specifying class-averaging arguments.",
+        "Source-grounded verification of reply-author authority.",
+        "Linked evaluation-workshop and participant notebooks, including relevant version dates; these were not inspected."
+      ]
+    },
+    "consequence": {
+      "status": "illustrative_witness_only",
+      "mechanism": "Positive-class F1 can prefer predicting many positives to capture the positive cases, while support-weighted class F1 can prefer accurate majority-class negatives. Fixing the second target predictions isolates this trade-off within the first column.",
+      "evidence_or_witness": "Reproducible mathematical toy, not a Kaggle measurement: use 10 fixed rows with Y_ADHD=[1,0,0,0,0,0,0,0,0,0] and Y_Sex=[0,0,0,0,0,0,0,0,0,0]. All row weights equal 1 under the fixed rule. P predicts ADHD=1 on every row; Q predicts ADHD=0 on every row. Both predict Sex=0 on every row. Under A, ADHD F1(P)=2/(2+9)=2/11 and ADHD F1(Q)=0; Sex positive-class F1 is 0 for both by the stipulated zero-denominator convention. Thus S_A(P)=1/11, S_A(Q)=0, and the P-minus-Q margin is +0.090909. Under B, ADHD score(P)=(1/10)*(2/11)+(9/10)*0=1/55. ADHD score(Q)=(1/10)*0+(9/10)*(18/19)=81/95. Sex score is 1 for both. Consequently S_B(P)=28/55=0.509091 and S_B(Q)=88/95=0.926316, with P-minus-Q margin -0.417225. This is a strict ranking reversal on identical annotations and valid hard outputs.",
+      "empirical_check": "On one permitted fixed labeled holdout from the task data, retain the same rows, labels, and reference-derived case weights. Generate a small pool of hard predictions from one model's saved probabilities using several participant-side operating points, holding Sex predictions fixed while varying ADHD predictions, and optionally reverse the roles. Score every output under A and B and report both P-minus-Q margins for each reversal or tie-to-preference pair. Report class supports, weighted confusion counts, and the number of affected errors. Do not probe hidden test labels. No reversal in this small pool would establish only a negative result for that pool, not order equivalence."
+    },
+    "prioritization": {
+      "fixed_annotations": true,
+      "policy_change_only": false,
+      "alternatives_supported": true,
+      "operationalizable": true,
+      "isolatable": true,
+      "reason": "The opening explicitly distinguishes binary and weighted F1, and the binary reply retains the competition weights. This supports a binary-versus-class-weighted proposed pair, with B's precise support convention labeled as researcher-selected. Both formulas are implementable while fixing annotations, row weights, outputs, and cross-column averaging. A toy reversal establishes a concrete consequence mechanism, but effects on actual task outputs and historical compatibility remain unverified."
+    },
+    "rq1_recommendation": "include_after_human_review",
+    "next_action": "Prepare the explicitly labeled discussion-grounded matched pair and validate both implementations against the toy calculations; separately retrieve the code image, dated evaluator material, and authority evidence before upgrading any historical or authoritative-resolution claim."
+  },
+  "upstream_corrections": [
+    "The context flag answered must not be interpreted as authoritatively resolved: all supplied reply-author roles are unknown, and the name widsdatathon does not verify authority.",
+    "Weighted F1 is not itself a precise class-averaging specification. It may refer to case-weighted binary F1, so the recovered replies do not establish an actual contradiction.",
+    "The March 24 code contribution has missing tokens in the original supplied record and cannot establish an executable evaluator implementation.",
+    "The current evaluation page cannot establish what was documented before the March 16 question; its version date is unknown.",
+    "The binary reply's claim that other F1 variants are used only for multiclass problems is mathematically incorrect: class-averaged F1 can also be applied to binary labels.",
+    "Cross-column averaging is supporting context to hold fixed, not another observed clarification question in this group.",
+    "The related CV reports are neither common-output comparisons nor evidence of a scoring reversal; one author explicitly says their reported CV preceded application of the competition weighting scheme."
+  ]
+}

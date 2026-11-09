@@ -1,0 +1,38 @@
+{
+  "schema_version": "2.0",
+  "competition_id": "predict-arbitrage",
+  "groups": [
+    {
+      "group_id": "g1",
+      "evaluation_decision": "Which F1 definition and class aggregation govern submitted-prediction scoring, given the documentation's emphasis on class 1.",
+      "candidate_uids": [
+        "predict-arbitrage::427434::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Scoring rules relevant to the question posted on 2023-07-27T21:54:01.776Z; the documentation versions and rule-period boundaries are not established."
+      },
+      "additional_thread_ids": [],
+      "document_source_ids": [
+        "predict-arbitrage:page:1:Description",
+        "predict-arbitrage:page:2:Evaluation"
+      ],
+      "uncertainty_notes": [
+        "Keep the macro-versus-micro question and its class-1 context together as one F1-definition decision; the supplied question does not establish a separate class-inclusion question.",
+        "The supplied Description specifies macro F1, while the Evaluation page emphasizes precision and recall for class 1. Their publication and version dates are unknown, so neither text is established as contemporaneous with the question."
+      ],
+      "missing_evidence": [
+        "Recover the content of inventoried comment predict-arbitrage:thread:427434:2362207; no reply quotation is supplied.",
+        "Recover documentation versions available when the question was posted and any dated scoring-rule updates.",
+        "Recover authoritative evidence of the F1 definition and class aggregation used by the evaluator in the relevant period."
+      ]
+    }
+  ],
+  "unassigned_candidates": [],
+  "grouping_notes": [
+    "All supplied candidates are assigned. The inventory contains only the candidate's own thread, so there are no additional thread retrieval suggestions.",
+    "Topic listing and thread screening are reported complete; this does not establish historical documentation completeness or evaluator behavior.",
+    "Document retrieval dates are not treated as publication dates. All supplied task pages remain available for assembly regardless of the proposed document selection."
+  ]
+}

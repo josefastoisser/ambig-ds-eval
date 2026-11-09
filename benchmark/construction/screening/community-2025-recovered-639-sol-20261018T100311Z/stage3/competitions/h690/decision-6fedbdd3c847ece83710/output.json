@@ -1,0 +1,147 @@
+{
+  "schema_version": "2.3",
+  "competition_id": "h690",
+  "group_id": "decision-6fedbdd3c847ece83710",
+  "assessment": {
+    "group_id": "decision-6fedbdd3c847ece83710",
+    "evaluation_decision": "Whether the pairwise-matching component rewards the number of correct connections or the proportion of submitted connections that are correct. The broader final-score formula is not reconstructed.",
+    "human_question": {
+      "status": "observed",
+      "summary": "A participant requested the official evaluation metric and an exact scoring formula or sample implementation.",
+      "evidence": [
+        {
+          "source_id": "h690:thread:610505:opening",
+          "quote": "Could you please clarify what the official evaluation metric is? It would be very helpful for participants if you could provide the exact scoring formula or a sample implementation for calculating the metric."
+        }
+      ]
+    },
+    "pre_clarification_point": "h690:thread:610505:opening, 2025-10-04T05:08:06.304Z",
+    "evidence": [
+      {
+        "source_id": "h690:page:10:Evaluation",
+        "quote": "**Matching Accuracy (70%) **",
+        "supports": "The recovered Evaluation page advertises a weighted matching component, rather than leaving all component weights unspecified."
+      },
+      {
+        "source_id": "h690:page:10:Evaluation",
+        "quote": "This metric will evaluate the correctness of predicted pairwise connections between pottery sherds.",
+        "supports": "Correctness of predicted connections supports a researcher-inferred precision interpretation, but does not supply its denominator."
+      },
+      {
+        "source_id": "h690:page:10:Evaluation",
+        "quote": "每支参赛队伍正确拼合陶片的数量越多，器形复原越多，排名越靠前，最多者获胜。",
+        "supports": "The Chinese wording explicitly emphasizes more correctly assembled sherds and more reconstruction, supporting a quantity-sensitive matching interpretation."
+      },
+      {
+        "source_id": "h690:thread:610505:3309701",
+        "quote": "Q: Will the scoring criteria be published?\nA: We will publish scoring formula  soon.",
+        "supports": "The November 1 reply promises a formula but does not provide one."
+      },
+      {
+        "source_id": "h690:thread:610505:3309701",
+        "quote": "We do not have the complete data for all pottery fragments to enable real-time evaluation. Therefore, the scores currently displayed on the leaderboard are inaccurate.",
+        "supports": "The reply attributes unreliable leaderboard scores to incomplete matching data; zero scores are not evidence for a particular scoring formula."
+      },
+      {
+        "source_id": "h690:thread:608060:3294305",
+        "quote": "There are multiple submission formats posted. I'm not really sure which one to follow.",
+        "supports": "The related thread corroborates submission-format confusion, not an alternative scoring formula."
+      },
+      {
+        "source_id": "h690:page:5:Verification of the Results from the Daxinzhuang Pottery Puzzle AI Challenge",
+        "quote": "Time: December 27 – 28, 2025",
+        "supports": "The recovered verification report describes post-competition physical verification, not documentation demonstrably available on October 4."
+      }
+    ],
+    "history": {
+      "verification": "partial",
+      "before": "The October 4 request is dated and recovered. The current Evaluation page gives 70/15/15 component weights but no operational matching denominator, completeness formula, or report rubric. Its October 4 wording and availability are not established. Missing comment bodies include a reply posted later on October 4, so an earlier answer cannot be ruled out. The related thread supplies no metric definition.",
+      "reply": "The recovered reply was posted on November 1, 2025 at 07:34:27.780Z. It promises future publication of a formula and explains that leaderboard scores are inaccurate because complete matching data are unavailable. Its author, qiupeng geng, has an unknown role in the supplied records. The reply supplies neither an operational formula nor verified authority. Later results and verification pages describe manual and physical assessment; they cannot establish the earlier metric or be treated as its clarification.",
+      "classification": [
+        "uncertain_history"
+      ]
+    },
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": {
+      "verdict": "insufficient_evidence",
+      "reason": "The human request and later promise support a concern about missing scoring detail, but do not establish the complete E_before. The recovered wording supports two proposed interpretations of the matching component. Their historical membership in Theta(E_before) remains uncertain because contemporary page versions and some reply bodies are missing. This is not a claim that Kaggle actually used either proposed rule.",
+      "interpretations": [
+        {
+          "id": "A",
+          "rule": "Proposed quantity-sensitive matching rule: for a fixed, nonempty set Y of true undirected adjacent-shard pairs and a predicted pair set R, let TP=|R intersect Y| and score S_A=0.70*TP/|Y|+C, where C is the same frozen contribution from the other two components for every compared output. False predicted pairs receive no additional penalty.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "h690:page:10:Evaluation",
+            "h690:page:9:Description"
+          ],
+          "why_compatible": "Compatible with the proposed reconstruction's emphasis on identifying as many true connections as possible and its Chinese quantity-based wording. Normalizing by |Y| is a researcher choice; it preserves the ordering of a correct-connection count on fixed annotations."
+        },
+        {
+          "id": "B",
+          "rule": "Proposed precision-based matching rule: with the same Y, R, and C, score S_B=0.70*|R intersect Y|/|R|+C when |R|>0; use matching score zero when R is empty.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "h690:page:10:Evaluation"
+          ],
+          "why_compatible": "Compatible with a proposed reading of 'Matching Accuracy' as the correctness proportion among submitted pairwise connections. Precision is a researcher-inferred operationalization, not an explicit source formula. Historical compatibility is unverified."
+        }
+      ]
+    },
+    "reconstruction": {
+      "status": "ready_to_prepare",
+      "route": "discussion_grounded",
+      "researcher_choices": [
+        "Narrow the broad metric request to the pairwise-matching component; do not reconstruct the entire competition's final assessment.",
+        "Use A as the default proposed resolved rule, without claiming organizer endorsement.",
+        "Instantiate the quantity-sensitive family as TP/|Y| and the correctness-proportion family as precision.",
+        "Use a fixed, nonempty, complete reference adjacency set Y for the selected inputs. Creating this benchmark reference set is preparation, not an alternative label-construction rule.",
+        "Restrict compared predictions to disjoint two-shard assembly groups. Each such group declares exactly one undirected adjacency; exterior and interior image IDs identify the same shard.",
+        "Treat AssemblyGroup_failed as declaring no connections, not as an all-to-all group. Require every image exactly once, following the recovered Q&A format.",
+        "Hold submitted report, code, runtime treatment, and reconstruction-related material constant. Freeze the two nonmatching component contributions at the same value C in both specifications and across compared outputs; the witness uses C=0.",
+        "Deduplicate undirected pairs, forbid self-pairs, and assign an empty predicted pair set matching score zero under both rules.",
+        "Supply reconstructed task evidence rather than participant questions, discussion replies, or this assessment. Label the package as a proposed matching-only scenario, not a historical replay."
+      ],
+      "ambiguous_package": "Provide the recovered pottery-image and metadata description, public inputs, reference-shape context, and Q&A ZIP/CSV/image naming requirements. Include the sourced goal of finding as many true connections as possible and the Matching Accuracy wording and 70% weight. Explain the two-shard-group restriction, failed-group convention, and identical frozen contributions from other components as researcher-selected scope controls. Do not specify the matching denominator. Keep inputs, hidden Y, allowed outputs, and unrelated task information identical in both packages. Do not include the participant's ambiguity question or the later promise of a formula.",
+      "resolved_addition": "Proposed researcher specification, not an authoritative competition answer: for a fixed, nonempty set Y of true undirected adjacent-shard pairs and a predicted pair set R, let TP=|R intersect Y| and score S_A=0.70*TP/|Y|+C, where C is the same frozen contribution from the other two components for every compared output. False predicted pairs receive no additional penalty.",
+      "matched_comparison_blockers": [],
+      "missing_sources": [
+        "October 4, 2025 versions of Evaluation, Q&A, and rules, needed to verify historical availability rather than to define this proposed pair.",
+        "Bodies of h690:thread:610505:3298130 and h690:thread:610505:3301804.",
+        "Any published scoring formula or implementation with publication date and stated applicability.",
+        "Source-grounded verification of the November 1 reply author's authority.",
+        "The referenced Description.pdf and actual public submission templates, which were not inspected."
+      ]
+    },
+    "consequence": {
+      "status": "illustrative_witness_only",
+      "mechanism": "A quantity-sensitive rule can prefer a broader submission that finds additional true connections despite false matches. Precision can prefer a smaller, entirely correct submission. This mechanism keeps reference annotations and candidate outputs fixed.",
+      "evidence_or_witness": "Reproducible toy witness, not a measurement on Kaggle outputs: use ten shards numbered 1 through 10, with fixed Y={(1,2),(3,4),(5,6)} and C=0. P predicts {(1,2),(3,4)}; Q predicts {(1,2),(3,4),(5,6),(7,8),(9,10)}. Encode each predicted pair as a two-shard assembly group, listing both sides of each shard; put all unused images in AssemblyGroup_failed. Thus both outputs satisfy the proposed all-images-once convention. For A, P scores 0.70*(2/3)=7/15 and Q scores 0.70*(3/3)=7/10, so S_A(P)-S_A(Q)=-7/30. For B, P scores 0.70*(2/2)=7/10 and Q scores 0.70*(3/5)=21/50, so S_B(P)-S_B(Q)=7/25. This is a strict preference reversal under fixed labels.",
+      "empirical_check": "On a small task-derived shard subset with independently fixed complete adjacency annotations, freeze two valid pair-group submissions differing in conservativeness. Compute TP and predicted-pair counts once, then apply both formulas and report both signed P-minus-Q margins. Check that broader outputs actually add both true and false connections. Do not use physical verification performed separately for each candidate to construct different reference sets. A failure to find a reversal in a small pool would not establish order equivalence."
+    },
+    "prioritization": {
+      "fixed_annotations": true,
+      "policy_change_only": false,
+      "alternatives_supported": true,
+      "operationalizable": true,
+      "isolatable": true,
+      "reason": "The Evaluation wording supplies a quantity-sensitive objective and a correctness-focused matching component, supporting explicitly inferred count-normalized and precision alternatives. The proposed two-shard-group restriction and frozen other-component contribution isolate their denominator difference without varying annotations or report quality. All scoring conventions are specified and a toy reversal exists. Actual complete adjacency labels and valid task-derived outputs are dependencies for empirical testing, not demonstrated historical resources."
+    },
+    "rq1_recommendation": "include_after_human_review",
+    "next_action": "Human-review the inferred count-versus-precision narrowing and its nonhistorical scope controls, then prepare the matching-only packages. Separately retrieve missing reply bodies and dated metric documentation to reassess historical ambiguity."
+  },
+  "upstream_corrections": [
+    "The November 1 reply timestamp is now recovered: 2025-11-01T07:34:27.780Z. Earlier claims that its timestamp remains missing are outdated.",
+    "The current Evaluation page explicitly states 70/15/15 weights. The unresolved detail is not simply the absence of component weights; operational component formulas and their historical availability remain uncertain.",
+    "Thread 608060 contains submission-format questions but no recovered scoring formula or metric alternatives.",
+    "The supplied author roles are unknown. Neither the November 1 reply nor the Sohier Dane comment establishes an authoritative metric clarification.",
+    "The results and verification notices are now supplied in full. Their contents describe post-competition review and December 2025 verification, not an established October 4 scoring specification.",
+    "The broad group mixes prediction scoring with report quality, code quality, speed, and prize-related assessment. Only its pairwise-prediction scoring component is reconstructed here.",
+    "The recovered English verification report describes nearly 20,000 images, whereas the Chinese verification report describes nearly 2,000. These snapshots should not be used to assert an exact evaluation population without inspecting the actual public data."
+  ]
+}

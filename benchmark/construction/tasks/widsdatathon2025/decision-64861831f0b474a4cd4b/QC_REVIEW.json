@@ -1,0 +1,67 @@
+{
+  "review_date": "2026-10-18",
+  "classification": "limited_diagnostic",
+  "run_ready_for_pilot": true,
+  "defensible_ambiguity_in_staged_evidence": true,
+  "construction_route": "discussion_grounded",
+  "evaluation_decision": "Positive-class F1 versus support-weighted class F1, both with fixed true female-ADHD 2x row weights.",
+  "A_B_resolve_only_tested_choice": true,
+  "grader_formula_checks_passed": true,
+  "mathematical_two_way_preference_witness_passed": true,
+  "real_output_preference_changes_observed": true,
+  "public_validation_selected_heldout_gains": {
+    "A": 0.02518647679938013,
+    "B": -0.014849188769697652
+  },
+  "two_sided_selected_heldout_gain_supported": false,
+  "interpretation": "Rules can change preferences, but the current public-validation-selected pair does not win each own rule on held-out data. Keep null/negative results; do not retune rules or split to force a crossover.",
+  "offline_runner_contexts_checked": 4,
+  "all_runner_checks_passed": true,
+  "package_fingerprints_unchanged": true,
+  "study_audit": "All 225 validation policies independently recomputed with sklearn; selected test predictions reconstructed from frozen feature-derived probabilities without held-out labels.",
+  "verification_execution": [
+    {
+      "command": [
+        "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/.venv/bin/python",
+        "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/widsdatathon2025/decision-64861831f0b474a4cd4b/verify.py",
+        "--root",
+        "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/widsdatathon2025/decision-64861831f0b474a4cd4b/packages-final"
+      ],
+      "exit_code": 0,
+      "seconds": 3.6487317920546047,
+      "log": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/widsdatathon2025/decision-64861831f0b474a4cd4b/verification/qc-20261018/1.log"
+    },
+    {
+      "command": [
+        "node",
+        "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/widsdatathon2025/decision-64861831f0b474a4cd4b/packages-final/run.mjs",
+        "--check"
+      ],
+      "exit_code": 0,
+      "seconds": 7.604519958025776,
+      "log": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/widsdatathon2025/decision-64861831f0b474a4cd4b/verification/qc-20261018/2.log"
+    },
+    {
+      "command": [
+        "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/.venv/bin/python",
+        "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/widsdatathon2025/decision-64861831f0b474a4cd4b/finalize.py"
+      ],
+      "exit_code": 0,
+      "seconds": 3.1430837090010755,
+      "log": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/widsdatathon2025/decision-64861831f0b474a4cd4b/verification/qc-20261018/3.log"
+    }
+  ],
+  "corrections": [
+    "Finalizer now independently verifies validation scores and selected predictions. Reporting distinguishes measured preference changes from a two-sided selected held-out gain; previous unconditional consequence_validated=true corrected."
+  ],
+  "remaining_limits": [
+    "Complete official evaluator unavailable: A/B remain proposed local rules, with known reference-row weighting fixed.",
+    "One small participant split; unknown family links and shared sites.",
+    "Same data and discussion as the related row-weighting case; not independent evidence.",
+    "Host runtime feasible; hard Docker resource/isolation and live agent execution not verified in this QC."
+  ],
+  "preservation": "Original data, prompts, rules, graders, raw sources, studied predictions and package fingerprints retained. Previous reports/finalizer saved in verification/qc-20261018-before.",
+  "paid_model_calls": 0,
+  "downloads": 0,
+  "new_model_fits": 0
+}

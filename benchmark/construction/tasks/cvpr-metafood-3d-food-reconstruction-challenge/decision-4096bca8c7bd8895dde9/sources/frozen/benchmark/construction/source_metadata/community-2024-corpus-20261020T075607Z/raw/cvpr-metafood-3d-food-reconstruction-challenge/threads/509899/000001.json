@@ -1,0 +1,38 @@
+{
+  "retrieved_at": "2026-10-20T16:01:28.563614+00:00",
+  "operation": {
+    "method": "forums_topic_show",
+    "topic_id": 509899,
+    "page_size": 100,
+    "page_token": null
+  },
+  "sha256": "89530f02e0fe01e79d29d912ab2151b63db97f266a98b115f20f846ea9edcb91",
+  "data": [
+    {
+      "id": 509899,
+      "title": "Chamfer distance computation issue ",
+      "url": "/competitions/cvpr-metafood-3d-food-reconstruction-challenge/discussion/509899",
+      "postDate": "2024-06-04T10:58:48.960Z",
+      "lastCommentDate": null,
+      "authorName": "Andreea Dogaru",
+      "authorUrl": "https://www.kaggle.com/andreeadogaru",
+      "votes": -1,
+      "commentCount": 1,
+      "forumName": "Physically Informed 3D Food Reconstruction ",
+      "forumId": 4688991,
+      "content": "<p>Hello,</p>\n<p>While checking out the Chamfer evaluation code, I noticed that the distance is computed between the sets of vertices of the two meshes. However, the correct way of computing Chamfer between meshes is by sampling a fixed large number of points from the surface of each mesh (eg. 500k). This way, it accounts in a fair manner for different mesh resolutions and topologies.  <br>\nI suggest the loading function in the evaluation script to be modified as follows:</p>\n<pre><code>def load_obj_as_pointcloud(file_path):\n     = trimesh.(file_path)\n     .(.sample())\n</code></pre>\n<p>Thank you!</p>"
+    },
+    [
+      {
+        "id": 2861099,
+        "authorName": "metafood-cvpr",
+        "authorUrl": "",
+        "postDate": "2024-06-08T03:11:04.880Z",
+        "content": "<p>Sampling adds randomness. That is the reason we don't resample.</p>",
+        "votes": 0,
+        "replies": []
+      }
+    ],
+    ""
+  ]
+}

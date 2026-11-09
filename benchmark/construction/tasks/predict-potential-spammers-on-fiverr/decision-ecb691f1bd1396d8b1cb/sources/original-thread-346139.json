@@ -1,0 +1,45 @@
+{
+  "competition_id": "predict-potential-spammers-on-fiverr",
+  "thread_id": "346139",
+  "discussion": [
+    {
+      "thread_id": "346139",
+      "comment_id": "opening",
+      "source_id": "predict-potential-spammers-on-fiverr:thread:346139:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/predict-potential-spammers-on-fiverr/discussion/346139",
+      "created_at": "2022-08-18T05:20:19.290Z",
+      "edited_at": null,
+      "retrieved_at": "2026-11-01T22:00:05.178466+00:00",
+      "author_name": "Nitin Choudhary",
+      "author_role": "unknown",
+      "text": "XGBoost Feature Selection Solution - Public Score(0.88996)\n\n<p>Hello Everyone,<br>\nI've used XGBClassifier to implement this classification problem ( <a href=\"https://www.kaggle.com/competitions/predict-potential-spammers-on-fiverr/overview\" target=\"_blank\">https://www.kaggle.com/competitions/predict-potential-spammers-on-fiverr/overview</a> )</p>\n<p>First I used XGBoost model with default parameters then did hyperparameter tuning on it to get the best parameter and then used feature selection technique to improve the performance.</p>\n<p>You can checkout my notebook here - <br>\n<a href=\"https://www.kaggle.com/code/nitinchoudhary012/fiverr-spammers-detection\" target=\"_blank\">https://www.kaggle.com/code/nitinchoudhary012/fiverr-spammers-detection</a></p>\n<p>Any feedback will be appreciated.</p>\n<p>Regards<br>\nNitin Choudhary</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "346139",
+      "comment_id": "1904305",
+      "source_id": "predict-potential-spammers-on-fiverr:thread:346139:1904305",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/predict-potential-spammers-on-fiverr/discussion/346139#comment-1904305",
+      "created_at": "2022-08-18T05:34:48.583Z",
+      "edited_at": null,
+      "retrieved_at": "2026-11-01T22:00:05.178466+00:00",
+      "author_name": "Rahul Prasad M.",
+      "author_role": "unknown",
+      "text": "<p>Nice keep it up</p>",
+      "body_available": true
+    }
+  ],
+  "raw_pages": [
+    "raw/predict-potential-spammers-on-fiverr/threads/346139/000001.json"
+  ],
+  "coverage": {
+    "discussion_complete": true,
+    "api_pagination_complete": true,
+    "historical_completeness": "unknown",
+    "reported_comment_count": 1,
+    "comments_recovered": 1,
+    "notes": "Current API content; edits/deletions and organizer roles are not recoverable from this endpoint."
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "competition_id": "predict-arbitrage",
+  "group_id": "decision-f13051b9ab9a1c2ab7f9",
+  "package": "ambig",
+  "public": "../public",
+  "runtime_seconds_default": 1800,
+  "submission_columns": [
+    "id",
+    "Status"
+  ]
+}

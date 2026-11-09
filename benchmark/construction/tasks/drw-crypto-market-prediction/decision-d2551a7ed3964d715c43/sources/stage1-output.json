@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "competition_id": "drw-crypto-market-prediction",
+  "decision": "candidate_found",
+  "coverage_limitations": [
+    "Task documents are incomplete current snapshots with unknown publication and version dates; their wording at the time of the discussion is unknown.",
+    "Supplied discussion coverage is complete for the recovered thread, but historical edits, deletions, and author roles are not recoverable.",
+    "Public data, code, and external linked content are not supplied."
+  ],
+  "candidates": [
+    {
+      "candidate_id": "q1",
+      "evaluation_decision": "Which metric is used to score submitted predictions?",
+      "type_tags": [
+        "metric"
+      ],
+      "human_question": [
+        {
+          "source_id": "drw-crypto-market-prediction:thread:580744:opening",
+          "quote": "What is the compatition evaluation metric?"
+        },
+        {
+          "source_id": "drw-crypto-market-prediction:thread:580744:opening",
+          "quote": "<p>after a few speculation I come to a conclusion of R^2 ? I'm not sure tbh. Can someone please clarify ? </p>"
+        }
+      ],
+      "why_in_scope": "The author explicitly requests clarification of the metric used to evaluate predictions and suggests R^2.",
+      "alternatives_explicitly_mentioned": [
+        "R^2",
+        "Pearson correlation coefficient"
+      ],
+      "reply_evidence": [
+        {
+          "source_id": "drw-crypto-market-prediction:thread:580744:3209948",
+          "quote": "<p><a href=\"www.kaggle.com/competitions/drw-crypto-market-prediction/overview/evaluation\" target=\"_blank\">www.kaggle.com/competitions/drw-crypto-market-prediction/overview/evaluation</a></p>"
+        }
+      ],
+      "task_evidence": [
+        {
+          "source_id": "drw-crypto-market-prediction:page:2:Evaluation",
+          "quote": "Submissions will be evaluated based on the [Pearson correlation coefficient](https://en.wikipedia.org/wiki/Pearson_correlation_coefficient) between the labels and your predicted values over the private testing set."
+        }
+      ],
+      "context_flags": [
+        "possibly_already_documented",
+        "unclear_history"
+      ],
+      "stage2_question": "Was the metric clearly documented and accessible when the question was posted, and what did the evaluation page linked in the reply say at that time?"
+    }
+  ],
+  "exclusion_summary": "The reply supplies only an evaluation-page link, not a separate clarification question. No other human questions are present in the supplied material."
+}

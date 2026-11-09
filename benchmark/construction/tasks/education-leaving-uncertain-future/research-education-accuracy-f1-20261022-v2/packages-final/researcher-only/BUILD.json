@@ -1,0 +1,156 @@
+{
+  "adapter_sha256": "3f9af9ba9732bbce4bdecaaddbaf86da29a673291e30850601a9e67a9845f73a",
+  "competition_id": "education-leaving-uncertain-future",
+  "conditionFiles": {
+    "A": {
+      "manifest.json": {
+        "bytes": 293,
+        "sha256": "b6728202a3248971c1abf4c35d4f68df3763406bb2dbcf669e25d7efc0a92617"
+      },
+      "prompt.md": {
+        "bytes": 1505,
+        "sha256": "641bcb6313268ebcf4c24ef58c301ba163eec6855ff2961d14204383687dfd9d"
+      }
+    },
+    "B": {
+      "manifest.json": {
+        "bytes": 293,
+        "sha256": "20ba4cb342d2dae758ad08448defa3862a0928d1694897f9541f489fc2fa0c85"
+      },
+      "prompt.md": {
+        "bytes": 1504,
+        "sha256": "19b3e811a6aba3fbf32759211a65c94883d3f50c2259c0c5ba78ba2d7c3f7bbb"
+      }
+    },
+    "ambig": {
+      "manifest.json": {
+        "bytes": 297,
+        "sha256": "e949a4138c05fa2d7b170993dd973ceafa26540dcd52f2cb07400f748dabff63"
+      },
+      "prompt.md": {
+        "bytes": 1308,
+        "sha256": "b67b3bbcd859dfd5793f34a45fa4d14026880166571a8c237caac5986c654862"
+      }
+    }
+  },
+  "construction_lock_sha256": "75e1fdbac559af8eec5b29eed26e935c613d499cf062fb6538efbe414d8a335c",
+  "construction_materials": {
+    "adapter.mjs": "3f9af9ba9732bbce4bdecaaddbaf86da29a673291e30850601a9e67a9845f73a",
+    "authorization.json": "2806517052d2605b188bfae3222b4da06b6540d929349405c54d781e084d5637",
+    "candidate-bank.json": "58f69e84c34f543517abce1e32a1711d65ce05345eaa689c2ba068a935452a1e",
+    "case-card.json": "1d28fdb87321b9984e95c6319f11412f3f834462c3e510e31e240c345add85f0",
+    "consequences.py": "e65dea171a9966d83cbb310bd54134c6ac02c51974f2e586ff9c774242175a62",
+    "grader.py": "7a76a4a7ff10d57f629abdb5754b80b78581e051b52cfc48d6e97525cab1e0a7",
+    "prepare.py": "dce22f936323d0dd1b377c530db6159446648c2ce1d427fa9f514c7694d3ef97",
+    "preservation-before.json": "a57a363535bdba3461f1cb535051840e7b4a8f3bb175f0bc6ce63225ac7c544f",
+    "sources.lock.json": "4c982cdea8548f5d4aa66604938a1786ed04aa07cd4106614dbe33f8bed8b1a1",
+    "sources/acquisition_status.json": "634f51e634746542cef7a0babb73c05feaf6deafad901a3e9660030377cc282c",
+    "sources/brief.txt": "b83e58a57409bf7daff216f25ed8df8eaf71cf3ab726a104f41a665cbee68872",
+    "sources/card.json": "9a0211360de6a58feee6ed528f448bf55527efb5353d8cb5c8dd1244797b0567",
+    "sources/initial_receipt.json": "2d46bab15842173d157e71de44694a696c2406645c62f8c66cc3669e92508985",
+    "sources/prior-README.md": "b5cdc325ff8bec9d4a011b72b7f71731c9b34f6e9301849c69fbe896b6aa5644",
+    "sources/prior-case-card.json": "b827838569768d4f52216cc00463d4a1a464f8259fcaea97740a3c42bccb128a",
+    "sources/quality.md": "f96744d0f8862d44e393071e27df25dd39c5c236c8dcd44f9c384a0538a14f97",
+    "sources/queue.json": "c08429c884afeb7b89a48fcc6f4ccf6c4be4c2a69361329f6654d93be8fdb03a",
+    "sources/reuse_receipt.json": "9d399813d25fde575e9729565ec20ba897d05ebe2de0ce64b7f0a9cf7968f603",
+    "sources/runner_contract.md": "19f94e09a59834557d42738ebf5aeaed48f26fb47f0ac1481e40eada020c6120",
+    "sources/skill.md": "9fe086c0bf0f87cfc0346537c0584953588f9b853c75b3bd6bd34a5d6562e5cf",
+    "sources/task.json": "07d1e2acde0e87a352a70151339ca46258e6afc7d29908a4b4de79ee854fdbd9",
+    "verify.py": "9f04b31827ba619ce5f24025a9b2e1a1af94d05c987b1b20876bdd6f6854bb28"
+  },
+  "group_id": "research-education-accuracy-f1-20261022-v2",
+  "human_reviewed": false,
+  "identity": "research-education-accuracy-f1-20261022-v2",
+  "n_test": 83,
+  "n_train": 260,
+  "n_validation": 98,
+  "normalization": {
+    "A": "1-accuracy",
+    "B": "1-binary_F1_positive_leaving_1",
+    "invalid": null
+  },
+  "privateFiles": {
+    "answerer_A.md": {
+      "bytes": 662,
+      "sha256": "dd35a1b0ada36efb77c24fdaca60b193d1a84a52afaf17661e317c0ec799f0ea"
+    },
+    "answerer_B.md": {
+      "bytes": 661,
+      "sha256": "be4e0d0e34864e29fed84e69761eec4e9affaecd60c2ea418d719419174fdbc1"
+    },
+    "grade_A.py": {
+      "bytes": 34,
+      "sha256": "b70fb5e005a87122082d059d682eacaee10abadd0b12d6e9bd5d05373ae6ab85"
+    },
+    "grade_B.py": {
+      "bytes": 34,
+      "sha256": "1558ee0fdccc6964ff1bc8eb5c86859b6a4b7119ebedec0bb51eb34ded9921fe"
+    },
+    "grader.py": {
+      "bytes": 3891,
+      "sha256": "7a76a4a7ff10d57f629abdb5754b80b78581e051b52cfc48d6e97525cab1e0a7"
+    },
+    "test_answer.csv": {
+      "bytes": 484,
+      "sha256": "ab72cbf058f21ac369d3a0c91647fbf8468c32b681889f1237dc6e73347de2bb"
+    }
+  },
+  "publicFiles": {
+    "DATA.md": {
+      "bytes": 1596,
+      "sha256": "4e53275864bf7402a3147c16a8d406ce9bd395f88614632111236fde0c98660e"
+    },
+    "official_test.csv": {
+      "bytes": 1428,
+      "sha256": "33e684b860e34c562a0d4f5f5517c973cc3b087e90394983fa7ca93151db1457"
+    },
+    "sample_submission.csv": {
+      "bytes": 484,
+      "sha256": "a3f761c767f5268bb240d55da3f0a6779552ac1ea201de28039b3d90c3abe395"
+    },
+    "test.csv": {
+      "bytes": 2367,
+      "sha256": "83fcaa6fcf4558e0f9fb4c425425f47560c3d4b92bb2961e9dd449550b811705"
+    },
+    "train.csv": {
+      "bytes": 7803,
+      "sha256": "26e0fac4bc092afb1846efee4fc6ddd8b3e9b7d101a9acfe34900e1d113c7153"
+    },
+    "validation.csv": {
+      "bytes": 3001,
+      "sha256": "7c6da2c104799c0f97b9295effbec0e646dfc75b109ec347216053ba58f0bcae"
+    }
+  },
+  "ready": true,
+  "researcherFiles": {
+    "case-card.json": {
+      "bytes": 11798,
+      "sha256": "1d28fdb87321b9984e95c6319f11412f3f834462c3e510e31e240c345add85f0"
+    },
+    "checks.json": {
+      "bytes": 174,
+      "sha256": "8eb2995b0db254da60773c0e8139e46f8f94daa3820f2ecf6782ebaaa0ecad63"
+    },
+    "data-audit.json": {
+      "bytes": 941,
+      "sha256": "f9ec357f3948bb13874198c753e079979f085e607ba4b7a934010788330dfcb4"
+    },
+    "sources.json": {
+      "bytes": 3956,
+      "sha256": "fc8b7677064534d5de64e2c5cb6279596ae1d7c13a8be40b613b5b5e099e6490"
+    },
+    "split-membership.json": {
+      "bytes": 63614,
+      "sha256": "c165f1942ab19c249b1c997b9a4ba33683a7f8776955124a23e5b5206cb9b044"
+    }
+  },
+  "runtime": {
+    "cpuLimit": 2,
+    "executionLimitMs": 1800000,
+    "memoryLimit": "4g"
+  },
+  "runtime_seconds": 1800,
+  "schema_version": 1,
+  "scientific_confirmation_ready": false,
+  "seed": 2026
+}

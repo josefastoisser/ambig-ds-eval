@@ -1,0 +1,728 @@
+{
+  "schema_version": "2.0",
+  "competition_id": "predict-potential-spammers-on-fiverr",
+  "candidates": [
+    {
+      "candidate_id": "q1",
+      "evaluation_decision": "Whether leaderboard submissions are scored using F1 or accuracy.",
+      "type_tags": [
+        "metric"
+      ],
+      "human_question": [
+        {
+          "source_id": "predict-potential-spammers-on-fiverr:thread:340844:opening",
+          "quote": "<p>I am not sure, if the evaluation metric in leaderboard is F1-score or accuracy? My cv F1 is much lower than LB. I think the LB is showing accuracy. Can you please confirm</p>"
+        }
+      ],
+      "why_in_scope": "The author explicitly asks which metric scores submitted predictions, citing a discrepancy between cross-validation F1 and the leaderboard.",
+      "alternatives_explicitly_mentioned": [
+        "F1-score",
+        "accuracy"
+      ],
+      "reply_evidence": [
+        {
+          "source_id": "predict-potential-spammers-on-fiverr:thread:340844:1878632",
+          "quote": "<p>Hey! Thanks for the heads up. It should be by the F1-score - I'll look into it and confirm/update. </p>"
+        },
+        {
+          "source_id": "predict-potential-spammers-on-fiverr:thread:340844:1884744",
+          "quote": "<p>I think its fixed now. Thank you :)</p>"
+        },
+        {
+          "source_id": "predict-potential-spammers-on-fiverr:thread:340844:1885039",
+          "quote": "<p>Hey! Yes it should be :) </p>"
+        }
+      ],
+      "task_evidence": [
+        {
+          "source_id": "predict-potential-spammers-on-fiverr:page:2:Evaluation",
+          "quote": "Submissions are evaluated using the macro F1 score."
+        }
+      ],
+      "context_flags": [
+        "answered",
+        "possibly_already_documented",
+        "possible_bug",
+        "unclear_history"
+      ],
+      "stage2_question": "What metric was documented and implemented at the time of the question, and do the replies establish a scoring bug correction rather than specification ambiguity? Verify reply authority and dated documentation or evaluator changes.",
+      "candidate_uid": "predict-potential-spammers-on-fiverr::340844::q1",
+      "competition_id": "predict-potential-spammers-on-fiverr",
+      "thread_id": "340844",
+      "question_dates": [
+        {
+          "source_id": "predict-potential-spammers-on-fiverr:thread:340844:opening",
+          "created_at": "2022-07-31T07:45:10.507Z"
+        }
+      ]
+    },
+    {
+      "candidate_id": "q1",
+      "evaluation_decision": "Whether leaderboard submissions are scored using macro F1 or accuracy.",
+      "type_tags": [
+        "metric",
+        "aggregation"
+      ],
+      "human_question": [
+        {
+          "source_id": "predict-potential-spammers-on-fiverr:thread:341011:1880343",
+          "quote": "However that makes it worse for the leaderboard. Why? Because the leaderboard score seems to be based on accuracy which is a bad metric when targets are so badly imbalanced. Please let me know your thoughts."
+        }
+      ],
+      "why_in_scope": "The author requests clarification about the leaderboard metric after observing that improved local F1 produces worse leaderboard results.",
+      "alternatives_explicitly_mentioned": [
+        "F1, specified as macro F1 in the supplied evaluation page",
+        "Accuracy"
+      ],
+      "reply_evidence": [
+        {
+          "source_id": "predict-potential-spammers-on-fiverr:thread:341011:1880360",
+          "quote": "I'm not sure of the LB metric but see it this way. Maybe, the submission data contains such samples which give unexpected bad/good results. Also, if there's a problem with LB, I hope that the organizers will fix it."
+        }
+      ],
+      "task_evidence": [
+        {
+          "source_id": "predict-potential-spammers-on-fiverr:page:2:Evaluation",
+          "quote": "Submissions are evaluated using the macro F1 score."
+        }
+      ],
+      "context_flags": [
+        "possibly_already_documented",
+        "possible_bug",
+        "unclear_history"
+      ],
+      "stage2_question": "What metric and averaging implementation did the leaderboard use at the time, what evaluation wording was then available, and could the discrepancy instead reflect different local averaging or test-set composition?",
+      "candidate_uid": "predict-potential-spammers-on-fiverr::341011::q1",
+      "competition_id": "predict-potential-spammers-on-fiverr",
+      "thread_id": "341011",
+      "question_dates": [
+        {
+          "source_id": "predict-potential-spammers-on-fiverr:thread:341011:1880343",
+          "created_at": "2022-08-01T16:22:51.567Z"
+        }
+      ]
+    },
+    {
+      "candidate_id": "q1",
+      "evaluation_decision": "Whether leaderboard submissions are scored using accuracy or the advertised F1 metric.",
+      "type_tags": [
+        "metric"
+      ],
+      "human_question": [
+        {
+          "source_id": "predict-potential-spammers-on-fiverr:thread:341090:opening",
+          "quote": "The only answer is that the Leaderboard metric is accuracy and not F1-score. Accuracy is a bad metric for this competition considering the imbalance in the target. Please change metric to F1-score asap."
+        }
+      ],
+      "why_in_scope": "The request challenges which scoring metric actually applies to submitted predictions, in the context of a cross-validation versus leaderboard discrepancy.",
+      "alternatives_explicitly_mentioned": [
+        "Accuracy",
+        "F1-score"
+      ],
+      "reply_evidence": [
+        {
+          "source_id": "predict-potential-spammers-on-fiverr:thread:341090:1879652",
+          "quote": "Hi! Thanks for the heads up - we also noticed this. We're looking into it - stay tuned."
+        }
+      ],
+      "task_evidence": [
+        {
+          "source_id": "predict-potential-spammers-on-fiverr:page:2:Evaluation",
+          "quote": "Submissions are evaluated using the macro F1 score."
+        }
+      ],
+      "context_flags": [
+        "possibly_already_documented",
+        "possible_bug",
+        "possible_rule_change",
+        "unclear_history"
+      ],
+      "stage2_question": "What metric was documented and implemented when this complaint was posted, and did subsequent investigation establish a scoring bug, a metric change, or another cause of the discrepancy?",
+      "candidate_uid": "predict-potential-spammers-on-fiverr::341090::q1",
+      "competition_id": "predict-potential-spammers-on-fiverr",
+      "thread_id": "341090",
+      "question_dates": [
+        {
+          "source_id": "predict-potential-spammers-on-fiverr:thread:341090:opening",
+          "created_at": "2022-08-01T07:01:17.064Z"
+        }
+      ]
+    },
+    {
+      "candidate_id": "q1",
+      "evaluation_decision": "Which metric was actually used to rescore leaderboard submissions.",
+      "type_tags": [
+        "metric"
+      ],
+      "human_question": [
+        {
+          "source_id": "predict-potential-spammers-on-fiverr:thread:341191:1885253",
+          "quote": "Was this rescored as F1_score or Precision_score?"
+        },
+        {
+          "source_id": "predict-potential-spammers-on-fiverr:thread:341191:1885363",
+          "quote": "<p>Hi Aidan, in my CV, the F1_score is around 0.73. But in LB it is around 0.88. Can it be something else ?</p>"
+        }
+      ],
+      "why_in_scope": "Both questions ask which scoring metric applies to submitted predictions after leaderboard rescoring, rather than merely reporting model performance.",
+      "alternatives_explicitly_mentioned": [
+        "F1 score",
+        "Precision score",
+        "Accuracy",
+        "Macro F1 score"
+      ],
+      "reply_evidence": [
+        {
+          "source_id": "predict-potential-spammers-on-fiverr:thread:341191:opening",
+          "quote": "Our intention is that the LB will be based on the F1 score, and on the back end of the competition we have it set as the F1 score. However, it seems to still be scoring by accuracy."
+        },
+        {
+          "source_id": "predict-potential-spammers-on-fiverr:thread:341191:1885411",
+          "quote": "It was rescored with the Macro F1 Score."
+        },
+        {
+          "source_id": "predict-potential-spammers-on-fiverr:thread:341191:1885424",
+          "quote": "we rescored it with the Macro F1 Score evaluation metric."
+        }
+      ],
+      "task_evidence": [
+        {
+          "source_id": "predict-potential-spammers-on-fiverr:page:2:Evaluation",
+          "quote": "Submissions are evaluated using the macro F1 score."
+        }
+      ],
+      "context_flags": [
+        "answered",
+        "possibly_already_documented",
+        "possible_bug",
+        "unclear_history"
+      ],
+      "stage2_question": "Check the contemporaneous metric documentation and evaluator configuration, the authority of the replies, and whether the discrepancy reflected an implementation bug rather than an unclear scoring specification.",
+      "candidate_uid": "predict-potential-spammers-on-fiverr::341191::q1",
+      "competition_id": "predict-potential-spammers-on-fiverr",
+      "thread_id": "341191",
+      "question_dates": [
+        {
+          "source_id": "predict-potential-spammers-on-fiverr:thread:341191:1885253",
+          "created_at": "2022-08-05T03:25:09.937Z"
+        },
+        {
+          "source_id": "predict-potential-spammers-on-fiverr:thread:341191:1885363",
+          "created_at": "2022-08-05T06:11:42.667Z"
+        }
+      ]
+    }
+  ],
+  "thread_inventory": [
+    {
+      "thread_id": "340694",
+      "title": "Severely Imbalanced Target",
+      "created_at": "2022-07-30T14:18:49.041Z",
+      "last_available_comment_at": "2022-07-30T14:18:49.041Z",
+      "source_ids": [
+        "predict-potential-spammers-on-fiverr:thread:340694:opening"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "340707",
+      "title": "Evaluation issue still persist",
+      "created_at": "2022-07-30T15:34:14.590Z",
+      "last_available_comment_at": "2022-08-01T06:56:47.573Z",
+      "source_ids": [
+        "predict-potential-spammers-on-fiverr:thread:340707:opening",
+        "predict-potential-spammers-on-fiverr:thread:340707:1879612",
+        "predict-potential-spammers-on-fiverr:thread:340707:1878887",
+        "predict-potential-spammers-on-fiverr:thread:340707:1878541",
+        "predict-potential-spammers-on-fiverr:thread:340707:1877499"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "340739",
+      "title": "97.8% Score - AutoML Solution",
+      "created_at": "2022-07-30T19:35:22.992Z",
+      "last_available_comment_at": "2022-07-30T19:35:22.992Z",
+      "source_ids": [
+        "predict-potential-spammers-on-fiverr:thread:340739:opening"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "340844",
+      "title": "Leaderboard evaluation metric:",
+      "created_at": "2022-07-31T07:45:10.507Z",
+      "last_available_comment_at": "2022-08-04T20:09:39.773Z",
+      "source_ids": [
+        "predict-potential-spammers-on-fiverr:thread:340844:opening",
+        "predict-potential-spammers-on-fiverr:thread:340844:1878632",
+        "predict-potential-spammers-on-fiverr:thread:340844:1884744",
+        "predict-potential-spammers-on-fiverr:thread:340844:1885039",
+        "predict-potential-spammers-on-fiverr:thread:340844:1878627"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "340853",
+      "title": "Which are the categorical features.",
+      "created_at": "2022-07-31T09:02:19.038Z",
+      "last_available_comment_at": "2022-07-31T09:02:19.038Z",
+      "source_ids": [
+        "predict-potential-spammers-on-fiverr:thread:340853:opening"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "341011",
+      "title": "Confused about Scoring ? Here's an insight : \"Data !!!\"",
+      "created_at": "2022-07-31T21:41:13.669Z",
+      "last_available_comment_at": "2022-08-01T16:44:30.757Z",
+      "source_ids": [
+        "predict-potential-spammers-on-fiverr:thread:341011:opening",
+        "predict-potential-spammers-on-fiverr:thread:341011:1880343",
+        "predict-potential-spammers-on-fiverr:thread:341011:1880360"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "341090",
+      "title": "Serious problem with the leaderboard",
+      "created_at": "2022-08-01T07:01:17.064Z",
+      "last_available_comment_at": "2022-08-01T07:23:58.203Z",
+      "source_ids": [
+        "predict-potential-spammers-on-fiverr:thread:341090:opening",
+        "predict-potential-spammers-on-fiverr:thread:341090:1879652"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "341191",
+      "title": "LB Evaluation",
+      "created_at": "2022-08-01T17:57:50.162Z",
+      "last_available_comment_at": "2022-08-05T07:46:53.417Z",
+      "source_ids": [
+        "predict-potential-spammers-on-fiverr:thread:341191:opening",
+        "predict-potential-spammers-on-fiverr:thread:341191:1885253",
+        "predict-potential-spammers-on-fiverr:thread:341191:1885411",
+        "predict-potential-spammers-on-fiverr:thread:341191:1885482",
+        "predict-potential-spammers-on-fiverr:thread:341191:1885042",
+        "predict-potential-spammers-on-fiverr:thread:341191:1885363",
+        "predict-potential-spammers-on-fiverr:thread:341191:1885424",
+        "predict-potential-spammers-on-fiverr:thread:341191:1885430",
+        "predict-potential-spammers-on-fiverr:thread:341191:1884610",
+        "predict-potential-spammers-on-fiverr:thread:341191:1883079"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "341280",
+      "title": "XGBoost (XGBClassifier) Solution, 98.020% accuracy",
+      "created_at": "2022-08-02T06:20:10.883Z",
+      "last_available_comment_at": "2022-09-25T05:13:06.643Z",
+      "source_ids": [
+        "predict-potential-spammers-on-fiverr:thread:341280:opening",
+        "predict-potential-spammers-on-fiverr:thread:341280:1941274",
+        "predict-potential-spammers-on-fiverr:thread:341280:1954219"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "341453",
+      "title": "Unable to submit anything",
+      "created_at": "2022-08-03T01:27:41.089Z",
+      "last_available_comment_at": "2022-08-03T08:24:33.203Z",
+      "source_ids": [
+        "predict-potential-spammers-on-fiverr:thread:341453:opening",
+        "predict-potential-spammers-on-fiverr:thread:341453:1882329",
+        "predict-potential-spammers-on-fiverr:thread:341453:1882083",
+        "predict-potential-spammers-on-fiverr:thread:341453:1882347"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "341493",
+      "title": "Issue In Submission",
+      "created_at": "2022-08-03T06:40:00.859Z",
+      "last_available_comment_at": "2022-08-03T13:53:38.410Z",
+      "source_ids": [
+        "predict-potential-spammers-on-fiverr:thread:341493:opening",
+        "predict-potential-spammers-on-fiverr:thread:341493:1882327",
+        "predict-potential-spammers-on-fiverr:thread:341493:1882956"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "341620",
+      "title": "No medal ? ",
+      "created_at": "2022-08-03T16:23:23.274Z",
+      "last_available_comment_at": "2022-08-04T04:47:31.303Z",
+      "source_ids": [
+        "predict-potential-spammers-on-fiverr:thread:341620:opening",
+        "predict-potential-spammers-on-fiverr:thread:341620:1883762",
+        "predict-potential-spammers-on-fiverr:thread:341620:1883205"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "341621",
+      "title": "Imbalance dataset alert ! Don't rely only on model accuracy !!!",
+      "created_at": "2022-08-03T16:25:10.324Z",
+      "last_available_comment_at": "2022-08-03T16:47:10.993Z",
+      "source_ids": [
+        "predict-potential-spammers-on-fiverr:thread:341621:opening",
+        "predict-potential-spammers-on-fiverr:thread:341621:1883206"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "342388",
+      "title": "Daily Submission Limit",
+      "created_at": "2022-08-07T09:19:41.169Z",
+      "last_available_comment_at": "2022-08-07T10:28:14.333Z",
+      "source_ids": [
+        "predict-potential-spammers-on-fiverr:thread:342388:opening",
+        "predict-potential-spammers-on-fiverr:thread:342388:1888019",
+        "predict-potential-spammers-on-fiverr:thread:342388:1888041",
+        "predict-potential-spammers-on-fiverr:thread:342388:1888022"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "342658",
+      "title": "Learn more about being a Data Science Freelancer at Fiverr ",
+      "created_at": "2022-08-08T08:05:56.936Z",
+      "last_available_comment_at": "2022-08-08T11:25:15.280Z",
+      "source_ids": [
+        "predict-potential-spammers-on-fiverr:thread:342658:opening",
+        "predict-potential-spammers-on-fiverr:thread:342658:1889783"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "342845",
+      "title": "Does only the winner gets benefits on fiverr platform? Better if can provide the opportunity to few other people also !",
+      "created_at": "2022-08-09T04:09:44.285Z",
+      "last_available_comment_at": "2022-09-15T09:12:20.793Z",
+      "source_ids": [
+        "predict-potential-spammers-on-fiverr:thread:342845:opening",
+        "predict-potential-spammers-on-fiverr:thread:342845:1890901",
+        "predict-potential-spammers-on-fiverr:thread:342845:1891080",
+        "predict-potential-spammers-on-fiverr:thread:342845:1897496",
+        "predict-potential-spammers-on-fiverr:thread:342845:1925733",
+        "predict-potential-spammers-on-fiverr:thread:342845:1939863",
+        "predict-potential-spammers-on-fiverr:thread:342845:1940287",
+        "predict-potential-spammers-on-fiverr:thread:342845:1892237",
+        "predict-potential-spammers-on-fiverr:thread:342845:1892630"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "344005",
+      "title": "Warning: macro F1 score",
+      "created_at": "2022-08-13T13:10:37.195Z",
+      "last_available_comment_at": "2022-08-22T18:33:28.937Z",
+      "source_ids": [
+        "predict-potential-spammers-on-fiverr:thread:344005:opening",
+        "predict-potential-spammers-on-fiverr:thread:344005:1897457",
+        "predict-potential-spammers-on-fiverr:thread:344005:1909597"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "344167",
+      "title": "Warning: threshold to binarize predictions",
+      "created_at": "2022-08-14T09:15:31.215Z",
+      "last_available_comment_at": "2022-09-03T04:43:51.433Z",
+      "source_ids": [
+        "predict-potential-spammers-on-fiverr:thread:344167:opening",
+        "predict-potential-spammers-on-fiverr:thread:344167:1917457",
+        "predict-potential-spammers-on-fiverr:thread:344167:1924474",
+        "predict-potential-spammers-on-fiverr:thread:344167:1918823",
+        "predict-potential-spammers-on-fiverr:thread:344167:1918982",
+        "predict-potential-spammers-on-fiverr:thread:344167:1919397",
+        "predict-potential-spammers-on-fiverr:thread:344167:1898175"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "346139",
+      "title": "XGBoost Feature Selection Solution - Public Score(0.88996)",
+      "created_at": "2022-08-18T05:20:19.290Z",
+      "last_available_comment_at": "2022-08-18T05:34:48.583Z",
+      "source_ids": [
+        "predict-potential-spammers-on-fiverr:thread:346139:opening",
+        "predict-potential-spammers-on-fiverr:thread:346139:1904305"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "348430",
+      "title": "Fiverr-Data Imbalances",
+      "created_at": "2022-08-28T12:29:06.746Z",
+      "last_available_comment_at": "2022-08-28T12:29:06.746Z",
+      "source_ids": [
+        "predict-potential-spammers-on-fiverr:thread:348430:opening"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "349863",
+      "title": "Fiverr: A look at my best submission result so far...",
+      "created_at": "2022-09-03T06:25:14.178Z",
+      "last_available_comment_at": "2022-09-11T05:46:32.420Z",
+      "source_ids": [
+        "predict-potential-spammers-on-fiverr:thread:349863:opening",
+        "predict-potential-spammers-on-fiverr:thread:349863:1934040",
+        "predict-potential-spammers-on-fiverr:thread:349863:1934059",
+        "predict-potential-spammers-on-fiverr:thread:349863:1932061",
+        "predict-potential-spammers-on-fiverr:thread:349863:1932093"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "350161",
+      "title": "Unable to submit . Getting following error.",
+      "created_at": "2022-09-04T13:47:59.813Z",
+      "last_available_comment_at": "2022-09-10T09:10:33.107Z",
+      "source_ids": [
+        "predict-potential-spammers-on-fiverr:thread:350161:opening",
+        "predict-potential-spammers-on-fiverr:thread:350161:1926050",
+        "predict-potential-spammers-on-fiverr:thread:350161:1933103"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "352304",
+      "title": "Submission selection",
+      "created_at": "2022-09-13T21:49:06.995Z",
+      "last_available_comment_at": "2022-09-15T18:42:06.710Z",
+      "source_ids": [
+        "predict-potential-spammers-on-fiverr:thread:352304:opening",
+        "predict-potential-spammers-on-fiverr:thread:352304:1939859",
+        "predict-potential-spammers-on-fiverr:thread:352304:1939173",
+        "predict-potential-spammers-on-fiverr:thread:352304:1939469",
+        "predict-potential-spammers-on-fiverr:thread:352304:1939485",
+        "predict-potential-spammers-on-fiverr:thread:352304:1941083"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "352591",
+      "title": "One day to go!",
+      "created_at": "2022-09-15T05:14:33.372Z",
+      "last_available_comment_at": "2022-09-18T14:01:31.837Z",
+      "source_ids": [
+        "predict-potential-spammers-on-fiverr:thread:352591:opening",
+        "predict-potential-spammers-on-fiverr:thread:352591:1941516",
+        "predict-potential-spammers-on-fiverr:thread:352591:1940742",
+        "predict-potential-spammers-on-fiverr:thread:352591:1941469",
+        "predict-potential-spammers-on-fiverr:thread:352591:1944688"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "352891",
+      "title": "Congratulations to the winners, and appreciate Fiverr!",
+      "created_at": "2022-09-16T06:27:23.876Z",
+      "last_available_comment_at": "2022-09-16T11:22:49.030Z",
+      "source_ids": [
+        "predict-potential-spammers-on-fiverr:thread:352891:opening",
+        "predict-potential-spammers-on-fiverr:thread:352891:1941651",
+        "predict-potential-spammers-on-fiverr:thread:352891:1941770",
+        "predict-potential-spammers-on-fiverr:thread:352891:1941622",
+        "predict-potential-spammers-on-fiverr:thread:352891:1941750",
+        "predict-potential-spammers-on-fiverr:thread:352891:1941550",
+        "predict-potential-spammers-on-fiverr:thread:352891:1941575",
+        "predict-potential-spammers-on-fiverr:thread:352891:1941547",
+        "predict-potential-spammers-on-fiverr:thread:352891:1941572",
+        "predict-potential-spammers-on-fiverr:thread:352891:1941774",
+        "predict-potential-spammers-on-fiverr:thread:352891:1941882",
+        "predict-potential-spammers-on-fiverr:thread:352891:1941981"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "352893",
+      "title": "Want Fiverr advice? ",
+      "created_at": "2022-09-16T06:39:11.426Z",
+      "last_available_comment_at": "2022-09-16T06:39:11.426Z",
+      "source_ids": [
+        "predict-potential-spammers-on-fiverr:thread:352893:opening"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "352912",
+      "title": "Congratulations to the winner, and to all of you who participated! ",
+      "created_at": "2022-09-16T08:34:22.369Z",
+      "last_available_comment_at": "2022-09-28T11:26:32.257Z",
+      "source_ids": [
+        "predict-potential-spammers-on-fiverr:thread:352912:opening",
+        "predict-potential-spammers-on-fiverr:thread:352912:1942438",
+        "predict-potential-spammers-on-fiverr:thread:352912:1943040",
+        "predict-potential-spammers-on-fiverr:thread:352912:1942045",
+        "predict-potential-spammers-on-fiverr:thread:352912:1941756",
+        "predict-potential-spammers-on-fiverr:thread:352912:1949372",
+        "predict-potential-spammers-on-fiverr:thread:352912:1959892",
+        "predict-potential-spammers-on-fiverr:thread:352912:1944453",
+        "predict-potential-spammers-on-fiverr:thread:352912:1943042",
+        "predict-potential-spammers-on-fiverr:thread:352912:1942822"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "352932",
+      "title": "A solution with 24 lines of code",
+      "created_at": "2022-09-16T09:12:51.411Z",
+      "last_available_comment_at": "2022-09-16T14:15:54.307Z",
+      "source_ids": [
+        "predict-potential-spammers-on-fiverr:thread:352932:opening",
+        "predict-potential-spammers-on-fiverr:thread:352932:1942180",
+        "predict-potential-spammers-on-fiverr:thread:352932:1941815",
+        "predict-potential-spammers-on-fiverr:thread:352932:1941841",
+        "predict-potential-spammers-on-fiverr:thread:352932:1941901",
+        "predict-potential-spammers-on-fiverr:thread:352932:1941906",
+        "predict-potential-spammers-on-fiverr:thread:352932:1942193",
+        "predict-potential-spammers-on-fiverr:thread:352932:1942226"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "353033",
+      "title": "Request to write first place solution!   ",
+      "created_at": "2022-09-16T16:52:52.073Z",
+      "last_available_comment_at": "2022-09-16T18:43:10.733Z",
+      "source_ids": [
+        "predict-potential-spammers-on-fiverr:thread:353033:opening",
+        "predict-potential-spammers-on-fiverr:thread:353033:1942582"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "353073",
+      "title": "1st place solution",
+      "created_at": "2022-09-16T18:41:40.432Z",
+      "last_available_comment_at": "2023-01-20T14:29:35.500Z",
+      "source_ids": [
+        "predict-potential-spammers-on-fiverr:thread:353073:opening",
+        "predict-potential-spammers-on-fiverr:thread:353073:1943378",
+        "predict-potential-spammers-on-fiverr:thread:353073:1943448",
+        "predict-potential-spammers-on-fiverr:thread:353073:1944006",
+        "predict-potential-spammers-on-fiverr:thread:353073:1946433",
+        "predict-potential-spammers-on-fiverr:thread:353073:1943591",
+        "predict-potential-spammers-on-fiverr:thread:353073:1944009",
+        "predict-potential-spammers-on-fiverr:thread:353073:1943152",
+        "predict-potential-spammers-on-fiverr:thread:353073:1943205",
+        "predict-potential-spammers-on-fiverr:thread:353073:1942642",
+        "predict-potential-spammers-on-fiverr:thread:353073:1943049",
+        "predict-potential-spammers-on-fiverr:thread:353073:2108417"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "353646",
+      "title": "Interested in Fiverr PRO? ",
+      "created_at": "2022-09-19T12:21:57.246Z",
+      "last_available_comment_at": "2022-09-19T12:21:57.246Z",
+      "source_ids": [
+        "predict-potential-spammers-on-fiverr:thread:353646:opening"
+      ],
+      "stage1_status": "complete"
+    }
+  ],
+  "document_inventory": [
+    {
+      "source_id": "predict-potential-spammers-on-fiverr:page:0:data-description",
+      "page_name": "data-description",
+      "url": "https://www.kaggle.com/competitions/predict-potential-spammers-on-fiverr/overview/data-description",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-11-01T21:55:49.333302+00:00"
+    },
+    {
+      "source_id": "predict-potential-spammers-on-fiverr:page:1:Description",
+      "page_name": "Description",
+      "url": "https://www.kaggle.com/competitions/predict-potential-spammers-on-fiverr/overview/Description",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-11-01T21:55:49.333302+00:00"
+    },
+    {
+      "source_id": "predict-potential-spammers-on-fiverr:page:2:Evaluation",
+      "page_name": "Evaluation",
+      "url": "https://www.kaggle.com/competitions/predict-potential-spammers-on-fiverr/overview/Evaluation",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-11-01T21:55:49.333302+00:00"
+    },
+    {
+      "source_id": "predict-potential-spammers-on-fiverr:page:3:rules",
+      "page_name": "rules",
+      "url": "https://www.kaggle.com/competitions/predict-potential-spammers-on-fiverr/overview/rules",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-11-01T21:55:49.333302+00:00"
+    },
+    {
+      "source_id": "predict-potential-spammers-on-fiverr:page:4:Timeline",
+      "page_name": "Timeline",
+      "url": "https://www.kaggle.com/competitions/predict-potential-spammers-on-fiverr/overview/Timeline",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-11-01T21:55:49.333302+00:00"
+    },
+    {
+      "source_id": "predict-potential-spammers-on-fiverr:page:5:Prizes",
+      "page_name": "Prizes",
+      "url": "https://www.kaggle.com/competitions/predict-potential-spammers-on-fiverr/overview/Prizes",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-11-01T21:55:49.333302+00:00"
+    },
+    {
+      "source_id": "predict-potential-spammers-on-fiverr:page:6:Data Science At Fiverr",
+      "page_name": "Data Science At Fiverr",
+      "url": "https://www.kaggle.com/competitions/predict-potential-spammers-on-fiverr/overview/Data Science At Fiverr",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-11-01T21:55:49.333302+00:00"
+    }
+  ],
+  "coverage": {
+    "stage1_statuses": {
+      "340694": "complete",
+      "340707": "complete",
+      "340739": "complete",
+      "340844": "complete",
+      "340853": "complete",
+      "341011": "complete",
+      "341090": "complete",
+      "341191": "complete",
+      "341280": "complete",
+      "341453": "complete",
+      "341493": "complete",
+      "341620": "complete",
+      "341621": "complete",
+      "342388": "complete",
+      "342658": "complete",
+      "342845": "complete",
+      "344005": "complete",
+      "344167": "complete",
+      "346139": "complete",
+      "348430": "complete",
+      "349863": "complete",
+      "350161": "complete",
+      "352304": "complete",
+      "352591": "complete",
+      "352891": "complete",
+      "352893": "complete",
+      "352912": "complete",
+      "352932": "complete",
+      "353033": "complete",
+      "353073": "complete",
+      "353646": "complete"
+    },
+    "topic_listing_complete": true,
+    "notes": "Inventories provide references; grouping does not validate ambiguity."
+  }
+}

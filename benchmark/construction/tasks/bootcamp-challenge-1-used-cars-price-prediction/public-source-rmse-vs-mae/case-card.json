@@ -1,0 +1,27 @@
+{
+  "proposal_id": "public-source-bootcamp-challenge-1-used-cars-price-prediction",
+  "group_id": "public-source-rmse-vs-mae",
+  "new_outside_original_stage3": true,
+  "A": "sqrt(mean((prediction-Price)^2)) in INR lakhs",
+  "B": "mean(abs(prediction-Price)) in INR lakhs",
+  "A_authority": {
+    "established": false,
+    "basis": "Configured metric RMSE conflicts with Evaluation naming MAE; deployed implementation not verified"
+  },
+  "event": "metadata/prose conflict; no recovered human clarification event",
+  "route": "public-source local reconstruction",
+  "source_dates": "Task snapshot 2026-10-31; public-source review 2026-11-03",
+  "interventions": [
+    "Public upstream train-data.csv replaces unknown bootcamp split; exact bytes not recovered.",
+    "Ambiguous prompt omits metric-specific wording; no historical replay claimed.",
+    "Shared finite nonnegative output convention and Id,Price local schema; blank source index renamed Id.",
+    "All Price strings retained in original INR lakh units, no rescaling, averaging, deletion or label fabrication.",
+    "Conservative normalized Name/Year/Fuel_Type/Transmission groups split intact; no VIN exists to verify all entity duplicates.",
+    "Unit parsing is row-local: kmpl and km/kg separate; CC and bhp parsed; null/empty values missing; New_Price crore multiplied by 100 into lakhs."
+  ],
+  "split": "Label-independent SHA256(2026:canonical group) fraction <.64 fit, [.64,.80) validation, >=.80 test; all fit+validation public training, then refit after selection.",
+  "shared_conventions": "Same rows, targets, Id-matched artifacts; unweighted means, lower better; no grader clipping/rounding; zeros valid, negative/nonfinite values and duplicate/missing/extra IDs invalid.",
+  "duplicate_limits": "Same normalized model/year/fuel/transmission may represent distinct cars; conservative grouping can overgroup. Different spelling or year can evade grouping; no VIN/registration ID is available.",
+  "downstream_priorities": "RMSE emphasizes large errors; MAE emphasizes typical absolute error. Proposed motivations, not verified organizer intent.",
+  "human_reviewed": false
+}

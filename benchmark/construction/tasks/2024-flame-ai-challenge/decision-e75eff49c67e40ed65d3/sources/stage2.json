@@ -1,0 +1,135 @@
+{
+  "schema_version": "2.0",
+  "competition_id": "2024-flame-ai-challenge",
+  "groups": [
+    {
+      "group_id": "decision-e75eff49c67e40ed65d3",
+      "evaluation_decision": "Whether additional metrics contribute to winner ranking alongside MSE",
+      "candidate_uids": [
+        "2024-flame-ai-challenge::539685::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Saved discussion dates are known; prior task-page wording and edit history unknown."
+      },
+      "additional_thread_ids": [
+        "538410",
+        "543873"
+      ],
+      "document_source_ids": [
+        "2024-flame-ai-challenge:page:0:data-description",
+        "2024-flame-ai-challenge:page:1:Description",
+        "2024-flame-ai-challenge:page:2:Evaluation",
+        "2024-flame-ai-challenge:page:3:rules",
+        "2024-flame-ai-challenge:page:4:abstract",
+        "2024-flame-ai-challenge:page:5:Join the Community",
+        "2024-flame-ai-challenge:page:6:Timeline",
+        "2024-flame-ai-challenge:page:7:Prizes",
+        "2024-flame-ai-challenge:page:8:Teams",
+        "2024-flame-ai-challenge:page:9:Citation"
+      ],
+      "uncertainty_notes": [],
+      "missing_evidence": [
+        "Contemporary evaluator code and task-page versions not saved."
+      ]
+    },
+    {
+      "group_id": "decision-1665143e90c367ab9a81",
+      "evaluation_decision": "Whether prize scoring covers only the next20 supplied forecast steps",
+      "candidate_uids": [
+        "2024-flame-ai-challenge::539685::q2",
+        "2024-flame-ai-challenge::538410::q1",
+        "2024-flame-ai-challenge::537627::q1",
+        "2024-flame-ai-challenge::536860::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Saved discussion dates are known; prior task-page wording and edit history unknown."
+      },
+      "additional_thread_ids": [
+        "536459"
+      ],
+      "document_source_ids": [
+        "2024-flame-ai-challenge:page:0:data-description",
+        "2024-flame-ai-challenge:page:1:Description",
+        "2024-flame-ai-challenge:page:2:Evaluation",
+        "2024-flame-ai-challenge:page:3:rules",
+        "2024-flame-ai-challenge:page:4:abstract",
+        "2024-flame-ai-challenge:page:5:Join the Community",
+        "2024-flame-ai-challenge:page:6:Timeline",
+        "2024-flame-ai-challenge:page:7:Prizes",
+        "2024-flame-ai-challenge:page:8:Teams",
+        "2024-flame-ai-challenge:page:9:Citation"
+      ],
+      "uncertainty_notes": [],
+      "missing_evidence": [
+        "Contemporary evaluator code and task-page versions not saved."
+      ]
+    },
+    {
+      "group_id": "decision-rereview3-e2b9f9188e99224c",
+      "evaluation_decision": "Whether fire-location submissions may be floating probabilities rather than binary masks",
+      "candidate_uids": [
+        "2024-flame-ai-challenge::539685::q3",
+        "2024-flame-ai-challenge::537319::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Saved discussion dates are known; prior task-page wording and edit history unknown."
+      },
+      "additional_thread_ids": [],
+      "document_source_ids": [
+        "2024-flame-ai-challenge:page:0:data-description",
+        "2024-flame-ai-challenge:page:1:Description",
+        "2024-flame-ai-challenge:page:2:Evaluation",
+        "2024-flame-ai-challenge:page:3:rules",
+        "2024-flame-ai-challenge:page:4:abstract",
+        "2024-flame-ai-challenge:page:5:Join the Community",
+        "2024-flame-ai-challenge:page:6:Timeline",
+        "2024-flame-ai-challenge:page:7:Prizes",
+        "2024-flame-ai-challenge:page:8:Teams",
+        "2024-flame-ai-challenge:page:9:Citation"
+      ],
+      "uncertainty_notes": [],
+      "missing_evidence": [
+        "Contemporary evaluator code and task-page versions not saved."
+      ]
+    },
+    {
+      "group_id": "decision-rereview3-0ff7846d24cc031e",
+      "evaluation_decision": "Whether evaluator scores U* or only fire-location xi",
+      "candidate_uids": [
+        "2024-flame-ai-challenge::536459::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Saved discussion dates are known; prior task-page wording and edit history unknown."
+      },
+      "additional_thread_ids": [],
+      "document_source_ids": [
+        "2024-flame-ai-challenge:page:0:data-description",
+        "2024-flame-ai-challenge:page:1:Description",
+        "2024-flame-ai-challenge:page:2:Evaluation",
+        "2024-flame-ai-challenge:page:3:rules",
+        "2024-flame-ai-challenge:page:4:abstract",
+        "2024-flame-ai-challenge:page:5:Join the Community",
+        "2024-flame-ai-challenge:page:6:Timeline",
+        "2024-flame-ai-challenge:page:7:Prizes",
+        "2024-flame-ai-challenge:page:8:Teams",
+        "2024-flame-ai-challenge:page:9:Citation"
+      ],
+      "uncertainty_notes": [],
+      "missing_evidence": [
+        "Contemporary evaluator code and task-page versions not saved."
+      ]
+    }
+  ],
+  "unassigned_candidates": [],
+  "grouping_notes": [
+    "All saved threads and task documents directly reread; grouping covers every fresh candidate."
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "competition_id": "2024-flame-ai-challenge",
+  "thread_id": "537245",
+  "discussion": [
+    {
+      "thread_id": "537245",
+      "comment_id": "opening",
+      "source_id": "2024-flame-ai-challenge:thread:537245:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/2024-flame-ai-challenge/discussion/537245",
+      "created_at": "2024-10-02T05:34:38.624Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-20T18:12:53.727765+00:00",
+      "author_name": "Zhuoqun Li",
+      "author_role": "unknown",
+      "text": "The first time step of the linear_model.csv file is abnormal\n\n<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F11486426%2Fc52de406318d267275912f1659367a57%2F2024-10-02%20133217.png?generation=1727847153379983&amp;alt=media\" alt=\"\">  <br>\nThe value of the first time step of each sample is 0. Can you explain why?</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "537245",
+      "comment_id": "3005186",
+      "source_id": "2024-flame-ai-challenge:thread:537245:3005186",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/2024-flame-ai-challenge/discussion/537245#comment-3005186",
+      "created_at": "2024-10-02T16:30:17.227Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-20T18:12:53.727765+00:00",
+      "author_name": "Bassem Akoush",
+      "author_role": "unknown",
+      "text": "<p>Good catch! Upon reviewing the first time step, we identified a syntax error in predicting the next fire location. We updated the line ‘for i in range(self.n_predictions):’ to ‘for i in range(1, self.n_predictions):’ in the generate_submission script. As a result, the corresponding score on the leaderboard has been updated.</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "537245",
+      "comment_id": "3005618",
+      "source_id": "2024-flame-ai-challenge:thread:537245:3005618",
+      "parent_comment_id": "3005186",
+      "url": "https://www.kaggle.com/competitions/2024-flame-ai-challenge/discussion/537245#comment-3005618",
+      "created_at": "2024-10-03T06:28:42.337Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-20T18:12:53.727765+00:00",
+      "author_name": "Zhuoqun Li",
+      "author_role": "unknown",
+      "text": "<p>Thank you for your clarification</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "537245",
+      "comment_id": "3005034",
+      "source_id": "2024-flame-ai-challenge:thread:537245:3005034",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/2024-flame-ai-challenge/discussion/537245#comment-3005034",
+      "created_at": "2024-10-02T13:45:30.917Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-20T18:12:53.727765+00:00",
+      "author_name": "",
+      "author_role": "unknown",
+      "text": "",
+      "body_available": false
+    }
+  ],
+  "raw_pages": [
+    "raw/2024-flame-ai-challenge/threads/537245/000001.json"
+  ],
+  "coverage": {
+    "discussion_complete": false,
+    "api_pagination_complete": true,
+    "historical_completeness": "unknown",
+    "reported_comment_count": 3,
+    "comments_recovered": 3,
+    "notes": "Current API content; edits/deletions and organizer roles are not recoverable from this endpoint."
+  }
+}

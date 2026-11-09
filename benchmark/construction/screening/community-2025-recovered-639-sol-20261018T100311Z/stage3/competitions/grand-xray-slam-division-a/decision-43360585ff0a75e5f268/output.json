@@ -1,0 +1,127 @@
+{
+  "schema_version": "2.3",
+  "competition_id": "grand-xray-slam-division-a",
+  "group_id": "decision-43360585ff0a75e5f268",
+  "assessment": {
+    "group_id": "decision-43360585ff0a75e5f268",
+    "evaluation_decision": "Whether model size introduces a score penalty beyond mean predictive AUC, distinguished from runtime, training-location, and submission-eligibility constraints.",
+    "human_question": {
+      "status": "observed",
+      "summary": "A participant asked whether larger models face constraints or evaluation penalties, or whether evaluation uses predictive AUC alone. The score-penalty component is an in-scope evaluation clarification request.",
+      "evidence": [
+        {
+          "source_id": "grand-xray-slam-division-a:thread:603071:opening",
+          "quote": "Are there any constraints/penalties on bigger models, or is it purely based on predictive performance (AUC)?"
+        }
+      ]
+    },
+    "pre_clarification_point": "2025-08-31T15:35:32.111Z; grand-xray-slam-division-a:thread:603071:opening, before the reply posted on 2025-09-02.",
+    "evidence": [
+      {
+        "source_id": "grand-xray-slam-division-a:page:2:Evaluation",
+        "quote": "Submissions are evaluated on **Area Under the ROC Curve (AUC)** for each of the 14 thoracic conditions. Your **overall score** is the mean AUC across all conditions.",
+        "supports": "The current evaluation snapshot specifies mean per-condition AUC, not a size-adjusted score; its availability and wording on the question date are unverified."
+      },
+      {
+        "source_id": "grand-xray-slam-division-a:thread:603071:3280154",
+        "quote": "For this competition, evaluation is purely based on predictive performance (AUC) — there are no penalties related to model size.",
+        "supports": "The recovered September 2 reply explicitly denies a model-size evaluation penalty, although the author's authority is not verified."
+      },
+      {
+        "source_id": "grand-xray-slam-division-a:thread:603071:3280154",
+        "quote": "However, please keep in mind Kaggle’s standard runtime and resource limits for notebooks (GPU/TPU session lengths, memory). As long as your solution runs within those limits, you’re free to use larger or smaller models.",
+        "supports": "The same reply distinguishes notebook resource constraints from evaluation penalties."
+      },
+      {
+        "source_id": "grand-xray-slam-division-a:thread:603731:3281411",
+        "quote": "I didnt know if he meant only Kaggle GPU or any GPU but the same limitation of 12h/sessions.",
+        "supports": "The related thread documents uncertainty about permitted computing environments, not a substantive alternative size-adjusted scoring formula."
+      },
+      {
+        "source_id": "grand-xray-slam-division-a:thread:603731:3281508",
+        "quote": "The restriction is only on where the final training run happens, not on how you arrive at your ideas.",
+        "supports": "Later discussion frames the external-GPU issue as a training-location restriction rather than a score adjustment."
+      },
+      {
+        "source_id": "grand-xray-slam-division-a:thread:612177:opening",
+        "quote": "Grand Slam Score = Average of both division scores",
+        "supports": "The October award announcement describes cross-division aggregation, not a model-size penalty, and cannot establish evidence available on August 31."
+      }
+    ],
+    "history": {
+      "verification": "partial",
+      "before": "The dated human question is recovered, but contemporaneous evaluation and resource-rule versions are not. Current pages describe a probability CSV and mean AUC across 14 conditions. They do not establish the wording accessible on August 31. No recovered pre-question source specifies a size penalty, its measurement, or its formula.",
+      "reply": "The September 2, 2025 reply explicitly says there are no model-size penalties and separately mentions notebook resource limits. Its timestamp is supplied, but author_role remains unknown. Current pages name Guntas Dhanjal as lead organizer and sponsor; matching that name to the reply author does not independently verify the account's authority. Subsequent September and October replies address training location, reproducibility, and session limits. They are later evidence, not E_before. Related pretrained-weight instructions also vary across threads, but those issues are not alternative size-scoring rules.",
+      "classification": [
+        "uncertain_history"
+      ]
+    },
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": {
+      "verdict": "insufficient_evidence",
+      "reason": "The historical record does not establish whether the requested answer was missing or already documented when the participant asked. More importantly, the question's generic possibility of constraints or penalties does not define a defensible second operational scoring specification. Current documentation and the explicit reply support AUC-only scoring, while related threads concern eligibility and computing resources. A penalty formula, model-size measure, and scoring access to that measure would have to be invented. This group therefore does not establish historical ambiguity or a supported reconstructed pair.",
+      "interpretations": [
+        {
+          "id": "A",
+          "rule": "Proposed specification: score each valid prediction CSV by the arithmetic mean of ROC AUC over the 14 conditions, with no adjustment for model size.",
+          "basis": "explicit_in_sources",
+          "support_source_ids": [
+            "grand-xray-slam-division-a:page:2:Evaluation",
+            "grand-xray-slam-division-a:thread:603071:3280154"
+          ],
+          "why_compatible": "Supported as a discussion-grounded proposed specification by the current evaluation text and the recovered reply. It is not asserted to be an authority-verified historical policy. Notebook eligibility constraints remain separate."
+        }
+      ]
+    },
+    "reconstruction": {
+      "status": "exclude",
+      "route": "discussion_grounded",
+      "researcher_choices": [
+        "Treat A as a proposed specification rather than an authority-verified resolution.",
+        "Restrict the assessed decision to scoring valid probability CSVs against fixed labels; do not convert notebook eligibility, training-location requirements, or prize review into numerical score penalties.",
+        "Do not invent a model-size definition, penalty coefficient, threshold, or method of collecting model metadata to create B."
+      ],
+      "ambiguous_package": null,
+      "resolved_addition": "Proposed researcher specification A, not an authority-verified answer: score each valid prediction CSV by the arithmetic mean of ROC AUC over the 14 conditions, with no adjustment for model size.",
+      "matched_comparison_blockers": [
+        "No defensible second operational size-scoring rule is recovered.",
+        "The recovered prediction CSV format contains image identifiers and condition probabilities, not model-size metadata; a size-dependent alternative would require an unsupported scoring interface and policy."
+      ],
+      "missing_sources": [
+        "Evaluation and resource-requirement versions accessible on 2025-08-31, including dated updates.",
+        "Independent verification of the reply account's organizer or sponsor authority.",
+        "Historical public data and scoring code, which were not included or inspected."
+      ]
+    },
+    "consequence": {
+      "status": "not_assessable",
+      "mechanism": "A genuine size-adjusted score could trade predictive accuracy against model size, but no supported alternative formula or size input is supplied. Resource constraints can affect which models can produce eligible submissions; that is not evidence that the same valid outputs receive different scores.",
+      "evidence_or_witness": null,
+      "empirical_check": "Only if a sourced size-dependent scoring rule is recovered, collect two fixed valid submissions on the same test rows with fixed labels and any required fixed model metadata. Compute both higher-is-better scores and report both P-minus-Q margins and their signs. No ranking margins can presently be calculated, and award-score gaps in thread 612177 do not test this decision."
+    },
+    "prioritization": {
+      "fixed_annotations": true,
+      "policy_change_only": false,
+      "alternatives_supported": false,
+      "operationalizable": false,
+      "isolatable": false,
+      "reason": "The observed request concerns scoring against unchanged condition labels and is not a request to replace a known policy. Mean-AUC scoring is supported, but the alleged penalty alternative is only a generic question. Operationalizing it would require inventing a size measure, penalty rule, and metadata interface. Related resource restrictions cannot supply B for a matched comparison of valid prediction outputs."
+    },
+    "rq1_recommendation": "include_after_human_review",
+    "next_action": "Retain the observed score-penalty clarification request in RQ1 after human review, without counting it as confirmed ambiguity. Exclude it from benchmark preparation unless additional original evidence supplies a substantive size-dependent scoring alternative; authority and historical-page retrieval would refine the historical assessment but would not by themselves create that alternative."
+  },
+  "upstream_corrections": [
+    "The reply timestamp is no longer missing: source grand-xray-slam-division-a:thread:603071:3280154 records 2025-09-02T08:37:24.543Z. Its authority remains unverified.",
+    "Full current discussion records for threads 603071, 603731, and 612177 are now supplied; the earlier request to recover those bodies is satisfied, although historical completeness remains unknown.",
+    "Threads 603731 and 612177 are now inspected evidence rather than metadata-only retrieval suggestions. They concern computing eligibility and cross-division awards, respectively, and do not support a model-size score penalty.",
+    "The candidate's two verbally mentioned possibilities are not two established operational scoring alternatives: 'constraints/penalties' conflates eligibility with scoring and supplies no penalty rule.",
+    "The earlier 'answered' flag can describe the explicit textual reply, but it must not be upgraded to an authoritative clarification solely through name matching to current organizer or sponsor listings.",
+    "The current mean-AUC page cannot establish that the question was already answered in documentation available on 2025-08-31."
+  ]
+}

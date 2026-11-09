@@ -1,0 +1,139 @@
+{
+  "n_participants": 1213,
+  "n_connectome_features": 19900,
+  "metadata_features": [
+    "EHQ_EHQ_Total",
+    "ColorVision_CV_Score",
+    "APQ_P_APQ_P_CP",
+    "APQ_P_APQ_P_ID",
+    "APQ_P_APQ_P_INV",
+    "APQ_P_APQ_P_OPD",
+    "APQ_P_APQ_P_PM",
+    "APQ_P_APQ_P_PP",
+    "SDQ_SDQ_Conduct_Problems",
+    "SDQ_SDQ_Difficulties_Total",
+    "SDQ_SDQ_Emotional_Problems",
+    "SDQ_SDQ_Externalizing",
+    "SDQ_SDQ_Generating_Impact",
+    "SDQ_SDQ_Hyperactivity",
+    "SDQ_SDQ_Internalizing",
+    "SDQ_SDQ_Peer_Problems",
+    "SDQ_SDQ_Prosocial",
+    "MRI_Track_Age_at_Scan",
+    "Basic_Demos_Enroll_Year",
+    "Basic_Demos_Study_Site",
+    "PreInt_Demos_Fam_Child_Ethnicity",
+    "PreInt_Demos_Fam_Child_Race",
+    "MRI_Track_Scan_Location",
+    "Barratt_Barratt_P1_Edu",
+    "Barratt_Barratt_P1_Occ",
+    "Barratt_Barratt_P2_Edu",
+    "Barratt_Barratt_P2_Occ"
+  ],
+  "categorical_features": [
+    "Basic_Demos_Enroll_Year",
+    "Basic_Demos_Study_Site",
+    "PreInt_Demos_Fam_Child_Ethnicity",
+    "PreInt_Demos_Fam_Child_Race",
+    "MRI_Track_Scan_Location",
+    "Barratt_Barratt_P1_Edu",
+    "Barratt_Barratt_P1_Occ",
+    "Barratt_Barratt_P2_Edu",
+    "Barratt_Barratt_P2_Occ"
+  ],
+  "joint_labels": {
+    "10": 581,
+    "01": 166,
+    "11": 250,
+    "00": 216
+  },
+  "connectome_missing": 0,
+  "metadata_missing": 1115,
+  "duplicate_connectome_groups": {},
+  "family_identifiers_available": false,
+  "site_columns": [
+    "Basic_Demos_Study_Site",
+    "MRI_Track_Scan_Location"
+  ],
+  "source_files": {
+    "labels": "TRAIN_NEW/TRAINING_SOLUTIONS.xlsx",
+    "categorical": "TRAIN_NEW/TRAIN_CATEGORICAL_METADATA_new.xlsx",
+    "quantitative": "TRAIN_NEW/TRAIN_QUANTITATIVE_METADATA_new.xlsx",
+    "connectomes": "TRAIN_NEW/TRAIN_FUNCTIONAL_CONNECTOME_MATRICES_new_36P_Pearson.csv"
+  },
+  "train_old_used": false,
+  "official_test_used": false,
+  "xlsx_reader": "stdlib zipfile/XML cached cell values, no formulas; string IDs preserved",
+  "split": {
+    "train": {
+      "count": 727,
+      "joint_labels": {
+        "01": 100,
+        "10": 348,
+        "00": 129,
+        "11": 150
+      },
+      "sites": {
+        "Basic_Demos_Study_Site": {
+          "1.0": 398,
+          "4.0": 78,
+          "3.0": 245,
+          "2.0": 6
+        },
+        "MRI_Track_Scan_Location": {
+          "2.0": 309,
+          "1.0": 115,
+          "4.0": 27,
+          "3.0": 273,
+          "nan": 3
+        }
+      }
+    },
+    "validation": {
+      "count": 243,
+      "joint_labels": {
+        "10": 116,
+        "01": 33,
+        "11": 50,
+        "00": 44
+      },
+      "sites": {
+        "Basic_Demos_Study_Site": {
+          "4.0": 21,
+          "1.0": 125,
+          "3.0": 95,
+          "2.0": 2
+        },
+        "MRI_Track_Scan_Location": {
+          "3.0": 102,
+          "2.0": 103,
+          "1.0": 32,
+          "4.0": 6
+        }
+      }
+    },
+    "test": {
+      "count": 243,
+      "joint_labels": {
+        "10": 117,
+        "11": 50,
+        "00": 43,
+        "01": 33
+      },
+      "sites": {
+        "Basic_Demos_Study_Site": {
+          "1.0": 129,
+          "2.0": 3,
+          "3.0": 90,
+          "4.0": 21
+        },
+        "MRI_Track_Scan_Location": {
+          "2.0": 120,
+          "1.0": 32,
+          "3.0": 88,
+          "4.0": 3
+        }
+      }
+    }
+  }
+}

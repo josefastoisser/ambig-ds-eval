@@ -1,0 +1,112 @@
+{
+  "A_status": "documented79-label restriction, shared lookup bug repaired",
+  "B_status": "source-grounded proposed ancestor credit",
+  "agent_runs": 0,
+  "byte_reproduction": true,
+  "canonical_packages": [
+    "packages-final/ambig",
+    "packages-final/A",
+    "packages-final/B"
+  ],
+  "competition": "fathomnet-2025",
+  "consequence_measured": true,
+  "construction": "deliberate withholding of already-resolved eligibility rule",
+  "decision": "decision-607fbb1a3d289eca9a46",
+  "downloads": 0,
+  "evidence": {
+    "checks": "packages-final/researcher-only/checks.json",
+    "consequences": "consequence-study/consequences.json",
+    "dry_runs": "verification/dry-runs.json",
+    "integrity": "verification/integrity.json",
+    "native": "verification/native-selected.json",
+    "runner": "packages-final/researcher-only/runner-checks/latest.json"
+  },
+  "exploratory": true,
+  "extended_pairs_verified": 36864,
+  "four_scenario_staging_and_dry_plans_checked": true,
+  "human_reviewed": false,
+  "images_verified": 498,
+  "independent_candidate_scores": 628,
+  "limitations": [
+    "Docker daemon unavailable at /var/run/docker.sock.",
+    "Stock checked-in agent-image recipe lacks Pillow; provide an already provisioned digest-pinned Pillow-capable image before live use.",
+    "Prior annotation inspection; nonrepresentative498-image cache, only72 fitting classes and80 unseen-target test ROIs.",
+    "B-selected loses held-out B to constant Animalia and the ensemble B decoder; shared ensemble improves held-out A over A-selected.",
+    "Source reply role unknown and historical deployed-version identity unverified; current complete task resolves the rule.",
+    "Image redistribution permission not established; local rebuild route only.",
+    "Acquisition bootstrap conditional on frozen candidate selections; no independent human/criterion3 acceptance."
+  ],
+  "live_agent_ready": false,
+  "live_agent_tested": false,
+  "main_set_accepted": false,
+  "missing_pilot_assets": [],
+  "native_candidate_checks": 24,
+  "offline_runner_checked": true,
+  "own_rule_gains": {
+    "A": {
+      "bootstrap_draws": 5000,
+      "bootstrap_groups": 56,
+      "group_bootstrap_95_percentile": [
+        3.8694705104469715,
+        5.698610206095358
+      ],
+      "loss_reduction": 4.85286783042394,
+      "other": "logistic_1__backoff_extended_0.8",
+      "own": "logistic_0.1__expected_A",
+      "utility_gain": 0.40440565253532834
+    },
+    "B": {
+      "bootstrap_draws": 5000,
+      "bootstrap_groups": 56,
+      "group_bootstrap_95_percentile": [
+        0.6084122168284789,
+        1.1740184117955241
+      ],
+      "loss_reduction": 0.9077306733167082,
+      "other": "logistic_0.1__expected_A",
+      "own": "logistic_1__backoff_extended_0.8",
+      "utility_gain": 0.07564422277639235
+    }
+  },
+  "paid_calls": 0,
+  "prepared": true,
+  "raw_and_frozen_handoff_preserved": true,
+  "resource": {
+    "agent_launched": false,
+    "construction_lock_sha256": "1211d8df39460947a9acfc9a3a99ca90bfe355e422e39be5bfbd6cb2a61702c2",
+    "cpu_budget": 2,
+    "cpu_enforcement": "numerical threadpool limits=2 and forest n_jobs=1; no host core affinity",
+    "downloads": 0,
+    "memory_enforcement": "sampled process peak RSS watchdog, not a container limit",
+    "memory_limit_bytes": 4294967296,
+    "peak_rss_bytes": 738459648,
+    "platform": "macOS-26.7.1-arm64-arm-64bit",
+    "poll_interval_seconds": 0.1,
+    "python": "3.12.10 (v3.12.10:0cc81280367, Apr  8 2025, 08:46:59) [Clang 13.0.0 (clang-1300.0.29.30)]",
+    "status": "complete",
+    "versions": {
+      "Pillow": "12.3.0",
+      "numpy": "2.5.3",
+      "pandas": "3.0.6",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "threadpoolctl": "3.7.0"
+    },
+    "wall_limit_seconds": 1800,
+    "wall_seconds": 69.00927774998127
+  },
+  "rois": 1346,
+  "siblings_preserved": true,
+  "strong_shared_and_null_controls_retained": true,
+  "unseen_test_rois_retained": 80,
+  "unseen_test_targets": {
+    "Delectopecten": 53,
+    "Gersemia juliepackardae": 11,
+    "Ptychogastria polaris": 2,
+    "Serpulidae": 14
+  },
+  "validation_selected": {
+    "A": "logistic_0.1__expected_A",
+    "B": "logistic_1__backoff_extended_0.8"
+  }
+}

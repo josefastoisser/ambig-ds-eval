@@ -1,0 +1,159 @@
+{
+  "schema_version": "1.0",
+  "competition_id": "filament-segmentation-2026",
+  "decision": "candidate_found",
+  "coverage_limitations": [
+    "Task documents and discussions are marked incomplete; screening conclusions apply only to supplied material.",
+    "Task pages are current snapshots with unknown version dates. Embedded update notices do not establish the complete wording available when each question was posted.",
+    "Linked notebooks, metric documentation, papers, and other external sources are not supplied.",
+    "One recovered comment has no available body. Historical edits, deletions, and author roles are not recoverable from the supplied endpoint."
+  ],
+  "candidates": [
+    {
+      "candidate_id": "q1",
+      "evaluation_decision": "How the original quantitative evaluation measures and structural penalties are calculated.",
+      "type_tags": [
+        "metric",
+        "matching",
+        "aggregation"
+      ],
+      "human_question": [
+        {
+          "source_id": "filament-segmentation-2026:thread:727186:opening",
+          "quote": "Could you please provide further clarification regarding the following section of the evaluation criteria?<br>\n If possible, could you also provide the code used to implement these metrics?"
+        }
+      ],
+      "why_in_scope": "The request explicitly concerns implementation of the scoring rubric, including Dice, IoU, and relationships between predicted and reference segments.",
+      "alternatives_explicitly_mentioned": [],
+      "reply_evidence": [
+        {
+          "source_id": "filament-segmentation-2026:thread:727186:3500099",
+          "quote": "We plan to share a notebook that will allow participants to see exactly how the quantitative measures listed in the rubric are calculated."
+        },
+        {
+          "source_id": "filament-segmentation-2026:thread:727186:3500099",
+          "quote": "Please note that the only item that may not be trivial is the distribution of one-to-many and many-to-many relations."
+        }
+      ],
+      "task_evidence": [
+        {
+          "source_id": "filament-segmentation-2026:page:8:Evaluation",
+          "quote": "- Distribution of one-to-many and many-to-one relations between the ground-truth and predicted segmentations."
+        }
+      ],
+      "context_flags": [
+        "answered",
+        "possible_rule_change",
+        "unclear_history"
+      ],
+      "stage2_question": "What operational definitions were available on July 18, how fully did the reply answer the request, and which measures subsequently changed?"
+    },
+    {
+      "candidate_id": "q2",
+      "evaluation_decision": "Whether the official Dice calculation includes the background class.",
+      "type_tags": [
+        "metric"
+      ],
+      "human_question": [
+        {
+          "source_id": "filament-segmentation-2026:thread:727186:3509357",
+          "quote": "With include_background=True, the background class dominates and the score largely reflects the trivially-correct non-filament pixels rather than segmentation quality — so the same predictions can score very differently depending on the configuration."
+        },
+        {
+          "source_id": "filament-segmentation-2026:thread:727186:3509357",
+          "quote": "Could you confirm which configuration the official evaluation uses, and ideally the pinned torchmetrics version?"
+        }
+      ],
+      "why_in_scope": "Including background changes which classes contribute to the score assigned to identical predictions.",
+      "alternatives_explicitly_mentioned": [
+        "include_background=True"
+      ],
+      "reply_evidence": [
+        {
+          "source_id": "filament-segmentation-2026:thread:727186:3509520",
+          "quote": "We are modifying our evaluation metric which will soon go into effect. We will provide details on how it is calculated."
+        }
+      ],
+      "task_evidence": [],
+      "context_flags": [
+        "possible_rule_change",
+        "unclear_history"
+      ],
+      "stage2_question": "Was background inclusion specified or fixed in the evaluator available on August 6, and did the subsequent metric replacement resolve rather than answer this configuration question?"
+    },
+    {
+      "candidate_id": "q3",
+      "evaluation_decision": "Which Dice averaging mode and library version define the official score.",
+      "type_tags": [
+        "metric",
+        "aggregation"
+      ],
+      "human_question": [
+        {
+          "source_id": "filament-segmentation-2026:thread:727186:3509357",
+          "quote": "There is also a version consideration: torchmetrics currently warns that the average default changes from micro to macro in v1.9, so an unpinned implementation would give different results across library versions."
+        },
+        {
+          "source_id": "filament-segmentation-2026:thread:727186:3509357",
+          "quote": "Could you confirm which configuration the official evaluation uses, and ideally the pinned torchmetrics version?"
+        }
+      ],
+      "why_in_scope": "Averaging and version-dependent defaults determine how prediction outcomes are aggregated into the official Dice score.",
+      "alternatives_explicitly_mentioned": [
+        "micro averaging",
+        "macro averaging"
+      ],
+      "reply_evidence": [
+        {
+          "source_id": "filament-segmentation-2026:thread:727186:3509520",
+          "quote": "We are modifying our evaluation metric which will soon go into effect. We will provide details on how it is calculated."
+        }
+      ],
+      "task_evidence": [],
+      "context_flags": [
+        "possible_rule_change",
+        "unclear_history"
+      ],
+      "stage2_question": "Were the averaging argument and torchmetrics version documented or explicitly fixed at the time, and was the claimed default change relevant to the actual evaluator?"
+    },
+    {
+      "candidate_id": "q4",
+      "evaluation_decision": "Which updated implementation calculates the rescored leaderboard's PQ score.",
+      "type_tags": [
+        "metric"
+      ],
+      "human_question": [
+        {
+          "source_id": "filament-segmentation-2026:thread:727186:3512247",
+          "quote": "The leaderboard scores have been corrected, but has there been any update to the notebook that explains how the score is calculated?"
+        }
+      ],
+      "why_in_scope": "In the metric-change context, this asks for the implementation defining the new official score, not merely reporting leaderboard disappointment.",
+      "alternatives_explicitly_mentioned": [],
+      "reply_evidence": [
+        {
+          "source_id": "filament-segmentation-2026:thread:727186:3512248",
+          "quote": "Yes. Please find the Self Evaluation notebook in the Code tab. It uas the exact implementation of PQ."
+        }
+      ],
+      "task_evidence": [
+        {
+          "source_id": "filament-segmentation-2026:page:1:Announcements",
+          "quote": "- **[Aug 12, 2026]** Our leaderboard is now re-scored."
+        },
+        {
+          "source_id": "filament-segmentation-2026:page:10:Leaderboard Ranking",
+          "quote": "The submissions will be evaluated against the ground-truth data (MAGFiLO) using the **Panoptic Quality** metric which is defined as follows:"
+        }
+      ],
+      "context_flags": [
+        "answered",
+        "possibly_already_documented",
+        "possible_rule_change",
+        "unclear_history"
+      ],
+      "stage2_question": "Was the updated notebook already accessible on August 13, what version did it contain, and did its implementation match the rescored official evaluator?"
+    }
+  ],
+  "exclusion_summary": "Excluded the paper-paywall complaint and access-link reply because they do not question a specific evaluation rule. Task documentation alone was not treated as a human clarification request. The empty comment could not be screened."
+}

@@ -1,0 +1,501 @@
+{
+  "schema_version": "2.0",
+  "competition_id": "beyond-visible-spectrum-ai-for-agriculture-2025",
+  "decision_group": {
+    "evaluation_decision": "Whether the scored prediction target is a numeric disease percentage or one of three discrete categories, including whether numeric labels require conversion to categories.",
+    "candidate_uids": [
+      "beyond-visible-spectrum-ai-for-agriculture-2025::574461::q1"
+    ],
+    "historical_period": {
+      "start": null,
+      "end": null,
+      "description": "Target specification relevant to the question posted on 2025-04-22. A supplied reply reports a description edit, but its date and whether it clarified or changed the evaluation specification are not established."
+    },
+    "additional_thread_ids": [
+      "574621",
+      "579944",
+      "580261",
+      "582239"
+    ],
+    "document_source_ids": [
+      "beyond-visible-spectrum-ai-for-agriculture-2025:page:0:data-description",
+      "beyond-visible-spectrum-ai-for-agriculture-2025:page:2:Description",
+      "beyond-visible-spectrum-ai-for-agriculture-2025:page:4:abstract",
+      "beyond-visible-spectrum-ai-for-agriculture-2025:page:5:Evaluation"
+    ],
+    "uncertainty_notes": [
+      "The target-type and label-conversion questions are grouped because both concern whether the evaluator expects disease percentages or three-category predictions.",
+      "The reply specifies percentages from 1 to 100 as integers, but the supplied human questions do not independently raise integer-versus-continuous submission handling; no separate group is created.",
+      "No separate post-edit rule regime is established by the supplied evidence."
+    ],
+    "missing_evidence": [
+      "Timestamp and surrounding context for reply source beyond-visible-spectrum-ai-for-agriculture-2025:thread:574461:3184632, plus the later comment beyond-visible-spectrum-ai-for-agriculture-2025:thread:574461:3213429.",
+      "Historical versions of the data description, Description and Evaluation pages available when the question was posted, and the timing and substance of the reported edit.",
+      "Evidence of the target representation actually accepted and scored by the evaluator.",
+      "Contents of the suggested additional threads to establish whether they provide relevant label clarification, submission examples or evaluation measurements."
+    ],
+    "group_id": "decision-d49e439aa7013937775b"
+  },
+  "candidate_questions": [
+    {
+      "candidate_id": "q1",
+      "evaluation_decision": "Whether predictions should represent disease percentages on a numeric scale or discrete disease categories, potentially requiring conversion of numeric labels into three categories.",
+      "type_tags": [
+        "other"
+      ],
+      "human_question": [
+        {
+          "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025:thread:574461:opening",
+          "quote": "<p>1.Does this mean that the labels in the dataset represent continuous values rather than discrete categories?</p>"
+        },
+        {
+          "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025:thread:574461:opening",
+          "quote": "<p>3.Is there any specific preprocessing or transformation needed for the labels to align with the three categories mentioned in the data description?</p>"
+        }
+      ],
+      "why_in_scope": "The questions concern the prediction target and whether reference labels should be interpreted as numeric disease percentages or mapped to categories, not merely how to build a model.",
+      "alternatives_explicitly_mentioned": [
+        "Continuous numeric labels ranging from 0 to 100",
+        "Discrete labels belonging to three categories",
+        "Disease percentages from 1 to 100 expressed as integers"
+      ],
+      "reply_evidence": [
+        {
+          "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025:thread:574461:3184632",
+          "quote": "<p>I have modified the description of the dataset. The task is to predict the percentage of crop disease in patched image from 1 to 100(int)</p>"
+        }
+      ],
+      "task_evidence": [
+        {
+          "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025:page:0:data-description",
+          "quote": "The task is to predict the percentage of disease in patched image (from 1-100)."
+        },
+        {
+          "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025:page:2:Description",
+          "quote": "The task focuses on distinguishing between wheat stripe rust, healthy crops, and other conditions by leveraging the rich spectral and spatial data provided by hyperspectral images."
+        }
+      ],
+      "context_flags": [
+        "answered",
+        "unclear_history"
+      ],
+      "stage2_question": "What target representation did the evaluator actually score, what documentation was available when the question was posted, and did the reported description edit clarify an existing target or change the evaluation specification?",
+      "candidate_uid": "beyond-visible-spectrum-ai-for-agriculture-2025::574461::q1",
+      "competition_id": "beyond-visible-spectrum-ai-for-agriculture-2025",
+      "thread_id": "574461",
+      "question_dates": [
+        {
+          "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025:thread:574461:opening",
+          "created_at": "2025-04-22T03:56:12.807Z"
+        },
+        {
+          "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025:thread:574461:opening",
+          "created_at": "2025-04-22T03:56:12.807Z"
+        }
+      ]
+    }
+  ],
+  "task_documents": [
+    {
+      "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025:page:0:data-description",
+      "page_name": "data-description",
+      "url": "https://www.kaggle.com/competitions/beyond-visible-spectrum-ai-for-agriculture-2025/overview/data-description",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T06:27:29.943926+00:00",
+      "text": "The hyperspectral imagery retrieval was carried out in two times, on 3 May and 8 May 2019. On 3 May 2019 wheat in the experimental area was in the pre-grouting stage, which is a critical period for the spread of downy mildew infestation. On 8 May 2019 wheat in the experimental area was in the middle of the grouting stage, which is the period when the symptoms of downy mildew are more obvious.\n\nA DJI M600 Pro UAV system (SZ DJI Technology Co Ltd., Gungdong, China) with a snapshot hyperspectral sensor was used for data acquisition. The model of the hyperspectral sensor was S185 which can obtain reflect radiation from the visible to near-infrared band between 450-950nm wavelength. The spectral resolution was 4nm. The raw data was recorded as a 1000*1000 panchromatic image and a 50*50 hyperspectral image with 125 bands.  Since UAV hyperspectral data are interfered by noise in post-processing, which has a significant impact on the data at both ends of the bands, the first 10 bands as well as the last 14 bands were excluded from the study, leaving 100 bands. In this work, all the images were obtained at an altitude of 60 meters, with a spatial resolution close to 4cm per pixel. \n\n# Dataset Overview Paper \n[A Deep Learning-Based Approach for Automated Yellow Rust Disease Detection from High-Resolution Hyperspectral UAV Images](https://www.mdpi.com/2072-4292/11/13/1554)\n\n#  Task\nThe task is to predict the percentage of disease in patched image (from 1-100).\n\n\n## Files\n\nThe training dataset<br/>\nThe validation dataset\n\n##Submission Columns\n\n*   `Id` - file name\n*   `label` -  1-100 int"
+    },
+    {
+      "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025:page:1:Winner Announcement",
+      "page_name": "Winner Announcement",
+      "url": "https://www.kaggle.com/competitions/beyond-visible-spectrum-ai-for-agriculture-2025/overview/Winner Announcement",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T06:27:29.943926+00:00",
+      "text": "@govindaramsriram @pengwang91 @kilalon @playerhosek @loricbobon @adarshrajbhar1234\n\nBased on the private leaderboard. Please send me (robeson1010@gmail.com) the following materials to confirm your score and finalize the competition report:\n\nYour trained model for inference. (Or source code)\nAn introduction doc of the model you used and training strategies, you can also publish it on Kaggle discussion or Code.\nInformation about you or your team is used to create certification.\nWe will announce the result after confirmation"
+    },
+    {
+      "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025:page:2:Description",
+      "page_name": "Description",
+      "url": "https://www.kaggle.com/competitions/beyond-visible-spectrum-ai-for-agriculture-2025/overview/Description",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T06:27:29.943926+00:00",
+      "text": "Participants will develop AI models to classify crop diseases with high accuracy using real hyperspectral imagery. The task focuses on distinguishing between wheat stripe rust, healthy crops, and other conditions by leveraging the rich spectral and spatial data provided by hyperspectral images. The goal is to enable early and reliable disease detection, empowering farmers with actionable insights to improve productivity and sustainability."
+    },
+    {
+      "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025:page:3:rules",
+      "page_name": "rules",
+      "url": "https://www.kaggle.com/competitions/beyond-visible-spectrum-ai-for-agriculture-2025/overview/rules",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T06:27:29.943926+00:00",
+      "text": "# Introduction\n\nParticipants from all over the world can take part in the challenge. \nYou must be over 18, or of legal age in your jurisdiction, in order to participate.\n\n\n# Timing and duration\nThe Crop disease challenge will take place online from **20 April to 20 May 2025**.\n\n\n# Creating and submitting a solution\n\n\n\n1. For the challenge, you will have access to the training datasets and a range of tools in the form of a Jupyter notebook (Starter Pack). No other datasets can be used for the development of your solution. However, pre-trained models are allowed.\n\n- The data for this competition is available in the Kaggle webpage. It can be downloaded or processed using Kaggle's computing services.\n\n- Here is a short code example for data reading and processing the data ([Starter](https://www.kaggle.com/code/robeson/starter)).\n\n2. Each participant will be allowed to upload their solutions every 12 hours (to avoid overload and unfair behaviors).\n\n3. The final submission of your solution must be made by **20 July, 2025**, and each valid submission must consist of a Jupyter notebook with the implementation of their final algorithm to allow the Organizers to reproduce the predictions.\n\n# Challenge evaluation\nThe evaluation of the solutions submitted will be performed in two stages:\n\n1. Quantitative analysis: live scoring of the quality of your solution throughout the challenge, which will be visible on the leaderboard on this platform; \n\n2. Qualitative analysis of your code performed by the Organizers. The qualitative analysis is performed only for proving the validity and reproducibility of your solution.\n\nThe final score is based solely on the quantitative evaluation. However, if the solution turns out to be not reproducible, or if any concerns about its validity arise, the organizers reserve the right to contact the team leader of the corresponding team to resolve such issues. If the issues cannot be resolved, the team will not be eligible to receive prizes.\n\nFor more details on the metrics, see the Metrics section in the Data page.\n"
+    },
+    {
+      "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025:page:4:abstract",
+      "page_name": "abstract",
+      "url": "https://www.kaggle.com/competitions/beyond-visible-spectrum-ai-for-agriculture-2025/overview/abstract",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T06:27:29.943926+00:00",
+      "text": "\nThe \"Beyond Visible Spectrum: AI for Sustainable Agriculture\" challenge unites cutting-edge hyperspectral imaging with advanced AI techniques to revolutionize precision farming. This initiative invites researchers, industry experts, and students from around the globe to develop innovative solutions that address the pressing issues of crop disease detection and data scarcity in agriculture. There are two main tasks in the challenge. \n\n# Hyperspectral Data Analysis for Crop Disease Classification\n\nThe first task focuses on hyperspectral data analysis for crop disease classification. Participants are tasked with designing deep learning models that accurately distinguish between diseased and healthy crop areas using real hyperspectral imagery. This approach leverages the unique capability of hyperspectral sensors—which capture detailed spectral information beyond the visible spectrum—to detect subtle physiological changes in crops. By enabling early and precise disease detection, the task aims to reduce yield losses and mitigate the economic impacts of crop diseases.\n\n# Exploring Synthetic Hyperspectral Data Generation\n\nThe second task centers on synthetic hyperspectral data generation. Here, participants explore the potential of generative models such as GANs, VAEs, and diffusion models to create high-fidelity synthetic datasets that mirror the spectral characteristics of real agricultural imagery. This synthetic data serves as a critical augmentation tool, helping to overcome the challenges posed by limited annotated datasets and enhancing the robustness and generalization capabilities of AI models. The ability to simulate a range of crop conditions, including varying stages of disease progression, is expected to foster the development of more resilient and scalable AI-driven solutions.\n\nThe challenge is built on the success of previous competitions, which have shown growing participation and interest.  In last year, a total of 190 people from more than 10 countries in Europe, Asia and North America entered the competition by the deadline date, with a total of 126 submissions of results.\n\nParticipants will work with comprehensive, pre-processed hyperspectral remote sensing datasets obtained via UAV-mounted sensors covering wavelengths from 450 to 950 nm. These datasets, comprising high-resolution patches with rich spectral detail, provide a realistic testing ground for innovative techniques aimed at addressing modern agricultural challenges.\n\nUltimately, the \"Beyond Visible Spectrum\" challenge is more than just a competition—it is a dynamic forum for interdisciplinary collaboration that bridges the gap between state-of-the-art AI research and real-world agricultural applications. By driving advancements in crop disease monitoring and synthetic data generation, the initiative aspires to contribute significantly to global food security and sustainable farming practices, paving the way for a smarter, more resilient future in agriculture.\n\n# Workshop/conference\nThis challenge is part of the conference on \"IEEE International Conference on Image Processing, IEEE ICIP 2025\". \n"
+    },
+    {
+      "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025:page:5:Evaluation",
+      "page_name": "Evaluation",
+      "url": "https://www.kaggle.com/competitions/beyond-visible-spectrum-ai-for-agriculture-2025/overview/Evaluation",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T06:27:29.943926+00:00",
+      "text": "\n\n## Submission File\nFor each ID in the test set, you must predict a probability for the TARGET variable. The file should contain a header and have the following format:\n\n    ID,TARGET\n    2,0\n    5,0\n    6,0\n    etc."
+    },
+    {
+      "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025:page:6:foundational-rules",
+      "page_name": "foundational-rules",
+      "url": "https://www.kaggle.com/competitions/beyond-visible-spectrum-ai-for-agriculture-2025/overview/foundational-rules",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T06:27:29.943926+00:00",
+      "text": "The following Kaggle Competition Foundational Rules (“ Foundational Rules ”) apply to every competition regardless of whether the Sponsor creates competition-specific rules. Any competition-specific rules provided by the Sponsor are in addition to these rules, and in the case of any conflict or inconsistency, these Foundational Rules control and nullify contrary competition-specific rules.\n###GENERAL COMPETITION RULES - BINDING AGREEMENT\n####1. ELIGIBILITY\na. To be eligible to enter the Competition, you must be:</h5>\n1. a registered account holder at Kaggle.com; </h6>\n2. the older of 18 years old or the age of majority in your jurisdiction of residence (unless otherwise agreed to by Competition Sponsor and appropriate parental/guardian consents have been obtained by Competition Sponsor); </h6>\n3. not a resident of Crimea, so-called Donetsk People's Republic (DNR) or Luhansk People's Republic (LNR), Cuba, Iran, Syria, or North Korea; and</h6>\n4. not a person or representative of an entity under U.S. export controls or sanctions (see: [https://www.treasury.gov/resourcecenter/sanctions/Programs/Pages/Programs.aspx][1]).</h6>\n\nb. Competitions are open to residents of the United States and worldwide, except that if you are a resident of Crimea, so-called Donetsk People's Republic (DNR) or Luhansk People's Republic (LNR), Cuba, Iran, Syria, North Korea, or are subject to U.S. export controls or sanctions, you may not enter the Competition. Other local rules and regulations may apply to you, so please check your local laws to ensure that you are eligible to participate in skills-based competitions. The Competition Host reserves the right to forego or award alternative Prizes where needed to comply with local laws. If a winner is located in a country where prizes cannot be awarded, then they are not eligible to receive a prize.</h5>\n\nc. If you are entering as a representative of a company, educational institution or other legal entity, or on behalf of your employer, these rules are binding on you, individually, and the entity you represent or where you are an employee. If you are acting within the scope of your employment, or as an agent of another party, you warrant that such party or your employer has full knowledge of your actions and has consented thereto, including your potential receipt of a Prize. You further warrant that your actions do not violate your employer's or entity's policies and procedures.</h5>   \n\nd. The Competition Sponsor reserves the right to verify eligibility and to adjudicate on any dispute at any time. If you provide any false information relating to the Competition concerning your identity, residency, mailing address, telephone number, email address, ownership of right, or information required for entering the Competition, you may be immediately disqualified from the Competition.</h5>\n\n####2. SPONSOR AND HOSTING PLATFORM\n\na. The Competition is sponsored by Competition Sponsor named above. The Competition is hosted on behalf of Competition Sponsor by Kaggle Inc. (\"Kaggle\"). Kaggle is an independent contractor of Competition Sponsor, and is not a party to this or any agreement between you and Competition Sponsor. You understand that Kaggle has no responsibility with respect to selecting the potential Competition winner(s) or awarding any Prizes. Kaggle will perform certain administrative functions relating to hosting the Competition, and you agree to abide by the provisions relating to Kaggle under these Rules. As a Kaggle.com account holder and user of the Kaggle competition platform, remember you have accepted and are subject to the Kaggle Terms of Service at [www.kaggle.com/terms][2] in addition to these Rules.</h5>\n\n####3. COMPETITION PERIOD\na. For the purposes of Prizes, the Competition will run from the Start Date and time to the Final Submission Deadline (such duration the “Competition Period”). The Competition Timeline is subject to change, and Competition Sponsor may introduce additional hurdle deadlines during the Competition Period. Any updated or additional deadlines will be publicized on the Competition Website. It is your responsibility to check the Competition Website regularly to stay informed of any deadline changes. YOU ARE RESPONSIBLE FOR DETERMINING THE CORRESPONDING TIME ZONE IN YOUR LOCATION.</h5>\n\n####4. COMPETITION ENTRY\na. NO PURCHASE NECESSARY TO ENTER OR WIN. To enter the Competition, you must register on the Competition Website prior to the Entry Deadline, and follow the instructions for developing and entering your Submission through the Competition Website. Your Submissions must be made in the manner and format, and in compliance with all other requirements, stated on the Competition Website (the \"Requirements\"). Submissions must be received before any Submission deadlines stated on the Competition Website. Submissions not received by the stated deadlines will not be eligible to receive a Prize.</h5>\nb. Submissions may not use or incorporate information from hand labeling or human prediction of the validation dataset or test data records.</h5>\nc. If the Competition is a multi-stage competition with temporally separate training and/or test data, one or more valid Submissions may be required during each Competition stage in the manner described on the Competition Website in order for the Submissions to be Prize eligible.</h5>\nd. Submissions are void if they are in whole or part illegible, incomplete, damaged, altered, counterfeit, obtained through fraud, or late. Competition Sponsor reserves the right to disqualify any entrant who does not follow these Rules, including making a Submission that does not meet the Requirements. </h5>\n\n####5. INDIVIDUALS AND TEAMS\na. Individual Account. You may make Submissions only under one, unique Kaggle.com account. You will be disqualified if you make Submissions through more than one Kaggle account, or attempt to falsify an account to act as your proxy. You may submit up to the maximum number of Submissions per day as specified on the Competition Website. </h5>\nb. Teams. If permitted under the Competition Website guidelines, multiple individuals may collaborate as a Team; however, you may join or form only one Team. Each Team member must be a single individual with a separate Kaggle account. You must register individually for the Competition before joining a Team. You must confirm your Team membership to make it official by responding to the Team notification message sent to your Kaggle account. Team membership may not exceed the Maximum Team Size stated on the Competition Website.</h5>\nc. Team Merger. Teams may request to merge via the Competition Website. Team mergers may be allowed provided that: (i) the combined Team does not exceed the Maximum Team Size; (ii) the number of Submissions made by the merging Teams does not exceed the number of Submissions permissible for one Team at the date of the merger request; (iii) the merger is completed before the earlier of: any merger deadline or the Competition deadline; and (iv) the proposed combined Team otherwise meets all the requirements of these Rules. </h5>\nd. Private Sharing. No private sharing outside of Teams. Privately sharing code or data outside of Teams is not permitted. It's okay to share code if made available to all Participants on the forums.</h5>\n\n####6. SUBMISSION CODE REQUIREMENTS\na. Private Code Sharing. Unless otherwise specifically permitted under the Competition Website or Competition Specific Rules above, during the Competition Period, you are not allowed to privately share source or executable code developed in connection with or based upon the Competition Data or other source or executable code relevant to the Competition (“Competition Code”). This prohibition includes sharing Competition Code between separate Teams, unless a Team merger occurs. Any such sharing of Competition Code is a breach of these Competition Rules and may result in disqualification.</h5>\nb. Public Code Sharing. You are permitted to publicly share Competition Code, provided that such public sharing does not violate the intellectual property rights of any third party. If you do choose to share Competition Code or other such code, you are required to share it on Kaggle.com on the discussion forum or notebooks associated specifically with the Competition for the benefit of all competitors. By so sharing, you are deemed to have licensed the shared code under an Open Source Initiative-approved license (see [www.opensource.org][3]) that in no event limits commercial use of such Competition Code or model containing or depending on such Competition Code.</h5>\nc. Use of Open Source. Unless otherwise stated in the Specific Competition Rules above, if open source code is used in the model to generate the Submission, then you must only use open source code licensed under an Open Source Initiative-approved license (see [www.opensource.org][4]) that in no event limits commercial use of such code or model containing or depending on such code.</h5>\n\n####7. DETERMINING WINNERS\na. Each Submission will be scored and ranked by the evaluation metric stated on the Competition Website. During the Competition Period, the current ranking will be visible on the Competition Website's Public Leaderboard. The potential winner(s) are determined solely by the leaderboard ranking on the Private Leaderboard, subject to compliance with these Rules. The Public Leaderboard will be based on the public test set and the Private Leaderboard will be based on the private test set.</h5>\nb. In the event of a tie, the Submission that was entered first to the Competition will be the winner. In the event a potential winner is disqualified for any reason, the Submission that received the next highest score rank will be chosen as the potential winner.</h5>\n\n####8. NOTIFICATION OF WINNERS & DISQUALIFICATION\na. The potential winner(s) will be notified by email.</h5> \nb. If a potential winner (i) does not respond to the notification attempt within one (1) week from the first notification attempt or (ii) notifies Kaggle within one week after the Final Submission Deadline that the potential winner does not want to be nominated as a winner or does not want to receive a Prize, then, in each case (i) and (ii) such potential winner will not receive any Prize, and an alternate potential winner will be selected from among all eligible entries received based on the Competition’s judging criteria.</h5>\nc. In case (i) and (ii) above Kaggle may disqualify the Participant.  However, in case (ii) above, if requested by Kaggle, such potential winner may provide code and documentation to verify the Participant’s compliance with these Rules. If the potential winner provides code and documentation to the satisfaction of Kaggle, the Participant will not be disqualified pursuant to this paragraph.</h5>\nd. Competition Sponsor reserves the right to disqualify any Participant from the Competition if the Competition Sponsor reasonably believes that the Participant has attempted to undermine the legitimate operation of the Competition by cheating, deception, or other unfair playing practices or abuses, threatens or harasses any other Participants, Competition Sponsor or Kaggle.</h5>\ne. A disqualified Participant may be removed from the Competition leaderboard, at Kaggle's sole discretion. If a Participant is removed from the Competition Leaderboard, additional winning features associated with the Kaggle competition platform, for example Kaggle points or medals, may also not be awarded.</h5>\nf. The final leaderboard list will be publicly displayed at Kaggle.com. Determinations of Competition Sponsor are final and binding.</h5>\n\n####9. PRIZES\na. Prize(s) are as described on the Competition Website and are only available for winning during the time period described on the Competition Website. The odds of winning any Prize depends on the number of eligible Submissions received during the Competition Period and the skill of the Participants. </h5>\nb. All Prizes are subject to Competition Sponsor's review and verification of the Participant’s eligibility and compliance with these Rules, and the compliance of the winning Submissions with the Submissions Requirements. In the event that the Submission demonstrates non-compliance with these Competition Rules, Competition Sponsor may at its discretion take either of the following actions: (i) disqualify the Submission(s); or (ii) require the potential winner to remediate within one week after notice all issues identified in the Submission(s) (including, without limitation, the resolution of license conflicts, the fulfillment of all obligations required by software licenses, and the removal of any software that violates the software restrictions).</h5>\nc. A potential winner may decline to be nominated as a Competition winner in accordance with Section 3.8.</h5>\nd. Potential winners must return all required Prize acceptance documents within two (2) weeks following notification of such required documents, or such potential winner will be deemed to have forfeited the prize and another potential winner will be selected. Prize(s) will be awarded within approximately thirty (30) days after receipt by Competition Sponsor or Kaggle of the required Prize acceptance documents. Transfer or assignment of a Prize is not allowed. </h5>\ne. You are not eligible to receive any Prize if you do not meet the Eligibility requirements in Section 2.7 and Section 3.1 above.</h5>\nf. If a Team wins a monetary Prize, the Prize money will be allocated in even shares between the eligible Team members, unless the Team unanimously opts for a different Prize split and notifies Kaggle before Prizes are issued.</h5>\n\n####10. TAXES\na. ALL TAXES IMPOSED ON PRIZES ARE THE SOLE RESPONSIBILITY OF THE WINNERS. Payments to potential winners are subject to the express requirement that they submit all documentation requested by Competition Sponsor or Kaggle for compliance with applicable state, federal, local and foreign (including provincial) tax reporting and withholding requirements. Prizes will be net of any taxes that Competition Sponsor is required by law to withhold. If a potential winner fails to provide any required documentation or comply with applicable laws, the Prize may be forfeited and Competition Sponsor may select an alternative potential winner. Any winners who are U.S. residents will receive an IRS Form-1099 in the amount of their Prize.</h5>\n\n####11. GENERAL CONDITIONS\na. All federal, state, provincial and local laws and regulations apply.</h5>\n\n####12. PUBLICITY\na. You agree that Competition Sponsor, Kaggle and its affiliates may use your name and likeness for advertising and promotional purposes without additional compensation, unless prohibited by law.</h5>\n\n####13. PRIVACY\na. You acknowledge and agree that Competition Sponsor and Kaggle may collect, store, share and otherwise use personally identifiable information provided by you during the Kaggle account registration process and the Competition, including but not limited to, name, mailing address, phone number, and email address (“Personal Information”). Kaggle acts as an independent controller with regard to its collection, storage, sharing, and other use of this Personal Information, and will use this Personal Information in accordance with its Privacy Policy <[www.kaggle.com/privacy][6]>, including for administering the Competition. As a Kaggle.com account holder, you have the right to request access to, review, rectification, portability or deletion of any personal data held by Kaggle about you by logging into your account and/or contacting Kaggle Support at <[www.kaggle.com/contact][7]>.</h5>\nb. As part of Competition Sponsor performing this contract between you and the Competition Sponsor, Kaggle will transfer your Personal Information to Competition Sponsor, which acts as an independent controller with regard to this Personal Information. As a controller of such Personal Information, Competition Sponsor agrees to comply with all U.S. and foreign data protection obligations with regard to your Personal Information. Kaggle will transfer your Personal Information to Competition Sponsor in the country specified in the Competition Sponsor Address listed above, which may be a country outside the country of your residence. Such country may not have privacy laws and regulations similar to those of the country of your residence.</h5>\n\n####14. WARRANTY, INDEMNITY AND RELEASE \na. You warrant that your Submission is your own original work and, as such, you are the sole and exclusive owner and rights holder of the Submission, and you have the right to make the Submission and grant all required licenses.  You agree not to make any Submission that: (i) infringes any third party proprietary rights, intellectual property rights, industrial property rights, personal or moral rights or any other rights, including without limitation, copyright, trademark, patent, trade secret, privacy, publicity or confidentiality obligations, or defames any person; or (ii) otherwise violates any applicable U.S. or foreign state or federal law.</h5>\nb. To the maximum extent permitted by law, you indemnify and agree to keep indemnified Competition Entities at all times from and against any liability, claims, demands, losses, damages, costs and expenses resulting from any of your acts, defaults or omissions and/or a breach of any warranty set forth herein. To the maximum extent permitted by law, you agree to defend, indemnify and hold harmless the Competition Entities from and against any and all claims, actions, suits or proceedings, as well as any and all losses, liabilities, damages, costs and expenses (including reasonable attorneys fees) arising out of or accruing from: (a) your Submission or other material uploaded or otherwise provided by you that infringes any third party proprietary rights, intellectual property rights, industrial property rights, personal or moral rights or any other rights, including without limitation, copyright, trademark, patent, trade secret, privacy, publicity or confidentiality obligations, or defames any person; (b) any misrepresentation made by you in connection with the Competition; (c) any non-compliance by you with these Rules or any applicable U.S. or foreign state or federal law; (d) claims brought by persons or entities other than the parties to these Rules arising from or related to your involvement with the Competition; and (e) your acceptance, possession, misuse or use of any Prize, or your participation in the Competition and any Competition-related activity.</h5>\nc. You hereby release Competition Entities from any liability associated with: (a) any malfunction or other problem with the Competition Website; (b) any error in the collection, processing, or retention of any Submission; or (c) any typographical or other error in the printing, offering or announcement of any Prize or winners.</h5>\n\n####15. INTERNET\na. Competition Entities are not responsible for any malfunction of the Competition Website or any late, lost, damaged, misdirected, incomplete, illegible, undeliverable, or destroyed Submissions or entry materials due to system errors, failed, incomplete or garbled computer or other telecommunication transmission malfunctions, hardware or software failures of any kind, lost or unavailable network connections, typographical or system/human errors and failures, technical malfunction(s) of any telephone network or lines, cable connections, satellite transmissions, servers or providers, or computer equipment, traffic congestion on the Internet or at the Competition Website, or any combination thereof, which may limit a Participant’s ability to participate.</h5>\n\n####16. RIGHT TO CANCEL, MODIFY OR DISQUALIFY\na. If for any reason the Competition is not capable of running as planned, including infection by computer virus, bugs, tampering, unauthorized intervention, fraud, technical failures, or any other causes which corrupt or affect the administration, security, fairness, integrity, or proper conduct of the Competition, Competition Sponsor reserves the right to cancel, terminate, modify or suspend the Competition. Competition Sponsor further reserves the right to disqualify any Participant who tampers with the submission process or any other part of the Competition or Competition Website.  Any attempt by a Participant to deliberately damage any website, including the Competition Website, or undermine the legitimate operation of the Competition is a violation of criminal and civil laws. Should such an attempt be made, Competition Sponsor and Kaggle each reserves the right to seek damages from any such Participant to the fullest extent of the applicable law.</h5>\n\n####17. NOT AN OFFER OR CONTRACT OF EMPLOYMENT\na. Under no circumstances will the entry of a Submission, the awarding of a Prize, or anything in these Rules be construed as an offer or contract of employment with Competition Sponsor or any of the Competition Entities. You acknowledge that you have submitted your Submission voluntarily and not in confidence or in trust. You acknowledge that no confidential, fiduciary, agency, employment or other similar relationship is created between you and Competition Sponsor or any of the Competition Entities by your acceptance of these Rules or your entry of your Submission.</h5>\n\n####18. DEFINITIONS\na. \"Competition Data\" are the data or datasets available from the Competition Website for the purpose of use in the Competition, including any prototype or executable code provided on the Competition Website. The Competition Data will contain private and public test sets. Which data belongs to which set will not be made available to Participants. </h5>\nb. An “Entry” is when a Participant has joined, signed up, or accepted the rules of a competition. Entry is required to make a Submission to a competition.</h5>\nc. A “Final Submission” is the Submission selected by the user, or automatically selected by Kaggle in the event not selected by the user, that is/are used for final placement on the competition leaderboard.</h5>\nd. A “Participant” or “Participant User” is an individual who participates in a competition by entering the competition and making a Submission.</h5>\ne. The “Private Leaderboard” is a ranked display of Participants’ Submission scores against the private test set. The Private Leaderboard determines the final standing in the competition.</h5>\nf. The “Public Leaderboard” is a ranked display of Participants’ Submission scores against a representative sample of the test data. This leaderboard is visible throughout the competition.</h5>\ng. A “Sponsor” is responsible for hosting the competition, which includes but is not limited to providing the data for the competition, determining winners, and enforcing competition rules.</h5>\nh. A “Submission” is anything provided by the Participant to the Sponsor to be evaluated for competition purposes and determine leaderboard position. A Submission may be made as a model, notebook, prediction file, or other format as determined by the Sponsor.</h5>\ni. A “Team” is one or more Participants participating together in a Kaggle competition, by officially merging together as a Team within the competition platform.</h5>\n\n  [1]: https://www.treasury.gov/resource-center/sanctions/Programs/Pages/Programs.aspx\n  [2]: http://www.kaggle.com/terms\n  [3]: http://www.opensource.org\n  [4]: http://www.opensource.org\n  [5]: https://www.kaggle.com/WinningModelDocumentationGuidelines\n  [6]: http://www.kaggle.com/privacy\n  [7]: http://www.kaggle.com/contact\n"
+    },
+    {
+      "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025:page:7:Prizes",
+      "page_name": "Prizes",
+      "url": "https://www.kaggle.com/competitions/beyond-visible-spectrum-ai-for-agriculture-2025/overview/Prizes",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T06:27:29.943926+00:00",
+      "text": "Describe how many participants will win and what they'll receive. You can edit the list below.\n\nTotal Prizes Available: 3\n- **1st Place** - £100\n- **2nd Place** - £60\n- **3rd Place** - £ 40\n\n# Organisers\nProf. Liangxiu Han, Manchester Metropolitan University\nProf. Wenjiang Huang, Aerospace Information Research Institute, Chinese Academy of Sciences\n\n# Technical Chairs\nDr. Xin Zhang, Manchester Metropolitan University\nDr. Yingying, Dong Aerospace Information Research Institute, Chinese Academy of Sciences\nDr. Yue Shi, Manchester Metropolitan University\nTam Sobieh, Manchester Metropolitan University\n\n# Primary contact\nLiangxiu Han - Email: l.han@mmu.ac.uk\nWenjiang Huang - Email: huangwj@aircas.ac.cn"
+    }
+  ],
+  "discussion": [
+    {
+      "thread_id": "574461",
+      "comment_id": "opening",
+      "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025:thread:574461:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/beyond-visible-spectrum-ai-for-agriculture-2025/discussion/574461",
+      "created_at": "2025-04-22T03:56:12.807Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:31:52.464555+00:00",
+      "author_name": "Hanmqi",
+      "author_role": "unknown",
+      "text": "Questions Regarding Data Labels\n\n<p>I noticed that the data description mentions that the labels are divided into three categories, but when I checked the train.csv file, the labels range from 0 to 100. Could you please clarify the following:</p>\n<p>1.Does this mean that the labels in the dataset represent continuous values rather than discrete categories?</p>\n<p>2.If the labels are indeed continuous, how should we handle them for classification tasks, as they are described as belonging to three categories in the documentation?</p>\n<p>3.Is there any specific preprocessing or transformation needed for the labels to align with the three categories mentioned in the data description?</p>\n<p>I would appreciate any clarification on this, as it will greatly help in understanding the task and proceeding with the model development.</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "574461",
+      "comment_id": "3184632",
+      "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025:thread:574461:3184632",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/beyond-visible-spectrum-ai-for-agriculture-2025/discussion/574461#comment-3184632",
+      "created_at": "2025-04-22T09:56:50.967Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:31:52.464555+00:00",
+      "author_name": "robeson",
+      "author_role": "unknown",
+      "text": "<p>I have modified the description of the dataset. The task is to predict the percentage of crop disease in patched image from 1 to 100(int)</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "574461",
+      "comment_id": "3213429",
+      "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025:thread:574461:3213429",
+      "parent_comment_id": "3184632",
+      "url": "https://www.kaggle.com/competitions/beyond-visible-spectrum-ai-for-agriculture-2025/discussion/574461#comment-3213429",
+      "created_at": "2025-05-30T02:14:04.697Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:31:52.464555+00:00",
+      "author_name": "MasudRana71",
+      "author_role": "unknown",
+      "text": "<p>Specifically, could you please confirm which matrix (such as NDVI) is used as the label for the training data? </p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "574621",
+      "comment_id": "opening",
+      "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025:thread:574621:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/beyond-visible-spectrum-ai-for-agriculture-2025/discussion/574621",
+      "created_at": "2025-04-22T20:32:08.190Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:31:55.043034+00:00",
+      "author_name": "Wolf",
+      "author_role": "unknown",
+      "text": "Zero Value Images in Test Set\n\n<p>While trying to load the data from the ot folder i ran into quite a few samples with all zero elements. if this was just in the train set i would just drop them but since there are about 45 of them also in the test set i am not quite sure how to handle it or if this was even intended?</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "574621",
+      "comment_id": "3193065",
+      "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025:thread:574621:3193065",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/beyond-visible-spectrum-ai-for-agriculture-2025/discussion/574621#comment-3193065",
+      "created_at": "2025-05-03T18:59:00.217Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:31:55.043034+00:00",
+      "author_name": "Loric Bobon",
+      "author_role": "unknown",
+      "text": "<p>Hey! Sorry to bother, but I just saw your score on the competition and I’m honestly baffled-how did you get that result? I’ve tried everything, but my models do worse than just predicting the mean, and even basic data analysis seems to make things more random. Did you use a special trick or notice something in the data? Would really appreciate any insight!</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "574621",
+      "comment_id": "3193310",
+      "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025:thread:574621:3193310",
+      "parent_comment_id": "3193065",
+      "url": "https://www.kaggle.com/competitions/beyond-visible-spectrum-ai-for-agriculture-2025/discussion/574621#comment-3193310",
+      "created_at": "2025-05-04T07:38:41.973Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:31:55.043034+00:00",
+      "author_name": "",
+      "author_role": "unknown",
+      "text": "",
+      "body_available": false
+    },
+    {
+      "thread_id": "574621",
+      "comment_id": "3193318",
+      "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025:thread:574621:3193318",
+      "parent_comment_id": "3193065",
+      "url": "https://www.kaggle.com/competitions/beyond-visible-spectrum-ai-for-agriculture-2025/discussion/574621#comment-3193318",
+      "created_at": "2025-05-04T07:44:05.393Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:31:55.043034+00:00",
+      "author_name": "Wolf",
+      "author_role": "unknown",
+      "text": "<p>hey! sorry to disappoint but so far i'm just padding the undersized images and then running everything resized to 224,224 through timm resnet models. it is really just the most basic approach. i also feel there is a problem with the data which made me resign from trying to figure anything out about it. </p>\n<p>edit: of course i'm playing around with some augmentations, freezing epochs, etc. but this is also just standard operations. </p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "574621",
+      "comment_id": "3186875",
+      "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025:thread:574621:3186875",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/beyond-visible-spectrum-ai-for-agriculture-2025/discussion/574621#comment-3186875",
+      "created_at": "2025-04-25T09:12:48.440Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:31:55.043034+00:00",
+      "author_name": "robeson",
+      "author_role": "unknown",
+      "text": "<p>Hi, it's normal that part of the patch 0. </p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "579944",
+      "comment_id": "opening",
+      "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025:thread:579944:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/beyond-visible-spectrum-ai-for-agriculture-2025/discussion/579944",
+      "created_at": "2025-05-21T10:15:41.732Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:31:57.704213+00:00",
+      "author_name": "GOVINDARAM SRIRAM",
+      "author_role": "unknown",
+      "text": "#1 Private Leaderboard – Beyond Visible Spectrum: AI for Agriculture 2025\n\n<p><strong>Author:</strong> Govindaram Sriram<br><br>\n<strong>Competition:</strong> AI for Agriculture 2025<br><br>\n<strong>Model Type:</strong> XGBoost Regressor<br><br>\n<strong>Final Score:</strong> ~815 (Private Leaderboard) | ~832(Public Leaderboard)</p>\n<h2>🧠 Problem Summary</h2>\n<p>The competition challenged participants to predict the percentage of crop disease using hyperspectral image patches (128×128×125). The task was a <strong>regression</strong> problem, and accuracy was measured via MAE or SMAPE.</p>\n<h2>🧪 Experimental Approaches</h2>\n<p>Over the course of the competition, I tested the following model families:</p>\n<ul>\n<li><strong>3D CNNs (TensorFlow)</strong>: Used multiple convolutional and pooling layers for spatial-spectral learning. However, it was computationally expensive and did not outperform tree models in validation.</li>\n<li><strong>Transformer-based Architectures</strong>: Explored ViT-style input with channel flattening. Performance was unstable without substantial fine-tuning and augmentation.</li>\n<li><strong>XGBoost (Winner)</strong>: Provided excellent performance with lightweight computation by using mean reflectance features. Fast to train, easy to interpret, and very competitive.</li>\n</ul>\n<h2>🧾 Final Feature Engineering Strategy</h2>\n<p>Instead of using the entire 3D cube, I flattened each (128×128×125) hyperspectral patch and computed <strong>band-wise mean reflectance</strong>, resulting in a <strong>125-dimensional vector</strong> per sample.</p>\n<p>This dramatically reduced input dimensionality and focused on spectral variability, which worked very well for XGBoost.</p>\n<h2>🔧 Final XGBoost Model Parameters</h2>\n<pre><code>xgb_model = xgb.XGBRegressor(\n    n_estimators=,\n    learning_rate=,\n    max_depth=,\n    subsample=,\n    colsample_bytree=,\n    random_state=,\n    tree_method=\n)\n</code></pre>\n<p>Early stopping was used with <code>eval_metric='mae'</code> and <code>early_stopping_rounds=20</code>. Validation MAE stabilized quickly, showing strong generalization.</p>\n<h2>📊 Optimization Strategy</h2>\n<ul>\n<li>All <code>.npy</code> files were validated and padded/truncated to standard shape.</li>\n<li>Hyperparameter tuning was done manually via validation performance (test size 10%).</li>\n<li>GPU acceleration (<code>tree_method='gpu_hist'</code>) significantly reduced training time.</li>\n<li>Predictions were clipped and rounded to range [1, 100] as per domain constraints.</li>\n</ul>\n<p>📓 <strong>Notebook:</strong> <a href=\"https://www.kaggle.com/code/govindaramsriram/1-in-privatelb-beyond-visible-spectrum2025-1\" target=\"_blank\">1st Place – Beyond Visible Spectrum 2025</a><br>\n<br></p>\n<h2>🏆 Final Thoughts</h2>\n<p>This solution balanced <strong>performance</strong>, <strong>simplicity</strong>, and <strong>efficiency</strong>. Despite testing deep learning approaches, the classic XGBoost model with domain-aware features gave the best results.</p>\n<p>Thank you for Organizing Team hosting this excellent competition. Looking forward to future challenges!</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "579944",
+      "comment_id": "3207745",
+      "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025:thread:579944:3207745",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/beyond-visible-spectrum-ai-for-agriculture-2025/discussion/579944#comment-3207745",
+      "created_at": "2025-05-23T07:25:27.107Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:31:57.704213+00:00",
+      "author_name": "Waqas Ali Khan",
+      "author_role": "unknown",
+      "text": "<p>Congrats for winning it. It is interesting to see classical XGboost outperformed CNNs&amp; ViTs. The key strategy of flattening and the reflectance engineered feature did the trick. Thanks for sharing it.</p>\n<blockquote>\n  <p>I flattened each (128×128×125) hyperspectral patch and computed band-wise mean reflectance</p>\n</blockquote>",
+      "body_available": true
+    },
+    {
+      "thread_id": "579944",
+      "comment_id": "3206604",
+      "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025:thread:579944:3206604",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/beyond-visible-spectrum-ai-for-agriculture-2025/discussion/579944#comment-3206604",
+      "created_at": "2025-05-21T14:42:36.663Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:31:57.704213+00:00",
+      "author_name": "Sarthak",
+      "author_role": "unknown",
+      "text": "<p>First of all, huge , Govind, on securing the 1st position 🎉👏– truly well deserved! I also experimented with various model variants like ViT, SSATNet, ResNet models, and even custom 3D CNNs, but I couldn’t achieve stable or improved performance. I hadn’t considered using XGBoost, and your solution was a real eye-opener. I learned a lot from your approach – thank you for sharing it!</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "580261",
+      "comment_id": "opening",
+      "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025:thread:580261:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/beyond-visible-spectrum-ai-for-agriculture-2025/discussion/580261",
+      "created_at": "2025-05-23T11:57:37.114Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:32:00.286202+00:00",
+      "author_name": "Kilalon",
+      "author_role": "unknown",
+      "text": " #3 Private Leaderboard – Beyond Visible Spectrum: AI for Agriculture 2025\n\n<p>Author: Kilalon</p>\n<p>Competition: AI for Agriculture 2025</p>\n<p>Model Type: 3D CNN (Custom Lightweight Architecture)</p>\n<p>Final Score: ~841.2 (Public Leaderboard) | ~822.3 (Private Leaderboard)</p>\n<p>🧠 Problem Summary<br>\nThe challenge focused on predicting the percentage of crop disease from hyperspectral image cubes (128×128×125). This was framed as a regression problem with evaluation metrics including MAE and SMAPE.</p>\n<p>🧪 Key Experimental Directions<br>\nI tested a variety of architectures and strategies, including:</p>\n<p>Full-Scale 3D CNNs: Initially tested deeper 3D networks, but these proved computationally expensive without GPU acceleration.</p>\n<p>3D CNNs with larger volumes: Too slow and unstable on CPU, making experimentation difficult (I couldnt even go past the 1 percent T_T)</p>\n<p>Hybrid Models: Explored spectral averaging followed by CNN layers, but did not outperform simpler 3D setups.</p>\n<p>Vision Transformers: Tried flattening spectral channels and feeding into transformer-style inputs. These required GPU-level resources and substantial tuning.</p>\n<p>XGBoost with spectral means: Performed decently but lacked the spatial context I wanted to preserve. (I remember a point there were not having a GPU really started getting on my nerves, but i reluctantly directed that frustration towards more attempts!)</p>\n<p>Final Model (Mini 3D CNN): Settled on a compact 3D CNN working on resized (32×32×32) patches. It generalized well and could be trained on CPU in a reasonable time.</p>\n<p>(I remember when i first saw its progressing speed and time, i was over the moon!! Little did i know that this model was what would get me to the highs. Looking back on it, i am thinking of trying with a shape of (16, 16, 16), maybe when i am done with exams i could try so)</p>\n<p>🔎 My Approach: Simplicity after all (Due to CPU constraints Bruh)<br>\nAs a solo participant without access to a dedicated GPU, my main strategy was to develop a compact, CPU-friendly 3D CNN architecture. I focused on reducing data dimensionality and keeping the training loop efficient, while still extracting meaningful spatial-spectral patterns from the hyperspectral cubes.</p>\n<p>Rather than relying on high-compute architectures or flattening features for tree models, I stuck with end-to-end deep learning, with heavy emphasis on practical design over theoretical depth.</p>\n<p>The first few models were a starting point to catch on the invalid data, and how everything will go, then i went specifically to where i wanted to be, that attempt, being the best, was preceded and opposed with a lot of tries, but the general succeeding theme was pinpointing the area i will play in, considering my circumstances of not having a GPU, only relaying on CPU, I will put my code in a notebook on Kaggle pretty soon!!</p>\n<p>🔧 Preprocessing &amp; Feature Handling<br>\nResized input hyperspectral cubes to (32, 32, 32) dimensions.</p>\n<p>Validated .npy integrity to avoid training on corrupt or empty samples.</p>\n<p>Each image was loaded and preprocessed on-the-fly with augmentation disabled to preserve spectral integrity.</p>\n<p>🛠️ Final Model Structure (Architecture)<br>\nA streamlined 3D CNN with three convolutional layers and global average pooling, followed by dense regression output.</p>\n<p>Input: (32, 32, 32, 1)<br>\nConv3D(16) → MaxPool  <br>\nConv3D(32) → MaxPool  <br>\nConv3D(64) → GlobalAvgPool  <br>\nDense(64) → Dropout(0.3) → Dense(1)<br>\nDense(1) Output (Linear Activation)</p>\n<p>Optimizer: Adam (LR = 0.001)</p>\n<p>Loss: MSE</p>\n<p>Metric: MAE</p>\n<p>Batch Size: 1 (greatly improved CPU compatibility)</p>\n<p>EarlyStopping &amp; ReduceLROnPlateau: Used for stability</p>\n<p>🧪 Preprocessing Strategy<br>\nAll .npy volumes were validated and filtered for corruption.<br>\n(There are 3 invalid files, one empty, other cant be reshaped, and other was invalid)</p>\n<p>Files were padded and clipped to consistent shape: 128×128×125.</p>\n<p>Only the first 32×32×32 slice was retained and normalized for input.</p>\n<p>Implemented custom Keras DataGenerator with validation shuffling.</p>\n<p>⚙️ Training Details<br>\nHardware: CPU (no GPU available)</p>\n<p>Libraries: TensorFlow/Keras + OpenCV for preprocessing</p>\n<p>Callback Strategy:</p>\n<p>EarlyStopping (patience=50)</p>\n<p>ReduceLROnPlateau</p>\n<p>ModelCheckpoint</p>\n<p>📤 Prediction Pipeline<br>\nAfter training, I built a separate prediction script (predict_cpu.py) that:</p>\n<p>Loads .npy files and applies the same preprocessing pipeline.</p>\n<p>Handles missing or malformed files robustly.</p>\n<p>Replaces skipped predictions with the mean of valid outputs.</p>\n<p>Outputs a predictions.csv for submission.</p>\n<p>This script made final inference seamless—even on limited hardware—and ensured data quality didn't sabotage predictions.</p>\n<p>📊 Validation &amp; Testing Strategy<br>\nUsed an 80/20 train/val split.</p>\n<p>Manual hyperparameter tuning via validation MAE.</p>\n<p>Final predictions clipped within [1, 100] range, consistent with the target domain.</p>\n<p>🎯 Lessons Learned<br>\nYou don't need massive GPUs or transformers to do well—clean preprocessing, thoughtful downsampling, and simple CNNs can go far.</p>\n<p>Batch size = 1 was slow but kept memory usage manageable.</p>\n<p>Separating training and prediction pipelines made debugging and recovery much easier.</p>\n<p>(I was not intending on adding this but there was this small thing that helped me through, you all know how most people who come from poor families, struggle a lot and go through a lot to succeed in life, despite having a lot of barriers, they went through, i had the barier of not having a GPU and had to go with CPU most of the time, instead of giving up, i kept going and the model that succeeded was a lighter version of a code that i was intending on running on a relative's pc that had a good GPU but didnt have the chance, so i was playing with the code for a bit and made this light version which did really well!!)</p>\n<p>💬 Final Thoughts<br>\nWhile I tried many advanced models, the final solution stood out for its efficiency, reproducibility, and compatibility with real-world constraints. I’m proud to have reached the podium with a fully CPU-trained model built from the ground up—tested, refined, and deployed with care.</p>\n<p>This solution represented a careful balance between model complexity and hardware constraints. Despite not relying on GPU acceleration or transformer-based methods, it delivered a highly competitive performance with a clean and interpretable pipeline.</p>\n<p>Thanks to the organizers and community — excited for what's next!</p>\n<p>(Note: I know it may be a little similar to GOVINDARAM SRIRAM, I added a little more details to be a little different. Apologies for that because i am currently going through exams so i dont have much time to brainstorm!)</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "580261",
+      "comment_id": "3207906",
+      "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025:thread:580261:3207906",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/beyond-visible-spectrum-ai-for-agriculture-2025/discussion/580261#comment-3207906",
+      "created_at": "2025-05-23T12:02:58.713Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:32:00.286202+00:00",
+      "author_name": "Kilalon",
+      "author_role": "unknown",
+      "text": "<p>I know it is a little long. I think i have went too far with the spacing, apologies for the inconvenience!</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "582239",
+      "comment_id": "opening",
+      "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025:thread:582239:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/beyond-visible-spectrum-ai-for-agriculture-2025/discussion/582239",
+      "created_at": "2025-05-30T02:12:17.181Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:32:02.887819+00:00",
+      "author_name": "MasudRana71",
+      "author_role": "unknown",
+      "text": "Train Data label\n\n<p>I am currently working with the provided dataset and would like to seek clarification regarding the generation of training labels. Specifically, could you please confirm which matrix (such as NDVI) is used as the label for the training data? <br>\nUnderstanding this will help ensure that my model training process aligns accurately with the intended data labeling strategy.</p>\n<p>Thank you for your time and support.</p>\n<p>Best regards,<br>\nMasud Rana</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "582239",
+      "comment_id": "3213454",
+      "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025:thread:582239:3213454",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/beyond-visible-spectrum-ai-for-agriculture-2025/discussion/582239#comment-3213454",
+      "created_at": "2025-05-30T03:30:13.643Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:32:02.887819+00:00",
+      "author_name": "Sumit_08",
+      "author_role": "unknown",
+      "text": "<p>Could you please confirm which specific matrix (e.g., NDVI or another vegetation or spectral index) was used as the label for the training data? This clarification is important to ensure the model is trained with the correct target representation and aligns with the intended analysis.</p>",
+      "body_available": true
+    }
+  ],
+  "additional_evidence": [],
+  "coverage": {
+    "included_thread_ids": [
+      "574461",
+      "574621",
+      "579944",
+      "580261",
+      "582239"
+    ],
+    "candidate_thread_ids": [
+      "574461"
+    ],
+    "related_thread_ids": [
+      "574621",
+      "579944",
+      "580261",
+      "582239"
+    ],
+    "thread_coverage": {
+      "574461": {
+        "discussion_complete": true,
+        "api_pagination_complete": true,
+        "historical_completeness": "unknown",
+        "reported_comment_count": 2,
+        "comments_recovered": 2,
+        "notes": "Targeted recovery of an originally failed thread. Previously saved threads intentionally excluded; current API content only. Task pages are current snapshots; public data/code/external links are not included.",
+        "task_documents_complete": false,
+        "current_pages_retrieved": true,
+        "competition_topic_listing_complete": false,
+        "historical_documentation_complete": false
+      },
+      "574621": {
+        "discussion_complete": false,
+        "api_pagination_complete": true,
+        "historical_completeness": "unknown",
+        "reported_comment_count": 4,
+        "comments_recovered": 4,
+        "notes": "Targeted recovery of an originally failed thread. Previously saved threads intentionally excluded; current API content only. Task pages are current snapshots; public data/code/external links are not included.",
+        "task_documents_complete": false,
+        "current_pages_retrieved": true,
+        "competition_topic_listing_complete": false,
+        "historical_documentation_complete": false
+      },
+      "579944": {
+        "discussion_complete": true,
+        "api_pagination_complete": true,
+        "historical_completeness": "unknown",
+        "reported_comment_count": 2,
+        "comments_recovered": 2,
+        "notes": "Targeted recovery of an originally failed thread. Previously saved threads intentionally excluded; current API content only. Task pages are current snapshots; public data/code/external links are not included.",
+        "task_documents_complete": false,
+        "current_pages_retrieved": true,
+        "competition_topic_listing_complete": false,
+        "historical_documentation_complete": false
+      },
+      "580261": {
+        "discussion_complete": true,
+        "api_pagination_complete": true,
+        "historical_completeness": "unknown",
+        "reported_comment_count": 1,
+        "comments_recovered": 1,
+        "notes": "Targeted recovery of an originally failed thread. Previously saved threads intentionally excluded; current API content only. Task pages are current snapshots; public data/code/external links are not included.",
+        "task_documents_complete": false,
+        "current_pages_retrieved": true,
+        "competition_topic_listing_complete": false,
+        "historical_documentation_complete": false
+      },
+      "582239": {
+        "discussion_complete": true,
+        "api_pagination_complete": true,
+        "historical_completeness": "unknown",
+        "reported_comment_count": 1,
+        "comments_recovered": 1,
+        "notes": "Targeted recovery of an originally failed thread. Previously saved threads intentionally excluded; current API content only. Task pages are current snapshots; public data/code/external links are not included.",
+        "task_documents_complete": false,
+        "current_pages_retrieved": true,
+        "competition_topic_listing_complete": false,
+        "historical_documentation_complete": false
+      }
+    },
+    "topic_listing_complete": false,
+    "historical_documentation_complete": false,
+    "missing_evidence": [
+      "Contents of the suggested additional threads to establish whether they provide relevant label clarification, submission examples or evaluation measurements.",
+      "Evidence of the target representation actually accepted and scored by the evaluator.",
+      "Historical task documentation has not been established as complete.",
+      "Historical versions of the data description, Description and Evaluation pages available when the question was posted, and the timing and substance of the reported edit.",
+      "Thread 574621 has incomplete/missing API body evidence.",
+      "Timestamp and surrounding context for reply source beyond-visible-spectrum-ai-for-agriculture-2025:thread:574461:3184632, plus the later comment beyond-visible-spectrum-ai-for-agriculture-2025:thread:574461:3213429."
+    ],
+    "notes": "Task pages and recovered sources are included unchanged. Assembly does not fetch links. Research evidence is not an agent task package."
+  },
+  "evidence_source_hashes": {
+    "beyond-visible-spectrum-ai-for-agriculture-2025:page:0:data-description": "99d800133a50ed69a45b44590aaa70bc08fd98eb02999d0b7db73fcdfb463659",
+    "beyond-visible-spectrum-ai-for-agriculture-2025:page:1:Winner Announcement": "6efc230633301cf5448fd2b3659a425e76bafd4bc56a2fe6775d6855396a3a46",
+    "beyond-visible-spectrum-ai-for-agriculture-2025:page:2:Description": "4cf0f306aafa6fa192e5da1fe91ce35bf2a4825709e75a026b0ae75b54313822",
+    "beyond-visible-spectrum-ai-for-agriculture-2025:page:3:rules": "be104f0d7e1fce4daaddfcf21faa8896a03ee7ccad148f5aca83b859a0d722da",
+    "beyond-visible-spectrum-ai-for-agriculture-2025:page:4:abstract": "2d5c14c93289127741593893b68cb19e98f3be10a4d74a50d92a26e386ce8302",
+    "beyond-visible-spectrum-ai-for-agriculture-2025:page:5:Evaluation": "2ad9eac917de62f0e2e3b8a79e7b929261b8d7812cf429e56d9d800b3aa5c0d8",
+    "beyond-visible-spectrum-ai-for-agriculture-2025:page:6:foundational-rules": "af22040a28c70ecc3090e778ec7bd9dd26fcf9ef5f6bc20a91ca59736791345b",
+    "beyond-visible-spectrum-ai-for-agriculture-2025:page:7:Prizes": "d4cc4cbbb63536154f1b332d8b04cb7b23c8ecdc65cd77e2931cecfd4cd3e14e",
+    "beyond-visible-spectrum-ai-for-agriculture-2025:thread:574461:opening": "6ae09b461586716ababe21c53441a356182546888a011720a49e81d21b8970b5",
+    "beyond-visible-spectrum-ai-for-agriculture-2025:thread:574461:3184632": "2ef51bf86db26b6008deb3859137a17635b5f86cca1cc5a9a6e6f218389d816c",
+    "beyond-visible-spectrum-ai-for-agriculture-2025:thread:574461:3213429": "a710131de864ec8a79a270567fc7c4ee120693699e5a9980c72da30109489cca",
+    "beyond-visible-spectrum-ai-for-agriculture-2025:thread:574621:opening": "3bad9dc28dc81207bc402b9eee594a2cf87bfedef2388b0bd80a257c0be48144",
+    "beyond-visible-spectrum-ai-for-agriculture-2025:thread:574621:3193065": "4516be807a30bb24d5a210d79b775147b3feb89a19deee6c7e991b5a0b2c61d4",
+    "beyond-visible-spectrum-ai-for-agriculture-2025:thread:574621:3193310": "d541e4e156accd7e9c018888ca0a2e19277b9f94ef909b46106c9d999b074e96",
+    "beyond-visible-spectrum-ai-for-agriculture-2025:thread:574621:3193318": "9c4656464aa688742f6174981ebc2e17afe54ac3a239e70ba6b4a21790e163af",
+    "beyond-visible-spectrum-ai-for-agriculture-2025:thread:574621:3186875": "6078f0f753308e6baa63af2e75179b7a7c5f001410633e114ec3904f854982b8",
+    "beyond-visible-spectrum-ai-for-agriculture-2025:thread:579944:opening": "5c6340c357eaa9802a68ccb0de67866b0c3e2a8dd8e210314d3e61dd8afd50ff",
+    "beyond-visible-spectrum-ai-for-agriculture-2025:thread:579944:3207745": "5308b90bc02f178dbc31b0737e8e7108c4a99dd1e91e31a42ccfd0b2c939074c",
+    "beyond-visible-spectrum-ai-for-agriculture-2025:thread:579944:3206604": "d28e6029a1d9a24d0d6f0004e4f8671a5d0a7b59a84d2ddfeb569170ca93f9dc",
+    "beyond-visible-spectrum-ai-for-agriculture-2025:thread:580261:opening": "831dae2429b4d2f54eec5a2d4e2f17ec8166d7bc965edbfec69b5f2521c5eba0",
+    "beyond-visible-spectrum-ai-for-agriculture-2025:thread:580261:3207906": "e6f1dccde38f018686d2ba877042d876093d04d607ee1506b147b2bc8175a909",
+    "beyond-visible-spectrum-ai-for-agriculture-2025:thread:582239:opening": "217deeab8d7c979dcc203d1845e36662f52e095c7c5df4f9d9ef21341ab88c15",
+    "beyond-visible-spectrum-ai-for-agriculture-2025:thread:582239:3213454": "2841bfa4e648f9c1c2b8b15412b3a375465a6f965bf63b64a577f1592639ce2c"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "bootstrap_replicates": 5000,
+  "chosen_on_validation": {
+    "A": "common_ensemble_median",
+    "B": "gbr_L1"
+  },
+  "common_winner": false,
+  "criterion3_established": false,
+  "heldout_gains": {
+    "A": 94.59390911073405,
+    "B": -627922.5470733156
+  },
+  "heldout_scores_all_frozen_candidates": {
+    "common_ensemble_mean": {
+      "A": 1858.529049966673,
+      "B": 9374328.324845396
+    },
+    "common_ensemble_median": {
+      "A": 1861.039126486821,
+      "B": 9391850.693105416
+    },
+    "conditional_mean": {
+      "A": 2009.5186978305164,
+      "B": 10957861.876609806
+    },
+    "conditional_median": {
+      "A": 1944.215625,
+      "B": 10014676.984375
+    },
+    "extra_trees_L1": {
+      "A": 1866.3380310058594,
+      "B": 9181809.421754587
+    },
+    "extra_trees_L2": {
+      "A": 1937.2742090305148,
+      "B": 10347220.70612752
+    },
+    "gbr_L1": {
+      "A": 1955.633035597555,
+      "B": 10019773.240178732
+    },
+    "gbr_L2": {
+      "A": 2107.2192062907684,
+      "B": 11004664.468594568
+    },
+    "hgb_L1": {
+      "A": 1865.6560545059303,
+      "B": 9618181.93071541
+    },
+    "hgb_L2": {
+      "A": 2075.5041100373037,
+      "B": 11251885.664821979
+    }
+  },
+  "limitations": "Feature groups are proxies, not certified vehicles; unverified vehicle/time independence. A positive diagnostic is not criterion3 acceptance. Preserve all common winners/nulls.",
+  "margins": {
+    "A": 65.5,
+    "B": 429025.0
+  },
+  "paired_feature_group_bootstrap_95pct": {
+    "A": [
+      -5.759247919371074,
+      192.64839116286782
+    ],
+    "B": [
+      -2019138.6780395082,
+      882370.7355291521
+    ]
+  },
+  "scientific_review_required": true,
+  "selection_freeze_sha256": "1d78d18a275322db7903b644cf82eca8d956fef3e5ad8d18b6c81f0940527bad",
+  "two_way_diagnostic_passed": false,
+  "validation_gate_passed": false
+}

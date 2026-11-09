@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "competition_id": "predict-potential-spammers-on-fiverr",
+  "decision": "no_candidate_found",
+  "coverage_limitations": [
+    "Task documents are incomplete and consist of current snapshots with unknown publication and version dates; historical wording cannot be established.",
+    "Discussion coverage is complete for the supplied current API content, but historical edits, deletions, and organizer roles are not recoverable.",
+    "Linked notebooks, public data/code, and external links are not included."
+  ],
+  "candidates": [],
+  "exclusion_summary": "The discussion shares an XGBoost modeling solution and public score, requests general feedback, and includes an encouraging reply. Neither record requests clarification of scoring or ranking rules. The task's macro F1 description alone is not a human clarification request."
+}

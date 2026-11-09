@@ -1,0 +1,804 @@
+Event-Based Eye Tracking. AIS 2024 Challenge Survey (https://openaccess.thecvf.com/content/CVPR2024W/AI4Streaming/papers/Wang_Event-Based_Eye_Tracking._AIS_2024_Challenge_Survey_CVPRW_2024_paper.pdf)
+citeturn6search12 [wordlim: 200] Crawled: 5 months ago; The 3ET+ dataset [41] is an event-based eye-tracking dataset that contains real events recorded with a DVXplorer Mini [3] event camera. ... Feb. 2024, the Kaggle competition begins, and teams are allowed to register and download the dataset. ... The challenge ranking is based on the private test split (p10 private (primarily)), and only teams who submit their factsheets will participate in the final ranking.
+If the Euclidean distance between the spatial coordinates of the predicted label and the ground truth label is within p pixels, then we classify it as a successful prediction. On the Kaggle leaderboard, we set the tolerance as 10 pixels. We also provide p = {5, 3, 1} in the demonstration code pipeline for evaluating the model under a stricter tolerance value. After the Kaggle competition ended, we also provided a script for the participants to evaluate their results against the test set ground truth with mean Euclidean distance \((\ell_2)\) and mean Manhattan distance \((\ell_1)\).
+
+### 2.3. Provided pipeline for loading data and training
+A handy data loading and training pipeline was provided to the challenge participants. The data loading module (data loader) is compatible with the Tonic library [26]. The module enables the participants to explore various event feature representations. The data loader can also cache the generated feature representation on the main memory or on disk during the first training epoch. 1. The primary evaluation metric used in the Kaggle competition [1] ranking is the p10 accuracy described in Sec. 2.2. The challenge ranking is based on the private test split (p10 private (primarily)), and only teams who submit their factsheets will participate in the final ranking. We also evaluate p10, p5, p3 and p1 accuracy and mean Euclidean distance \((\ell_2)\) and mean Manhattan distance \((\ell_1)\) based on the final submissions of the teams on the entire split. Notably, all teams achieved very high p10 accuracy on the task.
+
+### 3.1. Architectures and main ideas
+The participating teams proposed many different methods. This shows that there is no yet conclusive best approach for processing event data specifically for the eye tracking task. We summarize and discuss the major findings from the submitted methods.
+
+**Stateful models and spatial-temporal processing.**  
+Most teams selected architectures with state as their backbones, including gated recurrent units (GRU) [11], recurrent visual transformer [19] with convolutional long short-term memory [38] (ConvLSTM), bidirectional LSTM (biLSTM) and the newly emerged state-space model variant Mamba [20]. Stateful models are chosen due to the need to integrate event history and preserve the eye tracking states when very few events are generated, i.e., static or very slow eye movement. The other class of choices for handling the property of event data is using certain spatiotemporal techniques, including having a memory channel in the event representation preprocessing or temporal processing blocks in the convolution architecture.
+
+**Computation and parameter efficiency.**  
+This challenge emphasizes efficiency and task performance as equally important. Most teams have considered computation and parameter efficiency in their method designs. One team (Sec. 4.3) designed a temporal causal layer that could be implemented with a buffer for online inference. The team Go Sparse (Sec. 4.4) implemented their method,
+
+5811--------------------------------------------------------------------------------
+(PDF) Event-Based Eye Tracking. AIS 2024 Challenge Survey (https://www.researchgate.net/publication/384409766_Event-Based_Eye_Tracking_AIS_2024_Challenge_Survey)
+citeturn6search0 [wordlim: 200] Crawled: 2 months ago; This survey reviews the AIS 2024 Event-Based Eye ... advance future event-based eye tracking research. ... metric used in the Kaggle competition [1] ranking is the ... Team Rank p10 private (primary) p10 p5 p3 p1 ℓ 2 ℓ 1
+The input of the network is then the concatenation of the three enriched time surfaces while the output is the pupil's position where x, y ∈ [0, 1]. In this work k1 = 0.8, k2 = 0.6 and k3 = 0.4. The final FC block in the submitted solution includes two fully-connected layers with 220 and 2 neurons respectively.… 】
+
+Baseline Architecture… 
+
+Convolutional LSTM Architecture… 
+
++2
+
+Final results from the top performing teams on Kaggle leaderboard. p10 private (primary) was evaluated on the private test set and all the rest metrics were evaluated on the entire test set.… 
+
+Figures - uploaded by Qinyu Chen
+
+Author content
+
+All figure content in this area was uploaded by Qinyu Chen
+
+Content may be subject to copyright.
+
+Image: ResearchGate Logo
+
+Discover the world's research
+
+  * 25+ million members
+  * 160+ million publication pages
+  * 2.3+ billion citations
+Join for free
+
+Public Full-text 1
+
+Content uploaded by Qinyu Chen
+
+the checkpoints.
+
+2.4. Challenge phases
+
+The challenge is mainly divided into three phases: (1) be-
+
+fore 5. Feb. 2024, preparation of challenge dataset, code
+
+pipeline, website, and Kaggle setup. (2) 5. Feb. 2024,
+
+the Kaggle competition begins, and teams are allowed to
+
+register and download the dataset. (3) 16. March. 2024,
+
+the submission system closed and the private score was re-
+
+leased. The top-performing teams are then invited to submit
+
+their factsheets and every team was encouraged to submit a
+
+workshop challenge paper.
+
+3. Challenge Results
+
+The evaluation results of the ﬁnal submissions from partic-
+
+ipating teams are listed in Tab. 1. The primary evaluation
+
+metric used in the Kaggle competition [1] ranking is the
+
+p10 accuracy described in Sec. 2.2. The challenge ranking
+
+is based on the private test split (p10 private (primary)), and
+
+only teams who submit their factsheets will participate in
+
+the ﬁnal ranking. We also evaluate p10, p5, p3 and p1 accu-
+
+racy and mean Euclidean distance (ℓ 2) and mean Manhattan
+
+distance (ℓ 1) based on the ﬁnal submissions of the teams on
+
+the entire test split. Notably, all teams achieved very high
+
+p10 accuracy on the task.
+
+3.1. Architectures and main ideas
+
+The participating teams proposed many different methods.
+
+This shows that there is no yet conclusive best approach
+
+for processing event data speciﬁcally for the eye tracking
+
+task. We summarize and discuss the major ﬁndings from
+
+the submitted methods.
+
+Stateful models and spatial-temporal processing.
+
+Most teams selected architectures with state as their back-
+
+bones, including gated recurrent units (GRU) [11], recur-
+
+rent visual transformer [19] with convolutional long short-
+
+term memory [38] (ConvLSTM), bidirectional LSTM (biL-
+
+STM) and the newly emerged state-space model variant
+
+Mamba [20]. Stateful models are chosen due to the need to
+
+integrate event history and preserve the eye tracking states
+
+when very few events are generated, i.e., static or very slow
+
+eye movement. The other class of choices for handling the
+
+property of event data is using certain spatiotemporal tech-
+
+niques, including having a memory channel in the event rep-
+
+resentation preprocessing or temporal processing blocks in
+
+the convolution architecture.
+
+Computation and parameter efﬁciency. This chal-
+
+lenge emphasizes efﬁciency and task performance as
+
+equally important. Most teams have considered compu-
+
+tation and parameter efﬁciency in their method designs.
+
+One team (Sec. 4.3) designed a temporal causal layer that
+
+could be implemented with a buffer for online inference.
+
+The team Go Sparse (Sec. 4.4) implemented their method,
+
+2
+
+Team Rank p10 private (primary) p10 p5 p3 p1 ℓ 2 ℓ 1
+
+USTCEventGroup 1 99.58 99.42 97.05 90.73 33.75 1.67 2.11
+
+FreeEvs 2 99.27 99.26 96.31 83.83 23.91 2.03 2.56
+
+bigBrains 3 99.16 99.00 97.79 94.58 45.50 1.44 1.82
+
+Go Sparse 4 98.74 99.00 77.20 47.97 7.32 3.51 4.63
+
+MeMo 4 98.74 99.05 89.36 50.87 6.53 3.2 4.04
+
+ERVT 6 97.60 98.21 94.94 87.26 28.80 1.98 2.48
+
+EFFICIENT 6 97.60 97.95 80.67 49.08 7.79 3.51 4.43
+
+GTechVision 8 91.86 92.26 61.08 31.70 4.16 4.94 6.18
+
+Table 1. Final results from the top performing teams on Kaggle leaderboard. p10 private (primary) was evaluated on the private test set and
+
+all the rest metrics were evaluated on the entire test set.
+
+which implements sparse convolution [9,10], on an FPGA
+
+board, achieving sub-millisecond inference latency. Most
+
+teams provided inference latency, model parameters and
+
+FLOPs needed for inference as part of their result.
+
+Event representations and spatial feature extraction.
+
+Converting raw event data into representations that can be
+
+processed by synchronous deep learning architectures is an
+
+important ﬁrst step for any event-based tasks. In this chal-
+
+lenge, the participants selected different ways to implement
+
+this step. Two teams aggregate sequential event frames us-
+
+ing binary map representation to compress the input data
+
+sent to the model. The team MeMo (Sec. Furthermore, to reduce computational complexity and
+
+avoid uncorrelated events negatively affecting the model,
+
+Figure 1. MambaPupil network by Team USTCEventGroup.
+
+The USTCEventGroup utilizes binary map representation
+
+of events and encodes the order of events in the sequence.
+
+The binary map representation, usually referred to as bina-
+
+rep, is aggregated from multiple sequential event frames.
+
+These frames are ﬁrstly binarized and stacked by bits form-
+
+ing a bina-rep. Additionally, several data enhancement
+
+methods are introduced, including Event-Cutout, which ap-
+
+plies spatial random masking to the event image and extends
+
+it across the entire sequence in the data augmentation stage
+
+to enhance the generalization ability. As for the loss crite-
+
+rion, RMSE loss is applied:
+
+Loss =v
+
+u
+
+u
+
+t
+
+1
+
+L
+
+L
+
+X
+
+i=1
+
+(P red i−Label i)2,(7)
+
+Implementation Details. All the experiments were im-
+
+plemented using PyTorch, and Cosine Annealing Warm
+
+Restart was utilized as a learning-rate scheduler, beginning
+
+at an initial rate of 0.002. The training and evaluation are
+
+performed entirely on the 3ET++ dataset, and the time cost
+
+for 1000 epochs with a batchsize of 32 is about 1.5 hours on
+
+a single RTX 2080Ti GPU.
+
+Results. We scored best on the leaderboard, performed
+
+far exceeded the baseline with a p10 accuracy above
+
+0.995. Our visualization shows the elegant tracking process
+
+even in difﬁcult scenario. Visualization results and code
+
+is available in https://github.com/hh-xiaohu/Event-based-
+
+Eye-Tracking-Challenge-Solution.
+
+The results are obtained from the validation set:
+
+p 5 p 10 p 15 p error
+
+MambaPupil 0.9192 0.9846 0.9926 2.1799
+
+Table 2. Validation results of MambaPupil.
+
+4
+
+4.2. Team: FreeEvs
+
+Zengyu Wan, Zhong Wang, Yang Cao,
+
+Ganchao Tan, Jinze Chen
+
+University of Science and Technology of China
+
+Contact: wanzengy@mail.ustc.edu.cn
+
+Description. The FreeEvs Team proposed the lightweight
+
+and efﬁcient model, Consistent Eye Tracking Model
+
+(CETM), as shown in 2. The whole framework consists of
+
+
+vise the tracking result not only on the original prediction
+
+(the localization) but also on the one-order difference result
+
+for smoothness. The motion consistency is formulated as
+
+Figure 2. Schematic of the Consistent Eye Tracking Model, in-
+
+cluding the event representation, preprocessing and the tracking
+
+predictor.
+
+follows,
+
+L mc =L 0+L 1,(8)
+
+L 0=q(x pred −x gt )2+ (y pred −y gt )2,(9)
+
+L 1=q(∆t x pred −∆t x gt )2+ (∆t y pred −∆t y gt )2,
+
+(10)
+
+∆t p=p t−p t−1,(11)
+
+where the x pred, y pr ed are the spatial prediction, x gt , y gt are
+
+the corresponding ground truth. The motion consistency
+
+loss endows the model smoothing tracking ability by super-
+
+vised constraining the change in prediction over time.
+
+Implementation Details. The whole framework is imple-
+
+mented by PyTorch and the experiments were conducted on
+
+a single NVIDIA RTX2080Ti GPU. During training, the
+
+Adam optimizer is adopted, and the learning rate is set to
+
+5e-4 with a batch size of 8. And the training epoch is set to
+
+800 for full training. For efﬁciency consideration, the res-
+
+olution of the input event is downsampled to 80x60. In all,
+
+the proposed CETM has 7.1M parameters and needs 2.9G
+
+ﬂops in the inference stage.
+
+Results. Our method eventually achieved 99.27 accuracy
+
+on the test dataset, ranking third on the benchmark. The
+
+results in detail are below.
+
+P5 acc P10 acc P15 acc Euc Dist
+
+CETM 91.8 97.6 98.5 2.50
+
+Table 3. Validation results of Team FreeEvs.
+
+5
+
+Spatio-temporal block
+
+A. Spatio-temporal model
+
+Temporal block Spatial block Temporal block
+
+Spatial block
+
+B. Efficient inference C. Causal Event
+
+Binning
+
+(5,1,1)
+
+8
+
+1
+
+(1,3,3)
+
+16
+
+2
+
+(5,1,1)
+
+32
+
+1
+
+(1,3,3)
+
+48
+
+2
+
+(5,1,1)
+
+64
+
+1
+
+(1,3,3)
+
+80
+
+2
+
+(5,1,1)
+
+96
+
+1
+
+(1,3,3)
+
+112
+
+2
+
+(5,1,1)
+
+128
+
+1
+
+(1,3,3)
+
+256
+
+2
+
+(1,3,3)
+
+256
+
+2
+
+(1,3,3)
+
+256
+
+2
+
+and the test set, each sequence is not subdivided into smaller
+
+subsequences to emulate the behavior of the system.
+
+Time su rf ace Time surface
+
+T rain V alidation/T est
+
+Sequence
+
+Subsequence 1 Subsequence 2
+
+Sequence
+
+Memory Memory
+
+1
+
+Figure 7. For training, original sequences of time surfaces are di-
+
+vided in subsequences which are then fed to the DNN in a random
+
+order. For validation/test data, the original sequence is not subdi-
+
+vided to emulate the behavior of the ﬁnal system.
+
+The network underwent training for 200 epochs using
+
+the Adam optimizer [23] and an initial learning rate of 2.8×
+
+10−4. The training process lasts almost 2 hours on a V100
+
+GPU.
+
+The best-performing model, in terms of validation accu-
+
+racy (p10), was saved during training. In addition, to ensure
+
+robustness and avoid over-ﬁtting, we largely used data aug-
+
+mentation on the training set.
+
+Results. We evaluate the proposed system based on mem-
+
+ory channels on the full test set. The results obtained are the
+
+following: 99.53% of p15 accuracy, 99.05% of p10 accu-
+
+racy, 89.36% of p5 accuracy and a mean euclidean distance
+
+of 3.2.
+
+Moreover, we also evaluate the effectiveness of our pre-
+
+processing methodology against the use of simple time sur-
+
+faces as inputs. When using time surfaces only, the input of
+
+the estimator is composed of three channels, which are S p,
+
+S n and their average. Table 7 compares the performance
+
+of MobileNet-V3L on the full test set of the EET dataset,
+
+Table 7. P10 accuracy and Mean Eucledian distance of the eye-
+
+tracking system on the full EET test set, both with the use of time
+
+surfaces only or incorporating the input pipeline based on three
+
+memory channels with ∆t= 50 ms.
+
+p10 Accuracy Mean Eucledian distance
+
+TS only Ours TS only Ours
+
+MobileNet-V3L 94.9% 99.1% 3.7 3.2
+
+measured by means of the p10 accuracy and the mean Eu-
+
+clidean distance with ∆t= 50 ms. The results consistently
+
+demonstrate a signiﬁcant improvement when using memory
+
+channels over simple time surfaces.
+
+As far as we know, the input pipeline we propose based
+
+between adjacent voxel representations. Besides, the anno-
+
+tated data was divided into training and validation sets sub-
+
+sequently. Notably, we refrained from incorporating any
+
+extra data beyond the original one but decreased the de-
+
+fault train stride from 15 to 5, which means the next sub-
+
+recording will start 250us after the current one instead of
+
+750us, in order to generate more data for training from the
+
+raw recordings. For the training process, we employed a
+
+single RTX 3090 Ti GPU. Utilizing the Adam optimizer,
+
+we set the learning rate at 0.001, and the training proceeded
+
+through a total of 200 epochs. This setting also aligned with
+
+the demo.
+
+Figure 10. Baseline Architecture
+
+Results. The trio of models we selected provides a natu-
+
+ral framework for discerning the difference between various
+
+RNN structures. Within this set, the baseline model utilizes
+
+the GRU instantiation, while its counterparts leverage the
+
+convolutional LSTM and spiking LSTM architectures re-
+
+spectively. The best P10 performance of the three models
+
+are reported in Table 8.
+
+Notably, the convolutional LSTM model emerged as the
+
+top performer among the three, with the fewest trainable
+
+parameters, which underscores the efﬁcacy of employing
+
+Figure 11. Convolutional LSTM Architecture
+
+Figure 12. Spiking LSTM Architecture
+
+Method Optimizer Learning Rate Epochs Dataset P10 Accuracy
+
+4-Layer Convolutionnal LSTM Adam 0.001 200 Challenge dataset 92.63%
+
+Spiking LSTM Adam 0.001 200 Challenge dataset 87.68%
+
+Baseline Adam 0.001 200 Challenge dataset 83.99%
+
+Table 8. P10 Performance of The Three Models by Team
+
+GTechVision.
+
+convolutional LSTM within a constrained model size. The
+
+strength of the convolutional LSTM architecture lies in its
+
+ability to retain more spatial information within the LSTM
+
+cell with 2D convolution so that the feature maps are ﬂat-
+
+tened at later stages than other models, which could be ben-
+
+eﬁcial to 2D coordinate regression and future timestamps.
+
+Furthermore, our ﬁndings also shed light on the promise of
+
+the spiking LSTM model in this task. While not superior to
+
+the convolutional LSTM model, it outperformed the base-
+
+line by 3.69% in p-10 accuracy.
+
+References
+
+[1] Kaggle Competition for Event-based Eye Tracking -
+
+AIS2024 CVPR Workshop. https:/ /www. kaggle .
+
+com / competitions / event - based - eye -
+
+tracking - ais2024. Accessed: 2024-04-09. 2,
+
+3
+
+[2] MLﬂow: A Machine Learning Lifecycle Platform. https:
+
+//mlflow.org/. Accessed: 2024-04-09. 2
+
+[3] DVXplorer Mini User Guide. https :// inivation.
+--------------------------------------------------------------------------------
+POLITECNICO DI TORINO (https://iris.polito.it/retrieve/bb1c9055-5245-4c2a-b729-070106bfd772/AIS_2024_Event_based_Eye_Tracking_Challenge_Final_Report.pdf)
+citeturn6search13 [wordlim: 200] Published: last year; Event-based Eye Tracking Challenge ... Feb. 2024, preparation of challenge dataset, code ... metric used in the Kaggle competition [1] ranking is the ... is based on the private test split (p10 private (primary)), and
+smooth pursuit and blinks. The total data volume is 9.2 GB.
+The ground truth is labeled at 100Hz and consists of two
+parts for each label: (1) a binary value indicating whether
+there was an eye blink or not; (2) human-labeled pupil cen-
+ter coordinates.
+2.2. Task description
+The evaluation results of the final submissions from partic-
+ipating teams are listed in Tab. 1. The primary evaluation
+metric used in the Kaggle competition [1] ranking is the
+p10 accuracy described in Sec. 2.2. The challenge ranking
+is based on the private test split (p10 private (primary)), and
+only teams who submit their factsheets will participate in
+the final ranking. We also evaluate p10, p5, p3 and p1 accu-
+racy and mean Euclidean distance (ℓ2) and mean Manhattan
+distance (ℓ1) based on the final submissions of the teams on
+the entire test split. Notably, all teams achieved very high
+p10 accuracy on the task.
+3.1. Architectures and main ideas
+• Input: Raw event stream (xi, yi, ti, pi) of recorded eye
+movement.
+• Task: Predict the pupil center spatial coordinate (x, y) at
+--------------------------------------------------------------------------------
+Event-Based Eye Tracking. AIS 2024 Challenge Survey (https://www.znakschoola.ru/?_=%2Fpdf%2F2404.11770%23UE7DkG0PaBHZOakR54g1Wl8%3D)
+citeturn6search14 [wordlim: 200] Published: 8 months ago; on the test dataset, ranking third on the benchmark. ... CETM | P5 acc 91.8 | P10 acc 97.6 | P15 acc 98.5 | Euc Dist 2.50 ... Tracking predictor; 4. ... eye tracking with event camera [30], depicted in Fig.
+Figure 2. Schematic of the Consistent Eye Tracking Model, in-
+cluding the event representation, preprocessing and the tracking
+predictor.
+Implementation Details.
+The whole framework is imple-
+mented by PyTorch and the experiments were conducted on
+a single NVIDIA RTX2080Ti GPU. During training, the
+Adam optimizer is adopted, and the learning rate is set to
+5e-4 with a batch size of 8. And the training epoch is set to
+800 for full training. For efficiency consideration, the res-
+olution of the input event is downsampled to 80x60. In all,
+the proposed CETM has 7.1M parameters and needs 2.9G
+flops in the inference stage.
+Results.
+Our method eventually achieved 99.27 accuracy
+on the test dataset, ranking third on the benchmark. The
+results in detail are below.
+CETM | P5 acc 91.8 | P10 acc 97.6 | P15 acc 98.5 | Euc Dist 2.50
+--- | --- | --- | --- | ---
+Table 3. Validation results of Team FreeEvs.
+4.3. Team: bigBrains
+Description.
+The FreeEvs Team proposed the lightweight
+and efficient model,
+Consistent Eye Tracking Model
+--------------------------------------------------------------------------------
+Event-based Eye Tracking - CVPR 2024 Challenge (https://lab-ics.github.io/3et-2025.github.io/)
+citeturn6search1 [wordlim: 200] Published: 1.8 years ago; Crawled: 1.6 years ago;   * Top-ranking teams will be invited to submit factsheet, reproducible code, and workshop paper after competition ends, the submission deadline: March 25, 2025 ... Event-based Eye Tracking Challenge, AI for Streaming workshop, in conjunction with CVPR 2024.
+This challenge aims to develop an efficient event-based eye-tracking system for precise tracking of rapid eye movements to produce lighter and more comfortable devices for a better user experience. The evaluation will be based on the accuracy and the efficiency. Top-1-ranking team will get a Meta Quest 3 as the prize (Sponsored by DVsense). The top-ranked teams will be invited to a challenge report for documenting the challenge and submit their works as workshop papers.
+The challenge will held with the 5th Event-based Vision workshop, in conjunction with CVPR 2025.
+
+## News
+
+[March 15, 2025] Challenge Ends and official submissions start! (Ongoing) Please check kaggle site for submission details!
+
+[Feb 15, 2025] Challenge Starts!
+
+[Feb 8, 2025] Github repo released (instructions)!
+
+[Jan 9, 2025] Website released!
+
+## Important Dates
+
+  * Challenge Start: February 15, 2025
+  * Challenge End: March 15, 2025
+  * Top-ranking teams will be invited to submit factsheet, reproducible code, and workshop paper after competition ends, the submission deadline: March 25, 2025
+  * Top-ranking teams will be invited to write challenge report together, the deadline: April 5, 2025
+  * Paper review deadline: April 5, 2025
+
+## Contact
+
+If you have technical questions on the challenge, please contact us at:
+- Qinyu Chen (q.chen [at] liacs [dot] leidenuniv [dot] nl)
+- Chang Gao (chang.gao [at] tudelft [dot] nl)
+For more details, please contact workshop organizers.
+
+## Program Committee Members (TBU)
+
+Qinyu Chen, Leiden University
+Daniele Perrone, Prophesee
+Chang Gao, TU Delft
+Zhuo Zou, Fudan University
+Tao Han, TU Delft
+Min Liu, DVSense
+Junyuan Ding, DVSense
+Ziteng Wang, DVSense
+Zongwei Wu, University of Wurzburg
+
+## Previous challenge
+
+Event-based Eye Tracking Challenge, AI for Streaming workshop, in conjunction with CVPR 2024.
+
+  * 26 teams participated in the challenge.
+  * 8 teams were invited to write challenge report together, and 4 teams' submissions were accepted as workshop papers.
+  * We acknowledged to Zuowen Wang, Chang Gao, Zongwei Wu, Marcos V. Conde, Radu Timofte, Shih-Chii Liu, Qinyu Chen, and all the participants!
+
+## BibTeX
+    
+    `
+        @inproceedings{chen20233et,
+          title={3et: Efficient event-based eye tracking using a change-based convlstm network},
+          author={Chen, Qinyu and Wang, Zuowen and Liu, Shih-Chii and Gao, Chang},
+          booktitle={2023 IEEE Biomedical Circuits and Systems Conference (BioCAS)},
+          pages={1--5},
+          year={2023},
+          organization={IEEE}
+        }
+    
+        @inproceedings{wang2024ais_event, 
+          title={{E}vent-{B}ased {E}ye {T}racking. {AIS} 2024 {C}hallenge {S}urvey}, 
+          author={Zuowen Wang and Chang Gao and Zongwei Wu and Marcos V. Conde and Radu Timofte and Shih-Chii Liu and Qinyu Chen and others}, 
+          booktitle={Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops}, 
+          year={2024}
+        }
+        `--------------------------------------------------------------------------------
+Event-based eye tracking. Even-based Vision Workshop 2025 (https://openaccess.thecvf.com/content/CVPR2025W/EventVision/papers/Chen_Event-based_eye_tracking._Even-based_Vision_Workshop_2025_CVPRW_2025_paper.pdf)
+citeturn6search15 [wordlim: 200] The shift from p-accuracy to pixel error was motivated by the observation that last year’s models often achieved near-perfect p-10 scores (close to 100%), making it difficult to distinguish between high-performing models and limiting the potential for further improvement. ... ## 2.4. ... This challenge is part of the 2025 Event-based Vision Workshop and serves as the second edition of the Event-based Eye Tracking Challenge, following the first iteration presented in [47]. ... 2.2 is used as the primary evaluation metric for the Kaggle competition ranking.
+• **Metric:** The evaluation metric in this year’s challenge differs from that of last year [47]. This year, the primary metric on the Kaggle leaderboard is pixel error, defined as the Euclidean distance between the spatial coordinates of the predicted label and the ground truth. In contrast, last year’s leaderboard used p-accuracy as the main evaluation metric. Under this metric, a prediction is considered correct if the pixel error is within p pixels. The leaderboard used a threshold of p = 10 pixels. The shift from p-accuracy to pixel error was motivated by the observation that last year’s models often achieved near-perfect p-10 scores (close to 100%), making it difficult to distinguish between high-performing models and limiting the potential for further improvement.
+
+## 2.3. Data loading and training pipeline
+
+The challenge provided participants with a convenient data loading and training pipeline. The data loader was designed to be compatible with the Tonic library [27], allowing users to experiment with different event-based feature representations. --------------------------------------------------------------------------------
+Yang Cao | Papers With Code (https://paperswithcode.com/author/yang-cao)
+citeturn6search2 [wordlim: 200] Crawled: 1.3 years ago; This survey reviews the AIS 2024 Event-Based Eye Tracking (EET) Challenge. ... In sub-track 1, the practical runtime performance of the submissions was evaluated, and the corresponding score was used to determine the ranking.
+--------------------------------------------------------------------------------
+GitHub - EETChallenge/3et_challenge_2025: Efficient Event-based Eye-Tracking (3ET) Challenge @ CVPR Event-based Vision Workshop 2025 · GitHub (https://github.com/EETChallenge/3et_challenge_2025)
+citeturn6search3 [wordlim: 200] Crawled: last week; Top-1-ranking team will get a Meta Quest 3 as the prize (Sponsored by DVsense). ...     `@inproceedings{wang2024event,      title={Event-based eye tracking.
+--------------------------------------------------------------------------------
+Hayden Kwok-Hay So — papers and venues (https://cs-conference-ranking.org/author/hayden-kwok-hay-so)
+citeturn6search4 [wordlim: 200] Crawled: last month; 2024  | CVPR  | Event-Based Eye Tracking.
+--------------------------------------------------------------------------------
+Riccardo Santambrogio — papers and venues (https://cs-conference-ranking.org/author/riccardo-santambrogio)
+citeturn6search5 [wordlim: 200] Crawled: last month; 2024  | ETRA  | Event-based eye tracking for smart eyewear. ... Rankings from the CORE Conference Ranking.Publication records from the DBLP computer science bibliography.
+--------------------------------------------------------------------------------
+Wei Zhai — papers and venues (https://cs-conference-ranking.org/author/wei-zhai)
+citeturn6search6 [wordlim: 200] Crawled: last month; 2024  | CVPR  | Event-Based Eye Tracking.
+--------------------------------------------------------------------------------
+(PDF) Event-Based Eye Tracking. 2025 Event-based Vision Workshop (https://www.researchgate.net/publication/391220027_Event-Based_Eye_Tracking_2025_Event-based_Vision_Workshop)
+citeturn6search7 [wordlim: 200] Crawled: 2 months ago; p 10 scores (close to 100%), making it difﬁcult to distin- ... 2.4. ... petition ranking. ... based-Eye-Tracking-Challenge- Solution. ... tations in the existing event-based eye tracking models.
+--------------------------------------------------------------------------------
+dblp: Yang Cao 0010 (https://dblp.uni-trier.de/pid/25/7045-10.html)
+citeturn6search8 [wordlim: 200] Crawled: 2 days ago; dblp key: ... Event-Based Eye Tracking.AIS 2024 Challenge Survey.
+--------------------------------------------------------------------------------
+dblp: Yang Cao 0010 (https://dblp.org/pid/25/7045-10)
+citeturn6search9 [wordlim: 200] Published: 5 months ago; Crawled: 5 months ago; Event-Based Eye Tracking.AIS 2024 Challenge Survey. ... dblp key:
+--------------------------------------------------------------------------------
+Event-Based Eye Tracking (https://www.emergentmind.com/papers/2504.18249)
+citeturn6search10 [wordlim: 200] Published: 1.5 years ago; Crawled: 2 months ago; Published 25 Apr 2025 in cs.CV, cs.AI, and cs.LG | (2504.18249v1)Abstract: This survey serves as a review for the 2025 Event-Based Eye Tracking Challenge organized as part of the 2025 CVPR event-based vision workshop. ... We review and summarize the innovative methods from teams rank the top in the challenge to advance future event-based eye tracking research. ... The contribution of this paper lies in its examination of innovative solutions employed by top-ranking teams, offering insight into both hardware and algorithmic advancements.
+--------------------------------------------------------------------------------
+Vinh Thuan Ly - Zalo | LinkedIn (https://vn.linkedin.com/in/vinhthuanly0268)
+citeturn6search11 [wordlim: 200] Crawled: last month; Achieved Top 5 ranking (Final Leaderboard) in AI City Challenge 2025, Track 3 – Warehouse Spatial Intelligence, hosted at the ICCV Workshop. ...   * ### Top 4 - Event-based Eye Tracking Challenge CVPRW 2025 ... We review and summarize the innovative methods from teams rank the top in the challenge to advance future event-based eye tracking research.
+--------------------------------------------------------------------------------
+PHILIPPE BICH (https://philippebich.github.io/files/CV_PhilippeBich.pdf)
+citeturn6search16 [wordlim: 200] Published: 2.0 years ago; • Graduated with highest honors (110/110 cum laude), ranking among the top 5% of students. ... • Full list on my Google Scholar profile, including a CVPR paper as a finalist in the 2024 CVPR Event-Based Eye Tracking Challenge.
+--------------------------------------------------------------------------------
+challenge_demo_code/dataset/custom_transforms.py at master · EETChallenge/challenge_demo_code · GitHub (https://github.com/EETChallenge/challenge_demo_code/blob/master/dataset/custom_transforms.py)
+citeturn6view0 [wordlim: 200] Crawled: 2 months ago; Content type: text/html; Source: open({"ref_id":"https://github.com/EETChallenge/challenge_demo_code/blob/master/dataset/custom_transforms.py","lineno":null}); Total lines: 1155
+L0: cite0†Skip to content --------------------------------------------------------------------------------
+Internal Error ()
+citeturn6view1 [wordlim: 200] Source: open({"ref_id":"https://github.com/EETChallenge/challenge_demo_code/blob/master/utils/metrics.py","lineno":null}); Total lines: 1
+L0: Failed to fetch https://github.com/EETChallenge/challenge_demo_code/blob/master/utils/metrics.py: Cache miss
+--------------------------------------------------------------------------------
+challenge_demo_code/configs/sliced_baseline.json at master · EETChallenge/challenge_demo_code · GitHub (https://github.com/EETChallenge/challenge_demo_code/blob/master/configs/sliced_baseline.json)
+citeturn6view2 [wordlim: 200] Crawled: 2 months ago; Content type: text/html; Source: open({"ref_id":"https://github.com/EETChallenge/challenge_demo_code/blob/master/configs/sliced_baseline.json","lineno":null}); Total lines: 287
+L0: cite0†Skip to content 

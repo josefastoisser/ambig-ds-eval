@@ -1,0 +1,96 @@
+{
+  "A_authority": {
+    "basis": "Current Evaluation page designates MAP@5 display; no deployed scoring implementation or historical rule recovered. AP normalization and binarization are explicit researcher conventions.",
+    "established": false
+  },
+  "B_basis": "September19 2025 reply in thread607948 says We use NDCG@5; author JIHOONKWON role unknown. October10 follow-up explicitly contrasts MAP and nDCG. Exponential gain and macro convention are researcher selected.",
+  "active_evidence": "Run has no preparation_queues or root decision_groups.json; use completed Stage2 groups.json plus canonical evidence and completed canonical Stage3 state/output, validating state hash.",
+  "baseline_inspection": {
+    "cells": 36,
+    "configuration_cells_not_disclosed": true,
+    "functions": [
+      "load_evaluation_data",
+      "create_chunk_prompt_top_k",
+      "get_model_response",
+      "extract_ranking_from_response",
+      "process_chunk_ranking_two_stage",
+      "process_single_item",
+      "evaluate_chunk_ranking",
+      "evaluate_document_ranking",
+      "save_submission_csv",
+      "main"
+    ],
+    "metric_implementation_found": false,
+    "not_executed": true,
+    "ranking": "Databricks GPT OSS120B with gpt-4o-mini structured extraction; long chunk contexts split into thirds then rerank; top10 prompt truncated to5 CSV entries; padding can repeat indices"
+  },
+  "candidate_extension": {
+    "fixed_at_utc": "2026-10-17T20:13:47.382356+00:00",
+    "independent_confirmation": false,
+    "prior_test_inspected": true,
+    "purpose": "Matched model families test binary relevance versus expected graded gain without a data/rule change.",
+    "source_of_prior_results": "packages-old/pre-cleanup-20261017/packages-final/researcher-only/consequences.json"
+  },
+  "competition_id": "acm-icaif-25-ai-agentic-retrieval-grand-challenge",
+  "deliberate_omission": "Remove recovered explicit MAP@5 leaderboard-display designation and both discussion replies. Both metric formulas remain common; only ordering designation differs. No three-metric average is asserted.",
+  "distribution": "Preserve raw sources and provenance; no independent redistribution license verified; local research preparation only.",
+  "event_classification": [
+    "uncertain_history",
+    "unresolved_specification"
+  ],
+  "group_id": "decision-9ba0b405cac5726df15e",
+  "historical_replay": false,
+  "missing_assets": [
+    "Official private evaluation qrels (use public-development local holdout)",
+    "Official deployed scorer and historical page versions",
+    "Verified reply authority and unavailable comments3307946/3307947",
+    "Original Databricks/API reproducibility setup; unnecessary for local adaptation"
+  ],
+  "readiness": {
+    "historical_fidelity_established": false,
+    "human_reviewed": false,
+    "local_assets_available": true
+  },
+  "resolution": "no_verified_clarification",
+  "route": "researcher_intervention",
+  "scoring": {
+    "A": "MAP@5: binary relevance qrel>0; AP=sum(binary_at_r * cumulative_binary/r), r=1..5, divided by min(total positive candidates,5); zero if no positives; equal-weight mean per sample_id (question/candidate-set row) across both tasks",
+    "B": "graded nDCG@5: gain=2^grade-1; discount=1/log2(r+1); ideal ranks all candidate grades descending and takes five; zero if ideal DCG=0; equal-weight mean per sample_id (question/candidate-set row) across both tasks",
+    "candidate_plan": "BM25(k1=1.5,b=.75), TFIDF cosine; document query TFIDF Ridge binary/graded-gain models (alpha10); chunk standardized lexical-feature logistic regression C1 and HistGradientBoostingRegressor squared-error on original grades max_iter100 max_leaf_nodes15 l2=1; common normalized BM25/cosine blend; binary/graded blend weights 0,.25,.5,.75,1; select maximum public validation A and B independently then freeze every private-test ranking before loading private qrels; no transform search; extension fixed before its predictions: chunk matched squared-loss HistGradientBoostingRegressor binary target versus exponential gain target, both max_iter100 max_leaf_nodes15 l2=1 seed2026; matched Ridge alpha10 on standardized lexical features for the same binary/gain targets; document components keep existing matched binary/gain Ridge; five normalized HGB binary/gain blend weights 0,.25,.5,.75,1; retain all original candidates and validation-selected per-task combinations; one pass only, no outcome-adaptive search; final A/B selection maximizes public validation over the full shared bank including both validation-selected taskwise combinations",
+    "historical_replay": false,
+    "route": "researcher_intervention",
+    "runtime": {
+      "cpus": 2,
+      "memory_gib": 4,
+      "minutes": 30
+    },
+    "source_identity": "Original uuid repeats across candidate corpora: append first12 hex SHA256(canonical candidate JSON) to task-prefixed uuid; collapse exact repeats; exclude every task/candidate-set row of any normalized question with conflicting duplicate qrels; keep all distinct candidate-set variants together by normalized question. Exclude all source rows with fewer than five candidates before subset/split selection; impossible under shared five-distinct-index contract.",
+    "split": "seed 2026; select smallest SHA256(2026:select:normalized_question_hash) 1200 question groups; sort by SHA256(2026:split:normalized_question_hash); first 70% train, next15% validation, remainder private test; both tasks follow question group; original grades unchanged; unlabeled candidate corpus overlap allowed",
+    "validity": "exactly five distinct existing candidate indices per sample; rank is CSV row order within each sample; sample groups may interleave; no missing or extra samples; strict UTF-8 CSV sample_id,target_index; canonical nonnegative integer indices"
+  },
+  "shared_adaptations": [
+    "API prompt optimization replaced by local offline supervised/lexical ranking; stochastic multi-run averaging replaced by one fixed artifact. No API call or paid model.",
+    "Preserve all original candidates and integer qrels for retained records. Corpus text deduplicated losslessly; document/candidate order remains original numeric index.",
+    "Chunk UUIDs reused across corpora: task prefix plus corpus SHA suffix; remove exact duplicate records; exclude all rows of conflicting normalized question across both tasks.",
+    "Fixed feature-only SHA query-group subset 1200 groups,70/15/15 split. All identical normalized questions and candidate-set variants stay in one split. No test qrels exposed. Unlabelled corpus text may be shared across query splits; this is query generalization, not company- or document-disjoint generalization.",
+    "Strict five distinct indices replaces permissive/possibly duplicate API-padding; rank CSV row order is maintained. Query weighting is per retained candidate-set row: questions with multiple candidate sets receive more total weight. Both rules use same rows and weights.",
+    "Exclude 33 source rows with fewer than five candidates before selecting question groups; candidate-count-only feasibility exclusion, frozen before any model output. Initial blocked build and audit preserved under verification-temporary.",
+    "2026-10-17 cleanup: researcher provenance retained only in researcher documentation; agent prompt, DATA and answerer state the task directly. Clarify unchanged equal weight per sample_id, including repeated question text with different candidate sets. No data, split or score change."
+  ],
+  "source_dates": [
+    "Reply2025-09-19T01:01:28.057Z",
+    "Followup2025-10-10T12:55:07.393Z",
+    "October24 allegation of averaging3metrics is not established task wording",
+    "Recovered current-page snapshots2026-10-16; no historical edit versions"
+  ],
+  "sources": [
+    {
+      "claim": "Three reported metrics; MAP@5 leaderboard display.",
+      "url": "https://www.kaggle.com/competitions/acm-icaif-25-ai-agentic-retrieval-grand-challenge/overview/evaluation"
+    },
+    {
+      "claim": "NDCG reply and explicit metric-choice question.",
+      "url": "https://www.kaggle.com/competitions/acm-icaif-25-ai-agentic-retrieval-grand-challenge/discussion/607948"
+    }
+  ]
+}

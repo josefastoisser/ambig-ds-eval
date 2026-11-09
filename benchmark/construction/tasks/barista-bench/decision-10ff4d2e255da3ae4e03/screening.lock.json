@@ -1,0 +1,128 @@
+{
+  "competition_id": "barista-bench",
+  "files": [
+    {
+      "path": "stage3/competitions/barista-bench/decision-10ff4d2e255da3ae4e03/input.json",
+      "sha256": "6d3ce2e90182499b915a1797778b55c13cb96950ad404e869638d1dfe3fc6c67",
+      "snapshot": "sources/screening/stage3/competitions/barista-bench/decision-10ff4d2e255da3ae4e03/input.json"
+    },
+    {
+      "path": "stage3/competitions/barista-bench/decision-10ff4d2e255da3ae4e03/output.json",
+      "sha256": "fc0f3f49c61cb602ea4ac40f7529885734b98509b3ffc2b2b9778d9074e0d9e7",
+      "snapshot": "sources/screening/stage3/competitions/barista-bench/decision-10ff4d2e255da3ae4e03/output.json"
+    },
+    {
+      "path": "stage3/competitions/barista-bench/decision-10ff4d2e255da3ae4e03/state.json",
+      "sha256": "d5218a6c245636f400597ad677875e14c8680533ba1d83072731c7e6916d953f",
+      "snapshot": "sources/screening/stage3/competitions/barista-bench/decision-10ff4d2e255da3ae4e03/state.json"
+    },
+    {
+      "path": "stage2/competitions/barista-bench/evidence/decision-10ff4d2e255da3ae4e03.json",
+      "sha256": "6d3ce2e90182499b915a1797778b55c13cb96950ad404e869638d1dfe3fc6c67",
+      "snapshot": "sources/screening/stage2/competitions/barista-bench/evidence/decision-10ff4d2e255da3ae4e03.json"
+    },
+    {
+      "path": "stage2/competitions/barista-bench/input.json",
+      "sha256": "4b6f7dfbd8ca3984b9d67f49e3cfb0db01ad3a84ec566df90dc39778d0bd7841",
+      "snapshot": "sources/screening/stage2/competitions/barista-bench/input.json"
+    },
+    {
+      "path": "stage2/competitions/barista-bench/output.json",
+      "sha256": "3faded2666b8ce67b5daedec44d4ede9af6b794809709a5859d59cbc1bb3542b",
+      "snapshot": "sources/screening/stage2/competitions/barista-bench/output.json"
+    },
+    {
+      "path": "stage2/competitions/barista-bench/state.json",
+      "sha256": "957a1a23628bb22ab9f7b1ff430b1ca8fe80eb3c382938cf97075792a8572cb1",
+      "snapshot": "sources/screening/stage2/competitions/barista-bench/state.json"
+    },
+    {
+      "path": "stage2/competitions/barista-bench/groups.json",
+      "sha256": "9e3b7f8bdc5c635f5e8c9d5f5807930726a6ff6f5080df2bba6dd55ad2fea59f",
+      "snapshot": "sources/screening/stage2/competitions/barista-bench/groups.json"
+    },
+    {
+      "path": "stage2/competitions/barista-bench/candidates.json",
+      "sha256": "6a453638d4c866fbfb34ede12052e2c0088cfcca0cef0cd5084ca976ab5930d7",
+      "snapshot": "sources/screening/stage2/competitions/barista-bench/candidates.json"
+    },
+    {
+      "path": "stage1/threads/barista-bench/670740/input.json",
+      "sha256": "1d9a3058b23070a990a07b384e7da068637240f564f88b73296f91ec7a259fd7",
+      "snapshot": "sources/screening/stage1/threads/barista-bench/670740/input.json"
+    },
+    {
+      "path": "stage1/threads/barista-bench/670740/output.json",
+      "sha256": "4684984e0dfd78878e9275680a6f80add6d507f31ee18a07fdea9197c2da2f81",
+      "snapshot": "sources/screening/stage1/threads/barista-bench/670740/output.json"
+    },
+    {
+      "path": "stage1/threads/barista-bench/670740/state.json",
+      "sha256": "553bd1961b9c0d0f43c74b1b5e4e2fa62e56ca69ebbeeb2387bd547f64fb45c1",
+      "snapshot": "sources/screening/stage1/threads/barista-bench/670740/state.json"
+    },
+    {
+      "path": "stage1/threads/barista-bench/670955/input.json",
+      "sha256": "b3cbfbbd444e142a66477517f63d7f30453863f8aabbc23cb3f5bc53a0633a62",
+      "snapshot": "sources/screening/stage1/threads/barista-bench/670955/input.json"
+    },
+    {
+      "path": "stage1/threads/barista-bench/670955/output.json",
+      "sha256": "ff423fdc119fa80321c72c5c7c809f12983ba6942fb92fff0615e7f744161833",
+      "snapshot": "sources/screening/stage1/threads/barista-bench/670955/output.json"
+    },
+    {
+      "path": "stage1/threads/barista-bench/670955/state.json",
+      "sha256": "63fe6373743a6f4f22af5655096d4a56b2c226497e79c880578153213c99d202",
+      "snapshot": "sources/screening/stage1/threads/barista-bench/670955/state.json"
+    },
+    {
+      "path": "stage1/threads/barista-bench/673699/input.json",
+      "sha256": "57fa3d505068ec5650af8d48b2caf4ba70b6406792293f14db6c73c3f7134704",
+      "snapshot": "sources/screening/stage1/threads/barista-bench/673699/input.json"
+    },
+    {
+      "path": "stage1/threads/barista-bench/673699/output.json",
+      "sha256": "29a1c816f37937f5f54b4b9107bb0a67d91df4214963308f5fee7d66229304a8",
+      "snapshot": "sources/screening/stage1/threads/barista-bench/673699/output.json"
+    },
+    {
+      "path": "stage1/threads/barista-bench/673699/state.json",
+      "sha256": "87a2a30f1e6ed83f82629013253b4f15b969e550b4257a50d576f9ed69915d54",
+      "snapshot": "sources/screening/stage1/threads/barista-bench/673699/state.json"
+    },
+    {
+      "path": "stage1/threads/barista-bench/674356/input.json",
+      "sha256": "b30b9b19cc34b992ef2f4a137c1f9bbad0af774fce4667204facc1fa756e0771",
+      "snapshot": "sources/screening/stage1/threads/barista-bench/674356/input.json"
+    },
+    {
+      "path": "stage1/threads/barista-bench/674356/output.json",
+      "sha256": "84b1626aa4a030c95121856a7ed3e443001c535e13932904297922db8e316701",
+      "snapshot": "sources/screening/stage1/threads/barista-bench/674356/output.json"
+    },
+    {
+      "path": "stage1/threads/barista-bench/674356/state.json",
+      "sha256": "61c1cb7c3d3198badad02231977621f2ac85792ded63d49992923a7c6674e1a0",
+      "snapshot": "sources/screening/stage1/threads/barista-bench/674356/state.json"
+    },
+    {
+      "path": "stage1/threads/barista-bench/679759/input.json",
+      "sha256": "1826efb0c7136a0a932c2af2e2c910a34e9222222c9194d7952fab5a77d09be3",
+      "snapshot": "sources/screening/stage1/threads/barista-bench/679759/input.json"
+    },
+    {
+      "path": "stage1/threads/barista-bench/679759/output.json",
+      "sha256": "9664325dc54691819b435166f3de190f5597ccf8653969c2954725f69fa396b7",
+      "snapshot": "sources/screening/stage1/threads/barista-bench/679759/output.json"
+    },
+    {
+      "path": "stage1/threads/barista-bench/679759/state.json",
+      "sha256": "a5df4f530f9c011e0db50f597e3da4b23694519b20c890a87691c4cfa7b368cf",
+      "snapshot": "sources/screening/stage1/threads/barista-bench/679759/state.json"
+    }
+  ],
+  "group_id": "decision-10ff4d2e255da3ae4e03",
+  "screening_run": "RQ1/results/community-2026-batch-05",
+  "selection": "Completed per-case assessment and original bundle; active per-competition groups.json. Do not mutate/regenerate the running batch index or queues."
+}

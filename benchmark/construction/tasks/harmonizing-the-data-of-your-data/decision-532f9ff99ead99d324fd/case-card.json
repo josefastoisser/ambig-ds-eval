@@ -1,0 +1,125 @@
+{
+  "A": {
+    "basis": "inferred_from_sources",
+    "id": "A",
+    "rule": "Proposed name-only rule: extract NT from ontology notation and use plain text otherwise; ignore AC in reference and prediction values. Cluster normalized names at similarity >= 0.80, compare sets of resulting entities, and average F1 across fixed evaluated (PXD, column) pairs.",
+    "support_source_ids": [
+      "harmonizing-the-data-of-your-data:thread:680135:3419753",
+      "harmonizing-the-data-of-your-data:thread:683992:3429317",
+      "harmonizing-the-data-of-your-data:page:2:Evaluation"
+    ],
+    "why_compatible": "This is a discussion-grounded proposed specification reflecting the NT-extraction and NT-sufficiency replies. Its historical deployment and exact fuzzy implementation are unverified."
+  },
+  "A_authority": {
+    "established": false,
+    "label": "Discussion-grounded proposed local rule with inspected linked-code support",
+    "reason": "Reply roles unknown; inspected unversioned code snapshot supports NT extraction but does not verify historical/deployed scorer policy. Full local implementation is researcher-selected."
+  },
+  "B": {
+    "basis": "inferred_from_sources",
+    "id": "B",
+    "rule": "Proposed accession-required rule: use the same name normalization and harmonization, but for an ontology-encoded reference entity require both a matching harmonized name and an exactly matching AC. Missing or incorrect predicted AC prevents that match. Plain-text reference entities require only the matching harmonized name. Compute set F1 using maximum one-to-one entity matching, with the same evaluated pairs and aggregation as A.",
+    "support_source_ids": [
+      "harmonizing-the-data-of-your-data:thread:683992:opening",
+      "harmonizing-the-data-of-your-data:thread:680135:opening",
+      "harmonizing-the-data-of-your-data:page:2:Evaluation"
+    ],
+    "why_compatible": "The human question explicitly proposes needing a correct accession as well as NT, and the earlier question contrasts full ontology terms with text. This supports the proposed alternative family, not verified membership in historical Theta(E_before). Missing-accession failure and treatment of plain-text references are explicitly selected researcher conventions."
+  },
+  "adaptations": [
+    "One prediction row per PXD with a JSON object of original metadata column names to unique value lists, transported in CSV. This matches entity-set evaluation without inventing sample alignments.",
+    "Keep original held-out SDRF bytes host-only; aggregate raw non-null values for scoring and training profiles without rewriting annotation strings.",
+    "Use labeled public-training publications as local holdout; official test annotations unavailable.",
+    "Publication title/full text excluding Raw Data Files determines linked study groups. Split all related PXD IDs together by stable hash of group minimum ID, seed 2026.",
+    "No expert adjudication or adaptive final thresholds.",
+    "Name harmonization and set F1 follow the screened proposal; differences from inspected scorer explicitly recorded.",
+    "Withhold inspected scorer and explicit replies to isolate accession dependence. This is labeled researcher_intervention, not a verified pre-answer reconstruction."
+  ],
+  "case_count": 1,
+  "competition_id": "harmonizing-the-data-of-your-data",
+  "group_id": "decision-532f9ff99ead99d324fd",
+  "historical_ambiguity": "insufficient_evidence",
+  "historical_replay": false,
+  "historical_verification": "partial",
+  "merge": "User-directed consolidation of overlapping automatic/final acceptance questions; retain separate dated original evidence, not an additional ambiguity case.",
+  "output_contract": [
+    "PXD",
+    "prediction"
+  ],
+  "prediction_json": "Object: exact metadata header -> list of strings; one row per held-out PXD. All keys fixed from public source schema.",
+  "reconstruction_basis": "Discussion-grounded proposals with a researcher-created task gap. Current linked scorer and explicit acceptance replies are deliberately absent from agent-facing evidence; no historical omission is claimed.",
+  "reconstruction_route": "researcher_intervention",
+  "remaining_inclusion_gates": [
+    "Human review of matched construction and final dataset inclusion.",
+    "Historical pre-answer documents and deployed evaluator versions unavailable.",
+    "Reply-author authority and inspected code revision/deployment not independently verified.",
+    "Different local fuzzy/F1 conventions prevent claiming exact historical scorer reproduction.",
+    "No operational expert-review policy; final competition ranking remains outside scope.",
+    "Annotation consistency and source-title grouping coverage need scientific review.",
+    "Publication/competition terms must be reviewed before external redistribution."
+  ],
+  "researcher_choices": [
+    "Use A as the default proposed resolved specification; do not label either rule an authoritative Kaggle policy.",
+    "Restrict the varying decision to automatic accession dependence. Keep final expert review, later adaptive thresholds, column-header mapping, and reference construction outside the comparison.",
+    "Parse well-formed semicolon-delimited AC= and NT= fields; trim field values. A value without NT is treated as plain text. Preserve AC as a case-sensitive identifier and normalize names by trimming and case-folding.",
+    "Instantiate the source's string-similarity family with normalized Levenshtein similarity 1-d(x,y)/max(len(x),len(y)), with identical strings assigned similarity 1. Use threshold 0.80 and connected components of the combined reference/prediction name graph separately within each evaluated pair. This implementation is researcher-selected, not recovered historical code.",
+    "For A, deduplicate by harmonized name. For B, deduplicate by (harmonized name, AC), with missing AC represented by null. B uses maximum-cardinality bipartite matching: names must share a component, and a reference AC, when present, must equal the prediction AC. A's set intersection is equivalently one-to-one matching of its deduplicated entities.",
+    "For both rules use F1=2TP/(number of reference entities + number of predicted entities), assigning F1=1 when both sets are empty. Average over the same reference-derived evaluated pairs. Missing predictions remain valid outputs but receive no entity match.",
+    "Hold PXD grouping, unique non-null extraction, duplicate-header handling, null conventions, the Not Applicable coverage mask, and submission schema fixed. Freeze the mask from the reference so predictions cannot change which pairs are evaluated.",
+    "Use the actual public files when preparing the package; do not invent a reference row or alter annotation contents. Ontology-encoded training examples described in the discussion can support a labeled public-data reconstruction rather than a private-test replay.",
+    "Expose ordinary task and scoring documentation, not participant questions or this assessment. Any use of current wording is labeled reconstructed evidence rather than contemporary documentation. If a subsequently recovered historical answer must be removed to create the ambiguous package, relabel that operation researcher_intervention."
+  ],
+  "resolution": {
+    "authority_basis": null,
+    "date": null,
+    "evidence": [],
+    "rule": null,
+    "status": "no_verified_clarification"
+  },
+  "scope": "Publication-to-metadata entity extraction, automatic scoring only. No expert review, later threshold changes or final-rank reconstruction.",
+  "seed": 2026,
+  "shared_conventions": {
+    "F1": "2TP/(reference entities+predicted entities), with 1 for both empty; equal mean over reference-defined evaluated pairs.",
+    "deduplication": "A: component ID only. B: (component ID,AC) with null for no accession; maximum-cardinality one-to-one matching, requiring AC equality only when reference AC exists.",
+    "mask": "Original reference columns excluding ID, PXD, Raw Data File and Usage. All-Not Applicable pairs excluded from the fixed reference mask. Empty strings and literal nan treated as null. Duplicate suffix headers preserved as separate fields; predictions never change coverage.",
+    "name_matching": "Casefold and trim; normalized Levenshtein >=0.80; connected components on combined reference/predicted names separately per fixed PXD/column pair.",
+    "parser": "Well-formed semicolon key=value fields with exactly one nonempty uppercase NT and at most one nonempty uppercase AC. Extra well-formed fields ignored. Invalid encodings and values without NT are plain text; AC is case-sensitive.",
+    "plain_reference": "Only names required under both rules. Missing keys are empty predictions and penalized; unknown keys rejected."
+  },
+  "source_event_dates": {
+    "harmonizing-the-data-of-your-data:page:0:data-description": "2026-10-13T13:20:49.116518+00:00",
+    "harmonizing-the-data-of-your-data:page:1:Description": "2026-10-13T13:20:49.116518+00:00",
+    "harmonizing-the-data-of-your-data:page:2:Evaluation": "2026-10-13T13:20:49.116518+00:00",
+    "harmonizing-the-data-of-your-data:page:3:rules": "2026-10-13T13:20:49.116518+00:00",
+    "harmonizing-the-data-of-your-data:page:4:abstract": "2026-10-13T13:20:49.116518+00:00",
+    "harmonizing-the-data-of-your-data:page:5:foundational-rules": "2026-10-13T13:20:49.116518+00:00",
+    "harmonizing-the-data-of-your-data:page:6:Sponsors": "2026-10-13T13:20:49.116518+00:00",
+    "harmonizing-the-data-of-your-data:page:7:Prizes": "2026-10-13T13:20:49.116518+00:00",
+    "harmonizing-the-data-of-your-data:thread:670893:3399261": "2026-01-30T14:21:00.257Z",
+    "harmonizing-the-data-of-your-data:thread:670893:opening": "2026-01-30T04:14:26.434Z",
+    "harmonizing-the-data-of-your-data:thread:674908:3409457": "2026-02-23T01:19:41.673Z",
+    "harmonizing-the-data-of-your-data:thread:674908:3413760": "2026-02-25T05:59:01.343Z",
+    "harmonizing-the-data-of-your-data:thread:674908:3431347": "2026-03-30T00:20:25.587Z",
+    "harmonizing-the-data-of-your-data:thread:674908:3431631": "2026-03-30T12:21:17.993Z",
+    "harmonizing-the-data-of-your-data:thread:674908:3431633": "2026-03-30T12:23:35.940Z",
+    "harmonizing-the-data-of-your-data:thread:674908:opening": "2026-02-22T17:59:56.498Z",
+    "harmonizing-the-data-of-your-data:thread:680135:3419753": "2026-03-11T16:18:54.763Z",
+    "harmonizing-the-data-of-your-data:thread:680135:3420378": "2026-03-13T06:14:38.343Z",
+    "harmonizing-the-data-of-your-data:thread:680135:3421589": "2026-03-15T21:56:39.180Z",
+    "harmonizing-the-data-of-your-data:thread:680135:3422259": "2026-03-17T10:28:16.153Z",
+    "harmonizing-the-data-of-your-data:thread:680135:3422260": "2026-03-17T10:30:02.260Z",
+    "harmonizing-the-data-of-your-data:thread:680135:3423038": "2026-03-18T05:33:03.800Z",
+    "harmonizing-the-data-of-your-data:thread:680135:3423327": "2026-03-18T12:41:39.147Z",
+    "harmonizing-the-data-of-your-data:thread:680135:opening": "2026-03-05T23:45:18.676Z",
+    "harmonizing-the-data-of-your-data:thread:683992:3429317": "2026-03-26T15:58:16.917Z",
+    "harmonizing-the-data-of-your-data:thread:683992:3429721": "2026-03-27T06:38:57.590Z",
+    "harmonizing-the-data-of-your-data:thread:683992:opening": "2026-03-23T09:55:14.812Z",
+    "harmonizing-the-data-of-your-data:thread:686554:opening": "2026-03-31T17:49:50.243Z",
+    "harmonizing-the-data-of-your-data:thread:688827:opening": "2026-04-07T02:17:46.514Z",
+    "harmonizing-the-data-of-your-data:thread:694356:opening": "2026-04-24T13:35:48.560Z"
+  },
+  "split_plan": "Group studies sharing normalized full publication body or title; hash 2026:minimum_PXD integer modulo 5 == 0 holds out group. No outcome/performance-based selection.",
+  "supporting_group_ids": [
+    "decision-7bd8550610459e847815"
+  ]
+}

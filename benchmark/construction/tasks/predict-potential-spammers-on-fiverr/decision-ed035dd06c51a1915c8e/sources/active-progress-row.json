@@ -1,0 +1,24 @@
+[
+  {
+    "competition_id": "predict-potential-spammers-on-fiverr",
+    "group_id": "decision-ed035dd06c51a1915c8e",
+    "evaluation_decision": "Whether the leaderboard used F1 or accuracy during the initial scoring complaints, before the reported rescoring.",
+    "candidate_count": 3,
+    "status": "complete",
+    "requested_model": "openai_gpt61_sol",
+    "returned_model": "openai_gpt61_sol",
+    "assessment_path": "stage3/competitions/predict-potential-spammers-on-fiverr/decision-ed035dd06c51a1915c8e/output.json",
+    "evidence_path": "stage2/competitions/predict-potential-spammers-on-fiverr/evidence/decision-ed035dd06c51a1915c8e.json",
+    "human_question": "observed",
+    "ambiguity": "insufficient_evidence",
+    "reconstruction": "ready_to_prepare",
+    "consequence": "illustrative_witness_only",
+    "rq1_recommendation": "include_after_human_review",
+    "pilot_recommendation": "ready_to_prepare",
+    "historical_verification": "partial",
+    "reconstruction_route": "researcher_intervention",
+    "preparation_priority": "high",
+    "priority_reason": "F1/macro F1 and accuracy are independently named in the recovered discussions and documentation. Both can score the same binary outputs with labels and row coverage fixed, and the toy establishes a concrete reversal mechanism. Class averaging, zero-denominator handling, integer predictions, and row matching are explicitly frozen as researcher choices. This is preparation-ready as a labeled intervention, not confirmed historical ambiguity or demonstrated task impact. The group is not policy-change-only because the July 31 question asks which existing metric is used, although the August 1 complaint also requests a change.",
+    "resolution_status": "no_verified_clarification"
+  }
+]

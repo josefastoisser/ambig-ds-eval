@@ -1,0 +1,124 @@
+{
+  "schema_version": "2.3",
+  "competition_id": "ext-market",
+  "group_id": "decision-bf8faf28653e58f8b254",
+  "assessment": {
+    "group_id": "decision-bf8faf28653e58f8b254",
+    "evaluation_decision": "Whether constant-prediction submissions were scored on a subset whose class proportions differed from the published test distribution.",
+    "human_question": {
+      "status": "observed",
+      "summary": "Lucas Morin questioned the test class-0 distribution after observing unexpected scores for constant predictions. The opening does not explicitly ask which scoring subset was used.",
+      "evidence": [
+        {
+          "source_id": "ext-market:thread:419324:opening",
+          "quote": "However, the score seems to be different from what I exepected."
+        },
+        {
+          "source_id": "ext-market:thread:419324:opening",
+          "quote": "I am not sure if the distribution of 0 in the test is correct."
+        }
+      ]
+    },
+    "pre_clarification_point": "ext-market:thread:419324:opening, posted 2023-06-25T10:41:16.530Z, before the reported file and metric updates in ext-market:thread:419326:2317262.",
+    "evidence": [
+      {
+        "source_id": "ext-market:thread:419324:opening",
+        "quote": "Full of 2: 0.98484<br>\nFull of 1: 0.00012<br>\nfull of 0:  0",
+        "supports": "The recovered opening supplies all three reported constant-prediction scores."
+      },
+      {
+        "source_id": "ext-market:page:2:Evaluation",
+        "quote": "Also I want to say that distribution of test set is this:\n\n2    98.987625\n1     0.802046\n0     0.210330",
+        "supports": "The current Evaluation snapshot supplies class proportions, but its historical availability is unknown."
+      },
+      {
+        "source_id": "ext-market:page:2:Evaluation",
+        "quote": "The evaluation metric for this competition is Mean F1-Score.",
+        "supports": "The current wording names F1 without an operational averaging definition."
+      },
+      {
+        "source_id": "ext-market:thread:419326:2317262",
+        "quote": "I've updated test and submission files, also checked them: 0s are inside. Also I changed metrics to macro avg f1, because it gives better look at model behavior",
+        "supports": "A later reply reports file updates and a metric replacement, not clarification of an unchanged scoring rule."
+      },
+      {
+        "source_id": "ext-market:thread:419326:2319802",
+        "quote": "Regarding the change of metric, I am affraid that kaggle hasn't updated the score… thus I am appearing with my old 0.98 score.",
+        "supports": "A participant reported that the old score remained after the announced metric change."
+      },
+      {
+        "source_id": "ext-market:thread:419933:opening",
+        "quote": "split the competition into two distinct tracks",
+        "supports": "The later announcement concerns separate classification tracks, not a documented public/private scoring mask for the original task."
+      }
+    ],
+    "history": {
+      "verification": "partial",
+      "before": "The dated opening establishes an observed discrepancy report and three baseline scores. Neither the historical Evaluation wording nor the evaluated row set, exact scorer, score precision convention, or reference labels is recovered. Current class proportions cannot silently be treated as documentation available on June 25. There is no recovered instruction specifying competing scoring subsets.",
+      "reply": "On June 25 at 14:48:09.147Z, an author with unknown role reported updating test/submission files, finding class-0 entries, and changing the metric to macro F1. This does not establish the prior metric, the original scored subset, or whether reference annotations changed. On June 27, Lucas reported stale scores. The June 28 split announcement describes two linked competitions with different classification tasks; it does not establish an original-competition scoring-subset change. Author authority and historical edits remain unverified.",
+      "classification": [
+        "uncertain_history",
+        "rule_change"
+      ]
+    },
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": {
+      "verdict": "insufficient_evidence",
+      "reason": "The human discrepancy is documented, but no two substantive scoring-subset rules are supported. A mismatch in class proportions is not itself a coverage specification. Moreover, support-weighted F1 provides a close mathematical explanation of the reported scores using the current published proportions, without invoking a different subset. The subsequent macro-F1 statement explicitly reports a change and cannot establish macro F1 as a competing interpretation of the earlier rule. Historical uncertainty therefore remains, but confirmed coverage ambiguity is not established.",
+      "interpretations": []
+    },
+    "reconstruction": {
+      "status": "exclude",
+      "route": "undetermined",
+      "researcher_choices": [
+        "Keep the assessed decision limited to scoring coverage and class proportions; do not substitute a weighted-versus-macro metric replacement for an unresolved coverage rule.",
+        "Treat support-weighted F1 calculations only as a diagnostic hypothesis, not as Kaggle's verified historical implementation.",
+        "Do not invent a public/private split, minority-exclusion mask, or alternate random split realization.",
+        "Do not treat the separate linked classification competitions as matched evaluations of the same outputs and annotations."
+      ],
+      "ambiguous_package": null,
+      "resolved_addition": null,
+      "matched_comparison_blockers": [
+        "No source-supported pair of operational scoring masks or coverage policies is available.",
+        "The file-update report does not establish whether the test inputs or reference annotations were held fixed."
+      ],
+      "missing_sources": [
+        "Historical scorer configuration and the evaluated row mask applicable to the June 25 baseline submissions.",
+        "Submission score records identifying the evaluation partition and score precision convention.",
+        "Historical Evaluation wording available before the opening question.",
+        "Original and updated test/submission file versions, with documentation of what the June 25 update changed."
+      ]
+    },
+    "consequence": {
+      "status": "not_established",
+      "mechanism": "A systematic scoring mask that excludes or reweights minority-class rows could favor a majority-only output over a minority-sensitive output. However, no such alternative mask is recovered here, so this is not a supported matched-pair consequence.",
+      "evidence_or_witness": "Diagnostic mathematical reasoning, not a ranking-reversal witness: for an all-class-k prediction, class-k F1 is 2p_k/(1+p_k), and support-weighted multiclass F1 is 2p_k^2/(1+p_k). Using the current Evaluation proportions as fractions gives approximately 0.984840 for all 2, 0.00012763 for all 1, and 0.00000883 for all 0. These are close to the reported 0.98484, 0.00012, and 0, although exact agreement depends on unknown score-display precision and historical applicability of those proportions. This weakens the need for a different-subset explanation; it does not verify the scorer or demonstrate any ranking reversal.",
+      "empirical_check": "First recover the original score records, scorer, and evaluated row mask; reproduce the three constant scores with the actual label proportions and display precision. Only if two source-supported coverage policies emerge should fixed majority-oriented and minority-sensitive outputs be scored under both, keeping the full reference annotations unchanged. Report delta_A=S_A(P)-S_A(Q) and delta_B=S_B(P)-S_B(Q), including signs and margins. No matched-rule ranking margins are currently available. Do not count random split variation alone as a systematic coverage-policy consequence."
+    },
+    "prioritization": {
+      "fixed_annotations": true,
+      "policy_change_only": false,
+      "alternatives_supported": false,
+      "operationalizable": false,
+      "isolatable": false,
+      "reason": "The original question is a diagnostic evaluation request, not solely a request to replace a known rule. Coverage comparisons could hold annotations fixed, but the sources provide no defensible pair of masks. The later file updates are not shown to preserve inputs or annotations, and the macro-F1 replacement cannot supply a second coverage interpretation. Thus this group is excluded from benchmark preparation on the supplied evidence, independently of its usefulness in the question corpus."
+    },
+    "rq1_recommendation": "include_after_human_review",
+    "next_action": "Retain the observed evaluation-discrepancy question for RQ1 with an uncertain-history/possible-bug diagnostic label, not as confirmed ambiguity. If further investigation is pursued, recover the original scorer and baseline score records before proposing any coverage alternative."
+  },
+  "upstream_corrections": [
+    "The Constant Baselines opening is recovered, including predictions and scores; its listing as missing evidence is stale.",
+    "Both related threads are recovered. Their contents should no longer be listed as wholly missing.",
+    "The candidate's scoring-subset interpretation is a researcher hypothesis: the human explicitly questioned the class-0 distribution, not a particular subset policy.",
+    "The reported constant scores are closely explained by support-weighted F1 using the current published distribution. Unexpected scores alone do not establish an incorrect class-0 proportion or coverage ambiguity.",
+    "The June 25 reply explicitly reports changing the metric to macro F1 and updating files. It must not be presented as an authoritative clarification of the unchanged earlier metric; the author's role is also unverified.",
+    "The Competition Split Announcement concerns separate linked classification tasks, not recovered evidence of a public/private evaluation split or a changed scoring mask within ext-market.",
+    "The target/signal opening proposes a different numeric encoding; it does not itself establish a scoring-subset rule or clarification of class proportions."
+  ]
+}

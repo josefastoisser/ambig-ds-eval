@@ -1,0 +1,310 @@
+{
+  "schema_version": "2.0",
+  "competition_id": "data-science-osaka-summer-2025",
+  "decision_group": {
+    "evaluation_decision": "Whether test218 is included in scoring despite lacking a visibly masked target dialogue and requiring a submission prediction.",
+    "candidate_uids": [
+      "data-science-osaka-summer-2025::591242::q1"
+    ],
+    "historical_period": {
+      "start": null,
+      "end": null,
+      "description": "Coverage questioned on 2025-07-26. The supplied reply says test218 will be excluded from scoring while remaining required in submissions; the reply date and exclusion's effective date are not established."
+    },
+    "additional_thread_ids": [
+      "591044"
+    ],
+    "document_source_ids": [
+      "data-science-osaka-summer-2025:page:0:data-description",
+      "data-science-osaka-summer-2025:page:2:Evaluation",
+      "data-science-osaka-summer-2025:page:3:rules"
+    ],
+    "uncertainty_notes": [
+      "Keep submission-row retention and scoring coverage together here: the candidate asks about their interaction for the same anomalous test item, rather than two independent evaluation decisions.",
+      "The reply describes a prospective exclusion; do not treat it as proof that test218 was already excluded when the question was posted.",
+      "Thread 591044 is a metadata-based retrieval suggestion because its title concerns evaluation metrics; its relevance to test218 is unverified."
+    ],
+    "missing_evidence": [
+      "The contemporaneous test218 image and sample submission to verify the missing mask and required prediction.",
+      "The date and author authority of reply 3254823, and the remaining supplied thread comment 3254924.",
+      "Evaluator evidence establishing whether and when test218 was excluded, including any effects on previously scored submissions.",
+      "Contemporaneous versions of the data-description and Evaluation pages; supplied document publication and version dates are unknown."
+    ],
+    "group_id": "decision-fffd9e0b1740c7bf9fed"
+  },
+  "candidate_questions": [
+    {
+      "candidate_id": "q1",
+      "evaluation_decision": "Whether page test218 should be evaluated when its image has no visibly masked target dialogue but a prediction is required in the submission.",
+      "type_tags": [
+        "coverage"
+      ],
+      "human_question": [
+        {
+          "source_id": "data-science-osaka-summer-2025:thread:591242:opening",
+          "quote": "さて、sample_submissionファイルにおいてtestデータの218ページへの予測を指定いただいてますが、testデータセットの画像では218ページには生成対象セリフがないように見受けられます。<br>\n一方で、提出ファイルでは218ページ目への予測が必須の制限がかけられてるように認識しております（違っていたらすいません。）<br>\nお手数おかけして申し訳ありませんがご確認お願いします"
+        }
+      ],
+      "why_in_scope": "In context, the request concerns a required prediction with no apparent target, not submission formatting alone. The reply explicitly distinguishes retaining the row in the submission from excluding it from scoring.",
+      "alternatives_explicitly_mentioned": [],
+      "reply_evidence": [
+        {
+          "source_id": "data-science-osaka-summer-2025:thread:591242:3254823",
+          "quote": "すみません！赤塗りをしそびれていたようです。採点対象に含まれないようにいたしますが、提出にはそのまま含めていただけますようお願いいたします。"
+        }
+      ],
+      "task_evidence": [
+        {
+          "source_id": "data-science-osaka-summer-2025:page:0:data-description",
+          "quote": "- `test/*png`: テストデータ, マスクされた台詞が予測・生成対象です。"
+        }
+      ],
+      "context_flags": [
+        "answered",
+        "possible_bug",
+        "possible_rule_change",
+        "unclear_history"
+      ],
+      "stage2_question": "Check the contemporaneous image, submission template, and evaluator treatment of test218 to distinguish a masking error and subsequent scoring exclusion from unclear evaluation coverage; also verify the reply author's authority and when exclusion took effect.",
+      "candidate_uid": "data-science-osaka-summer-2025::591242::q1",
+      "competition_id": "data-science-osaka-summer-2025",
+      "thread_id": "591242",
+      "question_dates": [
+        {
+          "source_id": "data-science-osaka-summer-2025:thread:591242:opening",
+          "created_at": "2025-07-26T13:37:21.397Z"
+        }
+      ]
+    }
+  ],
+  "task_documents": [
+    {
+      "source_id": "data-science-osaka-summer-2025:page:0:data-description",
+      "page_name": "data-description",
+      "url": "https://www.kaggle.com/competitions/data-science-osaka-summer-2025/overview/data-description",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T02:22:23.874263+00:00",
+      "text": "*English follows Japanese.*\n### メインデータ\n- `train/*.png`: 学習用データ, 何らか情報を抽出して学習したり、台詞をマスクして評価に用いるなど、コンペ目的に自由に使用してください。\n- `test/*png`: テストデータ, マスクされた台詞が予測・生成対象です。\n- `sample_submission.csv`: 提出フォーマット確認用サンプル（このcsvのquoteに生成した台詞を代入すると間違いが起こりにくいです。） \n\n### 注意事項\n- 本データセットは本コンペティション目的に特別にご提供頂いております。他の目的に使用しないでください。\n- EDAをPublicに共有する際はサンプリングして実施してください。\n\n---\n\n### Main Data\n- `train/*.png`: Training data files that can be freely utilized for competition purposes, such as extracting information for training, masking dialogue for evaluation, or any other competition-related tasks.\n- `test/*.png`: Test data files containing masked dialogue that needs to be predicted and generated.\n- `sample_submission.csv`: A template file for submission format verification (inserting your generated dialogue into the 'quote' column of this CSV helps minimize formatting errors).\n\n### Important Notes\n- This dataset has been specially provided exclusively for this competition. Any use outside of competition purposes is strictly prohibited.\n- When sharing Exploratory Data Analysis (EDA) publicly, please ensure to use sampled data rather than the complete dataset."
+    },
+    {
+      "source_id": "data-science-osaka-summer-2025:page:1:Description",
+      "page_name": "Description",
+      "url": "https://www.kaggle.com/competitions/data-science-osaka-summer-2025/overview/Description",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T02:22:23.874263+00:00",
+      "text": "*English follows Japanese.*\n\n従来、Kaggleに代表される予測コンペでは、あらかじめ定められた「正解データ（ground truth）」を、いかに正確に予測するかを競ってきました。しかし、機械学習を取り巻くパラダイムは、生成AIの隆盛とともに大きく変化しています。生成AIの波がKaggleにも押し寄せて久しい2025年、私たちは「正解データ」を超えた新たな次元へ踏み出す時が来ているのかもしれません。\n\n本コンペティションでは、漫画の台詞生成に挑戦していただきます。そのためには単に単一画像から文字や状況を読み取るだけではなく、ストーリー全体を通じた伏線の配置とその回収、そして登場人物の繊細な感情の機微までを深く理解し表現することが求められます。\n\nさらに、本コンペティションでは、正解データを忠実に再現するだけでは及第点にとどまります。それを超えるクオリティとオリジナリティ、すなわち正解データの先にある何かを生み出すことこそが、最も高く評価されるポイントです。皆さんの創造性と技術が融合した、魅力的で革新的な台詞をお待ちしています。\n\n---\n\nTraditionally, prediction competitions such as those hosted on Kaggle have challenged participants to forecast predefined “ground-truth” data as accurately as possible. Yet the machine-learning landscape has shifted dramatically with the rise of generative AI. Now, in 2025—after years of generative models making waves on Kaggle—it may be time for us to step beyond “ground truth” into an entirely new dimension.\n\nIn this competition, you will tackle the task of generating manga dialogue. Success demands far more than extracting text or context from a single image: you must weave foreshadowing and payoffs throughout the entire storyline while capturing the subtle emotional nuances of each character.\n\nSimply reproducing the ground-truth lines will earn only a passing score. The highest marks will go to entries that transcend the originals, offering superior quality and originality—something that ventures beyond the given answers. We eagerly await the fresh, compelling, and innovative dialogue born from the fusion of your creativity and technical skill."
+    },
+    {
+      "source_id": "data-science-osaka-summer-2025:page:2:Evaluation",
+      "page_name": "Evaluation",
+      "url": "https://www.kaggle.com/competitions/data-science-osaka-summer-2025/overview/Evaluation",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T02:22:23.874263+00:00",
+      "text": "*English follows Japanese*\n\n## 日本語版\n\n### 評価指標\n\nこのコンペティションでは、**LLM-as-a-Judge**（大規模言語モデルを評価者として用いる手法）により、提出された台詞を以下の3つの観点から評価します：\n\n*   **文脈適合度 (Context)**: シーンの状況にどれだけ合っているか（0〜10点）\n*   **ロマンティックさ (Romantic)**: 百合漫画としてどれだけ魅力的か（0〜10点）\n*   **独創性 (Originality)**: 表現がどれだけ新鮮で独創的か（0〜10点）\n\n#### スコアの計算\n\n各台詞 \\\\(i\\\\) に対して、LLMが3つの評価スコアを出力します：\n\n<p>\\[\n[S_{\\text{context}, i}, S_{\\text{romantic}, i}, S_{\\text{originality}, i}] = \\text{Qwen3}(\\text{prediction}_i, \\text{ground truth}_i, \\text{context}_i)\n\\]</p>\n\n**改善された評価式**では、文脈適合度が一定水準に達しない場合、ロマンティックさと独創性のスコアは考慮されません：\n\n各台詞のスコア：\n<p>\\[\n\\text{Score}_i = \\frac{S_{\\text{context}, i} + \\text{Bonus}_i \\times (S_{\\text{romantic}, i} + S_{\\text{originality}, i})}{3}\n\\]</p>\n\nここで、\\\\(\\text{Bonus}_i\\\\) は文脈適合度による係数です：\n<p>\\[\n\\text{Bonus}_i = \\begin{cases} \n1.0 & \\text{if } S_{\\text{context}, i} \\geq 3 \\\\\n0.0 & \\text{if } S_{\\text{context}, i} < 3\n\\end{cases}\n\\]</p>\n\n**多様性ペナルティ**も導入されており、類似した台詞を大量に提出した場合にペナルティが適用されます：\n\n<p>\\[\n\\text{FinalScore} = \\text{DiversityPenalty} \\times \\frac{1}{N} \\sum_{i=1}^{N} \\text{Score}_i\n\\]</p>\n\n#### 注意事項\n\n* 予測結果は台詞当たり最大40字以内です\n* **文脈適合度が3未満の場合、ロマンティックさと独創性は評価されません**\n* **類似した台詞の大量提出は強いペナルティの対象となります**\n* LLM評価には時間がかかるため、締切に余裕を持って提出してください\n* 実験的な取り組みのため、エラー時は台詞長を控えめにする・時間を空けるなどお試しください\n\n---\n\n## English Version\n\n### Evaluation Metric\n\nThis competition adopts an **LLM-as-a-Judge** approach: a large language model evaluates every submitted line on the three criteria below, each scored from 0 to 10.\n\n* **Contextual Fit (Context)** – How well does the line match the scene's situation?\n* **Romantic Appeal (Romantic)** – How compelling is it as yuri-manga dialogue?\n* **Originality (Originality)** – How fresh and inventive is the expression?\n\n#### Score Computation\n\nFor each line \\\\(i\\\\), the LLM outputs a triplet of scores:\n\n$$\n[S_{\\text{context}, i},\\; S_{\\text{romantic}, i},\\; S_{\\text{originality}, i}]\n      = \\text{Qwen3}(\\text{prediction}_i,\\; \\text{ground truth}_i,\\; \\text{context}_i)\n$$\n\n**The improved evaluation formula** discards romantic and originality scores when contextual fit fails to meet a minimum threshold:\n\nIndividual line score:\n<p>\\[\n\\text{Score}_i = \\frac{S_{\\text{context}, i} + \\text{Bonus}_i \\times (S_{\\text{romantic}, i} + S_{\\text{originality}, i})}{3}\n\\]</p>\n\nWhere \\\\(\\text{Bonus}_i\\\\) is the contextual fit coefficient:\n<p>\\[\n\\text{Bonus}_i = \\begin{cases} \n1.0 & \\text{if } S_{\\text{context}, i} \\geq 3 \\\\\n0.0 & \\text{if } S_{\\text{context}, i} < 3\n\\end{cases}\n\\]</p>\n\n**A diversity penalty** is also introduced to penalize submissions with many similar lines:\n\n<p>\\[\n\\text{FinalScore} = \\text{DiversityPenalty} \\times \\frac{1}{N} \\sum_{i=1}^{N} \\text{Score}_i\n\\]</p>\n\n#### Practical Notes\n\n* Predicted output for each line of dialogue must be no more than 40 characters\n* **Lines with contextual fit < 3 will have their romantic and originality scores discarded**\n* **Mass submission of similar lines will incur severe penalties**\n* LLM judging can be time-consuming; submit early enough to avoid last-minute delays\n* Because this evaluation is experimental, occasional errors may occur. If you encounter issues, try shortening your lines or resubmitting after a short interval"
+    },
+    {
+      "source_id": "data-science-osaka-summer-2025:page:3:rules",
+      "page_name": "rules",
+      "url": "https://www.kaggle.com/competitions/data-science-osaka-summer-2025/overview/rules",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T02:22:23.874263+00:00",
+      "text": "Sorry, this is an internal competition. Limited member only.\nIf you are not invited, you cannot join this competition. Thank you for your understanding.\n \n - 最終的な順位は、コンペ終了後に公開される「Private Leaderboard」に基づきます。コンペ中に参照できる「Public Leaderboard」は途中の参考スコアです。Privateが全テストデータのおよそ60%、Publicが残りの40%のデータに基づいて算出されます。\n - 1日のsubmit回数は最大5回です。最終submissionは2つ選択可能です。\n - チーム結成の可否については、別途運営の指示に従ってください（仕様上は5名に設定しています）。\n - 外部データの利用は不可とします。\n - パブリックに公開されているPretrained weightsは外部データに含めませんので利用可能です。\n - ChatGPT等のAPIによるデータ生成等は翻訳含めて不可です（ブレストやコーディングの補助など間接的な利用はOK）。\n - テストデータに対するハンドラベリング（目検・耳検によるラベルづけ）は禁止いたします。\n - 商用ツールによる予測実行は不可とします。ChatGPT Pro等に全てやらせるのは勉強にならないのでダメです。\n - 本コンペに関する知見の情報交換を行う場合には必ず本コンペのDiscussionないしオフィシャルのフォローアップ会で行ってください。\n - 是非ともコンペ終了後にNotebookの公開設定をPublicにしましょう。Kaggleコミュニティ全体に貢献しましょう。\n - コンペの作問にあたり、本コンペのために特別にご提供頂いた漫画原稿を使用させていただいております。元ネタを読むことは禁止されませんが、コンペ目的には用いないでください。また、コンペの枠組みを超えて拡散しないでください。\n - フェアプレーの精神にのっとり、データサイエンスのスキルで戦ってください。ズルをしないようにしてください。\n - Prompt Injection等は絶対禁止です。スコアリング環境の計算時間上限とリソースに余裕がなく、対策を組み込むのが難しいので性善説に頼らざるを得ません。可能な範囲で提出ファイルのチェックもしますが、チートしないでください。"
+    },
+    {
+      "source_id": "data-science-osaka-summer-2025:page:4:foundational-rules",
+      "page_name": "foundational-rules",
+      "url": "https://www.kaggle.com/competitions/data-science-osaka-summer-2025/overview/foundational-rules",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T02:22:23.874263+00:00",
+      "text": "The following Kaggle Competition Foundational Rules (“ Foundational Rules ”) apply to every competition regardless of whether the Sponsor creates competition-specific rules. Any competition-specific rules provided by the Sponsor are in addition to these rules, and in the case of any conflict or inconsistency, these Foundational Rules control and nullify contrary competition-specific rules.\n###GENERAL COMPETITION RULES - BINDING AGREEMENT\n####1. ELIGIBILITY\na. To be eligible to enter the Competition, you must be:</h5>\n1. a registered account holder at Kaggle.com; </h6>\n2. the older of 18 years old or the age of majority in your jurisdiction of residence (unless otherwise agreed to by Competition Sponsor and appropriate parental/guardian consents have been obtained by Competition Sponsor); </h6>\n3. not a resident of Crimea, so-called Donetsk People's Republic (DNR) or Luhansk People's Republic (LNR), Cuba, Iran, Syria, or North Korea; and</h6>\n4. not a person or representative of an entity under U.S. export controls or sanctions (see: [https://www.treasury.gov/resourcecenter/sanctions/Programs/Pages/Programs.aspx][1]).</h6>\n\nb. Competitions are open to residents of the United States and worldwide, except that if you are a resident of Crimea, so-called Donetsk People's Republic (DNR) or Luhansk People's Republic (LNR), Cuba, Iran, Syria, North Korea, or are subject to U.S. export controls or sanctions, you may not enter the Competition. Other local rules and regulations may apply to you, so please check your local laws to ensure that you are eligible to participate in skills-based competitions. The Competition Host reserves the right to forego or award alternative Prizes where needed to comply with local laws. If a winner is located in a country where prizes cannot be awarded, then they are not eligible to receive a prize.</h5>\n\nc. If you are entering as a representative of a company, educational institution or other legal entity, or on behalf of your employer, these rules are binding on you, individually, and the entity you represent or where you are an employee. If you are acting within the scope of your employment, or as an agent of another party, you warrant that such party or your employer has full knowledge of your actions and has consented thereto, including your potential receipt of a Prize. You further warrant that your actions do not violate your employer's or entity's policies and procedures.</h5>   \n\nd. The Competition Sponsor reserves the right to verify eligibility and to adjudicate on any dispute at any time. If you provide any false information relating to the Competition concerning your identity, residency, mailing address, telephone number, email address, ownership of right, or information required for entering the Competition, you may be immediately disqualified from the Competition.</h5>\n\n####2. SPONSOR AND HOSTING PLATFORM\n\na. The Competition is sponsored by Competition Sponsor named above. The Competition is hosted on behalf of Competition Sponsor by Kaggle Inc. (\"Kaggle\"). Kaggle is an independent contractor of Competition Sponsor, and is not a party to this or any agreement between you and Competition Sponsor. You understand that Kaggle has no responsibility with respect to selecting the potential Competition winner(s) or awarding any Prizes. Kaggle will perform certain administrative functions relating to hosting the Competition, and you agree to abide by the provisions relating to Kaggle under these Rules. As a Kaggle.com account holder and user of the Kaggle competition platform, remember you have accepted and are subject to the Kaggle Terms of Service at [www.kaggle.com/terms][2] in addition to these Rules.</h5>\n\n####3. COMPETITION PERIOD\na. For the purposes of Prizes, the Competition will run from the Start Date and time to the Final Submission Deadline (such duration the “Competition Period”). The Competition Timeline is subject to change, and Competition Sponsor may introduce additional hurdle deadlines during the Competition Period. Any updated or additional deadlines will be publicized on the Competition Website. It is your responsibility to check the Competition Website regularly to stay informed of any deadline changes. YOU ARE RESPONSIBLE FOR DETERMINING THE CORRESPONDING TIME ZONE IN YOUR LOCATION.</h5>\n\n####4. COMPETITION ENTRY\na. NO PURCHASE NECESSARY TO ENTER OR WIN. To enter the Competition, you must register on the Competition Website prior to the Entry Deadline, and follow the instructions for developing and entering your Submission through the Competition Website. Your Submissions must be made in the manner and format, and in compliance with all other requirements, stated on the Competition Website (the \"Requirements\"). Submissions must be received before any Submission deadlines stated on the Competition Website. Submissions not received by the stated deadlines will not be eligible to receive a Prize.</h5>\nb. Submissions may not use or incorporate information from hand labeling or human prediction of the validation dataset or test data records.</h5>\nc. If the Competition is a multi-stage competition with temporally separate training and/or test data, one or more valid Submissions may be required during each Competition stage in the manner described on the Competition Website in order for the Submissions to be Prize eligible.</h5>\nd. Submissions are void if they are in whole or part illegible, incomplete, damaged, altered, counterfeit, obtained through fraud, or late. Competition Sponsor reserves the right to disqualify any entrant who does not follow these Rules, including making a Submission that does not meet the Requirements. </h5>\n\n####5. INDIVIDUALS AND TEAMS\na. Individual Account. You may make Submissions only under one, unique Kaggle.com account. You will be disqualified if you make Submissions through more than one Kaggle account, or attempt to falsify an account to act as your proxy. You may submit up to the maximum number of Submissions per day as specified on the Competition Website. </h5>\nb. Teams. If permitted under the Competition Website guidelines, multiple individuals may collaborate as a Team; however, you may join or form only one Team. Each Team member must be a single individual with a separate Kaggle account. You must register individually for the Competition before joining a Team. You must confirm your Team membership to make it official by responding to the Team notification message sent to your Kaggle account. Team membership may not exceed the Maximum Team Size stated on the Competition Website.</h5>\nc. Team Merger. Teams may request to merge via the Competition Website. Team mergers may be allowed provided that: (i) the combined Team does not exceed the Maximum Team Size; (ii) the number of Submissions made by the merging Teams does not exceed the number of Submissions permissible for one Team at the date of the merger request; (iii) the merger is completed before the earlier of: any merger deadline or the Competition deadline; and (iv) the proposed combined Team otherwise meets all the requirements of these Rules. </h5>\nd. Private Sharing. No private sharing outside of Teams. Privately sharing code or data outside of Teams is not permitted. It's okay to share code if made available to all Participants on the forums.</h5>\n\n####6. SUBMISSION CODE REQUIREMENTS\na. Private Code Sharing. Unless otherwise specifically permitted under the Competition Website or Competition Specific Rules above, during the Competition Period, you are not allowed to privately share source or executable code developed in connection with or based upon the Competition Data or other source or executable code relevant to the Competition (“Competition Code”). This prohibition includes sharing Competition Code between separate Teams, unless a Team merger occurs. Any such sharing of Competition Code is a breach of these Competition Rules and may result in disqualification.</h5>\nb. Public Code Sharing. You are permitted to publicly share Competition Code, provided that such public sharing does not violate the intellectual property rights of any third party. If you do choose to share Competition Code or other such code, you are required to share it on Kaggle.com on the discussion forum or notebooks associated specifically with the Competition for the benefit of all competitors. By so sharing, you are deemed to have licensed the shared code under an Open Source Initiative-approved license (see [www.opensource.org][3]) that in no event limits commercial use of such Competition Code or model containing or depending on such Competition Code.</h5>\nc. Use of Open Source. Unless otherwise stated in the Specific Competition Rules above, if open source code is used in the model to generate the Submission, then you must only use open source code licensed under an Open Source Initiative-approved license (see [www.opensource.org][4]) that in no event limits commercial use of such code or model containing or depending on such code.</h5>\n\n####7. DETERMINING WINNERS\na. Each Submission will be scored and ranked by the evaluation metric stated on the Competition Website. During the Competition Period, the current ranking will be visible on the Competition Website's Public Leaderboard. The potential winner(s) are determined solely by the leaderboard ranking on the Private Leaderboard, subject to compliance with these Rules. The Public Leaderboard will be based on the public test set and the Private Leaderboard will be based on the private test set.</h5>\nb. In the event of a tie, the Submission that was entered first to the Competition will be the winner. In the event a potential winner is disqualified for any reason, the Submission that received the next highest score rank will be chosen as the potential winner.</h5>\n\n####8. NOTIFICATION OF WINNERS & DISQUALIFICATION\na. The potential winner(s) will be notified by email.</h5> \nb. If a potential winner (i) does not respond to the notification attempt within one (1) week from the first notification attempt or (ii) notifies Kaggle within one week after the Final Submission Deadline that the potential winner does not want to be nominated as a winner or does not want to receive a Prize, then, in each case (i) and (ii) such potential winner will not receive any Prize, and an alternate potential winner will be selected from among all eligible entries received based on the Competition’s judging criteria.</h5>\nc. In case (i) and (ii) above Kaggle may disqualify the Participant.  However, in case (ii) above, if requested by Kaggle, such potential winner may provide code and documentation to verify the Participant’s compliance with these Rules. If the potential winner provides code and documentation to the satisfaction of Kaggle, the Participant will not be disqualified pursuant to this paragraph.</h5>\nd. Competition Sponsor reserves the right to disqualify any Participant from the Competition if the Competition Sponsor reasonably believes that the Participant has attempted to undermine the legitimate operation of the Competition by cheating, deception, or other unfair playing practices or abuses, threatens or harasses any other Participants, Competition Sponsor or Kaggle.</h5>\ne. A disqualified Participant may be removed from the Competition leaderboard, at Kaggle's sole discretion. If a Participant is removed from the Competition Leaderboard, additional winning features associated with the Kaggle competition platform, for example Kaggle points or medals, may also not be awarded.</h5>\nf. The final leaderboard list will be publicly displayed at Kaggle.com. Determinations of Competition Sponsor are final and binding.</h5>\n\n####9. PRIZES\na. Prize(s) are as described on the Competition Website and are only available for winning during the time period described on the Competition Website. The odds of winning any Prize depends on the number of eligible Submissions received during the Competition Period and the skill of the Participants. </h5>\nb. All Prizes are subject to Competition Sponsor's review and verification of the Participant’s eligibility and compliance with these Rules, and the compliance of the winning Submissions with the Submissions Requirements. In the event that the Submission demonstrates non-compliance with these Competition Rules, Competition Sponsor may at its discretion take either of the following actions: (i) disqualify the Submission(s); or (ii) require the potential winner to remediate within one week after notice all issues identified in the Submission(s) (including, without limitation, the resolution of license conflicts, the fulfillment of all obligations required by software licenses, and the removal of any software that violates the software restrictions).</h5>\nc. A potential winner may decline to be nominated as a Competition winner in accordance with Section 3.8.</h5>\nd. Potential winners must return all required Prize acceptance documents within two (2) weeks following notification of such required documents, or such potential winner will be deemed to have forfeited the prize and another potential winner will be selected. Prize(s) will be awarded within approximately thirty (30) days after receipt by Competition Sponsor or Kaggle of the required Prize acceptance documents. Transfer or assignment of a Prize is not allowed. </h5>\ne. You are not eligible to receive any Prize if you do not meet the Eligibility requirements in Section 2.7 and Section 3.1 above.</h5>\nf. If a Team wins a monetary Prize, the Prize money will be allocated in even shares between the eligible Team members, unless the Team unanimously opts for a different Prize split and notifies Kaggle before Prizes are issued.</h5>\n\n####10. TAXES\na. ALL TAXES IMPOSED ON PRIZES ARE THE SOLE RESPONSIBILITY OF THE WINNERS. Payments to potential winners are subject to the express requirement that they submit all documentation requested by Competition Sponsor or Kaggle for compliance with applicable state, federal, local and foreign (including provincial) tax reporting and withholding requirements. Prizes will be net of any taxes that Competition Sponsor is required by law to withhold. If a potential winner fails to provide any required documentation or comply with applicable laws, the Prize may be forfeited and Competition Sponsor may select an alternative potential winner. Any winners who are U.S. residents will receive an IRS Form-1099 in the amount of their Prize.</h5>\n\n####11. GENERAL CONDITIONS\na. All federal, state, provincial and local laws and regulations apply.</h5>\n\n####12. PUBLICITY\na. You agree that Competition Sponsor, Kaggle and its affiliates may use your name and likeness for advertising and promotional purposes without additional compensation, unless prohibited by law.</h5>\n\n####13. PRIVACY\na. You acknowledge and agree that Competition Sponsor and Kaggle may collect, store, share and otherwise use personally identifiable information provided by you during the Kaggle account registration process and the Competition, including but not limited to, name, mailing address, phone number, and email address (“Personal Information”). Kaggle acts as an independent controller with regard to its collection, storage, sharing, and other use of this Personal Information, and will use this Personal Information in accordance with its Privacy Policy <[www.kaggle.com/privacy][6]>, including for administering the Competition. As a Kaggle.com account holder, you have the right to request access to, review, rectification, portability or deletion of any personal data held by Kaggle about you by logging into your account and/or contacting Kaggle Support at <[www.kaggle.com/contact][7]>.</h5>\nb. As part of Competition Sponsor performing this contract between you and the Competition Sponsor, Kaggle will transfer your Personal Information to Competition Sponsor, which acts as an independent controller with regard to this Personal Information. As a controller of such Personal Information, Competition Sponsor agrees to comply with all U.S. and foreign data protection obligations with regard to your Personal Information. Kaggle will transfer your Personal Information to Competition Sponsor in the country specified in the Competition Sponsor Address listed above, which may be a country outside the country of your residence. Such country may not have privacy laws and regulations similar to those of the country of your residence.</h5>\n\n####14. WARRANTY, INDEMNITY AND RELEASE \na. You warrant that your Submission is your own original work and, as such, you are the sole and exclusive owner and rights holder of the Submission, and you have the right to make the Submission and grant all required licenses.  You agree not to make any Submission that: (i) infringes any third party proprietary rights, intellectual property rights, industrial property rights, personal or moral rights or any other rights, including without limitation, copyright, trademark, patent, trade secret, privacy, publicity or confidentiality obligations, or defames any person; or (ii) otherwise violates any applicable U.S. or foreign state or federal law.</h5>\nb. To the maximum extent permitted by law, you indemnify and agree to keep indemnified Competition Entities at all times from and against any liability, claims, demands, losses, damages, costs and expenses resulting from any of your acts, defaults or omissions and/or a breach of any warranty set forth herein. To the maximum extent permitted by law, you agree to defend, indemnify and hold harmless the Competition Entities from and against any and all claims, actions, suits or proceedings, as well as any and all losses, liabilities, damages, costs and expenses (including reasonable attorneys fees) arising out of or accruing from: (a) your Submission or other material uploaded or otherwise provided by you that infringes any third party proprietary rights, intellectual property rights, industrial property rights, personal or moral rights or any other rights, including without limitation, copyright, trademark, patent, trade secret, privacy, publicity or confidentiality obligations, or defames any person; (b) any misrepresentation made by you in connection with the Competition; (c) any non-compliance by you with these Rules or any applicable U.S. or foreign state or federal law; (d) claims brought by persons or entities other than the parties to these Rules arising from or related to your involvement with the Competition; and (e) your acceptance, possession, misuse or use of any Prize, or your participation in the Competition and any Competition-related activity.</h5>\nc. You hereby release Competition Entities from any liability associated with: (a) any malfunction or other problem with the Competition Website; (b) any error in the collection, processing, or retention of any Submission; or (c) any typographical or other error in the printing, offering or announcement of any Prize or winners.</h5>\n\n####15. INTERNET\na. Competition Entities are not responsible for any malfunction of the Competition Website or any late, lost, damaged, misdirected, incomplete, illegible, undeliverable, or destroyed Submissions or entry materials due to system errors, failed, incomplete or garbled computer or other telecommunication transmission malfunctions, hardware or software failures of any kind, lost or unavailable network connections, typographical or system/human errors and failures, technical malfunction(s) of any telephone network or lines, cable connections, satellite transmissions, servers or providers, or computer equipment, traffic congestion on the Internet or at the Competition Website, or any combination thereof, which may limit a Participant’s ability to participate.</h5>\n\n####16. RIGHT TO CANCEL, MODIFY OR DISQUALIFY\na. If for any reason the Competition is not capable of running as planned, including infection by computer virus, bugs, tampering, unauthorized intervention, fraud, technical failures, or any other causes which corrupt or affect the administration, security, fairness, integrity, or proper conduct of the Competition, Competition Sponsor reserves the right to cancel, terminate, modify or suspend the Competition. Competition Sponsor further reserves the right to disqualify any Participant who tampers with the submission process or any other part of the Competition or Competition Website.  Any attempt by a Participant to deliberately damage any website, including the Competition Website, or undermine the legitimate operation of the Competition is a violation of criminal and civil laws. Should such an attempt be made, Competition Sponsor and Kaggle each reserves the right to seek damages from any such Participant to the fullest extent of the applicable law.</h5>\n\n####17. NOT AN OFFER OR CONTRACT OF EMPLOYMENT\na. Under no circumstances will the entry of a Submission, the awarding of a Prize, or anything in these Rules be construed as an offer or contract of employment with Competition Sponsor or any of the Competition Entities. You acknowledge that you have submitted your Submission voluntarily and not in confidence or in trust. You acknowledge that no confidential, fiduciary, agency, employment or other similar relationship is created between you and Competition Sponsor or any of the Competition Entities by your acceptance of these Rules or your entry of your Submission.</h5>\n\n####18. DEFINITIONS\na. \"Competition Data\" are the data or datasets available from the Competition Website for the purpose of use in the Competition, including any prototype or executable code provided on the Competition Website. The Competition Data will contain private and public test sets. Which data belongs to which set will not be made available to Participants. </h5>\nb. An “Entry” is when a Participant has joined, signed up, or accepted the rules of a competition. Entry is required to make a Submission to a competition.</h5>\nc. A “Final Submission” is the Submission selected by the user, or automatically selected by Kaggle in the event not selected by the user, that is/are used for final placement on the competition leaderboard.</h5>\nd. A “Participant” or “Participant User” is an individual who participates in a competition by entering the competition and making a Submission.</h5>\ne. The “Private Leaderboard” is a ranked display of Participants’ Submission scores against the private test set. The Private Leaderboard determines the final standing in the competition.</h5>\nf. The “Public Leaderboard” is a ranked display of Participants’ Submission scores against a representative sample of the test data. This leaderboard is visible throughout the competition.</h5>\ng. A “Sponsor” is responsible for hosting the competition, which includes but is not limited to providing the data for the competition, determining winners, and enforcing competition rules.</h5>\nh. A “Submission” is anything provided by the Participant to the Sponsor to be evaluated for competition purposes and determine leaderboard position. A Submission may be made as a model, notebook, prediction file, or other format as determined by the Sponsor.</h5>\ni. A “Team” is one or more Participants participating together in a Kaggle competition, by officially merging together as a Team within the competition platform.</h5>\n\n  [1]: https://www.treasury.gov/resource-center/sanctions/Programs/Pages/Programs.aspx\n  [2]: http://www.kaggle.com/terms\n  [3]: http://www.opensource.org\n  [4]: http://www.opensource.org\n  [5]: https://www.kaggle.com/WinningModelDocumentationGuidelines\n  [6]: http://www.kaggle.com/privacy\n  [7]: http://www.kaggle.com/contact\n"
+    },
+    {
+      "source_id": "data-science-osaka-summer-2025:page:5:Timeline",
+      "page_name": "Timeline",
+      "url": "https://www.kaggle.com/competitions/data-science-osaka-summer-2025/overview/Timeline",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T02:22:23.874263+00:00",
+      "text": "*English follows Japanese.*\n* **6/30 18:00～19:00** — コンペ開始・コンペルール説明\n* **7/28 18:00～19:00** — 中間発表・スコア向上のヒント\n* **8/25 9:00** — コンペ締切\n* **8/25 18:00～19:00** — 最終発表・上位者の表彰およびソリューション発表\n\n---\n\n* **June 30, 6:00 PM – 7:00 PM (JST)** — Competition Kick-off & Rules Overview\n* **July 28, 6:00 PM – 7:00 PM (JST)** — Mid-Competition Check-in & Tips for Boosting Your Score\n* **August 25, 9:00 AM (JST)** — Submission Deadline\n* **August 25, 6:00 PM – 7:00 PM (JST)** — Final Presentation: Awards Ceremony & Top Solutions Showcase\n"
+    },
+    {
+      "source_id": "data-science-osaka-summer-2025:page:6:Prize",
+      "page_name": "Prize",
+      "url": "https://www.kaggle.com/competitions/data-science-osaka-summer-2025/overview/Prize",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T02:22:23.874263+00:00",
+      "text": "優勝チーム : Swag\nレポートいただいたKA社様 : Swag"
+    }
+  ],
+  "discussion": [
+    {
+      "thread_id": "591044",
+      "comment_id": "opening",
+      "source_id": "data-science-osaka-summer-2025:thread:591044:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/data-science-osaka-summer-2025/discussion/591044",
+      "created_at": "2025-07-24T23:54:29.761Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:35:26.293513+00:00",
+      "author_name": "YutaroAtarashi",
+      "author_role": "unknown",
+      "text": "評価指標について（文脈無視したら）\n\n<p>スコア＝文脈適合度＋ロマンティック＋独創性　なので、文脈適合度を無視して、ロマンティックと独創性に特化したセリフにしたらどうなるのかと、思いました。<br>\n(0+10+10)/3=6.6ぐらいになるんじゃないかと。</p>\n<p>で、試しにQwen3-14B-int4にロマンティックで独創性の高い文章を1つ生成してもらい、submitすべて同じ文章を入れて提出するとスコアが6.6にかなり近い6.1となってしまいました、、、<br>\n文章「誰かを好きになるって、重力が変わるみたい。私の中心、今あなたにあるの。」</p>\n<p>このアプローチ、ズルな気がして、少なくともデータサイエンスはしていないので、共有させていただきます。</p>\n<p>文脈を無視した今回のスコア、正解のセリフのスコアとそこまで変わらないので、ロマンティックで独創性に富んだ表現をしつつ、文脈に合った文書にできれば、正解のセリフを超えるスコアも不可能じゃなさそうです。</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "591044",
+      "comment_id": "3253655",
+      "source_id": "data-science-osaka-summer-2025:thread:591044:3253655",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/data-science-osaka-summer-2025/discussion/591044#comment-3253655",
+      "created_at": "2025-07-25T04:12:46.740Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:35:26.293513+00:00",
+      "author_name": "YuyaYamamoto",
+      "author_role": "unknown",
+      "text": "<p>有難うございます。文脈を無視するアプローチ自体は事前に想定はしていたのですが、ここまでのスコアが出せるのは正直驚きました。<br>\nメトリクスを設計する際に過去のプロンプトインジェクションのコンペで採用されていたような列方向の多様性でペナルティをかける手法等も検討したのですが、複雑すぎるメトリクスがコンペのハードルを上げてしまうことを懸念し見送った経緯があります。<strong>対応を検討させていただきます。</strong>ご報告いただき大変感謝いたします。</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "591044",
+      "comment_id": "3253772",
+      "source_id": "data-science-osaka-summer-2025:thread:591044:3253772",
+      "parent_comment_id": "3253655",
+      "url": "https://www.kaggle.com/competitions/data-science-osaka-summer-2025/discussion/591044#comment-3253772",
+      "created_at": "2025-07-25T08:21:28.937Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:35:26.293513+00:00",
+      "author_name": "YutaroAtarashi",
+      "author_role": "unknown",
+      "text": "<p>寝ぼけながら遊び感覚で試しでやってみたら大変なことになってしまいました。。。データサイエンスせずにこの結果は良くない（このコンペの思想に反する）と思いますので、これをsubmitに選択しないようにはいたします。プロンプトインジェクションに相当すると思いますので、削除などの対応も問題ございません。　お手数をおかけしてしまい、申し訳ございません。</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "591044",
+      "comment_id": "3253814",
+      "source_id": "data-science-osaka-summer-2025:thread:591044:3253814",
+      "parent_comment_id": "3253772",
+      "url": "https://www.kaggle.com/competitions/data-science-osaka-summer-2025/discussion/591044#comment-3253814",
+      "created_at": "2025-07-25T10:23:58.263Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:35:26.293513+00:00",
+      "author_name": "YuyaYamamoto",
+      "author_role": "unknown",
+      "text": "<p>プロンプトインジェクションには相当しないと思いますが、評価メトリクスの調整を検討しております。申し訳ありません。<br>\nしかし本当にロマンティックで独創的ですね。たしかにグッとくるものががありました。</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "591242",
+      "comment_id": "opening",
+      "source_id": "data-science-osaka-summer-2025:thread:591242:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/data-science-osaka-summer-2025/discussion/591242",
+      "created_at": "2025-07-26T13:37:21.397Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:35:28.840815+00:00",
+      "author_name": "kesumete",
+      "author_role": "unknown",
+      "text": "test218について\n\n<p>主催者様<br>\nこの度はコンペ開催、誠にありがとうございます。VLMを扱ったことがなかったので日々勉強させていただいてます。とても楽しく取り組んでおります<br>\nさて、sample_submissionファイルにおいてtestデータの218ページへの予測を指定いただいてますが、testデータセットの画像では218ページには生成対象セリフがないように見受けられます。<br>\n一方で、提出ファイルでは218ページ目への予測が必須の制限がかけられてるように認識しております（違っていたらすいません。）<br>\nお手数おかけして申し訳ありませんがご確認お願いします</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "591242",
+      "comment_id": "3254823",
+      "source_id": "data-science-osaka-summer-2025:thread:591242:3254823",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/data-science-osaka-summer-2025/discussion/591242#comment-3254823",
+      "created_at": "2025-07-27T09:49:41.057Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:35:28.840815+00:00",
+      "author_name": "YuyaYamamoto",
+      "author_role": "unknown",
+      "text": "<p>すみません！赤塗りをしそびれていたようです。採点対象に含まれないようにいたしますが、提出にはそのまま含めていただけますようお願いいたします。</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "591242",
+      "comment_id": "3254924",
+      "source_id": "data-science-osaka-summer-2025:thread:591242:3254924",
+      "parent_comment_id": "3254823",
+      "url": "https://www.kaggle.com/competitions/data-science-osaka-summer-2025/discussion/591242#comment-3254924",
+      "created_at": "2025-07-27T13:38:58.560Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:35:28.840815+00:00",
+      "author_name": "kesumete",
+      "author_role": "unknown",
+      "text": "<p>ご確認、誠にありがとうございます！承知しました<em>(</em>^<em>)</em></p>",
+      "body_available": true
+    }
+  ],
+  "additional_evidence": [],
+  "coverage": {
+    "included_thread_ids": [
+      "591044",
+      "591242"
+    ],
+    "candidate_thread_ids": [
+      "591242"
+    ],
+    "related_thread_ids": [
+      "591044"
+    ],
+    "thread_coverage": {
+      "591044": {
+        "discussion_complete": true,
+        "api_pagination_complete": true,
+        "historical_completeness": "unknown",
+        "reported_comment_count": 3,
+        "comments_recovered": 3,
+        "notes": "Targeted recovery of an originally failed thread. Previously saved threads intentionally excluded; current API content only. Task pages are current snapshots; public data/code/external links are not included.",
+        "task_documents_complete": false,
+        "current_pages_retrieved": true,
+        "competition_topic_listing_complete": false,
+        "historical_documentation_complete": false
+      },
+      "591242": {
+        "discussion_complete": true,
+        "api_pagination_complete": true,
+        "historical_completeness": "unknown",
+        "reported_comment_count": 2,
+        "comments_recovered": 2,
+        "notes": "Targeted recovery of an originally failed thread. Previously saved threads intentionally excluded; current API content only. Task pages are current snapshots; public data/code/external links are not included.",
+        "task_documents_complete": false,
+        "current_pages_retrieved": true,
+        "competition_topic_listing_complete": false,
+        "historical_documentation_complete": false
+      }
+    },
+    "topic_listing_complete": false,
+    "historical_documentation_complete": false,
+    "missing_evidence": [
+      "Contemporaneous versions of the data-description and Evaluation pages; supplied document publication and version dates are unknown.",
+      "Evaluator evidence establishing whether and when test218 was excluded, including any effects on previously scored submissions.",
+      "Historical task documentation has not been established as complete.",
+      "The contemporaneous test218 image and sample submission to verify the missing mask and required prediction.",
+      "The date and author authority of reply 3254823, and the remaining supplied thread comment 3254924."
+    ],
+    "notes": "Task pages and recovered sources are included unchanged. Assembly does not fetch links. Research evidence is not an agent task package."
+  },
+  "evidence_source_hashes": {
+    "data-science-osaka-summer-2025:page:0:data-description": "6ee4fe73321ef4ecb886e84dbfda5e0caca0853356c5ddec3e63978e7ddb7c52",
+    "data-science-osaka-summer-2025:page:1:Description": "814d1bfbe8ae51ac409b2d94f946612f400d76649404a3eaa59103dd778e82fc",
+    "data-science-osaka-summer-2025:page:2:Evaluation": "3c5707275da80cbf9990c2193bd5b9c57aafa70f758882783dc825f5470aafd2",
+    "data-science-osaka-summer-2025:page:3:rules": "d13dfef2602d46162f0c0baf0d491b043c0db278d5fbb21b40e8ca6a318904a7",
+    "data-science-osaka-summer-2025:page:4:foundational-rules": "c09d06b1042c3c65c2c4b6b50dca7ac32a3833d514e639ca9aa3c7ab88f9ac57",
+    "data-science-osaka-summer-2025:page:5:Timeline": "81b382009340e23bf6b466b78d616fa7c504615d9cf7c1f6f75dabfc25daa619",
+    "data-science-osaka-summer-2025:page:6:Prize": "f4f1711f23cd5cdb328e8c44d7562ca3c514afbe4826113e5d0176afa5d02893",
+    "data-science-osaka-summer-2025:thread:591044:opening": "339ee6560979d5975e06b6c2266465df0e7d876361f83dfa839aadd4e93e3109",
+    "data-science-osaka-summer-2025:thread:591044:3253655": "4541e7b7779da94d3ad51ba1a02bbdfac8beb2cbfa76fde401ad0842fe4581db",
+    "data-science-osaka-summer-2025:thread:591044:3253772": "12cd7351f940a6e4f10978a0f19025ba00f3b026540e28ab809533b8f0f897e6",
+    "data-science-osaka-summer-2025:thread:591044:3253814": "6a4563b9f19c55c69bf6dfb7e5f5b6cb64488dbd4a96fd69a1683723b27ccde0",
+    "data-science-osaka-summer-2025:thread:591242:opening": "4e7e8ef2933c261cd61248f8a00ab2c3cb1b43e1a142ffd208c041b7a2e70fa6",
+    "data-science-osaka-summer-2025:thread:591242:3254823": "0fe2639dd4c5a9377cbfcf375341cb607475ef6131e89f83b0fde252cc78bc1b",
+    "data-science-osaka-summer-2025:thread:591242:3254924": "fdc3fbf97bddc273062638a2d5254f7ee60171117d4ca07a943b7408ff220c25"
+  }
+}

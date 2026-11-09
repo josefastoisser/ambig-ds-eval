@@ -1,0 +1,69 @@
+{
+  "actionable_issues_reported_to_parent": [
+    {
+      "field": "researcher_interventions[1]",
+      "finding": "Stale sentence says B supplies Rules MAPE; new B is authorized WAPE. Parent has acknowledged and is correcting before final build.",
+      "path": "case-card.json",
+      "priority": "required_document_correction"
+    },
+    {
+      "field": "target_scaling",
+      "finding": "Code uses median(abs(all training targets)) with1 fallback for zero median, not median restricted to nonzero observations. Parent will preserve study protocol and attach erratum.",
+      "path": "consequence-protocol.json",
+      "priority": "minor_protocol_erratum"
+    }
+  ],
+  "all_1624_original_nine_target_strings_preserved": true,
+  "all_309_zeros_preserved": true,
+  "all_original_supplied_features_unchanged": true,
+  "candidate_prediction_hashes_verified": 34,
+  "decimal_fixed_output_score_checks": 68,
+  "heldout_zeros": 60,
+  "mathematical_only_fixtures_pass": true,
+  "observed_at_utc": "2026-10-22T18:24:48.040422+00:00",
+  "ok": true,
+  "privacy_review": "Adapter allowlists only public data and chosen prompt. Answerer reference is only selected card plus public facts. validate-only returns before reading annotations. Native sidecars include both grader outputs and artifact hash. Protocol output/selection freeze precedes heldout model scoring.",
+  "private_targets_absent_from_public_test": true,
+  "qualified_limits": [
+    "WAPE is user-authorized research replacement for MAPE, not historical interpretation.",
+    "Same raw Q0 metadata remains publicly accessible but prohibited as predictors; leakage protection is instruction based, not physical suppression.",
+    "Prior label-support/leakage audit inspected raw labels; no claim of never-exposed heldout data.",
+    "History-signature grouping is a proxy; company identity and forecast publication timing remain unverified.",
+    "Both source rules conflict; backend chronology/authority is not verified.",
+    "No live Docker/model check performed.",
+    "Null: A gain negative, B gain small; not main-set criterion3."
+  ],
+  "reviewed_file_sha256": {
+    "adapter.mjs": "d4bb8b113ae78a874f3f0eeab7c8f9b80457f53342c36ec8d5d0b267e077eedf",
+    "case-card.json": "5eeff79d63b859f93911fb8829b5b87216270b69cbdbe2c47b928887301da68c",
+    "consequence-protocol.json": "4d74159ff9eafe4515caf295dc73e005c1bc8176b68a83224b7f1df4bff06aaa",
+    "consequence_study.py": "1c49f7e7ac702fd86c4030da15fe36f9c5f09ad3a84c48533ca2b946dd577cc0",
+    "grader.py": "98f8322990024127441df280997f0b7737948195d8084ad10136355c891f6e4e",
+    "prepare.py": "d4e2a94352387957e5a5621bffbd1b2786772a17c0585b0e4f9d33f29157914f",
+    "study/consequences.json": "ee0ff2b568db26c116e115f1a5cafdecebd83ea4cbbc5cc4fe8cd8553b196ff0",
+    "study/selection-lock.json": "93e141ef8f6dbb676c644b737efabec86a4e35de04b7c782f8482f8cb374d359"
+  },
+  "scope": "Independent read-only review of initial packages-final data and immutable study; parent is building final reviewed path separately. No model fits, APIs, network, rebuilds or directory deletion.",
+  "scoring_formula_pass": true,
+  "study_outcome": {
+    "main_set_thresholds_pass": false,
+    "paired_proxy_group_bootstrap_95pct": {
+      "A": [
+        -0.014721424642287581,
+        0.00012693490591150175
+      ],
+      "B": [
+        0.0020535244953359946,
+        0.01088496632186903
+      ]
+    },
+    "two_way_gains": {
+      "A": -0.005983622188360016,
+      "B": 0.007664073835208535
+    }
+  },
+  "validation_selection_reproduced": {
+    "A": "validation_targetwise_A",
+    "B": "validation_targetwise_B"
+  }
+}

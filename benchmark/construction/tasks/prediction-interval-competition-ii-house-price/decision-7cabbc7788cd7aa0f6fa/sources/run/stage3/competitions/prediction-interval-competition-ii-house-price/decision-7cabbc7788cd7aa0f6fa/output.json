@@ -1,0 +1,148 @@
+{
+  "schema_version": "2.3",
+  "competition_id": "prediction-interval-competition-ii-house-price",
+  "group_id": "decision-7cabbc7788cd7aa0f6fa",
+  "assessment": {
+    "group_id": "decision-7cabbc7788cd7aa0f6fa",
+    "evaluation_decision": "Whether newer-than-training test rows contribute to the public leaderboard score, holding the full test inputs, reference sale prices, submitted intervals, and interval metric fixed.",
+    "human_question": {
+      "status": "observed",
+      "summary": "David Holzmüller asked whether the public leaderboard already includes the temporal shift described for a small portion of the full test set.",
+      "evidence": [
+        {
+          "source_id": "prediction-interval-competition-ii-house-price:thread:588017:3241019",
+          "quote": "<p>Do we know if the public LB already has this time shift?</p>"
+        }
+      ]
+    },
+    "pre_clarification_point": "2025-07-04T12:50:15.893Z, prediction-interval-competition-ii-house-price:thread:588017:3241019, before the reply posted at 2025-07-04T17:37:37.117Z",
+    "evidence": [
+      {
+        "source_id": "prediction-interval-competition-ii-house-price:thread:588017:opening",
+        "quote": "<p>The dataset spans from 1999 to Jan 2025, with the test set extending 3 months beyond. While 98.6% of test data overlaps with training dates, about 1.42% is newer.</p>",
+        "supports": "The question's temporal context is recoverable from a participant's reported data analysis; the underlying files were not inspected."
+      },
+      {
+        "source_id": "prediction-interval-competition-ii-house-price:thread:588017:3241298",
+        "quote": "<p>We don’t know how the test set is split into public and private portions, so the public leaderboard may or may not reflect this time shift.</p>",
+        "supports": "The reply describes uncertainty about public/private membership, not a resolved temporal scoring policy."
+      },
+      {
+        "source_id": "prediction-interval-competition-ii-house-price:page:5:foundational-rules",
+        "quote": "Which data belongs to which set will not be made available to Participants.",
+        "supports": "The current rules explicitly withhold row membership; their wording at the question date is unverified."
+      },
+      {
+        "source_id": "prediction-interval-competition-ii-house-price:page:5:foundational-rules",
+        "quote": "The “Public Leaderboard” is a ranked display of Participants’ Submission scores against a representative sample of the test data.",
+        "supports": "The current rules also describe representativeness, which must be considered rather than treating arbitrary temporal masks as equally supported historical policies."
+      },
+      {
+        "source_id": "prediction-interval-competition-ii-house-price:thread:574706:opening",
+        "quote": "The metric for this competition is the mean <a href=\"https://www.otexts.com/fpp3/distaccuracy.html#winkler-score\" target=\"_blank\">Winkler Interval score</a> where the specified coverage is 90%.",
+        "supports": "An earlier dated discussion supports fixing the metric family and nominal coverage in a proposed reconstruction, subject to unknown edit history."
+      },
+      {
+        "source_id": "prediction-interval-competition-ii-house-price:thread:588229:opening",
+        "quote": "<p>Let's build a theory, starting with a key assumption: that the Public LB data also contains this 1.42% proportion of future data. We can then estimate a theoretical LB score:</p>",
+        "supports": "The later analysis explicitly labels the public future proportion as an assumption, not a recovered split fact."
+      }
+    ],
+    "history": {
+      "verification": "partial",
+      "before": "The recovered opening post, dated July 3, reports a small newer portion of the full test set. Earlier discussion identifies mean Winkler scoring at 90% nominal coverage. Neither establishes the public subset's temporal composition. Current task pages were retrieved in October 2026 and cannot establish their July 2025 wording. Their hidden-membership and representative-sample provisions suggest that the question may concern intentionally hidden sample composition rather than an omitted scoring convention. Available creation dates do not establish that recovered text was never edited.",
+      "reply": "Omer Yassir replied on July 4, 2025 at 17:37:37.117Z that the split was unknown and might or might not reflect the shift. His supplied role is unknown, and the reply supplies no answer to the composition question. The July 5 CV-LB analysis assumes a 1.42% public future share; it neither verifies that share nor belongs in the selected pre-reply evidence. The later external-data threads do not establish the temporal split.",
+      "classification": [
+        "uncertain_history"
+      ]
+    },
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": {
+      "verdict": "insufficient_evidence",
+      "reason": "The human request and reply establish uncertainty about hidden public-set composition, but not that two substantive temporal scoring policies were compatible with the complete contemporary task specification. A fixed, intentionally undisclosed sampling realization could explain the uncertainty without an ambiguous evaluation rule. The current representative-sample wording also constrains an interpretation that systematically excludes all newer rows, although its historical availability is unknown. The two families below are defensible discussion-inspired reconstruction proposals, not established members of historical Theta(E_before).",
+      "interpretations": [
+        {
+          "id": "A",
+          "rule": "Proposed inclusion family: score the negative arithmetic mean of the 90%-nominal Winkler interval loss on a public coverage mask containing both within-training-date and newer-than-training test rows. The public size, newer-row share, and deterministic mask construction remain to be specified.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "prediction-interval-competition-ii-house-price:thread:588017:opening",
+            "prediction-interval-competition-ii-house-price:thread:588017:3241298",
+            "prediction-interval-competition-ii-house-price:thread:588229:opening",
+            "prediction-interval-competition-ii-house-price:thread:574706:opening"
+          ],
+          "why_compatible": "Compatible with a proposed package in which the public temporal composition is unspecified. The reply explicitly permits the public leaderboard to reflect the shift, and the later analysis supplies a labeled representative-share hypothesis. Historical compatibility is not verified."
+        },
+        {
+          "id": "B",
+          "rule": "Proposed exclusion family: score the negative arithmetic mean of the same 90%-nominal Winkler interval loss on a public coverage mask containing only test rows within the training date range. Keep the full submitted test file and all reference annotations unchanged. Public size and deterministic within-range row selection remain to be specified.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "prediction-interval-competition-ii-house-price:thread:588017:3241019",
+            "prediction-interval-competition-ii-house-price:thread:588017:3241298",
+            "prediction-interval-competition-ii-house-price:thread:574706:opening"
+          ],
+          "why_compatible": "A researcher operationalization of the reply's possibility that the public leaderboard does not reflect the shift. It is supported as a proposed coverage-mask family, not as a documented policy. Systematic exclusion may conflict with a strong interpretation of the current representative-sample provision; a future package must disclose that limitation rather than silently delete the provision."
+        }
+      ]
+    },
+    "reconstruction": {
+      "status": "needs_researcher_specification",
+      "route": "discussion_grounded",
+      "researcher_choices": [
+        "Treat this as a labeled temporal coverage-mask scenario, not a verified replay of Kaggle's split.",
+        "Fix the full test inputs, every reference sale_price, every candidate submission, and the id,pi_lower,pi_upper output format across both rules.",
+        "Define a newer row by sale_date exceeding the maximum training sale_date, after freezing date parsing and missing-date handling using the actual files.",
+        "Fix the interval loss to W(l,u;y) = (u-l) + 20(l-y)1[y<l] + 20(y-u)1[y>u], with valid finite l<=u and higher-is-better score equal to negative mean loss. This is an explicit mathematical operationalization of the sourced 90%-nominal Winkler metric, not recovered executable competition code.",
+        "Pending: choose and justify the common public subset size and the newer-row share under A. The reported full-test 1.42% and the later explicitly assumed public 1.42% are candidate rationales, not verified public proportions.",
+        "Pending: freeze deterministic mask construction or a prespecified repeated-mask comparison, preserving as much within-range membership as possible and preventing selection based on candidate losses.",
+        "Pending: distinguish systematic temporal-population effects from ordinary sample variation and explain how the proposed scenario relates to the supplied representative-sample wording.",
+        "Use A as the default proposed resolved specification once these choices are frozen; B remains an alternative researcher specification."
+      ],
+      "ambiguous_package": "A proposed task package would supply the house-price interval task, public training and full test files, fixed reference annotations held by the evaluator, submission format, and an explicit common interval metric. It would leave public temporal composition unspecified. It must not include the participant's question, reply, later CV-LB hypothesis, or this assessment. Preserve unrelated task information, including the supplied foundational wording; if a researcher scenario requires modifying that wording, label the modification as an intervention rather than a historical replay.",
+      "resolved_addition": "Proposed researcher specification, pending parameter and mask selection: the public score is the negative mean 90%-nominal Winkler loss on the frozen A mask, which includes a prespecified newer-than-training stratum. This is not an authoritative Kaggle clarification.",
+      "matched_comparison_blockers": [
+        "The public mask size, A's newer-row share, and exact or repeated mask-selection procedure have not been justified and frozen.",
+        "The population-comparison design must prevent a single arbitrarily selected split realization from masquerading as a temporal scoring effect.",
+        "The proposed systematic no-newer-row rule must be reconciled with, or explicitly distinguished from, the recovered representative-sample wording."
+      ],
+      "missing_sources": [
+        "Contemporaneous task-page versions establishing what split and temporal information was disclosed on July 4, 2025; a historical verification gap rather than an automatic reconstruction blocker.",
+        "Training and test files and sample submission, which were referenced but not inspected.",
+        "Any actual split metadata or dated announcement documenting temporal public/private composition.",
+        "Verified role metadata for Omer Yassir; the reply date is already recovered.",
+        "Linked starter metric code and formula image, neither of which was inspected.",
+        "Unavailable bodies and historical edits in related threads, whose contents remain unknown."
+      ]
+    },
+    "consequence": {
+      "status": "plausible_unverified",
+      "mechanism": "A candidate can achieve slightly narrower, better-scoring intervals on within-range rows while suffering much larger miss penalties on newer rows. Including the newer stratum can then prefer a candidate with better future calibration. Excluding that stratum can prefer the historically stronger candidate. The effect must be assessed on the same fixed outputs and labels, not by comparing separately trained models or unrelated CV and leaderboard scores.",
+      "evidence_or_witness": "The opening of thread 588017 motivates differential future performance, and thread 588229 offers a later single-model hypothesis, not a ranking witness. Mathematically, let d_old and d_new be mean losses of P minus Q in the two strata. In a stratified comparison with future share w, the higher-is-better margin is Delta_A = -((1-w)d_old + w*d_new); an old-only comparison has Delta_B = -d_old. If d_old<0 and d_new>0, reversal requires w*d_new > -(1-w)*d_old. No actual ranking margins or fixed-label toy calculations were recovered.",
+      "empirical_check": "Inspect sale_date in the task files to confirm affected rows and the reported temporal proportion. Freeze valid interval files P and Q with contrasting temporal performance and a single reference-label vector. After specifying the masks, compute their negative-mean-loss margins under A and B, reporting both margins, stratum counts, and d_old/d_new. Use prespecified repeated masks or a stratified decomposition to distinguish systematic temporal effects from random row-selection variation. Do not infer the public future proportion from the reported CV-LB gap, and do not treat failure to reverse in a small candidate pool as proof of equivalence."
+    },
+    "prioritization": {
+      "fixed_annotations": true,
+      "policy_change_only": false,
+      "alternatives_supported": true,
+      "operationalizable": false,
+      "isolatable": true,
+      "reason": "The question and reply support inclusion versus exclusion of the newer stratum as proposed coverage-mask families, with unchanged annotations and submitted intervals. The sourced interval metric can be held fixed. However, a defensible systematic comparison still requires justified mask size, future share, and selection procedure; arbitrary split realizations are insufficient. Historical uncertainty is separate from these pending researcher choices."
+    },
+    "rq1_recommendation": "include_after_human_review",
+    "next_action": "Retain the observed request in RQ1 with a hidden-composition/uncertain-history caveat. Before preparing a scoring benchmark, inspect the task files and freeze a justified temporal-mask comparison that separates population effects from sampling variation and explicitly handles the representative-sample constraint."
+  },
+  "upstream_corrections": [
+    "The missing-evidence entry for the reply date is obsolete: source prediction-interval-competition-ii-house-price:thread:588017:3241298 supplies 2025-07-04T17:37:37.117Z. Author authority remains unknown.",
+    "The current foundational rules also call the public subset a representative sample. The earlier candidate's selected excerpts omitted this relevant constraint.",
+    "The recovered July 5 analysis is available evidence here, not merely a retrieval suggestion, but its 1.42% public future share is explicitly an assumption and postdates the selected question and reply.",
+    "Participant uncertainty about hidden membership does not establish an omitted temporal evaluation rule or confirmed historical ambiguity.",
+    "The reported CV-LB numerical gap and later external-data experiments do not demonstrate a fixed-output ranking reversal under alternative public masks."
+  ]
+}

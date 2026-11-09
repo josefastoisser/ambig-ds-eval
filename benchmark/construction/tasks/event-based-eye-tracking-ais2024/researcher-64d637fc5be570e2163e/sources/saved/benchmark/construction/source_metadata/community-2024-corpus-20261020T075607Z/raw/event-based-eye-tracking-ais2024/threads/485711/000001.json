@@ -1,0 +1,28 @@
+{
+  "retrieved_at": "2026-10-20T18:49:10.594439+00:00",
+  "operation": {
+    "method": "forums_topic_show",
+    "topic_id": 485711,
+    "page_size": 100,
+    "page_token": null
+  },
+  "sha256": "615587074b165f86b4462b4184f32763809afd2997947a8bd6c34c4718d7e4aa",
+  "data": [
+    {
+      "id": 485711,
+      "title": "Ground truth released and metric calculation notebook provided",
+      "url": "/competitions/event-based-eye-tracking-ais2024/discussion/485711",
+      "postDate": "2024-03-21T21:54:03.854Z",
+      "lastCommentDate": null,
+      "authorName": "Zuowen Wang",
+      "authorUrl": "https://www.kaggle.com/zuowenwang0000",
+      "votes": 0,
+      "commentCount": 0,
+      "forumName": "Event-based Eye Tracking - AIS2024 CVPR Workshop",
+      "forumId": 4434816,
+      "content": "<p>Dear Challengers,<br>\nThe challenge is almost coming to an end. We released the <a href=\"https://github.com/EETChallenge/challenge_demo_code/blob/master/gt_orig_merged.csv\" target=\"_blank\">ground truth file</a> and a <a href=\"https://github.com/EETChallenge/challenge_demo_code/blob/master/calculate_metrics.ipynb\" target=\"_blank\">notebook</a> for easily calculating metrics for your submissions (You should be able to download all of them in your Kaggle/submissions). Feel free to add more metrics to your factsheet and/or challenge paper draft!</p>\n<p>We sincerely thank you for your participation!<br>\nbest,<br>\nThe challenge hosts</p>"
+    },
+    [],
+    ""
+  ]
+}

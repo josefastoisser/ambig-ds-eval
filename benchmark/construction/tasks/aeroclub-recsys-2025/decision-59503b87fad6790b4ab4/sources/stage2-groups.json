@@ -1,0 +1,83 @@
+{
+  "competition_id": "aeroclub-recsys-2025",
+  "groups": [
+    {
+      "evaluation_decision": "Whether submitted predictions receive an additional diagnostic metric evaluation on a shadow leaderboard, proposed as MRR.",
+      "candidate_uids": [
+        "aeroclub-recsys-2025::585298::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Proposal thread opened on 2025-06-19; the question was asked on 2025-07-10. The applicable proposal or implementation period is not established."
+      },
+      "additional_thread_ids": [
+        "585401",
+        "596527",
+        "599714"
+      ],
+      "document_source_ids": [
+        "aeroclub-recsys-2025:page:2:Evaluation",
+        "aeroclub-recsys-2025:page:3:rules",
+        "aeroclub-recsys-2025:page:5:Prizes"
+      ],
+      "uncertainty_notes": [
+        "The quoted opening describes an extra diagnostic metric that would not determine winners; this group does not merge that proposal with official HitRate@3 scoring.",
+        "MRR is identified as the likely proposed metric in the candidate summary, but the supplied question and reply quotations do not specify it.",
+        "Additional threads are metadata-based retrieval suggestions concerning leaderboard operation, later prize nominations, and the competition recap; their contents are not established here."
+      ],
+      "missing_evidence": [
+        "Full proposal and reply context in thread 585298, including the dated sequence of any metric specification or implementation announcement.",
+        "Contemporaneous versions of the Evaluation and relevant rules pages available on 2025-07-10.",
+        "Evidence of any later shadow-leaderboard implementation, kept separate from what was available when the question was asked."
+      ],
+      "group_id": "decision-8178e98e9a34af304c1e"
+    },
+    {
+      "evaluation_decision": "Whether search-session groups with 10 or fewer flight options are excluded from the population used to calculate HitRate@3.",
+      "candidate_uids": [
+        "aeroclub-recsys-2025::591217::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Question asked on 2025-07-27 in a local-validation versus leaderboard discussion. The effective date of the documented group-size exclusion is unknown."
+      },
+      "additional_thread_ids": [
+        "585898",
+        "588131",
+        "596975",
+        "598515",
+        "599666",
+        "599687",
+        "600069"
+      ],
+      "document_source_ids": [
+        "aeroclub-recsys-2025:page:0:data-description",
+        "aeroclub-recsys-2025:page:2:Evaluation"
+      ],
+      "uncertainty_notes": [
+        "The candidate concerns checking another participant's calculation; the connection between that local implementation and the official evaluator requires the surrounding discussion.",
+        "The supplied Evaluation quotation explicitly states the exclusion, but its publication and version dates are unknown.",
+        "Additional threads are suggested by titles about CV versus leaderboard scores, group sizes, documentation, and solutions; they may provide implementation examples or measurements, but no such contents are asserted."
+      ],
+      "missing_evidence": [
+        "Full surrounding exchange in thread 591217 identifying the local metric implementation and the scope of the 'Yes' reply.",
+        "A dated Evaluation-page version or announcement establishing whether the group-size exclusion was documented by 2025-07-27.",
+        "Contemporaneous metric code or worked examples, if referenced in the supplied threads, showing the scored group population."
+      ],
+      "group_id": "decision-59503b87fad6790b4ab4"
+    }
+  ],
+  "unassigned_candidates": [],
+  "grouping_notes": [
+    "Both supplied candidates are assigned. They concern distinct decisions: adding a diagnostic evaluator and selecting the population for the official metric.",
+    "No compound-question split or cross-thread candidate merge is warranted by the supplied evidence.",
+    "The topic listing is reported complete and every inventoried thread has complete Stage 1 status; this does not establish historical source-version completeness.",
+    "Task documents were retrieved on 2026-10-17, with publication and version dates unavailable. Retrieval dates are not treated as rule-effective dates.",
+    "Additional thread selections include threads without supplied accepted candidates and are retrieval suggestions only. Later threads must not be treated as evidence of information available at earlier question dates without dated support.",
+    "All supplied task pages remain available to assembly regardless of the proposed document selections. Ambiguity and consequentiality judgments are deferred to Stage 3."
+  ],
+  "grouping_identity": "a13639da6477684af20709f4b1591df2bafab80113f9a7bc83dfa983a25b1f26",
+  "source_stage1_complete": true
+}

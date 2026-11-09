@@ -1,0 +1,10 @@
+{
+  "id_column": "hex_id",
+  "package": "ambig",
+  "public_source": "../public",
+  "ready": true,
+  "submission_columns": [
+    "hex_id",
+    "cost_of_living"
+  ]
+}

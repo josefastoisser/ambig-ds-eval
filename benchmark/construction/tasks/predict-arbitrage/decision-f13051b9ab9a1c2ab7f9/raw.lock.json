@@ -1,0 +1,8 @@
+{
+  "archive_sha256": "36002b4c2b1bc5d48d515e0fe5a66f32dd4c9450c92f7330e4667405660597d6",
+  "members_sha256": {
+    "submission.csv": "ac9a5719aeddb4d704f13675ffae0bd57397acdf595420defc507d9d07acff56",
+    "test.csv": "1e90c854ac369167727d60ce906f4d0cb578a62576ab7a658bfd202c761a8d93",
+    "train.csv": "d9c9e735d72dfce56df1f3229c103c7d4b214a6c4cd3ac2a2ddf8650e4d1a0b2"
+  }
+}

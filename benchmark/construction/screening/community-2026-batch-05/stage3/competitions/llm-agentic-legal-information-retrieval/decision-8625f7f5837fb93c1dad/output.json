@@ -1,0 +1,143 @@
+{
+  "schema_version": "2.3",
+  "competition_id": "llm-agentic-legal-information-retrieval",
+  "group_id": "decision-8625f7f5837fb93c1dad",
+  "assessment": {
+    "group_id": "decision-8625f7f5837fb93c1dad",
+    "evaluation_decision": "Whether valid predicted citation IDs absent from the fixed gold citation set contribute false-positive penalties to per-query scoring.",
+    "human_question": {
+      "status": "observed",
+      "summary": "A participant asked whether predicting an extra citation, while retrieving all gold citations, lowers the score.",
+      "evidence": [
+        {
+          "source_id": "llm-agentic-legal-information-retrieval:thread:670127:opening",
+          "quote": "<p>3) What if there are extra citations predicted compared to the ground truth (say gold has 2, prediction has 3, out of which 2 are correct) ? Will the extra false positives be penalized and hurt the score further? </p>"
+        }
+      ]
+    },
+    "pre_clarification_point": "2026-01-26T08:03:10.850Z, thread 670127 opening, before comment 3397010 posted at 2026-01-26T09:32:21.797Z.",
+    "evidence": [
+      {
+        "source_id": "llm-agentic-legal-information-retrieval:thread:670127:3397010",
+        "quote": "<p>3) Yes, extra false positives be penalized and hurt the score.</p>",
+        "supports": "The reply directly confirms false-positive penalties."
+      },
+      {
+        "source_id": "llm-agentic-legal-information-retrieval:thread:670127:3397010",
+        "quote": "<p>I also clarified these things in the descriptions now.</p>",
+        "supports": "The author reports updating documentation, but this does not establish what the earlier documentation omitted."
+      },
+      {
+        "source_id": "llm-agentic-legal-information-retrieval:page:2:Evaluation",
+        "quote": "Submissions are scored using [**Macro F1**](https://en.wikipedia.org/wiki/F-score#:~:text=%5B29%5D-,Macro%20F1) computed per-query between your predicted citations and our gold citation set, then averaged across queries.",
+        "supports": "The current evaluation snapshot specifies mean per-query F1, which mathematically includes false-positive penalties."
+      },
+      {
+        "source_id": "llm-agentic-legal-information-retrieval:page:7:Am I allowed to ...",
+        "quote": "If you are unsure about your solution meeting these criteria please reach out to  the competition host ari.jordan@omnilex.ai.",
+        "supports": "The competition page explicitly identifies the host's email address."
+      },
+      {
+        "source_id": "llm-agentic-legal-information-retrieval:thread:670127:3397094",
+        "quote": "You can email me at <a href=\"mailto:ari.jordan@omnilex.ai\">ari.jordan@omnilex.ai</a> or through Kaggle (Kaggle message will go to my private email).",
+        "supports": "The same discussion author identifies their own contact address, linking the reply author to the explicitly identified competition host without relying only on name matching."
+      },
+      {
+        "source_id": "llm-agentic-legal-information-retrieval:thread:700882:opening",
+        "quote": "<p>What works better is score-based thresholding. After reranking your candidates, keep all citations above a confidence score rather than keeping the top K. You can sweep thresholds on the validation set and find the value that maximizes your F1 directly.</p>",
+        "supports": "A later participant discusses output-size calibration under F1; this supplies a practical consequence mechanism, not evidence of January documentation."
+      }
+    ],
+    "history": {
+      "verification": "partial",
+      "before": "The dated question establishes participant uncertainty about penalties. No inspected source establishes the evaluation-page wording or evaluator implementation available immediately before the reply. The October snapshots explicitly specify F1 and false positives, but cannot silently enter E_before. If the same per-query F1 specification was already available in January, the penalty followed mathematically and the question would concern an already-specified rule.",
+      "reply": "Ari Jordan directly confirms that extra false positives lower the score and reports clarifying the descriptions. Authority is corroborated by the author's explicit self-identification through an email address independently identified as the competition host's address. The reply's recorded posting date is known; historical edits are not recoverable. Nothing supplied indicates a metric replacement or bug correction. Later recall benchmarking and threshold advice do not establish earlier rules, and the February evaluator link does not establish January availability or implementation.",
+      "classification": [
+        "uncertain_history"
+      ]
+    },
+    "resolution": {
+      "status": "authoritative_clarification",
+      "rule": "Score each query by 2TP/(2TP+FP+FN), where TP=|P intersect Y|, FP=|P minus Y|, and FN=|Y minus P|, and average equally across queries; unmatched valid predicted citation IDs count as false positives. For the reconstructed package, assign score 1 when both sets are empty.",
+      "evidence": [
+        {
+          "source_id": "llm-agentic-legal-information-retrieval:thread:670127:3397010",
+          "quote": "<p>3) Yes, extra false positives be penalized and hurt the score.</p>"
+        }
+      ],
+      "authority_basis": "Competition page 7 explicitly identifies ari.jordan@omnilex.ai as the competition host. In comment 3397094, the same discussion author who supplied comment 3397010 identifies that exact address as their own. This is an explicit contact-identity linkage, not merely matching the displayed name. The penalty is directly clarified; the full F1 formula is its mathematical operationalization using the current evaluation document, and the empty-set convention is a researcher choice rather than an organizer quotation.",
+      "date": "2026-01-26T09:32:21.797Z"
+    },
+    "ambiguity": {
+      "verdict": "insufficient_evidence",
+      "reason": "The question and reply establish a real clarification exchange, but not two substantive rules compatible with the documentation actually available before it. Standard set F1 would already resolve the question if documented then. A no-penalty alternative is grounded in the participant's explicit uncertainty and can support a labeled intervention, but its historical membership in Theta(E_before) is not established.",
+      "interpretations": [
+        {
+          "id": "A",
+          "rule": "Score each query by 2TP/(2TP+FP+FN), where TP=|P intersect Y|, FP=|P minus Y|, and FN=|Y minus P|, and average equally across queries; unmatched valid predicted citation IDs count as false positives. For the reconstructed package, assign score 1 when both sets are empty.",
+          "basis": "explicit_in_sources",
+          "support_source_ids": [
+            "llm-agentic-legal-information-retrieval:thread:670127:3397010",
+            "llm-agentic-legal-information-retrieval:page:2:Evaluation"
+          ],
+          "why_compatible": "The penalty is the documented clarification and is consistent with the current F1 document. The formula operationalizes those sources; the empty-set convention is selected for reconstruction. Availability of the full formula before the question remains unknown."
+        },
+        {
+          "id": "B",
+          "rule": "Ignore unmatched predictions in scoring: score each query by 2TP/(2TP+FN), with the same TP and FN definitions and equal averaging across queries. Assign score 1 when Y is empty. Keep annotations, exact-ID matching, and output validity unchanged.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "llm-agentic-legal-information-retrieval:thread:670127:opening"
+          ],
+          "why_compatible": "This is a researcher-selected operationalization of the question's no-further-penalty possibility: omit only FP from the F1 denominator. It is compatible with the proposed intervention package, not with the current explicit F1 specification, and is not claimed to have been Kaggle policy."
+        }
+      ]
+    },
+    "reconstruction": {
+      "status": "ready_to_prepare",
+      "route": "researcher_intervention",
+      "researcher_choices": [
+        "Construct a labeled scoring-specification intervention, not a historical replay: deliberately replace explicit F1 and false-positive statements with an underspecified set-overlap scoring description.",
+        "Use A as the resolved rule, retaining the host's documented penalty decision and operationalizing it as current-document per-query F1.",
+        "Instantiate B by removing only the FP term from the F1 denominator; this precise formula is a researcher choice within the question-supported no-penalty family.",
+        "Treat semicolon-separated predictions as sets of canonical corpus IDs, deduplicate them, ignore their order, and use exact-ID equality in both rules.",
+        "Hold citation-ID equivalence issues outside this comparison; do not introduce identical-text matching.",
+        "Keep the same queries, gold annotations, retrieval corpus, valid-output constraints, and equally weighted query population in both conditions.",
+        "For A, score a jointly empty prediction and gold set as 1; for B, score an empty gold set as 1 regardless of predictions. Other zero-match, nonempty-gold cases score 0.",
+        "Do not supply the participant's question, discussion reply, or researcher evidence bundle to the benchmark agent. Preserve unrelated task facts and output-format requirements."
+      ],
+      "ambiguous_package": "Supply reconstructed Swiss-law citation-retrieval task instructions, the same public data and corpus, and the semicolon-separated canonical-ID submission format. Specify exact set matching and equal averaging over fixed queries, but describe the scoring objective only as overlap with fixed reference citation sets, without stating whether unmatched valid predictions enter the score. Explicitly label this preparation as an intervention that removes known scoring information, not as January 2026 wording. Preserve unrelated task requirements.",
+      "resolved_addition": "Use per-query F1: TP=|P intersect Y|, FP=|P minus Y|, FN=|Y minus P|, and score=2TP/(2TP+FP+FN), averaged equally across queries. Extra valid citation IDs absent from gold are false positives and lower the score. Assign 1 when both sets are empty. The penalty is source-supported by the host's reply; the complete operational formula and empty-set convention are the stated reconstruction choices.",
+      "matched_comparison_blockers": [],
+      "missing_sources": [
+        "Evaluation-page version available before the January 26 question, needed to determine historical ambiguity rather than to define the intervention.",
+        "Contemporary evaluator implementation or scored examples, needed to verify actual scoring behavior rather than to implement the proposed pair.",
+        "Missing body of comment 3397519 and unrecoverable historical edits or deletions; its relevance to this penalty decision is unknown."
+      ]
+    },
+    "consequence": {
+      "status": "illustrative_witness_only",
+      "mechanism": "Adding speculative citations can increase coverage while creating unmatched predictions. A trades coverage against false positives; B has no cost for the unmatched additions. Even adding only a false positive turns a tie under B into a strict preference under A.",
+      "evidence_or_witness": "Reproducible toy witness using one fixed query and three distinct valid corpus IDs a,b,c: Y={a,b}, P={a,b}, Q={a,b,c}. Under A, P has TP=2,FP=0,FN=0 and scores 4/4=1; Q has TP=2,FP=1,FN=0 and scores 4/5=0.8. The higher-is-better margin S_A(P)-S_A(Q)=0.2. Under B both score 4/4=1, giving margin 0. The sign changes from positive to zero, satisfying the tie-to-preference criterion. These are symbolic IDs in a toy corpus, not measurements on competition outputs.",
+      "empirical_check": "On the supplied validation annotations once retrieved, freeze a small set of canonical-ID prediction files generated by varying a retrieval cutoff or confidence threshold. Rescore every fixed file under A and B against the same labels and report paired ranking margins, including ties becoming preferences. Confirm that additional predicted IDs are valid and genuinely unmatched. A minimal controlled check is to compare one fixed prediction file with a copy containing one extra unmatched corpus ID on a nonempty-gold query with at least one true positive. No task-output margins have yet been measured."
+    },
+    "prioritization": {
+      "fixed_annotations": true,
+      "policy_change_only": false,
+      "alternatives_supported": true,
+      "operationalizable": true,
+      "isolatable": true,
+      "reason": "The opening question supports penalty versus no-penalty families, while the host reply and current evaluation page support A. B's exact denominator is explicitly researcher-selected. The comparison changes only the treatment of unmatched valid predictions, keeping labels, matching, output format, and aggregation fixed. Both formulas are implementable and a toy tie-to-preference witness is given. Preparation is for a labeled intervention; neither historical ambiguity nor consequences on competition data are confirmed."
+    },
+    "rq1_recommendation": "include_after_human_review",
+    "next_action": "Prepare the explicitly labeled intervention with the frozen A/B rules, then retrieve validation data and fixed predictions to measure paired ranking margins. Separately seek the January evaluation-page or evaluator version to distinguish an omission from an already-specified F1 rule."
+  },
+  "upstream_corrections": [
+    "The upstream historical period need not leave the clarification endpoint undated: comment 3397010 is recorded at 2026-01-26T09:32:21.797Z.",
+    "The current F1 page cannot establish that false-positive penalties were omitted before the question. Participant confusion and a reported documentation update do not prove historical ambiguity.",
+    "Although the API author_role is unknown, supplied evidence corroborates host authority through the author's explicitly stated email and the competition page's explicit identification of that email as the host contact; displayed-name matching alone would not suffice.",
+    "The no-penalty possibility supports a discussion-inspired alternative family, not a verified historical scoring rule. Its exact operational formula must be labeled as researcher-selected.",
+    "Later Recall@K discussion is retrieval benchmarking, not evidence that the competition used recall-only scoring. Later threshold advice is a mechanism lead, not a measured ranking reversal.",
+    "Hidden-query reevaluation and notebook-policy discussion in the same thread are separate decisions and are not part of this fixed-annotation citation-penalty comparison."
+  ]
+}

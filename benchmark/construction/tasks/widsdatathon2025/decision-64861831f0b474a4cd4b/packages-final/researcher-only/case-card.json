@@ -1,0 +1,67 @@
+{
+  "competition_id": "widsdatathon2025",
+  "group_id": "decision-64861831f0b474a4cd4b",
+  "route": "discussion_grounded",
+  "historical_replay": false,
+  "historical_ambiguity_verified": false,
+  "A_authority": {
+    "established": false,
+    "status": "proposed researcher specification; original evaluator not supplied; March21 binary reply not verified organizer authority"
+  },
+  "B_authority": {
+    "established": false,
+    "status": "proposed support-weighted class averaging grounded in explicit participant alternatives, not a verified Kaggle formula"
+  },
+  "resolution": {
+    "status": "no_verified_clarification"
+  },
+  "manual_review": "manual_review_all58_20261017.json prepare_provisional; manual_review_health_20261017.json detailed gates read",
+  "sources": {
+    "question": "widsdatathon2025:thread:568480:opening 2025-03-16T07:12:33.407Z",
+    "binary_reply": "widsdatathon2025:thread:568480:3156154 2025-03-21T19:44:01.067Z",
+    "broken_code": "widsdatathon2025:thread:568480:3158098 2025-03-24T08:39:32.303Z; missing tokens, not executable evaluator",
+    "weighted_reply": "widsdatathon2025:thread:568480:3161402 2025-03-27T21:44:00.140Z; name widsdatathon does not establish role",
+    "evaluation": "widsdatathon2025:page:6:Evaluation retrieved2026-10-17, publication/version dates unknown"
+  },
+  "rules": {
+    "A": "For each target positive-class F1_1=2TP_1/(2TP_1+FP_1+FN_1), using shared row weights; mean of two targets",
+    "B": "For each target sum_c n_c*F1_c / sum_i w_i for c in{0,1}; n_c=sum_i w_i*1[y_i=c]; mean of two targets",
+    "common_weights": "w_i=2 iff both reference labels ADHD_Outcome=Sex_F=1 else1; same weights in both columns under both rules",
+    "shared_conventions": [
+      "positive label1",
+      "zero denominator F1=0",
+      "hard labels literal0/1",
+      "all heldout rows",
+      "same weighted reference support, not predicted support or unweighted counts",
+      "preserve string IDs and exact row order",
+      "higher better; ties retained"
+    ],
+    "original_evaluator_verified": false
+  },
+  "adaptations": [
+    "TRAIN_NEW only, participant-disjoint joint-label-stratified 60/20/20 local holdout, seeds2026/2027",
+    "All 19900 connectome features retained as float32 in NPZ; metadata float64 CSV; no label-driven feature selection",
+    "Target labels only in train/validation CSV and private heldout answer; original ZIP, TRAIN_OLD and official test omitted from agent workspace",
+    "Within-target averaging omitted in ambig; no known authoritative formula deliberately removed",
+    "No real-valued submission threshold invented: hard-output restriction selected and fixed",
+    "Support weights and zero denominator selected explicitly; no Kaggle implementation attribution",
+    "All feature fitting train-only; model/threshold selection public validation only; labels used for split stratification and auditing are never inference features"
+  ],
+  "group_audit": {
+    "participant_disjoint": true,
+    "identical_connectome_duplicates": 0,
+    "family_identifiers_available": false,
+    "family_disjoint_claim": false,
+    "site_disjoint_claim": false,
+    "estimand": "new participants from overlapping represented sites; source family relationships unknown"
+  },
+  "data_use": "Recovered manual review flags academic use and no redistribution. Local build recipes only; do not publish generated participant files.",
+  "dependencies": "Related sample-weighting, coverage and TRAIN_OLD groups are fixed context only, not additional cases.",
+  "missing_optional_authority_assets": [
+    "Original/datable evaluator",
+    "Workshop3 notebook",
+    "March28 code image",
+    "Verified author roles and March16 Evaluation version"
+  ],
+  "human_review": "manual review provisional; final dataset acceptance and historical authority remain unverified"
+}

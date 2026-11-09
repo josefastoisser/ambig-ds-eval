@@ -1,0 +1,142 @@
+{
+  "schema_version": "2.3",
+  "competition_id": "prediction-interval-competition-ii-house-price",
+  "group_id": "decision-cfe370d7e692b823cc23",
+  "assessment": {
+    "group_id": "decision-cfe370d7e692b823cc23",
+    "evaluation_decision": "Whether empirical coverage below 90% makes an otherwise format-valid final prediction-interval submission fail evaluation, or whether mean Winkler score alone determines its ranking.",
+    "human_question": {
+      "status": "observed",
+      "summary": "A participant asked whether final submissions would fail for not achieving 90% coverage.",
+      "evidence": [
+        {
+          "source_id": "prediction-interval-competition-ii-house-price:thread:575081:3187682",
+          "quote": "Will final submissions fail if the coverage is not 90%?"
+        }
+      ]
+    },
+    "pre_clarification_point": "Immediately before prediction-interval-competition-ii-house-price:thread:575081:3187682, created 2025-04-26T11:34:10.630Z; the direct reply was created 2025-04-26T15:50:18.337Z.",
+    "evidence": [
+      {
+        "source_id": "prediction-interval-competition-ii-house-price:thread:575081:opening",
+        "quote": "That  to say that at least % of the prediction intervals contain the true value (y_true).",
+        "supports": "The opening post reproduces purported overview wording with an 'at least' condition, although the recovered quotation has missing numbers and other corruption."
+      },
+      {
+        "source_id": "prediction-interval-competition-ii-house-price:thread:575081:opening",
+        "quote": "From what I saw so far I could easily tune for a good Winkler score while having a coverage that is relatively far away from the desired 90%.",
+        "supports": "The participant identified a possible trade-off between empirical coverage and the stated metric."
+      },
+      {
+        "source_id": "prediction-interval-competition-ii-house-price:thread:575081:3187840",
+        "quote": "<p>Not this time; the Winkler score naturally punishes both under as well as over-coverage.</p>",
+        "supports": "The direct reply denies a separate failure requirement; the supplied role metadata does not verify its authority."
+      },
+      {
+        "source_id": "prediction-interval-competition-ii-house-price:page:7:Evaluation",
+        "quote": "We shall assess the overall performance of our model using the mean of the [Winkler Interval score](https://otexts.com/fpp3/distaccuracy.html#winkler-score) which, for an individual interval, is given by:",
+        "supports": "The current evaluation page specifies mean Winkler scoring, but does not establish its historical wording."
+      },
+      {
+        "source_id": "prediction-interval-competition-ii-house-price:page:7:Evaluation",
+        "quote": "In this competition the aim is a nominal marginal coverage of **90%**",
+        "supports": "The current page describes 90% as a nominal target rather than explicitly stating a rejection test."
+      },
+      {
+        "source_id": "prediction-interval-competition-ii-house-price:thread:575081:opening",
+        "quote": "<code>Winkler=522167.6250, Coverage=0.8523</code>",
+        "supports": "One reported local tuning result has coverage below 90%; this is not a matched-output ranking comparison."
+      }
+    ],
+    "history": {
+      "verification": "partial",
+      "before": "Recovered dated discussion identifies mean Winkler scoring and a desired 90% coverage. The opening post attributes 'at least' wording to the overview, but its quotation is corrupted. The earlier welcome thread also describes mean Winkler with specified 90% coverage, without explicitly addressing rejection. Current pages cannot establish exactly what documentation was accessible on April 26, and post timestamps do not exclude later edits. No inspected evaluator or contemporary acceptance specification establishes whether a separate gate existed.",
+      "reply": "Carl McBride Ellis directly answered 'Not this time' on 2025-04-26T15:50:18.337Z. His welcome, rules and prize posts provide contextual evidence of involvement, but the records label his role unknown and do not explicitly verify his organizer authority. Later participant advice favors optimizing the score, not an independently verified policy. Prize and notebook-review discussions concern separate procedures and do not establish a coverage-based scoring gate.",
+      "classification": [
+        "unresolved_specification",
+        "uncertain_history"
+      ]
+    },
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": {
+      "verdict": "insufficient_evidence",
+      "reason": "There is a documented clarification request and source-grounded support for reconstructing a score-only versus coverage-gated pair. However, incomplete historical documentation and the corrupted overview quotation prevent establishing that both specifications belonged to Theta(E_before). Participant uncertainty alone does not prove an omission. The direct answer supports score-only evaluation but lacks verified authority in the supplied records.",
+      "interpretations": [
+        {
+          "id": "A",
+          "rule": "Proposed score-only rule: for finite ordered intervals, compute W = mean[(u-l) + 20(l-y)1(y<l) + 20(y-u)1(y>u)] with alpha=0.1. Rank every format-valid submission by smaller W, with no empirical-coverage failure condition. For higher-is-better comparisons use S_A=1/(1+W).",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "prediction-interval-competition-ii-house-price:thread:575081:3187840",
+            "prediction-interval-competition-ii-house-price:page:7:Evaluation",
+            "prediction-interval-competition-ii-house-price:thread:574706:opening"
+          ],
+          "why_compatible": "This proposed reconstruction follows the direct denial of a separate failure condition and the mean-Winkler description. The formula is an explicitly researcher-specified mathematical realization, not inspected evaluator code. Its historical status remains unverified."
+        },
+        {
+          "id": "B",
+          "rule": "Proposed coverage-gated rule: use the identical W and fixed evaluation rows as A, and compute C = mean[1(l<=y<=u)]. A format-valid submission fails evaluation if C<0.90; submissions with C>=0.90 rank by smaller W. Represent this ordering by S_B=0 for failed submissions and S_B=1/(1+W) otherwise.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "prediction-interval-competition-ii-house-price:thread:575081:3187682",
+            "prediction-interval-competition-ii-house-price:thread:575081:opening"
+          ],
+          "why_compatible": "For the proposed package, this instantiates the failure condition explicitly queried by the participant and the 'at least' family of wording reproduced in the opening post. The 90% floor is grounded in that context rather than an arbitrary threshold. This is not claimed to have been Kaggle's policy; the later direct reply rejects it."
+        }
+      ]
+    },
+    "reconstruction": {
+      "status": "ready_to_prepare",
+      "route": "discussion_grounded",
+      "researcher_choices": [
+        "Use A as the explicitly proposed default resolved specification, not as an authoritative Kaggle answer.",
+        "Instantiate B as a minimum empirical coverage requirement C>=0.90, rather than exact equality or a tolerance band; this follows the recovered 'at least' wording and the participant's stated 90% target.",
+        "Use the explicit Winkler formula in A with alpha=0.1; the formula image, external reference and notebook implementation were not inspected.",
+        "Compute unweighted means on one identical nonempty evaluation set in both rules, without coverage rounding.",
+        "Count boundary equality as covered, require finite bounds with l<=u, and preserve identical format validation across rules.",
+        "Place coverage-failed outputs below every accepted output and tie failed outputs; this is a researcher-selected operational realization of failure.",
+        "Use 1/(1+W) only as an order-preserving higher-is-better reporting transformation, not as a claimed competition metric.",
+        "Preserve the same public data, sale_price annotations, test inputs and id,pi_lower,pi_upper output format in both packages."
+      ],
+      "ambiguous_package": "Prepare a labeled discussion-grounded task reconstruction using the recovered house-price interval task, available public files and unchanged output format. Supply the explicit common Winkler formula with alpha=0.1 and describe the objective as narrow intervals with a nominal marginal coverage aim of 90%, without specifying whether empirical shortfall causes failure independently of Winkler. Preserve unrelated task information identically. Do not supply the participant question, reply, or researcher evidence bundle. Do not present this package as an exact historical replay.",
+      "resolved_addition": "Proposed researcher specification A: all format-valid final submissions are ranked solely by mean Winkler score with alpha=0.1; empirical coverage below 90% does not independently make a submission fail evaluation.",
+      "matched_comparison_blockers": [],
+      "missing_sources": [
+        "Evaluation and rule-page versions accessible on 2025-04-26.",
+        "Explicit organizer-role evidence for Carl McBride Ellis.",
+        "Evaluator implementation or official final-submission acceptance criteria.",
+        "The linked starter notebook, metric formula image and external metric reference were not inspected.",
+        "Some bodies in related threads 574706 and 575452 are unavailable."
+      ]
+    },
+    "consequence": {
+      "status": "illustrative_witness_only",
+      "mechanism": "A narrower submission can achieve lower mean Winkler loss while missing the coverage floor. Score-only evaluation then favors it, whereas the coverage gate favors a wider accepted submission against the same labels.",
+      "evidence_or_witness": "Researcher toy witness, not Kaggle-output measurement: take 10 fixed labels y_i=100. P predicts [99,101] for rows 1–8 and [99,99.9] for rows 9–10. Q predicts [98,102] for rows 1–9 and [99,99.9] for row 10. Under the explicit common formula, a [99,99.9] interval has loss 0.9+20*0.1=2.9. Thus W(P)=(8*2+2*2.9)/10=2.18 and C(P)=0.8; W(Q)=(9*4+2.9)/10=3.89 and C(Q)=0.9. A prefers P: S_A(P)-S_A(Q)=1/3.18-1/4.89≈+0.10997. B rejects P and accepts Q: S_B(P)-S_B(Q)=0-1/4.89≈-0.20450. The unchanged mean-loss margin is W(Q)-W(P)=1.71.",
+      "empirical_check": "On one fixed held-out subset with unchanged sale_price labels, retain interval outputs from at least two local candidates, including width or calibration variants. Compute W and C for every output under the frozen common conventions. Look for a below-90% candidate with lower W than an at-least-90% candidate, and report their coverage counts, loss margin and signed A/B ranking margins. The reported local 0.8523 coverage motivates this check but supplies no matched comparison. Failure to find a reversal in a small pool would not establish inconsequentiality."
+    },
+    "prioritization": {
+      "fixed_annotations": true,
+      "policy_change_only": false,
+      "alternatives_supported": true,
+      "operationalizable": true,
+      "isolatable": true,
+      "reason": "The direct question and reproduced 'at least' wording ground a coverage-gate family; the direct reply and mean-Winkler description ground score-only evaluation. The threshold, gate ordering, interval boundaries and common metric realization are explicitly frozen researcher choices. Only the gate varies, with identical annotations and outputs. The toy witness establishes a possible reversal, not an effect on competition outputs. Historical authority and documentation remain partially verified."
+    },
+    "rq1_recommendation": "include_after_human_review",
+    "next_action": "Prepare the explicitly labeled discussion-grounded pair and run the fixed-output local comparison; separately recover organizer-role evidence to determine whether the direct reply can be upgraded to an authoritative clarification."
+  },
+  "upstream_corrections": [
+    "The supplied discussion record establishes the direct reply's creation date as 2025-04-26T15:50:18.337Z and author name as Carl McBride Ellis; upstream statements that its date was not supplied are stale. Organizer authority remains unverified.",
+    "The opening post contains a corrupted quotation attributed to the overview that includes 'at least'; the current Evaluation page instead says that 90% of intervals contain the true value. Neither record alone establishes the complete historical wording.",
+    "Do not treat local coverage-penalized tuning suggestions as evidence that the competition used a penalized Winkler metric or a separate gate.",
+    "Related prize and notebook-review procedures do not establish prediction-scoring acceptance criteria and should not be merged into this decision.",
+    "The reply's statement about naturally punishing coverage is not a mathematical guarantee of 90% empirical coverage on a finite evaluation set."
+  ]
+}

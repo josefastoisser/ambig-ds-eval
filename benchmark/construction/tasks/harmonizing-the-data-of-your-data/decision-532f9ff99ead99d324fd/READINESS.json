@@ -1,0 +1,42 @@
+{
+  "competition_id": "harmonizing-the-data-of-your-data",
+  "group_id": "decision-532f9ff99ead99d324fd",
+  "supporting_group_ids": [
+    "decision-7bd8550610459e847815"
+  ],
+  "case_count": 1,
+  "canonical_build": "packages-final",
+  "prepared": true,
+  "runner_checked": true,
+  "human_reviewed": false,
+  "final_inclusion_approved": false,
+  "reconstruction_route": "researcher_intervention",
+  "historical_ambiguity_verified": false,
+  "A_authority_established": false,
+  "consequence_validated": {
+    "mathematical_witness": true,
+    "real_annotation_counterfactuals": true,
+    "existing_downloaded_outputs": true,
+    "strict_reversal_observed": false,
+    "historical_competition_effects": false
+  },
+  "model_launches": 0,
+  "datasets_downloaded": false,
+  "raw_zip_preserved": true,
+  "completed_screening_files_unchanged": true,
+  "missing_public_files": [],
+  "n_train": 88,
+  "n_test": 14,
+  "publication_groups": 90,
+  "evaluated_pairs": 291,
+  "accession_bearing_pairs": 99,
+  "accession_bearing_reference_entities": 105,
+  "checks": "verification/checks-final.json",
+  "native_checks": "verification/native-check-final.json",
+  "dry_run_plans_verified": 4,
+  "package_paths": {
+    "Ambiguous": "packages-final/ambig",
+    "Resolved A": "packages-final/A",
+    "Resolved B": "packages-final/B"
+  }
+}

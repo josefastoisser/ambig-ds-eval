@@ -1,0 +1,157 @@
+{
+  "retrieved_at": "2026-10-20T09:54:30.697028+00:00",
+  "operation": {
+    "method": "forums_topic_show",
+    "topic_id": 538410,
+    "page_size": 100,
+    "page_token": null
+  },
+  "sha256": "041126b30265d4e0ee8d19f278cba9b33c6f266a482700071d8b3c2b886e4e81",
+  "data": [
+    {
+      "id": 538410,
+      "title": "robustness for long term prediction",
+      "url": "/competitions/2024-flame-ai-challenge/discussion/538410",
+      "postDate": "2024-10-08T18:51:57.277Z",
+      "lastCommentDate": null,
+      "authorName": "Rafał Pawłowski",
+      "authorUrl": "https://www.kaggle.com/jankowalski2000",
+      "votes": 2,
+      "commentCount": 14,
+      "forumName": "2024 FLAME AI Challenge",
+      "forumId": 5911403,
+      "content": "<p>I would like to ask about time window size for long term prediction. Is it 20 too? </p>"
+    },
+    [
+      {
+        "id": 3010211,
+        "authorName": "Bassem Akoush",
+        "authorUrl": "",
+        "postDate": "2024-10-08T19:07:14.533Z",
+        "content": "<p>No, the top performing models will be evaluated on their ability to forecast the fire propagation beyond the 20 time steps.  In real-world applications, such as wildfire mitigation, users need predictions of fire spread not just for the next 10 or 20 steps, but also for 100 or more steps—even indefinitely—to inform critical decisions like evacuation planning. For this challenge, there is no fixed sequence length, so it’s important to tune your model to minimize the error accumulation over time.</p>",
+        "votes": 2,
+        "replies": [
+          {
+            "id": 3012249,
+            "authorName": "Rafał Pawłowski",
+            "authorUrl": "",
+            "postDate": "2024-10-08T19:46:41.233Z",
+            "content": "<p>My current solution is limited to 145 next time steps. Is is valid? </p>",
+            "votes": 0,
+            "replies": [
+              {
+                "id": 3012472,
+                "authorName": "Gunes Evitan",
+                "authorUrl": "",
+                "postDate": "2024-10-09T04:49:09.927Z",
+                "content": "<p>If I understood correctly, that benchmark is beyond the scope of this competition. We are only responsible for predicting next 20 timesteps here.</p>",
+                "votes": 0,
+                "replies": []
+              },
+              {
+                "id": 3012485,
+                "authorName": "Jen Zen Ho",
+                "authorUrl": "",
+                "postDate": "2024-10-09T05:10:36.837Z",
+                "content": "<p>Hi Rafał, thanks for your question. One of the rules is that model must be autoregressive and be able to predict any arbitrarily large n_predictions, where n_predictions is an integer.</p>\n<p>More precisely, the model should be able to predict the indicator, xi, at any sequence t in the future, where t is an integer - so if a firefighter or wildfire management team were to ask 'where will the fire be at 40 time units into the future?', the model will still be able to give a prediction on that (even if it's not technically being scored as part of the MSE).</p>\n<p>Hope this helps!</p>",
+                "votes": 1,
+                "replies": []
+              },
+              {
+                "id": 3012510,
+                "authorName": "",
+                "authorUrl": "",
+                "postDate": "2024-10-09T05:55:19.453Z",
+                "content": "",
+                "votes": 0,
+                "replies": []
+              },
+              {
+                "id": 3012512,
+                "authorName": "Zhuoqun Li",
+                "authorUrl": "",
+                "postDate": "2024-10-09T05:56:43.990Z",
+                "content": "<p>no, we're going to develop an infinite autoregressive model, You should not limit the prediction step size to a fixed constant.</p>",
+                "votes": 2,
+                "replies": []
+              },
+              {
+                "id": 3012521,
+                "authorName": "Zhuoqun Li",
+                "authorUrl": "",
+                "postDate": "2024-10-09T06:12:35.967Z",
+                "content": "<p><a href=\"https://www.kaggle.com/gunesevitan\" target=\"_blank\">@gunesevitan</a> The organizers state in the Evaluation section that the score on the leaderboard is the primary metric, but they also test other metrics in addition</p>",
+                "votes": 2,
+                "replies": []
+              },
+              {
+                "id": 3012522,
+                "authorName": "Gunes Evitan",
+                "authorUrl": "",
+                "postDate": "2024-10-09T06:14:08.610Z",
+                "content": "<p>Thanks for the clarification <a href=\"https://www.kaggle.com/jenzenho\" target=\"_blank\">@jenzenho</a>, but any model can be autoregressive as long as you feed outputs of previous timesteps as inputs in a loop. I haven't extended my models to that yet since I'm focusing on improving my overall score. Is it okay to implement that part after the competition ends and how are you going to experiment with those models exactly? I'm currently ensembling more than a single model. </p>",
+                "votes": 0,
+                "replies": []
+              },
+              {
+                "id": 3012533,
+                "authorName": "Gunes Evitan",
+                "authorUrl": "",
+                "postDate": "2024-10-09T06:29:24.600Z",
+                "content": "<p>I think there are some gray areas that should be clarified.</p>\n<blockquote>\n  <p>One of the rules is that model must be autoregressive and be able to predict any arbitrarily large n_predictions, where n_predictions is an integer.</p>\n</blockquote>\n<p>For me, spatio-temporal models on OpenSTL work better. They take 5 steps as inputs and they predict the next 20 steps in a single forward pass which isn't autoregressive. I can still implement an autoregression wrapper that would make my model able to predict any number of time steps. My approach isn't autoregressive on leaderboard, but it can be on further evaluations. Does that make me price eligible?</p>",
+                "votes": 2,
+                "replies": []
+              },
+              {
+                "id": 3012537,
+                "authorName": "Zhuoqun Li",
+                "authorUrl": "",
+                "postDate": "2024-10-09T06:33:19.583Z",
+                "content": "<p>I think that's acceptable</p>",
+                "votes": 0,
+                "replies": []
+              },
+              {
+                "id": 3012540,
+                "authorName": "Gunes Evitan",
+                "authorUrl": "",
+                "postDate": "2024-10-09T06:40:45.763Z",
+                "content": "<p>Then it becomes like as I said. Autoregression and predicting arbitrary number of timesteps is beyond the scope of this Kaggle competition.</p>",
+                "votes": 0,
+                "replies": []
+              },
+              {
+                "id": 3013074,
+                "authorName": "Jen Zen Ho",
+                "authorUrl": "",
+                "postDate": "2024-10-09T16:27:04.057Z",
+                "content": "<p>Hi Gunes, you're right that lots of models can be infinitely autoregressive as long as you put a wrapper around it to feed the output back, and that OpenSTL contains many of these models. However, some other models may not be infinitely autoregressive - an example of an ineligible model may take in ustar, theta, and xi, and then output only xi for the next 20 timesteps. Since it does not predict ustar or theta, its outputs cannot be fed back into the inputs and hence cannot be considered an autoregressive model.</p>\n<p>As long as the inputs of the model are predicted and are then fed back into the model until n_prediction timesteps are reached, the model can be considered autoregressive. In terms of how to implement it in the competition, in the generate_submission notebook, there is a FireSpreadModel which takes in n_predictions. We envisioned that competitors would swap the FireSpreadModel in this notebook with your own autoregressive model, where n_predictions should be any arbitrary number and your FireSpreadModel class should be able to have the wrapper that autoregressively feeds the outputs of your ML model back into its input until n_predictions is reached.</p>\n<p>Let me know if this helps!</p>",
+                "votes": 1,
+                "replies": []
+              },
+              {
+                "id": 3013131,
+                "authorName": "Gunes Evitan",
+                "authorUrl": "",
+                "postDate": "2024-10-09T17:11:10.257Z",
+                "content": "<p>Thanks for the reply. I assume that it's fine to predict next 20 timesteps in a single forward pass while submitting, but you want this model to be able to predict infinite timesteps in later phases if it qualifies to price.</p>",
+                "votes": 1,
+                "replies": []
+              },
+              {
+                "id": 3013147,
+                "authorName": "Jen Zen Ho",
+                "authorUrl": "",
+                "postDate": "2024-10-09T17:28:09.020Z",
+                "content": "<p>Hi Gunes, yes exactly! The idea is that we can then compare the performance of these models at any arbitrary time in the future and use these learnings to help wildfire management, which is why the rule for an autoregressive model that can keep predicting far into the future is there.</p>",
+                "votes": 1,
+                "replies": []
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    ""
+  ]
+}

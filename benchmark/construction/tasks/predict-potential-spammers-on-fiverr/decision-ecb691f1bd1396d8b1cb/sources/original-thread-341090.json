@@ -1,0 +1,45 @@
+{
+  "competition_id": "predict-potential-spammers-on-fiverr",
+  "thread_id": "341090",
+  "discussion": [
+    {
+      "thread_id": "341090",
+      "comment_id": "opening",
+      "source_id": "predict-potential-spammers-on-fiverr:thread:341090:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/predict-potential-spammers-on-fiverr/discussion/341090",
+      "created_at": "2022-08-01T07:01:17.064Z",
+      "edited_at": null,
+      "retrieved_at": "2026-11-01T22:03:08.278433+00:00",
+      "author_name": "vivekjan14",
+      "author_role": "unknown",
+      "text": "Serious problem with the leaderboard\n\n<p>Hi! There is a different of 0.2+ between crossvalidation and public leaderboard. This is just not possible. The only answer is that the Leaderboard metric is accuracy and not F1-score. Accuracy is a bad metric for this competition considering the imbalance in the target. Please change metric to F1-score asap. Thank you!</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "341090",
+      "comment_id": "1879652",
+      "source_id": "predict-potential-spammers-on-fiverr:thread:341090:1879652",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/predict-potential-spammers-on-fiverr/discussion/341090#comment-1879652",
+      "created_at": "2022-08-01T07:23:58.203Z",
+      "edited_at": null,
+      "retrieved_at": "2026-11-01T22:03:08.278433+00:00",
+      "author_name": "Aidan D",
+      "author_role": "unknown",
+      "text": "<p>Hi! Thanks for the heads up - we also noticed this. We're looking into it - stay tuned. </p>",
+      "body_available": true
+    }
+  ],
+  "raw_pages": [
+    "raw/predict-potential-spammers-on-fiverr/threads/341090/000001.json"
+  ],
+  "coverage": {
+    "discussion_complete": true,
+    "api_pagination_complete": true,
+    "historical_completeness": "unknown",
+    "reported_comment_count": 1,
+    "comments_recovered": 1,
+    "notes": "Current API content; edits/deletions and organizer roles are not recoverable from this endpoint."
+  }
+}

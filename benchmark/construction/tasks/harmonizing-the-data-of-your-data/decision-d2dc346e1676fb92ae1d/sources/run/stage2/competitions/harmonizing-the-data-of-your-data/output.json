@@ -1,0 +1,337 @@
+{
+  "schema_version": "2.0",
+  "competition_id": "harmonizing-the-data-of-your-data",
+  "groups": [
+    {
+      "group_id": "g1",
+      "evaluation_decision": "Whether true negatives and all-'Not Applicable' predictions contribute to the score",
+      "candidate_uids": [
+        "harmonizing-the-data-of-your-data::673248::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Evaluator questioned on 2026-02-13 and the subsequently announced exclusion of true negatives; effective transition date is unknown."
+      },
+      "additional_thread_ids": [
+        "673487",
+        "674908"
+      ],
+      "document_source_ids": [
+        "harmonizing-the-data-of-your-data:page:2:Evaluation"
+      ],
+      "uncertainty_notes": [
+        "Excluding true negatives and excluding columns containing only 'Not Applicable' are not necessarily the same operation. Keep the documentation distinction visible.",
+        "This decision is separate from whether PXD identifiers are scored."
+      ],
+      "missing_evidence": [
+        "Contemporaneous evaluation documentation and evaluator implementations before and after the announced update.",
+        "Reply authority and effective deployment date."
+      ]
+    },
+    {
+      "group_id": "g2",
+      "evaluation_decision": "Whether PXD identifiers themselves receive matching credit when annotation fields are all 'Not Applicable'",
+      "candidate_uids": [
+        "harmonizing-the-data-of-your-data::673487::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Identifier-scoring concern raised on 2026-02-15, followed by a reported correction whose effective date is not supplied."
+      },
+      "additional_thread_ids": [
+        "673248",
+        "674908"
+      ],
+      "document_source_ids": [
+        "harmonizing-the-data-of-your-data:page:2:Evaluation"
+      ],
+      "uncertainty_notes": [
+        "The question proposes identifier inclusion as the explanation; the quoted correction does not establish what was changed.",
+        "Using PXD to index evaluated pairs is distinct from awarding credit for matching the identifier."
+      ],
+      "missing_evidence": [
+        "Evaluator code and change details corresponding to the reported correction.",
+        "Correction deployment time and reply authority."
+      ]
+    },
+    {
+      "group_id": "g3",
+      "evaluation_decision": "Which evaluator version governs submissions during the February scoring corrections, including treatment of omitted solution columns",
+      "candidate_uids": [
+        "harmonizing-the-data-of-your-data::673487::q2"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Version-applicability questions dated 2026-02-17 and 2026-02-22 span repeated corrections. Individual deployment boundaries are unknown."
+      },
+      "additional_thread_ids": [
+        "673248",
+        "674908"
+      ],
+      "document_source_ids": [
+        "harmonizing-the-data-of-your-data:page:2:Evaluation"
+      ],
+      "uncertainty_notes": [
+        "The two questions are grouped as repeated requests about evaluator applicability, not as evidence that one unchanged regime covered both dates.",
+        "The quoted explanation connects the later correction to evaluating only intersecting columns. Earlier score changes may involve other corrections.",
+        "Retrospective rescoring completeness is kept separate in g4."
+      ],
+      "missing_evidence": [
+        "Dated evaluator versions and deployment records for the February corrections.",
+        "Full update announcements and submission timestamps associated with the reported score changes.",
+        "Contemporaneous specification for missing columns and the mean-F1 denominator."
+      ]
+    },
+    {
+      "group_id": "g4",
+      "evaluation_decision": "Whether the corrected evaluator was applied retrospectively to every prior submission used for leaderboard ranking",
+      "candidate_uids": [
+        "harmonizing-the-data-of-your-data::674908::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Rescoring-completeness question dated 2026-02-23 following the 2026-02-22 scoring-update thread; completion and corrective rerun dates are not established."
+      },
+      "additional_thread_ids": [
+        "673487"
+      ],
+      "document_source_ids": [
+        "harmonizing-the-data-of-your-data:page:2:Evaluation",
+        "harmonizing-the-data-of-your-data:page:5:foundational-rules"
+      ],
+      "uncertainty_notes": [
+        "This concerns retrospective application and leaderboard state, rather than the semantic content of the corrected metric.",
+        "The announcement of completed rescoring and the later offer to rerun submissions require dated operational evidence."
+      ],
+      "missing_evidence": [
+        "Dates of the rescoring-completion announcement and corrective reply.",
+        "Rescoring records, affected submission identifiers, and leaderboard refresh timing."
+      ]
+    },
+    {
+      "group_id": "g5",
+      "evaluation_decision": "Whether test reference annotations use training-SDRF or sample-submission schema and value conventions for evaluation",
+      "candidate_uids": [
+        "harmonizing-the-data-of-your-data::680135::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Reference-format question dated 2026-03-05; contemporaneous schema and evaluator versions are unknown."
+      },
+      "additional_thread_ids": [
+        "670893",
+        "671877"
+      ],
+      "document_source_ids": [
+        "harmonizing-the-data-of-your-data:page:0:data-description",
+        "harmonizing-the-data-of-your-data:page:2:Evaluation"
+      ],
+      "uncertainty_notes": [
+        "The question combines column wrappers, capitalization, and ontology representation. Ontology-component matching is also assigned to g6 because that semantic choice is explicitly raised.",
+        "The reply distinguishes reference format from shared controlled vocabulary; these should not be treated as interchangeable claims."
+      ],
+      "missing_evidence": [
+        "Contemporaneous training references, SampleSubmission.csv, and test-reference schema examples.",
+        "Evaluator column-name and value-normalization rules."
+      ]
+    },
+    {
+      "group_id": "g6",
+      "evaluation_decision": "Whether automatic leaderboard matching accepts free text or ontology Name Tags without requiring a matching accession number",
+      "candidate_uids": [
+        "harmonizing-the-data-of-your-data::680135::q1",
+        "harmonizing-the-data-of-your-data::680135::q2",
+        "harmonizing-the-data-of-your-data::683992::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Leaderboard representation questions dated 2026-03-05, 2026-03-13, and 2026-03-23. Whether parsing behavior remained unchanged across these dates is not established."
+      },
+      "additional_thread_ids": [
+        "670893",
+        "674908"
+      ],
+      "document_source_ids": [
+        "harmonizing-the-data-of-your-data:page:0:data-description",
+        "harmonizing-the-data-of-your-data:page:2:Evaluation",
+        "harmonizing-the-data-of-your-data:page:4:abstract"
+      ],
+      "uncertainty_notes": [
+        "The free-text/ontology and NT-versus-accession questions are merged because supplied replies explicitly connect scoring to the NT component.",
+        "The reference-format candidate belongs here only for its ontology-value-convention component.",
+        "Verify this merge against dated evaluator versions; split further if the March questions concern different deployed rules.",
+        "Later final-scoring acceptance is kept separate in g7."
+      ],
+      "missing_evidence": [
+        "Dated ontology parsing and fuzzy-matching implementations for the March leaderboard.",
+        "Reply dates and authority, and whether NT-only acceptance applied to automatic scoring.",
+        "Publication or revision dates for the Evaluation and abstract pages."
+      ]
+    },
+    {
+      "group_id": "g7",
+      "evaluation_decision": "Whether post-competition final scoring accepts both free-text and ontology representations, including NT-only annotations",
+      "candidate_uids": [
+        "harmonizing-the-data-of-your-data::680135::q2",
+        "harmonizing-the-data-of-your-data::683992::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Prospective post-competition scoring described in replies to March questions; competition-close and final-rule effective dates are not supplied."
+      },
+      "additional_thread_ids": [
+        "686554",
+        "688827",
+        "694356"
+      ],
+      "document_source_ids": [
+        "harmonizing-the-data-of-your-data:page:2:Evaluation",
+        "harmonizing-the-data-of-your-data:page:4:abstract",
+        "harmonizing-the-data-of-your-data:page:5:foundational-rules"
+      ],
+      "uncertainty_notes": [
+        "These candidates are repeated here to separate promised final-scoring treatment from contemporaneous leaderboard matching.",
+        "The NT-only reply also mentions subsequent expert review, but does not establish whether NT-only acceptance applies to that review, automatic scoring, or both.",
+        "Later acceptance statements must not be treated as rules demonstrably available before their publication."
+      ],
+      "missing_evidence": [
+        "Final-scoring instructions and implementation, including the relationship between fuzzy matching and expert review.",
+        "Dates and scope of final acceptance commitments.",
+        "Full final-submission and ranking announcements."
+      ]
+    },
+    {
+      "group_id": "g8",
+      "evaluation_decision": "Whether the public/private evaluation partition is defined by PXDs or annotation columns",
+      "candidate_uids": [
+        "harmonizing-the-data-of-your-data::680135::q3"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Partition-unit question dated 2026-03-18; applicable public/private split configuration is unknown."
+      },
+      "additional_thread_ids": [
+        "671877",
+        "686554"
+      ],
+      "document_source_ids": [
+        "harmonizing-the-data-of-your-data:page:0:data-description",
+        "harmonizing-the-data-of-your-data:page:2:Evaluation",
+        "harmonizing-the-data-of-your-data:page:5:foundational-rules"
+      ],
+      "uncertainty_notes": [
+        "The quoted reply about unseen PXDs may describe training/test separation rather than the public/private partition.",
+        "Partition coverage is separate from per-column matching and missing-column penalties."
+      ],
+      "missing_evidence": [
+        "Actual public/private partition unit and evaluator filtering configuration.",
+        "Contemporaneous documentation explaining which PXD-column pairs contribute to the public score."
+      ]
+    },
+    {
+      "group_id": "g9",
+      "evaluation_decision": "Whether approximate numeric predictions receive partial credit rather than binary entity-match credit",
+      "candidate_uids": [
+        "harmonizing-the-data-of-your-data::683992::q2"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Numeric-credit question dated 2026-03-23; contemporaneous matching implementation and documentation dates are unknown."
+      },
+      "additional_thread_ids": [
+        "680135",
+        "674908"
+      ],
+      "document_source_ids": [
+        "harmonizing-the-data-of-your-data:page:2:Evaluation"
+      ],
+      "uncertainty_notes": [
+        "No partial numeric credit and binary acceptance through string similarity are distinct mechanisms.",
+        "Keep this separate from ontology-component equivalence despite their shared matching context."
+      ],
+      "missing_evidence": [
+        "Numeric normalization and matching code applicable when the question was asked.",
+        "Dated documentation and reply authority clarifying partial credit versus fuzzy-match acceptance."
+      ]
+    },
+    {
+      "group_id": "g10",
+      "evaluation_decision": "Whether raw-file-name predictions must match scored SDRF names when supplied PubText and reference annotations disagree",
+      "candidate_uids": [
+        "harmonizing-the-data-of-your-data::684167::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Raw-file-name matching question dated 2026-03-23 concerning test/leaderboard expectations; applicable evaluator version is unknown."
+      },
+      "additional_thread_ids": [
+        "672749",
+        "671877",
+        "680135"
+      ],
+      "document_source_ids": [
+        "harmonizing-the-data-of-your-data:page:0:data-description",
+        "harmonizing-the-data-of-your-data:page:2:Evaluation"
+      ],
+      "uncertainty_notes": [
+        "The reply identifies annotation-file errors and promises final exclusions; it does not directly establish the current leaderboard treatment.",
+        "Final project exclusion is separated in g11 rather than treated as an earlier matching rule."
+      ],
+      "missing_evidence": [
+        "Contemporaneous scored-column list and raw-file-name normalization or matching logic.",
+        "Affected PubText and SDRF records and their test/leaderboard membership."
+      ]
+    },
+    {
+      "group_id": "g11",
+      "evaluation_decision": "Whether projects with erroneous or mismatched SDRF contents are excluded from final scoring",
+      "candidate_uids": [
+        "harmonizing-the-data-of-your-data::684167::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Prospective final-scoring exclusions described in the reply to the 2026-03-23 raw-file-name question; effective dates are unknown."
+      },
+      "additional_thread_ids": [
+        "686554",
+        "688827",
+        "694356"
+      ],
+      "document_source_ids": [
+        "harmonizing-the-data-of-your-data:page:2:Evaluation",
+        "harmonizing-the-data-of-your-data:page:4:abstract",
+        "harmonizing-the-data-of-your-data:page:5:foundational-rules"
+      ],
+      "uncertainty_notes": [
+        "This reply-supported coverage component is split from raw-file-name matching to preserve the distinction between leaderboard and final-scoring regimes.",
+        "The supplied excerpts do not identify the full list of 16 projects or establish whether exclusions affected public, private, or expert-reviewed scoring."
+      ],
+      "missing_evidence": [
+        "Full exclusion list, dated announcement, and confirmation of its implementation.",
+        "Final scoring population and recalculated denominator.",
+        "Whether any corresponding leaderboard exclusions or rescoring occurred."
+      ]
+    }
+  ],
+  "unassigned_candidates": [],
+  "grouping_notes": [
+    "All 11 supplied candidate UIDs are assigned. Repeated assignments reflect explicitly separated semantic components or leaderboard versus final-scoring periods.",
+    "Historical-period boundaries remain null because question and thread dates do not establish evaluator deployment or rule-effective dates. Known question dates are preserved in period descriptions.",
+    "All 14 inventory threads are marked complete and the topic listing is reported complete; these screening statuses do not establish evaluator or historical-document completeness.",
+    "Additional thread IDs are metadata-based retrieval suggestions, including threads without accepted questions, not claims about unseen contents.",
+    "Task-page publication and version dates are unknown. Their 2026-10-13 retrieval timestamps must not be used to establish contemporaneous availability.",
+    "All supplied task pages should remain available during assembly regardless of the document selections listed here.",
+    "This grouping does not determine ambiguity, consequence, reply authority, or whether any correction was a bug fix rather than a rule change."
+  ]
+}

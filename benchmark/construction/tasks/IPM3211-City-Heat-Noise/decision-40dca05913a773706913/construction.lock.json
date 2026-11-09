@@ -1,0 +1,31 @@
+{
+  "group_id": "decision-40dca05913a773706913",
+  "inputs": {
+    "Ambig-DS-v3/RQ1/dataset/IPM3211-City-Heat-Noise/decision-40dca05913a773706913/sources/SKILL.md": "9fe086c0bf0f87cfc0346537c0584953588f9b853c75b3bd6bd34a5d6562e5cf",
+    "Ambig-DS-v3/RQ1/dataset/IPM3211-City-Heat-Noise/decision-40dca05913a773706913/sources/active-progress-row.json": "11aa958de18ce711de07d574156eb3a514fb7360c20c5e9c32c70df3f00035c8",
+    "Ambig-DS-v3/RQ1/dataset/IPM3211-City-Heat-Noise/decision-40dca05913a773706913/sources/assessment.json": "bbc2a9111c9beb60f3b742aa26a5cca27b3e16cfeebcefef82a650a115a7ece0",
+    "Ambig-DS-v3/RQ1/dataset/IPM3211-City-Heat-Noise/decision-40dca05913a773706913/sources/dataset_quality_criteria.md": "f96744d0f8862d44e393071e27df25dd39c5c236c8dcd44f9c384a0538a14f97",
+    "Ambig-DS-v3/RQ1/dataset/IPM3211-City-Heat-Noise/decision-40dca05913a773706913/sources/evidence.json": "9b767d6ad58c6424c60026c790f474170468fbd5c64919d2df5ef0bd43e26f83",
+    "Ambig-DS-v3/RQ1/dataset/IPM3211-City-Heat-Noise/decision-40dca05913a773706913/sources/groups.json": "5421cef2074b0bf137a5f035e412d7cababc867bf9f11b98f087c806d4a3a077",
+    "Ambig-DS-v3/RQ1/dataset/IPM3211-City-Heat-Noise/decision-40dca05913a773706913/sources/source-audit.json": "91fa24be48f5cf2fd9a99233e25948ff82046b73f7ec7902bab05f587b562fba",
+    "Ambig-DS-v3/RQ1/dataset/IPM3211-City-Heat-Noise/decision-40dca05913a773706913/sources/stage1-output.json": "ca197f5cdbfada5d591beadcbc0712951ea82b84320f1c5eac6936dfadefc627",
+    "Ambig-DS-v3/RQ1/dataset/IPM3211-City-Heat-Noise/decision-40dca05913a773706913/sources/stage2-output.json": "5325950145d0f0e9a1f4d7dbecbbfb251b82a3fd89106dd4e9d56d01259fb0cb"
+  },
+  "materials": {
+    "adapter.mjs": "b88be46cb99418623d1a841bf6aafa89e79240e335dbe1acb6551e7b653af543",
+    "baselines.py": "874333b296850e6784cc2f469008c06527ce904dbde66ae6321d15229861284a",
+    "case-card.json": "dce4822f8813ffd0d32c9c237de0c9218477dce68ef0dfd451f142ccd92ccc4f",
+    "data_tools.py": "eaa56a3b6e7f253111dfa7b46a846b526c2734fe9ef4124b4dbb77efd4591eb0",
+    "grader.py": "0504adb477cb6a4977d4cdcd86f3b59759c2891915c5833921093e8a2e4a1239",
+    "prepare.py": "007645946120a32b6500f3e865ed54b0fb6be823b772ea6c313422f392c80d3e",
+    "verify.py": "19677310f288cdae8e472477c321e29824b7fd118f0fe01912dea18e539ce6ed"
+  },
+  "raw_sha256": "0267462e31ac39f3a419e2d29b68f5405c7a588b5b5a357136c66e9461815288",
+  "screening": {
+    "stage1/threads/IPM3211-City-Heat-Noise/457245/output.json": "ca197f5cdbfada5d591beadcbc0712951ea82b84320f1c5eac6936dfadefc627",
+    "stage2/competitions/IPM3211-City-Heat-Noise/evidence/decision-40dca05913a773706913.json": "9b767d6ad58c6424c60026c790f474170468fbd5c64919d2df5ef0bd43e26f83",
+    "stage2/competitions/IPM3211-City-Heat-Noise/groups.json": "5421cef2074b0bf137a5f035e412d7cababc867bf9f11b98f087c806d4a3a077",
+    "stage2/competitions/IPM3211-City-Heat-Noise/output.json": "5325950145d0f0e9a1f4d7dbecbbfb251b82a3fd89106dd4e9d56d01259fb0cb",
+    "stage3/competitions/IPM3211-City-Heat-Noise/decision-40dca05913a773706913/output.json": "bbc2a9111c9beb60f3b742aa26a5cca27b3e16cfeebcefef82a650a115a7ece0"
+  }
+}

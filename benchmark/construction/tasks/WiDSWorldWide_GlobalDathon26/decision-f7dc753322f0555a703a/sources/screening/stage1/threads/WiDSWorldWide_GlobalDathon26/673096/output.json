@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "competition_id": "WiDSWorldWide_GlobalDathon26",
+  "decision": "no_candidate_found",
+  "coverage_limitations": [
+    "Task documents are incomplete current snapshots with unknown publication and version dates; historical wording cannot be established.",
+    "Discussion coverage is complete for the supplied current API content, but historical edits, deletions, and organizer roles are not recoverable.",
+    "Public data, code, and external linked content are not supplied."
+  ],
+  "candidates": [],
+  "exclusion_summary": "The cross-validation thread asks which participant-side validation strategy to use (stratified or temporal), not which evaluation rule scores submitted predictions. The reply discusses generalization testing and declines to prescribe folds. Task-document metric descriptions and operational questions do not constitute human requests for evaluation-specification clarification."
+}

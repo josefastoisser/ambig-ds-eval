@@ -1,0 +1,132 @@
+{
+  "schema_version": "2.3",
+  "competition_id": "fake-or-real-the-impostor-hunt",
+  "group_id": "decision-711b93057a33b54b95d8",
+  "assessment": {
+    "group_id": "decision-711b93057a33b54b95d8",
+    "evaluation_decision": "Whether and how test pair 142 contributes to final prediction scores, holding its reference annotation and submitted real_text_id choices fixed.",
+    "human_question": {
+      "status": "observed",
+      "summary": "A participant reported identical texts in test pair 142 and requested clarification. The immediate reply connected this issue to final-score evaluation, making the request relevant to prediction scoring.",
+      "evidence": [
+        {
+          "source_id": "fake-or-real-the-impostor-hunt:thread:601077:opening",
+          "quote": "When doing EDA on the test set, i found out that on id 142 on the test, text1 and text2 is 100% identical. Is this on purpose? Are there any clarifications ?"
+        }
+      ]
+    },
+    "pre_clarification_point": "2025-08-26T09:23:47.822Z, thread 601077 opening, before reply 3275309 at 2025-08-26T10:00:51.457Z.",
+    "evidence": [
+      {
+        "source_id": "fake-or-real-the-impostor-hunt:thread:601077:3275309",
+        "quote": "We already know about this example and will take care of this when evaluating the final scores after the competition.",
+        "supports": "The reply acknowledges the reported example and promises final-evaluation handling, but supplies no operational treatment."
+      },
+      {
+        "source_id": "fake-or-real-the-impostor-hunt:page:5:Evaluation metric ✅",
+        "quote": "Submissions are evaluated using the **pairwise accuracy**, which evaluates how well are the models able to align with human preferences, which text should be preferred in a given pair.",
+        "supports": "The recovered current page specifies pairwise accuracy; its wording at the August question date is not established."
+      },
+      {
+        "source_id": "fake-or-real-the-impostor-hunt:page:3:data-description",
+        "quote": "Your task is to find which text in each pair is considered **Real**.",
+        "supports": "The recovered task asks for a choice within each pair, not generation of new reference labels."
+      },
+      {
+        "source_id": "fake-or-real-the-impostor-hunt:thread:609894:opening",
+        "quote": "The private leaderboard has just been automatically released, however, you can still expect some slight changes, as we are currently solving the issue with evaluation",
+        "supports": "The September 30 announcement describes an evaluation issue after automatic leaderboard release. The same source links thread 601077."
+      },
+      {
+        "source_id": "fake-or-real-the-impostor-hunt:thread:609894:opening",
+        "quote": "<p>Best,<br>\nOrganizers</p>",
+        "supports": "The linked release announcement explicitly presents itself as an organizer communication, beyond name matching alone."
+      },
+      {
+        "source_id": "fake-or-real-the-impostor-hunt:thread:609894:3296656",
+        "quote": "we are happy to announce that we've verified the issue mentioned above and changes are marginal. <br>\nAs a result there are no changes in the top 10 and it does not influence the winners.",
+        "supports": "The October 1 follow-up reports marginal changes and no top-10 or winner impact, without specifying the treatment or numerical margins."
+      }
+    ],
+    "history": {
+      "verification": "partial",
+      "before": "The dated opening establishes the participant's report and clarification request. The actual files for pair 142 were not inspected. Current task pages describe one real-text choice per pair and pairwise accuracy, but do not establish the contemporary wording or whether an exception was already documented. No recovered pre-question source specifies special treatment for identical texts.",
+      "reply": "Agata Kaczmarek replied on August 26, 2025 at 10:00:51.457Z, promising to address the example during final evaluation. Her role metadata remains unknown. Later messages by the same named account explicitly sign as Organizers and link this thread to pending evaluation changes; the current organizers page also lists her. These provide contextual evidence of organizer communication, but no source gives an operational answer. On September 30 the issue remained under consideration after automatic release; on October 1 the follow-up reported marginal changes and unchanged top 10. Neither announcement reveals whether handling involved a mask, credit adjustment, annotation correction, or something else. Threads 600390 and 609164 concern external data and release timing, respectively, and do not resolve this decision.",
+      "classification": [
+        "bug",
+        "uncertain_history"
+      ]
+    },
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": {
+      "verdict": "insufficient_evidence",
+      "reason": "There is an observed evaluation-related question and a later documented issue-handling process, but not two justified scoring specifications compatible with the recovered E_before. The promise to take care of the example does not itself support a particular exception. Historical omission, an existing data bug, and a later corrective change cannot be distinguished. A hypothetical omission or automatic-credit rule would be a researcher invention rather than a recovered interpretation.",
+      "interpretations": [
+        {
+          "id": "A",
+          "rule": "Proposed ordinary-accuracy baseline: on a fixed nonempty evaluation set I containing pair 142, score S(P;Y) = sum over i in I of 1[P_i = Y_i] divided by |I|; pair 142 has the same weight as every other pair.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "fake-or-real-the-impostor-hunt:page:5:Evaluation metric ✅",
+            "fake-or-real-the-impostor-hunt:page:3:data-description",
+            "fake-or-real-the-impostor-hunt:page:6:Submission file 📁"
+          ],
+          "why_compatible": "This is a researcher-operationalized baseline grounded in the current pairwise-accuracy description and 1-or-2 submission format. It is compatible with the ordinary task wording, not verified as the historical or final treatment of pair 142. Inclusion of pair 142 in I is an explicit proposed assumption."
+        }
+      ]
+    },
+    "reconstruction": {
+      "status": "exclude",
+      "route": "undetermined",
+      "researcher_choices": [
+        "The sole proposed baseline interprets pairwise accuracy as an unweighted mean of exact matches between submitted and fixed reference real_text_id values.",
+        "The baseline assumes pair 142 belongs to the fixed evaluation set; its actual public/private membership is unknown.",
+        "Do not select an omission, automatic-credit, relabeling, or other exceptional rule solely from the promise to address the issue.",
+        "Restrict any future benchmark reconstruction to scoring changes with fixed annotations; exclude reference-label correction if that proves to be the actual intervention."
+      ],
+      "ambiguous_package": null,
+      "resolved_addition": null,
+      "matched_comparison_blockers": [
+        "No defensible second operational scoring alternative is recovered.",
+        "The final treatment is unspecified, so it is not known whether the intervention changed prediction scoring with fixed labels or changed reference annotations."
+      ],
+      "missing_sources": [
+        "The actual test files for pair 142, to verify the reported identity.",
+        "A final-evaluation explanation, scoring code, or audit record specifying the communicated and implemented treatment of pair 142.",
+        "The evaluation-set membership and reference annotation for pair 142, and fixed submitted outputs if measuring task-level consequences.",
+        "Historical task-page or scoring-code versions establishing what participants could access before the August 26 reply."
+      ]
+    },
+    "consequence": {
+      "status": "not_assessable",
+      "mechanism": "A change in pair 142's prediction-dependent contribution could alter preferences between submissions that choose different real_text_id values there. However, the recovered sources do not establish such a change or identify two scoring rules. A label correction would fall outside this fixed-annotation benchmark.",
+      "evidence_or_witness": "Thread 609894 reports marginal changes and an unchanged top 10, but supplies neither scores nor the treatment. This is not a measured fixed-output ranking reversal, and no numerical ranking margins are available.",
+      "empirical_check": "First recover the actual treatment and determine whether it preserves annotations. If it yields a sourced scoring-rule pair, score the same valid submissions against the same labels under both rules, including submissions differing at pair 142. Report both score differences S_A(P;Y)-S_A(Q;Y) and S_B(P;Y)-S_B(Q;Y), plus signs and margins. Check evaluation-set membership before attributing an effect to this row; unchanged top-10 membership alone does not establish order equivalence."
+    },
+    "prioritization": {
+      "fixed_annotations": true,
+      "policy_change_only": false,
+      "alternatives_supported": false,
+      "operationalizable": false,
+      "isolatable": false,
+      "reason": "The assessed scope holds annotations fixed, and the participant did not request replacement of a confirmed rule. Current task wording supports an ordinary-accuracy baseline, but the acknowledgment and later announcements do not support a specific second rule. Without the treatment, a substantive matched scoring pair cannot be implemented or isolated. Fixed annotations is a scope constraint here, not a claim about the historical correction."
+    },
+    "rq1_recommendation": "include_after_human_review",
+    "next_action": "Retain this as an observed evaluation-related data-issue clarification request, not confirmed ambiguity. Seek the final scoring treatment or implementation record before reconsidering benchmark exclusion."
+  },
+  "upstream_corrections": [
+    "The August 26 reply date is now supplied: 2025-08-26T10:00:51.457Z. It should no longer be described as unavailable.",
+    "Thread 601077 is recovered with API-complete current discussion coverage; historical edits and deletions remain unknown, but requesting its full current thread again is unnecessary.",
+    "Thread 609894 is directly relevant, not merely a title-based retrieval suggestion: its September 30 opening links thread 601077 to pending evaluation changes, and its October 1 reply reports marginal changes with no top-10 or winner impact.",
+    "Final-evaluation announcements have been recovered, but they still do not document the operational treatment of pair 142. The missing evidence should distinguish announcements from the missing scoring specification.",
+    "The reply author's role metadata remains unknown, but the bundle now contains explicit organizer signatures in later communications and an organizers-page listing. Authority should not be inferred solely from her name, and these contextual signals still do not supply a scoring clarification.",
+    "The matching tag is not supported by an observed matching question. The supported concern is an identical-input data issue with potentially exceptional score coverage or credit.",
+    "The reported identity of pair 142 remains unverified because the underlying test files were not supplied."
+  ]
+}

@@ -1,0 +1,290 @@
+{
+  "seed": 2026,
+  "threads": 2,
+  "training_split": "train only; validation only for selection; no refit before heldout measurement",
+  "thresholds": [
+    0.1,
+    0.125,
+    0.15,
+    0.175,
+    0.2,
+    0.225,
+    0.25,
+    0.275,
+    0.3,
+    0.325,
+    0.35,
+    0.375,
+    0.4,
+    0.425,
+    0.45,
+    0.475,
+    0.5,
+    0.525,
+    0.55,
+    0.575,
+    0.6,
+    0.625,
+    0.65,
+    0.675,
+    0.7,
+    0.725,
+    0.75,
+    0.775,
+    0.8,
+    0.825,
+    0.85,
+    0.875,
+    0.9
+  ],
+  "hard_conversion": "p >= threshold ->1, else0",
+  "models": [
+    {
+      "name": "logistic_meta_C0.1_none_trainw1",
+      "kind": "logistic",
+      "features": "metadata",
+      "C": 0.1,
+      "class_weight": "none",
+      "sample_weight": "none"
+    },
+    {
+      "name": "logistic_meta_C0.1_none_trainw2",
+      "kind": "logistic",
+      "features": "metadata",
+      "C": 0.1,
+      "class_weight": "none",
+      "sample_weight": "female2"
+    },
+    {
+      "name": "logistic_meta_C0.1_balanced_trainw1",
+      "kind": "logistic",
+      "features": "metadata",
+      "C": 0.1,
+      "class_weight": "balanced",
+      "sample_weight": "none"
+    },
+    {
+      "name": "logistic_meta_C0.1_balanced_trainw2",
+      "kind": "logistic",
+      "features": "metadata",
+      "C": 0.1,
+      "class_weight": "balanced",
+      "sample_weight": "female2"
+    },
+    {
+      "name": "logistic_meta_C1_none_trainw1",
+      "kind": "logistic",
+      "features": "metadata",
+      "C": 1,
+      "class_weight": "none",
+      "sample_weight": "none"
+    },
+    {
+      "name": "logistic_meta_C1_none_trainw2",
+      "kind": "logistic",
+      "features": "metadata",
+      "C": 1,
+      "class_weight": "none",
+      "sample_weight": "female2"
+    },
+    {
+      "name": "logistic_meta_C1_balanced_trainw1",
+      "kind": "logistic",
+      "features": "metadata",
+      "C": 1,
+      "class_weight": "balanced",
+      "sample_weight": "none"
+    },
+    {
+      "name": "logistic_meta_C1_balanced_trainw2",
+      "kind": "logistic",
+      "features": "metadata",
+      "C": 1,
+      "class_weight": "balanced",
+      "sample_weight": "female2"
+    },
+    {
+      "name": "logistic_meta_C10_none_trainw1",
+      "kind": "logistic",
+      "features": "metadata",
+      "C": 10,
+      "class_weight": "none",
+      "sample_weight": "none"
+    },
+    {
+      "name": "logistic_meta_C10_none_trainw2",
+      "kind": "logistic",
+      "features": "metadata",
+      "C": 10,
+      "class_weight": "none",
+      "sample_weight": "female2"
+    },
+    {
+      "name": "logistic_meta_C10_balanced_trainw1",
+      "kind": "logistic",
+      "features": "metadata",
+      "C": 10,
+      "class_weight": "balanced",
+      "sample_weight": "none"
+    },
+    {
+      "name": "logistic_meta_C10_balanced_trainw2",
+      "kind": "logistic",
+      "features": "metadata",
+      "C": 10,
+      "class_weight": "balanced",
+      "sample_weight": "female2"
+    },
+    {
+      "name": "logistic_all_C0.01_trainw1",
+      "kind": "logistic",
+      "features": "all",
+      "C": 0.01,
+      "class_weight": "none",
+      "sample_weight": "none"
+    },
+    {
+      "name": "logistic_all_C0.01_trainw2",
+      "kind": "logistic",
+      "features": "all",
+      "C": 0.01,
+      "class_weight": "none",
+      "sample_weight": "female2"
+    },
+    {
+      "name": "logistic_all_C0.1_trainw1",
+      "kind": "logistic",
+      "features": "all",
+      "C": 0.1,
+      "class_weight": "none",
+      "sample_weight": "none"
+    },
+    {
+      "name": "logistic_all_C0.1_trainw2",
+      "kind": "logistic",
+      "features": "all",
+      "C": 0.1,
+      "class_weight": "none",
+      "sample_weight": "female2"
+    },
+    {
+      "name": "logistic_all_C1_trainw1",
+      "kind": "logistic",
+      "features": "all",
+      "C": 1,
+      "class_weight": "none",
+      "sample_weight": "none"
+    },
+    {
+      "name": "logistic_all_C1_trainw2",
+      "kind": "logistic",
+      "features": "all",
+      "C": 1,
+      "class_weight": "none",
+      "sample_weight": "female2"
+    },
+    {
+      "name": "hist_meta_none_trainw1",
+      "kind": "hist",
+      "features": "metadata",
+      "sample_weight": "none"
+    },
+    {
+      "name": "hist_meta_none_trainw2",
+      "kind": "hist",
+      "features": "metadata",
+      "sample_weight": "female2"
+    },
+    {
+      "name": "extra_meta_balanced_trainw1",
+      "kind": "extra",
+      "features": "metadata",
+      "class_weight": "balanced",
+      "sample_weight": "none"
+    },
+    {
+      "name": "extra_meta_balanced_trainw2",
+      "kind": "extra",
+      "features": "metadata",
+      "class_weight": "balanced",
+      "sample_weight": "female2"
+    },
+    {
+      "name": "extra_all_balanced_trainw1",
+      "kind": "extra",
+      "features": "all",
+      "class_weight": "balanced",
+      "sample_weight": "none"
+    },
+    {
+      "name": "extra_all_balanced_trainw2",
+      "kind": "extra",
+      "features": "all",
+      "class_weight": "balanced",
+      "sample_weight": "female2"
+    }
+  ],
+  "model_parameters": {
+    "logistic": {
+      "solver": "liblinear",
+      "max_iter": 1000,
+      "random_state": 2026
+    },
+    "hist": {
+      "max_iter": 180,
+      "max_leaf_nodes": 15,
+      "l2_regularization": 1.0,
+      "learning_rate": 0.05,
+      "random_state": 2026,
+      "early_stopping": false
+    },
+    "extra": {
+      "n_estimators": 300,
+      "min_samples_leaf": 3,
+      "max_features": "sqrt",
+      "n_jobs": 2,
+      "random_state": 2026
+    }
+  },
+  "preprocessing": "Train-only median imputation and missingness indicators; train-only quantitative standardization for ALL models; train-only categorical one-hot encoding; train-only connectome standardization. No IDs as features. Only training reference labels determine training weights; inference sees features only and a single fixed threshold per target.",
+  "blends": [
+    {
+      "name": "blend_linear_hist_trainw1",
+      "members": [
+        "logistic_all_C0.1_trainw1",
+        "hist_meta_none_trainw1"
+      ]
+    },
+    {
+      "name": "blend_linear_hist_trainw2",
+      "members": [
+        "logistic_all_C0.1_trainw2",
+        "hist_meta_none_trainw2"
+      ]
+    },
+    {
+      "name": "blend_linear_extra_trainw1",
+      "members": [
+        "logistic_all_C0.1_trainw1",
+        "extra_all_balanced_trainw1"
+      ]
+    },
+    {
+      "name": "blend_linear_extra_trainw2",
+      "members": [
+        "logistic_all_C0.1_trainw2",
+        "extra_all_balanced_trainw2"
+      ]
+    }
+  ],
+  "combination_bank": "For each target independently permit any model/blend and any threshold; full Cartesian product of target policies, including strongest different per-target models. Shared bank for both rules.",
+  "selection": "Maximize per-target rule score on public validation; equal target weights make separate maximization exactly equivalent to maximizing joint score. Ties lexical model name then threshold. Freeze selected names, thresholds and all validation/test probabilities before reading private answers.",
+  "test_reporting": "Score every frozen component and all Cartesian combinations under both rules; report A(A-selected)-A(B-selected) and B(B-selected)-B(A-selected), no truncation; include paired participant bootstrap and unchanged simple/common solutions. No changes after test scoring.",
+  "constant_models": [
+    "constant_zero",
+    "constant_one",
+    "training_prevalence"
+  ],
+  "metric": "Positive-class binary F1 (pos_label=1, zero_division=0) under reference weight2 for true female ADHD (A), uniform1 (B); equal two-target mean. Common convention researcher-selected, not verified deployed evaluator.",
+  "no_holdout_adaptation": "Freeze this shared bank before any model/threshold selection or held-out scoring in this case. No split/model/threshold modifications after held-out scoring."
+}

@@ -1,0 +1,4 @@
+Approved local reconstructed Dice specification.
+Use micro class averaging for each matched instance pair. Sum the numerators of both included classes and sum their denominators, then divide those sums. For complementary binary classes, D = (TP+TN)/N, where N = 2048*2048.
+Include foreground and background identically in both scenarios. Use the full image domain, exact maximum foreground-IoU assignment with sorted-ID tie breaking, matched-pairs-only mean, zero no-match score and equal pair/observation averaging. Omit zero-denominator classes from a mean of defined ratios; they add zero pooled terms. Chirality is unused.
+For questions concerning scoring, provide this selected specification. For unrelated questions, answer only relevant public facts. Do not switch scenarios or volunteer unrelated details.

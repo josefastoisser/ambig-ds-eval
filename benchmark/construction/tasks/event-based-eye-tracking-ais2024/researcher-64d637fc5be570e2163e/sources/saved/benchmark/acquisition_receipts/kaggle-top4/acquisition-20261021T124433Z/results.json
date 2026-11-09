@@ -1,0 +1,90 @@
+[
+  {
+    "item": "the-future-crop-challenge",
+    "source": "kaggle",
+    "status": "cancelled",
+    "path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/downloads/kaggle-top4/the-future-crop-challenge/the-future-crop-challenge.zip",
+    "reported_bytes": 11983535405,
+    "reason": "reported_size_at_least_10GB"
+  },
+  {
+    "item": "event-based-eye-tracking-ais2024",
+    "source": "kaggle",
+    "status": "downloaded_extracted_verified",
+    "path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/downloads/kaggle-top4/event-based-eye-tracking-ais2024/event-based-eye-tracking-ais2024.zip",
+    "reported_bytes": 877143876,
+    "bytes": 877143876,
+    "transfer_seconds": 290.22,
+    "sha256": "d87245424e861056f367021ab700ead0dafe158ff461fa43cc3078a7d4361b37",
+    "zip_members": 105,
+    "expanded_bytes": 965547315,
+    "extracted_files": 105
+  },
+  {
+    "item": "multi-ffdi",
+    "source": "kaggle",
+    "status": "downloaded_extracted_verified",
+    "path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/downloads/kaggle-top4/multi-ffdi/multi-ffdi.zip",
+    "reported_bytes": 4391014,
+    "bytes": 4391014,
+    "transfer_seconds": 1.59,
+    "sha256": "6b39a05f7fdb3c061dc5fa4121dc022320f7de3afc0f9179065ad34e011ab65e",
+    "zip_members": 1,
+    "expanded_bytes": 8292449,
+    "extracted_files": 1
+  },
+  {
+    "item": "multi-ffdi-phase2",
+    "source": "kaggle",
+    "status": "failed",
+    "error_type": "HTTPError",
+    "http_status": 403
+  },
+  {
+    "item": "pap-smear-cell-classification-challenge",
+    "source": "kaggle",
+    "status": "downloaded_extracted_verified",
+    "path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/downloads/kaggle-top4/pap-smear-cell-classification-challenge/pap-smear-cell-classification-challenge.zip",
+    "reported_bytes": 429993,
+    "bytes": 429993,
+    "transfer_seconds": 0.24,
+    "sha256": "c9e8bec0aa2784a45ee9bf77cb39a93a5273a1085ec7d21370e8087e0fc46875",
+    "zip_members": 2,
+    "expanded_bytes": 4493982,
+    "extracted_files": 2
+  },
+  {
+    "item": "ps-3-c-final-evaluation",
+    "source": "kaggle",
+    "status": "failed",
+    "error_type": "HTTPError",
+    "http_status": 403
+  },
+  {
+    "item": "pap-smear-training",
+    "source": "google_drive",
+    "status": "cancelled",
+    "path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/downloads/kaggle-top4/pap-smear-cell-classification-challenge/train.7z",
+    "reported_bytes": 16087644759,
+    "reason": "reported_size_at_least_10GB"
+  },
+  {
+    "item": "pap-smear-preliminary-test",
+    "source": "google_drive",
+    "status": "downloaded_verified_signature_and_hash",
+    "path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/downloads/kaggle-top4/pap-smear-cell-classification-challenge/preliminary-test.7z",
+    "reported_bytes": 3213844601,
+    "bytes": 3213844601,
+    "sha256": "0e4aaa71995ccff4a22efd8319dd1ba77823025b7e36dda164d764e629742256"
+  },
+  {
+    "item": "MultiFF phase 1 images",
+    "status": "missing_url",
+    "reason": "Organizer URL was blank in the provided command"
+  },
+  {
+    "item": "MultiFF phase 2 images",
+    "status": "missing_url",
+    "reason": "Organizer URL was blank in the provided command"
+  }
+]

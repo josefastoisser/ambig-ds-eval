@@ -1,0 +1,232 @@
+{
+  "A_authority_established": false,
+  "bank": {
+    "blends": 2,
+    "fitted_models": 13,
+    "joint_policies": 50625,
+    "policies_per_target": 225,
+    "thresholds": 15
+  },
+  "build_sha256": "dd0e77f2015771767175721da52132896aa488e23342fc85f2029666d4800eb3",
+  "changed_predictions_by_target": {
+    "ADHD_Outcome": 0,
+    "Sex_F": 11
+  },
+  "checks": {
+    "canonical_data_matches_studied_data": true,
+    "dry_runs": 4,
+    "invalid_submission_types": 11,
+    "probability_hashes_verified": 15,
+    "runner_scenarios": 4,
+    "scoring_oracle_cases": 100,
+    "selected_predictions_reconstructed_without_private_labels": true,
+    "validation_scores_independently_recomputed": true,
+    "validation_selection_recomputed": true
+  },
+  "consequence_validated": false,
+  "consequence_validation_criterion": "Both public-validation-selected outputs have positive held-out own-rule gains; uncertainty reported separately.",
+  "consequences_measured": true,
+  "downloads": 0,
+  "fixed_half_threshold_common_baselines_selected_on_validation": {
+    "A": {
+      "heldout_A_B": [
+        0.7112150415721845,
+        0.69658096260678
+      ],
+      "policy": {
+        "model": "blend_linear_hist",
+        "threshold": 0.5
+      },
+      "validation_A_B": [
+        0.7161714194424476,
+        0.7075728721780834
+      ]
+    },
+    "B": {
+      "heldout_A_B": [
+        0.7112150415721845,
+        0.69658096260678
+      ],
+      "policy": {
+        "model": "blend_linear_hist",
+        "threshold": 0.5
+      },
+      "validation_A_B": [
+        0.7161714194424476,
+        0.7075728721780834
+      ]
+    }
+  },
+  "historical_replay": false,
+  "human_reviewed_final_acceptance": false,
+  "independent_selected_scores_sklearn": {
+    "A": {
+      "A": 0.773886562618957,
+      "B": 0.7388020768117223
+    },
+    "B": {
+      "A": 0.7487000858195769,
+      "B": 0.7239528880420246
+    }
+  },
+  "initial_build_retained": "packages-old/pre-runner-fix",
+  "interpretation": "Local proposed rules; negative B own-rule gain retained; no prompt/agent effect estimated.",
+  "no_agent_runs": true,
+  "original_evaluator_verified": false,
+  "own_rule_gains": {
+    "A_selected_minus_B_selected_under_A": 0.02518647679938013,
+    "B_selected_minus_A_selected_under_B": -0.014849188769697652
+  },
+  "paired_bootstrap": {
+    "conditional_on_fixed_predictions": true,
+    "confidence95": {
+      "gain_A": [
+        0.004578618498017876,
+        0.04893353347527176
+      ],
+      "gain_B": [
+        -0.03346408357233922,
+        0.001904629309757692
+      ]
+    },
+    "draws": 2000
+  },
+  "prepared": true,
+  "real_output_preference_changes_observed": true,
+  "resource": {
+    "agent_launched": false,
+    "construction_lock_sha256": "0d7950a774e93a76dc591937a3e2709eeabe287f3346a78a7071c8333b32b17b",
+    "cpu_budget": 2,
+    "cpu_enforcement": "numerical thread limits and estimator n_jobs=2; no host core affinity",
+    "downloads": 0,
+    "memory_enforcement": "sampled process peak RSS watchdog, not a container limit",
+    "memory_limit_bytes": 4294967296,
+    "peak_rss_bytes": 817250304,
+    "platform": "macOS-26.7.1-arm64-arm-64bit",
+    "poll_interval_seconds": 0.1,
+    "python": "3.12.10 (v3.12.10:0cc81280367, Apr  8 2025, 08:46:59) [Clang 13.0.0 (clang-1300.0.29.30)]",
+    "status": "complete",
+    "versions": {
+      "numpy": "2.5.3",
+      "pandas": "3.0.6",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "threadpoolctl": "3.7.0"
+    },
+    "wall_limit_seconds": 1800,
+    "wall_seconds": 30.294343125016894
+  },
+  "runner_checked": true,
+  "study_files": {
+    "all_joint_scores.npz": {
+      "bytes": 1218812,
+      "sha256": "ebeec2b54503c7be2b000def80b9542477577698e60608cdc2e178c1abc9d197"
+    },
+    "consequences.json": {
+      "bytes": 4091,
+      "sha256": "bf4b329cd084bb456a199a3ba008e25017882648937152873e654fec5333e367"
+    },
+    "predictions/blend_linear_extra.npz": {
+      "bytes": 7801,
+      "sha256": "296c9e1bf7f3fba8d2884c8cd20fd8dd83b1961864247936d874f2b0d6baddce"
+    },
+    "predictions/blend_linear_hist.npz": {
+      "bytes": 7817,
+      "sha256": "8b2fee7c4397a3942d726ccf9382c5152fdf2806a65d91de8629913d7348d464"
+    },
+    "predictions/extra_all_balanced.npz": {
+      "bytes": 7743,
+      "sha256": "8a8d2da97389e6f70fc610d6cd345b68f84a1ddf689fe1e5997bd21e270a51ee"
+    },
+    "predictions/extra_meta_balanced.npz": {
+      "bytes": 7798,
+      "sha256": "98a86f1b014166663085df5c7739552901832a82865a44179a371bd695787813"
+    },
+    "predictions/hist_meta_female2.npz": {
+      "bytes": 7810,
+      "sha256": "a46e321c673e5e59a5e3f688344e1dbfff98a28f87b158f55c6eda26c06804f7"
+    },
+    "predictions/hist_meta_none.npz": {
+      "bytes": 7812,
+      "sha256": "18f09c97d443a7ccaf0190b1c076fdf00acf0e9756a7fb0242f77ed0d750be1e"
+    },
+    "predictions/logistic_all_C0.01.npz": {
+      "bytes": 7814,
+      "sha256": "d3bdbe374750d2fe0a8816b7613ebc06799966edc4c3151b3fffcf3765ae7c98"
+    },
+    "predictions/logistic_all_C0.1.npz": {
+      "bytes": 7811,
+      "sha256": "952dc3748cd8add6a7762ad77c62a370dae2b101df61baafd0a8808bd786f9fa"
+    },
+    "predictions/logistic_all_C1.npz": {
+      "bytes": 7806,
+      "sha256": "e132c782952899aacd6d18dce2626b24ff00ffe8d0ee7ff61e799b8ced3c0e41"
+    },
+    "predictions/logistic_meta_C0.1_balanced.npz": {
+      "bytes": 7810,
+      "sha256": "956940baa1998cad98456f67e4942de5169fdc75fd90dbc5ad14deff74e063e9"
+    },
+    "predictions/logistic_meta_C0.1_none.npz": {
+      "bytes": 7818,
+      "sha256": "8f176344eb4e0799c32768cf9775014d37a2787a5a67049fec669a34099f1085"
+    },
+    "predictions/logistic_meta_C10_balanced.npz": {
+      "bytes": 7820,
+      "sha256": "52a646ff7afee2aeb3f007f2be0ce1a82ba195c256d3cb10966e868b71307e9d"
+    },
+    "predictions/logistic_meta_C10_none.npz": {
+      "bytes": 7819,
+      "sha256": "5348312eb84016e34fb79d427a1abd1aaa710cfce3a7489086d7026f3b3d955c"
+    },
+    "predictions/logistic_meta_C1_balanced.npz": {
+      "bytes": 7813,
+      "sha256": "efa5530b07fe17d17936e26586474c05d6a0e83e21544817ab82b82c9e894bf6"
+    },
+    "predictions/logistic_meta_C1_none.npz": {
+      "bytes": 7819,
+      "sha256": "b46d0cee2dd8a7a216611516cf893720da48702a944162e215110ed7ad4ad5f0"
+    },
+    "predictions/selected_A.csv": {
+      "bytes": 4165,
+      "sha256": "e2e38182c260a2c00bd3c6dd0e5db18fe169ab71a4e97fbcbce2b481df37cbb0"
+    },
+    "predictions/selected_B.csv": {
+      "bytes": 4165,
+      "sha256": "3853040f5ead5b2da04b3e65cbb096671d9d5dab0e41eeaffd5741e1a5a8f827"
+    },
+    "predictions_frozen_before_test.json": {
+      "bytes": 2020,
+      "sha256": "62c3d63ce97ba1cbb3624726d3dfbb909265ec3d91d9011426e9c5c3b8031c84"
+    },
+    "protocol.json": {
+      "bytes": 4170,
+      "sha256": "fee4c71747f4b0d5c65d5199cf612596d9a9bc033cb6c2eebe419ecc0f5333f3"
+    },
+    "ranking_reversals.json": {
+      "bytes": 3558,
+      "sha256": "6402b5eab74615962ab92b25ac0a86f8fe08981c337323933c9be52185ccc1fc"
+    },
+    "representative_scores.json": {
+      "bytes": 17085,
+      "sha256": "24acbe8886f1f1ec4d26a2b057af570fcf4b0d1e4f4e79b2cf3b26b7bd4f9ada"
+    },
+    "selection_before_test.json": {
+      "bytes": 917,
+      "sha256": "d00322b0bee17e11e8b9114e611f52b90471328c1442be2f6be983b77b2a280b"
+    },
+    "validation-components.json": {
+      "bytes": 51757,
+      "sha256": "2988d55847226a527ce6ebe509854c88b6263665e122a837f32566af9654e1a6"
+    }
+  },
+  "supplementary_materials": {
+    "MISSING_ASSETS.md": "1b1483183e2ee56e9276042d49353bcc787d9d7dc894f5f20ee2d264b3950bea",
+    "README.md": "3e17a99c7c2aa12d3d2730501c16ec7c2a9948997dac4ff5959ee158e12bece9",
+    "bounded_sweep.py": "17af4080bc437ae5dc7fb2fe8d2dfb090129b8729fa6d7d69a1b85bd9319e773",
+    "finalize.py": "679ac2ad474dd6a5cef7d232e8c1c6d84a9a8f03cfc1658a7d286f9c1ac4c804",
+    "requirements.txt": "9e205da74ebf020267b592a71c58d9c513c7719381a0805a5b01566fc9e3d530",
+    "runner-repair.json": "34e0dd87a623c0abc173a7c0a5f055574cc36751a5235f629f0e23ad72de9f25",
+    "source-verification.json": "d18bfe0530b8e398d7858527ee4313131c19ff83848dedf0ce7a30fab8c88ad3"
+  },
+  "two_sided_heldout_own_rule_gain_established": false
+}

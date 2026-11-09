@@ -1,0 +1,137 @@
+{
+  "schema_version": "2.3",
+  "competition_id": "ml-gen-x-bioreasoning-challenge-track-c",
+  "group_id": "decision-4d708c1a0044e413d98d",
+  "assessment": {
+    "group_id": "decision-4d708c1a0044e413d98d",
+    "evaluation_decision": "Whether scoring masks for the public and private leaderboards follow predefined biological validation/test splits or sample rows across those splits, holding submitted rows and reference labels fixed.",
+    "human_question": {
+      "status": "observed",
+      "summary": "A participant requested the public/private partitioning scheme, specifically whether it aligned with predefined perturbation and target-gene splits or sampled across them, without requesting hidden row identities.",
+      "evidence": [
+        {
+          "source_id": "ml-gen-x-bioreasoning-challenge-track-c:thread:727502:opening",
+          "quote": "Is the public/private leaderboard partition aligned with the predefined validation/test perturbation and target-gene splits, or are rows sampled across both? No identities are needed—only the partitioning scheme."
+        }
+      ]
+    },
+    "pre_clarification_point": "2026-07-19T07:52:47.917Z, thread 727502 opening, before the reply dated 2026-07-20T17:51:23.670Z.",
+    "evidence": [
+      {
+        "source_id": "ml-gen-x-bioreasoning-challenge-track-c:thread:727502:3500846",
+        "quote": "Splits are disjoint along both the perturbation axis (80/10/10) and the gene axis (60/20/20). No gene appears in more than one split.",
+        "supports": "The reply describes biological-axis disjointness but does not explicitly map validation and test splits to leaderboard partitions."
+      },
+      {
+        "source_id": "ml-gen-x-bioreasoning-challenge-track-c:thread:728199:3501845",
+        "quote": "The submitted CSV contained a mix of the public and private leaderboard questions. They weren't labeled, however.",
+        "supports": "A later reply explains how a single submission contains both leaderboard populations; it does not specify their biological-split composition."
+      },
+      {
+        "source_id": "ml-gen-x-bioreasoning-challenge-track-c:page:0:data-description",
+        "quote": "You submit predictions for all rows in `test.csv`; Kaggle handles the Public/Private split automatically.",
+        "supports": "The current documentation establishes the shared submitted row universe, not the requested partitioning scheme or its historical availability."
+      },
+      {
+        "source_id": "ml-gen-x-bioreasoning-challenge-track-c:page:2:Evaluation",
+        "quote": "score = (micro_AUROC_DE + micro_AUROC_DIR) / 2",
+        "supports": "The current page supplies a metric that could be held fixed in a labeled reconstruction; its availability at the question date is unverified."
+      },
+      {
+        "source_id": "ml-gen-x-bioreasoning-challenge-track-c:thread:728345:opening",
+        "quote": "This review includes checking compliance with the track-specific model and inference requirements, prohibited-data rules, and submission requirements.",
+        "supports": "The later update concerns submission validation, not an announced change to the leaderboard scoring masks."
+      }
+    ],
+    "history": {
+      "verification": "partial",
+      "before": "The dated participant question establishes that the requested distinction was raised on July 19. It refers to predefined validation/test biological splits, but their definitions and historical documentation were not recovered. October task-page snapshots describe biological disjointness and automatic public/private partitioning without specifying the relationship between them. Those snapshots cannot establish E_before, and the current use of 'Test (Public + Private)' does not by itself identify the earlier validation/test mapping.",
+      "reply": "The July 20 reply provides axis proportions and links a split image that was not inspected. Its text alone does not answer the mapping question. The participant's thanks is not evidence that a particular mapping was established. The July 22 reply in thread 728199 explains CSV coverage of both leaderboards, not alignment or sampling across biological splits. Author-role metadata is unknown; organizer-like language or matching names is not sufficient to verify authority for this decision. No inspected source documents a partition-policy change.",
+      "classification": [
+        "uncertain_history"
+      ]
+    },
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": {
+      "verdict": "insufficient_evidence",
+      "reason": "The question explicitly supplies two substantive partition families, and the recovered textual replies do not distinguish them. However, the split image, contemporary documentation, and actual biological-split membership are missing, so historical compatibility of both rules with E_before is not established. Participant uncertainty alone does not prove omission. The alternatives below are discussion-grounded proposed families, not confirmed Kaggle policies.",
+      "interpretations": [
+        {
+          "id": "A",
+          "rule": "Proposed aligned-mask family: for the same submitted universe U = V union T, use predefined validation rows V for public scoring and predefined test rows T for private scoring. Compute the same fixed metric separately on each mask. The identities of V and T remain to be established for the proposed package.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "ml-gen-x-bioreasoning-challenge-track-c:thread:727502:opening",
+            "ml-gen-x-bioreasoning-challenge-track-c:thread:727502:3500846"
+          ],
+          "why_compatible": "Alignment is explicitly raised by the participant, and biological disjointness is described in the reply. Assigning validation to public and test to private is a researcher interpretation of that family. Compatibility is claimed only for a proposed package in which both biological splits are present in the fixed submission universe; historical membership in Theta(E_before) remains uncertain."
+        },
+        {
+          "id": "B",
+          "rule": "Proposed cross-split row-sampling family: partition the same U = V union T into complementary public and private row masks by a frozen row-sampling procedure that permits rows from both V and T in each mask, and compute the same fixed metric separately on those masks. Sampling fraction, procedure, seed, and resulting masks remain to be frozen.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "ml-gen-x-bioreasoning-challenge-track-c:thread:727502:opening"
+          ],
+          "why_compatible": "Sampling rows across both predefined splits is explicitly raised in the question. This supports the alternative family, not any particular random seed, fraction, stratification policy, or historical realization. Compatibility is with the proposed reconstruction, conditional on defining the same underlying V and T."
+        }
+      ]
+    },
+    "reconstruction": {
+      "status": "needs_researcher_specification",
+      "route": "discussion_grounded",
+      "researcher_choices": [
+        "Treat this as a coverage-mask comparison over one fixed submitted row universe and one fixed annotation vector; do not regenerate biological splits, labels, or test inputs separately for A and B.",
+        "Establish and freeze the predefined validation/test membership represented by V and T. Verify whether both can be represented within the existing submitted universe; otherwise do not claim a task-faithful reconstruction.",
+        "Use A as the default proposed resolved specification, assigning validation rows to public and test rows to private. This assignment is researcher-selected, not an authoritative answer.",
+        "Freeze B's sampling fraction, sampling design, seed, and masks with a source-grounded or explicitly justified design. Do not treat an arbitrary seed realization as evidence of a substantive population effect.",
+        "Decide whether to match public/private row counts between A and B, and document that control. Avoid introducing label-stratified sampling without justification.",
+        "For a labeled reconstruction, hold the currently documented average DE/DIR AUROC metric fixed under both masks; freeze score validity, tie handling, zero-denominator handling, and class-degenerate-mask handling before execution.",
+        "Evaluate private ranking as the primary consequence, with public ranking reported separately. Preserve all unrelated task evidence, metadata requirements, public inputs, annotations, and output format."
+      ],
+      "ambiguous_package": "Proposed task package: supply the biological prediction task, one fixed training set, one fixed test-row universe containing the established V and T populations, and the unchanged submission schema and scoring formula. State that the public and private leaderboards score complementary portions of the submitted rows, without specifying whether those masks follow biological splits or sample across them. Supply reconstructed task evidence rather than the participant's question or this assessment. This is a discussion-grounded package, not a verified historical replay.",
+      "resolved_addition": "Proposed researcher specification A: the public scoring mask is the predefined validation population V and the private scoring mask is the predefined test population T; apply the unchanged metric separately. This is not a recovered official clarification and cannot be finalized until V and T are defined.",
+      "matched_comparison_blockers": [
+        "The biological validation/test populations within the fixed submission universe have not been established.",
+        "B's sampling design, fraction, and reproducible mask construction have not been justified and frozen.",
+        "Matched row-count controls and metric edge-case conventions remain to be specified."
+      ],
+      "missing_sources": [
+        "The split_heatmap_clean.png attachment linked in thread 727502, including its labels and legend; the surrounding reply text has been recovered.",
+        "Contemporary split documentation or versioned code identifying predefined validation/test populations and their relationship to submitted rows.",
+        "Actual public test files and recoverable split metadata needed to establish V and T membership.",
+        "Historical task-page versions and any authoritative mapping statement, for historical verification rather than as an automatic prerequisite for a labeled researcher scenario.",
+        "The unavailable comment body in thread 728345; its relevance to this decision is unknown."
+      ]
+    },
+    "consequence": {
+      "status": "plausible_unverified",
+      "mechanism": "Two fixed submissions can have different discrimination performance on the predefined validation and test biological populations. A private mask restricted to T can favor a submission strong on T, while a cross-split private mask can favor another submission strong on V. AUROC also includes different positive-negative comparison pairs when populations are mixed, so the mixed score is not generally a simple weighted mean of split-specific AUROCs.",
+      "evidence_or_witness": "The question supplies the alignment-versus-cross-split mechanism, and the July 20 reply describes disjoint perturbation and gene populations. No submitted predictions, fixed annotations, numerical witness, or ranking margins were supplied. No reversal on competition outputs has been demonstrated.",
+      "empirical_check": "Once V, T and the two mask rules are frozen, obtain fixed reference labels and at least two valid submissions for exactly the same row IDs. Compute both metric components and the combined private score under A and B. Report signed margins delta_A = S_A(P;Y) - S_A(Q;Y) and delta_B = S_B(P;Y) - S_B(Q;Y), plus public-score margins. Check class support in every mask. For B, repeat the justified sampling design across seeds while holding P, Q, Y and U fixed, reporting how often margin signs differ and their distribution; distinguish stable biological-population effects from random mask variation. Margins are currently unknown. A small pool without a reversal would not establish inconsequentiality."
+    },
+    "prioritization": {
+      "fixed_annotations": true,
+      "policy_change_only": false,
+      "alternatives_supported": true,
+      "operationalizable": false,
+      "isolatable": true,
+      "reason": "The participant explicitly contrasts aligned masks with cross-split row sampling, supporting two substantive families. This is an existing-rule clarification request, not a request to replace a confirmed policy. Coverage masks can be varied while holding rows, labels, predictions and the metric fixed. Implementation remains conditional on establishing V/T membership and justifying and freezing the sampling design; the missing historical archive alone is not the blocker."
+    },
+    "rq1_recommendation": "include_after_human_review",
+    "next_action": "Inspect the linked split image and available split metadata to establish whether predefined validation and test populations coexist in the submitted row universe; then freeze a justified cross-split sampling design and matched metric conventions."
+  },
+  "upstream_corrections": [
+    "The recovered reply establishes biological-axis disjointness, not the requested public/private mapping. It should not be treated as resolution of this question.",
+    "The full textual reply and surrounding discussion in thread 727502 are supplied; the remaining attachment gap is the image itself, not an entirely missing discussion explanation.",
+    "Thread 728199 explains how one CSV supplies both leaderboard scores but does not establish sampling across predefined biological splits.",
+    "Thread 728345 documents compliance validation and possible disqualifications, not a recovered change to scoring masks. Its prize and authorship discussion should not be merged into this prediction-scoring decision.",
+    "Current task pages do not establish their July wording or availability. The upstream 'possibly_already_documented' flag remains a hypothesis, not a verified classification."
+  ]
+}

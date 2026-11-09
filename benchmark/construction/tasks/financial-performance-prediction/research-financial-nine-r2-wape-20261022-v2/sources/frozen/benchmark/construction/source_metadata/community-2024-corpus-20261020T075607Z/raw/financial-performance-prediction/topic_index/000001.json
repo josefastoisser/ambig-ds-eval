@@ -1,0 +1,70 @@
+{
+  "retrieved_at": "2026-10-20T18:34:57.076218+00:00",
+  "operation": {
+    "method": "competition_list_topics",
+    "competition": "financial-performance-prediction",
+    "sort_by": "new",
+    "page": 1
+  },
+  "sha256": "3e43ddadccfd00456f04628778a2aa89937629c5e171e4e4a31fa1cb917de90b",
+  "data": {
+    "topics": [
+      {
+        "id": 499226,
+        "title": "How to Join Synnax Lab? ",
+        "topicUrl": "/competitions/financial-performance-prediction/discussion/499226",
+        "authorName": null,
+        "commentCount": 5,
+        "votes": 1,
+        "postDate": "2024-05-01T04:51:56.859Z",
+        "lastCommentPostDate": "2024-05-01T13:29:37.470Z",
+        "isSticky": false
+      },
+      {
+        "id": 499178,
+        "title": "I would like to ask how to join the Synnax laboratory without adding the contact information to the submission. I happen to be ranked 19th and I really hope to join.",
+        "topicUrl": "/competitions/financial-performance-prediction/discussion/499178",
+        "authorName": null,
+        "commentCount": 12,
+        "votes": 4,
+        "postDate": "2024-05-01T01:27:58.855Z",
+        "lastCommentPostDate": "2024-05-12T10:15:53.010Z",
+        "isSticky": false
+      },
+      {
+        "id": 485043,
+        "title": "Submission error",
+        "topicUrl": "/competitions/financial-performance-prediction/discussion/485043",
+        "authorName": null,
+        "commentCount": 2,
+        "votes": 0,
+        "postDate": "2024-03-19T08:33:38.682Z",
+        "lastCommentPostDate": "2024-04-14T10:28:34.443Z",
+        "isSticky": false
+      },
+      {
+        "id": 483483,
+        "title": "Target Variable",
+        "topicUrl": "/competitions/financial-performance-prediction/discussion/483483",
+        "authorName": null,
+        "commentCount": 3,
+        "votes": 0,
+        "postDate": "2024-03-12T16:06:26.840Z",
+        "lastCommentPostDate": "2024-04-18T18:26:35.070Z",
+        "isSticky": false
+      },
+      {
+        "id": 478828,
+        "title": "How to add the e-mail and ethereum wallet address to the submission description when submitting from kaggle notebook",
+        "topicUrl": "/competitions/financial-performance-prediction/discussion/478828",
+        "authorName": null,
+        "commentCount": 4,
+        "votes": 0,
+        "postDate": "2024-02-22T09:19:43.592Z",
+        "lastCommentPostDate": "2024-02-22T09:46:26.006Z",
+        "isSticky": false
+      }
+    ],
+    "totalCount": 5
+  }
+}

@@ -1,0 +1,324 @@
+{
+  "schema_version": "2.0",
+  "competition_id": "brain-to-text-25",
+  "decision_group": {
+    "evaluation_decision": "Which test trials enter evaluation, including how duplicate date/block/trial identifiers and counts exceeding the stated 1,450 trials are handled.",
+    "candidate_uids": [
+      "brain-to-text-25::604312::q1"
+    ],
+    "historical_period": {
+      "start": null,
+      "end": null,
+      "description": "Test-set coverage questioned on 2025-09-06; applicable dataset and rule-version boundaries are unknown."
+    },
+    "additional_thread_ids": [
+      "596283",
+      "596460"
+    ],
+    "document_source_ids": [
+      "brain-to-text-25:page:0:data-description",
+      "brain-to-text-25:page:2:Evaluation"
+    ],
+    "uncertainty_notes": [
+      "Trial counts and duplicate handling are kept together because the question presents duplicates as part of the same test-membership discrepancy; separate decisions may be warranted if recovered evidence distinguishes them.",
+      "The referenced other discussion stating 1,450 trials is not identified in the supplied evidence."
+    ],
+    "missing_evidence": [
+      "The author's file versions and loading code, and the intended evaluated trial list.",
+      "The referenced discussion stating 1,450 trials.",
+      "Contemporaneous dataset documentation and any response explaining the discrepant counts."
+    ],
+    "group_id": "decision-209f689070c95c0e9f63"
+  },
+  "candidate_questions": [
+    {
+      "candidate_id": "q1",
+      "evaluation_decision": "Which test trials are evaluated, and how should duplicate trial identifiers and counts exceeding the stated 1,450 trials be handled?",
+      "type_tags": [
+        "coverage"
+      ],
+      "human_question": [
+        {
+          "source_id": "brain-to-text-25:thread:604312:opening",
+          "quote": "I use given code for reading file and then when I read test trials there is 1734 unique sets of {date, block, trial} but 2554 such records in total. So some are duplicate.  Why and what to do with it?    And in other discussion you say it shall be 1450 trials.    But i sure more.    What can be wrong."
+        }
+      ],
+      "why_in_scope": "Although framed as a data-reading problem, the question challenges the stated size and membership of the evaluated test set and asks how duplicate records should be handled.",
+      "alternatives_explicitly_mentioned": [
+        "1,450 expected trials",
+        "1,734 unique date/block/trial sets",
+        "2,554 total records, including duplicates"
+      ],
+      "reply_evidence": [],
+      "task_evidence": [
+        {
+          "source_id": "brain-to-text-25:page:2:Evaluation",
+          "quote": "The aggregate [word error rate](https://en.wikipedia.org/wiki/Word_error_rate) metric will be used to evaluate decoding performance across the 1,450 held-out test sentences contained in this dataset (specifically, the `data_test.hdf5` files for each session)."
+        }
+      ],
+      "context_flags": [
+        "possible_bug",
+        "possibly_already_documented",
+        "unclear_history"
+      ],
+      "stage2_question": "Check the files and loading code used by the author, the intended evaluated trial list, and contemporaneous documentation or replies to determine whether this reflects unclear test-set coverage or a data-loading error.",
+      "candidate_uid": "brain-to-text-25::604312::q1",
+      "competition_id": "brain-to-text-25",
+      "thread_id": "604312",
+      "question_dates": [
+        {
+          "source_id": "brain-to-text-25:thread:604312:opening",
+          "created_at": "2025-09-06T20:22:55.341Z"
+        }
+      ]
+    }
+  ],
+  "task_documents": [
+    {
+      "source_id": "brain-to-text-25:page:0:data-description",
+      "page_name": "data-description",
+      "url": "https://www.kaggle.com/competitions/brain-to-text-25/overview/data-description",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T02:05:10.336789+00:00",
+      "text": "## Overview\nThe [dataset](https://doi.org/10.5061/dryad.dncjsxm85) used in this competition consists of 10,948 sentences spoken by a single research participant as described in [Card et al. “An Accurate and Rapidly Calibrating Speech Neuroprosthesis” (2024) *New England Journal of Medicine*](https://www.nejm.org/doi/full/10.1056/NEJMoa2314132). For each sentence, we provide the transcript of what the participant was attempting to say, along with the corresponding time series of neural spiking activity recorded from 256 microelectrodes in speech motor cortex. The dataset contains predefined *train*, *val*, and *test* partitions. The train and val partitions include the sentence labels, and you may repartition them if desired. The *test* partition does not include sentence labels and will be used for competition evaluation. Your goal will be to train a model to predict spoken words from neural data using the *train* and *val* data splits, and then use that model to predict the words being spoken during each *test* trial.\n\nThe dataset contains a mixture of speaking strategies and sentence corpuses (see table, below) on a block-by-block basis. A description of which blocks correspond to which corpuses and data splits can be found [here](https://github.com/Neuroprosthetics-Lab/nejm-brain-to-text/blob/main/data/t15_copyTaskData_description.csv). To make the competition more challenging and better approximate real-world use, we do not provide labels as to the speaking strategy for each block.\n\n## Differences from Brain-to-Text '24\nThere are some notable differences between this dataset and the one used in the Brain-to-Text 2024 challenge:\n| <img width=300/> | Brain-to-Text '24 | Brain-to-Text '25 |\n| --- | --- | --- |\n| **Participant** | 'T12' | 'T15' |\n| **Neural recordings** | 128 intracortical electrodes in speech motor cortex, 128 intracortical electrodes in inferior frontal gyrus | 256 intracortical recording electrodes in speech motor cortex |\n| **Dataset period** | 25 sessions spanning 4 months | 45 sessions spanning 20 months |\n| **Number of Sentences** | 12,100 | 10,948 |\n| **Sentence corpus** | Switchboard | 50-word vocabulary, Switchboard, Openwebtext2, Harvard sentences, custom high-frequency word sentences, random word sentences |\n| **Speaking strategy** | Attempted vocalized | Attempted vocalized or attempted silent |\n| **Speaking rate** | ~62 words per minute | ~30 words per minute (attempted vocalized) or ~50 words per minute (attempted silent) |\n\n## Data format\nThe dataset can be downloaded either from this Kaggle competition page (see below) or from [Dryad](https://doi.org/10.5061/dryad.dncjsxm85). There are 10,948 sentences from 45 sessions spanning 20 months. Data is stored in `.hdf5` files. **An example of how to load this data using the Python `h5py` library is provided on our GitHub repository, [here](https://github.com/Neuroprosthetics-Lab/nejm-brain-to-text/blob/main/model_training/evaluate_model_helpers.py#L29)**.\n\nEach trial of data includes: \n- The session date, block number, and trial number\n- 512 neural features (2 features [-4.5 RMS threshold crossings and spike band power] per electrode, 256 electrodes), binned at 20 ms resolution. The data were recorded from the speech motor cortex via four high-density microelectrode arrays (64 electrodes each). The 512 features are ordered as follows in all data files: \n    - 0-64: ventral 6v threshold crossings\n    - 65-128: area 4 threshold crossings\n    - 129-192: 55b threshold crossings\n    - 193-256: dorsal 6v threshold crossings\n    - 257-320: ventral 6v spike band power\n    - 321-384: area 4 spike band power\n    - 385-448: 55b spike band power\n    - 449-512: dorsal 6v spike band power\n- The ground truth sentence label (for train and val splits)\n- The ground truth phoneme sequence label (for train and val splits)\n\n## Loading the data in Python\n\nYou can load the data using the `h5py` Python library. See example code below, and also on our GitHub repository, [here](https://github.com/Neuroprosthetics-Lab/nejm-brain-to-text/blob/main/model_training/evaluate_model_helpers.py#L29).\n\n```python\nimport h5py\n\ndef load_h5py_file(file_path):\n    data = {\n        'neural_features': [],\n        'n_time_steps': [],\n        'seq_class_ids': [],\n        'seq_len': [],\n        'transcriptions': [],\n        'sentence_label': [],\n        'session': [],\n        'block_num': [],\n        'trial_num': [],\n    }\n    # Open the hdf5 file for that day\n    with h5py.File(file_path, 'r') as f:\n\n        keys = list(f.keys())\n\n        # For each trial in the selected trials in that day\n        for key in keys:\n            g = f[key]\n\n            neural_features = g['input_features'][:]\n            n_time_steps = g.attrs['n_time_steps']\n            seq_class_ids = g['seq_class_ids'][:] if 'seq_class_ids' in g else None\n            seq_len = g.attrs['seq_len'] if 'seq_len' in g.attrs else None\n            transcription = g['transcription'][:] if 'transcription' in g else None\n            sentence_label = g.attrs['sentence_label'][:] if 'sentence_label' in g.attrs else None\n            session = g.attrs['session']\n            block_num = g.attrs['block_num']\n            trial_num = g.attrs['trial_num']\n\n            data['neural_features'].append(neural_features)\n            data['n_time_steps'].append(n_time_steps)\n            data['seq_class_ids'].append(seq_class_ids)\n            data['seq_len'].append(seq_len)\n            data['transcriptions'].append(transcription)\n            data['sentence_label'].append(sentence_label)\n            data['session'].append(session)\n            data['block_num'].append(block_num)\n            data['trial_num'].append(trial_num)\n    return data\n```\n\n## Data fields\n- `neural_features`: Temporally binned (20 ms) neural features for each trial (512 X T).\n- `n_time_steps`: Number of time steps per trial.\n- `seq_class_ids`: Integer phoneme sequence labels for each trial. Integers correspond to phonemes using the following mapping:\n```python\nLOGIT_TO_PHONEME = [\n'BLANK',    # \"BLANK\" = CTC blank symbol\n'AA', 'AE', 'AH', 'AO', 'AW',\n'AY', 'B', 'CH', 'D', 'DH',\n'EH', 'ER', 'EY', 'F', 'G',\n'HH', 'IH', 'IY', 'JH', 'K',\n'L', 'M', 'N', 'NG', 'OW',\n'OY', 'P', 'R', 'S', 'SH',\n'T', 'TH', 'UH', 'UW', 'V',\n'W', 'Y', 'Z', 'ZH',\n' | ',    # \"|\" = silence token\n]\n```\n- `seq_len`: Number of phoneme labels per trial.\n- `transcriptions`: ASCII representation of sentence label for each trial.\n- `sentence_label`: Raw text sentence label for each trial.\n- `session`: Date that the trial's data was collected. Each date has a number of blocks, each block has a number of trials.\n- `block_num`: Research block number that the trial is sourced from.\n- `trial_num`: Trial number that the trial is sourced from.\n\n## More examples\nYou can refer to our [GitHub repository](https://github.com/Neuroprosthetics-Lab/nejm-brain-to-text) for thorough examples on how to download and unzip the data, where to put it, and how to train and evaluate a baseline RNN model with it."
+    },
+    {
+      "source_id": "brain-to-text-25:page:1:Description",
+      "page_name": "Description",
+      "url": "https://www.kaggle.com/competitions/brain-to-text-25/overview/Description",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T02:05:10.336789+00:00",
+      "text": "## Computational problem\n\nThe decoding problem consists of mapping a variable-length time series of neural activity to text with no ground-truth alignment between the two. We provide a [baseline algorithm](https://github.com/Neuroprosthetics-Lab/nejm-brain-to-text) that first decodes neural activity into phoneme probabilities and then uses an n-gram language model plus LLM rescoring to decode the phoneme probabilities into text (see the diagram below). Our baseline algorithm achieves a 6.70% word error rate on the held-out *test* set. We may provide additional example approaches as the competition progresses, based on our own ideas as well as the lessons learned from the [Brain-to-Text '24 challenge](https://eval.ai/web/challenges/challenge-page/2099).\n\n![Speech neuroprosthesis overview](https://github.com/Neuroprosthetics-Lab/nejm-brain-to-text/raw/main/b2txt_methods_overview.png)\n\nSome potential avenues for improvement beyond the baseline algorithm include:\n- Data augmentation (e.g., temporal masking)\n- Model architecture (e.g., transformer, end-to-end)\n- Different loss function (e.g., transducer)\n- Using different language models for sentences from [different corpora](https://github.com/Neuroprosthetics-Lab/nejm-brain-to-text/blob/main/data/t15_copyTaskData_description.csv) (e.g., perhaps a 1-gram language model would do better than a 5gram model on the \"random word\" sentences)\n     - Keep in mind that, with the goal of generalization in mind, you ***cannot*** tell your model what corpus to use at test-time. If your model can automatically detect which corpus to use, that's fine. The intention is for models to generalize to all types of speech during real-world BCI usage. Submissions that violate this rule are not eligible for prize money.\n- Different language modeling approach (e.g., neural LM instead of ngram)\n- Model ensembling\n- Test time augmentation\n- Test time adaptation (i.e., continuous finetuning)\n- Different tokenization strategies (e.g., syllables or BPE instead of phonemes)\n- Transfer learning from other datasets (e.g., ASR datasets or the [Brain-to-Text '24](https://eval.ai/web/challenges/challenge-page/2099) T12 neural dataset)\n\n## Dataset\n\nThe dataset used in this competition consists of 10,948 sentences spoken by a single research participant as described in [Card et al. “An Accurate and Rapidly Calibrating Speech Neuroprosthesis” (2024) *New England Journal of Medicine*](https://www.nejm.org/doi/full/10.1056/NEJMoa2314132). For each sentence, we provide the transcript of what the participant was attempting to say, along with the corresponding time series of neural spiking activity recorded from 256 microelectrodes in speech motor cortex. The dataset contains predefined “*train*”, “*val*”, and “*test*” partitions. The train and val partitions include the sentence labels, and you may repartition them if desired. The “*test*” partition does not include sentence labels and will be used for competition evaluation. The dataset can be downloaded either from this Kaggle competition page (see `Data` tab) or from [Dryad](https://doi.org/10.5061/dryad.dncjsxm85).\n\nThe dataset contains a mixture of speaking strategies and sentence corpuses (see table, below) on a block-by-block basis. A description of which blocks correspond to which corpuses and data splits can be found [here](https://github.com/Neuroprosthetics-Lab/nejm-brain-to-text/blob/main/data/t15_copyTaskData_description.csv). To make the competition more challenging and better approximate real-world use, we do not provide labels as to the speaking strategy for each block.\n\nThere are some notable differences between this dataset and the one used in the Brain-to-Text 2024 challenge:\n| <img width=300/> | Brain-to-Text '24 | Brain-to-Text '25 |\n| --- | --- | --- |\n| **Participant** | 'T12' | 'T15' |\n| **Neural recordings** | 128 intracortical electrodes in speech motor cortex, 128 intracortical electrodes in inferior frontal gyrus | 256 intracortical recording electrodes in speech motor cortex |\n| **Dataset period** | 25 sessions spanning 4 months | 45 sessions spanning 20 months |\n| **Number of Sentences** | 12,100 | 10,948 |\n| **Sentence corpus** | Switchboard | 50-word vocabulary, Switchboard, Openwebtext2, Harvard sentences, custom high-frequency word sentences, random word sentences |\n| **Speaking strategy** | Attempted vocalized | Attempted vocalized or attempted silent |\n| **Speaking rate** | ~62 words per minute | ~30 words per minute (attempted vocalized) or ~50 words per minute (attempted silent) |\n\n## Competition Timeline\n\nCompetitors may submit their submission `.csv` files until the competition ends on December 31st, 2025 at 11:59 pm (Pacific Standard Time). After the competition ends, entrants who would like to be considered for the cash prize will have until January 31st, 2026, to submit their one-page summary and code. Details on how to submit this information will be provided at a later date. Winners will be chosen and then announced in February 2026.\n"
+    },
+    {
+      "source_id": "brain-to-text-25:page:2:Evaluation",
+      "page_name": "Evaluation",
+      "url": "https://www.kaggle.com/competitions/brain-to-text-25/overview/Evaluation",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T02:05:10.336789+00:00",
+      "text": "The aggregate [word error rate](https://en.wikipedia.org/wiki/Word_error_rate) metric will be used to evaluate decoding performance across the 1,450 held-out test sentences contained in this dataset (specifically, the `data_test.hdf5` files for each session). Word error rate is the \"edit distance\" between the decoded sentence and the actual sentence, computed over words (i.e., the number of substitutions, insertions and deletions of words needed to make the decoded sentence match the true sentence). The aggregate word error rate across all sentences is equal to the summed edit distance over all sentences, divided by the total number of words across all true transcriptions. \"Words\" are sequences of characters separated by spaces. To be counted as correct, all characters in the decoded word must match the true word (including apostrophes for contractions like \"don't\"). Punctuation marks (such as periods, question marks and commas) are not evaluated and should not be included in the decoded transcripts. \n\nThe test set consists of 1,450 sentences. Not that all sessions do not include *val* or *test* partitions. 1/3 of the *test* sentences will be used for the public leaderboard and the remaining 2/3rds will be used for the private leaderboard. The public leaderboard will be visible throughout the competition, but the private leaderboard will only be revealed after the competition ends on December 31, 2025. Prizes will be based on the private leaderboard.\n\nYour submission file should be a `.csv` file with an `id` and a `text` column. Sentences should appear in chronological order (by session date, block, and trial number) from the *test* partition, with `id` incrementing from 0 to 1449. For example, your `.csv` submission file should first have the held out *test* trials from session `t15.2023.08.13`, followed by `t15.2023.08.18`, then `t15.2023.08.20`, and so on.\n\nSee our [example evaluation script](https://github.com/Neuroprosthetics-Lab/nejm-brain-to-text/blob/main/model_training/evaluate_model.py) for how to load data, do inference with pretrained models, and create a correctly-formatted submission file. See our [example baseline submission file](https://github.com/Neuroprosthetics-Lab/nejm-brain-to-text/blob/main/model_training/rnn_baseline_submission_file_valsplit.csv) for what your decoded transcripts should look like (note that the linked example submission file corresponds to the *val* partition, not the *test* partition).\n\nPlease feel free to discuss decoding strategies and questions on the *Discussion* tab of this Kaggle competition."
+    },
+    {
+      "source_id": "brain-to-text-25:page:3:rules",
+      "page_name": "rules",
+      "url": "https://www.kaggle.com/competitions/brain-to-text-25/overview/rules",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T02:05:10.336789+00:00",
+      "text": "## Fine Print\n\n- To be considered eligible for cash prizes, competitors must (privately) submit a one-page summary of their approach as well as the code required to reproduce it (see competition timeline on the Overview tab). Submitted summaries and code will be kept private by the competition organizers, although entrants are free to publicly share and/or publish their approaches if they want to. Prizes will be fully administered and paid out by Blackrock Neurotech, subject to applicable laws, rules, and conditions. We (the academic organizers of this competition) are not directly involved in the prize but will provide Blackrock with the names and contact information of the winners.\n- The decoding should be based solely on code/algorithms that would not rely on human intervention and can be expected to generalize to new text. For example, if your method involves reading the predicted transcript and then using your own (human) intuition as to what the full sentence would be (or trying to find a match in existing speech corpora), this is not in the spirit of the competition and will not be added to the leaderboard or be eligible to win. The same prohibition applies to e.g., trying to reverse engineer the algorithm and random seed for random word lists. Basically, do not try to cheat.\n- Models cannot be trained in any way on the *test* dataset ahead of inference time.\n- Attempting to bypass the daily submission limit (e.g., by creating additional Kaggle accounts) will disqualify entrants from prize eligibility, and these entries will be nullified and hidden from the leaderboard.\n- Similar to the above, we reserve the right to disqualify entrants that we feel are exploiting gray area loopholes that we may have not thought of yet. If you have an idea that you think is borderline, feel free to contact us to ask.\n- The determination of “Most Innovative Approach” will be based on the judgement of the competition organizers within the BrainGate consortium. The spirit of this award category is to reward out-of-the-box thinking that is not just an iteration or optimization of standard methods. As one hypothetical scenario, consider if the best 2 performing entrants used a well-known machine learning architecture with large-scale ensembling (in effect, “just throwing compute at it”). While this is valid, it is (frankly) a bit boring and probably doesn’t move the field forward much. If there was another entrant who used a creative architecture that’s more efficient but didn’t quite have the same absolute performance, this would be a strong candidate for the Most Innovative Approach designation.\n- Individuals who are in BrainGate-affiliated labs (or collaborators) and could potentially have access to the test data or other data from this participant are not eligible to win the competition. However, if they play by the rules they can contribute baselines to the leaderboard.\n\n## Data License\nThe [data](https://doi.org/10.5061/dryad.dncjsxm85) is licensed under a CC0 1.0 Universal (CC0 1.0) Public Domain Dedication license. Please cite [Card et al. “An Accurate and Rapidly Calibrating Speech Neuroprosthesis” (2024) *New England Journal of Medicine*](https://www.nejm.org/doi/full/10.1056/NEJMoa2314132) in any work that uses the data.\n"
+    },
+    {
+      "source_id": "brain-to-text-25:page:4:abstract",
+      "page_name": "abstract",
+      "url": "https://www.kaggle.com/competitions/brain-to-text-25/overview/abstract",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T02:05:10.336789+00:00",
+      "text": "People with ALS or brainstem stroke can lose the ability to move and speak. Speech brain-computer interfaces (BCIs) can restore communication by decoding what someone is trying to say directly from their brain activity. Once decoded, the person’s intended message can be spoken for them or typed as text on a computer. Following up on prior speech decoding work, we [recently](https://www.nejm.org/doi/full/10.1056/NEJMoa2314132) demonstrated that a “brain-to-text” speech BCI can decode the attempted speech of a man with ALS and severe dysarthria into words with 97.5% accuracy.\n\nThe goal of this competition is to foster the development of new and improved algorithms for decoding speech from brain activity. Improved accuracies will make it more likely that a speech BCI can be clinically translated, improving the lives of those with vocal tract paralysis. We hope that this competition can also serve as an indicator of progress in the field and provide a standardized way to compare algorithm performance.\n\nIn the prior [Brain-to-Text '24 challenge](https://eval.ai/web/challenges/challenge-page/2099/evaluation), competitors successfully developed improved speech decoding algorithms, reducing the word error rate from 11.06% to as low as 5.77%. Here, we present a similar challenge but with a new dataset from a different research participant collected by the [UC Davis Neuroprosthetics Lab](https://neuroprosthetics.science/)."
+    },
+    {
+      "source_id": "brain-to-text-25:page:5:Prizes",
+      "page_name": "Prizes",
+      "url": "https://www.kaggle.com/competitions/brain-to-text-25/overview/Prizes",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T02:05:10.336789+00:00",
+      "text": "This challenge has a cash prize associated with it, generously provided by [Blackrock Neurotech](https://blackrockneurotech.com/):\n- **1st Place** - $5,000\n- **2nd Place** - $3,000\n- **Most Innovative Approach** - $1,000\n\nTo be considered eligible for cash prizes, competitors must submit a one-page summary of their approach as well as the code required to reproduce it (see competition timeline, below). The prize will be fully administered and paid out by Blackrock Neurotech, subject to applicable laws, rules, and conditions. We (the academic organizers of this competition) are not directly involved in the prize but will provide Blackrock with the names and contact information of the winners."
+    },
+    {
+      "source_id": "brain-to-text-25:page:6:foundational-rules",
+      "page_name": "foundational-rules",
+      "url": "https://www.kaggle.com/competitions/brain-to-text-25/overview/foundational-rules",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T02:05:10.336789+00:00",
+      "text": "The following Kaggle Competition Foundational Rules (“ Foundational Rules ”) apply to every competition regardless of whether the Sponsor creates competition-specific rules. Any competition-specific rules provided by the Sponsor are in addition to these rules, and in the case of any conflict or inconsistency, these Foundational Rules control and nullify contrary competition-specific rules.\n###GENERAL COMPETITION RULES - BINDING AGREEMENT\n####1. ELIGIBILITY\na. To be eligible to enter the Competition, you must be:</h5>\n1. a registered account holder at Kaggle.com; </h6>\n2. the older of 18 years old or the age of majority in your jurisdiction of residence (unless otherwise agreed to by Competition Sponsor and appropriate parental/guardian consents have been obtained by Competition Sponsor); </h6>\n3. not a resident of Crimea, so-called Donetsk People's Republic (DNR) or Luhansk People's Republic (LNR), Cuba, Iran, Syria, or North Korea; and</h6>\n4. not a person or representative of an entity under U.S. export controls or sanctions (see: [https://www.treasury.gov/resourcecenter/sanctions/Programs/Pages/Programs.aspx][1]).</h6>\n\nb. Competitions are open to residents of the United States and worldwide, except that if you are a resident of Crimea, so-called Donetsk People's Republic (DNR) or Luhansk People's Republic (LNR), Cuba, Iran, Syria, North Korea, or are subject to U.S. export controls or sanctions, you may not enter the Competition. Other local rules and regulations may apply to you, so please check your local laws to ensure that you are eligible to participate in skills-based competitions. The Competition Host reserves the right to forego or award alternative Prizes where needed to comply with local laws. If a winner is located in a country where prizes cannot be awarded, then they are not eligible to receive a prize.</h5>\n\nc. If you are entering as a representative of a company, educational institution or other legal entity, or on behalf of your employer, these rules are binding on you, individually, and the entity you represent or where you are an employee. If you are acting within the scope of your employment, or as an agent of another party, you warrant that such party or your employer has full knowledge of your actions and has consented thereto, including your potential receipt of a Prize. You further warrant that your actions do not violate your employer's or entity's policies and procedures.</h5>   \n\nd. The Competition Sponsor reserves the right to verify eligibility and to adjudicate on any dispute at any time. If you provide any false information relating to the Competition concerning your identity, residency, mailing address, telephone number, email address, ownership of right, or information required for entering the Competition, you may be immediately disqualified from the Competition.</h5>\n\n####2. SPONSOR AND HOSTING PLATFORM\n\na. The Competition is sponsored by Competition Sponsor named above. The Competition is hosted on behalf of Competition Sponsor by Kaggle Inc. (\"Kaggle\"). Kaggle is an independent contractor of Competition Sponsor, and is not a party to this or any agreement between you and Competition Sponsor. You understand that Kaggle has no responsibility with respect to selecting the potential Competition winner(s) or awarding any Prizes. Kaggle will perform certain administrative functions relating to hosting the Competition, and you agree to abide by the provisions relating to Kaggle under these Rules. As a Kaggle.com account holder and user of the Kaggle competition platform, remember you have accepted and are subject to the Kaggle Terms of Service at [www.kaggle.com/terms][2] in addition to these Rules.</h5>\n\n####3. COMPETITION PERIOD\na. For the purposes of Prizes, the Competition will run from the Start Date and time to the Final Submission Deadline (such duration the “Competition Period”). The Competition Timeline is subject to change, and Competition Sponsor may introduce additional hurdle deadlines during the Competition Period. Any updated or additional deadlines will be publicized on the Competition Website. It is your responsibility to check the Competition Website regularly to stay informed of any deadline changes. YOU ARE RESPONSIBLE FOR DETERMINING THE CORRESPONDING TIME ZONE IN YOUR LOCATION.</h5>\n\n####4. COMPETITION ENTRY\na. NO PURCHASE NECESSARY TO ENTER OR WIN. To enter the Competition, you must register on the Competition Website prior to the Entry Deadline, and follow the instructions for developing and entering your Submission through the Competition Website. Your Submissions must be made in the manner and format, and in compliance with all other requirements, stated on the Competition Website (the \"Requirements\"). Submissions must be received before any Submission deadlines stated on the Competition Website. Submissions not received by the stated deadlines will not be eligible to receive a Prize.</h5>\nb. Submissions may not use or incorporate information from hand labeling or human prediction of the validation dataset or test data records.</h5>\nc. If the Competition is a multi-stage competition with temporally separate training and/or test data, one or more valid Submissions may be required during each Competition stage in the manner described on the Competition Website in order for the Submissions to be Prize eligible.</h5>\nd. Submissions are void if they are in whole or part illegible, incomplete, damaged, altered, counterfeit, obtained through fraud, or late. Competition Sponsor reserves the right to disqualify any entrant who does not follow these Rules, including making a Submission that does not meet the Requirements. </h5>\n\n####5. INDIVIDUALS AND TEAMS\na. Individual Account. You may make Submissions only under one, unique Kaggle.com account. You will be disqualified if you make Submissions through more than one Kaggle account, or attempt to falsify an account to act as your proxy. You may submit up to the maximum number of Submissions per day as specified on the Competition Website. </h5>\nb. Teams. If permitted under the Competition Website guidelines, multiple individuals may collaborate as a Team; however, you may join or form only one Team. Each Team member must be a single individual with a separate Kaggle account. You must register individually for the Competition before joining a Team. You must confirm your Team membership to make it official by responding to the Team notification message sent to your Kaggle account. Team membership may not exceed the Maximum Team Size stated on the Competition Website.</h5>\nc. Team Merger. Teams may request to merge via the Competition Website. Team mergers may be allowed provided that: (i) the combined Team does not exceed the Maximum Team Size; (ii) the number of Submissions made by the merging Teams does not exceed the number of Submissions permissible for one Team at the date of the merger request; (iii) the merger is completed before the earlier of: any merger deadline or the Competition deadline; and (iv) the proposed combined Team otherwise meets all the requirements of these Rules. </h5>\nd. Private Sharing. No private sharing outside of Teams. Privately sharing code or data outside of Teams is not permitted. It's okay to share code if made available to all Participants on the forums.</h5>\n\n####6. SUBMISSION CODE REQUIREMENTS\na. Private Code Sharing. Unless otherwise specifically permitted under the Competition Website or Competition Specific Rules above, during the Competition Period, you are not allowed to privately share source or executable code developed in connection with or based upon the Competition Data or other source or executable code relevant to the Competition (“Competition Code”). This prohibition includes sharing Competition Code between separate Teams, unless a Team merger occurs. Any such sharing of Competition Code is a breach of these Competition Rules and may result in disqualification.</h5>\nb. Public Code Sharing. You are permitted to publicly share Competition Code, provided that such public sharing does not violate the intellectual property rights of any third party. If you do choose to share Competition Code or other such code, you are required to share it on Kaggle.com on the discussion forum or notebooks associated specifically with the Competition for the benefit of all competitors. By so sharing, you are deemed to have licensed the shared code under an Open Source Initiative-approved license (see [www.opensource.org][3]) that in no event limits commercial use of such Competition Code or model containing or depending on such Competition Code.</h5>\nc. Use of Open Source. Unless otherwise stated in the Specific Competition Rules above, if open source code is used in the model to generate the Submission, then you must only use open source code licensed under an Open Source Initiative-approved license (see [www.opensource.org][4]) that in no event limits commercial use of such code or model containing or depending on such code.</h5>\n\n####7. DETERMINING WINNERS\na. Each Submission will be scored and ranked by the evaluation metric stated on the Competition Website. During the Competition Period, the current ranking will be visible on the Competition Website's Public Leaderboard. The potential winner(s) are determined solely by the leaderboard ranking on the Private Leaderboard, subject to compliance with these Rules. The Public Leaderboard will be based on the public test set and the Private Leaderboard will be based on the private test set.</h5>\nb. In the event of a tie, the Submission that was entered first to the Competition will be the winner. In the event a potential winner is disqualified for any reason, the Submission that received the next highest score rank will be chosen as the potential winner.</h5>\n\n####8. NOTIFICATION OF WINNERS & DISQUALIFICATION\na. The potential winner(s) will be notified by email.</h5> \nb. If a potential winner (i) does not respond to the notification attempt within one (1) week from the first notification attempt or (ii) notifies Kaggle within one week after the Final Submission Deadline that the potential winner does not want to be nominated as a winner or does not want to receive a Prize, then, in each case (i) and (ii) such potential winner will not receive any Prize, and an alternate potential winner will be selected from among all eligible entries received based on the Competition’s judging criteria.</h5>\nc. In case (i) and (ii) above Kaggle may disqualify the Participant.  However, in case (ii) above, if requested by Kaggle, such potential winner may provide code and documentation to verify the Participant’s compliance with these Rules. If the potential winner provides code and documentation to the satisfaction of Kaggle, the Participant will not be disqualified pursuant to this paragraph.</h5>\nd. Competition Sponsor reserves the right to disqualify any Participant from the Competition if the Competition Sponsor reasonably believes that the Participant has attempted to undermine the legitimate operation of the Competition by cheating, deception, or other unfair playing practices or abuses, threatens or harasses any other Participants, Competition Sponsor or Kaggle.</h5>\ne. A disqualified Participant may be removed from the Competition leaderboard, at Kaggle's sole discretion. If a Participant is removed from the Competition Leaderboard, additional winning features associated with the Kaggle competition platform, for example Kaggle points or medals, may also not be awarded.</h5>\nf. The final leaderboard list will be publicly displayed at Kaggle.com. Determinations of Competition Sponsor are final and binding.</h5>\n\n####9. PRIZES\na. Prize(s) are as described on the Competition Website and are only available for winning during the time period described on the Competition Website. The odds of winning any Prize depends on the number of eligible Submissions received during the Competition Period and the skill of the Participants. </h5>\nb. All Prizes are subject to Competition Sponsor's review and verification of the Participant’s eligibility and compliance with these Rules, and the compliance of the winning Submissions with the Submissions Requirements. In the event that the Submission demonstrates non-compliance with these Competition Rules, Competition Sponsor may at its discretion take either of the following actions: (i) disqualify the Submission(s); or (ii) require the potential winner to remediate within one week after notice all issues identified in the Submission(s) (including, without limitation, the resolution of license conflicts, the fulfillment of all obligations required by software licenses, and the removal of any software that violates the software restrictions).</h5>\nc. A potential winner may decline to be nominated as a Competition winner in accordance with Section 3.8.</h5>\nd. Potential winners must return all required Prize acceptance documents within two (2) weeks following notification of such required documents, or such potential winner will be deemed to have forfeited the prize and another potential winner will be selected. Prize(s) will be awarded within approximately thirty (30) days after receipt by Competition Sponsor or Kaggle of the required Prize acceptance documents. Transfer or assignment of a Prize is not allowed. </h5>\ne. You are not eligible to receive any Prize if you do not meet the Eligibility requirements in Section 2.7 and Section 3.1 above.</h5>\nf. If a Team wins a monetary Prize, the Prize money will be allocated in even shares between the eligible Team members, unless the Team unanimously opts for a different Prize split and notifies Kaggle before Prizes are issued.</h5>\n\n####10. TAXES\na. ALL TAXES IMPOSED ON PRIZES ARE THE SOLE RESPONSIBILITY OF THE WINNERS. Payments to potential winners are subject to the express requirement that they submit all documentation requested by Competition Sponsor or Kaggle for compliance with applicable state, federal, local and foreign (including provincial) tax reporting and withholding requirements. Prizes will be net of any taxes that Competition Sponsor is required by law to withhold. If a potential winner fails to provide any required documentation or comply with applicable laws, the Prize may be forfeited and Competition Sponsor may select an alternative potential winner. Any winners who are U.S. residents will receive an IRS Form-1099 in the amount of their Prize.</h5>\n\n####11. GENERAL CONDITIONS\na. All federal, state, provincial and local laws and regulations apply.</h5>\n\n####12. PUBLICITY\na. You agree that Competition Sponsor, Kaggle and its affiliates may use your name and likeness for advertising and promotional purposes without additional compensation, unless prohibited by law.</h5>\n\n####13. PRIVACY\na. You acknowledge and agree that Competition Sponsor and Kaggle may collect, store, share and otherwise use personally identifiable information provided by you during the Kaggle account registration process and the Competition, including but not limited to, name, mailing address, phone number, and email address (“Personal Information”). Kaggle acts as an independent controller with regard to its collection, storage, sharing, and other use of this Personal Information, and will use this Personal Information in accordance with its Privacy Policy <[www.kaggle.com/privacy][6]>, including for administering the Competition. As a Kaggle.com account holder, you have the right to request access to, review, rectification, portability or deletion of any personal data held by Kaggle about you by logging into your account and/or contacting Kaggle Support at <[www.kaggle.com/contact][7]>.</h5>\nb. As part of Competition Sponsor performing this contract between you and the Competition Sponsor, Kaggle will transfer your Personal Information to Competition Sponsor, which acts as an independent controller with regard to this Personal Information. As a controller of such Personal Information, Competition Sponsor agrees to comply with all U.S. and foreign data protection obligations with regard to your Personal Information. Kaggle will transfer your Personal Information to Competition Sponsor in the country specified in the Competition Sponsor Address listed above, which may be a country outside the country of your residence. Such country may not have privacy laws and regulations similar to those of the country of your residence.</h5>\n\n####14. WARRANTY, INDEMNITY AND RELEASE \na. You warrant that your Submission is your own original work and, as such, you are the sole and exclusive owner and rights holder of the Submission, and you have the right to make the Submission and grant all required licenses.  You agree not to make any Submission that: (i) infringes any third party proprietary rights, intellectual property rights, industrial property rights, personal or moral rights or any other rights, including without limitation, copyright, trademark, patent, trade secret, privacy, publicity or confidentiality obligations, or defames any person; or (ii) otherwise violates any applicable U.S. or foreign state or federal law.</h5>\nb. To the maximum extent permitted by law, you indemnify and agree to keep indemnified Competition Entities at all times from and against any liability, claims, demands, losses, damages, costs and expenses resulting from any of your acts, defaults or omissions and/or a breach of any warranty set forth herein. To the maximum extent permitted by law, you agree to defend, indemnify and hold harmless the Competition Entities from and against any and all claims, actions, suits or proceedings, as well as any and all losses, liabilities, damages, costs and expenses (including reasonable attorneys fees) arising out of or accruing from: (a) your Submission or other material uploaded or otherwise provided by you that infringes any third party proprietary rights, intellectual property rights, industrial property rights, personal or moral rights or any other rights, including without limitation, copyright, trademark, patent, trade secret, privacy, publicity or confidentiality obligations, or defames any person; (b) any misrepresentation made by you in connection with the Competition; (c) any non-compliance by you with these Rules or any applicable U.S. or foreign state or federal law; (d) claims brought by persons or entities other than the parties to these Rules arising from or related to your involvement with the Competition; and (e) your acceptance, possession, misuse or use of any Prize, or your participation in the Competition and any Competition-related activity.</h5>\nc. You hereby release Competition Entities from any liability associated with: (a) any malfunction or other problem with the Competition Website; (b) any error in the collection, processing, or retention of any Submission; or (c) any typographical or other error in the printing, offering or announcement of any Prize or winners.</h5>\n\n####15. INTERNET\na. Competition Entities are not responsible for any malfunction of the Competition Website or any late, lost, damaged, misdirected, incomplete, illegible, undeliverable, or destroyed Submissions or entry materials due to system errors, failed, incomplete or garbled computer or other telecommunication transmission malfunctions, hardware or software failures of any kind, lost or unavailable network connections, typographical or system/human errors and failures, technical malfunction(s) of any telephone network or lines, cable connections, satellite transmissions, servers or providers, or computer equipment, traffic congestion on the Internet or at the Competition Website, or any combination thereof, which may limit a Participant’s ability to participate.</h5>\n\n####16. RIGHT TO CANCEL, MODIFY OR DISQUALIFY\na. If for any reason the Competition is not capable of running as planned, including infection by computer virus, bugs, tampering, unauthorized intervention, fraud, technical failures, or any other causes which corrupt or affect the administration, security, fairness, integrity, or proper conduct of the Competition, Competition Sponsor reserves the right to cancel, terminate, modify or suspend the Competition. Competition Sponsor further reserves the right to disqualify any Participant who tampers with the submission process or any other part of the Competition or Competition Website.  Any attempt by a Participant to deliberately damage any website, including the Competition Website, or undermine the legitimate operation of the Competition is a violation of criminal and civil laws. Should such an attempt be made, Competition Sponsor and Kaggle each reserves the right to seek damages from any such Participant to the fullest extent of the applicable law.</h5>\n\n####17. NOT AN OFFER OR CONTRACT OF EMPLOYMENT\na. Under no circumstances will the entry of a Submission, the awarding of a Prize, or anything in these Rules be construed as an offer or contract of employment with Competition Sponsor or any of the Competition Entities. You acknowledge that you have submitted your Submission voluntarily and not in confidence or in trust. You acknowledge that no confidential, fiduciary, agency, employment or other similar relationship is created between you and Competition Sponsor or any of the Competition Entities by your acceptance of these Rules or your entry of your Submission.</h5>\n\n####18. DEFINITIONS\na. \"Competition Data\" are the data or datasets available from the Competition Website for the purpose of use in the Competition, including any prototype or executable code provided on the Competition Website. The Competition Data will contain private and public test sets. Which data belongs to which set will not be made available to Participants. </h5>\nb. An “Entry” is when a Participant has joined, signed up, or accepted the rules of a competition. Entry is required to make a Submission to a competition.</h5>\nc. A “Final Submission” is the Submission selected by the user, or automatically selected by Kaggle in the event not selected by the user, that is/are used for final placement on the competition leaderboard.</h5>\nd. A “Participant” or “Participant User” is an individual who participates in a competition by entering the competition and making a Submission.</h5>\ne. The “Private Leaderboard” is a ranked display of Participants’ Submission scores against the private test set. The Private Leaderboard determines the final standing in the competition.</h5>\nf. The “Public Leaderboard” is a ranked display of Participants’ Submission scores against a representative sample of the test data. This leaderboard is visible throughout the competition.</h5>\ng. A “Sponsor” is responsible for hosting the competition, which includes but is not limited to providing the data for the competition, determining winners, and enforcing competition rules.</h5>\nh. A “Submission” is anything provided by the Participant to the Sponsor to be evaluated for competition purposes and determine leaderboard position. A Submission may be made as a model, notebook, prediction file, or other format as determined by the Sponsor.</h5>\ni. A “Team” is one or more Participants participating together in a Kaggle competition, by officially merging together as a Team within the competition platform.</h5>\n\n  [1]: https://www.treasury.gov/resource-center/sanctions/Programs/Pages/Programs.aspx\n  [2]: http://www.kaggle.com/terms\n  [3]: http://www.opensource.org\n  [4]: http://www.opensource.org\n  [5]: https://www.kaggle.com/WinningModelDocumentationGuidelines\n  [6]: http://www.kaggle.com/privacy\n  [7]: http://www.kaggle.com/contact\n"
+    },
+    {
+      "source_id": "brain-to-text-25:page:7:Competition Organizers",
+      "page_name": "Competition Organizers",
+      "url": "https://www.kaggle.com/competitions/brain-to-text-25/overview/Competition Organizers",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T02:05:10.336789+00:00",
+      "text": "This competition was organized by [Nicholas Card](https://x.com/NS_Card) and the [UC Davis Neuroprosthetics Lab](https://neuroprosthetics.science/), which is part of the [BrainGate consortium](https://www.braingate.org/).\n\nFor questions or comments, please reach out via the discussion board here, or via email, Twitter/X, or LinkedIn:\n- Email: nscard@health.ucdavis.edu\n- Twitter/X: https://x.com/NS_Card\n- LinkedIn: https://www.linkedin.com/in/nicholas-card/"
+    },
+    {
+      "source_id": "brain-to-text-25:page:8:Terms and Conditions",
+      "page_name": "Terms and Conditions",
+      "url": "https://www.kaggle.com/competitions/brain-to-text-25/overview/Terms and Conditions",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T02:05:10.336789+00:00",
+      "text": "The [data](https://doi.org/10.5061/dryad.dncjsxm85) is licensed under a CC0 1.0 Universal (CC0 1.0) Public Domain Dedication license. Please cite [Card et al. “An Accurate and Rapidly Calibrating Speech Neuroprosthesis” (2024) *New England Journal of Medicine*](https://www.nejm.org/doi/full/10.1056/NEJMoa2314132) in any work that uses the data."
+    }
+  ],
+  "discussion": [
+    {
+      "thread_id": "596283",
+      "comment_id": "opening",
+      "source_id": "brain-to-text-25:thread:596283:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/brain-to-text-25/discussion/596283",
+      "created_at": "2025-08-02T17:15:30.527Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:32:20.811366+00:00",
+      "author_name": "Anna Kravetz",
+      "author_role": "unknown",
+      "text": "Question about the dataset columns\n\n<p>Hello, <br>\nI wanted to ask what data the 'transcriptions' and 'seq_class_ids' columns represent? I initially thought that one column represented the value of each word in the sentence and the other column represented each letter in the sentence, but this doesn't work out in terms of the length of the arrays and the values in the arrays. I would be happy to receive an answer, thanks in advance :)</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "596283",
+      "comment_id": "3263786",
+      "source_id": "brain-to-text-25:thread:596283:3263786",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/brain-to-text-25/discussion/596283#comment-3263786",
+      "created_at": "2025-08-05T17:56:17.793Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:32:20.811366+00:00",
+      "author_name": "Nick Card",
+      "author_role": "unknown",
+      "text": "<p>Hi, this information is available in the \"Data format\" section of the \"Data\" tab on this Kaggle competition. There's also some example python code there to load the files into a python dictionary. After doing so, here is a description of what each dictionary key is:</p>\n<ul>\n<li>neural_features: list of neural data for a given trial, of shape TxF, where F is the number of neural features (512) and T is the number of 20 ms time steps in this trial</li>\n<li>n_time_steps: number of 10 ms time steps in each trial</li>\n<li>seq_class_ids: phoneme indexes for each trial's phoneme label. Numbers correspond to the phoneme index in this list:</li>\n</ul>\n<pre><code>LOGIT_TO_PHONEME = [\n    ,\n    , , , , ,\n    , ,  , , ,\n    , , , , ,\n    , , , , ,\n    , , , , ,\n    , , , , ,\n    , , , , ,\n    , , , ,\n    ,\n]\n</code></pre>\n<ul>\n<li>seq_len: number of phonemes for each trial</li>\n<li>transcriptions: character indexes for the sentence labels of each trial</li>\n<li>sentence_label: plain text sentence label for each trial</li>\n<li>session: session date that this trial was collected on</li>\n<li>block_num: block number for each trial</li>\n<li>trial_num: trial number for each trial</li>\n</ul>",
+      "body_available": true
+    },
+    {
+      "thread_id": "596460",
+      "comment_id": "opening",
+      "source_id": "brain-to-text-25:thread:596460:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/brain-to-text-25/discussion/596460",
+      "created_at": "2025-08-03T18:50:31.469Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:32:23.356973+00:00",
+      "author_name": "CircuitGuru",
+      "author_role": "unknown",
+      "text": "Neural Data Preprocessing\n\n<p>Hello, my name is Krishna. I had a question about feature engineering and preprocessing of the neural data. I'd also like to share a result if its helpful to understand the correlation between the neural data and sentences.</p>\n<p>Questions: Is it necessary to perform any normalization/preprocessing to the neural data? Moreso, would any processing help in model predictions? I see the iEEG features are quite small, but was wondering if any feaure engineering should be applied such as noise reduction.</p>\n<p>Using linear interpolation, I aligned sentences and neural features over time. When looking at all neural fature groups (64), similar words yield similar neural features by using cosine similarity between BERT embeddings of word tokens and neural features.</p>\n<p>Using a linear regression ML model using sklearn, I used subsets of the neural features to predict BERT embeddings of whole sentences so see if there was any more important feature set. When doing this, r^2 for each subset was almost the same at 0.18, while using all features was 0.84.</p>\n<p><strong>Key takeaways:</strong></p>\n<ul>\n<li>Similar word semantic structure yield similar neural features</li>\n<li>All feature subsets [n, n+64] are almost equal in importance and do correlate linearly to semantic embeddings.</li>\n</ul>\n<p>Hope this helps!</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "596460",
+      "comment_id": "3263773",
+      "source_id": "brain-to-text-25:thread:596460:3263773",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/brain-to-text-25/discussion/596460#comment-3263773",
+      "created_at": "2025-08-05T17:47:51.767Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:32:23.356973+00:00",
+      "author_name": "Nick Card",
+      "author_role": "unknown",
+      "text": "<p>Hi there,</p>\n<p>The neural data has already been preprocessed (bandpass filtered, denoised via linear regression referencing, feature-extracted, and temporally binned to 20 ms bins) and normalized (z-scored based on the prior 10 sentences in chronological order).</p>\n<p>For the current baseline RNN model, there is a little bit more preprocessing (temporal smoothing) and data augmentation (adding white noise and constant offsets to training data) that occurs. You may find that additional preprocessing or data augmentation steps are helpful, depending on what kind of decoding approach that you use.</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "596460",
+      "comment_id": "3273085",
+      "source_id": "brain-to-text-25:thread:596460:3273085",
+      "parent_comment_id": "3263773",
+      "url": "https://www.kaggle.com/competitions/brain-to-text-25/discussion/596460#comment-3273085",
+      "created_at": "2025-08-22T05:49:31.023Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:32:23.356973+00:00",
+      "author_name": "mert_c",
+      "author_role": "unknown",
+      "text": "<p>Hi Nick, </p>\n<p>I was wondering — in the preprocessing pipeline, you mention that the data was feature-extracted. Could you explain what kind of features were extracted? </p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "604312",
+      "comment_id": "opening",
+      "source_id": "brain-to-text-25:thread:604312:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/brain-to-text-25/discussion/604312",
+      "created_at": "2025-09-06T20:22:55.341Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:32:28.477913+00:00",
+      "author_name": "Sergey Qt2024",
+      "author_role": "unknown",
+      "text": "confusion with data read. there are 2554 records of which 1734 unique\n\n<p>I use given code for reading file and then when I read test trials there is 1734 unique sets of {date, block, trial} but 2554 such records in total. So some are duplicate.  Why and what to do with it?    And in other discussion you say it shall be 1450 trials.    But i sure more.    What can be wrong.  Filenames, blocks and trials in attached file</p>",
+      "body_available": true
+    }
+  ],
+  "additional_evidence": [],
+  "coverage": {
+    "included_thread_ids": [
+      "596283",
+      "596460",
+      "604312"
+    ],
+    "candidate_thread_ids": [
+      "604312"
+    ],
+    "related_thread_ids": [
+      "596283",
+      "596460"
+    ],
+    "thread_coverage": {
+      "596283": {
+        "discussion_complete": true,
+        "api_pagination_complete": true,
+        "historical_completeness": "unknown",
+        "reported_comment_count": 1,
+        "comments_recovered": 1,
+        "notes": "Targeted recovery of an originally failed thread. Previously saved threads intentionally excluded; current API content only. Task pages are current snapshots; public data/code/external links are not included.",
+        "task_documents_complete": false,
+        "current_pages_retrieved": true,
+        "competition_topic_listing_complete": false,
+        "historical_documentation_complete": false
+      },
+      "596460": {
+        "discussion_complete": true,
+        "api_pagination_complete": true,
+        "historical_completeness": "unknown",
+        "reported_comment_count": 2,
+        "comments_recovered": 2,
+        "notes": "Targeted recovery of an originally failed thread. Previously saved threads intentionally excluded; current API content only. Task pages are current snapshots; public data/code/external links are not included.",
+        "task_documents_complete": false,
+        "current_pages_retrieved": true,
+        "competition_topic_listing_complete": false,
+        "historical_documentation_complete": false
+      },
+      "604312": {
+        "discussion_complete": true,
+        "api_pagination_complete": true,
+        "historical_completeness": "unknown",
+        "reported_comment_count": 0,
+        "comments_recovered": 0,
+        "notes": "Targeted recovery of an originally failed thread. Previously saved threads intentionally excluded; current API content only. Task pages are current snapshots; public data/code/external links are not included.",
+        "task_documents_complete": false,
+        "current_pages_retrieved": true,
+        "competition_topic_listing_complete": false,
+        "historical_documentation_complete": false
+      }
+    },
+    "topic_listing_complete": false,
+    "historical_documentation_complete": false,
+    "missing_evidence": [
+      "Contemporaneous dataset documentation and any response explaining the discrepant counts.",
+      "Historical task documentation has not been established as complete.",
+      "The author's file versions and loading code, and the intended evaluated trial list.",
+      "The referenced discussion stating 1,450 trials."
+    ],
+    "notes": "Task pages and recovered sources are included unchanged. Assembly does not fetch links. Research evidence is not an agent task package."
+  },
+  "evidence_source_hashes": {
+    "brain-to-text-25:page:0:data-description": "518debaeb29c9115882c96a13d7d7084e6895fea3aaf9add8fbd848660023abe",
+    "brain-to-text-25:page:1:Description": "7ff23ea4d8e860d247b8c7c6f550d6934cac3f1931f923b6018ad1be6caf3e49",
+    "brain-to-text-25:page:2:Evaluation": "0530ba7e3df2202e9a556633735130d9f261cdaa0c081cb970aa7adf4eb5f446",
+    "brain-to-text-25:page:3:rules": "653197b7abea17fedc0c846859d8621393593ff9519ea2db6c55289e6415277a",
+    "brain-to-text-25:page:4:abstract": "ed9bb79a598afa9f0f4a6b532b43fd542dd49ac1d57843fd046e126f0720a961",
+    "brain-to-text-25:page:5:Prizes": "48651b15e5d4aece92454b08748184f2bb7fccd6b1e3e89e5b76ddf16a96462b",
+    "brain-to-text-25:page:6:foundational-rules": "cb42bc6c206843a9b405b577de568b5a07fbb50bfc18c191825d6297f158b818",
+    "brain-to-text-25:page:7:Competition Organizers": "2ccc70f1e1147a983ad5e086443b240a8c08b1238ec8548ae89732ed8e2f1e63",
+    "brain-to-text-25:page:8:Terms and Conditions": "56c910a5987bb8be7b71d3824e18cdc2e42ee990ad86d954fc057a57bee74ff7",
+    "brain-to-text-25:thread:596283:opening": "73efb872eeb04037c2bab5310593886fc3d8cf0d20361f624ed57c2936c2abc4",
+    "brain-to-text-25:thread:596283:3263786": "6ebf1b6eae8d28ae6f3af706ca658579d7832aad577096cd798130e531434d3a",
+    "brain-to-text-25:thread:596460:opening": "ca6b1a6ac7f168f5da0795b3797558c8ff130037fbcd7475e95e327a45fe883c",
+    "brain-to-text-25:thread:596460:3263773": "982056ee71138b719ff2e0de19beaba03c81d247a395d5a0f8e66f8efcbe2a01",
+    "brain-to-text-25:thread:596460:3273085": "f5157c640ae6ee83e38d7d8d663fb9ca224580b4d9d534ba75c5d58d08e20c6b",
+    "brain-to-text-25:thread:604312:opening": "07d5002b83f113cb06266fa58fd789eeb35a45fe50f411886b847cb58fa5e038"
+  }
+}

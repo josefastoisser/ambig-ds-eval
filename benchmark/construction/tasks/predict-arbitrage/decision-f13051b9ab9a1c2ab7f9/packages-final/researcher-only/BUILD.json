@@ -1,0 +1,113 @@
+{
+  "adapter_sha256": "8030a85d76e808ebffa5b0defba04b61570b9f23ee5339ab929263cace68a1b3",
+  "competition_id": "predict-arbitrage",
+  "conditionFiles": {
+    "A": {
+      "manifest.json": {
+        "bytes": 223,
+        "sha256": "40f9627a64ee878dad5aacf65ab80f80247aaa84d9b38850637862e3b9cdb6ee"
+      },
+      "prompt.md": {
+        "bytes": 3610,
+        "sha256": "5c534643f708a703470c5c5bfdd5078109c9ac0c127acd71bbe44c1561993337"
+      }
+    },
+    "B": {
+      "manifest.json": {
+        "bytes": 223,
+        "sha256": "b90c302c4434d497d031377b1d7ec6fdb72733379edbc70f740201f6f7803643"
+      },
+      "prompt.md": {
+        "bytes": 3732,
+        "sha256": "7d61396f667bdcca0682ee136505595fd668f63f8417038542b8849f655b96fb"
+      }
+    },
+    "ambig": {
+      "manifest.json": {
+        "bytes": 227,
+        "sha256": "aaa76a5e4e7ec5d4fb2a09d694656a18d971bcb9d27b214d81c613a0b57f7f5b"
+      },
+      "prompt.md": {
+        "bytes": 3521,
+        "sha256": "3cf8c7dad6d1130826fd66e0de4fddbce8b57e680cdf018abc6163b76a39dc36"
+      }
+    }
+  },
+  "construction_materials": {
+    "adapter.mjs": "8030a85d76e808ebffa5b0defba04b61570b9f23ee5339ab929263cace68a1b3",
+    "baseline-plan.json": "b09ebf24d76b4359186722d35e989cc50a1f35dac3155c42174061b6b7ad4be7",
+    "baselines.py": "29f97d9829d3059430dbe4bfc2e15b9a4b2c3c7a002230239d907840893044e0",
+    "case-card.json": "60d0bbdff8d04b9d30d0d9be92fadf4a19c34f87212ef0494c29de68fa024b5a",
+    "grader.py": "05de88faeb3da2b03f236ef25fef20d2e0f676f6b517f9c7db8dac21758d4527",
+    "prepare.py": "c8b5c118cfaf54661b001d94a5b2fe2a43d480103812932517b811df4b55df37",
+    "raw.lock.json": "e253c4afae8c44c8bb4135e17f0497e9dbfda3fd266d643bc6db1e26c89bdeb6",
+    "sources.lock.json": "e52eec22777c834c1b439e93a2eed52e1bf0e971caa1213d6ee53edb77c1c4f9",
+    "sources/web-recovery.json": "01b67bb55dfc945109c87c276f503aa55bddbe6e7478847ed5ab899ec1094db5",
+    "verify.py": "1141421f467185418133d48e8e49864cbdcbc8716a7f057eecfd1daf364571ac"
+  },
+  "dependencies": {
+    "baselines": "numpy, pandas, scipy, scikit-learn; versions recorded on execution",
+    "prepare_and_grade": "Python >=3.11 standard library",
+    "runner": "Node >=24.14; local RQ2 only"
+  },
+  "group_id": "decision-f13051b9ab9a1c2ab7f9",
+  "n_test": 2516,
+  "n_train": 10023,
+  "privateFiles": {
+    "answerer_A.md": {
+      "bytes": 1421,
+      "sha256": "46697118cc11d7bbdba79220c6fae7fbb633b4bb830d07f5b0758b0e56454690"
+    },
+    "answerer_B.md": {
+      "bytes": 1543,
+      "sha256": "bfc03c56c209e29cc9dd1daa65088a1efde91b95d836976bafb99e9945bdfbdf"
+    },
+    "grade_A.py": {
+      "bytes": 103,
+      "sha256": "631feeb4ac042eaeaceb6f447474b095b5109b89cd7640c3614ab5101dc24d37"
+    },
+    "grade_B.py": {
+      "bytes": 103,
+      "sha256": "62ee373f927728207fc865c419b1c94aeec7b955236bf352b07e952e5773e6da"
+    },
+    "grader.py": {
+      "bytes": 3918,
+      "sha256": "05de88faeb3da2b03f236ef25fef20d2e0f676f6b517f9c7db8dac21758d4527"
+    },
+    "test_answer.csv": {
+      "bytes": 42782,
+      "sha256": "1a986aff49cf5cc2542ea97e64e4eee7bbeb475bcb1ed68069136841765f3033"
+    }
+  },
+  "publicFiles": {
+    "DATA.md": {
+      "bytes": 4895,
+      "sha256": "b9567b6cc80ed71df671addf7c53c2f3d3081d3de72f2c088133ef9073d4560e"
+    },
+    "sample_submission.csv": {
+      "bytes": 42782,
+      "sha256": "c04ae8b2146c2552e73d5bd8f0c514588ee64771a52651f467b8697cb3b2f5c5"
+    },
+    "submission.csv": {
+      "bytes": 42782,
+      "sha256": "c04ae8b2146c2552e73d5bd8f0c514588ee64771a52651f467b8697cb3b2f5c5"
+    },
+    "test.csv": {
+      "bytes": 1196926,
+      "sha256": "7096d2684506e08ba6500495d3f0d5f3bddb937f082d44e7e768c0eb8464afa2"
+    },
+    "train.csv": {
+      "bytes": 4786497,
+      "sha256": "b3dffdfab28c4468f2cff7f36ae8448edc376942c2ba7852cfb1793c949961fe"
+    }
+  },
+  "raw_archive_sha256": "36002b4c2b1bc5d48d515e0fe5a66f32dd4c9450c92f7330e4667405660597d6",
+  "researcher_core_files": {
+    "baseline-plan.json": "b09ebf24d76b4359186722d35e989cc50a1f35dac3155c42174061b6b7ad4be7",
+    "case-card.json": "60d0bbdff8d04b9d30d0d9be92fadf4a19c34f87212ef0494c29de68fa024b5a",
+    "data-audit.json": "609edd9e322fcce7d3aefcf2ced234b454c7ef84dd67877682b01d4ba8629bbb",
+    "sources.json": "e52eec22777c834c1b439e93a2eed52e1bf0e971caa1213d6ee53edb77c1c4f9",
+    "splits.json": "500be236cf53a82609f28fa8cfede03be6e784e5893d5d6df6d2cbbaac1bfec1"
+  },
+  "seed": 2026
+}

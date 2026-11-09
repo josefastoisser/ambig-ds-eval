@@ -1,0 +1,43 @@
+{
+  "pipeline": "rq1-three-stage-v2",
+  "source_collection_status": "partial",
+  "competitions_selected": 1,
+  "threads_available": 34,
+  "threads_selected": 34,
+  "stage1_completed": 34,
+  "stage1_candidate_threads": 8,
+  "stage1_negative_threads": 26,
+  "stage1_insufficient_threads": 0,
+  "stage1_imported": 0,
+  "stage2_completed": 1,
+  "grouped_decisions": 15,
+  "stage3_completed": 15,
+  "rq1_groups_for_human_review": 12,
+  "historically_supported_ambiguity_groups": 0,
+  "reconstruction_dispositions": {
+    "ready_to_prepare": 4,
+    "needs_retrieval": 5,
+    "needs_researcher_specification": 2,
+    "exclude": 4
+  },
+  "preparation_priorities": {
+    "high": 5,
+    "medium": 1,
+    "low": 5,
+    "excluded": 4
+  },
+  "unassigned_candidates": 0,
+  "human_review_items": 17,
+  "returned_models_by_stage": {
+    "stage1": [
+      "openai_gpt61_sol"
+    ],
+    "stage2": [
+      "openai_gpt61_sol"
+    ],
+    "stage3": [
+      "openai_gpt61_sol"
+    ]
+  },
+  "note": "Groups require human review; compound candidates may contribute to multiple decisions. Completed judgments can remain scientifically uncertain."
+}

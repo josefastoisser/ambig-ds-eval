@@ -1,0 +1,85 @@
+{
+  "repository": "rsepulveda911112/Flares-dataset",
+  "commit": "06975548b24042e8a9b5b10a2a238ba3fc44a417",
+  "bytes": 5486060,
+  "files": [
+    {
+      "path": "5w1h_subtarea_1_test.json",
+      "bytes": 91238,
+      "sha256": "7957585cea67a83c093789ba776656b9ba25f746f33169c2406fef021cfde4c4",
+      "url": "https://raw.githubusercontent.com/rsepulveda911112/Flares-dataset/06975548b24042e8a9b5b10a2a238ba3fc44a417/5w1h_subtarea_1_test.json"
+    },
+    {
+      "path": "5w1h_subtarea_1_train.json",
+      "bytes": 1227630,
+      "sha256": "ee08b98a15b55d8c71608a906df9bdf3c34919a95f09a03f5ed269826074212e",
+      "url": "https://raw.githubusercontent.com/rsepulveda911112/Flares-dataset/06975548b24042e8a9b5b10a2a238ba3fc44a417/5w1h_subtarea_1_train.json"
+    },
+    {
+      "path": "5w1h_subtarea_2_test.json",
+      "bytes": 429003,
+      "sha256": "77c0389faf9212efc16b9e2647f3b07d0b73932e1484a236d375f948e093e411",
+      "url": "https://raw.githubusercontent.com/rsepulveda911112/Flares-dataset/06975548b24042e8a9b5b10a2a238ba3fc44a417/5w1h_subtarea_2_test.json"
+    },
+    {
+      "path": "5w1h_subtarea_2_train.json",
+      "bytes": 2891484,
+      "sha256": "84c293389dde1766108ad8c464126c1960ec36540a839a80ce36d31b32d3cb81",
+      "url": "https://raw.githubusercontent.com/rsepulveda911112/Flares-dataset/06975548b24042e8a9b5b10a2a238ba3fc44a417/5w1h_subtarea_2_train.json"
+    },
+    {
+      "path": "5w1h_subtask_1_trial.json",
+      "bytes": 103408,
+      "sha256": "7b6c3882276a9f3734935d79a3282d9fa89a494296ab83baa89079e2cf080578",
+      "url": "https://raw.githubusercontent.com/rsepulveda911112/Flares-dataset/06975548b24042e8a9b5b10a2a238ba3fc44a417/5w1h_subtask_1_trial.json"
+    },
+    {
+      "path": "5w1h_subtask_2_trial.json",
+      "bytes": 186502,
+      "sha256": "e507ea23e0d162d75c109e0a523b79137ba5c61ed32572dcdf6dbe849082d447",
+      "url": "https://raw.githubusercontent.com/rsepulveda911112/Flares-dataset/06975548b24042e8a9b5b10a2a238ba3fc44a417/5w1h_subtask_2_trial.json"
+    },
+    {
+      "path": "Gui\u0301a_Confiabilidad_SocialFairness.pdf",
+      "bytes": 531796,
+      "sha256": "28cb00da34d2c5379ec6a30ce629aaa7a22d954289b14af51364eb24e04570c1",
+      "url": "https://raw.githubusercontent.com/rsepulveda911112/Flares-dataset/06975548b24042e8a9b5b10a2a238ba3fc44a417/Gui\u0301a_Confiabilidad_SocialFairness.pdf"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "url": "https://raw.githubusercontent.com/rsepulveda911112/Flares-dataset/06975548b24042e8a9b5b10a2a238ba3fc44a417/LICENSE"
+    },
+    {
+      "path": "README.md",
+      "bytes": 829,
+      "sha256": "dcb6776728b8cc836aa9fd642b43f359d5d61a24733cad0d95bf887b42b92a28",
+      "url": "https://raw.githubusercontent.com/rsepulveda911112/Flares-dataset/06975548b24042e8a9b5b10a2a238ba3fc44a417/README.md"
+    },
+    {
+      "path": "evaluate_subtask_1.py",
+      "bytes": 2176,
+      "sha256": "95538bb2b6b8aeeaab0d315c02c7cb26c556a62f8e7187de6ef0e9277da4a7fa",
+      "url": "https://raw.githubusercontent.com/rsepulveda911112/Flares-dataset/06975548b24042e8a9b5b10a2a238ba3fc44a417/evaluate_subtask_1.py"
+    },
+    {
+      "path": "evaluate_subtask_2.py",
+      "bytes": 1043,
+      "sha256": "f47c8aba5e4ca1aa430ceb462227e3d5546ae5f4ddfc408e5e49d6cc71c77c70",
+      "url": "https://raw.githubusercontent.com/rsepulveda911112/Flares-dataset/06975548b24042e8a9b5b10a2a238ba3fc44a417/evaluate_subtask_2.py"
+    },
+    {
+      "path": "evaluation_metric_template_kaggle_subtask_1.py",
+      "bytes": 7116,
+      "sha256": "832b53c27ffa430fbf6c2abd807eb5dc14b9c336c08386727a660691bb19a340",
+      "url": "https://raw.githubusercontent.com/rsepulveda911112/Flares-dataset/06975548b24042e8a9b5b10a2a238ba3fc44a417/evaluation_metric_template_kaggle_subtask_1.py"
+    },
+    {
+      "path": "evaluation_metric_template_kaggle_subtask_2.py",
+      "bytes": 2478,
+      "sha256": "49f7060d0ba7c2cd1dbfd655f0a7905d18ed8d59d532401be150fd2193da58b2",
+      "url": "https://raw.githubusercontent.com/rsepulveda911112/Flares-dataset/06975548b24042e8a9b5b10a2a238ba3fc44a417/evaluation_metric_template_kaggle_subtask_2.py"
+    }
+  ]
+}

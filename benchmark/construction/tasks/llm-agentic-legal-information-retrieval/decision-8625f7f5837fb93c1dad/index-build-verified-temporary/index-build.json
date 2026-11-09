@@ -1,0 +1,19 @@
+{
+  "bytes": 5172326400,
+  "elapsed_seconds": 347.8894277079962,
+  "index_builder_sha256": "c77a23cb68b9a746ee0e7c5e4ea6f9b39bb0cc4a02b7ef1cb45ed30e4d08f3e1",
+  "network": false,
+  "peak_rss_bytes": 390561792,
+  "rows": {
+    "court_considerations.csv": 2476315,
+    "laws_de.csv": 175933
+  },
+  "sha256": "f1038755350bb46cb37d3fe4d9c29c5b719147b2e9b3f2e9337b54ec2cdb0be9",
+  "single_process": true,
+  "source_hashes": {
+    "downloads/llm-agentic-legal-information-retrieval/court_considerations.csv": "4ef55f14b12b214ff06d4060399b439f47ba0d1f0ee08d786707d7ff7c72a93b",
+    "downloads/llm-agentic-legal-information-retrieval/laws_de.csv": "6602c06fbfe83ee9942f05083402fe5265e43df7be6b48748c7be4f52650609e"
+  },
+  "sqlite_threads": 2,
+  "sqlite_version": "3.49.1"
+}

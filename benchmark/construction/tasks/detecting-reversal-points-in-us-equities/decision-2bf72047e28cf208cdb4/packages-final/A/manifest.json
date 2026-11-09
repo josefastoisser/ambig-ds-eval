@@ -1,0 +1,9 @@
+{
+  "group_id": "decision-2bf72047e28cf208cdb4",
+  "package": "A",
+  "submission_columns": [
+    "id",
+    "class_label"
+  ],
+  "supporting_group_id": "decision-7cbcf37ccfcb42916b25"
+}

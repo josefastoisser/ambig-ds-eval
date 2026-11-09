@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "competition_id": "WiDSWorldWide_GlobalDathon26",
+  "decision": "no_candidate_found",
+  "coverage_limitations": [
+    "Task documents are incomplete current snapshots with unknown publication and version dates; historical wording and availability cannot be established.",
+    "Discussion coverage is complete for the supplied current API listing, but historical edits and deletions are not recoverable and author roles are unknown.",
+    "Linked notebooks, public data/code, and external sources are not included."
+  ],
+  "candidates": [],
+  "exclusion_summary": "The sole discussion opening shares a modeling notebook mentioning right-censoring and monotonicity constraints; it contains no request to clarify evaluation rules. Task-page questions describe the operational forecasting problem rather than requests for evaluation clarification."
+}

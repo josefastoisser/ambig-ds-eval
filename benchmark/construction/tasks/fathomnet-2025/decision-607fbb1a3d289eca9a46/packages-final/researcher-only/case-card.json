@@ -1,0 +1,75 @@
+{
+  "A": "Only the 79 original target names in taxonomy.json are eligible for hierarchical distance. Every other prediction has loss12, including a correct ancestor appearing only in taxonomy-extended.json.",
+  "A_authority": {
+    "established": true,
+    "scope": "79-name restriction and penalty in reply 3207460; B is a proposed hierarchy extension; unknown-name crash repaired."
+  },
+  "B": "All 192 frozen target and ancestor names in taxonomy-extended.json are eligible for the identical hierarchical distance. Every other prediction has loss12.",
+  "B_status": "source_grounded_proposed_ancestor_credit_reconstruction",
+  "competition_id": "fathomnet-2025",
+  "consequence_measured": false,
+  "event": "researcher_rule_withholding_intervention",
+  "exploratory": true,
+  "group_id": "decision-607fbb1a3d289eca9a46",
+  "historical_replay": false,
+  "human_reviewed": false,
+  "interventions": [
+    "Withhold the already documented outside-79 membership restriction and later reply from all public materials.",
+    "Shared prediction-membership check before lookup repairs notebook KeyError bug.",
+    "Extend taxonomy by113 uniquely truncated ancestors for proposed B, retaining79 original entries.",
+    "Use frozen498-image acquisition-grouped local split and fixed crop rounding; no new downloads.",
+    "Strict malformed-artifact rejection and valid unknown-name12 penalty."
+  ],
+  "labels_original": true,
+  "limitations": [
+    "Cached sample covers76/79 targets, fitting covers72;80/401 test ROIs have4 unseen fitting targets and are retained.",
+    "Current full task instructions already resolve eligibility; this is not evidence of current unresolved ambiguity.",
+    "Historical deployed evaluator and reply authority role cannot be independently established from metadata.",
+    "Image redistribution permission not established; local rebuild only.",
+    "Host study resource limits are monitored; live Docker not exercised."
+  ],
+  "main_set_accepted": false,
+  "prepared": true,
+  "prior_annotation_inspection_disclosed": true,
+  "question": {
+    "author_name": "Bodhisatta Maiti",
+    "author_role": "unknown",
+    "body_available": true,
+    "comment_id": "opening",
+    "created_at": "2025-05-22T17:34:51.823Z",
+    "edited_at": null,
+    "parent_comment_id": null,
+    "retrieved_at": "2026-10-17T21:40:16.525731+00:00",
+    "source_id": "fathomnet-2025:thread:580144:opening",
+    "text": "Queries regarding taxonomy\n\n<p>Hi <a href=\"https://www.kaggle.com/lauravchrobak\" target=\"_blank\">@lauravchrobak</a> ,</p>\n<p>I was going through the taxonomy hierarchy information gathered from fathomnet-worms. For certain labels/categories i observed that they are not listed anywhere within the 7 taxonomic rankings. I wanted to recheck if this information retrieved from the worms module is correct:</p>\n<p>label Tunicata</p>\n<h1>{'kingdom': 'Animalia', 'phylum': 'Chordata'}</h1>\n<p>label Caridea</p>\n<h1>{'kingdom': 'Animalia', 'phylum': 'Arthropoda', 'class': 'Malacostraca', 'order': 'Decapoda'}</h1>\n<p>label Actinopterygii</p>\n<h1>{'kingdom': 'Animalia', 'phylum': 'Chordata'}</h1>\n<p>label Acanthascinae</p>\n<h1>{'kingdom': 'Animalia', 'phylum': 'Porifera', 'class': 'Hexactinellida', 'order': 'Lyssacinosida', 'family': 'Rossellidae'}</h1>\n<p>My next question is with respect to the submissions. In the competition overview tab, this is mentioned: Each submission must be one of the 79 categories that encompasses the dataset.</p>\n<p>for example, the label Octopus rubescens has this taxonomy hierarchy:<br>\n{'kingdom': 'Animalia', 'phylum': 'Mollusca', 'class': 'Cephalopoda', 'order': 'Octopoda', 'family': 'Octopodidae', 'genus': 'Octopus', 'species': 'Octopus rubescens'}<br>\nfor example, 'Octopus rubescens' exists in the list of 79 categories. If the model predicts correctly at the genus level 'Octopus', but 'Octopus' doesn't exist in the list of 79 categories, would the evaluation algorithm still award a score?</p>\n<p>Please let me know.</p>\n<p>Thanks.</p>\n<p>With Regards,<br>\nBodhisatta</p>",
+    "thread_id": "580144",
+    "url": "https://www.kaggle.com/competitions/fathomnet-2025/discussion/580144"
+  },
+  "reply": {
+    "author_name": "Laura Chrobak",
+    "author_role": "unknown",
+    "body_available": true,
+    "comment_id": "3207460",
+    "created_at": "2025-05-22T18:50:48.183Z",
+    "edited_at": null,
+    "parent_comment_id": null,
+    "retrieved_at": "2026-10-17T21:40:16.525731+00:00",
+    "source_id": "fathomnet-2025:thread:580144:3207460",
+    "text": "<p>Hi <a href=\"https://www.kaggle.com/bodhisattamaiti\" target=\"_blank\">@bodhisattamaiti</a>, thank you for your questions!</p>\n<p>As <a href=\"https://www.kaggle.com/sumit08\" target=\"_blank\">@sumit08</a> pointed out, the concepts in this dataset vary in their taxonomic rank, so not every label will have all seven taxonomic levels represented - this variation is expected.</p>\n<p>Regarding your question about the evaluation metric (link <a href=\"https://www.kaggle.com/code/lauravchrobak/taxonomic-hierarchical-distance\" target=\"_blank\">here</a>): the evaluation currently only accepts predictions that match one of the 79 lowest-level concept names in the dictionary. So in the case you described, if the model predicts \"Octopus\" (a genus), but the correct label is \"Octopus rubescens\" (a species) and only the latter exists in the dictionary key, the prediction would receive the maximum penalty score of 12..</p>\n<p>You're absolutely right to flag this as an area of improvement -  it's a known limitation of the current evaluation metric. A more ideal evaluation might account for hierarchical proximity (e.g., rewarding predictions that are close in taxonomy even if not exact matches), but we constrained the evaluation to the 79 target concepts in order to keep the problem scope manageable in the evaluation code.</p>\n<p>Developing useful and fair evaluation methods for hierarchical classifiers remains an active area of research. In fact, one of our hopes for this competition is that it highlights the need for further work in this space.</p>",
+    "thread_id": "580144",
+    "url": "https://www.kaggle.com/competitions/fathomnet-2025/discussion/580144#comment-3207460"
+  },
+  "runner_checked": false,
+  "runtime": {
+    "cpus": 2,
+    "memory_bytes": 4294967296,
+    "seconds": 1800
+  },
+  "source_evaluator": "Recovered Laura Chrobak notebook; 79-target restriction corroborated by reply3207460. Reply role unknown in cached metadata; not proof of deployed-version identity.",
+  "source_states_verified": [
+    "stage2/competitions/fathomnet-2025",
+    "stage3/competitions/fathomnet-2025/decision-607fbb1a3d289eca9a46",
+    "stage1/threads/fathomnet-2025/566403",
+    "stage1/threads/fathomnet-2025/580144"
+  ]
+}

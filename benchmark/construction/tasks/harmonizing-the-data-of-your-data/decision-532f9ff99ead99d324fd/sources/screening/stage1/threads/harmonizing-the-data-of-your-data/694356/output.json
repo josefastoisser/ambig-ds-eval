@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "competition_id": "harmonizing-the-data-of-your-data",
+  "decision": "no_candidate_found",
+  "coverage_limitations": [
+    "Task documents are incomplete; linked public data, code, and external resources are not supplied.",
+    "Task pages are current snapshots with unknown publication and version dates; historical wording and availability cannot be established.",
+    "The supplied discussion contains one opening post and no comments. Current API coverage is reported complete, but historical edits, deletions, and author roles are not recoverable."
+  ],
+  "candidates": [],
+  "exclusion_summary": "The final-ranking opening post explains revised fuzzy-matching thresholds and manual inspection but contains no human request for clarification. Task documentation describes evaluation and final selection rules, including scoring modifications, but does not itself supply a relevant human question."
+}

@@ -1,0 +1,105 @@
+{
+  "schema_version": "2.3",
+  "competition_id": "brain-to-text-25",
+  "group_id": "decision-209f689070c95c0e9f63",
+  "assessment": {
+    "group_id": "decision-209f689070c95c0e9f63",
+    "evaluation_decision": "Whether the reported excess records and repeated date/block/trial identifiers imply different scoring coverage or instead reflect a file-selection, loading, or dataset-version problem.",
+    "human_question": {
+      "status": "observed",
+      "summary": "A participant requested an explanation of 2,554 loaded records, 1,734 unique date/block/trial identifiers, and the discrepancy with a reported expectation of 1,450 test trials, including what to do about duplicates.",
+      "evidence": [
+        {
+          "source_id": "brain-to-text-25:thread:604312:opening",
+          "quote": "I use given code for reading file and then when I read test trials there is 1734 unique sets of {date, block, trial} but 2554 such records in total. So some are duplicate.  Why and what to do with it?    And in other discussion you say it shall be 1450 trials.    But i sure more.    What can be wrong."
+        }
+      ]
+    },
+    "pre_clarification_point": "2025-09-06T20:22:55.341Z, brain-to-text-25:thread:604312:opening; no subsequent clarification was recovered.",
+    "evidence": [
+      {
+        "source_id": "brain-to-text-25:thread:604312:opening",
+        "quote": "Filenames, blocks and trials in attached file",
+        "supports": "The participant referenced an attachment that could help diagnose the discrepancy, but that attachment is not supplied."
+      },
+      {
+        "source_id": "brain-to-text-25:page:2:Evaluation",
+        "quote": "The aggregate [word error rate](https://en.wikipedia.org/wiki/Word_error_rate) metric will be used to evaluate decoding performance across the 1,450 held-out test sentences contained in this dataset (specifically, the `data_test.hdf5` files for each session).",
+        "supports": "The current evaluation page specifies a 1,450-sentence test population and identifies the test files; its wording at the question date is not established."
+      },
+      {
+        "source_id": "brain-to-text-25:page:2:Evaluation",
+        "quote": "Sentences should appear in chronological order (by session date, block, and trial number) from the *test* partition, with `id` incrementing from 0 to 1449.",
+        "supports": "The current submission specification does not accommodate 1,734 or 2,554 independent prediction rows."
+      },
+      {
+        "source_id": "brain-to-text-25:thread:596283:3263786",
+        "quote": "Hi, this information is available in the \"Data format\" section of the \"Data\" tab on this Kaggle competition. There's also some example python code there to load the files into a python dictionary.",
+        "supports": "An earlier reply points to data documentation and loading code, but does not establish the evaluated trial list or duplicate handling."
+      }
+    ],
+    "history": {
+      "verification": "partial",
+      "before": "The dated question establishes that a participant reported discrepant counts and had encountered a statement of 1,450 trials. Neither the actual loaded files nor the referenced discussion is supplied. Current pages explicitly specify 1,450 test sentences and chronological submission IDs, but their September 2025 wording is unknown. The earlier data-column reply supports the existence of loading documentation, not its exact historical contents or a duplicate-scoring policy.",
+      "reply": "No reply to the count-discrepancy question was recovered. The related threads concern column meanings and neural preprocessing, not evaluation coverage. Their replies by an account named Nick Card have author_role=unknown; name similarity to the organizer page alone does not verify that account's authority.",
+      "classification": [
+        "uncertain_history"
+      ]
+    },
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": {
+      "verdict": "insufficient_evidence",
+      "reason": "The reported counts are observations about a loading result, not three substantive scoring specifications. The evidence does not establish that repeated identifiers represent repeated evaluated records, distinct trials sharing identifiers, or repeated copies of files. Nor does it identify a coverage mask over a common test population. Thus two rules compatible with E_before cannot be justified. The current 1,450-row specification suggests a diagnosis involving data selection or loading is possible, but does not prove either a historical omission or a bug.",
+      "interpretations": []
+    },
+    "reconstruction": {
+      "status": "exclude",
+      "route": "undetermined",
+      "researcher_choices": [],
+      "ambiguous_package": "No defensible matched ambiguous package is presently defined. Any future package must provide reconstructed task documentation and a common input population, preserve annotations and submission format across conditions, and omit the participant's question and this assessment bundle.",
+      "resolved_addition": null,
+      "matched_comparison_blockers": [
+        "No supported pair of operational scoring rules is identified.",
+        "The reported duplicate identifiers have not been mapped to actual file records or to submitted prediction IDs.",
+        "Treating all reported records as separate test inputs would change the submission population rather than establish how the same valid outputs are scored."
+      ],
+      "missing_sources": [
+        "The attachment referenced in brain-to-text-25:thread:604312:opening containing filenames, blocks, and trials.",
+        "The participant's exact file inventory, dataset versions, and complete loading loop, including file-discovery logic.",
+        "The unidentified discussion stating that there should be 1,450 trials.",
+        "A versioned intended test-trial manifest and its mapping to submission IDs.",
+        "The linked evaluation and loading scripts at relevant historical commits, and corresponding dataset files; these links were not inspected.",
+        "Contemporaneous evaluation-page wording or a response explaining the discrepancy."
+      ]
+    },
+    "consequence": {
+      "status": "not_assessable",
+      "mechanism": "If recovered evidence established repeated-record weighting versus one contribution per trial over a common fixed input and annotation population, uneven repetition could favor predictions that perform better on heavily repeated trials. That is only a conditional mechanism here: neither such scoring policy nor the necessary record mapping is established.",
+      "evidence_or_witness": null,
+      "empirical_check": "First reproduce the reported counts using the participant's file inventory and loading code, comparing file paths, HDF5 keys, identifier tuples, and feature hashes. Determine whether the discrepancy survives correct selection of the intended test files. Only if two defensible coverage or weighting rules over common fixed inputs emerge should fixed prediction pairs be rescored using S=-sum(weighted word-edit distances)/sum(weighted reference-word counts), with all text conventions held constant. Report S_A(P)-S_A(Q) and S_B(P)-S_B(Q), including ties and ranking reversals. No ranking margins are currently available."
+    },
+    "prioritization": {
+      "fixed_annotations": true,
+      "policy_change_only": false,
+      "alternatives_supported": false,
+      "operationalizable": false,
+      "isolatable": false,
+      "reason": "Coverage or weighting could be assessed while preserving reference annotations, and the question does not request replacement of a confirmed policy. However, the sources support a count discrepancy rather than two scoring rules. The current page requires 1,450 prediction rows, so interpreting the larger counts as alternative evaluation populations would not yet yield a common valid-output comparison. File diagnosis and an intended trial-to-ID mapping are prerequisites."
+    },
+    "rq1_recommendation": "include_after_human_review",
+    "next_action": "Recover the referenced attachment and exact file-loading setup to distinguish duplicated file ingestion or wrong partition selection from a genuine evaluation-coverage question. Retain the observed question in the RQ1 corpus without counting it as confirmed ambiguity; revisit benchmark exclusion only if a sourced matched scoring pair emerges."
+  },
+  "upstream_corrections": [
+    "The quantities 1,450, 1,734, and 2,554 are an expected count and participant-reported loading counts, not explicitly proposed alternative scoring rules.",
+    "Repeated date/block/trial identifiers do not by themselves establish duplicate evaluated trials or a deduplication policy.",
+    "The current Evaluation page supports a 1,450-row submission specification, but its retrieval in October 2026 does not establish its wording before the September 2025 question.",
+    "The related column-description and preprocessing threads supply no resolution of test membership or duplicate handling.",
+    "The candidate's evaluation-coverage framing is suitable for human-question review, but the source remains compatible with a data-loading problem and does not establish historical scoring ambiguity."
+  ]
+}

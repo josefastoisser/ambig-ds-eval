@@ -1,0 +1,222 @@
+{
+  "schema_version": "2.3",
+  "competition_id": "2024-flame-ai-challenge",
+  "group_id": "decision-e75eff49c67e40ed65d3",
+  "assessment": {
+    "group_id": "decision-e75eff49c67e40ed65d3",
+    "evaluation_decision": "Whether additional metrics contribute to winner ranking alongside MSE",
+    "human_question": {
+      "status": "observed",
+      "summary": "Whether additional metrics contribute to winner ranking alongside MSE",
+      "evidence": [
+        {
+          "source_id": "2024-flame-ai-challenge:thread:539685:opening",
+          "quote": "What is the purpose of additional evaluation metrics (SSIM, PSNR, error accumulation over time, robustness for long term prediction)? Is it only for host's usage?"
+        }
+      ]
+    },
+    "pre_clarification_point": null,
+    "evidence": [
+      {
+        "source_id": "2024-flame-ai-challenge:thread:539685:opening",
+        "quote": "What is the purpose of additional evaluation metrics (SSIM, PSNR, error accumulation over time, robustness for long term prediction)? Is it only for host's usage?",
+        "supports": "Observed human clarification request."
+      },
+      {
+        "source_id": "2024-flame-ai-challenge:thread:539685:3013885",
+        "quote": "The winners will only be based on MSE. The other metrics are purely for analysis for the publication and may be important for you if you were interested in joining us in the joint publication.",
+        "supports": "Reply separates winner ranking from supplemental metrics."
+      }
+    ],
+    "history": {
+      "verification": "partial",
+      "before": "Saved task specifies MSE public scoring and additional metrics for publication; old wording is not dated.",
+      "reply": "539685:3013885 explicitly says prizes use MSE only; additional metrics are for publication. Roles remain unknown.",
+      "classification": [
+        "already_specified",
+        "uncertain_history"
+      ]
+    },
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": {
+      "verdict": "not_supported",
+      "reason": "Winner-policy uncertainty is answered in the saved discussion; no operational mixed metric was the existing rule. A designed MSE-versus-SSIM study is separately conceivable but cannot count as confirmed natural ambiguity.",
+      "interpretations": [
+        {
+          "id": "A",
+          "rule": "Score the same 20-step fire-location arrays by negative pixel MSE.",
+          "basis": "explicit_in_sources",
+          "support_source_ids": [
+            "2024-flame-ai-challenge:page:2:Evaluation"
+          ],
+          "why_compatible": "Explicit saved task rule; historical wording availability not verified."
+        },
+        {
+          "id": "B",
+          "rule": "Researcher-designed family: score the same arrays by SSIM; implementation, window, range and aggregation require specification.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "2024-flame-ai-challenge:page:2:Evaluation",
+            "2024-flame-ai-challenge:thread:539685:opening"
+          ],
+          "why_compatible": "SSIM is named for supplemental analysis, not historical prize ranking."
+        }
+      ]
+    },
+    "reconstruction": {
+      "status": "exclude",
+      "route": "undetermined",
+      "researcher_choices": [],
+      "ambiguous_package": null,
+      "resolved_addition": null,
+      "matched_comparison_blockers": [
+        "SSIM parameterization and sparse-front suitability unresolved."
+      ],
+      "missing_sources": [
+        "Contemporary evaluator code and task-page versions not saved."
+      ]
+    },
+    "consequence": {
+      "status": "not_established",
+      "mechanism": "No two defensible substantive rules on the same outputs and fixed references are established.",
+      "evidence_or_witness": null,
+      "empirical_check": null
+    },
+    "prioritization": {
+      "fixed_annotations": true,
+      "policy_change_only": false,
+      "alternatives_supported": false,
+      "operationalizable": false,
+      "isolatable": false,
+      "reason": "Winner-policy uncertainty is answered in the saved discussion; no operational mixed metric was the existing rule. A designed MSE-versus-SSIM study is separately conceivable but cannot count as confirmed natural ambiguity."
+    },
+    "rq1_recommendation": "include_after_human_review",
+    "next_action": "Retain the observed question and stated limitations; no empirically accepted case claimed."
+  },
+  "upstream_corrections": [],
+  "source_paths": {
+    "2024-flame-ai-challenge:page:0:data-description": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/task.json",
+    "2024-flame-ai-challenge:page:1:Description": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/task.json",
+    "2024-flame-ai-challenge:page:2:Evaluation": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/task.json",
+    "2024-flame-ai-challenge:page:3:rules": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/task.json",
+    "2024-flame-ai-challenge:page:4:abstract": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/task.json",
+    "2024-flame-ai-challenge:page:5:Join the Community": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/task.json",
+    "2024-flame-ai-challenge:page:6:Timeline": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/task.json",
+    "2024-flame-ai-challenge:page:7:Prizes": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/task.json",
+    "2024-flame-ai-challenge:page:8:Teams": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/task.json",
+    "2024-flame-ai-challenge:page:9:Citation": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/task.json",
+    "2024-flame-ai-challenge:thread:693417:opening": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/693417.json",
+    "2024-flame-ai-challenge:thread:541397:opening": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/541397.json",
+    "2024-flame-ai-challenge:thread:541397:3025509": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/541397.json",
+    "2024-flame-ai-challenge:thread:541397:3024350": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/541397.json",
+    "2024-flame-ai-challenge:thread:541397:3022089": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/541397.json",
+    "2024-flame-ai-challenge:thread:541397:3022124": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/541397.json",
+    "2024-flame-ai-challenge:thread:543873:opening": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/543873.json",
+    "2024-flame-ai-challenge:thread:541458:opening": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/541458.json",
+    "2024-flame-ai-challenge:thread:541458:3076723": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/541458.json",
+    "2024-flame-ai-challenge:thread:541383:opening": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/541383.json",
+    "2024-flame-ai-challenge:thread:541383:3027434": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/541383.json",
+    "2024-flame-ai-challenge:thread:541311:opening": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/541311.json",
+    "2024-flame-ai-challenge:thread:540987:opening": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/540987.json",
+    "2024-flame-ai-challenge:thread:540987:3019825": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/540987.json",
+    "2024-flame-ai-challenge:thread:540987:3019967": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/540987.json",
+    "2024-flame-ai-challenge:thread:540987:3019874": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/540987.json",
+    "2024-flame-ai-challenge:thread:539995:opening": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/539995.json",
+    "2024-flame-ai-challenge:thread:539995:3016518": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/539995.json",
+    "2024-flame-ai-challenge:thread:539936:opening": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/539936.json",
+    "2024-flame-ai-challenge:thread:539936:3014754": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/539936.json",
+    "2024-flame-ai-challenge:thread:539936:3015308": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/539936.json",
+    "2024-flame-ai-challenge:thread:539936:3015562": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/539936.json",
+    "2024-flame-ai-challenge:thread:539754:opening": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/539754.json",
+    "2024-flame-ai-challenge:thread:539754:3017355": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/539754.json",
+    "2024-flame-ai-challenge:thread:539754:3017357": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/539754.json",
+    "2024-flame-ai-challenge:thread:539685:opening": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/539685.json",
+    "2024-flame-ai-challenge:thread:539685:3013699": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/539685.json",
+    "2024-flame-ai-challenge:thread:539685:3013706": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/539685.json",
+    "2024-flame-ai-challenge:thread:539685:3013897": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/539685.json",
+    "2024-flame-ai-challenge:thread:539685:3014141": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/539685.json",
+    "2024-flame-ai-challenge:thread:539685:3013939": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/539685.json",
+    "2024-flame-ai-challenge:thread:539685:3013989": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/539685.json",
+    "2024-flame-ai-challenge:thread:539685:3013992": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/539685.json",
+    "2024-flame-ai-challenge:thread:539685:3013655": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/539685.json",
+    "2024-flame-ai-challenge:thread:539685:3013661": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/539685.json",
+    "2024-flame-ai-challenge:thread:539685:3013674": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/539685.json",
+    "2024-flame-ai-challenge:thread:539685:3013676": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/539685.json",
+    "2024-flame-ai-challenge:thread:539685:3013686": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/539685.json",
+    "2024-flame-ai-challenge:thread:539685:3013672": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/539685.json",
+    "2024-flame-ai-challenge:thread:539685:3013679": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/539685.json",
+    "2024-flame-ai-challenge:thread:539685:3013949": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/539685.json",
+    "2024-flame-ai-challenge:thread:539685:3013993": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/539685.json",
+    "2024-flame-ai-challenge:thread:539685:3014001": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/539685.json",
+    "2024-flame-ai-challenge:thread:539685:3014038": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/539685.json",
+    "2024-flame-ai-challenge:thread:539685:3013673": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/539685.json",
+    "2024-flame-ai-challenge:thread:539685:3013684": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/539685.json",
+    "2024-flame-ai-challenge:thread:539685:3013885": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/539685.json",
+    "2024-flame-ai-challenge:thread:539685:3013931": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/539685.json",
+    "2024-flame-ai-challenge:thread:539685:3013964": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/539685.json",
+    "2024-flame-ai-challenge:thread:539685:3013969": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/539685.json",
+    "2024-flame-ai-challenge:thread:539685:3020102": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/539685.json",
+    "2024-flame-ai-challenge:thread:539685:3020646": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/539685.json",
+    "2024-flame-ai-challenge:thread:539589:opening": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/539589.json",
+    "2024-flame-ai-challenge:thread:539589:3013124": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/539589.json",
+    "2024-flame-ai-challenge:thread:539589:3013130": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/539589.json",
+    "2024-flame-ai-challenge:thread:538410:opening": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/538410.json",
+    "2024-flame-ai-challenge:thread:538410:3010211": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/538410.json",
+    "2024-flame-ai-challenge:thread:538410:3012249": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/538410.json",
+    "2024-flame-ai-challenge:thread:538410:3012472": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/538410.json",
+    "2024-flame-ai-challenge:thread:538410:3012485": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/538410.json",
+    "2024-flame-ai-challenge:thread:538410:3012510": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/538410.json",
+    "2024-flame-ai-challenge:thread:538410:3012512": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/538410.json",
+    "2024-flame-ai-challenge:thread:538410:3012521": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/538410.json",
+    "2024-flame-ai-challenge:thread:538410:3012522": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/538410.json",
+    "2024-flame-ai-challenge:thread:538410:3012533": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/538410.json",
+    "2024-flame-ai-challenge:thread:538410:3012537": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/538410.json",
+    "2024-flame-ai-challenge:thread:538410:3012540": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/538410.json",
+    "2024-flame-ai-challenge:thread:538410:3013074": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/538410.json",
+    "2024-flame-ai-challenge:thread:538410:3013131": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/538410.json",
+    "2024-flame-ai-challenge:thread:538410:3013147": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/538410.json",
+    "2024-flame-ai-challenge:thread:537809:opening": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/537809.json",
+    "2024-flame-ai-challenge:thread:537809:3007474": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/537809.json",
+    "2024-flame-ai-challenge:thread:537809:3007793": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/537809.json",
+    "2024-flame-ai-challenge:thread:537644:opening": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/537644.json",
+    "2024-flame-ai-challenge:thread:537644:3006751": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/537644.json",
+    "2024-flame-ai-challenge:thread:537644:3006888": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/537644.json",
+    "2024-flame-ai-challenge:thread:537644:3006694": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/537644.json",
+    "2024-flame-ai-challenge:thread:537644:3006697": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/537644.json",
+    "2024-flame-ai-challenge:thread:537627:opening": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/537627.json",
+    "2024-flame-ai-challenge:thread:537627:3006830": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/537627.json",
+    "2024-flame-ai-challenge:thread:537319:opening": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/537319.json",
+    "2024-flame-ai-challenge:thread:537319:3005344": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/537319.json",
+    "2024-flame-ai-challenge:thread:537319:3005352": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/537319.json",
+    "2024-flame-ai-challenge:thread:537319:3005364": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/537319.json",
+    "2024-flame-ai-challenge:thread:537319:3005563": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/537319.json",
+    "2024-flame-ai-challenge:thread:537319:3005174": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/537319.json",
+    "2024-flame-ai-challenge:thread:537319:3005177": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/537319.json",
+    "2024-flame-ai-challenge:thread:537245:opening": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/537245.json",
+    "2024-flame-ai-challenge:thread:537245:3005186": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/537245.json",
+    "2024-flame-ai-challenge:thread:537245:3005618": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/537245.json",
+    "2024-flame-ai-challenge:thread:537245:3005034": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/537245.json",
+    "2024-flame-ai-challenge:thread:536860:opening": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/536860.json",
+    "2024-flame-ai-challenge:thread:536860:3002854": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/536860.json",
+    "2024-flame-ai-challenge:thread:536860:3002905": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/536860.json",
+    "2024-flame-ai-challenge:thread:536515:opening": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/536515.json",
+    "2024-flame-ai-challenge:thread:536515:3000762": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/536515.json",
+    "2024-flame-ai-challenge:thread:536459:opening": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/536459.json",
+    "2024-flame-ai-challenge:thread:536459:3000448": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/536459.json",
+    "2024-flame-ai-challenge:thread:536160:opening": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/536160.json",
+    "2024-flame-ai-challenge:thread:536160:2999350": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/536160.json",
+    "2024-flame-ai-challenge:thread:536160:3001163": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/536160.json",
+    "2024-flame-ai-challenge:thread:536160:3001483": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/536160.json",
+    "2024-flame-ai-challenge:thread:536160:3008206": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/536160.json",
+    "2024-flame-ai-challenge:thread:536160:3008572": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/536160.json",
+    "2024-flame-ai-challenge:thread:536160:3008714": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/536160.json",
+    "2024-flame-ai-challenge:thread:536160:3000776": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/536160.json"
+  },
+  "review_method": "Fresh direct manual reread of complete saved competition sources; local code serializes and validates only."
+}

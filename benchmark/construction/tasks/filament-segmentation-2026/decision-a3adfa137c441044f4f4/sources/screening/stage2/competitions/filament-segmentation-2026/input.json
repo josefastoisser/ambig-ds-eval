@@ -1,0 +1,1422 @@
+{
+  "schema_version": "2.0",
+  "competition_id": "filament-segmentation-2026",
+  "candidates": [
+    {
+      "candidate_id": "q1",
+      "evaluation_decision": "How the listed quantitative measures and computational efficiency contribute to overall evaluation.",
+      "type_tags": [
+        "metric",
+        "aggregation"
+      ],
+      "human_question": [
+        {
+          "source_id": "filament-segmentation-2026:thread:727186:opening",
+          "quote": "<p>Could you please provide further clarification regarding the following section of the evaluation criteria?<br>\n If possible, could you also provide the code used to implement these metrics?</p>"
+        }
+      ],
+      "why_in_scope": "The request refers to a quoted scoring rubric listing Dice, IoU, score distributions, structural relations, and computational efficiency.",
+      "alternatives_explicitly_mentioned": [],
+      "reply_evidence": [
+        {
+          "source_id": "filament-segmentation-2026:thread:727186:3500099",
+          "quote": "<p>We plan to share a notebook that will allow participants to see exactly how the quantitative measures listed in the rubric are calculated. Until then, we encourage all participants to focus on the qualitative aspects of their solutions. Please note that the judging committee assigns 30% of the overall evaluation to the qualitative aspects of each submission.</p>"
+        }
+      ],
+      "task_evidence": [
+        {
+          "source_id": "filament-segmentation-2026:page:8:Evaluation",
+          "quote": "- Quantitative Comparison (70%):"
+        },
+        {
+          "source_id": "filament-segmentation-2026:page:10:Leaderboard Ranking",
+          "quote": "The ranking on the leaderboard is one of the considerations in our evaluation (see above rubric.)"
+        }
+      ],
+      "context_flags": [
+        "possible_rule_change",
+        "unclear_history"
+      ],
+      "stage2_question": "What rubric and implementation were available when the request was posted, and did they explain calculation and combination of the listed measures, including efficiency?",
+      "candidate_uid": "filament-segmentation-2026::727186::q1",
+      "competition_id": "filament-segmentation-2026",
+      "thread_id": "727186",
+      "question_dates": [
+        {
+          "source_id": "filament-segmentation-2026:thread:727186:opening",
+          "created_at": "2026-07-18T06:51:26.503Z"
+        }
+      ]
+    },
+    {
+      "candidate_id": "q2",
+      "evaluation_decision": "How fragmentation and merging correspondences are measured and penalized.",
+      "type_tags": [
+        "matching",
+        "metric"
+      ],
+      "human_question": [
+        {
+          "source_id": "filament-segmentation-2026:thread:727186:opening",
+          "quote": "<p>Could you please provide further clarification regarding the following section of the evaluation criteria?<br>\n If possible, could you also provide the code used to implement these metrics?</p>"
+        }
+      ],
+      "why_in_scope": "The same request explicitly targets a passage describing penalties for one-to-many and many-to-one predicted/reference correspondences, a distinct scoring decision.",
+      "alternatives_explicitly_mentioned": [],
+      "reply_evidence": [
+        {
+          "source_id": "filament-segmentation-2026:thread:727186:3500099",
+          "quote": "Please note that the only item that may not be trivial is the distribution of one-to-many and many-to-many relations."
+        }
+      ],
+      "task_evidence": [
+        {
+          "source_id": "filament-segmentation-2026:page:4:abstract",
+          "quote": "In addition to segmentation accuracy, the evaluation framework incorporates penalties related to fragmentation and over-merging (e.g., one-to-many and many-to-one correspondences between predicted and ground-truth filament structures), as well as the end-to-end computational efficiency of the proposed method."
+        }
+      ],
+      "context_flags": [
+        "possible_rule_change",
+        "unclear_history"
+      ],
+      "stage2_question": "Did the contemporaneous evaluator define correspondence detection and penalties, and were these separate rubric measures or effects of the subsequently introduced PQ metric?",
+      "candidate_uid": "filament-segmentation-2026::727186::q2",
+      "competition_id": "filament-segmentation-2026",
+      "thread_id": "727186",
+      "question_dates": [
+        {
+          "source_id": "filament-segmentation-2026:thread:727186:opening",
+          "created_at": "2026-07-18T06:51:26.503Z"
+        }
+      ]
+    },
+    {
+      "candidate_id": "q3",
+      "evaluation_decision": "Whether background pixels are included in the official Dice score.",
+      "type_tags": [
+        "coverage",
+        "metric"
+      ],
+      "human_question": [
+        {
+          "source_id": "filament-segmentation-2026:thread:727186:3509357",
+          "quote": "With include_background=True, the background class dominates and the score largely reflects the trivially-correct non-filament pixels rather than segmentation quality — so the same predictions can score very differently depending on the configuration."
+        },
+        {
+          "source_id": "filament-segmentation-2026:thread:727186:3509357",
+          "quote": "<p>Could you confirm which configuration the official evaluation uses, and ideally the pinned torchmetrics version? This would help participants align their local validation with the official scoring.</p>"
+        }
+      ],
+      "why_in_scope": "Background inclusion changes which classes contribute to the score for identical predictions.",
+      "alternatives_explicitly_mentioned": [
+        "include_background=True"
+      ],
+      "reply_evidence": [
+        {
+          "source_id": "filament-segmentation-2026:thread:727186:3509520",
+          "quote": "<p>Thanks for your message. We are modifying our evaluation metric which will soon go into effect. We will provide details on how it is calculated. Please stay tuned.</p>"
+        }
+      ],
+      "task_evidence": [
+        {
+          "source_id": "filament-segmentation-2026:page:1:Announcements",
+          "quote": "- **[Aug 7, 2026]** We are going to update our evaluation methodology to address the raised issues."
+        }
+      ],
+      "context_flags": [
+        "possible_rule_change",
+        "unclear_history"
+      ],
+      "stage2_question": "Was background inclusion specified or discoverable in the official Dice implementation on August 6, and did the subsequent metric change replace rather than clarify that setting?",
+      "candidate_uid": "filament-segmentation-2026::727186::q3",
+      "competition_id": "filament-segmentation-2026",
+      "thread_id": "727186",
+      "question_dates": [
+        {
+          "source_id": "filament-segmentation-2026:thread:727186:3509357",
+          "created_at": "2026-08-06T08:45:47.947Z"
+        },
+        {
+          "source_id": "filament-segmentation-2026:thread:727186:3509357",
+          "created_at": "2026-08-06T08:45:47.947Z"
+        }
+      ]
+    },
+    {
+      "candidate_id": "q4",
+      "evaluation_decision": "Which Dice averaging configuration and library version govern official scoring.",
+      "type_tags": [
+        "metric",
+        "aggregation"
+      ],
+      "human_question": [
+        {
+          "source_id": "filament-segmentation-2026:thread:727186:3509357",
+          "quote": "<p>There is also a version consideration: torchmetrics currently warns that the average default changes from micro to macro in v1.9, so an unpinned implementation would give different results across library versions.</p>"
+        },
+        {
+          "source_id": "filament-segmentation-2026:thread:727186:3509357",
+          "quote": "<p>Could you confirm which configuration the official evaluation uses, and ideally the pinned torchmetrics version? This would help participants align their local validation with the official scoring.</p>"
+        }
+      ],
+      "why_in_scope": "The request concerns averaging rules that can change the score assigned to submitted predictions.",
+      "alternatives_explicitly_mentioned": [
+        "micro averaging",
+        "macro averaging"
+      ],
+      "reply_evidence": [
+        {
+          "source_id": "filament-segmentation-2026:thread:727186:3509520",
+          "quote": "<p>Thanks for your message. We are modifying our evaluation metric which will soon go into effect. We will provide details on how it is calculated. Please stay tuned.</p>"
+        }
+      ],
+      "task_evidence": [],
+      "context_flags": [
+        "possible_rule_change",
+        "unclear_history"
+      ],
+      "stage2_question": "Were averaging and dependency versions fixed in contemporaneous documentation or code, and was the claimed default-version difference relevant to the actual evaluator?",
+      "candidate_uid": "filament-segmentation-2026::727186::q4",
+      "competition_id": "filament-segmentation-2026",
+      "thread_id": "727186",
+      "question_dates": [
+        {
+          "source_id": "filament-segmentation-2026:thread:727186:3509357",
+          "created_at": "2026-08-06T08:45:47.947Z"
+        },
+        {
+          "source_id": "filament-segmentation-2026:thread:727186:3509357",
+          "created_at": "2026-08-06T08:45:47.947Z"
+        }
+      ]
+    },
+    {
+      "candidate_id": "q5",
+      "evaluation_decision": "Which implementation defines the corrected leaderboard's PQ score.",
+      "type_tags": [
+        "metric"
+      ],
+      "human_question": [
+        {
+          "source_id": "filament-segmentation-2026:thread:727186:3512247",
+          "quote": "The leaderboard scores have been corrected, but has there been any update to the notebook that explains how the score is calculated?"
+        }
+      ],
+      "why_in_scope": "In context, this asks for the scoring implementation after a metric change and leaderboard rescoring, not merely an explanation of poor performance.",
+      "alternatives_explicitly_mentioned": [],
+      "reply_evidence": [
+        {
+          "source_id": "filament-segmentation-2026:thread:727186:3512248",
+          "quote": "<p>Yes. Please find the Self Evaluation notebook in the Code tab. It uas the exact implementation of PQ.</p>"
+        }
+      ],
+      "task_evidence": [
+        {
+          "source_id": "filament-segmentation-2026:page:1:Announcements",
+          "quote": "- **[Aug 12, 2026]** Our leaderboard is now re-scored."
+        },
+        {
+          "source_id": "filament-segmentation-2026:page:10:Leaderboard Ranking",
+          "quote": "The submissions will be evaluated against the ground-truth data (MAGFiLO) using the **Panoptic Quality** metric which is defined as follows:"
+        }
+      ],
+      "context_flags": [
+        "answered",
+        "possibly_already_documented",
+        "possible_rule_change",
+        "unclear_history"
+      ],
+      "stage2_question": "Was the referenced notebook available and synchronized with the corrected official evaluator at the time, and does this reflect missing specification, documentation discovery, or a resolved rule-change question?",
+      "candidate_uid": "filament-segmentation-2026::727186::q5",
+      "competition_id": "filament-segmentation-2026",
+      "thread_id": "727186",
+      "question_dates": [
+        {
+          "source_id": "filament-segmentation-2026:thread:727186:3512247",
+          "created_at": "2026-08-13T00:49:53.230Z"
+        }
+      ]
+    },
+    {
+      "candidate_id": "q1",
+      "evaluation_decision": "How far down the leaderboard submissions are reviewed before selecting solutions on methodological and segmentation quality.",
+      "type_tags": [
+        "aggregation",
+        "other"
+      ],
+      "human_question": [
+        {
+          "source_id": "filament-segmentation-2026:thread:728062:3501351",
+          "quote": "The preliminary filter is now misleading, a potentially good model could be hidden under many leaky submissions, how far does one keep going down top score interviews until finally finding something that didn't make use of public data."
+        }
+      ],
+      "why_in_scope": "Questions how leaderboard scores control access to further review and final selection, in the context of alleged test-data leakage.",
+      "alternatives_explicitly_mentioned": [
+        "Use leaderboard scores as the preliminary filter.",
+        "Use a technique assessing \"decent strategy\" and \"quality of segmentations\" as the filter."
+      ],
+      "reply_evidence": [
+        {
+          "source_id": "filament-segmentation-2026:thread:728062:3501343",
+          "quote": "<p>Please note that our evaluation is not based on the scores shown in the leaderboard. That's only a preliminary way of filtering some submissions out.</p>"
+        }
+      ],
+      "task_evidence": [
+        {
+          "source_id": "filament-segmentation-2026:page:10:Leaderboard Ranking",
+          "quote": "The ranking on the leaderboard is one of the considerations in our evaluation (see above rubric.)"
+        },
+        {
+          "source_id": "filament-segmentation-2026:page:5:foundational-rules",
+          "quote": "The potential winner(s) are determined solely by the leaderboard ranking on the Private Leaderboard, subject to compliance with these Rules."
+        }
+      ],
+      "context_flags": [
+        "possibly_already_documented",
+        "unclear_history"
+      ],
+      "stage2_question": "Was the review eligibility or cutoff specified when this question was posted, and how did leaderboard filtering interact with the evaluation rubric and the foundational winner-selection rule? The cited parent reply provides context but does not specify review depth.",
+      "candidate_uid": "filament-segmentation-2026::728062::q1",
+      "competition_id": "filament-segmentation-2026",
+      "thread_id": "728062",
+      "question_dates": [
+        {
+          "source_id": "filament-segmentation-2026:thread:728062:3501351",
+          "created_at": "2026-07-21T21:51:33.657Z"
+        }
+      ]
+    },
+    {
+      "candidate_id": "q1",
+      "evaluation_decision": "What qualifies as sufficiently modular code under the qualitative criterion used in final scoring.",
+      "type_tags": [
+        "other"
+      ],
+      "human_question": [
+        {
+          "source_id": "filament-segmentation-2026:thread:728302:opening",
+          "quote": "<p>Finally, if my notebook is organized into multiple cells, each with a descriptive title and a specific purpose, would that be considered sufficiently modular?</p>"
+        }
+      ],
+      "why_in_scope": "The question asks how a stated qualitative scoring criterion is satisfied, rather than seeking general coding advice. Code modularity contributes to the overall evaluation score.",
+      "alternatives_explicitly_mentioned": [
+        "A notebook organized into multiple titled cells with specific purposes.",
+        "Reusable code modules, with a notebook primarily demonstrating the workflow and reproducing results."
+      ],
+      "reply_evidence": [
+        {
+          "source_id": "filament-segmentation-2026:thread:728302:3502629",
+          "quote": "By \"modular\", we mean that your solution is organized into reusable components. In a modular design, each component (e.g., a function) should be short, well-documented, and reusable (recall \"isolation\" or \"encapsulation\")."
+        }
+      ],
+      "task_evidence": [
+        {
+          "source_id": "filament-segmentation-2026:page:8:Evaluation",
+          "quote": "- Qualitative Comparison (30%):\n  - Detailed description of the entire pipeline (from preprocessing to final prediction, including the architecture of the utilized algorithm).\n  - The apparent morphology of predicted segmentations on H-Alpha images.\n  - The quality of code (modularity and documentation)"
+        },
+        {
+          "source_id": "filament-segmentation-2026:page:13:Open-Access Policy",
+          "quote": "The quality of the submitted code—including its modularity, reproducibility, and documentation—will be considered as part of the final evaluation and may affect a team's overall score."
+        }
+      ],
+      "context_flags": [
+        "answered",
+        "unclear_history"
+      ],
+      "stage2_question": "Check the rubric available when the question was posted, the authority of the supplied reply, and whether modularity had an operational scoring standard or was intentionally left to qualitative judgment.",
+      "candidate_uid": "filament-segmentation-2026::728302::q1",
+      "competition_id": "filament-segmentation-2026",
+      "thread_id": "728302",
+      "question_dates": [
+        {
+          "source_id": "filament-segmentation-2026:thread:728302:opening",
+          "created_at": "2026-07-22T19:47:14.466Z"
+        }
+      ]
+    },
+    {
+      "candidate_id": "q1",
+      "evaluation_decision": "How empty predicted masks are treated by the scoring evaluator.",
+      "type_tags": [
+        "metric",
+        "matching"
+      ],
+      "human_question": [
+        {
+          "source_id": "filament-segmentation-2026:thread:728474:opening",
+          "quote": "<p>This suggests that the current metric may incorrectly reward empty predictions. Could the organizers please check how empty masks and unmatched ground-truth instances are handled by the evaluator?</p>"
+        },
+        {
+          "source_id": "filament-segmentation-2026:thread:728474:3504183",
+          "quote": "Can you check this out?"
+        }
+      ],
+      "why_in_scope": "The opening post explicitly asks how empty predictions enter scoring, in the context of an unexpectedly high all-empty submission score.",
+      "alternatives_explicitly_mentioned": [],
+      "reply_evidence": [
+        {
+          "source_id": "filament-segmentation-2026:thread:728474:3514997",
+          "quote": "<p>For future readers, we have addresses this issue. The updated text in <strong>Overview</strong> shows the changes.</p>"
+        }
+      ],
+      "task_evidence": [
+        {
+          "source_id": "filament-segmentation-2026:page:1:Announcements",
+          "quote": "- **[Aug 7, 2026]** We are going to update our evaluation methodology to address the raised issues. The details are explained below. The new scoring metric will be in effect soon; all previous submissions will be updated as well. The exact time the leaderboard is to be updated depends on when Kaggle resets the scoring mechanism."
+        },
+        {
+          "source_id": "filament-segmentation-2026:page:10:Leaderboard Ranking",
+          "quote": "**Note:** There are further verification strategies addressing certain edge cases. Appropriate messages will be shown after a submission is uploaded, when/if such cases are identified."
+        }
+      ],
+      "context_flags": [
+        "answered",
+        "possible_bug",
+        "possible_rule_change",
+        "unclear_history"
+      ],
+      "stage2_question": "What empty-mask treatment was specified and implemented when the question was posted, and did the later update fix an implementation bug or change the scoring rule? The reply claims resolution but does not describe the treatment.",
+      "candidate_uid": "filament-segmentation-2026::728474::q1",
+      "competition_id": "filament-segmentation-2026",
+      "thread_id": "728474",
+      "question_dates": [
+        {
+          "source_id": "filament-segmentation-2026:thread:728474:opening",
+          "created_at": "2026-07-23T13:14:41.257Z"
+        },
+        {
+          "source_id": "filament-segmentation-2026:thread:728474:3504183",
+          "created_at": "2026-07-27T13:21:22.013Z"
+        }
+      ]
+    },
+    {
+      "candidate_id": "q2",
+      "evaluation_decision": "How unmatched ground-truth filament instances affect the score when predictions omit filaments.",
+      "type_tags": [
+        "coverage",
+        "matching",
+        "metric"
+      ],
+      "human_question": [
+        {
+          "source_id": "filament-segmentation-2026:thread:728474:opening",
+          "quote": "Could the organizers please check how empty masks and unmatched ground-truth instances are handled by the evaluator?"
+        },
+        {
+          "source_id": "filament-segmentation-2026:thread:728474:3503901",
+          "quote": "<p>It would be great if the organizers to fix the scoring system. The less filaments I predict, the higher my score gets. The leaderboard is utterly useless this way</p>"
+        }
+      ],
+      "why_in_scope": "The question concerns whether and how missed reference instances contribute to scoring; the related comment requests a scoring fix because predicting fewer filaments increases the score.",
+      "alternatives_explicitly_mentioned": [],
+      "reply_evidence": [
+        {
+          "source_id": "filament-segmentation-2026:thread:728474:3514997",
+          "quote": "<p>For future readers, we have addresses this issue. The updated text in <strong>Overview</strong> shows the changes.</p>"
+        }
+      ],
+      "task_evidence": [
+        {
+          "source_id": "filament-segmentation-2026:page:10:Leaderboard Ranking",
+          "quote": "\\text{PQ}(Y, \\hat{Y}) = \\frac{\\sum_{(\\mathbf{y}, \\hat{\\mathbf{y}}) \\in TP} \\text{IoU}(\\mathbf{y}, \\hat{\\mathbf{y}})}{|TP| + 0.5 |FP| + 0.5 |FN|}"
+        },
+        {
+          "source_id": "filament-segmentation-2026:page:11:Submission File",
+          "quote": "**Note:** The number of ground-truth segmentations may also be different from the number of predicted ones. So, the evaluation method matches the predicted and ground-truth segmentations based on their actual overlap, not their index."
+        }
+      ],
+      "context_flags": [
+        "answered",
+        "possible_bug",
+        "possible_rule_change",
+        "unclear_history"
+      ],
+      "stage2_question": "Check the contemporaneous metric definition and evaluator's handling of unmatched references, including aggregation. Determine whether the reported behavior violated an existing rule or was addressed by changing from Dice to PQ; current documentation alone does not establish the earlier specification.",
+      "candidate_uid": "filament-segmentation-2026::728474::q2",
+      "competition_id": "filament-segmentation-2026",
+      "thread_id": "728474",
+      "question_dates": [
+        {
+          "source_id": "filament-segmentation-2026:thread:728474:opening",
+          "created_at": "2026-07-23T13:14:41.257Z"
+        },
+        {
+          "source_id": "filament-segmentation-2026:thread:728474:3503901",
+          "created_at": "2026-07-26T17:07:21.967Z"
+        }
+      ]
+    },
+    {
+      "candidate_id": "q1",
+      "evaluation_decision": "Whether the test examples used to evaluate submissions will change.",
+      "type_tags": [
+        "coverage"
+      ],
+      "human_question": [
+        {
+          "source_id": "filament-segmentation-2026:thread:729429:opening",
+          "quote": "<li>Whether public MAGFiLO annotations for competition test images are forbidden and whether the test set will\nchange.</li>"
+        }
+      ],
+      "why_in_scope": "The test-set-change question concerns which examples submitted predictions will be judged against, rather than only permitted training data.",
+      "alternatives_explicitly_mentioned": [],
+      "reply_evidence": [],
+      "task_evidence": [],
+      "context_flags": [
+        "unclear_history"
+      ],
+      "stage2_question": "Was the question about a change to the scored test examples, and was any contemporaneous commitment or reply about that change available?",
+      "candidate_uid": "filament-segmentation-2026::729429::q1",
+      "competition_id": "filament-segmentation-2026",
+      "thread_id": "729429",
+      "question_dates": [
+        {
+          "source_id": "filament-segmentation-2026:thread:729429:opening",
+          "created_at": "2026-07-25T16:12:11.571Z"
+        }
+      ]
+    },
+    {
+      "candidate_id": "q2",
+      "evaluation_decision": "How empty-mask predictions are scored and whether the reported scoring issue has been fixed.",
+      "type_tags": [
+        "metric",
+        "other"
+      ],
+      "human_question": [
+        {
+          "source_id": "filament-segmentation-2026:thread:729429:opening",
+          "quote": "<li>Whether the empty-mask scoring issue is confirmed/fixed, plus the correct instance-matching metric or\nevaluation notebook.</li>"
+        }
+      ],
+      "why_in_scope": "This explicitly requests clarification about the evaluator's treatment of empty predictions in the context of a possible scoring defect.",
+      "alternatives_explicitly_mentioned": [],
+      "reply_evidence": [
+        {
+          "source_id": "filament-segmentation-2026:thread:729429:3514993",
+          "quote": "<p>We addressed this. Please see the updated content under <strong>Evaluation</strong>, <strong>Self Evaluation</strong>, and <strong>Leaderboard Ranking</strong> sections.</p>"
+        }
+      ],
+      "task_evidence": [
+        {
+          "source_id": "filament-segmentation-2026:page:10:Leaderboard Ranking",
+          "quote": "**Note:** There are further verification strategies addressing certain edge cases. Appropriate messages will be shown after a submission is uploaded, when/if such cases are identified."
+        },
+        {
+          "source_id": "filament-segmentation-2026:page:1:Announcements",
+          "quote": "- **[Aug 12, 2026]** Our leaderboard is now re-scored."
+        }
+      ],
+      "context_flags": [
+        "answered",
+        "possible_bug",
+        "possible_rule_change",
+        "unclear_history"
+      ],
+      "stage2_question": "What empty-mask behavior was specified and implemented when the question was posted, and did the subsequent update fix a defect or change the scoring rule?",
+      "candidate_uid": "filament-segmentation-2026::729429::q2",
+      "competition_id": "filament-segmentation-2026",
+      "thread_id": "729429",
+      "question_dates": [
+        {
+          "source_id": "filament-segmentation-2026:thread:729429:opening",
+          "created_at": "2026-07-25T16:12:11.571Z"
+        }
+      ]
+    },
+    {
+      "candidate_id": "q3",
+      "evaluation_decision": "Which instance-matching metric applies to predicted and ground-truth filament segmentations.",
+      "type_tags": [
+        "matching",
+        "metric"
+      ],
+      "human_question": [
+        {
+          "source_id": "filament-segmentation-2026:thread:729429:opening",
+          "quote": "<li>Whether the empty-mask scoring issue is confirmed/fixed, plus the correct instance-matching metric or\nevaluation notebook.</li>"
+        }
+      ],
+      "why_in_scope": "The request for the correct instance-matching metric concerns how predicted instances are associated with reference instances and scored.",
+      "alternatives_explicitly_mentioned": [],
+      "reply_evidence": [
+        {
+          "source_id": "filament-segmentation-2026:thread:729429:3514993",
+          "quote": "<p>We addressed this. Please see the updated content under <strong>Evaluation</strong>, <strong>Self Evaluation</strong>, and <strong>Leaderboard Ranking</strong> sections.</p>"
+        }
+      ],
+      "task_evidence": [
+        {
+          "source_id": "filament-segmentation-2026:page:11:Submission File",
+          "quote": "**Note:** The number of ground-truth segmentations may also be different from the number of predicted ones. So, the evaluation method matches the predicted and ground-truth segmentations based on their actual overlap, not their index."
+        },
+        {
+          "source_id": "filament-segmentation-2026:page:10:Leaderboard Ranking",
+          "quote": "The submissions will be evaluated against the ground-truth data (MAGFiLO) using the **Panoptic Quality** metric which is defined as follows:"
+        }
+      ],
+      "context_flags": [
+        "answered",
+        "possibly_already_documented",
+        "possible_rule_change",
+        "unclear_history"
+      ],
+      "stage2_question": "Which metric and matching procedure were documented and implemented before the July 25 question, and how did those differ from the subsequently announced evaluation update?",
+      "candidate_uid": "filament-segmentation-2026::729429::q3",
+      "competition_id": "filament-segmentation-2026",
+      "thread_id": "729429",
+      "question_dates": [
+        {
+          "source_id": "filament-segmentation-2026:thread:729429:opening",
+          "created_at": "2026-07-25T16:12:11.571Z"
+        }
+      ]
+    },
+    {
+      "candidate_id": "q1",
+      "evaluation_decision": "Whether multiple annotators' test-image annotations are merged into one reference or evaluated separately with scores averaged.",
+      "type_tags": [
+        "metric",
+        "aggregation"
+      ],
+      "human_question": [
+        {
+          "source_id": "filament-segmentation-2026:thread:729487:opening",
+          "quote": "<p>(1) Is the ground truth a single merged mask per image, or are the per-annotator sets kept separate with the score averaged over them?</p>"
+        }
+      ],
+      "why_in_scope": "This determines which reference sets submitted predictions are scored against and how resulting scores are aggregated.",
+      "alternatives_explicitly_mentioned": [
+        "A single merged ground-truth mask per image",
+        "Separate per-annotator reference sets with scores averaged over them"
+      ],
+      "reply_evidence": [],
+      "task_evidence": [
+        {
+          "source_id": "filament-segmentation-2026:page:0:data-description",
+          "quote": "The H-alpha observations in MAGFiLO often contain multiple filaments. Further, all filaments present within one image may be annotated multiple times by different annotators, independently."
+        },
+        {
+          "source_id": "filament-segmentation-2026:page:0:data-description",
+          "quote": "You may treat those images simply as \"different\" images."
+        }
+      ],
+      "context_flags": [
+        "unclear_history"
+      ],
+      "stage2_question": "Did documentation available at the time specify how multiple annotator sets were used for test scoring, and did the evaluator merge references or average separate evaluations?",
+      "candidate_uid": "filament-segmentation-2026::729487::q1",
+      "competition_id": "filament-segmentation-2026",
+      "thread_id": "729487",
+      "question_dates": [
+        {
+          "source_id": "filament-segmentation-2026:thread:729487:opening",
+          "created_at": "2026-07-25T18:26:06.883Z"
+        }
+      ]
+    },
+    {
+      "candidate_id": "q2",
+      "evaluation_decision": "If multiple annotators' references are merged, whether the evaluated reference is formed by union or a consensus/agreement rule.",
+      "type_tags": [
+        "matching",
+        "other"
+      ],
+      "human_question": [
+        {
+          "source_id": "filament-segmentation-2026:thread:729487:opening",
+          "quote": "<p>(2) If merged, are the annotations combined by union, or is a consensus/agreement rule applied?</p>"
+        }
+      ],
+      "why_in_scope": "The reference-combination rule changes the ground-truth regions against which predicted masks overlap and are scored.",
+      "alternatives_explicitly_mentioned": [
+        "Union of annotations",
+        "A consensus/agreement rule"
+      ],
+      "reply_evidence": [],
+      "task_evidence": [
+        {
+          "source_id": "filament-segmentation-2026:page:0:data-description",
+          "quote": "Further, all filaments present within one image may be annotated multiple times by different annotators, independently."
+        }
+      ],
+      "context_flags": [
+        "unclear_history"
+      ],
+      "stage2_question": "Were test references actually merged, and, if so, was the combination rule specified in contemporaneous documentation or clarification?",
+      "candidate_uid": "filament-segmentation-2026::729487::q2",
+      "competition_id": "filament-segmentation-2026",
+      "thread_id": "729487",
+      "question_dates": [
+        {
+          "source_id": "filament-segmentation-2026:thread:729487:opening",
+          "created_at": "2026-07-25T18:26:06.883Z"
+        }
+      ]
+    },
+    {
+      "candidate_id": "q1",
+      "evaluation_decision": "Whether missed ground-truth filament instances are penalized in public and final scoring, rather than excluded from overlap-score calculations.",
+      "type_tags": [
+        "coverage",
+        "metric",
+        "aggregation"
+      ],
+      "human_question": [
+        {
+          "source_id": "filament-segmentation-2026:thread:729809:opening",
+          "quote": "First, does the final rubric handle missed instances differently from the public metric?"
+        },
+        {
+          "source_id": "filament-segmentation-2026:thread:729809:opening",
+          "quote": "Second, would it be possible to release the evaluation notebook now rather than closer to the deadline? At the moment optimising for the public score and optimising for good segmentation point in different directions, so people are guessing about which to chase."
+        }
+      ],
+      "why_in_scope": "The author explicitly asks how undetected reference instances affect scoring and whether the final rubric differs from the public evaluator. The notebook request seeks clarification of that evaluator in the context of controlled leaderboard discrepancies.",
+      "alternatives_explicitly_mentioned": [
+        "Average Dice over matched pairs only, excluding missed ground-truth instances.",
+        "Panoptic Quality with matched, missed, and spurious instances in the denominator.",
+        "Average Precision over a range of IoU thresholds."
+      ],
+      "reply_evidence": [
+        {
+          "source_id": "filament-segmentation-2026:thread:729809:3514995",
+          "quote": "<p>Please see the updated content under <strong>Evaluation</strong>, <strong>Self Evaluation</strong>, and <strong>Leaderboard Ranking</strong> sections.</p>"
+        }
+      ],
+      "task_evidence": [
+        {
+          "source_id": "filament-segmentation-2026:page:10:Leaderboard Ranking",
+          "quote": "\\text{PQ}(Y, \\hat{Y}) = \\frac{\\sum_{(\\mathbf{y}, \\hat{\\mathbf{y}}) \\in TP} \\text{IoU}(\\mathbf{y}, \\hat{\\mathbf{y}})}{|TP| + 0.5 |FP| + 0.5 |FN|}"
+        },
+        {
+          "source_id": "filament-segmentation-2026:page:8:Evaluation",
+          "quote": "- Quantitative Comparison (70%):\n  - ~~Mean Dice score (using [torchmetrics.segmentation.DiceScore](https://lightning.ai/docs/torchmetrics/stable/segmentation/dice.html))~~ **Panoptic Quality metric (see the Leaderboard Ranking section below for more details.)**"
+        },
+        {
+          "source_id": "filament-segmentation-2026:page:1:Announcements",
+          "quote": "- **[Aug 12, 2026]** Our leaderboard is now re-scored."
+        }
+      ],
+      "context_flags": [
+        "possible_bug",
+        "possible_rule_change",
+        "unclear_history"
+      ],
+      "stage2_question": "Check the evaluator and documentation available on July 26, including treatment of unmatched reference instances and empty submissions, and determine whether the later PQ update corrected a bug, clarified an existing rule, or changed scoring. Also verify how missed instances enter the final rubric beyond the leaderboard metric.",
+      "candidate_uid": "filament-segmentation-2026::729809::q1",
+      "competition_id": "filament-segmentation-2026",
+      "thread_id": "729809",
+      "question_dates": [
+        {
+          "source_id": "filament-segmentation-2026:thread:729809:opening",
+          "created_at": "2026-07-26T17:18:00.093Z"
+        },
+        {
+          "source_id": "filament-segmentation-2026:thread:729809:opening",
+          "created_at": "2026-07-26T17:18:00.093Z"
+        }
+      ]
+    },
+    {
+      "candidate_id": "q1",
+      "evaluation_decision": "Whether detections of real but unannotated filaments are penalized as false positives or credited in evaluation.",
+      "type_tags": [
+        "coverage",
+        "matching"
+      ],
+      "human_question": [
+        {
+          "source_id": "filament-segmentation-2026:thread:735256:opening",
+          "quote": "<p>Should we try to match the dataset annotations exactly, including missed filaments, or should the goal be to detect every real filament visible in the image?</p>"
+        }
+      ],
+      "why_in_scope": "The question concerns which reference filaments count for scoring and how correct detections absent from annotations affect evaluation.",
+      "alternatives_explicitly_mentioned": [
+        "Match the dataset annotations exactly, including missed filaments.",
+        "Detect every real filament visible in the image."
+      ],
+      "reply_evidence": [
+        {
+          "source_id": "filament-segmentation-2026:thread:735256:3512956",
+          "quote": "We are interested in algorithms which detect all filaments whether they were annotated by human or not."
+        },
+        {
+          "source_id": "filament-segmentation-2026:thread:735256:3512956",
+          "quote": "You are right that such cases of false-positives will be penalized when measuring Panoptic Quality, however, the judging committee will also look at the distribution of many-to-many relations (among several factors)."
+        }
+      ],
+      "task_evidence": [
+        {
+          "source_id": "filament-segmentation-2026:page:10:Leaderboard Ranking",
+          "quote": "The submissions will be evaluated against the ground-truth data (MAGFiLO) using the **Panoptic Quality** metric which is defined as follows:"
+        }
+      ],
+      "context_flags": [
+        "answered",
+        "possibly_already_documented",
+        "unclear_history"
+      ],
+      "stage2_question": "Check the scoring instructions available at the question date, the reply's authority, and whether final judging credits unannotated detections despite their PQ penalties; distinguish an unclear evaluation rule from a documented annotation-based metric with broader scientific goals.",
+      "candidate_uid": "filament-segmentation-2026::735256::q1",
+      "competition_id": "filament-segmentation-2026",
+      "thread_id": "735256",
+      "question_dates": [
+        {
+          "source_id": "filament-segmentation-2026:thread:735256:opening",
+          "created_at": "2026-08-14T19:10:47.393Z"
+        }
+      ]
+    }
+  ],
+  "thread_inventory": [
+    {
+      "thread_id": "724492",
+      "title": "Git repository",
+      "created_at": "2026-07-11T13:40:36.091Z",
+      "last_available_comment_at": "2026-07-24T16:35:43.290Z",
+      "source_ids": [
+        "filament-segmentation-2026:thread:724492:opening",
+        "filament-segmentation-2026:thread:724492:3495142",
+        "filament-segmentation-2026:thread:724492:3502678"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "724503",
+      "title": "Organizers' Remarks",
+      "created_at": "2026-07-11T14:41:05.229Z",
+      "last_available_comment_at": "2026-08-20T17:55:58.687Z",
+      "source_ids": [
+        "filament-segmentation-2026:thread:724503:opening",
+        "filament-segmentation-2026:thread:724503:3499207",
+        "filament-segmentation-2026:thread:724503:3499218",
+        "filament-segmentation-2026:thread:724503:3499235",
+        "filament-segmentation-2026:thread:724503:3515070"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "727148",
+      "title": "Prize payment method & conference attendance for international participants",
+      "created_at": "2026-07-17T23:04:49.731Z",
+      "last_available_comment_at": "2026-08-23T13:51:57.120Z",
+      "source_ids": [
+        "filament-segmentation-2026:thread:727148:opening",
+        "filament-segmentation-2026:thread:727148:3516197",
+        "filament-segmentation-2026:thread:727148:3516189",
+        "filament-segmentation-2026:thread:727148:3516198"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "727186",
+      "title": "About evaluation metrics",
+      "created_at": "2026-07-18T06:51:26.503Z",
+      "last_available_comment_at": "2026-08-25T13:40:25.470Z",
+      "source_ids": [
+        "filament-segmentation-2026:thread:727186:opening",
+        "filament-segmentation-2026:thread:727186:3500099",
+        "filament-segmentation-2026:thread:727186:3509357",
+        "filament-segmentation-2026:thread:727186:3509520",
+        "filament-segmentation-2026:thread:727186:3512247",
+        "filament-segmentation-2026:thread:727186:3512248",
+        "filament-segmentation-2026:thread:727186:3516743",
+        "filament-segmentation-2026:thread:727186:3516843",
+        "filament-segmentation-2026:thread:727186:3500098"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "728062",
+      "title": "Test set overlap with public dataset",
+      "created_at": "2026-07-21T21:02:31.394Z",
+      "last_available_comment_at": "2026-08-03T14:03:55.597Z",
+      "source_ids": [
+        "filament-segmentation-2026:thread:728062:opening",
+        "filament-segmentation-2026:thread:728062:3507555",
+        "filament-segmentation-2026:thread:728062:3501408",
+        "filament-segmentation-2026:thread:728062:3501343",
+        "filament-segmentation-2026:thread:728062:3501351",
+        "filament-segmentation-2026:thread:728062:3507227",
+        "filament-segmentation-2026:thread:728062:3508024"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "728302",
+      "title": "Questions Regarding the Qualitative Evaluation",
+      "created_at": "2026-07-22T19:47:14.466Z",
+      "last_available_comment_at": "2026-07-24T14:53:52.113Z",
+      "source_ids": [
+        "filament-segmentation-2026:thread:728302:opening",
+        "filament-segmentation-2026:thread:728302:3502629"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "728474",
+      "title": "Possible evaluation issue: all-empty masks score > 0.9",
+      "created_at": "2026-07-23T13:14:41.257Z",
+      "last_available_comment_at": "2026-08-20T15:18:06.260Z",
+      "source_ids": [
+        "filament-segmentation-2026:thread:728474:opening",
+        "filament-segmentation-2026:thread:728474:3514997",
+        "filament-segmentation-2026:thread:728474:3504534",
+        "filament-segmentation-2026:thread:728474:3504418",
+        "filament-segmentation-2026:thread:728474:3504183",
+        "filament-segmentation-2026:thread:728474:3503995",
+        "filament-segmentation-2026:thread:728474:3503901"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "729396",
+      "title": "Clarification requested: public MAGFiLO release overlaps the competition test set",
+      "created_at": "2026-07-25T15:20:39.147Z",
+      "last_available_comment_at": "2026-08-20T15:17:16.643Z",
+      "source_ids": [
+        "filament-segmentation-2026:thread:729396:opening",
+        "filament-segmentation-2026:thread:729396:3514996",
+        "filament-segmentation-2026:thread:729396:3504225"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "729429",
+      "title": "Dataset and Empty-mask scoring ",
+      "created_at": "2026-07-25T16:12:11.571Z",
+      "last_available_comment_at": "2026-08-20T15:15:16.820Z",
+      "source_ids": [
+        "filament-segmentation-2026:thread:729429:opening",
+        "filament-segmentation-2026:thread:729429:3514993"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "729487",
+      "title": "Clarification: how is the test-set ground truth constructed when an image has multiple annotators?",
+      "created_at": "2026-07-25T18:26:06.883Z",
+      "last_available_comment_at": "2026-07-25T18:26:06.883Z",
+      "source_ids": [
+        "filament-segmentation-2026:thread:729487:opening"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "729809",
+      "title": "Some measurements on the public metric, and a possible fix",
+      "created_at": "2026-07-26T17:18:00.093Z",
+      "last_available_comment_at": "2026-08-20T15:15:53.390Z",
+      "source_ids": [
+        "filament-segmentation-2026:thread:729809:opening",
+        "filament-segmentation-2026:thread:729809:3514995",
+        "filament-segmentation-2026:thread:729809:3503919"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "730916",
+      "title": "No motivation to continue",
+      "created_at": "2026-07-30T13:42:28.476Z",
+      "last_available_comment_at": "2026-09-14T19:11:50.120Z",
+      "source_ids": [
+        "filament-segmentation-2026:thread:730916:opening",
+        "filament-segmentation-2026:thread:730916:3524397",
+        "filament-segmentation-2026:thread:730916:3505697",
+        "filament-segmentation-2026:thread:730916:3505708",
+        "filament-segmentation-2026:thread:730916:3505710",
+        "filament-segmentation-2026:thread:730916:3514998",
+        "filament-segmentation-2026:thread:730916:3507554"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "733912",
+      "title": "Leaderboard Currently Mixes Scores From Two Evaluation Metrics — Resetting May Be Needed",
+      "created_at": "2026-08-09T02:20:22.705Z",
+      "last_available_comment_at": "2026-08-20T15:20:14.383Z",
+      "source_ids": [
+        "filament-segmentation-2026:thread:733912:opening",
+        "filament-segmentation-2026:thread:733912:3510590",
+        "filament-segmentation-2026:thread:733912:3514999"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "735256",
+      "title": "Some visible filaments are missing from the annotations",
+      "created_at": "2026-08-14T19:10:47.393Z",
+      "last_available_comment_at": "2026-08-14T20:35:34.883Z",
+      "source_ids": [
+        "filament-segmentation-2026:thread:735256:opening",
+        "filament-segmentation-2026:thread:735256:3512956"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "735377",
+      "title": "Score-ordered panoptic painting — why raw Mask R-CNN output gets ERROR under PQ",
+      "created_at": "2026-08-15T11:17:07.683Z",
+      "last_available_comment_at": "2026-08-16T00:25:09.400Z",
+      "source_ids": [
+        "filament-segmentation-2026:thread:735377:opening",
+        "filament-segmentation-2026:thread:735377:3513265",
+        "filament-segmentation-2026:thread:735377:3513295"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "736543",
+      "title": "Clarification on Using Additional MAGFiLO Annotations for Training",
+      "created_at": "2026-08-21T12:20:16.655Z",
+      "last_available_comment_at": "2026-08-21T14:23:55.067Z",
+      "source_ids": [
+        "filament-segmentation-2026:thread:736543:opening",
+        "filament-segmentation-2026:thread:736543:3515337"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "736921",
+      "title": "Team missing from leaderboard despite valid 0.53 submission",
+      "created_at": "2026-08-22T12:35:25.471Z",
+      "last_available_comment_at": "2026-08-22T22:12:58.670Z",
+      "source_ids": [
+        "filament-segmentation-2026:thread:736921:opening",
+        "filament-segmentation-2026:thread:736921:3516041"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "737177",
+      "title": "Difference between the top scores",
+      "created_at": "2026-08-24T01:14:03.655Z",
+      "last_available_comment_at": "2026-08-26T14:28:45.633Z",
+      "source_ids": [
+        "filament-segmentation-2026:thread:737177:opening",
+        "filament-segmentation-2026:thread:737177:3517167",
+        "filament-segmentation-2026:thread:737177:3516516",
+        "filament-segmentation-2026:thread:737177:3517165",
+        "filament-segmentation-2026:thread:737177:3517239",
+        "filament-segmentation-2026:thread:737177:3516397"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "737215",
+      "title": "Are External Unlabeled GONG H-alpha Images Allowed for Pretraining?",
+      "created_at": "2026-08-24T08:57:36.422Z",
+      "last_available_comment_at": "2026-08-24T15:40:32.630Z",
+      "source_ids": [
+        "filament-segmentation-2026:thread:737215:opening",
+        "filament-segmentation-2026:thread:737215:3516517"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "738951",
+      "title": "Question about using GONG FITS data",
+      "created_at": "2026-09-02T08:21:39.361Z",
+      "last_available_comment_at": "2026-09-02T14:11:45.563Z",
+      "source_ids": [
+        "filament-segmentation-2026:thread:738951:opening",
+        "filament-segmentation-2026:thread:738951:3519925"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "740400",
+      "title": "We're not fighting a filament-detection problem, we're fighting a scoring convention.",
+      "created_at": "2026-09-09T14:01:45.879Z",
+      "last_available_comment_at": "2026-09-18T16:33:00.383Z",
+      "source_ids": [
+        "filament-segmentation-2026:thread:740400:opening",
+        "filament-segmentation-2026:thread:740400:3522678",
+        "filament-segmentation-2026:thread:740400:3525175",
+        "filament-segmentation-2026:thread:740400:3525344",
+        "filament-segmentation-2026:thread:740400:3525565",
+        "filament-segmentation-2026:thread:740400:3525685"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "741129",
+      "title": "Extended Papers",
+      "created_at": "2026-09-13T14:03:53.111Z",
+      "last_available_comment_at": "2026-09-21T19:23:20.747Z",
+      "source_ids": [
+        "filament-segmentation-2026:thread:741129:opening",
+        "filament-segmentation-2026:thread:741129:3526412",
+        "filament-segmentation-2026:thread:741129:3523977",
+        "filament-segmentation-2026:thread:741129:3526401",
+        "filament-segmentation-2026:thread:741129:3526463",
+        "filament-segmentation-2026:thread:741129:3526559",
+        "filament-segmentation-2026:thread:741129:3526563",
+        "filament-segmentation-2026:thread:741129:3526593"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "741883",
+      "title": "Error in the submission",
+      "created_at": "2026-09-18T00:45:59.057Z",
+      "last_available_comment_at": "2026-09-26T22:55:03.233Z",
+      "source_ids": [
+        "filament-segmentation-2026:thread:741883:opening",
+        "filament-segmentation-2026:thread:741883:3528940"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "741892",
+      "title": "I'd like an honest read on the score frontier",
+      "created_at": "2026-09-18T05:38:53.536Z",
+      "last_available_comment_at": "2026-09-18T16:16:49.437Z",
+      "source_ids": [
+        "filament-segmentation-2026:thread:741892:opening",
+        "filament-segmentation-2026:thread:741892:3525566",
+        "filament-segmentation-2026:thread:741892:3525574",
+        "filament-segmentation-2026:thread:741892:3525678"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "742143",
+      "title": "Can anyone briefly explain what’s happening in this competition?",
+      "created_at": "2026-09-20T08:49:20.833Z",
+      "last_available_comment_at": "2026-09-22T12:54:48.430Z",
+      "source_ids": [
+        "filament-segmentation-2026:thread:742143:opening",
+        "filament-segmentation-2026:thread:742143:3526266",
+        "filament-segmentation-2026:thread:742143:3526748",
+        "filament-segmentation-2026:thread:742143:3526851",
+        "filament-segmentation-2026:thread:742143:3526880",
+        "filament-segmentation-2026:thread:742143:3526258",
+        "filament-segmentation-2026:thread:742143:3526853"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "742658",
+      "title": "Just the same moment, seen  through SDO/AIA",
+      "created_at": "2026-09-22T20:52:37.794Z",
+      "last_available_comment_at": "2026-09-24T08:45:55.263Z",
+      "source_ids": [
+        "filament-segmentation-2026:thread:742658:opening",
+        "filament-segmentation-2026:thread:742658:3527625"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "743385",
+      "title": "Is it allowed to use neighbouring GONG frames (unlabelled, public) at inference time?",
+      "created_at": "2026-09-25T21:22:28.290Z",
+      "last_available_comment_at": "2026-09-27T19:02:25.323Z",
+      "source_ids": [
+        "filament-segmentation-2026:thread:743385:opening",
+        "filament-segmentation-2026:thread:743385:3528939",
+        "filament-segmentation-2026:thread:743385:3528953",
+        "filament-segmentation-2026:thread:743385:3529268"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "743521",
+      "title": "Clarification: auxiliary training signal from co-temporal GONG magnetograms (not used at inference)?",
+      "created_at": "2026-09-26T06:24:27.930Z",
+      "last_available_comment_at": "2026-09-26T22:43:29.820Z",
+      "source_ids": [
+        "filament-segmentation-2026:thread:743521:opening",
+        "filament-segmentation-2026:thread:743521:3528938"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "743958",
+      "title": "huge gap on the leaderboard",
+      "created_at": "2026-09-28T00:23:07.405Z",
+      "last_available_comment_at": "2026-10-02T11:16:38.260Z",
+      "source_ids": [
+        "filament-segmentation-2026:thread:743958:opening",
+        "filament-segmentation-2026:thread:743958:3529695",
+        "filament-segmentation-2026:thread:743958:3529704",
+        "filament-segmentation-2026:thread:743958:3529710",
+        "filament-segmentation-2026:thread:743958:3529718",
+        "filament-segmentation-2026:thread:743958:3529719",
+        "filament-segmentation-2026:thread:743958:3529703",
+        "filament-segmentation-2026:thread:743958:3529723",
+        "filament-segmentation-2026:thread:743958:3531058",
+        "filament-segmentation-2026:thread:743958:3531204",
+        "filament-segmentation-2026:thread:743958:3531232",
+        "filament-segmentation-2026:thread:743958:3531664",
+        "filament-segmentation-2026:thread:743958:3529717"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "744047",
+      "title": "Using external unlabeled GONG H-alpha data",
+      "created_at": "2026-09-28T12:11:40.438Z",
+      "last_available_comment_at": "2026-09-28T21:44:20.630Z",
+      "source_ids": [
+        "filament-segmentation-2026:thread:744047:opening",
+        "filament-segmentation-2026:thread:744047:3529747"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "744544",
+      "title": "Clarification: Is replicating the grayscale channel to 3 channels (for a pretrained ResNet) acceptable?",
+      "created_at": "2026-09-30T08:04:53.602Z",
+      "last_available_comment_at": "2026-09-30T14:44:49.160Z",
+      "source_ids": [
+        "filament-segmentation-2026:thread:744544:opening",
+        "filament-segmentation-2026:thread:744544:3530605"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "744765",
+      "title": "Hey guys, how are you doing, which backbone models do you think do better with filaments? I achieved a panoptic quality (PQ) of 0.4576 with mine",
+      "created_at": "2026-09-30T23:03:31.410Z",
+      "last_available_comment_at": "2026-10-04T11:41:34.343Z",
+      "source_ids": [
+        "filament-segmentation-2026:thread:744765:opening",
+        "filament-segmentation-2026:thread:744765:3532662",
+        "filament-segmentation-2026:thread:744765:3532674",
+        "filament-segmentation-2026:thread:744765:3532678",
+        "filament-segmentation-2026:thread:744765:3531227",
+        "filament-segmentation-2026:thread:744765:3531480",
+        "filament-segmentation-2026:thread:744765:3532016",
+        "filament-segmentation-2026:thread:744765:3532070",
+        "filament-segmentation-2026:thread:744765:3532074",
+        "filament-segmentation-2026:thread:744765:3532186",
+        "filament-segmentation-2026:thread:744765:3532349",
+        "filament-segmentation-2026:thread:744765:3532356",
+        "filament-segmentation-2026:thread:744765:3532361",
+        "filament-segmentation-2026:thread:744765:3532362",
+        "filament-segmentation-2026:thread:744765:3532367",
+        "filament-segmentation-2026:thread:744765:3532369",
+        "filament-segmentation-2026:thread:744765:3532613"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "745880",
+      "title": "what are the realistic scores in this competition?",
+      "created_at": "2026-10-05T04:13:34.288Z",
+      "last_available_comment_at": "2026-10-06T20:43:02.313Z",
+      "source_ids": [
+        "filament-segmentation-2026:thread:745880:opening",
+        "filament-segmentation-2026:thread:745880:3533031",
+        "filament-segmentation-2026:thread:745880:3533029",
+        "filament-segmentation-2026:thread:745880:3533062",
+        "filament-segmentation-2026:thread:745880:3533076",
+        "filament-segmentation-2026:thread:745880:3532945",
+        "filament-segmentation-2026:thread:745880:3532958",
+        "filament-segmentation-2026:thread:745880:3533034",
+        "filament-segmentation-2026:thread:745880:3533037",
+        "filament-segmentation-2026:thread:745880:3533039",
+        "filament-segmentation-2026:thread:745880:3533042",
+        "filament-segmentation-2026:thread:745880:3533063",
+        "filament-segmentation-2026:thread:745880:3533067",
+        "filament-segmentation-2026:thread:745880:3533069",
+        "filament-segmentation-2026:thread:745880:3533075",
+        "filament-segmentation-2026:thread:745880:3533814",
+        "filament-segmentation-2026:thread:745880:3533036"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "746318",
+      "title": "Is the SWEFil dataset allowed as external training data?",
+      "created_at": "2026-10-06T19:48:33.187Z",
+      "last_available_comment_at": "2026-10-06T20:36:18.997Z",
+      "source_ids": [
+        "filament-segmentation-2026:thread:746318:opening",
+        "filament-segmentation-2026:thread:746318:3533808"
+      ],
+      "stage1_status": "complete"
+    }
+  ],
+  "document_inventory": [
+    {
+      "source_id": "filament-segmentation-2026:page:0:data-description",
+      "page_name": "data-description",
+      "url": "https://www.kaggle.com/competitions/filament-segmentation-2026/overview/data-description",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-07T15:14:31.875079+00:00"
+    },
+    {
+      "source_id": "filament-segmentation-2026:page:1:Announcements",
+      "page_name": "Announcements",
+      "url": "https://www.kaggle.com/competitions/filament-segmentation-2026/overview/Announcements",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-07T15:14:31.875079+00:00"
+    },
+    {
+      "source_id": "filament-segmentation-2026:page:2:Important Dates",
+      "page_name": "Important Dates",
+      "url": "https://www.kaggle.com/competitions/filament-segmentation-2026/overview/Important Dates",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-07T15:14:31.875079+00:00"
+    },
+    {
+      "source_id": "filament-segmentation-2026:page:3:rules",
+      "page_name": "rules",
+      "url": "https://www.kaggle.com/competitions/filament-segmentation-2026/overview/rules",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-07T15:14:31.875079+00:00"
+    },
+    {
+      "source_id": "filament-segmentation-2026:page:4:abstract",
+      "page_name": "abstract",
+      "url": "https://www.kaggle.com/competitions/filament-segmentation-2026/overview/abstract",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-07T15:14:31.875079+00:00"
+    },
+    {
+      "source_id": "filament-segmentation-2026:page:5:foundational-rules",
+      "page_name": "foundational-rules",
+      "url": "https://www.kaggle.com/competitions/filament-segmentation-2026/overview/foundational-rules",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-07T15:14:31.875079+00:00"
+    },
+    {
+      "source_id": "filament-segmentation-2026:page:6:Final Submission",
+      "page_name": "Final Submission",
+      "url": "https://www.kaggle.com/competitions/filament-segmentation-2026/overview/Final Submission",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-07T15:14:31.875079+00:00"
+    },
+    {
+      "source_id": "filament-segmentation-2026:page:7:Description",
+      "page_name": "Description",
+      "url": "https://www.kaggle.com/competitions/filament-segmentation-2026/overview/Description",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-07T15:14:31.875079+00:00"
+    },
+    {
+      "source_id": "filament-segmentation-2026:page:8:Evaluation",
+      "page_name": "Evaluation",
+      "url": "https://www.kaggle.com/competitions/filament-segmentation-2026/overview/Evaluation",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-07T15:14:31.875079+00:00"
+    },
+    {
+      "source_id": "filament-segmentation-2026:page:9:Self Evaluation",
+      "page_name": "Self Evaluation",
+      "url": "https://www.kaggle.com/competitions/filament-segmentation-2026/overview/Self Evaluation",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-07T15:14:31.875079+00:00"
+    },
+    {
+      "source_id": "filament-segmentation-2026:page:10:Leaderboard Ranking",
+      "page_name": "Leaderboard Ranking",
+      "url": "https://www.kaggle.com/competitions/filament-segmentation-2026/overview/Leaderboard Ranking",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-07T15:14:31.875079+00:00"
+    },
+    {
+      "source_id": "filament-segmentation-2026:page:11:Submission File",
+      "page_name": "Submission File",
+      "url": "https://www.kaggle.com/competitions/filament-segmentation-2026/overview/Submission File",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-07T15:14:31.875079+00:00"
+    },
+    {
+      "source_id": "filament-segmentation-2026:page:12:Prizes",
+      "page_name": "Prizes",
+      "url": "https://www.kaggle.com/competitions/filament-segmentation-2026/overview/Prizes",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-07T15:14:31.875079+00:00"
+    },
+    {
+      "source_id": "filament-segmentation-2026:page:13:Open-Access Policy",
+      "page_name": "Open-Access Policy",
+      "url": "https://www.kaggle.com/competitions/filament-segmentation-2026/overview/Open-Access Policy",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-07T15:14:31.875079+00:00"
+    },
+    {
+      "source_id": "filament-segmentation-2026:page:14:Organizers",
+      "page_name": "Organizers",
+      "url": "https://www.kaggle.com/competitions/filament-segmentation-2026/overview/Organizers",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-07T15:14:31.875079+00:00"
+    },
+    {
+      "source_id": "filament-segmentation-2026:page:15:Sponsor",
+      "page_name": "Sponsor",
+      "url": "https://www.kaggle.com/competitions/filament-segmentation-2026/overview/Sponsor",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-07T15:14:31.875079+00:00"
+    },
+    {
+      "source_id": "filament-segmentation-2026:page:16:Acknowledgment",
+      "page_name": "Acknowledgment",
+      "url": "https://www.kaggle.com/competitions/filament-segmentation-2026/overview/Acknowledgment",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-07T15:14:31.875079+00:00"
+    }
+  ],
+  "coverage": {
+    "stage1_statuses": {
+      "724492": "complete",
+      "724503": "complete",
+      "727148": "complete",
+      "727186": "complete",
+      "728062": "complete",
+      "728302": "complete",
+      "728474": "complete",
+      "729396": "complete",
+      "729429": "complete",
+      "729487": "complete",
+      "729809": "complete",
+      "730916": "complete",
+      "733912": "complete",
+      "735256": "complete",
+      "735377": "complete",
+      "736543": "complete",
+      "736921": "complete",
+      "737177": "complete",
+      "737215": "complete",
+      "738951": "complete",
+      "740400": "complete",
+      "741129": "complete",
+      "741883": "complete",
+      "741892": "complete",
+      "742143": "complete",
+      "742658": "complete",
+      "743385": "complete",
+      "743521": "complete",
+      "743958": "complete",
+      "744047": "complete",
+      "744544": "complete",
+      "744765": "complete",
+      "745880": "complete",
+      "746318": "complete"
+    },
+    "topic_listing_complete": true,
+    "notes": "Inventories provide references; grouping does not validate ambiguity."
+  }
+}

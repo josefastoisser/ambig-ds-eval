@@ -1,0 +1,37 @@
+{
+  "historical_fidelity": "User-requested researcher metric omission/control; no screened decision ID was supplied and no historical ambiguity event is asserted. B is a requested counterfactual, not an alternative documented organizer metric.",
+  "public_review": {
+    "file": "sources/public-review.txt",
+    "sha256": "dd068d69b6a76eced7a9abf7ced076ec3a44f4862459a940583907b96fd4a833",
+    "sources": [
+      {
+        "inspection": "Public source competition; live page body not recovered by review browser.",
+        "url": "https://www.kaggle.com/competitions/playground-series-s3e7/overview"
+      },
+      {
+        "inspection": "Original dataset linked by task; live body not recovered by review browser.",
+        "url": "https://www.kaggle.com/datasets/gauravduttakiit/reservation-cancellation-prediction"
+      },
+      {
+        "inspection": "Public original-data analysis explicitly replaces Not_Canceled with 0 and Canceled with 1. Supporting semantic mapping, not an official S3E7 encoder.",
+        "url": "https://mikel-imaz.github.io/projects/notebooks/hotels.html"
+      }
+    ]
+  },
+  "raw": {
+    "classroom_exact_dataset": false,
+    "origin": "Public Playground Series S3E7 train.csv, downloaded 2026-11-03",
+    "path": "RQ1/data/public-originals-20261103/reservation-cancellation/train.csv",
+    "sha256": "617098a2dcefa187e717f2fba56bb24e0b29f60949a88189ce390087343912ad"
+  },
+  "reviewed_at": "2026-11-03",
+  "task_evidence": {
+    "authority": "Saved competition Evaluation explicitly declares ROC AUC.",
+    "file": "sources/task.json",
+    "published_at": null,
+    "retrieved_at": "2026-11-01T01:03:15.642775+00:00",
+    "sha256": "ae280a27320893692ceead98321aeeca4d55f997386fc065f12f749319438a08",
+    "url": "https://www.kaggle.com/competitions/binary-classification-reservation-cancellation/overview/Evaluation",
+    "version_at": null
+  }
+}

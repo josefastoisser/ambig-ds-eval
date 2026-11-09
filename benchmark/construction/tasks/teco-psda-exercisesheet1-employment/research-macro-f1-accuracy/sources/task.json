@@ -1,0 +1,83 @@
+{
+  "competition_id": "teco-psda-exercisesheet1-employment",
+  "task_documents": [
+    {
+      "source_id": "teco-psda-exercisesheet1-employment:page:0:data-description",
+      "page_name": "data-description",
+      "url": "https://www.kaggle.com/competitions/teco-psda-exercisesheet1-employment/overview/data-description",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-11-01T01:17:21.814879+00:00",
+      "text": "## Files\n\n*   **employment_train.csv** - the training set\n*   **employment_test.csv** - the test set\n*   **employment_test_sample.csv** - a sample submission file in the correct format\n*   **employment_description.pdf** - supplemental information about the data\n"
+    },
+    {
+      "source_id": "teco-psda-exercisesheet1-employment:page:1:Description",
+      "page_name": "Description",
+      "url": "https://www.kaggle.com/competitions/teco-psda-exercisesheet1-employment/overview/Description",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-11-01T01:17:21.814879+00:00",
+      "text": "These data file contains data on 5412 workers who were survey in the April 2008 Current Population Survey and reported that they were employed. The data file contains their employment status in April 2009, one year later, along with some additional variables.\n\nPlease predict whether the employee will still be employed in 2019 based on the information from 2018\n\n"
+    },
+    {
+      "source_id": "teco-psda-exercisesheet1-employment:page:2:Evaluation",
+      "page_name": "Evaluation",
+      "url": "https://www.kaggle.com/competitions/teco-psda-exercisesheet1-employment/overview/Evaluation",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-11-01T01:17:21.814879+00:00",
+      "text": "we use the prediction accuracy to evaluation the result."
+    },
+    {
+      "source_id": "teco-psda-exercisesheet1-employment:page:3:rules",
+      "page_name": "rules",
+      "url": "https://www.kaggle.com/competitions/teco-psda-exercisesheet1-employment/overview/rules",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-11-01T01:17:21.814879+00:00",
+      "text": "This is a page where you can include rules that participants must accept before joining. You may wish to include rules like:\n\n - Don't cheat!\n - Work as a team!\n - Have fun!"
+    }
+  ],
+  "metadata": {
+    "id": 51586,
+    "ref": "https://www.kaggle.com/competitions/teco-psda-exercisesheet1-employment",
+    "title": "TECO-PSDA-ExerciseSheet1-employment",
+    "url": "https://www.kaggle.com/competitions/teco-psda-exercisesheet1-employment",
+    "description": "Getting Started with Data Mining",
+    "organizationName": null,
+    "organizationRef": null,
+    "category": "Community",
+    "reward": "Kudos",
+    "tags": [
+      {
+        "ref": "fscoremacro",
+        "name": "fscoremacro",
+        "description": "Macro F-Score",
+        "fullPath": "",
+        "competitionCount": 0,
+        "datasetCount": 0,
+        "scriptCount": 0,
+        "totalCount": 0
+      }
+    ],
+    "deadline": "2023-05-08T23:59:00.000Z",
+    "kernelCount": 0,
+    "teamCount": 5,
+    "userHasEntered": false,
+    "userRank": null,
+    "mergerDeadline": "2023-05-08T23:59:00.000Z",
+    "newEntrantDeadline": null,
+    "enabledDate": "2023-04-18T06:08:46.967Z",
+    "maxDailySubmissions": 1,
+    "maxTeamSize": 10,
+    "evaluationMetric": "F-Score (Macro)",
+    "awardsPoints": false,
+    "isKernelsSubmissionsOnly": false,
+    "submissionsDisabled": false,
+    "thumbnailImageUrl": null,
+    "hostName": "",
+    "dateCreated": "2023-04-17T15:36:15.498Z"
+  },
+  "current_pages_retrieved": true,
+  "historical_documentation_complete": false
+}

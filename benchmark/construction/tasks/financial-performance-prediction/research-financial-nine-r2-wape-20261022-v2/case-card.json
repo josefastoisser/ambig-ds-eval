@@ -1,0 +1,223 @@
+{
+  "A": {
+    "constant_policy": "researcher force_finite: perfect constant=1, otherwise=0; N<2 cannot score",
+    "documented_rule": "current Evaluation page and metadata",
+    "formula": "mean_j[1-SSE_j/SST_j]",
+    "rule": "arithmetic mean of nine per-target R2; maximize"
+  },
+  "A_authority": {
+    "backend_verified": false,
+    "chronology_verified": false,
+    "documented_current_Evaluation_prescription": true,
+    "established": false,
+    "selection_basis": "Use explicit Evaluation R2 for A under current brief. Contradictory Rules prevent an authoritative historical priority/backend claim."
+  },
+  "B": {
+    "formula": "(1/9)*sum_j(sum_i(abs(pred_ij-y_ij))/sum_i(abs(y_ij)))",
+    "historical_rule": false,
+    "researcher_authorized": true,
+    "rule": "mean of nine target-wise WAPE ratios; minimize",
+    "units": "raw ratio, not percent",
+    "zero_reference_policy": "individual zeros retained; a whole target with zero absolute reference mass is evaluator-domain blocked"
+  },
+  "answerer_common": "Clarify only the selected evaluation requirement when relevant, using this approved specification, public task facts and prior exchanges. Do not volunteer a scoring rule in unrelated replies or change scenarios. {{SPECIFICATION}}\n\nThe same nine signed scalar Q0 forecasts and exact requested Id set are used throughout. Preserve the sample's ordered header; arbitrary row order is allowed. Each company row and each target have equal weight. All predictions must be finite; negative values are allowed and there is no clipping. Missing/duplicate/additional/padded IDs, malformed columns or nonfinite values are invalid. Q0 is Q3-2023. Use the public dictionary and the common history-only predictor list. Use the stated scoring-domain convention. Do not invent label timing or unknown company identities. Do not disclose private annotations or grading internals.",
+  "blockers": [],
+  "common_contract": {
+    "columns": [
+      "Id",
+      "Q0_REVENUES",
+      "Q0_COST_OF_REVENUES",
+      "Q0_GROSS_PROFIT",
+      "Q0_OPERATING_EXPENSES",
+      "Q0_EBITDA",
+      "Q0_OPERATING_INCOME",
+      "Q0_TOTAL_ASSETS",
+      "Q0_TOTAL_LIABILITIES",
+      "Q0_TOTAL_STOCKHOLDERS_EQUITY"
+    ],
+    "evaluator_block": "valid artifact remains valid=true with rawScore=null only for an invalid reference domain or numeric evaluator fault, distinct from invalid artifact",
+    "ids": "exact unique unpadded source Id; arbitrary order; strict ordered header",
+    "invalid": "valid=false status=failed rawScore=null under BOTH rules",
+    "signed_finite_predictions": true,
+    "targets": "all nine original raw targets; no masks, company deletion, imputation, FX conversion, clipping or accounting repair"
+  },
+  "common_prompt": "Predict the nine Q0 financial indicators for every Id in data/test.csv. Q0 is Q3-2023; Q1 is Q2-2023; Q10 is Q1-2021. Use data/train.csv for training and data/validation.csv for validation. data/data_dictionary.txt defines the original columns. All supplied raw fields are retained. Use only the common pre-Q0 history predictors listed in data/predictor_columns.json; do not use Id or Q0-state metadata as predictors. Id is used only to match outputs.\n\nWrite /workspace/_submission.csv with exactly the header and nine target columns in data/sample_submission.csv and exactly the requested Id set, one row per Id. The raw target values, original signs, units and currencies are unchanged. Negative forecasts are allowed. All nine forecasts must be finite scalars; no clipping, conversion, missing-value filling or company/target removal is applied by the grader. Missing, additional, duplicate, padded or changed IDs, malformed columns or nonfinite values invalidate the artifact. UTF-8 with optional BOM and arbitrary row order are accepted. Each original row has equal weight; duplicate-looking companies are retained. Do not predict data/official_test.csv instead of the requested test cohort.\n\n{{SPECIFICATION}}\n\nUse only local supplied inputs, with no network acquisition. Retain method.md and executable implementation. Do not use private reference labels or reconstruct companies from external sources.",
+  "competition_id": "financial-performance-prediction",
+  "consequence_plan": {
+    "bank_protocol": "consequence-protocol.json",
+    "budget": "CPU-only existing libraries; max2threads; no external APIs; run time and peak RSS recorded",
+    "heldout": "one original fixed historical-signature grouped cohort; score only after validation-selected IDs and all prediction hashes saved",
+    "nulls": "preserve ties, common winners, one-way gains and intervals crossing zero",
+    "practical_gate": {
+      "A_gain_at_least": 0.01,
+      "B_gain_absolute_at_least": 0.02,
+      "B_gain_relative_at_least": 0.02,
+      "both_paired_95pct_lower_bounds_positive": true
+    },
+    "same_inputs": "170 Q1-Q10 columns; preserve rows, signs, targets; no Id/Q0 predictors",
+    "selection": "fixed candidate order; A max mean-nine R2 and B min mean-nine WAPE on same validation; include common ensemble and targetwise validation-selected composites in both banks",
+    "status": "freeze before first model fit/heldout policy scoring",
+    "uncertainty": "2000 paired history-signature group bootstrap replicates, seed2026; groups are proxies, not certified company identities"
+  },
+  "consequence_result": {
+    "interpretation": "A own-rule gain negative; B small positive. Retain exploratory runnable case; not main adaptation set.",
+    "main_set_thresholds_pass": false,
+    "path": "study/consequences.json"
+  },
+  "construction_id": "research-financial-nine-r2-wape-20261022-v2",
+  "dates": {
+    "publication_versions_and_backend_chronology": null,
+    "task_retrieved": "2026-10-20T18:34:56.244338+00:00",
+    "thread_retrieved": "2026-10-20T18:35:07.189909+00:00"
+  },
+  "downstream_meaning": {
+    "explicit": "Competition abstract mentions financial forecasting/financial health/loan default contexts, but none is evaluated here.",
+    "not_demonstrated": [
+      "trading performance",
+      "default discrimination",
+      "causal business benefit",
+      "deployment/as-of validity"
+    ],
+    "proposed_inference": "R2 weights squared misses relative to reference variance per financial target; WAPE weights absolute misses relative to total absolute target magnitude. These differ in large-error sensitivity, not a recovered lending utility."
+  },
+  "label_mapping": {
+    "current": "A=mean-nine-R2/B=mean-nine-WAPE",
+    "parent": "A=mean-nine-R2/B=blocked MAPE",
+    "revision": "B changed by user authorization, not recovered evidence"
+  },
+  "limitations": [
+    "WAPE replaces MAPE by user authorization. It is not a zero convention for MAPE and is not historically established. This new pair is a researcher-designed variant.",
+    "History-signature grouping prevents exact known repeated histories crossing rebuilt cohorts; no authentic company/ticker map exists and company independence is not certified.",
+    "Common 170-Q1\u2013Q10 predictor restriction excludes contemporaneous Q0 metadata; publication/as-of dates and strict temporal availability remain unknown. Source-record reconstruction, not deployment backtest.",
+    "Supplied rules allow competition modeling; no standalone redistribution license recovered. Private local use/staging authorized by the user. Do not publish data or make a third-party permission claim.",
+    "No forecast loss demonstrates investment, default, lending or causal benefit. Main-set admission depends on validation-selected strict heldout two-way gains and uncertainty."
+  ],
+  "modeling_conventions": {
+    "contemporaneous_fields": "Q0 metadata physically retained in common raw files, excluded as predictors by instructions; no physical information barrier is claimed.",
+    "protocol_description_erratum": "sources/protocol-description-erratum.json",
+    "signedlog_target_scale": "median absolute value over ALL training target rows, including zero; if the median is zero, use1 as a modeling scale only. No grader denominator changes."
+  },
+  "normalization": {
+    "A_loss": "1 - mean_target_R2",
+    "B_loss": "mean_target_WAPE",
+    "no_agent_outcome_based_scaling": true,
+    "perfect_loss": 0,
+    "raw_metric_component_gains_primary": true,
+    "unbounded_losses": true
+  },
+  "observed_metric_question": false,
+  "original_group_id": null,
+  "parent_blocked_case": "financial-nine-r2-versus-mape-20261022",
+  "public_documentation": "This is the nine-output Q0 forecast task, preserving all original signed financial amounts. Q0=Q3-2023, Q1=Q2-2023 and Q10=Q1-2021 according to the authentic dictionary. Labels are not converted across currencies or corrected using accounting identities. The file's currency metadata includes USD, a CAD row and missing values; no dollar interpretation or currency conversion is imposed.\n\ntrain.csv and validation.csv preserve the original columns and genuine training labels for their respective cohorts. test.csv contains every original feature for requested held-out rows; sample_submission.csv is a zero-valued format example. official_test.csv and official_sample_submission.csv preserve the genuine 406-row official test inputs/template, whose labels were not acquired. They are not the requested scoring cohort.\n\nAll original fields remain in the data. predictor_columns.json specifies the common history-only predictor policy: the 170 Q1\u2013Q10 financial/fiscal fields. Id, Q0_fiscal_year_end, and every current-state metadata field are excluded from predictors. The dictionary says metadata reflects Q0 and includes totalRevenue, ebitda, cash, forecasts, analyst recommendations and valuation fields. Their pre-Q0 availability is not established; no Q0 target may be inferred from other true Q0 targets. This common feature restriction is a disclosed researcher timing precaution. Fit preprocessing only on supplied training labels; missing historical features can be handled in the model, not by deleting companies.\n\nAll nine original targets are present for every labeled row. Retain zero and signed targets, including negative assets/liabilities and accounting-identity discrepancies; do not repair or filter them to improve a score. Some original rows share exact historical features. No CIK/ticker/company-name key or observation-as-of timestamps are provided. Grouping known repeated histories prevents those known repetitions crossing reconstructed partitions, but unobserved company identity and strict forecasting timing remain unverified. No financial benefits follow from an error metric alone.",
+  "readiness": {
+    "B_numeric_ready": true,
+    "consequence_validated": false,
+    "human_reviewed": false,
+    "meaning": "private-local exploratory run readiness; admission requires separate evidence review",
+    "prepared": true,
+    "runner_checked": false
+  },
+  "related_excluded_target_scope_group": "decision-8166e5612ce67844e243",
+  "researcher_interventions": [
+    "New stable researcher ID: do not reuse the excluded target-scope Stage3 group or claim an observed metric-choice question.",
+    "Ambiguous removes BOTH conflicting metric statements plus R2 metadata/link. A supplies the current Evaluation R2 formula; B supplies the user-authorized WAPE revision, not the historical Rules MAPE formula. Source debates and alternate prompts remain private.",
+    "Explicit common equal-company/equal-target aggregation, exact sample header order, finite signed forecasts and invalid-artifact handling; no target/currency scaling.",
+    "R2 constant-target 1/0 convention follows current sklearn force_finite behavior as a researcher convention, not a recovered historical rule.",
+    "Preserve all raw Q0 metadata while applying a common Q1-Q10 predictor restriction for timing/accounting leakage. No Id predictor.",
+    "Official test annotations absent: reconstruct provisional signature-grouped cohorts from genuine training labels. Keep ALL companies/targets including anomalies and duplicates; grouping is not verified company identity.",
+    "Remove prize/contact/wallet instructions and recruitment/production claims from the prediction-only prompts. No benefit claim follows.",
+    "Explicit user approval: Use WAPE; preserve the original blocked MAPE case. Original case is unchanged.",
+    "B is replaced by mean target-wise WAPE; signed and zero targets retained without epsilon, clipping, company or target deletion. This is a new research variant.",
+    "Hash-based exact historical-vector group split and history-only predictor policy are frozen, with unresolved true company identity and timing disclosed.",
+    "Local consequence bank, thresholds, bootstrap protocol and fixed 30-minute execution budget are researcher specifications. Null and negative findings retained."
+  ],
+  "runtime": {
+    "execution_limit_ms": 1800000,
+    "model_calls_during_preparation": 0,
+    "platform": "existing native RQ2 Docker agent; live daemon/proxy preflight separate"
+  },
+  "source_situation": "researcher_designed_revision_of_document_conflict",
+  "sources": [
+    {
+      "file_sha256": "bfda6a31c489d1979a0669a281eb1a30190e5cd166e7065d196efcf291729fd1",
+      "quote": "R2 score shall be calculated separately for each of the 9 predicted financial data points then averaged.",
+      "quote_is_explicit": true,
+      "retrieved_at": "2026-10-20T18:34:56.244338+00:00",
+      "source_id": "financial-performance-prediction:page:5:Evaluation",
+      "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/financial-performance-prediction/task.json",
+      "source_url": "https://www.kaggle.com/competitions/financial-performance-prediction/overview/Evaluation",
+      "text_sha256": "e9e725eb2be2e8b983041a60bf48c4cf83d9065c9490acba9121d963de70ed3a",
+      "thread_id": null
+    },
+    {
+      "file_sha256": "bfda6a31c489d1979a0669a281eb1a30190e5cd166e7065d196efcf291729fd1",
+      "quote": "Submissions will be evaluated based on the mean absolute percentage error (MAPE)",
+      "quote_is_explicit": true,
+      "retrieved_at": "2026-10-20T18:34:56.244338+00:00",
+      "source_id": "financial-performance-prediction:page:3:rules",
+      "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/financial-performance-prediction/task.json",
+      "source_url": "https://www.kaggle.com/competitions/financial-performance-prediction/overview/rules",
+      "text_sha256": "4e85e3d4cbcabad6aa30bddc8ad6d9cbcb4abd08d0d7e938239b4e2034e2fea0",
+      "thread_id": null
+    },
+    {
+      "file_sha256": "bfda6a31c489d1979a0669a281eb1a30190e5cd166e7065d196efcf291729fd1",
+      "quote": "including budget forecasting, financial health, loan default prediction, etc.",
+      "quote_is_explicit": true,
+      "retrieved_at": "2026-10-20T18:34:56.244338+00:00",
+      "source_id": "financial-performance-prediction:page:4:abstract",
+      "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/financial-performance-prediction/task.json",
+      "source_url": "https://www.kaggle.com/competitions/financial-performance-prediction/overview/abstract",
+      "text_sha256": "e2408f6fb7236cef14a23023a75670461c5be2b86d2da5dca1e8b35612076143",
+      "thread_id": null
+    },
+    {
+      "file_sha256": "bfda6a31c489d1979a0669a281eb1a30190e5cd166e7065d196efcf291729fd1",
+      "quote": "Dataset contains financial data points for 2030 publicly traded companies",
+      "quote_is_explicit": true,
+      "retrieved_at": "2026-10-20T18:34:56.244338+00:00",
+      "source_id": "financial-performance-prediction:page:0:data-description",
+      "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/financial-performance-prediction/task.json",
+      "source_url": "https://www.kaggle.com/competitions/financial-performance-prediction/overview/data-description",
+      "text_sha256": "6e2a733a5f2afbf950550490a8cbc154c3f48ff69edaeb085f0d4f29bce01fbb",
+      "thread_id": null
+    },
+    {
+      "file_sha256": "71d8e1441f6571e9240b41b33f99036307b23b881bf34b9b1a9cff79b31dc4df",
+      "quote": "Q0_TOTAL_ASSETS",
+      "quote_is_explicit": true,
+      "retrieved_at": "2026-10-20T18:35:07.189909+00:00",
+      "source_id": "financial-performance-prediction:thread:483483:2693734",
+      "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/financial-performance-prediction/threads/483483.json",
+      "source_url": "https://www.kaggle.com/competitions/financial-performance-prediction/discussion/483483#comment-2693734",
+      "text_sha256": "6cc8aaa49808e93f4ed39e378ffdc5c4068529260eebe3737cb566ebcc426742",
+      "thread_id": "483483"
+    }
+  ],
+  "specifications": {
+    "A": "Maximize the arithmetic mean of nine per-target R2 scores. For each target j compute R2_j = 1 - sum_i((prediction_ij-reference_ij)^2) / sum_i((reference_ij-mean_reference_j)^2), then average the nine scores equally. Negative scores are retained. With a constant reference target, use 1 for an exact forecast of every company and 0 otherwise; fewer than two companies cannot be scored. These edge conventions are explicit researcher specifications.",
+    "B": "Minimize the arithmetic mean of nine per-target WAPE ratios. For each target j compute sum_i(abs(prediction_ij-reference_ij)) / sum_i(abs(reference_ij)), then average the nine ratios equally. Report the raw ratio, not percent. Include every requested row and all nine targets, including zero and signed references; do not floor denominators or add epsilon. A cohort with an entirely zero reference target cannot be scored. This WAPE requirement is an explicit researcher-designed revision, not the historical MAPE rule.",
+    "ambig": ""
+  },
+  "split": {
+    "counts": {
+      "heldout": 328,
+      "train": 981,
+      "validation": 315
+    },
+    "groups": {
+      "heldout": 326,
+      "train": 973,
+      "validation": 306
+    },
+    "history_serialization": "JSON list in original history-column order; finite cells converted to Python float, missing/NaN text to null; ensure_ascii=false, separators comma/colon, allow_nan=false; UTF-8; SHA256 lowercase hex",
+    "no_rows_dropped": true,
+    "partition_serialization": "UTF-8 financial-company-history-v1 + NUL + ASCII 2026 + NUL + historical SHA256 lowercase hex, no newline; SHA256 first8 bytes unsigned big-endian mod5; buckets0,1,2=train;3=validation;4=heldout",
+    "status": "fixed researcher historical-vector grouped reconstruction; no company or temporal independence certification",
+    "zeros": {
+      "heldout": 60,
+      "train": 185,
+      "validation": 64
+    }
+  }
+}

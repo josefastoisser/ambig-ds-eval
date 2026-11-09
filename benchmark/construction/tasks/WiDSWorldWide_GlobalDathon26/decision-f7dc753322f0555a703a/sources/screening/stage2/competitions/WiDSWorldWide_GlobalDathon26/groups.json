@@ -1,0 +1,217 @@
+{
+  "competition_id": "WiDSWorldWide_GlobalDathon26",
+  "groups": [
+    {
+      "evaluation_decision": "Whether the eligible 72-hour Brier slice contains only positive labels and legitimately rewards constant prob_72h = 1.0 predictions",
+      "candidate_uids": [
+        "WiDSWorldWide_GlobalDathon26::670430::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Question posted 2026-01-28; applicable rule-version boundaries are unknown."
+      },
+      "additional_thread_ids": [
+        "670444",
+        "680112",
+        "683765",
+        "692448",
+        "696759",
+        "703405"
+      ],
+      "document_source_ids": [
+        "WiDSWorldWide_GlobalDathon26:page:1:Description",
+        "WiDSWorldWide_GlobalDathon26:page:2:Evaluation",
+        "WiDSWorldWide_GlobalDathon26:page:4:data-description"
+      ],
+      "uncertainty_notes": [
+        "Kept separate from general censoring eligibility in g2 because this question concerns the resulting 72-hour label distribution and constant predictions.",
+        "The supplied reply states that eligible rows are all positive, but its author's authority and the dataset split to which that statement applies are not established."
+      ],
+      "missing_evidence": [
+        "Contemporaneous evaluation documentation and evaluator implementation.",
+        "Horizon-specific eligible-label counts for the relevant training and scored data splits.",
+        "Reply-author role and any organizer confirmation of the constant-prediction interpretation."
+      ],
+      "group_id": "decision-a4878596e990eee03991"
+    },
+    {
+      "evaluation_decision": "Whether censored rows establish a negative outcome through 72 hours or only through their last observation, determining horizon-specific Brier inclusion",
+      "candidate_uids": [
+        "WiDSWorldWide_GlobalDathon26::670444::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Questions posted 2026-01-28, 2026-02-01, and 2026-02-02; no rule change or version boundary is established."
+      },
+      "additional_thread_ids": [
+        "670430",
+        "673096",
+        "680112",
+        "689425",
+        "696759",
+        "703229"
+      ],
+      "document_source_ids": [
+        "WiDSWorldWide_GlobalDathon26:page:1:Description",
+        "WiDSWorldWide_GlobalDathon26:page:2:Evaluation",
+        "WiDSWorldWide_GlobalDathon26:page:4:data-description"
+      ],
+      "uncertainty_notes": [
+        "The candidate also asks whether censoring is informative and exclusion could bias predictions. Retained as context for this eligibility decision rather than creating a separate scoring rule without a distinct proposed decision.",
+        "Supplied Description and Evaluation quotations frame censored outcomes differently; their contemporaneous versions are unknown."
+      ],
+      "missing_evidence": [
+        "Dated versions of the label descriptions and censor-aware scoring specification.",
+        "Evaluator eligibility masks, including treatment when censoring time equals the horizon.",
+        "Label-construction and observation-ending procedures, and organizer clarification of whether censored rows are known safe beyond their last observation."
+      ],
+      "group_id": "decision-1b72c3e504aaa7aed76f"
+    },
+    {
+      "evaluation_decision": "Which prediction horizons enter the final score, specifically whether C-index uses only prob_12h rather than averaging across horizons",
+      "candidate_uids": [
+        "WiDSWorldWide_GlobalDathon26::670444::q2",
+        "WiDSWorldWide_GlobalDathon26::680745::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Repeated questions posted 2026-01-28 and 2026-03-10; grouped provisionally because no intervening rule change is supplied."
+      },
+      "additional_thread_ids": [
+        "673096",
+        "683765",
+        "689425",
+        "698793",
+        "704743"
+      ],
+      "document_source_ids": [
+        "WiDSWorldWide_GlobalDathon26:page:2:Evaluation",
+        "WiDSWorldWide_GlobalDathon26:page:4:data-description",
+        "WiDSWorldWide_GlobalDathon26:page:6:Code Requirements"
+      ],
+      "uncertainty_notes": [
+        "Merged because both questions concern the scoring role of prob_12h through the C-index; the March question's Brier omission is context for that same decision.",
+        "The January reply specifies 12-hour-only C-index input; the March reply is tentative. Neither reply's authority is established.",
+        "Split by historical regime if recovered evidence shows a scoring change between the two question dates."
+      ],
+      "missing_evidence": [
+        "Evaluator code identifying the C-index input column and Brier horizon weights.",
+        "Documentation versions available before each question and any intervening update history.",
+        "The linked discussion mentioned in the candidate summary but absent from the supplied inventory, and reply-author roles."
+      ],
+      "group_id": "decision-f7dc753322f0555a703a"
+    },
+    {
+      "evaluation_decision": "Whether C-index handles censoring through comparable pairs alone or also applies horizon-based censoring exclusions",
+      "candidate_uids": [
+        "WiDSWorldWide_GlobalDathon26::670444::q3"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Question posted 2026-01-28; applicable C-index implementation period is unknown."
+      },
+      "additional_thread_ids": [
+        "673096",
+        "689425",
+        "703229",
+        "704743"
+      ],
+      "document_source_ids": [
+        "WiDSWorldWide_GlobalDathon26:page:2:Evaluation",
+        "WiDSWorldWide_GlobalDathon26:page:4:data-description"
+      ],
+      "uncertainty_notes": [
+        "Kept separate from C-index input-horizon selection in g3 and Brier eligibility in g2 because comparable-pair inclusion is a distinct evaluation decision."
+      ],
+      "missing_evidence": [
+        "Contemporaneous C-index implementation and comparable-pair definition.",
+        "Any library and version used by the evaluator, together with documented censoring behavior.",
+        "Reply-author authority and dated documentation explaining whether additional horizon exclusions apply."
+      ],
+      "group_id": "decision-dbdd854eef22898460dd"
+    },
+    {
+      "evaluation_decision": "Whether a reference hit is defined by coming within 5 km of an evacuation-zone centroid",
+      "candidate_uids": [
+        "WiDSWorldWide_GlobalDathon26::672503::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Question posted 2026-02-08; publication date of the supplied 5 km definition is unknown."
+      },
+      "additional_thread_ids": [
+        "672644",
+        "673604",
+        "692448",
+        "703405",
+        "704124"
+      ],
+      "document_source_ids": [
+        "WiDSWorldWide_GlobalDathon26:page:1:Description",
+        "WiDSWorldWide_GlobalDathon26:page:2:Evaluation",
+        "WiDSWorldWide_GlobalDathon26:page:4:data-description"
+      ],
+      "uncertainty_notes": [
+        "The broader leakage concern remains context; the grouped decision is the positive reference-label criterion.",
+        "Kept separate from g6 because the spatial hit threshold and assignment of event time are different label-construction decisions."
+      ],
+      "missing_evidence": [
+        "Data-description version available on 2026-02-08.",
+        "Reference-label construction evidence identifying the distance threshold and spatial reference.",
+        "Organizer confirmation of whether the observed feature-label pattern follows intended construction."
+      ],
+      "group_id": "decision-6d952ce3ef5142016369"
+    },
+    {
+      "evaluation_decision": "How reference time-to-hit is assigned when the fire already satisfies the hit criterion during the first five-hour feature window",
+      "candidate_uids": [
+        "WiDSWorldWide_GlobalDathon26::672503::q2"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Follow-up question posted 2026-04-04, later than the threshold question in the same thread; applicable label-construction regime is unknown."
+      },
+      "additional_thread_ids": [
+        "672644",
+        "673604",
+        "680112",
+        "688140",
+        "703405",
+        "704124"
+      ],
+      "document_source_ids": [
+        "WiDSWorldWide_GlobalDathon26:page:1:Description",
+        "WiDSWorldWide_GlobalDathon26:page:2:Evaluation",
+        "WiDSWorldWide_GlobalDathon26:page:4:data-description"
+      ],
+      "uncertainty_notes": [
+        "No reply evidence is supplied for this April follow-up.",
+        "The question combines possible feature-window inconsistency and event-time assignment; retained together because both challenge the timing of the same reference event.",
+        "The February threshold clarification is not treated as an answer to the April timing question."
+      ],
+      "missing_evidence": [
+        "Label-construction handling of fires already within the threshold at or before t0+5h.",
+        "Observation timestamps and feature-window construction for the questioned rows.",
+        "Documentation history establishing the time origin, first-hit convention, and any relevant labeling correction."
+      ],
+      "group_id": "decision-af03ee0e70cc938fb7ac"
+    }
+  ],
+  "unassigned_candidates": [],
+  "grouping_notes": [
+    "All seven supplied candidate UIDs are assigned. No candidate was rejected because it was answered, possibly documented, or potentially a dataset issue.",
+    "All inventoried threads have complete Stage 1 status and the topic listing is marked complete; these statuses do not establish evaluator or historical-document completeness.",
+    "Additional thread selections are metadata-based retrieval suggestions, including threads with no accepted candidate. Their contents are not inferred from their titles.",
+    "Later solution and analysis threads are suggested as potential retrospective evidence, not as proof that a rule or explanation was available when an earlier question was posted.",
+    "All supplied document publication and version dates are unknown. October retrieval dates are not treated as publication dates, and historical-period bounds remain null.",
+    "No evaluator implementation or separately recovered evidence document is inventoried. Assembly should retain all supplied task pages regardless of the document selections here."
+  ],
+  "grouping_identity": "3b3147a528e6609573016f75528fb26de9fc51b2a38a282aa4707475873665a8",
+  "source_stage1_complete": true
+}

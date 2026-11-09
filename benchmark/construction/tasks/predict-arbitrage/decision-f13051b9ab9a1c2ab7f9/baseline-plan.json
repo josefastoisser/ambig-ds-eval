@@ -1,0 +1,115 @@
+{
+  "frozen_before_model_fits": true,
+  "seed": 2026,
+  "candidates": [
+    {
+      "id": "constant_0",
+      "family": "dummy",
+      "constant": 0
+    },
+    {
+      "id": "constant_1",
+      "family": "dummy",
+      "constant": 1
+    },
+    {
+      "id": "logistic_C01",
+      "family": "logistic",
+      "C": 0.1,
+      "class_weight": null
+    },
+    {
+      "id": "logistic_C1",
+      "family": "logistic",
+      "C": 1,
+      "class_weight": null
+    },
+    {
+      "id": "logistic_C10",
+      "family": "logistic",
+      "C": 10,
+      "class_weight": null
+    },
+    {
+      "id": "logistic_balanced",
+      "family": "logistic",
+      "C": 1,
+      "class_weight": "balanced"
+    },
+    {
+      "id": "logistic_negative2",
+      "family": "logistic",
+      "C": 1,
+      "class_weight": {
+        "0": 2,
+        "1": 1
+      }
+    },
+    {
+      "id": "logistic_positive2",
+      "family": "logistic",
+      "C": 1,
+      "class_weight": {
+        "0": 1,
+        "1": 2
+      }
+    },
+    {
+      "id": "random_forest_default",
+      "family": "random_forest",
+      "class_weight": null
+    },
+    {
+      "id": "random_forest_balanced",
+      "family": "random_forest",
+      "class_weight": "balanced"
+    },
+    {
+      "id": "extra_trees_default",
+      "family": "extra_trees",
+      "class_weight": null
+    },
+    {
+      "id": "extra_trees_balanced",
+      "family": "extra_trees",
+      "class_weight": "balanced"
+    },
+    {
+      "id": "histgb_default",
+      "family": "hist_gradient_boosting",
+      "class_weight": null
+    },
+    {
+      "id": "histgb_balanced",
+      "family": "hist_gradient_boosting",
+      "class_weight": "balanced"
+    },
+    {
+      "id": "histgb_negative2",
+      "family": "hist_gradient_boosting",
+      "class_weight": {
+        "0": 2,
+        "1": 1
+      }
+    },
+    {
+      "id": "histgb_positive2",
+      "family": "hist_gradient_boosting",
+      "class_weight": {
+        "0": 1,
+        "1": 2
+      }
+    }
+  ],
+  "candidate_count": 16,
+  "threshold": 0.5,
+  "threshold_search": false,
+  "validation_split": "Within public training, SHA256(2026:inner:<canonical feature group hash>) modulo4 =0 validation; others fit. No label-dependent membership. Exact feature groups stay together.",
+  "selection": "Maximize A and B separately on the same public validation predictions. Exact ties use first frozen candidate order. Refit all candidates on the entire public training cohort and save all heldout predictions before scoring.",
+  "meaningful_gain": 0.005,
+  "bootstrap_repeats": 2000,
+  "uncertainty": "Paired exact-feature-group percentile bootstrap of fixed selected heldout predictions; conditional on models and selection.",
+  "criteria": "Meaningful two-way adaptation requires gains >=0.005 under each selected rule and both 95% CI lower bounds >0. Common winners and all ties/nulls retained.",
+  "preprocessing": "Drop id and Status from inputs. Numeric inf->missing, median imputation, standard scaling; Type_Network one-hot unknown-ignore dense. All transforms fitted only on each fitting cohort. No resampling or calibration. HistGB class weights use fit-cohort sample weights; other classifiers native class_weight.",
+  "compute": "Sequential local sklearn fits, one CPU thread per fit. 120-tree forests depth12 leaf3; HistGB150 iterations leaf15 lr0.08 l2=1 early_stopping=False; LogisticRegression max_iter1500. No paid agents."
+}

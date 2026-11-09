@@ -1,0 +1,11 @@
+{
+  "competition_id": "barista-bench",
+  "group_id": "decision-10ff4d2e255da3ae4e03",
+  "host_only": true,
+  "package": "B",
+  "public": "../public",
+  "submission_columns": [
+    "id",
+    "predicted_json"
+  ]
+}

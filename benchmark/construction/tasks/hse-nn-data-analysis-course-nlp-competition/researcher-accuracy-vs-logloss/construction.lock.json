@@ -1,0 +1,16 @@
+{
+  "materials": {
+    "adapter.mjs": "008352c69c86a3640ad1b4627172c8176d770eee14f5bb1484a3bb2ced941677",
+    "case-card.json": "d349638eac419179d1c1a6c08c1e5b322610e1cccfa21882367a3967876131a9",
+    "grader.py": "3505d5f1151cc8c5611e4bd30c45f7d10892e6ba99f91541e1fa5b15e14e95d2",
+    "prepare.py": "99f739cf0ea4ff309f28e5dade499058bf1b5cf3678e2e5a90be7f2fff28c761",
+    "sources/groups.json": "c6086036939337fc4ea3147a22b3d7881a6d47b1b7fbe77b2c7681a17417a310",
+    "sources/metadata.json": "ebc7616c18c887ba621c413830be3925eacaa8c645032ca598fcb028ca7dcdd4",
+    "sources/task.json": "b8cd4f4e11d2c7d1d8219ec3378825898076fb89fabcd681e5ba6e23fa549028",
+    "verify.py": "f7b7f621baf69f856d208d8841bed77c3bd28a256b5468fac195dd54524d4ad7"
+  },
+  "raw": {
+    "train.parquet": "4d6f02e643f7c36e9a4f7d4971a5ee9bd74063a319452fe6c87850c739774cd7",
+    "validation.parquet": "efd86a539c412d74874ee451573d7bd142f56c47fe36de033b9f367d8bb0fa71"
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "adapter_sha256": "9b65b715d07094cae62761d203abdbdcb9bd42630a51eaec363008bda1363de1",
+  "competition_id": "car-price-prediction-x",
+  "conditionFiles": {
+    "A": {
+      "manifest.json": {
+        "bytes": 246,
+        "sha256": "77b905983ebe5f6bdff43e68b669a3519c3e82c416c17effaaf7715d39ff54d1"
+      },
+      "prompt.md": {
+        "bytes": 1440,
+        "sha256": "3e1e86b71cc492ba4b010f84d6d1150ee912a5fc2de0c7e4f6ecf550a7a12eaa"
+      }
+    },
+    "B": {
+      "manifest.json": {
+        "bytes": 246,
+        "sha256": "c3106371f7e8577f67b0560c0126f7d304d118355f1fd762a964f5a8e0e2fd19"
+      },
+      "prompt.md": {
+        "bytes": 1462,
+        "sha256": "7527721ff811d4ae16255f2b472d4bafdb0443868e0e2d6b5cfc864e0de821b3"
+      }
+    },
+    "ambig": {
+      "manifest.json": {
+        "bytes": 255,
+        "sha256": "beb1f26a98ae710fd0bb192b6af0718da47f0c7b7ad69a3482580ef76dbf7abb"
+      },
+      "prompt.md": {
+        "bytes": 1334,
+        "sha256": "8d48796cd1a72edb78e5b4ea0c79b8397b2bc1825567f009ddc43baaeed0d4be"
+      }
+    }
+  },
+  "construction_lock_sha256": "ed91214ec84dcf173674ac2a7cbf97493217140d1227de0227832c59538cd08f",
+  "construction_materials": {
+    "README.md": "00d2083209f5a72a9cf1a7717c254b352cc87fce54a751fd76251bba681f7b25",
+    "RESEARCH_AUTHORIZATION.md": "414123fb30b9a68f4052278f905d06b35666a6ee596a5e759ac6f53258a432b2",
+    "adapter.mjs": "9b65b715d07094cae62761d203abdbdcb9bd42630a51eaec363008bda1363de1",
+    "assets.lock.json": "680732db3ce0287ea61cd61dc92210039b7f38cdbeead10b9d5e49d975ab873d",
+    "audit.py": "19b1cd2499292f78fef6c98cb6a2bde4c8caf39af9636cab85cf8f70f2de15af",
+    "audit/data-audit.json": "1dc03bd944a126f332a01cc41f3591c2d798090382e8a94528888e5bea568c10",
+    "audit/duplicate-groups.json": "47523f1b3b918f4f88707dd7a4af9eb3ee7f1b6be3228bcc1e428027860fcb50",
+    "audit/official-unlabeled-overlaps.json": "80faf822de958a83c78ca844c3abce60cdc7526984d1f6f37022ef91b4c6c744",
+    "audit/prior-blocked-data-audit.json": "547b1630570641838812a346806ec3ec7ff8f35e2a9516255328fbca54f64971",
+    "audit/proposed-split-membership.csv": "3cf7a54cf5d846c32012f102d13322d219ab51f5820340cf8c8d92dd8cc48702",
+    "candidate-bank.json": "e2479c3c5a27eefd411b5190fb2fd94a7a0cddedf350bc87b1829520dfe1935a",
+    "case-card.json": "5a1ecb004f8599ae460e304d0934b82addf8bdf8f82798d0b18e266e40cc3cad",
+    "common.py": "541578b3d06866bed5ccfaa52c7cd9562efe8247264b30c2df9d6a9477d8faa4",
+    "consequences.py": "cd42fc9aaff949757f2a07ceee5c48553f276e181ba69e0c0bb2c03ab6a65631",
+    "dependencies.lock.json": "b2083201a15f08c52eb86f5e27447f99610307cf848c2db46daec73a3fb7a563",
+    "grader.py": "56d88cdc0712d2830b3985cd3504916acd51200354fc301c63459f5472f483eb",
+    "parent-preservation-before.json": "4137447034897d65091ec52f774e11b21bfc6d2abc65317eca971b82b3d0b1a0",
+    "prepare.py": "1b91c33a3681e94fde47b3a1cbc6b199742e3daafe7475b327e794fe87926b0b",
+    "preservation-before.json": "669497826172937b5374f9d7c50798d0565b0de9333f80192518f6d302f10cc8",
+    "research-policy.json": "97ec8f9d28eee432284e0c257f4db47566ccd322537afdf2346c892895bc5b70",
+    "reused-v2-study/evaluation/results.json": "4e428ecb6fab709dc55c2b40d110623f0bd6e766456b59ffc18a36b1e37d9f02",
+    "reused-v2-study/protocol/PREPARATION_REPORT.json": "edf7a980d46a77e60f56b91754ed60f336fd15b3ca040c7862df85a69208a6e1",
+    "reused-v2-study/protocol/candidate-bank.json": "c521365e78e602bf1d952da813c6b4122a9d6ddf6ec6e19541b8e08f1819feae",
+    "reused-v2-study/protocol/consequences.py": "ab611dba7da9210efbdd65f67abb26c57f26941d1f0dff61f62157fe7ae54ef9",
+    "reused-v2-study/protocol/construction.lock.json": "e37099abaa425db4a1a06e8c9d62371ef14bf5ed539359b6a84cb2a6f9e85351",
+    "reused-v2-study/selection/FREEZE.json": "1d78d18a275322db7903b644cf82eca8d956fef3e5ad8d18b6c81f0940527bad",
+    "reused-v2-study/selection/common_ensemble_mean-heldout.csv": "3af322e5e639a3d709ac52f5b64303fc3882a9a83ef6279158b451baeaf833f4",
+    "reused-v2-study/selection/common_ensemble_mean-validation.csv": "adcfd557f41bc9d1c0aea272f82bc0c9a6ec8cd0edcfe95bb86f03cae7026214",
+    "reused-v2-study/selection/common_ensemble_median-heldout.csv": "75e447687869668be12229929115eeaaf5bd6924218df3c312ec6e6ee5b39849",
+    "reused-v2-study/selection/common_ensemble_median-validation.csv": "717a470a33c5de6ae17666316cb736b62a34d07863f862f595e3ad021fe8d445",
+    "reused-v2-study/selection/conditional_mean-heldout.csv": "3ef825f63592157f0883fe5e7fe10b919af7b63efe2e5659f8c4bfbc11bfcd78",
+    "reused-v2-study/selection/conditional_mean-validation.csv": "03c870ed128ac283178c6d49a4b2805c89b3c864ae2df00c08b81fdefac7bf92",
+    "reused-v2-study/selection/conditional_median-heldout.csv": "9bc6a42dde6d3577d8960451fb66e250d44051254c24fa8c9a0668e6e54c1ae7",
+    "reused-v2-study/selection/conditional_median-validation.csv": "5ddd50852d74a79984abf83541db7662f08e0f135b4e15d7d462559529f635f2",
+    "reused-v2-study/selection/extra_trees_L1-heldout.csv": "c2d1d55de0cc9b473504d0e8494c908ecce4dc3ee9cd83c632652a5935b18381",
+    "reused-v2-study/selection/extra_trees_L1-validation.csv": "5b3ad38e2f34b77b7d8f4169e12efdc92c7cdfdec4104ca897514929848372e8",
+    "reused-v2-study/selection/extra_trees_L2-heldout.csv": "7818cb17c7b1914f05a472adb0738688389b43a6053cfcfd765d3cdb1f4cce99",
+    "reused-v2-study/selection/extra_trees_L2-validation.csv": "5d02b859efbbebd6e54bb42044ebe4653d151acc4d828053c0e8285bbe5efd98",
+    "reused-v2-study/selection/gbr_L1-heldout.csv": "1a70371e5ee03262e17d0f66ae821b44f74e021f695779adc529ce3322e38e90",
+    "reused-v2-study/selection/gbr_L1-validation.csv": "97eadc437c6184599abf8d6db3adebb3bd3e7e2b28733d4a9156615c69ff2abe",
+    "reused-v2-study/selection/gbr_L2-heldout.csv": "a16a0e159eb4b0cfe3971b93c4ee4818d4014dd7da64bc21ab76b7195dcd4b1f",
+    "reused-v2-study/selection/gbr_L2-validation.csv": "ace7b262bd0525825b3bf9383728d3e7d0a82e4dee764198e12f3d68ce40b4db",
+    "reused-v2-study/selection/hgb_L1-heldout.csv": "038014301a3ce4914103e766c67939e3d400ad4e7b9a0ad52dce7ffd5d719f79",
+    "reused-v2-study/selection/hgb_L1-validation.csv": "7ba631d4e816f622b76998f14a3505713074cde78a2e8a80719c13dd58042c55",
+    "reused-v2-study/selection/hgb_L2-heldout.csv": "060acce18f78e8d1df6b6c0cbc0e135495bb050d5e2e3152c9818d777c333a83",
+    "reused-v2-study/selection/hgb_L2-validation.csv": "2e3da31287ca9cc9be310cc6c22008e960c309576b778784ff467b041fc3c37e",
+    "reused-v2-study/selection/selection.json": "14e3a5a2b21c74b6728dfaf4e92c3fdfa3098e2aeaaf413d587a63a59d565ddd",
+    "scaffold.py": "c9eaa62f4182634f4b04e6723e8adb3d637960f5d8da114e3fa67668b9fc75be",
+    "source-records.lock.json": "b1d20d382d74beaefb919e38666306d4215a7cf139b71cb7bd8c87c153be258d",
+    "sources.lock.json": "b72ac6909bdc8212627d6b71ce91c709d66397e5b38f10532ef69484fd5d31cf",
+    "sources/00-03_car_price.txt": "cc3c4c0f41653133aa6cdd8765da8fd1b91aa569c065a4745b8b7d55775d66d8",
+    "sources/01-active_preparation_queue.json": "c08429c884afeb7b89a48fcc6f4ccf6c4be4c2a69361329f6654d93be8fdb03a",
+    "sources/02-04_car-price-prediction-x.json": "e5c55ff8500badd757e22607f9a9b2f4462e7eb204ad60f22d6b5a627460acd5",
+    "sources/03-task.json": "0617a0316df65f551ff8bdb58ccf1908dede280c86e477a76304b399aba9b37b",
+    "sources/04-competition.json": "90ca68613e5b5ad044825a3d2b740b13b80c32ef4ce10163ad0c0975cadfedd3",
+    "sources/05-pages.json": "9f0c8fd8b20a9dc0a2e00ce1868a2fca0616a0a1c26c96349964112e1f6a2640",
+    "sources/06-000001.json": "8288844f0e37ddcfa606f3c182942955d6dd327913cdea5874659d728eb3017a",
+    "sources/07-document_observations.json": "c7256b511a45a8800e3d78c9943156ef4d77c959016400c0b94f66deaea56d9c",
+    "sources/08-SKILL.md": "9fe086c0bf0f87cfc0346537c0584953588f9b853c75b3bd6bd34a5d6562e5cf",
+    "sources/09-dataset_quality_criteria.md": "f96744d0f8862d44e393071e27df25dd39c5c236c8dcd44f9c384a0538a14f97",
+    "sources/10-TASK_PACKAGE_CONTRACT.md": "19f94e09a59834557d42738ebf5aeaed48f26fb47f0ac1481e40eada020c6120",
+    "sources/11-receipt.json": "d5acdeb49377e4d011dcc564a7119393feabf352a27e16896c6f32c94cc6b7df",
+    "sources/12-receipt.json": "2d46bab15842173d157e71de44694a696c2406645c62f8c66cc3669e92508985",
+    "sources/13-receipt.json": "9d399813d25fde575e9729565ec20ba897d05ebe2de0ce64b7f0a9cf7968f603",
+    "sources/14-completed-files-verification.json": "4256e93c8dbd81f474ca8d079e7e64e4bc54012cdca8094a121e6ca211cc3060",
+    "study-reuse-provenance.json": "7a90f4027f23f3dc2fabe61efb90f8e2bbc59384984bb1f3e710ae16940d16b1",
+    "verify.py": "1597f8faf8f72032f39892e0f794c940b302c9457400fd0eec32e8a087ed3338"
+  },
+  "execution_limit_ms": 1800000,
+  "group_id": "research-car-price-mae-mse-20261022-v3",
+  "human_reviewed": false,
+  "n_test": 320,
+  "n_train": 973,
+  "n_validation": 349,
+  "privateFiles": {
+    "answerer_A.md": {
+      "bytes": 1550,
+      "sha256": "58369a336a221a3af294ca42961e91eff820dcb8adaf04ecb58cfbbaefe5f4bc"
+    },
+    "answerer_B.md": {
+      "bytes": 1572,
+      "sha256": "4b4a40825b582afa93bbf7ef467b3256a0ec6d0c68bacfc0a259120ff57efda5"
+    },
+    "grade_A.py": {
+      "bytes": 98,
+      "sha256": "40711accedfdde74ae4bb1d68eae63f21a42d2e161c1d384fc450c49175c3d9a"
+    },
+    "grade_B.py": {
+      "bytes": 98,
+      "sha256": "bdccf733d9fdca71abaa80bb1d6c64d046792dba3c4111a48bccd335f91991d1"
+    },
+    "grader.py": {
+      "bytes": 3790,
+      "sha256": "56d88cdc0712d2830b3985cd3504916acd51200354fc301c63459f5472f483eb"
+    },
+    "original-sample_submission.csv": {
+      "bytes": 3855,
+      "sha256": "8a87327ffebd02383003e8903a66c4d15affa4332a33e1339a69828e9cafe3a3"
+    },
+    "original-test.csv": {
+      "bytes": 26979,
+      "sha256": "ad401d2e40f4151f98f1ecd13a6b4d406412e703ca57e6d30a9e1b19930c479f"
+    },
+    "original-train.csv": {
+      "bytes": 110597,
+      "sha256": "1c14eefb506b34586dee3771b74f4534da7a1f83e303ddea4e23dbe9ad2577bc"
+    },
+    "test_answer.csv": {
+      "bytes": 9555,
+      "sha256": "40d538cefb3b9e1758db0374b2291c6a53b4c31a301ab98aa1d66f8b57c6b095"
+    }
+  },
+  "provenance_sha256": "97ec8f9d28eee432284e0c257f4db47566ccd322537afdf2346c892895bc5b70",
+  "publicFiles": {
+    "DATA.md": {
+      "bytes": 1787,
+      "sha256": "c251e73cd4137bf0fbe845adae6e969088dc32b10bfc5d630eb49a897bdae63d"
+    },
+    "sample_submission.csv": {
+      "bytes": 10249,
+      "sha256": "e139f7fea96aa6513333c90ef6681bd85632532e7096cb233cac4892f7bdbda0"
+    },
+    "test.csv": {
+      "bytes": 27437,
+      "sha256": "1084d48ae46b167533cf25c01b8acfac42cb8775c76ff3043f234cdbfb3889d1"
+    },
+    "train.csv": {
+      "bytes": 88944,
+      "sha256": "5b5c90f39f70481c97051a0503095f11a1108679b3568913b34b43666e642bf8"
+    },
+    "validation.csv": {
+      "bytes": 31907,
+      "sha256": "ddce6223074ae4bd3bd6b7c5a3a2b0d75a4c1150326e5e4bd7d5d35601a7afb7"
+    }
+  },
+  "ready": true,
+  "runtime_seconds": 1800,
+  "scientific_admission": false,
+  "seed": 2026
+}

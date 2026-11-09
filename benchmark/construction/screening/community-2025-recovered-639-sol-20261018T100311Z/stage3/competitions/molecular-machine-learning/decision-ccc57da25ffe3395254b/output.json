@@ -1,0 +1,142 @@
+{
+  "schema_version": "2.3",
+  "competition_id": "molecular-machine-learning",
+  "group_id": "decision-ccc57da25ffe3395254b",
+  "assessment": {
+    "group_id": "decision-ccc57da25ffe3395254b",
+    "evaluation_decision": "Whether public leaderboard preferences among submissions displaying zero use full-precision MSLE or a quantized MSLE. Ordering within exact score ties is not reconstructed.",
+    "human_question": {
+      "status": "observed",
+      "summary": "A participant asked what hidden scores or parameters determine public leaderboard positions among submissions displaying zero.",
+      "evidence": [
+        {
+          "source_id": "molecular-machine-learning:thread:571274:3183996",
+          "quote": "<p>A bunch of zero public scorers in the leaderboard; however, there is still a ranking among them.  What are the other hidden scores or parameters based on which all zero scorers are placed in the leaderboard? </p>"
+        }
+      ]
+    },
+    "pre_clarification_point": "2025-04-21T14:17:45.837Z, molecular-machine-learning:thread:571274:3183996; no subsequent verified clarification of this question was recovered.",
+    "evidence": [
+      {
+        "source_id": "molecular-machine-learning:thread:570228:3160341",
+        "quote": "So modest changes in the submitted T80 values may not yield a 0.001 difference in the scoring function; though changing values x10 certainly would.",
+        "supports": "An earlier reply offered small numerical differences as an explanation for indistinguishable displayed scores, rather than establishing hidden ranking criteria."
+      },
+      {
+        "source_id": "molecular-machine-learning:thread:570228:3160920",
+        "quote": "<code>np.floor(mean_squared_log_error(y_true,y_pred) * 1000) / 1000</code>",
+        "supports": "A participant explicitly proposed quantization of the evaluation metric. This supplies a discussion-grounded alternative for a researcher scenario, not an established leaderboard rule."
+      },
+      {
+        "source_id": "molecular-machine-learning:thread:570228:3161100",
+        "quote": "<p>The evaluation metric is Kaggle's mean_squared_log_error, unmodified.<br>",
+        "supports": "A reply predating the April question asserted an unmodified metric, weighing against historical metric quantization."
+      },
+      {
+        "source_id": "molecular-machine-learning:thread:571274:3184592",
+        "quote": "<p>Actually not sure . </p>",
+        "supports": "The recovered direct response to the April ordering question supplies no answer."
+      },
+      {
+        "source_id": "molecular-machine-learning:page:5:foundational-rules",
+        "quote": "In the event of a tie, the Submission that was entered first to the Competition will be the winner.",
+        "supports": "The current rules contain a winner tie-break, but this sentence does not establish public leaderboard ordering within exact ties."
+      },
+      {
+        "source_id": "molecular-machine-learning:page:2:Evaluation",
+        "quote": "Submissions are evaluated on Mean Squared Log Error between predictions and experimental T80 values.",
+        "supports": "The current task document identifies MSLE; its historical wording and precision conventions are not established."
+      }
+    ],
+    "history": {
+      "verification": "partial",
+      "before": "Recovered comments dated March 26–27 already discussed small score differences, conjectured flooring, and asserted that the metric was unmodified. These precede the April 21 ordering question. Their authors' authority is unknown, and the recovered records do not establish whether their text was unchanged at the relevant time. Task pages are October 2026 snapshots, not verified April 2025 documentation. Actual unrounded scores, display formatting, and public exact-tie ordering remain unavailable.",
+      "reply": "The direct April 22 response says the respondent is not sure. D Friday's earlier replies identify MSLE and assert it is unmodified, but the supplied records label that author's role unknown. They do not clarify exact-tie public ordering. No rule change is established.",
+      "classification": [
+        "uncertain_history"
+      ]
+    },
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": {
+      "verdict": "insufficient_evidence",
+      "reason": "The observed question does not establish two historically compatible ordering specifications. Equal displayed scores can conceal unequal full-precision scores, and the earlier unmodified-metric assertion weighs against interpreting flooring as the existing rule. The winner tie-break cannot be silently extended to public ordering. Nevertheless, full-precision versus explicitly conjectured quantized scoring supplies a defensible researcher-intervention pair addressing whether displayed-zero outputs retain distinct score preferences. This pair is not a claim about membership in historical Theta(E_before).",
+      "interpretations": [
+        {
+          "id": "A",
+          "rule": "Proposed specification: for the fixed public rows, compute L(P;Y) = mean_i[(ln(1+P_i)-ln(1+Y_i))^2] and use S_A(P;Y) = -L(P;Y). Compare submissions using this full-precision score; equal scores remain ties for the benchmark.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "molecular-machine-learning:thread:570228:3161100",
+            "molecular-machine-learning:page:2:Evaluation",
+            "molecular-machine-learning:thread:570228:3160341"
+          ],
+          "why_compatible": "Compatible with the proposed package's MSLE description and grounded in the unmodified-metric assertion. The explicit log1p formula and benchmark tie treatment are researcher-selected conventions, not verified historical implementation details."
+        },
+        {
+          "id": "B",
+          "rule": "Proposed specification: use the same L(P;Y), but score S_B(P;Y) = -floor(1000*L(P;Y))/1000. Compare submissions using this quantized score; equal scores remain ties for the benchmark.",
+          "basis": "explicit_in_sources",
+          "support_source_ids": [
+            "molecular-machine-learning:thread:570228:3160920"
+          ],
+          "why_compatible": "The quantization formula was explicitly conjectured in the related discussion. It is compatible with the researcher package when numeric precision is unspecified, but is not established as a historically plausible rule after the earlier unmodified-metric assertion."
+        }
+      ]
+    },
+    "reconstruction": {
+      "status": "ready_to_prepare",
+      "route": "researcher_intervention",
+      "researcher_choices": [
+        "Construct a labeled researcher scenario about full-precision versus quantized score preferences, not a historical replay of the April question.",
+        "Artificially withhold the recovered unmodified-metric assertion from the ambiguous agent package; explicitly document this omission as an intervention.",
+        "Use natural-log log1p MSLE, arithmetic averaging over the same public rows, finite nonnegative predictions, and higher-is-better negative loss under both rules.",
+        "Use Test-08 and Test-09 as the fixed public coverage, following the current data description and the March reply; preserve their reference annotations across both packages.",
+        "Use the participant's exact floor-at-0.001 formula for B rather than inventing a rounding threshold.",
+        "Use A as the default proposed resolved specification; a separately resolved B package can also be constructed.",
+        "Render leaderboard scores to three decimal places in both packages as a researcher-selected reporting convention, independent of scoring.",
+        "Treat equal scoring values as ties in the benchmark; do not invent chronological or other hidden tie-breaks.",
+        "Preserve molecular features, training information, reference annotations, test inputs, submission format, and unrelated task requirements across packages."
+      ],
+      "ambiguous_package": "Supply reconstructed molecular T80 regression task evidence, the same public data and ID,T80 output format, and the MSLE formula with fixed public coverage. State that lower error is better and show scores to three decimal places, but leave unspecified whether quantization affects score comparison or only display. Do not provide the participant's question, conjecture, replies, or this assessment. The package must be labeled as an intervention because the recovered unmodified-metric assertion is deliberately not included.",
+      "resolved_addition": "Proposed researcher specification A: for the fixed public rows, compute L(P;Y) = mean_i[(ln(1+P_i)-ln(1+Y_i))^2] and use S_A(P;Y) = -L(P;Y). Compare submissions using this full-precision score; equal scores remain ties for the benchmark. Three-decimal display formatting does not change this comparison. This is not a verified organizer clarification.",
+      "matched_comparison_blockers": [],
+      "missing_sources": [
+        "Contemporaneous public leaderboard precision and exact-tie ordering documentation.",
+        "Historical rules and evaluation-page versions.",
+        "The linked Kaggle metric implementation and its relevant historical version, which were not inspected.",
+        "Unrounded public scores and submitted prediction files for the observed zero-score entries.",
+        "Public data files and reference values were not supplied; these are needed for task execution and empirical validation, not to define the proposed rule pair."
+      ]
+    },
+    "consequence": {
+      "status": "illustrative_witness_only",
+      "mechanism": "Full-precision scoring can prefer a slightly more accurate output while quantized scoring ties the same outputs. This addresses apparent zero-score equality without asserting any hidden secondary metric or exact-tie ordering policy.",
+      "evidence_or_witness": "Reproducible mathematical toy, not a measurement on competition outputs: fix two public annotations Y=(1,1). Let P=(1,1) and Q=(2*exp(0.01)-1, 2*exp(0.01)-1), both finite nonnegative outputs for the same inputs. For each Q row, ln(1+Q_i)-ln(1+Y_i)=0.01. Hence L(P)=0 and L(Q)=0.0001. Under A, S_A(P)-S_A(Q)=0.0001, strictly preferring P. Under B, floor(1000*0.0001)=floor(0.1)=0, so both scores are zero and S_B(P)-S_B(Q)=0. Both losses display as 0.000 under the selected three-decimal display. The preference changes from strict preference to a tie.",
+      "empirical_check": "Recover at least two actual zero-displaying submission files and the fixed Test-08/Test-09 annotations. Compute full-precision MSLE and the specified flooring for exactly the same files and rows. Report pairwise higher-is-better margins under A and B and identify strict-preference-to-tie changes. Separately inspect unrounded leaderboard scores and timestamps if investigating the original public display order; the proposed pair does not explain exact-tie chronology. If the small recovered pool contains only exact-zero losses, report no observed preference change without concluding that quantization is generally inconsequential."
+    },
+    "prioritization": {
+      "fixed_annotations": true,
+      "policy_change_only": false,
+      "alternatives_supported": true,
+      "operationalizable": true,
+      "isolatable": true,
+      "reason": "The March discussion supplies both an unmodified-metric assertion and an explicit floor-at-0.001 conjecture. These support a labeled intervention pair, not confirmed April historical ambiguity. Quantization can be isolated while holding annotations, public coverage, formula, outputs, and display formatting fixed. The toy establishes a strict-preference-to-tie mechanism. Exact-tie public ordering is deliberately outside the reconstructed pair, and effects on actual task outputs remain unmeasured."
+    },
+    "rq1_recommendation": "include_after_human_review",
+    "next_action": "Have a human review the narrowed full-precision-versus-quantized intervention scenario and its explicit departure from historical replay; then recover actual prediction files and public reference values to measure ranking margins. Investigate contemporaneous leaderboard documentation separately before claiming a historical ordering ambiguity."
+  },
+  "upstream_corrections": [
+    "The claimed missing full surrounding replies in thread 571274 is outdated: the supplied recovery includes all 15 reported comments and a direct response to the April 21 question, which says it is not sure. Historical completeness nevertheless remains unknown.",
+    "The April ordering question must be assessed in light of the earlier March 27 assertion that the metric was unmodified; it cannot be treated as preceding that assertion.",
+    "D Friday's organizer authority is not verified by the supplied sources. Neither that author's name nor reply style establishes an authoritative clarification.",
+    "The current foundational winner tie-break does not establish public leaderboard ordering within exact ties.",
+    "The prepared alternatives concern score preferences among equal displayed values, not all possible hidden ordering criteria. No supported complete pair of exact-tie public ordering rules was recovered.",
+    "Neither identical displayed scores nor different submission values prove exact score ties, a disabled leaderboard, or a scoring-rule change."
+  ]
+}

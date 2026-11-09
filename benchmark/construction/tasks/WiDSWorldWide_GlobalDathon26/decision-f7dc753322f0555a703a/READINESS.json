@@ -1,0 +1,44 @@
+{
+  "competition_id": "WiDSWorldWide_GlobalDathon26",
+  "group_id": "decision-f7dc753322f0555a703a",
+  "canonical_build": "packages-final",
+  "prepared": true,
+  "runner_checked": true,
+  "consequence_validated": {
+    "mathematical_witness": true,
+    "untrained_real_annotation_diagnostics": true,
+    "trained_models": false,
+    "historical_competition_predictions": false
+  },
+  "human_reviewed": false,
+  "final_inclusion_approved": false,
+  "historical_ambiguity_verified": false,
+  "A_authority": "Explicit host declaration in original January reply; no independently recovered badge. Horizon rule documented, implementation edge cases researcher-selected.",
+  "missing_public_csvs": [],
+  "optional_missing_assets": [
+    "Official test annotations (normally private; not supplied by public competition download)",
+    "Original competition scorer code",
+    "Pre-January documentation/edit histories",
+    "Actual held-out candidate model prediction artifacts"
+  ],
+  "model_launches": 0,
+  "datasets_downloaded": false,
+  "archive_preserved": true,
+  "completed_screening_inputs_unchanged": true,
+  "checks": "verification/checks.json",
+  "native_checks": "packages-final/researcher-only/runner-checks/latest.json",
+  "dry_run_plans_verified": 4,
+  "n_train": 172,
+  "n_test": 49,
+  "comparable_pairs": 539,
+  "brier_eligible_rows": {
+    "24": 44,
+    "48": 36,
+    "72": 13
+  },
+  "package_paths": {
+    "Ambiguous": "packages-final/ambig",
+    "Resolved A": "packages-final/A",
+    "Resolved B": "packages-final/B"
+  }
+}

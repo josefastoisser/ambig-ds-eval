@@ -1,0 +1,1 @@
+Public original ETTh1 from ETDataset. Classroom load-feature noise is absent. Observed OT values are unchanged. This local reconstruction uses chronological history and a private 2018 holdout. No inference OT lags are provided.

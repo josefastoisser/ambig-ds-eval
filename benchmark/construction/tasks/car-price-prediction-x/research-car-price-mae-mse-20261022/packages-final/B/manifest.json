@@ -1,0 +1,12 @@
+{
+  "competition_id": "car-price-prediction-x",
+  "group_id": "research-car-price-mae-mse-20261022-v3",
+  "native_variant": "Full",
+  "package": "B",
+  "public": "../public",
+  "ready": true,
+  "submission_columns": [
+    "Id",
+    "price"
+  ]
+}

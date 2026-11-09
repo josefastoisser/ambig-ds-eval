@@ -1,0 +1,138 @@
+{
+  "schema_version": "2.3",
+  "competition_id": "informs-ras-2026-problem-solving-competition",
+  "group_id": "decision-f1a7bb80b58897144554",
+  "assessment": {
+    "group_id": "decision-f1a7bb80b58897144554",
+    "evaluation_decision": "Whether physical-route validation accepts reverse traversal of a link row when no corresponding reverse directed row exists.",
+    "human_question": {
+      "status": "observed",
+      "summary": "A participant asked whether apparently one-way link records should implicitly permit travel in the opposite direction. The accompanying capacity-sharing question is a separate decision.",
+      "evidence": [
+        {
+          "source_id": "informs-ras-2026-problem-solving-competition:thread:715506:opening",
+          "quote": "In the dataset, links appear as one-way arcs. For example, if there is a link from yard A to yard B with length C and capacity D, should we treat the link as bidirectional?"
+        }
+      ]
+    },
+    "pre_clarification_point": "2026-06-28T17:31:17.169Z, thread:715506:opening; assess evidence available immediately before this question.",
+    "evidence": [
+      {
+        "source_id": "informs-ras-2026-problem-solving-competition:thread:701759:opening",
+        "quote": "<p>The full data has been released. The package also includes local validation and scoring scripts, so participants can already check their solutions locally.</p>",
+        "supports": "The May 19 announcement reports that executable validation evidence was available before the question, but its contents were not recovered."
+      },
+      {
+        "source_id": "informs-ras-2026-problem-solving-competition:thread:704289:3474447",
+        "quote": "<p>The tracks column is only a descriptive attribute and may contain missing or inconsistent values. Therefore, do not use tracks to infer reverse links or to adjust capacity.</p>",
+        "supports": "A June 18 reply already prohibited inferring reverse links from tracks. This constrains, but does not explicitly settle, whether every row is inherently bidirectional."
+      },
+      {
+        "source_id": "informs-ras-2026-problem-solving-competition:page:2:Description",
+        "quote": "each block's physical route must form a valid path on the released physical network, with consecutive node pairs connected by an existing link and with the route's start and end nodes matching the block's from-yard and to-yard.",
+        "supports": "The current task wording makes physical connectivity a validation condition without explicitly defining link directionality in this sentence."
+      },
+      {
+        "source_id": "informs-ras-2026-problem-solving-competition:thread:715506:3493821",
+        "quote": "<p>Links should be treated as directed arcs as listed in link.csv. A reverse movement should use the corresponding reverse directed link row if it exists in the dataset.</p>",
+        "supports": "The July 8 reply explicitly supplies the directed-row interpretation."
+      },
+      {
+        "source_id": "informs-ras-2026-problem-solving-competition:thread:723558:3503219",
+        "quote": "The validator/metric follows the released link records by <code>link_id</code>.",
+        "supports": "A later reply supports retaining distinct link records; it is not evidence of June 28 availability or a directionality clarification."
+      },
+      {
+        "source_id": "informs-ras-2026-problem-solving-competition:page:8:Evaluation",
+        "quote": "A solution that fails any constraint is deemed infeasible.",
+        "supports": "The current evaluation documentation supports a feasibility-validation endpoint for the proposed reconstruction."
+      }
+    ],
+    "history": {
+      "verification": "partial",
+      "before": "The recovered pre-question discussion reports released local validators and scoring scripts and specifically says not to infer reverse links from tracks. Current schemas distinguish from_node_id and to_node_id, which favor a directed reading, but their June wording is not established. No original data, contemporary README, or route validator was inspected. Consequently, the implicit-reverse interpretation cannot be established as consistent with the complete historical E_before.",
+      "reply": "Peiran Han's July 8 reply explicitly rejects implicit reverse links and separately states that existing opposite-direction rows have separate capacity checks. The author_role field is unknown. Other posts claim organizing-team affiliation and package maintenance, but this bundle does not independently verify that author's authority. July duplicate-link replies concern record identity, not whether reverse movement is implicit. Current API text also does not exclude later edits.",
+      "classification": [
+        "uncertain_history"
+      ]
+    },
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": {
+      "verdict": "insufficient_evidence",
+      "reason": "There is an observed question and an explicit subsequent answer, but participant uncertainty does not prove a historical omission. The already-released validator might have unambiguously enforced directionality. The June 18 reply is relevant earlier evidence and must not be ignored. Both alternatives below are defensible for a labeled discussion-grounded reconstruction, not established members of historical Theta(E_before).",
+      "interpretations": [
+        {
+          "id": "A",
+          "rule": "Proposed directed validation: a submitted route step u→v referencing link_id l is connectivity-valid only when that existing row has from_node_id=u and to_node_id=v. Reverse movement requires a separately listed reverse row.",
+          "basis": "explicit_in_sources",
+          "support_source_ids": [
+            "informs-ras-2026-problem-solving-competition:thread:715506:3493821"
+          ],
+          "why_compatible": "This is the explicit July reply and the default proposed resolved specification. It is not assigned verified organizer authority or asserted to have been undocumented in June."
+        },
+        {
+          "id": "B",
+          "rule": "Proposed implicit-reverse validation: retain every listed directed row; when no row for v→u exists, permit v→u traversal referencing an existing u→v row's link_id, with reversed endpoint matching and the same length and other link attributes. An implicit reverse uses its own directional capacity counter. When an explicit reverse row exists, use that row instead.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "informs-ras-2026-problem-solving-competition:thread:715506:opening"
+          ],
+          "why_compatible": "The participant explicitly proposes an implicit reverse with the same length and independent capacity. Link-ID encoding and preference for an explicit reverse row are researcher-selected operational details. Compatibility is with the reconstructed package, not verified historical documentation."
+        }
+      ]
+    },
+    "reconstruction": {
+      "status": "ready_to_prepare",
+      "route": "discussion_grounded",
+      "researcher_choices": [
+        "Use a local feasibility-validation benchmark endpoint, S=1 for a plan satisfying all frozen constraints and S=0 otherwise, higher better. This is not a reconstruction of the complete Kaggle tier/refinement leaderboard score.",
+        "Select A as the proposed resolved rule, following the explicit July reply without claiming verified authority.",
+        "For B, encode implicit reverse traversal with the original link_id, reversed node order, inherited attributes, and a separate directional capacity counter; introduce it only when no explicit reverse row exists.",
+        "Retain all original link rows and IDs; do not deduplicate parallel records.",
+        "Freeze all non-connectivity conventions across packages, including demand volumes, yard restrictions, volume thresholds, costs, capacity checks for explicit rows, and output syntax.",
+        "To isolate connectivity, compute and supply the same directed-network reference shortest-path distances for circuitous-route checks and stranded-demand distances under both specifications. This is a researcher-selected isolation convention, not a historical claim about a bidirectional evaluator.",
+        "Freeze any remaining non-target validator conventions identically when preparing the task package; do not expose official directionality-checking code as an ambiguous-package tool.",
+        "Use recoverable task wording and schemas as a reconstructed package, not as a claim that the October snapshots reproduce June documentation. Do not give the agent participant questions or this assessment."
+      ],
+      "ambiguous_package": "Supply a labeled reconstructed railroad-blocking feasibility task with fixed nodes, link rows, yard-to-yard demands, settings, output schema, and all unrelated constraints. Require consecutive physical-route nodes to be connected by an existing link, but leave reverse-traversal semantics unspecified. Supply fixed reference shortest-path distances and explain that they are held constant for the circuitous check. Score only whether the submitted plan passes the frozen feasibility checks. Do not supply the ambiguity question, July reply, or a directionality-revealing validator. Preserve the same inputs and annotations in the resolved package.",
+      "resolved_addition": "Proposed researcher specification A: each route step must follow the from_node_id→to_node_id orientation of its referenced link row. A single listed row never supplies an implicit reverse; reverse movement requires an existing reverse directed row. This follows the July discussion answer but is not represented as a verified authoritative historical clarification.",
+      "matched_comparison_blockers": [],
+      "missing_sources": [
+        "June 28 versions of the task README and directionality documentation, needed for historical verification rather than for this proposed pair.",
+        "The released local route-connectivity validator and its version history, needed to determine whether the question concerned an already-specified executable rule.",
+        "Actual link.csv and relevant node/demand/settings files, needed for runnable preparation and measurement on competition instances.",
+        "Independent source evidence establishing the July reply author's organizer authority."
+      ]
+    },
+    "consequence": {
+      "status": "illustrative_witness_only",
+      "mechanism": "A reverse shortcut can pass connectivity under B but fail under A, while a listed-direction alternative passes both. Thus fixed submitted plans can change from a strict feasibility preference to a tie. No consequence on actual competition outputs has been measured.",
+      "evidence_or_witness": "Researcher toy witness: fixed nodes are yards A and B and station C, all on one carrier. Fixed link rows are l1:A→B, length 10; l2:B→C, length 6; l3:C→A, length 6, each capacity 140000. There is no B→A row. Fixed demand is one merchandise commodity B→A of 400 cars. Both yards have at least one classification track and ample capacities; fixed block cost is 2500, transport coefficient 1, and circuitous ratio is 1.3. Freeze the B→A reference shortest distance at the directed value 12. P opens one B→A block of volume 400 and submits nodes B→A with link l1. Q opens the same block and submits nodes B→C→A with links l2,l3. All other output fields and inputs are identical. Both volumes exceed the under-100-mile minimum of 350. Under B, P has distance 10 and Q has distance 12; their circuitous ratios are 10/12 and 1, both below 1.3. Capacities are nonbinding and there is no intermediate reclassification. Their operating costs are 2500+400×10=6500 and 2500+400×12=7300, but the selected endpoint is binary feasibility. Under A, S_A(P)=0 and S_A(Q)=1, so the margin P−Q is −1. Under B, S_B(P)=S_B(Q)=1, so the margin is 0. This is a strict preference becoming a tie on identical fixed inputs and demands, not a measured Kaggle leaderboard reversal.",
+      "empirical_check": "On one released instance, identify rows without explicit reverse rows and check whether their reverse traversal can affect a demand-serving block. Construct fixed, schema-valid plans using an implicit reverse and a listed-direction alternative, with all other constraints checked and common reference distances fixed. Run both validators on these same outputs and report binary margins S_A(P)−S_A(Q) and S_B(P)−S_B(Q), plus costs and failure reasons. If all relevant rows have explicit reverse counterparts, report that the proposed mechanism was not found in that instance. A small pool without a preference change does not prove global inconsequentiality."
+    },
+    "prioritization": {
+      "fixed_annotations": true,
+      "policy_change_only": false,
+      "alternatives_supported": true,
+      "operationalizable": true,
+      "isolatable": true,
+      "reason": "The opening question supplies the implicit-reverse family and the July reply supplies directed-row validation. Endpoint matching can be implemented without altering demands or link records. Independent directional capacities, reverse link-ID encoding, and common directed reference distances are explicitly selected conventions. The pair is ready for preparation as a local feasibility benchmark, not a full Kaggle leaderboard replay; real-instance applicability and historical omission remain unverified."
+    },
+    "rq1_recommendation": "include_after_human_review",
+    "next_action": "Retrieve the released link data and local validator to test real-instance applicability and determine whether directed validation was already available before June 28; separately verify reply authority."
+  },
+  "upstream_corrections": [
+    "The candidate's answered flag identifies an explicit reply, not independently verified organizer authority.",
+    "The June 18 reply in thread 704289 already says not to infer reverse links from tracks and must be included in the pre-question assessment.",
+    "The current Description page cannot establish the wording available on June 28.",
+    "Do not combine implicit reverse connectivity with opposing-direction capacity sharing, duplicate-link merging, partial demand service, or interchange-cost questions.",
+    "The opening post's title says two clarifications, but its body contains three numbered topics; only its directionality request is assessed here.",
+    "No actual reverse-row audit or route-validator inspection was supplied, so neither historical ambiguity nor a competition-data consequence is confirmed."
+  ]
+}

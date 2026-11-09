@@ -1,0 +1,20 @@
+{
+  "status": "PROVISIONAL_UNVERIFIED_ORGANIZER",
+  "labels": ["What", "Who", "When", "Where", "Why", "How"],
+  "csv_columns": ["ID", "TEXT", "TAGS"],
+  "tag_keys": ["start", "end", "tag"],
+  "tag_encoding": "strict_JSON_only",
+  "offset_basis": "Unicode_code_points_no_normalization",
+  "end_convention": "exclusive",
+  "overlap": "positive_intersection",
+  "matching": "typed_exact_global_first_then_same_type_greedy",
+  "sort": "start_end_label_rank",
+  "wrong_type": "unmatched_never_consumes",
+  "duplicate_spans": "reject",
+  "empty_article_output": "allowed",
+  "empty_pooled_denominator_score": 0,
+  "aggregation": "pooled_micro_2_credit_over_predicted_plus_gold",
+  "partial_credit": {"A": 0.5, "B": 0},
+  "historical_identity_verified": false,
+  "warning": "Executable mathematical prototype ONLY, not a reconciled organizer scorer or ready evaluation. Saved secondary review reports inclusive endpoint overlap, greedy removal, eval parsing and undefined-empty cases; this candidate uses half-open positive intersection, safe JSON and zero-denominator safeguard. Wrong-type consumption and sort/tie semantics are unrecovered. Resolve these scientific differences against actual source before setting ORGANIZER_RECONCILED. No package may use this provisional profile."
+}

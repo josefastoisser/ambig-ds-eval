@@ -1,0 +1,1068 @@
+{
+  "schema_version": "2.0",
+  "competition_id": "widsdatathon2025",
+  "candidates": [
+    {
+      "candidate_id": "q1",
+      "evaluation_decision": "How removing test entries with missing values affects evaluation against the reference labels.",
+      "type_tags": [
+        "coverage"
+      ],
+      "human_question": [
+        {
+          "source_id": "widsdatathon2025:thread:562271:opening",
+          "quote": "If I remove the NA, I think the evaluation with true label will be effect?"
+        }
+      ],
+      "why_in_scope": "Within a preprocessing discussion, the author explicitly asks whether removing missing-value test entries affects evaluation against true labels. This potentially concerns which test examples must receive predictions and be judged.",
+      "alternatives_explicitly_mentioned": [
+        "Remove the NA.",
+        "Fit an imputer on the training set and transform the test set."
+      ],
+      "reply_evidence": [
+        {
+          "source_id": "widsdatathon2025:thread:562271:3123752",
+          "quote": "<p>just fit the imputer on the train set and transform the test set</p>"
+        }
+      ],
+      "task_evidence": [
+        {
+          "source_id": "widsdatathon2025:page:0:data-description",
+          "quote": "To participate in the Datathon, you will submit a solution file containing the type of ADHD diagnosis *and* the sex for each row in the test dataset."
+        }
+      ],
+      "context_flags": [
+        "possibly_already_documented",
+        "unclear_history"
+      ],
+      "stage2_question": "Does 'remove the NA' mean omitting test rows, removing features, or another preprocessing operation? Check whether this is an evaluator-coverage question rather than only a modeling concern, and whether contemporaneous documentation specified predictions for every test row.",
+      "candidate_uid": "widsdatathon2025::562271::q1",
+      "competition_id": "widsdatathon2025",
+      "thread_id": "562271",
+      "question_dates": [
+        {
+          "source_id": "widsdatathon2025:thread:562271:opening",
+          "created_at": "2025-02-10T22:57:32.935Z"
+        }
+      ]
+    },
+    {
+      "candidate_id": "q1",
+      "evaluation_decision": "Which F1 variant is used to score the predictions.",
+      "type_tags": [
+        "metric",
+        "aggregation"
+      ],
+      "human_question": [
+        {
+          "source_id": "widsdatathon2025:thread:568480:opening",
+          "quote": "Which F1-Score is being used for evaluation?"
+        }
+      ],
+      "why_in_scope": "The question explicitly asks which metric definition applies to submitted predictions.",
+      "alternatives_explicitly_mentioned": [
+        "Binary F1",
+        "Weighted F1",
+        "Macro F1",
+        "Micro F1"
+      ],
+      "reply_evidence": [
+        {
+          "source_id": "widsdatathon2025:thread:568480:3161402",
+          "quote": "<p>You will want to use a weighted F1-score</p>"
+        },
+        {
+          "source_id": "widsdatathon2025:thread:568480:3156154",
+          "quote": "<p>binary since its binary classification problem the others are used for multi-class problems, however make sure to run it  separately on both columns then take the average, note dont forget about the weights!</p>"
+        }
+      ],
+      "task_evidence": [
+        {
+          "source_id": "widsdatathon2025:page:6:Evaluation",
+          "quote": "In our implementation of the F1 Score, weighted F1 Score is calculated on each column, and those two individual scores are averaged to get the final Kaggle leaderboard score."
+        }
+      ],
+      "context_flags": [
+        "answered",
+        "possibly_already_documented",
+        "unclear_history"
+      ],
+      "stage2_question": "Check the actual evaluator and contemporaneous documentation to distinguish binary F1 with sample weights from class-weighted F1 averaging, and verify whether the replies authoritatively resolve that distinction.",
+      "candidate_uid": "widsdatathon2025::568480::q1",
+      "competition_id": "widsdatathon2025",
+      "thread_id": "568480",
+      "question_dates": [
+        {
+          "source_id": "widsdatathon2025:thread:568480:opening",
+          "created_at": "2025-03-16T07:12:33.407Z"
+        }
+      ]
+    },
+    {
+      "candidate_id": "q2",
+      "evaluation_decision": "Whether the evaluator uses customized weights rather than the weights of the referenced weighted-F1 implementation.",
+      "type_tags": [
+        "metric"
+      ],
+      "human_question": [
+        {
+          "source_id": "widsdatathon2025:thread:568480:3161529",
+          "quote": "u mean this one? the weights are not customized correct?"
+        }
+      ],
+      "why_in_scope": "The follow-up asks how weighting is defined in the scoring metric, which affects the contribution of cases to the score.",
+      "alternatives_explicitly_mentioned": [
+        "Customized weights",
+        "Weights that are not customized"
+      ],
+      "reply_evidence": [],
+      "task_evidence": [
+        {
+          "source_id": "widsdatathon2025:page:6:Evaluation",
+          "quote": "Since the theme of this challenge is to uncover gender inequities and because ADHD diagnosis is harder for females to predict, for the purposes of this competition we are assigning 2x weight to Female ADHD cases (ADHD_Outcome=1, Sex_F=1)."
+        }
+      ],
+      "context_flags": [
+        "possibly_already_documented",
+        "unclear_history"
+      ],
+      "stage2_question": "Recover the referenced code image and check how the evaluator applies the female-ADHD weights, whether the documentation then specified this, and whether any authoritative reply addressed the follow-up.",
+      "candidate_uid": "widsdatathon2025::568480::q2",
+      "competition_id": "widsdatathon2025",
+      "thread_id": "568480",
+      "question_dates": [
+        {
+          "source_id": "widsdatathon2025:thread:568480:3161529",
+          "created_at": "2025-03-28T04:20:37.717Z"
+        }
+      ]
+    },
+    {
+      "candidate_id": "q1",
+      "evaluation_decision": "Whether using TRAIN_OLD rather than TRAIN_NEW changes evaluation or excludes a final submission from award consideration.",
+      "type_tags": [
+        "other"
+      ],
+      "human_question": [
+        {
+          "source_id": "widsdatathon2025:thread:575336:opening",
+          "quote": "Train_new data: Should solutions be submitted based on the Train_new data only?"
+        },
+        {
+          "source_id": "widsdatathon2025:thread:575336:3188864",
+          "quote": "What is the difference between using TRAIN_NEW and TRAIN_OLD data when submitting solutions? Does this affect the evaluation?"
+        }
+      ],
+      "why_in_scope": "Explicitly asks whether training-data provenance affects evaluation; the supplied context connects this to whether submitted predictions count toward final award selection.",
+      "alternatives_explicitly_mentioned": [
+        "Using TRAIN_NEW data",
+        "Using TRAIN_OLD data"
+      ],
+      "reply_evidence": [
+        {
+          "source_id": "widsdatathon2025:thread:575336:3189018",
+          "quote": "I think if you use TRAIN-OLD in your final submission, it will not be counted in the award evaluation."
+        }
+      ],
+      "task_evidence": [
+        {
+          "source_id": "widsdatathon2025:page:6:Evaluation",
+          "quote": "You will need to submit your models with the TRAIN_NEW dataset to be in the top rankings and considered as a potential competition winner. While old data is still available, the new data is more appropriate to address this challenge."
+        }
+      ],
+      "context_flags": [
+        "answered",
+        "possibly_already_documented",
+        "possible_rule_change",
+        "unclear_history"
+      ],
+      "stage2_question": "Check the dated update announcement and applicable evaluator rules to distinguish a scoring change from a training-data eligibility requirement, and establish what guidance existed when the question was asked. The supplied reply is tentative and its author's role is unknown.",
+      "candidate_uid": "widsdatathon2025::575336::q1",
+      "competition_id": "widsdatathon2025",
+      "thread_id": "575336",
+      "question_dates": [
+        {
+          "source_id": "widsdatathon2025:thread:575336:opening",
+          "created_at": "2025-04-27T20:00:51.832Z"
+        },
+        {
+          "source_id": "widsdatathon2025:thread:575336:3188864",
+          "created_at": "2025-04-28T10:50:56.990Z"
+        }
+      ]
+    },
+    {
+      "candidate_id": "q1",
+      "evaluation_decision": "Whether the final score uses the best score among two selected submissions or averages their scores.",
+      "type_tags": [
+        "aggregation"
+      ],
+      "human_question": [
+        {
+          "source_id": "widsdatathon2025:thread:575352:opening",
+          "quote": "I saw that we can select up to 2 submissions for scoring. Is the final competition score decided by picking the best of the two, or by averaging them?"
+        }
+      ],
+      "why_in_scope": "This asks how scores from multiple selected submissions determine final competition ranking.",
+      "alternatives_explicitly_mentioned": [
+        "Picking the best of the two submissions",
+        "Averaging the two submission scores"
+      ],
+      "reply_evidence": [
+        {
+          "source_id": "widsdatathon2025:thread:575352:3188682",
+          "quote": "<li>It will pick best of the two.</li>"
+        }
+      ],
+      "task_evidence": [
+        {
+          "source_id": "widsdatathon2025:page:3:rules",
+          "quote": "b. You may select up to two (2) Final Submissions for judging.</h5>"
+        }
+      ],
+      "context_flags": [
+        "answered",
+        "unclear_history"
+      ],
+      "stage2_question": "Was the best-of-two rule explicitly documented when the question was posted, and is the supplied reply consistent with the authoritative final-selection rule? The reply author's role is unknown.",
+      "candidate_uid": "widsdatathon2025::575352::q1",
+      "competition_id": "widsdatathon2025",
+      "thread_id": "575352",
+      "question_dates": [
+        {
+          "source_id": "widsdatathon2025:thread:575352:opening",
+          "created_at": "2025-04-28T00:31:55.929Z"
+        }
+      ]
+    },
+    {
+      "candidate_id": "q1",
+      "evaluation_decision": "Whether final rankings use only the private test subset or are later recomputed using all test data.",
+      "type_tags": [
+        "coverage",
+        "aggregation"
+      ],
+      "human_question": [
+        {
+          "source_id": "widsdatathon2025:thread:576049:opening",
+          "quote": "Will the final leaderboard rankings be based only on the private leaderboard score, or will the organizers later evaluate submissions on 100% of the test data and update the rankings accordingly?"
+        }
+      ],
+      "why_in_scope": "The question asks which test examples determine the score used for final ranking.",
+      "alternatives_explicitly_mentioned": [
+        "Final rankings based only on the private leaderboard score.",
+        "Later evaluation on 100% of the test data with rankings updated accordingly."
+      ],
+      "reply_evidence": [
+        {
+          "source_id": "widsdatathon2025:thread:576049:3192117",
+          "quote": "The leaderboard is final. Only the private leaderboard is used for the final rankings."
+        }
+      ],
+      "task_evidence": [
+        {
+          "source_id": "widsdatathon2025:page:6:Evaluation",
+          "quote": "During the competition the leaderboard is calculated with approximately 51% of the test data. After the competition closes, the final standings will be computed based on the other 49%."
+        },
+        {
+          "source_id": "widsdatathon2025:page:5:foundational-rules",
+          "quote": "The potential winner(s) are determined solely by the leaderboard ranking on the Private Leaderboard, subject to compliance with these Rules."
+        }
+      ],
+      "context_flags": [
+        "answered",
+        "possibly_already_documented",
+        "unclear_history"
+      ],
+      "stage2_question": "Was the private-subset final-ranking rule documented and available when the question was posted, and what authority did the replying author have?",
+      "candidate_uid": "widsdatathon2025::576049::q1",
+      "competition_id": "widsdatathon2025",
+      "thread_id": "576049",
+      "question_dates": [
+        {
+          "source_id": "widsdatathon2025:thread:576049:opening",
+          "created_at": "2025-05-02T11:35:55.236Z"
+        }
+      ]
+    }
+  ],
+  "thread_inventory": [
+    {
+      "thread_id": "555516",
+      "title": "Welcome to the WiDS Datathon 2025",
+      "created_at": "2025-01-07T18:59:50.788Z",
+      "last_available_comment_at": "2025-01-27T18:40:59.843Z",
+      "source_ids": [
+        "widsdatathon2025:thread:555516:opening",
+        "widsdatathon2025:thread:555516:3108535"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "555579",
+      "title": "Can we trust CV?",
+      "created_at": "2025-01-08T07:48:28.002Z",
+      "last_available_comment_at": "2025-04-28T19:14:53.777Z",
+      "source_ids": [
+        "widsdatathon2025:thread:555579:opening",
+        "widsdatathon2025:thread:555579:3091871",
+        "widsdatathon2025:thread:555579:3091761",
+        "widsdatathon2025:thread:555579:3189135",
+        "widsdatathon2025:thread:555579:3189050"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "555667",
+      "title": "Looking for teammates?",
+      "created_at": "2025-01-08T16:32:18.302Z",
+      "last_available_comment_at": "2025-01-18T23:19:32.917Z",
+      "source_ids": [
+        "widsdatathon2025:thread:555667:opening",
+        "widsdatathon2025:thread:555667:3100192",
+        "widsdatathon2025:thread:555667:3100095",
+        "widsdatathon2025:thread:555667:3100049",
+        "widsdatathon2025:thread:555667:3092222",
+        "widsdatathon2025:thread:555667:3092142",
+        "widsdatathon2025:thread:555667:3091908",
+        "widsdatathon2025:thread:555667:3092145"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "555731",
+      "title": "Knowledge Graph (KG) of ADHD with LLMs",
+      "created_at": "2025-01-09T02:11:40.020Z",
+      "last_available_comment_at": "2025-02-20T19:00:14.437Z",
+      "source_ids": [
+        "widsdatathon2025:thread:555731:opening",
+        "widsdatathon2025:thread:555731:3129320",
+        "widsdatathon2025:thread:555731:3129547",
+        "widsdatathon2025:thread:555731:3129600",
+        "widsdatathon2025:thread:555731:3091997",
+        "widsdatathon2025:thread:555731:3092279"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "555810",
+      "title": "What's your best CV?",
+      "created_at": "2025-01-09T10:02:40.646Z",
+      "last_available_comment_at": "2025-03-17T07:50:47.130Z",
+      "source_ids": [
+        "widsdatathon2025:thread:555810:opening",
+        "widsdatathon2025:thread:555810:3123761",
+        "widsdatathon2025:thread:555810:3100530",
+        "widsdatathon2025:thread:555810:3151714",
+        "widsdatathon2025:thread:555810:3151893"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "556262",
+      "title": "Do we collectively need 4 months for the competition?",
+      "created_at": "2025-01-12T10:00:00.431Z",
+      "last_available_comment_at": "2025-01-27T21:08:22.350Z",
+      "source_ids": [
+        "widsdatathon2025:thread:556262:opening",
+        "widsdatathon2025:thread:556262:3108589",
+        "widsdatathon2025:thread:556262:3108604",
+        "widsdatathon2025:thread:556262:3108612"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "556343",
+      "title": "Do we need to even consider the LB score while submitting models?",
+      "created_at": "2025-01-12T19:00:42.412Z",
+      "last_available_comment_at": "2025-01-13T11:39:33.623Z",
+      "source_ids": [
+        "widsdatathon2025:thread:556343:opening",
+        "widsdatathon2025:thread:556343:3095306",
+        "widsdatathon2025:thread:556343:3095474"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "557097",
+      "title": "What is your best model so far?",
+      "created_at": "2025-01-16T20:52:08.556Z",
+      "last_available_comment_at": "2025-02-14T06:51:02.570Z",
+      "source_ids": [
+        "widsdatathon2025:thread:557097:opening",
+        "widsdatathon2025:thread:557097:3123760",
+        "widsdatathon2025:thread:557097:3098867"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "558181",
+      "title": "Kaggle Starter Notes",
+      "created_at": "2025-01-23T17:36:00.577Z",
+      "last_available_comment_at": "2025-01-23T21:18:12.623Z",
+      "source_ids": [
+        "widsdatathon2025:thread:558181:opening",
+        "widsdatathon2025:thread:558181:3103627",
+        "widsdatathon2025:thread:558181:3104714"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "561426",
+      "title": "elimination rules",
+      "created_at": "2025-02-06T04:04:40.079Z",
+      "last_available_comment_at": "2025-02-06T06:53:56.347Z",
+      "source_ids": [
+        "widsdatathon2025:thread:561426:opening",
+        "widsdatathon2025:thread:561426:3116650"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "562266",
+      "title": "What insights have you discovered in the WiDS Datathon?",
+      "created_at": "2025-02-10T21:51:12.155Z",
+      "last_available_comment_at": "2025-03-04T21:39:45.507Z",
+      "source_ids": [
+        "widsdatathon2025:thread:562266:opening",
+        "widsdatathon2025:thread:562266:3140721",
+        "widsdatathon2025:thread:562266:3120791"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "562271",
+      "title": "Do you guys impute the NA value in test set? Idea to handle multi-label class imbalanced?",
+      "created_at": "2025-02-10T22:57:32.935Z",
+      "last_available_comment_at": "2025-02-14T06:44:41.327Z",
+      "source_ids": [
+        "widsdatathon2025:thread:562271:opening",
+        "widsdatathon2025:thread:562271:3123752"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "562794",
+      "title": "Steps to Register a Team",
+      "created_at": "2025-02-13T10:55:09.302Z",
+      "last_available_comment_at": "2025-02-14T12:00:46.533Z",
+      "source_ids": [
+        "widsdatathon2025:thread:562794:opening",
+        "widsdatathon2025:thread:562794:3123746",
+        "widsdatathon2025:thread:562794:3123946"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "562905",
+      "title": "about cheating",
+      "created_at": "2025-02-14T03:56:29.788Z",
+      "last_available_comment_at": "2025-02-26T19:02:17.563Z",
+      "source_ids": [
+        "widsdatathon2025:thread:562905:opening",
+        "widsdatathon2025:thread:562905:3123677",
+        "widsdatathon2025:thread:562905:3134862"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "562937",
+      "title": "ValueError: y should be a 1d array, got an array of shape (1213, 2) instead.",
+      "created_at": "2025-02-14T08:29:11.248Z",
+      "last_available_comment_at": "2025-02-14T11:37:26.627Z",
+      "source_ids": [
+        "widsdatathon2025:thread:562937:opening",
+        "widsdatathon2025:thread:562937:3123832",
+        "widsdatathon2025:thread:562937:3123928"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "563232",
+      "title": "looking for teammate",
+      "created_at": "2025-02-16T04:09:30.940Z",
+      "last_available_comment_at": "2025-02-24T02:56:39.883Z",
+      "source_ids": [
+        "widsdatathon2025:thread:563232:opening",
+        "widsdatathon2025:thread:563232:3127278",
+        "widsdatathon2025:thread:563232:3132277"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "563806",
+      "title": "may i ask if parent 2 is the mother?",
+      "created_at": "2025-02-19T07:57:49.592Z",
+      "last_available_comment_at": "2025-03-28T19:40:20.747Z",
+      "source_ids": [
+        "widsdatathon2025:thread:563806:opening",
+        "widsdatathon2025:thread:563806:3128084",
+        "widsdatathon2025:thread:563806:3162093"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "566716",
+      "title": "Looking for teammates ",
+      "created_at": "2025-03-06T16:28:35.225Z",
+      "last_available_comment_at": "2025-03-24T19:08:56.837Z",
+      "source_ids": [
+        "widsdatathon2025:thread:566716:opening",
+        "widsdatathon2025:thread:566716:3158676",
+        "widsdatathon2025:thread:566716:3158104",
+        "widsdatathon2025:thread:566716:3148822",
+        "widsdatathon2025:thread:566716:3148870",
+        "widsdatathon2025:thread:566716:3148882",
+        "widsdatathon2025:thread:566716:3144837",
+        "widsdatathon2025:thread:566716:3144961",
+        "widsdatathon2025:thread:566716:3145512",
+        "widsdatathon2025:thread:566716:3144835",
+        "widsdatathon2025:thread:566716:3143349",
+        "widsdatathon2025:thread:566716:3144964",
+        "widsdatathon2025:thread:566716:3145622",
+        "widsdatathon2025:thread:566716:3145626",
+        "widsdatathon2025:thread:566716:3145725",
+        "widsdatathon2025:thread:566716:3145746",
+        "widsdatathon2025:thread:566716:3145805",
+        "widsdatathon2025:thread:566716:3146273",
+        "widsdatathon2025:thread:566716:3146274"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "567471",
+      "title": "Deepnote - Error to execute code at this particular cell",
+      "created_at": "2025-03-10T13:37:47.892Z",
+      "last_available_comment_at": "2025-04-07T18:39:10.447Z",
+      "source_ids": [
+        "widsdatathon2025:thread:567471:opening",
+        "widsdatathon2025:thread:567471:3172777",
+        "widsdatathon2025:thread:567471:3173307"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "567714",
+      "title": "Do the Train and Test fMRI Connectomes have different distributions?",
+      "created_at": "2025-03-11T16:49:48.137Z",
+      "last_available_comment_at": "2025-03-27T21:46:29.167Z",
+      "source_ids": [
+        "widsdatathon2025:thread:567714:opening",
+        "widsdatathon2025:thread:567714:3147745",
+        "widsdatathon2025:thread:567714:3149584",
+        "widsdatathon2025:thread:567714:3149721",
+        "widsdatathon2025:thread:567714:3161403"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "568035",
+      "title": "Node region of connectome matrix ",
+      "created_at": "2025-03-13T13:11:34.576Z",
+      "last_available_comment_at": "2025-03-27T21:51:04.567Z",
+      "source_ids": [
+        "widsdatathon2025:thread:568035:opening",
+        "widsdatathon2025:thread:568035:3161408"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "568251",
+      "title": "Looking for a team (preferably in EST time zone)",
+      "created_at": "2025-03-14T19:52:11.180Z",
+      "last_available_comment_at": "2025-03-14T19:52:11.180Z",
+      "source_ids": [
+        "widsdatathon2025:thread:568251:opening"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "568458",
+      "title": "Do we need to submit our notebooks along with the test dataset predictions?",
+      "created_at": "2025-03-16T03:06:48.771Z",
+      "last_available_comment_at": "2025-03-16T07:08:37.900Z",
+      "source_ids": [
+        "widsdatathon2025:thread:568458:opening",
+        "widsdatathon2025:thread:568458:3150956",
+        "widsdatathon2025:thread:568458:3150984"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "568480",
+      "title": "Which F1-Score is being used for evaluation?",
+      "created_at": "2025-03-16T07:12:33.407Z",
+      "last_available_comment_at": "2025-03-28T04:20:37.717Z",
+      "source_ids": [
+        "widsdatathon2025:thread:568480:opening",
+        "widsdatathon2025:thread:568480:3158098",
+        "widsdatathon2025:thread:568480:3161402",
+        "widsdatathon2025:thread:568480:3161529",
+        "widsdatathon2025:thread:568480:3156154"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "568854",
+      "title": "model restriction",
+      "created_at": "2025-03-18T11:02:37.407Z",
+      "last_available_comment_at": "2025-04-21T18:36:23.727Z",
+      "source_ids": [
+        "widsdatathon2025:thread:568854:opening",
+        "widsdatathon2025:thread:568854:3161400",
+        "widsdatathon2025:thread:568854:3169931",
+        "widsdatathon2025:thread:568854:3184170",
+        "widsdatathon2025:thread:568854:3160740"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "569799",
+      "title": "Looking for a Team",
+      "created_at": "2025-03-24T08:54:26.466Z",
+      "last_available_comment_at": "2025-03-24T19:08:48.463Z",
+      "source_ids": [
+        "widsdatathon2025:thread:569799:opening",
+        "widsdatathon2025:thread:569799:3158675",
+        "widsdatathon2025:thread:569799:3158159"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "573511",
+      "title": "Importance of TRAIN_FUNCTIONAL_CONNECTOME_MATRICES dataset",
+      "created_at": "2025-04-16T03:45:47.930Z",
+      "last_available_comment_at": "2025-04-24T02:41:13.470Z",
+      "source_ids": [
+        "widsdatathon2025:thread:573511:opening",
+        "widsdatathon2025:thread:573511:3182523",
+        "widsdatathon2025:thread:573511:3184286",
+        "widsdatathon2025:thread:573511:3185925"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "574023",
+      "title": "How to determine First-Timer for a team?",
+      "created_at": "2025-04-19T13:38:23.087Z",
+      "last_available_comment_at": "2025-04-21T18:33:09.630Z",
+      "source_ids": [
+        "widsdatathon2025:thread:574023:opening",
+        "widsdatathon2025:thread:574023:3184165",
+        "widsdatathon2025:thread:574023:3182541"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "574108",
+      "title": "External data - Schafer 200 atlas ",
+      "created_at": "2025-04-20T01:55:25.145Z",
+      "last_available_comment_at": "2025-04-25T11:15:42.833Z",
+      "source_ids": [
+        "widsdatathon2025:thread:574108:opening",
+        "widsdatathon2025:thread:574108:3186968",
+        "widsdatathon2025:thread:574108:3184166"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "574163",
+      "title": "Cheating should be remove on LB",
+      "created_at": "2025-04-20T11:53:06.053Z",
+      "last_available_comment_at": "2025-04-30T04:10:02.067Z",
+      "source_ids": [
+        "widsdatathon2025:thread:574163:opening",
+        "widsdatathon2025:thread:574163:3184163",
+        "widsdatathon2025:thread:574163:3190030"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "575336",
+      "title": "Inquiry about the competition results and TRAIN_NEW data",
+      "created_at": "2025-04-27T20:00:51.832Z",
+      "last_available_comment_at": "2025-04-29T20:26:28.040Z",
+      "source_ids": [
+        "widsdatathon2025:thread:575336:opening",
+        "widsdatathon2025:thread:575336:3189567",
+        "widsdatathon2025:thread:575336:3188684",
+        "widsdatathon2025:thread:575336:3188864",
+        "widsdatathon2025:thread:575336:3189018",
+        "widsdatathon2025:thread:575336:3189059",
+        "widsdatathon2025:thread:575336:3189570",
+        "widsdatathon2025:thread:575336:3189812",
+        "widsdatathon2025:thread:575336:3189826"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "575352",
+      "title": "Final Submission Questions",
+      "created_at": "2025-04-28T00:31:55.929Z",
+      "last_available_comment_at": "2025-04-29T00:11:48.090Z",
+      "source_ids": [
+        "widsdatathon2025:thread:575352:opening",
+        "widsdatathon2025:thread:575352:3188682",
+        "widsdatathon2025:thread:575352:3188733",
+        "widsdatathon2025:thread:575352:3188846",
+        "widsdatathon2025:thread:575352:3188895",
+        "widsdatathon2025:thread:575352:3189207"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "575444",
+      "title": "Is ~.72 a limit in weighted F1 due to the lack of (good) predictors for Sex_F?",
+      "created_at": "2025-04-28T17:05:55.946Z",
+      "last_available_comment_at": "2025-04-29T13:11:02.013Z",
+      "source_ids": [
+        "widsdatathon2025:thread:575444:opening",
+        "widsdatathon2025:thread:575444:3189606"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "575841",
+      "title": "competition winners ",
+      "created_at": "2025-05-01T06:47:16.418Z",
+      "last_available_comment_at": "2025-05-01T16:40:18.810Z",
+      "source_ids": [
+        "widsdatathon2025:thread:575841:opening",
+        "widsdatathon2025:thread:575841:3190907",
+        "widsdatathon2025:thread:575841:3190939",
+        "widsdatathon2025:thread:575841:3191340"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "575914",
+      "title": "about the leaderboard",
+      "created_at": "2025-05-01T14:25:14.180Z",
+      "last_available_comment_at": "2025-05-01T17:27:07.513Z",
+      "source_ids": [
+        "widsdatathon2025:thread:575914:opening",
+        "widsdatathon2025:thread:575914:3191209",
+        "widsdatathon2025:thread:575914:3191276",
+        "widsdatathon2025:thread:575914:3191374",
+        "widsdatathon2025:thread:575914:3191396",
+        "widsdatathon2025:thread:575914:3191298"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "576049",
+      "title": "Can leaderboard still be changed ",
+      "created_at": "2025-05-02T11:35:55.236Z",
+      "last_available_comment_at": "2025-05-02T15:37:05.860Z",
+      "source_ids": [
+        "widsdatathon2025:thread:576049:opening",
+        "widsdatathon2025:thread:576049:3192117",
+        "widsdatathon2025:thread:576049:3192214"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "576088",
+      "title": "Submission Missing from Final Leaderboard ",
+      "created_at": "2025-05-02T16:03:26.349Z",
+      "last_available_comment_at": "2025-05-03T09:07:57.680Z",
+      "source_ids": [
+        "widsdatathon2025:thread:576088:opening",
+        "widsdatathon2025:thread:576088:3192568",
+        "widsdatathon2025:thread:576088:3192238",
+        "widsdatathon2025:thread:576088:3192240",
+        "widsdatathon2025:thread:576088:3192288",
+        "widsdatathon2025:thread:576088:3192343",
+        "widsdatathon2025:thread:576088:3192698"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "576112",
+      "title": "WiDS Datathon 1st Place Winner",
+      "created_at": "2025-05-02T19:10:24.768Z",
+      "last_available_comment_at": "2025-05-10T07:22:22.477Z",
+      "source_ids": [
+        "widsdatathon2025:thread:576112:opening",
+        "widsdatathon2025:thread:576112:3198093",
+        "widsdatathon2025:thread:576112:3198147",
+        "widsdatathon2025:thread:576112:3193828",
+        "widsdatathon2025:thread:576112:3194100",
+        "widsdatathon2025:thread:576112:3192473",
+        "widsdatathon2025:thread:576112:3192566",
+        "widsdatathon2025:thread:576112:3198865",
+        "widsdatathon2025:thread:576112:3198911",
+        "widsdatathon2025:thread:576112:3197048",
+        "widsdatathon2025:thread:576112:3197072",
+        "widsdatathon2025:thread:576112:3192649",
+        "widsdatathon2025:thread:576112:3192664",
+        "widsdatathon2025:thread:576112:3192670",
+        "widsdatathon2025:thread:576112:3192677",
+        "widsdatathon2025:thread:576112:3192678",
+        "widsdatathon2025:thread:576112:3192592",
+        "widsdatathon2025:thread:576112:3192590"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "576172",
+      "title": "Is there any award for posting solutions?",
+      "created_at": "2025-05-03T07:55:20.664Z",
+      "last_available_comment_at": "2025-05-03T07:55:20.664Z",
+      "source_ids": [
+        "widsdatathon2025:thread:576172:opening"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "576335",
+      "title": "Connectome correlation matrix atlas",
+      "created_at": "2025-05-04T13:02:11.562Z",
+      "last_available_comment_at": "2025-05-05T11:59:46.230Z",
+      "source_ids": [
+        "widsdatathon2025:thread:576335:opening",
+        "widsdatathon2025:thread:576335:3194102"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "576579",
+      "title": "13th Place Solution: Simple Models, Smart Features",
+      "created_at": "2025-05-06T00:08:00.550Z",
+      "last_available_comment_at": "2025-05-07T09:12:26.593Z",
+      "source_ids": [
+        "widsdatathon2025:thread:576579:opening",
+        "widsdatathon2025:thread:576579:3196652",
+        "widsdatathon2025:thread:576579:3195277",
+        "widsdatathon2025:thread:576579:3194884"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "578207",
+      "title": "WiDS Datathon Top First Timer Team",
+      "created_at": "2025-05-09T09:46:38.648Z",
+      "last_available_comment_at": "2025-05-10T07:34:06.510Z",
+      "source_ids": [
+        "widsdatathon2025:thread:578207:opening",
+        "widsdatathon2025:thread:578207:3198370",
+        "widsdatathon2025:thread:578207:3198376",
+        "widsdatathon2025:thread:578207:3198916",
+        "widsdatathon2025:thread:578207:3198343",
+        "widsdatathon2025:thread:578207:3198348",
+        "widsdatathon2025:thread:578207:3198360",
+        "widsdatathon2025:thread:578207:3198364",
+        "widsdatathon2025:thread:578207:3198365"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "578280",
+      "title": "Congratulations WiDS Datathon 2025 Participants! Winners announcement",
+      "created_at": "2025-05-09T18:43:04.663Z",
+      "last_available_comment_at": "2025-05-09T18:43:04.663Z",
+      "source_ids": [
+        "widsdatathon2025:thread:578280:opening"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "578362",
+      "title": "WiDS Datathon 5th Place Winner",
+      "created_at": "2025-05-10T09:59:42.346Z",
+      "last_available_comment_at": "2025-05-15T20:28:13.267Z",
+      "source_ids": [
+        "widsdatathon2025:thread:578362:opening",
+        "widsdatathon2025:thread:578362:3202646",
+        "widsdatathon2025:thread:578362:3202742",
+        "widsdatathon2025:thread:578362:3201118",
+        "widsdatathon2025:thread:578362:3202310"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "578756",
+      "title": "WiDS Datathon 4th place winner",
+      "created_at": "2025-05-13T04:39:47.880Z",
+      "last_available_comment_at": "2025-05-13T04:39:47.880Z",
+      "source_ids": [
+        "widsdatathon2025:thread:578756:opening"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "578901",
+      "title": "WiDS Datathon Top High School Team",
+      "created_at": "2025-05-13T23:42:05.827Z",
+      "last_available_comment_at": "2025-05-13T23:42:05.827Z",
+      "source_ids": [
+        "widsdatathon2025:thread:578901:opening"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "578923",
+      "title": "WiDS Datathon 3th Place Winner",
+      "created_at": "2025-05-14T05:06:22.135Z",
+      "last_available_comment_at": "2025-05-14T05:06:22.135Z",
+      "source_ids": [
+        "widsdatathon2025:thread:578923:opening"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "578992",
+      "title": "WiDS Datathon 2025 – Second Student Team",
+      "created_at": "2025-05-14T15:09:57.580Z",
+      "last_available_comment_at": "2025-05-14T15:09:57.580Z",
+      "source_ids": [
+        "widsdatathon2025:thread:578992:opening"
+      ],
+      "stage1_status": "complete"
+    }
+  ],
+  "document_inventory": [
+    {
+      "source_id": "widsdatathon2025:page:0:data-description",
+      "page_name": "data-description",
+      "url": "https://www.kaggle.com/competitions/widsdatathon2025/overview/data-description",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T12:51:57.760280+00:00"
+    },
+    {
+      "source_id": "widsdatathon2025:page:1:Description",
+      "page_name": "Description",
+      "url": "https://www.kaggle.com/competitions/widsdatathon2025/overview/Description",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T12:51:57.760280+00:00"
+    },
+    {
+      "source_id": "widsdatathon2025:page:2:Dataset 2025 Partners",
+      "page_name": "Dataset 2025 Partners",
+      "url": "https://www.kaggle.com/competitions/widsdatathon2025/overview/Dataset 2025 Partners",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T12:51:57.760280+00:00"
+    },
+    {
+      "source_id": "widsdatathon2025:page:3:rules",
+      "page_name": "rules",
+      "url": "https://www.kaggle.com/competitions/widsdatathon2025/overview/rules",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T12:51:57.760280+00:00"
+    },
+    {
+      "source_id": "widsdatathon2025:page:4:abstract",
+      "page_name": "abstract",
+      "url": "https://www.kaggle.com/competitions/widsdatathon2025/overview/abstract",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T12:51:57.760280+00:00"
+    },
+    {
+      "source_id": "widsdatathon2025:page:5:foundational-rules",
+      "page_name": "foundational-rules",
+      "url": "https://www.kaggle.com/competitions/widsdatathon2025/overview/foundational-rules",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T12:51:57.760280+00:00"
+    },
+    {
+      "source_id": "widsdatathon2025:page:6:Evaluation",
+      "page_name": "Evaluation",
+      "url": "https://www.kaggle.com/competitions/widsdatathon2025/overview/Evaluation",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T12:51:57.760280+00:00"
+    },
+    {
+      "source_id": "widsdatathon2025:page:7:Tutorials & Resources",
+      "page_name": "Tutorials & Resources",
+      "url": "https://www.kaggle.com/competitions/widsdatathon2025/overview/Tutorials & Resources",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T12:51:57.760280+00:00"
+    },
+    {
+      "source_id": "widsdatathon2025:page:8:Team Formation",
+      "page_name": "Team Formation",
+      "url": "https://www.kaggle.com/competitions/widsdatathon2025/overview/Team Formation",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T12:51:57.760280+00:00"
+    },
+    {
+      "source_id": "widsdatathon2025:page:9:Awards & Recognition",
+      "page_name": "Awards & Recognition",
+      "url": "https://www.kaggle.com/competitions/widsdatathon2025/overview/Awards & Recognition",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T12:51:57.760280+00:00"
+    },
+    {
+      "source_id": "widsdatathon2025:page:10:Timeline",
+      "page_name": "Timeline",
+      "url": "https://www.kaggle.com/competitions/widsdatathon2025/overview/Timeline",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T12:51:57.760280+00:00"
+    }
+  ],
+  "coverage": {
+    "stage1_statuses": {
+      "555516": "complete",
+      "555579": "complete",
+      "555667": "complete",
+      "555731": "complete",
+      "555810": "complete",
+      "556262": "complete",
+      "556343": "complete",
+      "557097": "complete",
+      "558181": "complete",
+      "561426": "complete",
+      "562266": "complete",
+      "562271": "complete",
+      "562794": "complete",
+      "562905": "complete",
+      "562937": "complete",
+      "563232": "complete",
+      "563806": "complete",
+      "566716": "complete",
+      "567471": "complete",
+      "567714": "complete",
+      "568035": "complete",
+      "568251": "complete",
+      "568458": "complete",
+      "568480": "complete",
+      "568854": "complete",
+      "569799": "complete",
+      "573511": "complete",
+      "574023": "complete",
+      "574108": "complete",
+      "574163": "complete",
+      "575336": "complete",
+      "575352": "complete",
+      "575444": "complete",
+      "575841": "complete",
+      "575914": "complete",
+      "576049": "complete",
+      "576088": "complete",
+      "576112": "complete",
+      "576172": "complete",
+      "576335": "complete",
+      "576579": "complete",
+      "578207": "complete",
+      "578280": "complete",
+      "578362": "complete",
+      "578756": "complete",
+      "578901": "complete",
+      "578923": "complete",
+      "578992": "complete"
+    },
+    "topic_listing_complete": true,
+    "notes": "Inventories provide references; grouping does not validate ambiguity."
+  }
+}

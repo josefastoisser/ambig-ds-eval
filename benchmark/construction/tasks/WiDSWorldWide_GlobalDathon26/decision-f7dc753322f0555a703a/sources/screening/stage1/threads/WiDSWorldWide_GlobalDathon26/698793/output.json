@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "competition_id": "WiDSWorldWide_GlobalDathon26",
+  "decision": "no_candidate_found",
+  "coverage_limitations": [
+    "Task documents are incomplete; supplied pages are current snapshots with unknown publication and version dates.",
+    "Discussion coverage is marked complete for current API content, but historical edits, deletions, and organizer roles are not recoverable.",
+    "Public data, code, and external linked content are not supplied."
+  ],
+  "candidates": [],
+  "exclusion_summary": "The supplied discussion is a solution write-up describing modeling, ensembling, monotonicity enforcement, and a 72h probability override that improved leaderboard performance. It contains no human request to clarify the evaluation specification; the leaderboard observation alone does not qualify. Task-page descriptions and rhetorical operational questions are not participant clarification requests."
+}

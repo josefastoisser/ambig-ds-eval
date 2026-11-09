@@ -1,0 +1,152 @@
+{
+  "schema_version": "2.3",
+  "competition_id": "informs-ras-2026-problem-solving-competition",
+  "group_id": "decision-5945f7915b013b3a137c",
+  "assessment": {
+    "group_id": "decision-5945f7915b013b3a137c",
+    "evaluation_decision": "Whether same-endpoint link IDs provide independent capacity resources, or evaluation treats those records as duplicates of one usable link.",
+    "human_question": {
+      "status": "observed",
+      "summary": "Participants requested confirmation that parallel records represent distinct infrastructure, then explicitly asked whether each record has its own capacity or whether only one link between the nodes should remain.",
+      "evidence": [
+        {
+          "source_id": "informs-ras-2026-problem-solving-competition:thread:701759:3476029",
+          "quote": "<p>I am assuming that these are correct and that there is more than one link between certain nodes as per this dataset (i.e. something like parallel tracks, with distinct physical infrastructure.)</p>\n<p>[Requesting organizers to confirm my assumption, and further comment if necessary.]</p>"
+        },
+        {
+          "source_id": "informs-ras-2026-problem-solving-competition:thread:723558:opening",
+          "quote": "<p>Which one should we trust as the ground truth for our computation? Are these intended as parallel links, or should we apply some deduplication rule (e.g., keep the shortest length or the smallest link_id)?</p>"
+        },
+        {
+          "source_id": "informs-ras-2026-problem-solving-competition:thread:723558:3500229",
+          "quote": "<p>I was considering these as parallel links and therefore each link had its own capacity.</p>\n<p>Could you clarify that these are actually duplicate entries in the data: in which case we will need to consider atmost one link between nodes and therefore the volume addition due to the other link won't be there anymore!</p>"
+        }
+      ]
+    },
+    "pre_clarification_point": "2026-07-18T21:44:07.753Z, informs-ras-2026-problem-solving-competition:thread:723558:3500229, before the July 25 reply; June questions are supporting context, not an established identical-release replay.",
+    "evidence": [
+      {
+        "source_id": "informs-ras-2026-problem-solving-competition:thread:704289:3474447",
+        "quote": "<p>For all links, please use the given capacity value directly.  </p>",
+        "supports": "A June reply instructed use of supplied capacities, but did not explicitly settle whether same-endpoint records are independent capacity resources."
+      },
+      {
+        "source_id": "informs-ras-2026-problem-solving-competition:thread:723558:3494684",
+        "quote": "<li>Duplicate links are not an issue; you can choose either one.</li>",
+        "supports": "The July 10 reply permits either record but does not explicitly explain simultaneous capacity accounting."
+      },
+      {
+        "source_id": "informs-ras-2026-problem-solving-competition:thread:723558:3503219",
+        "quote": "<p>To clarify, participants should use the released <code>link.csv</code> as provided and should not apply any deduplication or merging rule on their own. The validator/metric follows the released link records by <code>link_id</code>.</p>",
+        "supports": "The July 25 reply explicitly describes record-based evaluation without deduplication; its author's authority is not independently established."
+      },
+      {
+        "source_id": "informs-ras-2026-problem-solving-competition:thread:717607:opening",
+        "quote": "<p>We have released Version 2.0 of the competition data and validators. This version fixes previously identified issues and incorporates feedback from participants. Please refer to the update logs in each file for the detailed changes.</p>",
+        "supports": "A release boundary separates the June and July questions, preventing an assumed continuous scoring specification."
+      },
+      {
+        "source_id": "informs-ras-2026-problem-solving-competition:page:2:Description",
+        "quote": "**C5. Link Throughput Capacity:** The total volume of all blocks traversing a physical link must not exceed the link throughput capacity.",
+        "supports": "The current task wording supplies the capacity constraint for reconstruction, not proof of its historical wording."
+      },
+      {
+        "source_id": "informs-ras-2026-problem-solving-competition:page:5:Solution Output Format",
+        "quote": "| physical_path_links   | string | Sequence of link_ids traversed, e.g. \"8\"                              |",
+        "supports": "The current output schema supports preserving explicit link IDs across the proposed matched packages."
+      }
+    ],
+    "history": {
+      "verification": "partial",
+      "before": "Recovered discussions establish an actual capacity-identity question and earlier instructions to use given capacities and choose either link. Local validation tools had reportedly been released, so omission cannot be inferred without their contents. Historical task pages, release-specific link files, and validator code were not inspected. The July 10 wording is compatible with separate record selection but does not itself settle aggregate capacity accounting. Current pages cannot silently enter the July evidence set, and discussion edit history is unknown.",
+      "reply": "The June 21 response promises to double-check rather than answers the question. The July 25 response explicitly says not to deduplicate and describes evaluation by link_id, explaining that the July 10 response concerned route choice. Peiran Han's role is recorded as unknown. Signatures and release announcements suggest an organizing connection but do not independently verify authority. The reply presents itself as explanation of an existing rule, not a replacement, but code continuity is unverified.",
+      "classification": [
+        "uncertain_history"
+      ]
+    },
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": {
+      "verdict": "insufficient_evidence",
+      "reason": "Two substantive families are grounded in the questions and replies, but their membership in historical Theta(E_before) is not established. Available validator code may already have fixed record identity. The July 10 answer also weighs against interpreting route selection as mandatory deduplication. Participant confusion establishes a question, not historical omission. A labeled reconstruction can nevertheless compare independent capacity resources against one usable resource per endpoint pair.",
+      "interpretations": [
+        {
+          "id": "A",
+          "rule": "Proposed record-based evaluation: preserve every released link_id; validate each submitted traversal against that record; calculate distance from its length; accumulate load separately for each link_id and enforce that record's supplied capacity.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "informs-ras-2026-problem-solving-competition:thread:723558:3503219",
+            "informs-ras-2026-problem-solving-competition:thread:723558:3500229",
+            "informs-ras-2026-problem-solving-competition:page:2:Description"
+          ],
+          "why_compatible": "Supported for the proposed reconstruction by the explicit no-deduplication reply and the participant's independent-capacity interpretation. Historical availability and actual implementation are not verified."
+        },
+        {
+          "id": "B",
+          "rule": "Proposed canonical-record deduplication: group records by ordered (from_node_id, to_node_id), retain the smallest-link_id record in each group, use only its supplied length and capacity, and mark any route using a discarded ID as a route-validity violation.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "informs-ras-2026-problem-solving-competition:thread:723558:opening",
+            "informs-ras-2026-problem-solving-competition:thread:723558:3500229"
+          ],
+          "why_compatible": "The opening explicitly proposes keeping the smallest link_id, and the follow-up proposes at most one link and loss of extra capacity. Ordered grouping and discarded-ID rejection are researcher instantiations, not documented evaluator policy. This is defensible as a proposed alternative, not established as historically permissible."
+        }
+      ]
+    },
+    "reconstruction": {
+      "status": "needs_researcher_specification",
+      "route": "discussion_grounded",
+      "researcher_choices": [
+        "Focus on the July decision; use June evidence as context without assuming unchanged link semantics across releases.",
+        "Use A as the default proposed resolved specification, without calling it an authoritative Kaggle answer.",
+        "For proposed B, select the explicitly suggested smallest-link_id canonical record; group by ordered endpoints and reject discarded IDs rather than silently aliasing them.",
+        "Keep released input rows, demand/reference facts, submitted JSON fields, and candidate outputs identical. B changes evaluator interpretation, not the files or reference demands.",
+        "Hold all non-link constraints, commodity conventions, cost coefficients, shortest-path conventions, and aggregation fixed across evaluators.",
+        "Pending: freeze a complete common scalar scoring treatment of route and capacity violations. The current feasibility rejection, stress scoring, and case-coverage description do not supply an exact implementable invalid-case ranking rule.",
+        "Pending: select one fixed release and instance for the proposed package, then verify its link records and base evaluator conventions before making task-specific consequence claims.",
+        "Do not include the participant questions or researcher evidence bundle in agent-facing task evidence. Any removal of an explicit answer or revealing evaluator code from a supplied task package must be labeled a researcher intervention, not historical replay."
+      ],
+      "ambiguous_package": "Prepare a clearly labeled task reconstruction with one fixed network, demands, settings, output schema, objective, and all unrelated constraints. State C5 in terms of a physical link and retain link IDs in the output schema, without specifying whether same-endpoint records are independent capacity resources or duplicate records. Preserve the same original input rows in both packages. Do not provide discussion questions to the agent or claim that this wording exhausts historically available evidence.",
+      "resolved_addition": "Proposed researcher specification A: Preserve every released link_id without merging or deduplication. Validate routes and calculate distance using the selected records; accumulate and constrain throughput separately by link_id using each record's capacity. This proposal is inspired by the July 25 reply but is not a verified authoritative resolution.",
+      "matched_comparison_blockers": [
+        "A common, complete higher-is-better score for route/capacity violations and case failures remains to be frozen; a feasibility difference alone is not yet a scalar ranking witness.",
+        "The fixed release/instance and common base evaluator conventions remain to be selected and checked."
+      ],
+      "missing_sources": [
+        "Release-specific link.csv files and validator/scoring code, including the July v2.0/v2.1 packages and their READMEs.",
+        "Historical task-page versions and discussion edit histories.",
+        "Independent organizer-role evidence for the July 25 reply author.",
+        "The June participant's externally linked parallel-record list; it was not inspected."
+      ]
+    },
+    "consequence": {
+      "status": "plausible_unverified",
+      "mechanism": "A cheaper output P could place separate blocks on different same-endpoint IDs, each within its individual capacity. A more expensive output Q could divert traffic onto other retained links. A may prefer P on cost, while B can invalidate P for discarded-ID use or insufficient single-link capacity and prefer Q if the common scoring convention penalizes such failures. Neither a historical scoring margin nor an actual task-output reversal has been measured.",
+      "evidence_or_witness": "The July 18 question explicitly identifies loss of additional capacity under deduplication. The July 7 opening reports concrete same-endpoint IDs, including 20 and 27, but supplies no capacities, traffic loads, candidate plans, or scalar score calculations. These reports support a mechanism, not a reproducible ranking witness.",
+      "empirical_check": "After freezing the base score and release, inspect same-endpoint groups and their capacities, then construct or recover two format-valid complete outputs on the identical instance: one exploiting separate IDs and one using retained IDs or diversions. Check all unrelated constraints, including minimum volume and circuitous limits. Score both unchanged files under A and B and report S_A(P)-S_A(Q), S_B(P)-S_B(Q), validity failures, loads, costs, and affected case coverage. Determine whether real demands and usable detours make the capacity distinction active. No margins are currently available; failure to find a reversal in a small pool would not establish equivalence."
+    },
+    "prioritization": {
+      "fixed_annotations": true,
+      "policy_change_only": false,
+      "alternatives_supported": true,
+      "operationalizable": false,
+      "isolatable": true,
+      "reason": "Independent link-ID resources and canonical deduplication are explicitly grounded in the July discussion. They can be isolated as evaluator interpretations while preserving network rows, reference demands, output format, and unrelated conventions. However, the complete common scoring treatment of infeasible outputs and the fixed release/base evaluator remain pending. The question requests interpretation of an existing rule, not replacement of a confirmed rule."
+    },
+    "rq1_recommendation": "include_after_human_review",
+    "next_action": "Freeze the common feasibility-to-score convention and one release-specific base evaluator, then inspect parallel-link capacities and test two unchanged outputs. Independently verify reply authority before upgrading the historical resolution."
+  },
+  "upstream_corrections": [
+    "The July 25 reply supplies explicit no-deduplication wording, but author_role is unknown; the upstream answered flag must not become a verified authoritative clarification.",
+    "The documented explicit reply is dated July 25, beyond the group's stated July 18 question-period endpoint.",
+    "The June question asks about physical provenance as well as scoring implications. Retain only its link-identity/capacity relevance here; physical truth is not established by record-based evaluation.",
+    "June and July questions cross the announced v2.0/v2.1 release boundary. Their grouping does not establish continuity of the evaluator or historical ambiguity.",
+    "The July 10 choose-either reply and June use-given-capacity reply must be considered in E_before; neither should be omitted to manufacture two historically compatible rules.",
+    "Current C5 wording and output schemas support reconstruction but do not establish their wording or completeness before the questions. The external record list and validator code were not inspected."
+  ]
+}

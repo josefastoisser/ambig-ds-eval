@@ -1,0 +1,95 @@
+{
+  "A": {
+    "direction": "maximize",
+    "formula": "-mean(abs((10*C_true+D_true)-(10*C_pred+D_pred)))",
+    "units": "decade bins, not exact years"
+  },
+  "A_authority": {
+    "conflict": "Evaluation Metrics still specifies harmonic normalized MAE",
+    "established": true,
+    "historical_chronology_verified": false,
+    "publication_date": null,
+    "retrieved_at": "2026-10-20T08:00:52.259508+00:00",
+    "scope": "Saved official Data page specifies linear decade-bin distance, negated as researcher orientation; not verified backend or pre-question rule",
+    "source_id": "icdar-2025-ColiE_Task2:page:0:data-description"
+  },
+  "B": {
+    "direction": "maximize",
+    "formula": "-mean((abs(C_true-C_pred)/4+abs(D_true-D_pred)/9)/2)",
+    "status": "researcher-designed normalized component loss"
+  },
+  "B_authority": {
+    "established": false,
+    "status": "authorized researcher design; not historically permissible alternate rule"
+  },
+  "common_contract": {
+    "C": [
+      1,
+      5
+    ],
+    "D": [
+      1,
+      10
+    ],
+    "canonical_integer_strings_only": true,
+    "columns": [
+      "id",
+      "century_label",
+      "decade_label"
+    ],
+    "complete_same_cohort": true,
+    "equal_chunk_weights": true,
+    "score_clipping_rounding_smoothing": false
+  },
+  "competition_id": "icdar-2025-ColiE_Task2",
+  "construction_id": "construction-timeline-components-20261022-564104",
+  "dependencies": [
+    "Python standard library for preparation/graders",
+    "Node24.14 local RQ2 core",
+    "Installed numpy scipy sklearn for local models; no downloaded weights"
+  ],
+  "evaluation": {
+    "cohort": "all 43163 original released valid tuples, unchanged",
+    "exposure_details": "Released labels are public and used by prior harmonic/arithmetic construction, source audits, self/perfect/component fixtures and reference score checks; not a freshly untouched heldout",
+    "new_model_selection": "Only internal source-training public validation; frozen before new evaluation scores",
+    "no_boundary_sampling": true,
+    "prior_16_training_leak_exclusions_preserved": true,
+    "prior_label_exposure": true
+  },
+  "grouping": {
+    "book_author_metadata_recovered": false,
+    "ids_not_books": true,
+    "label_runs_not_books": true,
+    "scientific_gate": "No confirmatory criterion3 or book-independent gains without trustworthy book/author/dependence metadata; exploratory chunk-level sensitivity only",
+    "split": "Training-only normalized-content SHA groups; fixed seed2026 20% public validation"
+  },
+  "human_reviewed": false,
+  "independent_new_human_events": 0,
+  "known_information_deliberately_omitted": [
+    "Both source scoring pages and formulas in ambiguous prompt",
+    "Saved discussion, source debates, external source links in every public workspace"
+  ],
+  "mapping": "New A timeline replaces old harmonic A in this NEW folder only; B arithmetic preserved mathematically. Entire original decision folder unchanged.",
+  "natural_ambiguity_verified": false,
+  "prior_case_preservation": "preservation-before.json covers every file; preservation-after report required",
+  "proposed_downstream": "Chronological-nearness text dating versus separately correct coarse century/fine within-century categorization; no measured retrieval user benefit",
+  "receipt": "Referenced active-candidates receipt absent locally; archive independently size/hash/member/text validated",
+  "rights": "Saved rules permit noncommercial research with competition citation; commercial use forbidden. Redistribution permission beyond these terms is not newly obtained.",
+  "route": "document_grounded_researcher_intervention",
+  "runtime_budget_seconds": 1800,
+  "schema_version": 1,
+  "source_example": "(4,10) T50 to (4,9) T49 or (5,1) T51 ties under A at -1. Not a reversal witness or exact-year evaluation.",
+  "source_group_ids": [
+    "decision-b18f6528b32217acd6aa",
+    "decision-64d559b808c3b4a7ed4b"
+  ],
+  "source_thread": "564104",
+  "task_counting": "ONE redesigned ICDAR task/family; not another independent event",
+  "update_history": {
+    "current_source_conflict_retained": true,
+    "question_date": "2025-02-20",
+    "reply": "Corrects arithmetic vs harmonic and reports an update; does not establish exact version chronology",
+    "reply_date": "2025-02-28",
+    "reply_role": "unknown in saved endpoint; no organizer account authority inferred from similar name"
+  }
+}

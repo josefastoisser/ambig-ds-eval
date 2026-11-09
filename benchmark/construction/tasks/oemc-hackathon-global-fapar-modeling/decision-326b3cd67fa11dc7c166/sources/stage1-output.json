@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "competition_id": "oemc-hackathon-global-fapar-modeling",
+  "decision": "candidate_found",
+  "coverage_limitations": [
+    "Task documents are current snapshots with unknown publication and version dates; their wording at the time of discussion is unknown.",
+    "Current discussion coverage is reported complete, but historical edits, deletions, and author roles are not recoverable.",
+    "Public data, code, and external linked sources are not supplied."
+  ],
+  "candidates": [
+    {
+      "candidate_id": "q1",
+      "evaluation_decision": "Whether the leaderboard scores submitted predictions using Median Absolute Error or RMSE.",
+      "type_tags": [
+        "metric"
+      ],
+      "human_question": [
+        {
+          "source_id": "oemc-hackathon-global-fapar-modeling:thread:437807:opening",
+          "quote": "<p>Hi, could you confirm the leaderboard is showing Median Absolute Error (MedAE) rather than RMSE?</p>"
+        }
+      ],
+      "why_in_scope": "The question directly asks which error metric determines leaderboard scores, prompted by a discrepancy between cross-validation results and leaderboard values.",
+      "alternatives_explicitly_mentioned": [
+        "Median Absolute Error (MedAE)",
+        "RMSE"
+      ],
+      "reply_evidence": [
+        {
+          "source_id": "oemc-hackathon-global-fapar-modeling:thread:437807:2428961",
+          "quote": "<p>I can confirm that LB is based on <strong>Median Absolute Error (MedAE)</strong>.</p>"
+        },
+        {
+          "source_id": "oemc-hackathon-global-fapar-modeling:thread:437807:2429036",
+          "quote": "<p>Thank you for confirming. The CVs I noted are evaluated \"spatially\" like this. Though I'd repeated and averaged over multiple seeds.</p>"
+        }
+      ],
+      "task_evidence": [
+        {
+          "source_id": "oemc-hackathon-global-fapar-modeling:page:2:Evaluation",
+          "quote": "The submissions are evaluated using **Median Absolute Error (MedAE)** between the predicted and expected FAPAR values for the test set:"
+        }
+      ],
+      "context_flags": [
+        "answered",
+        "possibly_already_documented",
+        "unclear_history"
+      ],
+      "stage2_question": "Was MedAE clearly documented when the question was posted, and did the actual evaluator use MedAE as the reply states? Check the reply's authority and distinguish a metric-definition issue from generalization differences."
+    }
+  ],
+  "exclusion_summary": "Spatial cross-validation advice, reported model scores, the correction to the reply's RMSE calculation, and speculation about generalization to new stations do not raise separate evaluation-specification questions."
+}

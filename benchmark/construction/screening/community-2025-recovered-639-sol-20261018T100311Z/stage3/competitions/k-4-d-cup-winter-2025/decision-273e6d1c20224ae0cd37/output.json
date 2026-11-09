@@ -1,0 +1,136 @@
+{
+  "schema_version": "2.3",
+  "competition_id": "k-4-d-cup-winter-2025",
+  "group_id": "decision-273e6d1c20224ae0cd37",
+  "assessment": {
+    "group_id": "decision-273e6d1c20224ae0cd37",
+    "evaluation_decision": "Whether submissions must have row sums equal to one before category-wise mean AUC is computed, or may contain independent per-class scores.",
+    "human_question": {
+      "status": "observed",
+      "summary": "A participant asked whether row sums must equal one for scoring despite the stated mean of column-wise AUCs. The follow-up explained that row normalization can change within-column rankings.",
+      "evidence": [
+        {
+          "source_id": "k-4-d-cup-winter-2025:thread:559206:3106774",
+          "quote": "<p>評価の方法ですが、<br>\nもしかして行方向に和が1じゃないとスコアリングされないのでしょうか</p>\n<p>各カテゴリのAUCの平均（＝列ごとのAUCの平均）<br>\nであるならばどんな数値であってもスコアリングされるかと思ったのですが。。</p>"
+        }
+      ]
+    },
+    "pre_clarification_point": "2025-01-25T13:26:29.633Z, question 3106774, before reply 3106805 at 2025-01-25T14:10:11.153Z",
+    "evidence": [
+      {
+        "source_id": "k-4-d-cup-winter-2025:page:2:Evaluation",
+        "quote": "提出物は、カテゴリ別平均AUC（各カテゴリのAUCの平均）です。",
+        "supports": "The current Evaluation snapshot specifies category-wise mean AUC; its historical availability and wording are not verified."
+      },
+      {
+        "source_id": "k-4-d-cup-winter-2025:page:2:Evaluation",
+        "quote": "テストセットの各 `id` に対して、各カテゴリの確率を予測する必要があります。",
+        "supports": "The current page requests probabilities, which can motivate a simplex interpretation but does not explicitly specify row-sum validation or tolerance."
+      },
+      {
+        "source_id": "k-4-d-cup-winter-2025:thread:559206:3106805",
+        "quote": "今回はKaggleが提供しているものを使用しているため、行方向に和が1ではないとエラーになります。<br>\n私の方でも動作確認して、エラーを確認しました。",
+        "supports": "A reply reports an observed rejection of non-unit-sum rows. Neither evaluator configuration nor author authority is independently verified."
+      },
+      {
+        "source_id": "k-4-d-cup-winter-2025:thread:559206:3107130",
+        "quote": "<p>ありがとうございます！<br>\n例えば、ランキングそのものを与えたとして、<br>\n下記のようなデータは、行方向にスケーリングすると、<br>\n列の中での順序が崩れてしまいます。</p>",
+        "supports": "The participant's follow-up concerns the effect of submission-side normalization, not an independently specified evaluator transformation."
+      },
+      {
+        "source_id": "k-4-d-cup-winter-2025:thread:559382:3106773",
+        "quote": "diffですが、各クラスごとに予測確率と正解ラベルの差を計算しています。",
+        "supports": "The related thread discusses a visualization diagnostic, not row-sum validation or normalization."
+      }
+    ],
+    "history": {
+      "verification": "partial",
+      "before": "The dated question establishes that the participant understood evaluation as mean column-wise AUC and was uncertain about submission acceptance. Contemporary task-page versions, evaluator code, and other historical documentation are unavailable. Current probability wording and a unit-sum sample do not establish what was specified before the question.",
+      "reply": "On 2025-01-25, tetsu2131 reported testing and observing errors for rows not summing to one, then suggested submission-side normalization. The supplied role is unknown; assistance elsewhere in the thread does not verify organizer authority. On 2025-01-26, the participant supplied a complete numerical table showing a ranking concern. No subsequent clarification is recovered. Thread 559382 does not resolve this decision.",
+      "classification": [
+        "uncertain_history"
+      ]
+    },
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": {
+      "verdict": "insufficient_evidence",
+      "reason": "There is an observed uncertainty about submission validation and a reply reporting a constraint, but historical documentation and authority are not verified. The two discussion-grounded validation alternatives below do not establish two different scoring rules for outputs valid under both: both compute the same mean column-wise AUC. Submission-side normalization changes the submitted output and therefore does not itself satisfy the benchmark's fixed-output consequence criterion.",
+      "interpretations": [
+        {
+          "id": "A",
+          "rule": "Proposed validation specification: accept only finite per-class probabilities in [0,1] whose row sums equal one; reject other submissions rather than normalize them. For accepted submissions, compute the unweighted mean of four one-versus-rest ROC AUCs.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "k-4-d-cup-winter-2025:thread:559206:3106805",
+            "k-4-d-cup-winter-2025:page:2:Evaluation"
+          ],
+          "why_compatible": "This is a proposed operationalization of the reported row-sum error, not a verified historical evaluator specification. Bounds, exact equality, and one-versus-rest implementation are researcher conventions."
+        },
+        {
+          "id": "B",
+          "rule": "Proposed validation specification: accept finite independent per-class scores in [0,1] without a row-sum constraint and without normalization; compute the same unweighted mean of four one-versus-rest ROC AUCs.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "k-4-d-cup-winter-2025:thread:559206:3106774",
+            "k-4-d-cup-winter-2025:page:2:Evaluation"
+          ],
+          "why_compatible": "This operationalizes the participant's expectation of independent column-wise scoring, restricted by researchers to [0,1] to isolate row sums. Compatibility with the actual pre-question documentation is unknown."
+        }
+      ]
+    },
+    "reconstruction": {
+      "status": "exclude",
+      "route": "discussion_grounded",
+      "researcher_choices": [
+        "A is the default proposed validation specification, not an authoritative answer.",
+        "Restrict both proposed input domains to finite values in [0,1] to isolate the row-sum requirement.",
+        "Use exact unit row sums for the proposed A; historical numerical tolerance remains unknown.",
+        "Hold IDs, class order, reference annotations, evaluated rows, unweighted one-versus-rest AUC aggregation, and half-credit for tied positive-negative pairs fixed.",
+        "Restrict any numerical comparison to datasets with positive and negative annotations for every class.",
+        "Do not replace rejection with automatic evaluator normalization or assign rejected submissions an invented numerical penalty."
+      ],
+      "ambiguous_package": "For a discussion-grounded validation study only, supply the leaf-classification task, identical public data and annotations, the four-column CSV format, and mean category-wise AUC wording without the participant's question or reply. Treat the source wording as recovered evidence, not a verified historical replay. No prediction-scoring benchmark package is recommended because the supported alternatives only differ in acceptance.",
+      "resolved_addition": "Proposed researcher specification A: prediction entries must be finite values in [0,1] and each row must sum exactly to one. Nonconforming submissions are rejected, not normalized. Accepted submissions receive the unweighted mean of four one-versus-rest ROC AUCs.",
+      "matched_comparison_blockers": [
+        "For outputs valid under both proposed rules, the scores are identical. Non-unit-sum outputs are rejected under A and thus cannot furnish the required comparison of the same valid outputs.",
+        "No recovered source supports an evaluator that automatically normalizes submitted scores. Adding that behavior would invent a different scoring policy."
+      ],
+      "missing_sources": [
+        "Contemporaneous Evaluation and rules page versions.",
+        "Configured evaluator code or reproducible validation-error evidence, including row-sum tolerance.",
+        "Evidence verifying the reply author's authority and any dated evaluator changes.",
+        "Historical edits or additional clarifications not present in the recovered current discussion records."
+      ]
+    },
+    "consequence": {
+      "status": "rules_order_equivalent",
+      "mechanism": "A row-sum constraint can require participants to alter their outputs, and row normalization can change column rankings. However, rejection versus acceptance does not change numerical preferences between outputs valid under both rules. Both rules score such outputs identically.",
+      "evidence_or_witness": "Mathematical check using the table in comment 3107130: the second and fourth rows have sums 7 and 13. Their rust values are 3 and 4 before normalization, but 3/7 > 4/13 afterward, reversing that pair's order. This verifies a normalization effect on changed outputs, not a fixed-label, fixed-output scoring witness. On the common valid domain, S_A(P;Y)=S_B(P;Y) for every P, so every pairwise ranking margin is identical.",
+      "empirical_check": "On one fixed labeled validation set with all four classes represented, score identical unit-sum candidate matrices under both proposed rules and report each margin S(P;Y)-S(Q;Y); the between-rule margin difference must be zero. Separately, raw-versus-normalized predictions may be checked for AUC changes, but that measures altered outputs rather than consequential ambiguity under the benchmark definition. Actual task outputs and labels were not inspected."
+    },
+    "prioritization": {
+      "fixed_annotations": true,
+      "policy_change_only": false,
+      "alternatives_supported": false,
+      "operationalizable": true,
+      "isolatable": true,
+      "reason": "The question and reply support two operational submission-validation alternatives, and the constraint can be isolated while annotations and AUC conventions remain fixed. They do not support two substantive numerical scoring alternatives on their common valid-output domain. Automatic normalization would supply a different comparison but is not supported as evaluator behavior. Exclusion follows from this structural limitation, not missing historical archives."
+    },
+    "rq1_recommendation": "include_after_human_review",
+    "next_action": "Retain the observed request in the evaluation-question corpus as a submission-validation clarification, but exclude this pair from the fixed-output prediction-scoring benchmark. Retrieve evaluator evidence if historical classification as documented constraint, omission, or bug is needed."
+  },
+  "upstream_corrections": [
+    "The full numerical example in comment 3107130 is recovered in the supplied discussion; it should no longer be listed as missing. Historical edits or later unrecovered replies remain unknown.",
+    "Thread 559382 is about visualization of prediction-label differences and augmentation experiments; its recovered content does not support a row-normalization interpretation.",
+    "The reply reports rejection of non-unit-sum rows and suggests participant-side normalization. It does not establish automatic normalization by the evaluator.",
+    "The reply's normalization advice is not generally score-preserving: the recovered table contains a within-column order reversal after row normalization.",
+    "The candidate's answered flag does not establish verified organizer authority or authoritative resolution.",
+    "A normalization-induced AUC change compares different submitted matrices. It cannot by itself demonstrate consequential ambiguity for the same valid outputs under rejection-versus-acceptance rules."
+  ]
+}

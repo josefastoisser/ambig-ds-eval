@@ -1,0 +1,158 @@
+{
+  "schema_version": "2.3",
+  "competition_id": "retroviral-challenge-predict",
+  "group_id": "decision-5c2eebb336749b748a85",
+  "assessment": {
+    "group_id": "decision-5c2eebb336749b748a85",
+    "evaluation_decision": "Whether efficiency-based weights in the Weighted Spearman component of CLS use epsilon = 0.01 or epsilon = 0.1, with annotations and submitted predictions held fixed.",
+    "human_question": {
+      "status": "observed",
+      "summary": "Participants repeatedly asked which epsilon governed scoring when the external website reportedly specified 0.1 but GitHub and Kaggle specified 0.01. They also asked whether GitHub's evaluator matched Kaggle's scoring logic.",
+      "evidence": [
+        {
+          "source_id": "retroviral-challenge-predict:thread:684266:opening",
+          "quote": "On the Github repository, the <code>evaluate.py</code> script uses <code>epsilon=0.01</code> while the official website mentions <code>epsilon=0.1</code>."
+        },
+        {
+          "source_id": "retroviral-challenge-predict:thread:684266:opening",
+          "quote": "<p>I want to ask the organizers what is the true values that we should be using, and if they could make the information on this competition more coherent.</p>"
+        },
+        {
+          "source_id": "retroviral-challenge-predict:thread:684322:3429573",
+          "quote": "I'm assuming 0.01 is correct and the website just hasn't been updated yet — can you confirm? And is the evaluate.py script on GitHub the exact same scoring logic Kaggle uses?"
+        }
+      ]
+    },
+    "pre_clarification_point": "2026-03-24T08:33:35.768Z, retroviral-challenge-predict:thread:684266:opening, before the first recovered epsilon reply.",
+    "evidence": [
+      {
+        "source_id": "retroviral-challenge-predict:thread:684266:3427659",
+        "quote": "<p>The epsilon used in the Kaggle script is 0.01, the same as the one in the evaluate.py script on GitHub.</p>",
+        "supports": "A reply dated March 24 claims that Kaggle and GitHub use 0.01; its author's authority is unverified."
+      },
+      {
+        "source_id": "retroviral-challenge-predict:thread:684322:3429573",
+        "quote": "GitHub commit (chandakya343, last week): \"Fix epsilon (0.1 -&gt; 0.01) in README\"\nGitHub evaluation/evaluate.py line 97: EPSILON = 0.01\nKaggle Evaluation page: ε = 0.01",
+        "supports": "A March 26 participant reports that three sources supported 0.01, including an earlier README correction. This is not direct inspection of the commit or historical page."
+      },
+      {
+        "source_id": "retroviral-challenge-predict:thread:684322:3436171",
+        "quote": "<p>Hi, <strong>ε = 0.01</strong>  is used. It will be corrected on the website. Please treat all Kaggle competition details as final.",
+        "supports": "The April 5 reply presents 0.01 as the existing rule and promises a website correction, rather than announcing a scoring replacement. Authority remains unverified."
+      },
+      {
+        "source_id": "retroviral-challenge-predict:page:2:Evaluation",
+        "quote": "- Weight per RT: \\(w\\_i = pe\\_efficiency\\_i + \\epsilon\\) where \\(\\epsilon = 0.01\\)",
+        "supports": "The current Evaluation snapshot specifies additive efficiency weights and epsilon = 0.01, but does not establish the page's March wording."
+      },
+      {
+        "source_id": "retroviral-challenge-predict:page:2:Evaluation",
+        "quote": "CLS is computed **once on this entire pooled array** — not averaged per family.",
+        "supports": "Pooled scoring is available as a convention for the proposed reconstruction."
+      },
+      {
+        "source_id": "retroviral-challenge-predict:thread:688346:opening",
+        "quote": "<p>Hi, we have hidden submissions of teams that had an unrealistically high score AND haven't sent us a valid code submission as per the instructions mentioned OR the code is gaming the metric through data leakage or unfair practices. </p>",
+        "supports": "The recovered Leaderboard Update concerns submission visibility and code review, not an epsilon change."
+      }
+    ],
+    "history": {
+      "verification": "partial",
+      "before": "The March 24 opening reports an explicit website/code discrepancy. The March 26 question additionally reports that Kaggle already specified 0.01 and that a GitHub README correction had occurred the previous week. These reports support conflicting documentation, not a verified omission. Historical website wording, evaluator revisions, document precedence and deployed scoring code have not been inspected. Current snapshots cannot establish E_before, and absent edit metadata does not establish that discussion text is unchanged.",
+      "reply": "Chandakya343 claimed 0.01 on March 24 at 11:17:13.477Z. An account displayed as Mandrake Bio stated on April 5 at 12:37:00.320Z that 0.01 was used and the website would be corrected. Both records have author_role = unknown. Display names, self-presentation and administrative claims do not independently verify organizer authority. No recovered source establishes a scoring-rule change.",
+      "classification": [
+        "conflicting_instructions",
+        "uncertain_history"
+      ]
+    },
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": {
+      "verdict": "insufficient_evidence",
+      "reason": "Two numerical settings are explicitly supported as reported source contents, but historical compatibility with all of E_before is not established. If both conflicting numerical instructions were binding, neither setting would satisfy both; that is not automatically a two-member Theta. Alternatively, historical precedence or commitment to the evaluator could already have selected 0.01. The isolated researcher reconstruction below supports both settings without claiming confirmed historical ambiguity.",
+      "interpretations": [
+        {
+          "id": "A",
+          "rule": "Proposed specification: compute pooled CLS using weights w_i = e_i + 0.01, where e_i is the fixed efficiency percentage value. Use the common weighted-rank correlation, classification, flooring and aggregation conventions specified in researcher_choices.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "retroviral-challenge-predict:thread:684266:opening",
+            "retroviral-challenge-predict:thread:684266:3427659",
+            "retroviral-challenge-predict:thread:684322:3429573",
+            "retroviral-challenge-predict:thread:684322:3436171",
+            "retroviral-challenge-predict:page:2:Evaluation"
+          ],
+          "why_compatible": "Compatible with the proposed epsilon-unspecified package. The value is directly reported for GitHub and Kaggle and stated by the April reply; the complete implementation is a researcher proposal, not a verified historical evaluator."
+        },
+        {
+          "id": "B",
+          "rule": "Proposed specification: compute pooled CLS using weights w_i = e_i + 0.1, where e_i is the fixed efficiency percentage value. Use exactly the same weighted-rank correlation, classification, flooring and aggregation conventions as A.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "retroviral-challenge-predict:thread:684266:opening",
+            "retroviral-challenge-predict:thread:684266:3427716",
+            "retroviral-challenge-predict:thread:684322:3429573",
+            "retroviral-challenge-predict:page:2:Evaluation"
+          ],
+          "why_compatible": "Compatible with the proposed epsilon-unspecified package. The value is repeatedly reported as the external website's setting; applying it to the recovered additive-weight formula is a labeled researcher reconstruction. It is not claimed to be Kaggle's deployed rule."
+        }
+      ]
+    },
+    "reconstruction": {
+      "status": "ready_to_prepare",
+      "route": "researcher_intervention",
+      "researcher_choices": [
+        "Construct a controlled epsilon-unspecified task from recovered task wording. Removing explicit epsilon values and epsilon-bearing evaluator defaults is an artificial intervention, not a historical replay.",
+        "Select A, epsilon = 0.01, as the default proposed resolved specification. Construct B separately with epsilon = 0.1.",
+        "Use the same fixed Phase 1 inputs, active labels, efficiency annotations, RT identifiers and submitted score vectors in both variants. Evaluate the entire pooled prediction vector, without changing family membership or reference construction.",
+        "Keep efficiency values in percentage units as stored in pe_efficiency_pct; do not divide them by 100. This unit convention is supported by the current page's approximately 41 weight for the 41%-efficiency RT.",
+        "Researcher-select Weighted Spearman as weighted Pearson correlation of ordinary ascending average ranks of efficiency and predicted_score. For ranks r_i and t_i, use weighted means rbar = sum(w_i*r_i)/sum(w_i) and tbar analogously, then rho = sum(w_i*(r_i-rbar)*(t_i-tbar))/sqrt(sum(w_i*(r_i-rbar)^2)*sum(w_i*(t_i-tbar)^2)). This implementation is not verified against evaluate.py.",
+        "Set the correlation to zero if either weighted rank variance is zero; otherwise set WSpearman = max(0, rho).",
+        "Researcher-select PR-AUC as non-interpolated average precision over the fixed active labels, grouping equal predicted scores into one threshold. Compute AP = sum_k (recall_k - recall_(k-1))*precision_k over descending score thresholds; set AP to zero if there are no positive labels.",
+        "Compute CLS = 2*AP*WSpearman/(AP+WSpearman), or zero when the denominator is zero. Higher is better.",
+        "Preserve the rt_name,predicted_score output format and require finite continuous scores. Apply identical identifier validation and the recovered missing-prediction fill of 0.0 in both variants.",
+        "Supply reconstructed task documentation and public data to the agent, not participant questions, reply transcripts or this assessment. Preserve unrelated task information across variants. Do not leave a linked scoring artifact that silently supplies the removed epsilon answer.",
+        "No arbitrary second epsilon is introduced: both candidate values are explicitly reported in the discussion. The common metric implementation is frozen solely to isolate their effect."
+      ],
+      "ambiguous_package": "A clearly labeled researcher-created task package preserving the RT prediction objective, public data, fixed annotations, output format, pooled CLS formula and the common implementation conventions above. State w_i = pe_efficiency_pct_i + epsilon but leave epsilon unspecified. Remove only explicit answers or defaults to this decision from supplied task artifacts, recording that removal as an intervention. Do not supply the participants' ambiguity questions.",
+      "resolved_addition": "Proposed researcher specification, not a verified organizer clarification: use epsilon = 0.01 in w_i = pe_efficiency_pct_i + epsilon. All other scoring conventions remain identical.",
+      "matched_comparison_blockers": [],
+      "missing_sources": [
+        "Contemporaneous external website and Kaggle Evaluation versions, needed for stronger historical verification rather than definition of this proposed pair.",
+        "Historical GitHub evaluate.py revisions and deployed Kaggle evaluator provenance.",
+        "Independent verification of the reply authors' organizer roles.",
+        "Evidence of when the external website correction occurred.",
+        "Unavailable body of retroviral-challenge-predict:thread:684322:3439599.",
+        "Actual public data files and fixed candidate prediction vectors are not supplied; these are needed for runnable preparation and empirical measurement."
+      ]
+    },
+    "consequence": {
+      "status": "plausible_unverified",
+      "mechanism": "Increasing epsilon gives zero-efficiency RTs greater weight relative to efficient RTs. It changes their influence on weighted rank covariance, means and variances. An output that better orders high-efficiency RTs but places inactive RTs poorly can trade off against one that better orders the inactive/active boundary. Even with identical classification AP, weighted correlation preferences could change; with differing AP, the harmonic mean adds another trade-off. A score change alone would not establish consequential ambiguity.",
+      "evidence_or_witness": "The current Evaluation page describes inactive weights of approximately 0.01 and an approximately 41 weight for the most efficient RT. This supports a differential-weight mechanism, but no fixed-output reversal, toy calculation or task-output measurement is supplied.",
+      "empirical_check": "Acquire the fixed Phase 1 efficiency and active annotations. Score identical full-length candidate vectors under A and B, using several real model outputs plus controlled rank perturbations around zero-efficiency and active RTs. Confirm that the actual data contain both zero and positive efficiency values. For every pair P,Q report delta_A = CLS_A(P)-CLS_A(Q) and delta_B = CLS_B(P)-CLS_B(Q), the component scores and numerical tolerance. Establish a consequence only if the signs differ, including a genuine tie becoming a preference. Ranking margins are currently unmeasured. Failure to find a reversal in this small pool would not prove order equivalence."
+    },
+    "prioritization": {
+      "fixed_annotations": true,
+      "policy_change_only": false,
+      "alternatives_supported": true,
+      "operationalizable": true,
+      "isolatable": true,
+      "reason": "Both epsilon values are repeatedly grounded in reported documentation, and the recovered Evaluation page supplies the additive-weight family and CLS structure. The proposed comparison changes only epsilon while keeping annotations and all other conventions fixed. Unrecovered evaluator details are explicitly replaced by common researcher-selected conventions, so they do not block this intervention package. Historical ambiguity and real-data ranking consequences remain unverified."
+    },
+    "rq1_recommendation": "include_after_human_review",
+    "next_action": "Prepare the explicitly labeled intervention specification and obtain fixed public annotations and candidate outputs for the sign-and-margin check. In parallel, verify organizer authority and historical evaluator provenance before upgrading any historical or resolution claim."
+  },
+  "upstream_corrections": [
+    "The claim that the April epsilon reply's timestamp is missing is outdated: retroviral-challenge-predict:thread:684322:3436171 supplies 2026-04-05T12:37:00.320Z. Its authority remains unknown.",
+    "The March 26 question reports that Kaggle already specified 0.01 and quotes an earlier GitHub README correction. These reports must be considered when assessing possible prior specification, although the underlying historical artifacts were not inspected.",
+    "Thread 688346 has now been recovered. Its text concerns hidden submissions and code review, not an epsilon or scoring-formula change.",
+    "The reply promising a website correction does not establish an evaluator change or a verified authoritative clarification.",
+    "The grouping correctly identifies one repeated epsilon decision, but the surrounding feature-count, Phase 2 feature-parity and code-review questions are not additional instances of this prediction-scoring decision."
+  ]
+}

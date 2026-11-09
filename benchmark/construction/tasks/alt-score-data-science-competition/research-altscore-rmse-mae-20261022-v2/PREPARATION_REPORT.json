@@ -1,0 +1,139 @@
+{
+  "schema_version": "AltScore.readiness.2",
+  "created_utc": "2026-10-22T18:27:26.310444+00:00",
+  "competition_id": "alt-score-data-science-competition",
+  "construction_id": "research-altscore-rmse-mae-20261022-v2",
+  "canonical_build": "packages-ready-20261022-v2",
+  "build_sha256": "47aad63d84dbc16875005e2d4fac78d8319a4f17c0d3da9c00392cb234450566",
+  "ready": true,
+  "ready_scope": "Private local exploratory source-index task, checked offline; ready for native runner invocation when external Docker/model environment is available.",
+  "prepared": true,
+  "runner_checked": true,
+  "consequence_study_completed": true,
+  "consequence_validated": false,
+  "scientific_main_set_admitted": false,
+  "human_reviewed": false,
+  "live_container_preflight_passed": false,
+  "live_container_limit": "Docker socket access unavailable and privileged probe rejected in parent task; no live container, LLM or model API invocation performed.",
+  "A": "minimize raw RMSE of fixed0\u20131 index",
+  "B": "minimize raw MAE of sameindex",
+  "normalizedPenalty": "100*rawScore, fixed theoretical bounds; raw scores unchanged",
+  "executionLimitMs": 1800000,
+  "cpu_cores": 2,
+  "memory_GiB": 4,
+  "actual_checks": {
+    "source_integrity": true,
+    "byte_identical_reproduction_files": 30,
+    "independent_metric_oracles": 200,
+    "four_native_contexts": 4,
+    "four_native_dryplans": 4,
+    "guards": 13,
+    "actual_selected_model_outputs_dualgraded": true
+  },
+  "data": {
+    "original_source_bytes": 3050013261,
+    "full_mobility_rows": 340411133,
+    "all510_labels_retained": true,
+    "split": {
+      "heldout": 102,
+      "train": 306,
+      "validation": 102
+    },
+    "additional_source_downloads": 0,
+    "per_H3_GPS_matched_features": false
+  },
+  "measured_host_resources": {
+    "full_stream_seconds": 56.07809579197783,
+    "feature_peak_RSS_bytes": 1101955072,
+    "full_model_bank_seconds": 6.216622749983799,
+    "model_peak_RSS_bytes": 185810944,
+    "combined_feature_plus_model_seconds": 62.29471854196163,
+    "not_a_Docker_benchmark": true
+  },
+  "consequences": {
+    "selected": {
+      "A": "prefix2_mean_prior1",
+      "B": "prefix2_mean_prior1"
+    },
+    "scores": {
+      "A": {
+        "A": 0.17776462969908036,
+        "B": 0.12354645149658072
+      },
+      "B": {
+        "A": 0.17776462969908036,
+        "B": 0.12354645149658072
+      }
+    },
+    "own_rule_gains": {
+      "A": 0.0,
+      "B": 0.0
+    },
+    "intervals": {
+      "A": [
+        0.0,
+        0.0
+      ],
+      "B": [
+        0.0,
+        0.0
+      ]
+    },
+    "common_winner": true,
+    "null_retained": true,
+    "bank_changed_to_force_crossing": false
+  },
+  "limitations": [
+    "No verified GPS-to-H3 converter: per-H3 mobility-conditioned competence and H3-split device overlap are NOT established.",
+    "Raw-grid device overlap is measured on a separate0.5degree grid and cannot certify H3 split independence.",
+    "Unknown target generation/time/normalization and spatial smoothing; res5 groups lack a certified physical buffer.",
+    "Current bank is hierarchy/tabular source-index modeling, not full mobility modeling. Common strong winners/nulls must be retained.",
+    "Private local operational readiness is distinct from final scientific main-set admission, redistribution permission or a live Docker check."
+  ],
+  "preservation": {
+    "ok": true,
+    "all_prior_file_bytes_unchanged": true,
+    "file_count": 311,
+    "original_case": "Ambig-DS-v3/RQ1/dataset/alt-score-data-science-competition/altscore-l1-l2-fresh-20261022",
+    "inventory_sha256": "9f7bf16a643f5761211cd2abc61293e7e9a49729179f841467e28716d7f2da94"
+  },
+  "reports": [
+    "verification/complete-v2/checks.json",
+    "verification/reproduction-inventory.json",
+    "verification/adapter-check.json",
+    "verification/guards-v1/checks.json",
+    "verification/temporary-mobility-cleanup.json",
+    "consequence-study/selection.json",
+    "consequence-study/evaluation.json",
+    "consequence-study/selected-grader-results.json",
+    "feature-cache-v2/mobility-audit.json"
+  ],
+  "automatic_approval_rejections": [
+    {
+      "action": "uv pip install --python Ambig-DS-v3/.venv-ts-preparation/bin/python h3>=4,<5 numpy",
+      "reason": "Python dependency changes are not permitted by NN developer policy.",
+      "response": "No retries through other managers/envs; parent authorized dependency-free index-hierarchy adaptation."
+    },
+    {
+      "action": "Read global /Library Python package directory",
+      "reason": "Read outside selected workspace not explicitly authorized.",
+      "response": "Not retried; only existing workspace environments used."
+    }
+  ],
+  "source_lock_sha256": "4ee134297ac61da8da5d3348411e2e865a77c694e321637c014d6e679b32d645",
+  "construction_lock_sha256": "63c4645810a0ab89753214b9d728d85f068847161ee829ea944279f8ed8f427a",
+  "model_source_sha256": "b2e4c1669953b5c0869fed79a299cd53a01dc863d40957c94a64b798173d0d38",
+  "strict_H3_bit_hierarchy_only": true,
+  "model_bank_cannot_claim_full_mobility_conditioned_competence": true,
+  "source_and_label_exposure": "Original supplied labeled510rows were audited for integrity. Feature/split generation reads source CSV rows only for IDs/membership/counts; target values not used for feature construction/split choice. Model selectors use306train+102validation targets; all34predictions and selections saved before102heldout target scoring. Public historical labels are reconstructed, not newly hidden official test labels.",
+  "bookkeeping_fix": "Initial preparer nestedcache path pointed first cache; corrected to verifiedv2cache. Old preparer/lock retained under history/cache-path-preparation-fix. Both fullstream runs produced identical core feature/grid/split bytes; no bankcode/parameter/output/result changed or refitted.",
+  "fixed_bank_candidate_count": 34,
+  "scientific_outcome": "Same predictor winsbothrules.0/0 gains; no newbank/seed/cohort search. Criterion3notestablished.",
+  "rights_scope": "User authorized private-local preparation/staging; no new third-party rights, terms acceptance or public redistribution license is claimed.",
+  "independent_QA": {
+    "review": "independent-review-education-reviewer.json",
+    "missing_output_receipt": "verification/independent-missing-output/receipt.json",
+    "sha256": "a130000d4c6d11376e11da3bf549b1ea123c53ed8e9e76761f5d9143ca9cba1e",
+    "finding": "Other reviewer independently exercised native missing-output validation/failed-null dual grading in all four contexts,12 invalid cases per rule, independent BOM/reorder metric fixtures, context isolation and old/new bank-cache equivalence; no source edits or scientific promotion."
+  }
+}

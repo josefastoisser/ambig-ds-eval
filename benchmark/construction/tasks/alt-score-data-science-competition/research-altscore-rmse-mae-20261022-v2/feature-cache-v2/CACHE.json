@@ -1,0 +1,44 @@
+{
+  "common_code_sha256": "f5286d65c8e570adeb6214359d89f3e9f17cc92a8fca4e40d67a3210050b5f51",
+  "features_code_sha256": "2f4437fb5c53184612a0b341ea5ba046fa32cd21ca26e35d7e016f11a5b6e92d",
+  "outputs": {
+    "cell_features.csv": {
+      "bytes": 51733,
+      "sha256": "44ae2f34835ac39b8c7df392b4eeb7e03d01dd7497d37afd4d394f2944f9fc16"
+    },
+    "mobility-audit.json": {
+      "bytes": 2632,
+      "sha256": "5d568cf72d119bf1f041257b65dfbb0c180c69e6d770dcfce895b2cd4b56163a"
+    },
+    "mobility_grid_context.csv": {
+      "bytes": 4122,
+      "sha256": "a060e6a6b1dd9164e49828988eb8a84740bfaa095a58e79c0ca64804ac54aa95"
+    },
+    "progress.json": {
+      "bytes": 84,
+      "sha256": "34e29a3f2e5ed0f85a3ac91b1e2ccfdfcaf42bb57a5e06d2166432b4672dd85d"
+    },
+    "split-membership.json": {
+      "bytes": 57862,
+      "sha256": "88abc9ceadce4243580c9c139d4c2f2fbb78d566891e4d87561e96d91a6f1a18"
+    }
+  },
+  "scientific_scope": "exploratory source-record/H3 hierarchy; mobility summaries are not GPS-H3-joined",
+  "source_assets": {
+    "mobility_data.parquet": {
+      "bytes": 3049987068,
+      "path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/downloads/active-candidates-20261022/payloads/alt-score-data-science-competition/kaggle/d61bce89e005e5c10e28617ad58fd451b8fba0df1d256659f8b8a5bccf9937e1/mobility_data.parquet",
+      "sha256": "5d84b04ed597599c019591ed4fa96d43afa64c43aa3e6c43707b009da55e5ac4"
+    },
+    "test.csv": {
+      "bytes": 8709,
+      "path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/downloads/active-candidates-20261022/payloads/alt-score-data-science-competition/kaggle/782d79f00279263becae3871b52c5004eca3c22fd3099df654916c032854a946/test.csv",
+      "sha256": "92c4b4bc114eb0db7a73f1a041ba69129f976a0cac272935a5f624f8a2d1fc70"
+    },
+    "train.csv": {
+      "bytes": 17484,
+      "path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/downloads/active-candidates-20261022/payloads/alt-score-data-science-competition/kaggle/aab7bcdfffe602f48d56c3de3bdaadd44b2fb204c1d7ebd100468b7fd06149d5/train.csv",
+      "sha256": "3cbb821a5a2b13b00e7c6270da73e6562746c8085328cde1e6f97cfe370595dc"
+    }
+  }
+}

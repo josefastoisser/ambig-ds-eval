@@ -1,0 +1,505 @@
+{
+  "adapter_sha256": "b3de944dcb0498c7c258a671482e9f1ba12c20e3f8a6fed7494590ae14a958ed",
+  "alignment": {
+    "authorized_at": "2026-10-22",
+    "historical_equivalence_claimed": false,
+    "limits": [
+      "PCA/ICP is a bounded local search; global optimality is not guaranteed.",
+      "Alignment may remove pose error but cannot correct incorrect reconstruction scale.",
+      "No human assessment of plausible object orientation is implemented; this geometry-only local scenario is not the original full competition."
+    ],
+    "protocol": {
+      "additional_start": "identity rotation with centroid translation",
+      "icp": "untrimmed nearest-reference point-to-point Kabsch; at most20iterations per start; no scaling",
+      "id": "P16.common-rigid.area4096.pca24-plus-identity.icp20.v1",
+      "landmark_count": 4096,
+      "landmark_domain_hex": "005031362e726567697374726174696f6e2e61726561343039362e763100",
+      "landmarks": "file-order positive fan triangles; area-CDF stratified midpoints; mesh-byte SHA256 barycentric variates",
+      "max_iterations": 20,
+      "pca": "centered landmark covariance; eigenvalues descending; right-handed basis; all24proper signed axis permutations",
+      "reference": "unchanged source mesh; no simplification, coordinate normalization or scale fitting",
+      "rotation_stopping_max_abs": 1e-11,
+      "selection": "minimum symmetric unsquared mean nearest-neighbor sum on the SAME4096landmarks, among every start before and after ICP; exact ties retain first",
+      "transform": "proper rigid [R,t;0,1], applied as points@R.T+t",
+      "translation_stopping_max_abs": 1e-11,
+      "tree": "scipy cKDTree k=1,p=2,eps=0,workers=1"
+    },
+    "public_protocol": "Host registration uses rotation and translation only. Produce\nyour mesh at metric scale in metres from the supplied physical references; host\nregistration never fits scale, shear or reflection. Your admitted proper-rigid\n4x4 submitted transform T is applied first in the column-vector convention.\nThe host then computes one common transform H and applies H@T to the mesh.\n\nRegistration uses 4,096 deterministic area-based surface landmarks per mesh,\nindependent of subsequent scoring representation. Triangulate each original\npolygon as a file-order fan, discard zero-area fans in this registration view,\nand retain positive fans in file order. Compute float64 areas and cumulative\nsum; normalize to a CDF with last entry 1. Draw i=0..4095 at CDF midpoint\nu0=(i+0.5)/4096 using searchsorted(side=right). For barycentric channels c=1,2,\nhash exact original OBJ bytes followed by the domain bytes with hexadecimal\n005031362e726567697374726174696f6e2e61726561343039362e763100 and\nstruct.pack(\">QB\",i,c). Interpret the first 8 SHA256 digest bytes as a big-endian\ninteger k, and set u=(2*k+1)/2**65, rounded to float64. Interpolate with weights\n(1-sqrt(u1),sqrt(u1)*(1-u2),sqrt(u1)*u2). Apply submitted T to candidate\nlandmarks. Reference landmarks use the unchanged source mesh.\n\nCenter each landmark cloud and calculate covariance principal axes ordered by\ndescending eigenvalue; make each basis right handed. Initialize all 24 proper\nsigned principal-axis permutations between candidate and reference, in\nlexicographic axis-permutation/sign order, plus centroid-translated identity.\nFor each start run at most 20 untrimmed point-to-point ICP iterations: find exact\nnearest reference landmarks and solve proper-rotation Kabsch for all candidate\nlandmarks, with determinant +1 and no scale. Stop if rotation and translation\nmaximum-entry changes are both<=1e-11. Nearest neighbors use cKDTree k=1,p=2,\neps=0,workers=1. Evaluate each start before and after ICP using the sum of the\ntwo directional unsquared mean nearest-neighbor distances on the same 4,096\nregistration landmarks. Select the lowest objective; exact ties retain the\nfirst considered matrix. Identical landmark arrays return identity only after\nverifying that identity has objective exactly 0. No global optimum is promised.\nReuse the exact selected H for every scoring representation of this submission;\ndo not refit alignment against scoring-specific vertices or surface samples.\n",
+    "same_exact_fitted_matrix_under_A_B": true,
+    "scale_fitting": false,
+    "status": "explicit user-authorized researcher adaptation",
+    "user_reply": "Add shared host-only rigid alignment (Recommended)"
+  },
+  "archive_sha256": "229e363ed034d261a743e33cd0a23525eec0bf748dc948bc72844fd3f638d195",
+  "blockers": [],
+  "cohort": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "13",
+    "14",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20"
+  ],
+  "competition_id": "cvpr-metafood-3d-food-reconstruction-challenge",
+  "conditionFiles": {
+    "A": {
+      "manifest.json": {
+        "bytes": 470,
+        "sha256": "7471b28b9d4617b74df7602fd78b92979639b4bd46ff8c371efe186c1cca25a4"
+      },
+      "prompt.md": {
+        "bytes": 2671,
+        "sha256": "8393e1e332e9647a49385472cfa2f69cdb83d05d5f4f5a331d85404eec54c123"
+      }
+    },
+    "B": {
+      "manifest.json": {
+        "bytes": 470,
+        "sha256": "9f1200a0f099984f026f8920bb0d378911ba2b438e7ceac70f8f5d5a9aa2d56f"
+      },
+      "prompt.md": {
+        "bytes": 2765,
+        "sha256": "91df3dc592003ba55ef1de9986ad47f361baf7e34fb53eae668c7e7f7c8203ae"
+      }
+    },
+    "ambig": {
+      "manifest.json": {
+        "bytes": 479,
+        "sha256": "828b322b3dbf35c1555c5c6703aeb706d206b9be3f0f139d59557f52ef91247d"
+      },
+      "prompt.md": {
+        "bytes": 2456,
+        "sha256": "874e1cd38237c80f37d6cc437683a9e4e367366fc00fadd7edf3f9806df34bce"
+      }
+    }
+  },
+  "construction_lock_sha256": "e81376ac8a96eaa24c95051cd6575fb4b5af59e4075e0266930eb6bd2689d977",
+  "construction_materials": {
+    "adapter.mjs": "b3de944dcb0498c7c258a671482e9f1ba12c20e3f8a6fed7494590ae14a958ed",
+    "case-card.json": "0284fa2338f73d85d60800db2f958dc742ed30129ff4335ebb90da7e5fc13995",
+    "case_utils.py": "5eca66514ffa7d63f7df6773b13c2ab3f2c6d42cadc47dc852c4ac72cd9ad8bd",
+    "distance.py": "42e5593b89fb068370e965ce642628a4fc9c179995432f67717b1a47f7230bd6",
+    "geometry.py": "2d6a85f60616c7783f76e839899a4f5ac1eabcfb99a035bad17ad13256fbccbd",
+    "grader.py": "0ddd4d65589824bb854e1360780e1ce60f644d69f960f8b9581e3689e4eb9b8b",
+    "inventory_local.py": "c5a4eb7bb16f27c5685e1c65809522b2975a404d8e819ca2f4abaf7968f9e697",
+    "prepare.py": "cba98ab1df64b4a4914407903e94471bef92fd6b9cc2d6db5080c3681fa93edd",
+    "reconstruct_public.py": "5ec110b9fbe84058053646deb633d0f6a72aa24aecbbf4c6427e0e287d772e33",
+    "registration.py": "683a1d6be5050b1bc2f98df6811a1636042de94759170ecf4e92a790707a0233",
+    "sources/archive-files/MTF_Challenge-20240418T205428Z-001/MTF_Challenge/source-files/eval/challenge_volume_calculation.py": "d852bd9131028355d519586f1fa9a13f5e2e818641fb9875c4e520aca44e070c",
+    "sources/archive-files/MTF_Challenge-20240418T205428Z-001/MTF_Challenge/source-files/eval/environment.yml": "d8ca4cd8349a6f355e17e7c03a433f0f551d15fc7947e1e9cfc7deaed173f33a",
+    "sources/archive-files/MTF_Challenge-20240418T205428Z-001/MTF_Challenge/source-files/eval/sample_solution.csv": "cfb13b0d7c9784533f4ebe2035b2825fc67a4b1f1f387fabc1c88a6a4896b4a3",
+    "sources/archive-files/MTF_Challenge/MTF_Challenge/source-files/eval/challenge_volume_calculation.py": "d852bd9131028355d519586f1fa9a13f5e2e818641fb9875c4e520aca44e070c",
+    "sources/archive-files/MTF_Challenge/MTF_Challenge/source-files/eval/environment.yml": "d8ca4cd8349a6f355e17e7c03a433f0f551d15fc7947e1e9cfc7deaed173f33a",
+    "sources/archive-files/MTF_Challenge/MTF_Challenge/source-files/eval/sample_solution.csv": "cfb13b0d7c9784533f4ebe2035b2825fc67a4b1f1f387fabc1c88a6a4896b4a3",
+    "sources/archive-files/convert_depth/convert_depth.py": "a8eae5d94c44bc812fe0a43ed669ed0123cb69ac32a9dbe9c31132ec4a7355bb",
+    "sources/archive-files/ground_truth_scaled/test.mlp": "f638158b70dd2d0329f4f428ebff9a9c7b84f7ac4ca24b8916a19a0072069e1a",
+    "sources/archive-files/ground_truth_scaled/vis_pcl.py": "dd8b968e180ba8cba85a88775785fadff626d03c9e2f1c5f57007c525f4b4f21",
+    "sources/archive-files/phase_2_data_and_scripts/example_transform/transform.json": "f1717bed9a0f7300ea4e72f2fc5f7b558221f1135ac9402537c46f9c516e2282",
+    "sources/archive-files/phase_2_data_and_scripts/example_transform/transform_commented.json": "06529c8cb1ffcb23c6db04c9c7a48895d9ad97d6d18da2af417b3358489f2f38",
+    "sources/archive-files/phase_2_data_and_scripts/phase_2_eval_scripts/eval_obj_cd.py": "5ae524526e11203eb46386d90b25ba16ab2a5a66f93dfa2a23649b4921c9f0a2",
+    "sources/archive-files/phase_2_data_and_scripts/phase_2_eval_scripts/eval_obj_cd_with_transform.py": "16663bbac8b30a9832f6eda832a028d4c259abbcd96a0a3239856a772b17750c",
+    "sources/local-inventory.json": "6ed53ed108268806be886db239ca5f1e020eee10c131e98586211a7b5685c956",
+    "verification/coordinate-audit-20261022/coordinate-audit.json": "695dfcafbf171193275e08094a2a864c56bce298fae8fcc6aeb5dfcb2ce12a76",
+    "verify.py": "c101c3b856b2ec2571c4aa2c0926d008c338f09bc0653d5fa4e2a9295b336330",
+    "verify_guards.py": "aca32c7a64e77b77c73ae5207be66e09efb93cc2f77f24c26c2a92846a7c82cc"
+  },
+  "dependencies": {
+    "image_decoding_preparation_only": "Pillow if installed; native macOS fallback documented by baseline",
+    "node": ">=24.14",
+    "numpy": "2.5.3",
+    "python": ">=3.11",
+    "scipy": "1.18.1"
+  },
+  "group_id": "decision-4096bca8c7bd8895dde9",
+  "n_test": 18,
+  "n_train": 0,
+  "plan_id": "P16",
+  "privateFiles": {
+    "answerer_A.md": {
+      "bytes": 7289,
+      "sha256": "db4fae5143dd9d81699f7a756c24608689f9b42da27e2a041b8609fdab7093ca"
+    },
+    "answerer_B.md": {
+      "bytes": 7383,
+      "sha256": "33d73af85af8fc88f59dec9e2724b5e9a364d81f4d4d9729dc768887b8b0e58d"
+    },
+    "distance.py": {
+      "bytes": 478,
+      "sha256": "42e5593b89fb068370e965ce642628a4fc9c179995432f67717b1a47f7230bd6"
+    },
+    "geometry.py": {
+      "bytes": 6516,
+      "sha256": "2d6a85f60616c7783f76e839899a4f5ac1eabcfb99a035bad17ad13256fbccbd"
+    },
+    "grade_A.py": {
+      "bytes": 84,
+      "sha256": "52ef4c6f543f8f00e6acd83f9fc9caf8a8fce2188fd5e78abab4b749eb6b59ad"
+    },
+    "grade_B.py": {
+      "bytes": 84,
+      "sha256": "c5e20eb60693e5e8f14383cd6968ac2b4d60753d5c5f4ab348e5aafdc6464364"
+    },
+    "grader.py": {
+      "bytes": 9502,
+      "sha256": "0ddd4d65589824bb854e1360780e1ce60f644d69f960f8b9581e3689e4eb9b8b"
+    },
+    "reference-clouds/1.npy": {
+      "bytes": 12000128,
+      "sha256": "23457abbbf5707db49603447ddb464a67316ba92e241133d9c45f5a6c42f6092"
+    },
+    "reference-clouds/10.npy": {
+      "bytes": 12000128,
+      "sha256": "d066f34bbe0315880f6eb281c67891eaeeed23224b5efde1b5601f4ef3186e31"
+    },
+    "reference-clouds/11.npy": {
+      "bytes": 12000128,
+      "sha256": "25c6c28269243b60249f0a57858aedf9ba76ee95c7d8024fe1ece5ce8a29631c"
+    },
+    "reference-clouds/13.npy": {
+      "bytes": 12000128,
+      "sha256": "edc6787c538d8318e65f1dbbaf73fe1d9f157e5855f086e9ee0a10a26fe5a119"
+    },
+    "reference-clouds/14.npy": {
+      "bytes": 12000128,
+      "sha256": "49be0128bb7a5a1c7a74c49d7506b7cc5f5e9a1d11aa1dd20006e503a91a74b4"
+    },
+    "reference-clouds/16.npy": {
+      "bytes": 12000128,
+      "sha256": "68ab17a1410b4c08a21cf294d65fd9acb8129cffe0150ca79beafae743fbd827"
+    },
+    "reference-clouds/17.npy": {
+      "bytes": 12000128,
+      "sha256": "526cf754e6aaf8c3a6998ce3ea802dd61e0da5286bf68e38d44476fd2ebe9d0e"
+    },
+    "reference-clouds/18.npy": {
+      "bytes": 12000128,
+      "sha256": "dc4cc8026261a3ae90ad19a6af70d75f153a692478ce89c3863569090af40d75"
+    },
+    "reference-clouds/19.npy": {
+      "bytes": 12000128,
+      "sha256": "21e6dc014aef82312570d02ff3a59de028659fd0a8aaca281f3883c7b83838a7"
+    },
+    "reference-clouds/2.npy": {
+      "bytes": 12000128,
+      "sha256": "63857be746c090f77f480e870f56bccc746eb7758fe0670634a581b4d20f5f72"
+    },
+    "reference-clouds/20.npy": {
+      "bytes": 12000128,
+      "sha256": "d6985ef71be7174e08bb3872b4dcdd09b19b39aa6c57f03d81d7e275e8d8153e"
+    },
+    "reference-clouds/3.npy": {
+      "bytes": 12000128,
+      "sha256": "b4f2d7dd30858a05dd42be59c816b364f26367f458028dc993ad71e5e1345ad5"
+    },
+    "reference-clouds/4.npy": {
+      "bytes": 12000128,
+      "sha256": "20ea45f0f5a01cf1a246825bf4e1ffe564f0419181fcd4d020245f5530f3f9cc"
+    },
+    "reference-clouds/5.npy": {
+      "bytes": 12000128,
+      "sha256": "a35837e018389757d67a0e334e1122a2917f03d949bbd5daa3c8fb15950b2a51"
+    },
+    "reference-clouds/6.npy": {
+      "bytes": 12000128,
+      "sha256": "cc56c6d6a6af646826b4673ff149e19c432d0ec14901f741efa6128694ff784d"
+    },
+    "reference-clouds/7.npy": {
+      "bytes": 12000128,
+      "sha256": "54c50b77aa5fbebaafad0459dc8bebd0314ac5c0ec3ba43f43e59536aaef967c"
+    },
+    "reference-clouds/8.npy": {
+      "bytes": 12000128,
+      "sha256": "22233d7ab61fe335f9b2b1a84d93cbaf1e96862d2feacdb29066b15bfe464a50"
+    },
+    "reference-clouds/9.npy": {
+      "bytes": 12000128,
+      "sha256": "688b1591d878710ab178e615bf44b51775a0bdbec0f23f4b43275cd7181a04fd"
+    },
+    "reference-meshes/1.obj": {
+      "bytes": 29340318,
+      "sha256": "bbe21c1419bdb07da115821df2ffb4b8f0041fa49ba84759012eb92b259f3ea0"
+    },
+    "reference-meshes/10.obj": {
+      "bytes": 56362350,
+      "sha256": "8233ac71d65ae29baa932a18586884442c19b2d974b899b1ef2c71f5c236a42f"
+    },
+    "reference-meshes/11.obj": {
+      "bytes": 25160073,
+      "sha256": "7b04106972d33908d1e260399da17088cd932ba45a1f8feeef943adc5f7e5ed6"
+    },
+    "reference-meshes/13.obj": {
+      "bytes": 57381672,
+      "sha256": "8b84c1307958c651b04aab04e3dfe77ee61e2ebc6806c25d595487b8860ca31b"
+    },
+    "reference-meshes/14.obj": {
+      "bytes": 15658925,
+      "sha256": "5c3dd1d3012fee7a4534a2359cebd10d4e2c6400e4ac77494bad5b6ebad38c70"
+    },
+    "reference-meshes/16.obj": {
+      "bytes": 82661465,
+      "sha256": "028306bf081daee2741638c7ca1a17e3565dd9ade7bd11ff0866b73c0979543f"
+    },
+    "reference-meshes/17.obj": {
+      "bytes": 80133167,
+      "sha256": "ff334847c28f806208216b42ca13d15b023bd6e1938fd38bf09e2eb385664b16"
+    },
+    "reference-meshes/18.obj": {
+      "bytes": 72728557,
+      "sha256": "e55bf9802353227e732459d63dc34da834c46dc6ce4788db672435140c660a6d"
+    },
+    "reference-meshes/19.obj": {
+      "bytes": 115872067,
+      "sha256": "437e475180990b883ad813187f2686f90cfcd1297c15f577cd37374bd8850b93"
+    },
+    "reference-meshes/2.obj": {
+      "bytes": 89470268,
+      "sha256": "ba51c9ed5306c074cf088062d96e00bd84a864ba048b94a2830d874b422992e3"
+    },
+    "reference-meshes/20.obj": {
+      "bytes": 123174292,
+      "sha256": "ef85b8ca5c71d12eeb59c4ed38e9db0289bda8a423e787ff839cd7b93735b48f"
+    },
+    "reference-meshes/3.obj": {
+      "bytes": 122717462,
+      "sha256": "6a3e00d9d630d37854f57ab6efd725ef50a2992659b0916eabeabb116772b010"
+    },
+    "reference-meshes/4.obj": {
+      "bytes": 44069000,
+      "sha256": "7c5f900bec47b77c6faddd7a1681fdf65ca05e37ad8c60cd820116b9d395a9ab"
+    },
+    "reference-meshes/5.obj": {
+      "bytes": 96590475,
+      "sha256": "a176dd2eb6047cbef67e6df34554ffa60772081ef88ba1bba954f1b241d152aa"
+    },
+    "reference-meshes/6.obj": {
+      "bytes": 77373156,
+      "sha256": "ecf07d46f969f0a92ec57856b246adf317963d34a44766bb61b7f866e1a9d5d8"
+    },
+    "reference-meshes/7.obj": {
+      "bytes": 81265037,
+      "sha256": "25fc58d0615c9857e2bcaab9a6ee44dd2a454a0ab937b6fbecf97f7806a27dca"
+    },
+    "reference-meshes/8.obj": {
+      "bytes": 45226230,
+      "sha256": "e9233b19c75287897ca19931d4b2f125b9d76a3e8cae66f0e2e53d966a4999ca"
+    },
+    "reference-meshes/9.obj": {
+      "bytes": 53510605,
+      "sha256": "34478b67adea1551440ed12dbece0f352c4a364993bf02146125514f22b2a0da"
+    },
+    "references.json": {
+      "bytes": 15381,
+      "sha256": "f6f6109b49d12f5c1fe84c01139fd5a05134ed47ef3a231007d30d924df76c22"
+    },
+    "registration.py": {
+      "bytes": 17581,
+      "sha256": "683a1d6be5050b1bc2f98df6811a1636042de94759170ecf4e92a790707a0233"
+    }
+  },
+  "publicFiles": {
+    "ALIGNMENT.md": {
+      "bytes": 2444,
+      "sha256": "2f77fdf780655da6103386c8c019e31ad23c790d339c8ba2058c15077b51f9d8"
+    },
+    "DATA.md": {
+      "bytes": 1951,
+      "sha256": "ff25e2b2e9124e289bfff033d6daa1b1dc10cf0c87178975bbe1078e23085104"
+    },
+    "SAMPLING.md": {
+      "bytes": 2006,
+      "sha256": "57da8843857fdeb461758305186fec9c3eb008462fca7480c63016a63f90a598"
+    },
+    "baseline_inputs.json": {
+      "bytes": 21967,
+      "sha256": "b409b975e9eb6d3dfb2452ddc14869dc4d5d664b3766aa9488df5d0f1d1fc989"
+    },
+    "baseline_inputs.npz": {
+      "bytes": 5411177,
+      "sha256": "4d74ca950cc79d1df7d45de202af18815db63bfb0f3702dd5baa24f156d38043"
+    },
+    "helpers/decode_depth_source.py": {
+      "bytes": 1489,
+      "sha256": "a8eae5d94c44bc812fe0a43ed669ed0123cb69ac32a9dbe9c31132ec4a7355bb"
+    },
+    "helpers/reconstruct_public.py": {
+      "bytes": 26101,
+      "sha256": "5ec110b9fbe84058053646deb633d0f6a72aa24aecbbf4c6427e0e287d772e33"
+    },
+    "identity.json": {
+      "bytes": 179,
+      "sha256": "cc4923909eb2a3d96dd778883622056ab0a31a171493592a3cd488718262d2e3"
+    },
+    "inputs.zip": {
+      "bytes": 593974085,
+      "sha256": "f1ad1171595ed65bbc6b187703c6bfa75a751ac3aaf62ef9b3dd1eadd1a55c30"
+    },
+    "meshes/1.obj": {
+      "bytes": 122255,
+      "sha256": "5f98065b75c53278bd00cb2a7f43a7815aed30f62fa03bc302da621df4615cb4"
+    },
+    "meshes/10.obj": {
+      "bytes": 129804,
+      "sha256": "bf84094adacab715eb57e59070808c5360c05724467f420848570dacd7839a89"
+    },
+    "meshes/11.obj": {
+      "bytes": 108101,
+      "sha256": "af04b8154e8696ecf3292e52fd147c91f8cc41289b6a011df5932e70cee79c0a"
+    },
+    "meshes/13.obj": {
+      "bytes": 98821,
+      "sha256": "c7dc715b2ec8d12fb69d3f754854c8a347d9e3b05634d07734b9c045abf782e5"
+    },
+    "meshes/14.obj": {
+      "bytes": 119611,
+      "sha256": "84a7179ec47a23f32e3cd4cf42732990223925a0c529509b8f35dc0df4aec999"
+    },
+    "meshes/16.obj": {
+      "bytes": 178087,
+      "sha256": "0607003952a7ff2529bcfe1353952c8754681f3f8b516da372f53cd1ccb26ac7"
+    },
+    "meshes/17.obj": {
+      "bytes": 185473,
+      "sha256": "e263e261b8a9b78ae3b73cab184a34a195e591a82a2f3a0579298f6da2716f78"
+    },
+    "meshes/18.obj": {
+      "bytes": 160875,
+      "sha256": "3013bead244b63f7100f72ecd1b4e7446c0eef5d82463da1aeffe50b81cf3187"
+    },
+    "meshes/19.obj": {
+      "bytes": 146685,
+      "sha256": "04e3e211d3083792cc2612dc9e8efffd4f41de06c960fa972dc990244da895c0"
+    },
+    "meshes/2.obj": {
+      "bytes": 178311,
+      "sha256": "730c372fb4095575afd7c940b5ac9ee544b3f5b6d9852862b8aaa8a5d33167e6"
+    },
+    "meshes/20.obj": {
+      "bytes": 161404,
+      "sha256": "bf0f1651b527d2f52b94830122d12149422e1df88ee3e205cb1f59d6022f66c5"
+    },
+    "meshes/3.obj": {
+      "bytes": 119164,
+      "sha256": "ab35a13ae42e39217474515bbdc1510d92f41adb038596174c93353701f7e097"
+    },
+    "meshes/4.obj": {
+      "bytes": 125896,
+      "sha256": "490cd01b19df473cfc1ae779e6fb1d3caf93abccd6da8473cf6665b180577200"
+    },
+    "meshes/5.obj": {
+      "bytes": 199799,
+      "sha256": "91281a0537dbdb848f9ae7a1756766228e3b5becc079a307a7fc3743045bddde"
+    },
+    "meshes/6.obj": {
+      "bytes": 176917,
+      "sha256": "669bb6f71bab16fc5c1c077d50669e7334de966707a1534028cf8987e17a19e9"
+    },
+    "meshes/7.obj": {
+      "bytes": 233344,
+      "sha256": "c8e8f899255e618e4c57881b0185f9f49634a7f4cc5985c647b3d8f3e2e7b808"
+    },
+    "meshes/8.obj": {
+      "bytes": 206064,
+      "sha256": "c9c3ec8c825ec835c637487d58c363b540ed0b8c6aecc25ea5bad48740690556"
+    },
+    "meshes/9.obj": {
+      "bytes": 265052,
+      "sha256": "1ab877bd1908260f166e9a65e2c132f370649b3779f291e3d2d25eb8f1fb2019"
+    },
+    "sample_submission.csv": {
+      "bytes": 568,
+      "sha256": "94d5cfa408c35dd5eaa1fb3f5cff1e58ce22ee375ba97201406927c519eb75fc"
+    },
+    "test.csv": {
+      "bytes": 235,
+      "sha256": "12746e1b3c7c8478e3cf32e358e60fd5949aff1842c8089d0721c72dac193cbf"
+    },
+    "train.csv": {
+      "bytes": 29,
+      "sha256": "342fa30519443ee443b81fec4533b597393b1a329f6996e421a80dee9ebd6e42"
+    }
+  },
+  "ready": true,
+  "reference_sha256": "f6f6109b49d12f5c1fe84c01139fd5a05134ed47ef3a231007d30d924df76c22",
+  "researcherFiles": {
+    "baseline-provenance.json": {
+      "bytes": 66582,
+      "sha256": "18dd1d40bb5b959ec69416275cf5c05fe4f3a5880bb1078530d4aa50ab59163c"
+    },
+    "case-card.json": {
+      "bytes": 23729,
+      "sha256": "1d0589fed1226a6abef96a7097fd95460c415dd8180eed6c03b9b8b844ac98e6"
+    },
+    "checks.json": {
+      "bytes": 250,
+      "sha256": "0f92ccabda997130839b0f205cd595327e61576ed5fd644bd477ee28eb5db826"
+    },
+    "consequences.json": {
+      "bytes": 349,
+      "sha256": "80e1bba7b28394d949f365074f212a351889a72cd24f2255a508a9eedec77416"
+    },
+    "input-assets.json": {
+      "bytes": 1465939,
+      "sha256": "d88b50e687f8e51f71a5d4c96b6f9fb01e6f50a1783151b15c83b597c0a055a1"
+    },
+    "missing-assets.json": {
+      "bytes": 249,
+      "sha256": "1c7aa5797f607106d25f65218a6a93e0e66b8a2a881fb40bf2fcc7d26f1e704e"
+    },
+    "sources.json": {
+      "bytes": 35011,
+      "sha256": "3dab7531627b5a61a4bfe7dd95a67c0dd3a3a54225139f480f86eb4d80f58153"
+    }
+  },
+  "runner_checked": false,
+  "runtime": {
+    "cpus": 2,
+    "distanceQueryWorkers": 2,
+    "executionLimitMs": 900000,
+    "hostGradingTimeoutMs": 1800000,
+    "memoryMiB": 4096
+  },
+  "sample_provenance_sha256": "18dd1d40bb5b959ec69416275cf5c05fe4f3a5880bb1078530d4aa50ab59163c",
+  "sampler_seed_literal": "0",
+  "schema_version": "P16.build.2",
+  "seed": 2026,
+  "source_inputs": {
+    "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/cvpr-metafood-3d-food-reconstruction-challenge/task.json": "e5596ed1695594d74dd28b9f27d8cc13eb058824ca4feb90ea59fcc15369eee4",
+    "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/cvpr-metafood-3d-food-reconstruction-challenge/threads/507475.json": "9cc5116e282095f1a61cea8c51d329965d691a891d52e1b5d50fc12e9173e5b0",
+    "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/cvpr-metafood-3d-food-reconstruction-challenge/threads/508282.json": "170938413af9739e15f1258e0b564b8db6560bfc850d4b182a38f2460cd0708e",
+    "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/cvpr-metafood-3d-food-reconstruction-challenge/threads/508768.json": "73b8d3c28673ff3aa967fd5a553ea9bbf6d859524377684b831e654b61e17a59",
+    "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/cvpr-metafood-3d-food-reconstruction-challenge/threads/509899.json": "e4fe904a6c00eb8d24a330c0cca250f928bf23acc2915f1774446757197fa0c9",
+    "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/raw/cvpr-metafood-3d-food-reconstruction-challenge/competition.json": "2abcb95245d971abe7f73a4ca84f515171343d4cf122f2885770f9595da5c34d",
+    "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/raw/cvpr-metafood-3d-food-reconstruction-challenge/pages.json": "18fe99ca2f37a1ee014f5351e2cffe32cca59967166aefaac452c2ec75f51522",
+    "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/raw/cvpr-metafood-3d-food-reconstruction-challenge/threads/507475/000001.json": "28e23ca4f92cf5defa4d79de0cd191aefd1bed235aedf1719acb98fc970ac4d8",
+    "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/raw/cvpr-metafood-3d-food-reconstruction-challenge/threads/508282/000001.json": "473332d474e864a7c21054ef9abf78a21d85d95e441bab37f8c21023753bb1cf",
+    "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/raw/cvpr-metafood-3d-food-reconstruction-challenge/threads/508768/000001.json": "2c9c4a683decf5ba1981c935d9b7e91e81d2e010f9d85c812bd6c78096ed2c60",
+    "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/raw/cvpr-metafood-3d-food-reconstruction-challenge/threads/509899/000001.json": "129b27f8e38016e80097a9f51db99fc2b75dd38d9d30ef9d8ff1ada9fd19adf7",
+    "Ambig-DS-v3/RQ1/reports/manual-community-2024-20261020T201500Z/assessment_index.json": "d1965ff2bf4aa422d3d5bb497b77022bc9a93e85cbacd851bac541dc05075ea2",
+    "Ambig-DS-v3/RQ1/reports/manual-community-2024-20261020T201500Z/evidence/cvpr-metafood-3d-food-reconstruction-challenge/decision-4096bca8c7bd8895dde9.json": "41794e3affba825cb1189475cdc0908d13cad61755e2e7a91e4646dd1546ccdf",
+    "Ambig-DS-v3/RQ1/reports/manual-community-2024-20261020T201500Z/source_index.json": "a0605c8558e0002ae71afedd1fd5d54f31a3f86d1d11a505fa1dbc2d43a6239a",
+    "Ambig-DS-v3/RQ1/reports/manual-community-2024-20261020T201500Z/stage1/cvpr-metafood-3d-food-reconstruction-challenge/507475.json": "e39cb3d93fd48812c41e82f8536a8402ddb53e724037732cf9b58e58be4a2e83",
+    "Ambig-DS-v3/RQ1/reports/manual-community-2024-20261020T201500Z/stage1/cvpr-metafood-3d-food-reconstruction-challenge/508282.json": "413e134fca96da56373f8fd5eac102a666f94801e694eb7542af9b0f4a4982bc",
+    "Ambig-DS-v3/RQ1/reports/manual-community-2024-20261020T201500Z/stage1/cvpr-metafood-3d-food-reconstruction-challenge/508768.json": "db6360c0d18b3e9c1e8c2216be92124aa316ca84229b09f6d1acda776abee802",
+    "Ambig-DS-v3/RQ1/reports/manual-community-2024-20261020T201500Z/stage1/cvpr-metafood-3d-food-reconstruction-challenge/509899.json": "35b61a5fbb1c77f22ee0f60830d26d005809d9566cf72363a57b50dd0329a66c",
+    "Ambig-DS-v3/RQ1/reports/manual-community-2024-20261020T201500Z/stage2/cvpr-metafood-3d-food-reconstruction-challenge/groups.json": "e8b3706083fd5b86b47228210edbd7b7a88ab09165cb7f7ebec2e418ef7bd3c1",
+    "Ambig-DS-v3/RQ1/reports/manual-community-2024-20261020T201500Z/stage3/cvpr-metafood-3d-food-reconstruction-challenge/decision-4096bca8c7bd8895dde9.json": "e5df041f47ad99aadf85b2813857a1f69b85f502d8861d050236d91a10b731c5",
+    "Ambig-DS-v3/RQ1/reports/preparation-reassessment-20261021T065630Z/natural_assessment_index.json": "e8fbb5a0883290babd278f3d8233a78038e10bbe2d39ea5f9f87542c762b83bf",
+    "Ambig-DS-v3/RQ1/reports/preparation-reassessment-20261021T065630Z/natural_preparation_queue.json": "4c3fb21129e67c5f8572b7a2c80579834233b66925004b86113cbde10905bddd",
+    "Ambig-DS-v3/RQ1/reports/preparation-reassessment-20261021T065630Z/natural_stage3/cvpr-metafood-3d-food-reconstruction-challenge/decision-4096bca8c7bd8895dde9.json": "e5df041f47ad99aadf85b2813857a1f69b85f502d8861d050236d91a10b731c5",
+    "Ambig-DS-v3/RQ1/reports/preparation-reassessment-20261021T065630Z/plans/P16.json": "ec8474cc824d77aeed09146c38f237a1286eddab20a36ab68728df5a248d1826",
+    "Ambig-DS-v3/RQ1/reports/preparation-reassessment-20261021T065630Z/preparation_queue.json": "9bbcedc1ecedc1e5d7b83a812c288935a9c60339ea98cb8f4017bb7a30568a45",
+    "Ambig-DS-v3/RQ1/reports/preparation-reassessment-20261021T065630Z/researcher_designed_queue.json": "f9d66cd8f1baa59a61dff9e707dcdf7a47c0d9fba60d28fe169bcc6780419ecc"
+  }
+}

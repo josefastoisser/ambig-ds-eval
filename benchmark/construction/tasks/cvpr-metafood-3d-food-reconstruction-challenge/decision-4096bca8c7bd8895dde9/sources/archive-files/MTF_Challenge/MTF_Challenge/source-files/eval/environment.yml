@@ -1,0 +1,7 @@
+name: mesh-processing
+channels:
+  - defaults
+dependencies:
+  - python=3.9
+  - trimesh
+  - pandas

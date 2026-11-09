@@ -1,0 +1,120 @@
+{
+  "reviewed_at": "2026-10-10",
+  "group_id": "decision-ea7f0b6368070c3af655",
+  "quotes_verified": [
+    {
+      "source_id": "filament-segmentation-2026:thread:727186:opening",
+      "verbatim_present_in_frozen_source": true
+    },
+    {
+      "source_id": "filament-segmentation-2026:thread:727186:3500099",
+      "verbatim_present_in_frozen_source": true
+    },
+    {
+      "source_id": "filament-segmentation-2026:thread:727186:3509357",
+      "verbatim_present_in_frozen_source": true
+    },
+    {
+      "source_id": "filament-segmentation-2026:thread:727186:3509520",
+      "verbatim_present_in_frozen_source": true
+    },
+    {
+      "source_id": "filament-segmentation-2026:thread:727186:3512248",
+      "verbatim_present_in_frozen_source": true
+    },
+    {
+      "source_id": "filament-segmentation-2026:thread:729809:opening",
+      "verbatim_present_in_frozen_source": true
+    },
+    {
+      "source_id": "filament-segmentation-2026:page:1:Announcements",
+      "verbatim_present_in_frozen_source": true
+    }
+  ],
+  "browser": "Official Kaggle search-rendered thread preserves background/averaging concern; direct open no inspectable body. Current task renders August7 replacement and Aug12 rescoring. Browser code/task records retained.",
+  "pinned_library_evidence": {
+    "version": "v1.8.2",
+    "class_source": "https://github.com/Lightning-AI/torchmetrics/blob/v1.8.2/src/torchmetrics/segmentation/dice.py",
+    "functional_source": "https://github.com/Lightning-AI/torchmetrics/blob/v1.8.2/src/torchmetrics/functional/segmentation/dice.py",
+    "verified": "Constructor uses micro and warns about a future macro default in1.9. Functional micro pools class numerators/denominators; macro uses nanmean of class-specific ratios.",
+    "limits": "Does not establish Kaggle version, historical documentation availability or actual configuration; future-release warning is not proof of a released1.9 implementation."
+  },
+  "original_evaluator_recovered": false,
+  "linked_notebook_inspected": false,
+  "authority": "No recovered reply establishes the old average setting, regardless of account role. A is proposed; later PQ replacement is not resolution A.",
+  "upstream_corrections": [
+    "The claimed v1.9 micro-to-macro default change is a participant assertion, not independently verified library evidence.",
+    "The August 6 response does not clarify the original averaging configuration; it announces a metric replacement. The later PQ notebook response must not be assigned as resolution A for this group.",
+    "The earlier July reply names DiceScore but does not pin its arguments or version; naming an implementation does not establish use of its defaults.",
+    "Micro and macro are not necessarily substantive alternatives here: they coincide if only one class is included. Background inclusion and class construction are dependencies, not details that can be silently assumed.",
+    "Related-thread measurements concern withholding detections and speculate about matching and empty cases; they do not demonstrate an averaging-mode consequence.",
+    "Current organizer-name listings do not by themselves verify the authority of discussion accounts whose recovered role is unknown.",
+    "Current pages retain both replaced Dice wording and newer PQ wording. These snapshots do not establish the complete wording available before August 6."
+  ],
+  "resolved_construction_choices": "SCIENTIFIC_CHOICES.json explicitly freezes researcher-selected binary classes and matched-pair pipeline. Historical choices remain unresolved.",
+  "data_downloads": 0,
+  "dependency_installations": 0,
+  "codec": "Retained published COCO maskApi.c/.h/license from earlier reviewed case; standalone port verified against compiled C. No runtime dependency on another case.",
+  "source_coverage": {
+    "included_thread_ids": [
+      "724492",
+      "727186",
+      "729809"
+    ],
+    "candidate_thread_ids": [
+      "727186"
+    ],
+    "related_thread_ids": [
+      "724492",
+      "729809"
+    ],
+    "thread_coverage": {
+      "724492": {
+        "discussion_complete": false,
+        "api_pagination_complete": true,
+        "historical_completeness": "unknown",
+        "reported_comment_count": 2,
+        "comments_recovered": 2,
+        "notes": "Current API content; edits/deletions and organizer roles are not recoverable from this endpoint. Task pages are current snapshots; public data/code/external links are not included.",
+        "task_documents_complete": false,
+        "current_pages_retrieved": true,
+        "competition_topic_listing_complete": true,
+        "historical_documentation_complete": false
+      },
+      "727186": {
+        "discussion_complete": false,
+        "api_pagination_complete": true,
+        "historical_completeness": "unknown",
+        "reported_comment_count": 8,
+        "comments_recovered": 8,
+        "notes": "Current API content; edits/deletions and organizer roles are not recoverable from this endpoint. Task pages are current snapshots; public data/code/external links are not included.",
+        "task_documents_complete": false,
+        "current_pages_retrieved": true,
+        "competition_topic_listing_complete": true,
+        "historical_documentation_complete": false
+      },
+      "729809": {
+        "discussion_complete": true,
+        "api_pagination_complete": true,
+        "historical_completeness": "unknown",
+        "reported_comment_count": 2,
+        "comments_recovered": 2,
+        "notes": "Current API content; edits/deletions and organizer roles are not recoverable from this endpoint. Task pages are current snapshots; public data/code/external links are not included.",
+        "task_documents_complete": false,
+        "current_pages_retrieved": true,
+        "competition_topic_listing_complete": true,
+        "historical_documentation_complete": false
+      }
+    },
+    "topic_listing_complete": true,
+    "historical_documentation_complete": false,
+    "missing_evidence": [
+      "Evidence establishing whether the claimed version-dependent default affected the official implementation.",
+      "Historical task documentation has not been established as complete.",
+      "Official averaging arguments, dependency lock or environment specification, and contemporaneous evaluator code.",
+      "Thread 724492 has incomplete/missing API body evidence.",
+      "Thread 727186 has incomplete/missing API body evidence."
+    ],
+    "notes": "Task pages and recovered sources are included unchanged. Assembly does not fetch links. Research evidence is not an agent task package."
+  }
+}

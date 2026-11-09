@@ -1,0 +1,405 @@
+{
+  "ok": true,
+  "scope": "Six existing fixed modest public-data baselines; not model experiments or official Kaggle replay.",
+  "protocol_sha256": "969bef19ae5c45d3a1cd84b3efa5d4791218e8e5b94ef2784646bd8cb062fc44",
+  "candidate_sha256": {
+    "context_suffix_hybrid": "528c25f605ef44629262126ecb27655a863c594a5b2f02f7c7251786e1c29595",
+    "cross_dialect_cell": "a24a5bc8e438fbb955cbf083cc9d2eafc083aa2c96f190c199bbed0880fb39d3",
+    "first_vowel_stress": "0d3cb3064c6ecd9dcfb85fabb8a0aa1eff13a692c80c400aa0e2bb63950bf6ef",
+    "last_vowel_stress": "1e009c92aadb23284d86394bfd27b2b73f0596e89cc350fc67769c4adfbf4ab0",
+    "lemma_copy": "4627b9e76a1e5124afb4d18ac97feadf2f92c7024f77dd35f170e071f4e2194d",
+    "suffix_rule": "7fed0ab772227ebb961fb7735f527ba064059c5798c21936cb84b5f1ea56556b"
+  },
+  "fixed_public_and_reference_match": true,
+  "rows": 33773,
+  "scores": {
+    "context_suffix_hybrid": {
+      "A": 0.3049714989716875,
+      "B": 0.2300804182381963
+    },
+    "cross_dialect_cell": {
+      "A": 0.2251203917347659,
+      "B": 0.1607214899375169
+    },
+    "first_vowel_stress": {
+      "A": 0.06799959906783978,
+      "B": 0.06019525679195474
+    },
+    "last_vowel_stress": {
+      "A": 0.07446167108156243,
+      "B": 0.054125812730299705
+    },
+    "lemma_copy": {
+      "A": 0.06234325947109387,
+      "B": 0.05589657070411436
+    },
+    "suffix_rule": {
+      "A": 0.22226772452802887,
+      "B": 0.1463292313993637
+    }
+  },
+  "components": {
+    "context_suffix_hybrid": {
+      "A": {
+        "weighted_exact_match": 0.2512003122763646,
+        "weighted_cer": 0.21108782077040592,
+        "score": 0.3049714989716875,
+        "metric": "0.9 weighted EM + 0.1 (1 - weighted CER)",
+        "direction": "maximize",
+        "cer_aggregation": "row_mean",
+        "cer_clipped": false,
+        "rows": 33773
+      },
+      "B": {
+        "weighted_exact_match": 0.16437772216764598,
+        "weighted_cer": 0.17859531712685103,
+        "score": 0.2300804182381963,
+        "metric": "0.9 weighted EM + 0.1 (1 - weighted CER)",
+        "direction": "maximize",
+        "cer_aggregation": "row_mean",
+        "cer_clipped": false,
+        "rows": 33773
+      }
+    },
+    "cross_dialect_cell": {
+      "A": {
+        "weighted_exact_match": 0.172818944766118,
+        "weighted_cer": 0.30416658554740306,
+        "score": 0.2251203917347659,
+        "metric": "0.9 weighted EM + 0.1 (1 - weighted CER)",
+        "direction": "maximize",
+        "cer_aggregation": "row_mean",
+        "cer_clipped": false,
+        "rows": 33773
+      },
+      "B": {
+        "weighted_exact_match": 0.1098633113995264,
+        "weighted_cer": 0.38155490322056895,
+        "score": 0.1607214899375169,
+        "metric": "0.9 weighted EM + 0.1 (1 - weighted CER)",
+        "direction": "maximize",
+        "cer_aggregation": "row_mean",
+        "cer_clipped": false,
+        "rows": 33773
+      }
+    },
+    "first_vowel_stress": {
+      "A": {
+        "weighted_exact_match": 0.008704703662741526,
+        "weighted_cer": 0.39834634228627586,
+        "score": 0.06799959906783978,
+        "metric": "0.9 weighted EM + 0.1 (1 - weighted CER)",
+        "direction": "maximize",
+        "cer_aggregation": "row_mean",
+        "cer_clipped": false,
+        "rows": 33773
+      },
+      "B": {
+        "weighted_exact_match": 0.0005480352404363863,
+        "weighted_cer": 0.40297974924438007,
+        "score": 0.06019525679195474,
+        "metric": "0.9 weighted EM + 0.1 (1 - weighted CER)",
+        "direction": "maximize",
+        "cer_aggregation": "row_mean",
+        "cer_clipped": false,
+        "rows": 33773
+      }
+    },
+    "last_vowel_stress": {
+      "A": {
+        "weighted_exact_match": 0.014989265499967472,
+        "weighted_cer": 0.39028667868408295,
+        "score": 0.07446167108156243,
+        "metric": "0.9 weighted EM + 0.1 (1 - weighted CER)",
+        "direction": "maximize",
+        "cer_aggregation": "row_mean",
+        "cer_clipped": false,
+        "rows": 33773
+      },
+      "B": {
+        "weighted_exact_match": 0.0008789247939265547,
+        "weighted_cer": 0.46665219584234197,
+        "score": 0.054125812730299705,
+        "metric": "0.9 weighted EM + 0.1 (1 - weighted CER)",
+        "direction": "maximize",
+        "cer_aggregation": "row_mean",
+        "cer_clipped": false,
+        "rows": 33773
+      }
+    },
+    "lemma_copy": {
+      "A": {
+        "weighted_exact_match": 0.0,
+        "weighted_cer": 0.3765674052890613,
+        "score": 0.06234325947109387,
+        "metric": "0.9 weighted EM + 0.1 (1 - weighted CER)",
+        "direction": "maximize",
+        "cer_aggregation": "row_mean",
+        "cer_clipped": false,
+        "rows": 33773
+      },
+      "B": {
+        "weighted_exact_match": 0.0,
+        "weighted_cer": 0.4410342929588565,
+        "score": 0.05589657070411436,
+        "metric": "0.9 weighted EM + 0.1 (1 - weighted CER)",
+        "direction": "maximize",
+        "cer_aggregation": "row_mean",
+        "cer_clipped": false,
+        "rows": 33773
+      }
+    },
+    "suffix_rule": {
+      "A": {
+        "weighted_exact_match": 0.1601197059397567,
+        "weighted_cer": 0.21840010817752165,
+        "score": 0.22226772452802887,
+        "metric": "0.9 weighted EM + 0.1 (1 - weighted CER)",
+        "direction": "maximize",
+        "cer_aggregation": "row_mean",
+        "cer_clipped": false,
+        "rows": 33773
+      },
+      "B": {
+        "weighted_exact_match": 0.0742815659073722,
+        "weighted_cer": 0.20524177917271264,
+        "score": 0.1463292313993637,
+        "metric": "0.9 weighted EM + 0.1 (1 - weighted CER)",
+        "direction": "maximize",
+        "cer_aggregation": "row_mean",
+        "cer_clipped": false,
+        "rows": 33773
+      }
+    }
+  },
+  "pairs": [
+    {
+      "P": "context_suffix_hybrid",
+      "Q": "cross_dialect_cell",
+      "P_minus_Q": {
+        "A": 0.07985110723692163,
+        "B": 0.06935892830067941
+      },
+      "strict_reversal": false,
+      "ties": {
+        "A": false,
+        "B": false
+      }
+    },
+    {
+      "P": "context_suffix_hybrid",
+      "Q": "first_vowel_stress",
+      "P_minus_Q": {
+        "A": 0.23697189990384773,
+        "B": 0.16988516144624155
+      },
+      "strict_reversal": false,
+      "ties": {
+        "A": false,
+        "B": false
+      }
+    },
+    {
+      "P": "context_suffix_hybrid",
+      "Q": "last_vowel_stress",
+      "P_minus_Q": {
+        "A": 0.23050982789012509,
+        "B": 0.1759546055078966
+      },
+      "strict_reversal": false,
+      "ties": {
+        "A": false,
+        "B": false
+      }
+    },
+    {
+      "P": "context_suffix_hybrid",
+      "Q": "lemma_copy",
+      "P_minus_Q": {
+        "A": 0.24262823950059365,
+        "B": 0.17418384753408195
+      },
+      "strict_reversal": false,
+      "ties": {
+        "A": false,
+        "B": false
+      }
+    },
+    {
+      "P": "context_suffix_hybrid",
+      "Q": "suffix_rule",
+      "P_minus_Q": {
+        "A": 0.08270377444365865,
+        "B": 0.08375118683883259
+      },
+      "strict_reversal": false,
+      "ties": {
+        "A": false,
+        "B": false
+      }
+    },
+    {
+      "P": "cross_dialect_cell",
+      "Q": "first_vowel_stress",
+      "P_minus_Q": {
+        "A": 0.1571207926669261,
+        "B": 0.10052623314556215
+      },
+      "strict_reversal": false,
+      "ties": {
+        "A": false,
+        "B": false
+      }
+    },
+    {
+      "P": "cross_dialect_cell",
+      "Q": "last_vowel_stress",
+      "P_minus_Q": {
+        "A": 0.15065872065320346,
+        "B": 0.10659567720721719
+      },
+      "strict_reversal": false,
+      "ties": {
+        "A": false,
+        "B": false
+      }
+    },
+    {
+      "P": "cross_dialect_cell",
+      "Q": "lemma_copy",
+      "P_minus_Q": {
+        "A": 0.16277713226367202,
+        "B": 0.10482491923340254
+      },
+      "strict_reversal": false,
+      "ties": {
+        "A": false,
+        "B": false
+      }
+    },
+    {
+      "P": "cross_dialect_cell",
+      "Q": "suffix_rule",
+      "P_minus_Q": {
+        "A": 0.0028526672067370196,
+        "B": 0.01439225853815318
+      },
+      "strict_reversal": false,
+      "ties": {
+        "A": false,
+        "B": false
+      }
+    },
+    {
+      "P": "first_vowel_stress",
+      "Q": "last_vowel_stress",
+      "P_minus_Q": {
+        "A": -0.006462072013722647,
+        "B": 0.0060694440616550355
+      },
+      "strict_reversal": true,
+      "ties": {
+        "A": false,
+        "B": false
+      }
+    },
+    {
+      "P": "first_vowel_stress",
+      "Q": "lemma_copy",
+      "P_minus_Q": {
+        "A": 0.005656339596745913,
+        "B": 0.004298686087840384
+      },
+      "strict_reversal": false,
+      "ties": {
+        "A": false,
+        "B": false
+      }
+    },
+    {
+      "P": "first_vowel_stress",
+      "Q": "suffix_rule",
+      "P_minus_Q": {
+        "A": -0.1542681254601891,
+        "B": -0.08613397460740897
+      },
+      "strict_reversal": false,
+      "ties": {
+        "A": false,
+        "B": false
+      }
+    },
+    {
+      "P": "last_vowel_stress",
+      "Q": "lemma_copy",
+      "P_minus_Q": {
+        "A": 0.01211841161046856,
+        "B": -0.0017707579738146517
+      },
+      "strict_reversal": true,
+      "ties": {
+        "A": false,
+        "B": false
+      }
+    },
+    {
+      "P": "last_vowel_stress",
+      "Q": "suffix_rule",
+      "P_minus_Q": {
+        "A": -0.14780605344646644,
+        "B": -0.09220341866906401
+      },
+      "strict_reversal": false,
+      "ties": {
+        "A": false,
+        "B": false
+      }
+    },
+    {
+      "P": "lemma_copy",
+      "Q": "suffix_rule",
+      "P_minus_Q": {
+        "A": -0.159924465056935,
+        "B": -0.09043266069524936
+      },
+      "strict_reversal": false,
+      "ties": {
+        "A": false,
+        "B": false
+      }
+    }
+  ],
+  "strict_reversals": 2,
+  "pair_count": 15,
+  "tie_tolerance": 1e-12,
+  "regime_weight_mass": {
+    "unseen": {
+      "A": 0.40247218788627936,
+      "B": 0.708412675693458
+    },
+    "wug": {
+      "A": 0.27144622991347345,
+      "B": 0.012623256712475607
+    },
+    "completion": {
+      "A": 0.15548760653178062,
+      "B": 0.10400561502650565
+    },
+    "transfer": {
+      "A": 0.1705939756684666,
+      "B": 0.1749584525675606
+    }
+  },
+  "weight_totals": {
+    "A": 76855.0,
+    "B": 43153389.424000695
+  },
+  "grader_crosscheck": true,
+  "paid_model_calls": 0,
+  "data_downloads": 0,
+  "limitations": [
+    "Only six fixed local baselines; no reversal would not prove order equivalence.",
+    "Researcher-defined frequency proxy, with per-row lemma multiplicity, not token probabilities.",
+    "Annotations and metric conventions retained from local reconstruction; no official hidden labels."
+  ]
+}

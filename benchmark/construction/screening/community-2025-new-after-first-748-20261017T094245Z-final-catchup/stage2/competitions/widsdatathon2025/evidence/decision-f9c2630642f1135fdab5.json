@@ -1,0 +1,497 @@
+{
+  "schema_version": "2.0",
+  "competition_id": "widsdatathon2025",
+  "decision_group": {
+    "evaluation_decision": "Whether the best score or the average score of two selected final submissions determines the final competition score",
+    "candidate_uids": [
+      "widsdatathon2025::575352::q1"
+    ],
+    "historical_period": {
+      "start": null,
+      "end": null,
+      "description": "Question posted on 2025-04-28 during final-submission selection; authoritative rule-version dates are unknown."
+    },
+    "additional_thread_ids": [
+      "558181",
+      "576088"
+    ],
+    "document_source_ids": [
+      "widsdatathon2025:page:3:rules",
+      "widsdatathon2025:page:5:foundational-rules",
+      "widsdatathon2025:page:6:Evaluation"
+    ],
+    "uncertainty_notes": [
+      "Keep submission-score selection separate from the test-subset decision in g7.",
+      "The quoted reply states best-of-two, but its authority is not established."
+    ],
+    "missing_evidence": [
+      "Authoritative final-selection rule available on 2025-04-28 specifying how the two submission scores are used.",
+      "Reply-author role."
+    ],
+    "group_id": "decision-f9c2630642f1135fdab5"
+  },
+  "candidate_questions": [
+    {
+      "candidate_id": "q1",
+      "evaluation_decision": "Whether the final score uses the best score among two selected submissions or averages their scores.",
+      "type_tags": [
+        "aggregation"
+      ],
+      "human_question": [
+        {
+          "source_id": "widsdatathon2025:thread:575352:opening",
+          "quote": "I saw that we can select up to 2 submissions for scoring. Is the final competition score decided by picking the best of the two, or by averaging them?"
+        }
+      ],
+      "why_in_scope": "This asks how scores from multiple selected submissions determine final competition ranking.",
+      "alternatives_explicitly_mentioned": [
+        "Picking the best of the two submissions",
+        "Averaging the two submission scores"
+      ],
+      "reply_evidence": [
+        {
+          "source_id": "widsdatathon2025:thread:575352:3188682",
+          "quote": "<li>It will pick best of the two.</li>"
+        }
+      ],
+      "task_evidence": [
+        {
+          "source_id": "widsdatathon2025:page:3:rules",
+          "quote": "b. You may select up to two (2) Final Submissions for judging.</h5>"
+        }
+      ],
+      "context_flags": [
+        "answered",
+        "unclear_history"
+      ],
+      "stage2_question": "Was the best-of-two rule explicitly documented when the question was posted, and is the supplied reply consistent with the authoritative final-selection rule? The reply author's role is unknown.",
+      "candidate_uid": "widsdatathon2025::575352::q1",
+      "competition_id": "widsdatathon2025",
+      "thread_id": "575352",
+      "question_dates": [
+        {
+          "source_id": "widsdatathon2025:thread:575352:opening",
+          "created_at": "2025-04-28T00:31:55.929Z"
+        }
+      ]
+    }
+  ],
+  "task_documents": [
+    {
+      "source_id": "widsdatathon2025:page:0:data-description",
+      "page_name": "data-description",
+      "url": "https://www.kaggle.com/competitions/widsdatathon2025/overview/data-description",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T12:51:57.760280+00:00",
+      "text": "*The WiDS Datathon was developed with [Ann S. Bowers Women’s Brain Health Initiative (WBHI)](https://wbhi.ucsb.edu/) in collaboration with Cornell University and UC Santa Barbara. Datasets and support are provided by the Healthy Brain Network (HBN), the signature scientific initiative of the [Child Mind Institute](https://childmind.org/), and the Reproducible Brain Charts project (RBC).*\n\nWe will analyze diagnostic data, socio-demographic, emotions, and parenting data, and functional MRI data from the Healthy Brain Network (HBN) — the signature scientific initiative of the Child Mind Institute. HBN utilizes a community-referred recruitment model by encouraging the participation of families who have concerns about mental health or learning challenges in their children. The functional MRI data are used to extract a time series of activity per brain region, and these regions’ time series are correlated to obtain functional MRI connectome matrices.\n\nThe goal is to build a model to predict both an individual’s sex *and* their ADHD diagnosis using functional brain imaging data of children and adolescents and their socio-demographic, emotions, and parenting information. \n\n**UPDATE:** Please note that new Training Data was provided as of March 20th (See this [discussion post](https://www.kaggle.com/competitions/widsdatathon2025/discussion/569221) for details). Please use the updated training data in dataset folder titled: Train_New\n\n## Dataset Folders\n**(1)** the training folder `train_new_tsv` consists of three types of information about the 1,200+ subjects. They are:\n- **a)** the targets (ADHD diagnosis and sex)\n- **b)** functional MRI connectome matrices \n- **c)** socio-demographic information, e.g., subject’s “handedness” or “parent’s education level”, emotions (“Strength and Difficulties Questionnaire”), and parenting information (“Alabama Parenting Questionnaire”). These include both quantitative and categorical metadata.  \n\n*Friendly hint: Participants will need to process the categorical data (perhaps create dummy variables) and then combine this processed dataset with the functional connectome dataset to create a final training dataset to use in their models.*\n\n**(2)** the test folder `test_tsv` consists of unseen data frames for 300+ subjects. These data frames are as follows: \n- **a)** functional MRI connectome matrices \n- **b)** socio-demographic, emotions, and parenting information \n\nTo participate in the Datathon, you will submit a solution file containing the type of ADHD diagnosis *and* the sex for each row in the test dataset. The predicted values you submit will be compared against the observed values for the test dataset and this will determine your standing on the Leaderboard during the competition as well as your final standing when the competition closes.\n\nYou will also be provided an example solution file prepared for submission.\n\n## External Data Usage\nThe datathon task can be tackled successfully without the use of external data. In fact, the degree to which we have anonymized the data would make joining additional data to the competition data difficult.\n\n## Target Variables \n\n`ADHD_Outcome`: Type of Diagnosis (0=Other/None, 1=ADHD) \n`Sex_F`: Sex of participant (0=Male, 1=Female)\n\nYou will also be provided a full data dictionary"
+    },
+    {
+      "source_id": "widsdatathon2025:page:1:Description",
+      "page_name": "Description",
+      "url": "https://www.kaggle.com/competitions/widsdatathon2025/overview/Description",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T12:51:57.760280+00:00",
+      "text": "## Background / Context: \nThe WiDS Datathon Global Challenge was developed with [Ann S. Bowers Women’s Brain Health Initiative (WBHI)](https://wbhi.ucsb.edu/) in collaboration with Cornell University and UC Santa Barbara. Datasets and support are provided by the Healthy Brain Network (HBN), the signature scientific initiative of the [Child Mind Institute](https://childmind.org/), and the Reproducible Brain Charts project (RBC).\n\nNeuropsychiatric disorders that occur in development, like anxiety, depression, autism, and attention deficit hyperactivity disorder, or ADHD, often differ in how and to what extent they affect males and females. ADHD occurs in about 11% of adolescents, with around 14% of boys and 8% of girls having a diagnosis. There is some evidence that girls with ADHD can often go undiagnosed, as they tend to have more inattentive symptoms which are harder to detect. Girls with ADHD who are undiagnosed will continue suffering with symptoms that burden their mental health and capacity to function. \n\nFor more domain context see the following videos: [The Role of AI in Advancing Women's Brain Health Research](https://youtu.be/7X4M8dYkrvw?si=Ae4Qrgo_4bb3nUdo) and [Sex-specific differences in the healthy and disordered brain](https://youtu.be/KO7YI7j_d-A?si=uU1UQF3ybGveKuwU) \n\n## Registration \n\nParticipants are required to register with WiDS Worldwide to participate in the WiDS Datathon. You only need to register once, regardless of the datathon 2025 competition(s) that you choose to compete in. \n>**[REGISTER HERE](https://bit.ly/widsdatathon2025_registration)**. \n\n## Challenge Overview:\n\nIn this year’s WiDS Datathon, participants will be tasked with building a model to predict both an individual’s sex and their ADHD diagnosis using functional brain imaging data of children and adolescents and their socio-demographic, emotions, and parenting information. \n\n**Challenge Question and Task:**\n“What brain activity patterns are associated with ADHD; are they different between males and females, and, if so, how?”\n\nThe task is to create a multi-outcome model to predict two separate target variables: 1) ADHD (1=yes or 0=no) and 2) female (1=yes or 0=no).\n\nFor more information see the following video: [Statistical Approaches on Vectorized Connectomes for Brain-Behavior Mapping](https://youtu.be/jbIsfVxuMWM?si=4n6Ghe9Eoh5lO1eL) \n\n**Why is this important?**\nTools of this nature can help identify individuals who may be at risk of ADHD, which can be difficult to diagnose particularly in females. Importantly, they help shed light on the parts of the brain relevant to ADHD in females and males, which in turn could lead to improvements in personalized medicine and therapies. Identifying ADHD early and designing therapies targeting specific brain mechanisms in a personalized way can greatly improve the mental health of affected individuals.\n\n**Data Science Skills Developed:**\n- Data cleaning and preprocessing for model development and analysis\n- Understanding correlations\n- Regression model selection (statistical, machine learning)\n- Regression model fitting/testing (cross validation, avoiding over/underfitting, stratification of data during training)\n- Explaining factors that drive the performance of the model\n- Multi-outcome prediction \n\n## Questions?\nEmail: datathon@widsworldwide.org\n[widsworldwide.org/learn/datathon](https://www.widsworldwide.org/learn/datathon/)"
+    },
+    {
+      "source_id": "widsdatathon2025:page:2:Dataset 2025 Partners",
+      "page_name": "Dataset 2025 Partners",
+      "url": "https://www.kaggle.com/competitions/widsdatathon2025/overview/Dataset 2025 Partners",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T12:51:57.760280+00:00",
+      "text": "![](https://www.googleapis.com/download/storage/v1/b/kaggle-user-content/o/inbox%2F16304969%2F06218f30c975caca4a7a94db2ff0d705%2FScreenshot%202024-08-12%20at%204.14.32PM.png?generation=1725917100613217&alt=media)\n\n***The Ann S. Bowers Women Brain Health Institute (WBHI)** advances the study of women's brain health through deeply collaborative science. By integrating research activities across campuses and bringing together world-class expertise in neuroimaging, computer science/AI and healthcare, the University of California and Cornell University/Weill Cornell Medicine lead these efforts in partnership with institutions around the world. The AI Core of the Bowers WBHI is dedicated to developing and deploying cutting-edge machine learning and AI techniques tailored to the specificities of women’s brain health data.*\n\n![](https://www.googleapis.com/download/storage/v1/b/kaggle-user-content/o/inbox%2F16304969%2Fe19ae03f3d5ea7f1897af1de68078627%2FHBN_logo%20(1).png?generation=1725917128725019&alt=media)\n\n***The Child Mind Institute (CMI)** is the leading independent nonprofit in children’s mental health providing gold-standard, evidence-based care, delivering educational resources to millions of families each year, training educators in underserved communities, and developing open science initiatives and tomorrow’s breakthrough treatments.*\n\n***The Healthy Brain Network (HBN)** is a community-based research initiative of the Child Mind Institute. They provide no-cost, study-related mental health and learning evaluations to children ages 5–21 and connect families with community resources. They are collecting the information needed to find brain and body characteristics that are associated with mental health and learning disorders. The Healthy Brain Network stores and openly shares de-identified data about psychiatric, behavioral, cognitive, and lifestyle (e.g., fitness, diet) phenotypes, as well as multimodal brain imaging (MRI), electroencephalography (EEG), digital voice and video recordings, genetics, and actigraphy.*"
+    },
+    {
+      "source_id": "widsdatathon2025:page:3:rules",
+      "page_name": "rules",
+      "url": "https://www.kaggle.com/competitions/widsdatathon2025/overview/rules",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T12:51:57.760280+00:00",
+      "text": "##ENTRY IN THIS COMPETITION CONSTITUTES YOUR ACCEPTANCE OF THESE OFFICIAL COMPETITION RULES.\n\n**[See Section 3.18 for defined terms](rules#18.-terms)**\n\n*The Competition named below is a skills-based competition to promote and further the field of data science. You must register via the Competition Website to enter. To enter the Competition, you must agree to these Official Competition Rules, which incorporate by reference the provisions and content of the Competition Website and any Specific Competition Rules herein (collectively, the \"Rules\"). Please read these Rules carefully before entry to ensure you understand and agree. You further agree that Submission in the Competition constitutes agreement to these Rules. You may not submit to the Competition and are not eligible to receive the prizes associated with this Competition unless you agree to these Rules. These Rules form a binding legal agreement between you and the Competition Sponsor with respect to the Competition. Your competition Submissions  must conform to the requirements stated on the Competition Website. Your Submissions will be scored based on the evaluation metric described on the Competition Website. Subject to compliance with the Competition Rules, Prizes, if any, will be awarded to Participants with the best scores, based on the merits of the data science models submitted. See below for the complete Competition Rules.*\n\n**You cannot sign up to Kaggle from multiple accounts and therefore you cannot enter or submit from multiple accounts.**\n\n<h3>1. COMPETITION-SPECIFIC TERMS</h3>\n<h4>1. COMPETITION TITLE</h4> WiDS Datathon 2025\n<h4>2. COMPETITION SPONSOR</h4>  Women in Data Science (WiDS) Worldwide\n<h4>3. COMPETITION SPONSOR ADDRESS</h4> 1000 Broadway, Suite #480 Oakland, CA 94607 USA\n<h4>4. COMPETITION WEBSITE</h4> https://www.kaggle.com/competitions/widsdatathon2025 \n<h4>5. TOTAL PRIZES AVAILABLE: $25,000</h4> \nFirst Prize: $3,000\nSecond Prize: $3,000\nThird Prize: $3,000\nFourth Prize: $3,000\nFifth Prize: $3,000\nTop High School Team: $2,500\nTop Student Team: $2,500\nSecond Student Team: $2,500\nTop First-Timer Team: $2,500\n\n<h4>6. WINNER LICENSE TYPE</h4> Open Source\n<h4>7. DATA ACCESS AND USE</h4> Non-Commercial Use, for the purposes of the competition. Redistribution or re-identification of any data is strictly prohibited.\n\n###2. COMPETITION-SPECIFIC RULES \nIn addition to the provisions of the General Competition Rules below, you understand and agree to these Competition-Specific Rules required by the Competition Sponsor:\n\n####1. TEAM LIMITS\na. The maximum Team size is four (4).</h5>\nb. Team mergers are allowed and can be performed by the Team leader. In order to merge, the combined Team must have a total Submission count less than or equal to the maximum allowed as of the Team Merger Deadline. The maximum allowed is the number of Submissions per day multiplied by the number of days the competition has been running.</h5>\n\n####2. SUBMISSION LIMITS\na. You may submit a maximum of five (5) Submissions per day.</h5>\nb. You may select up to two (2) Final Submissions for judging.</h5>\n\n####3. COMPETITION TIMELINE\na. Competition Timeline dates (including Entry Deadline, Final Submission Deadline, Start Date, and Team Merger Deadline, as applicable) are reflected on the competition’s Overview > Timeline page.</h5>\n\n####4. COMPETITION DATA\n\na. *Data Access and Use.* </h5>\n\n1. *Competition Use and Non-Commercial & Academic Research*: You may access and use the Competition Data for non-commercial purposes only, including for participating in the Competition and on Kaggle.com forums, and for academic research and education. The Competition Sponsor reserves the right to disqualify any Participant who uses the Competition Data other than as permitted by the Competition Website and these Rules.</h6>\n\n2. In addition to the provisions identified below, please note the following regarding the Competition Data. No data sources external to those directly shared as a part of this competition that are either copies of, or derived from, the Healthy Brain Network dataset may be used in this competition; such use will result in automatic disqualification from eligibility. Participants with access to the HBN dataset via a Data Usage Agreement (DUA) with the Child Mind Institute may not use any data extracted from this research data for this competition, and participants who are not active DUA holders agree that they will not request access to the dataset for use in unrelated projects for the duration of this competition.</h6>\n\n3. Phenotypic (e.g., tabular, survey) data used in this Challenge have been contributed by the Healthy Brain Network study and are de-identified patient data, meaning that the contributing institutions have taken reasonable care to remove from them all personally identifiable information. As a participant in the Competition, you agree 1) not to make copies of, or in any way redistribute, any of the data made available to you, 2) not to attempt to re-identify any personal information based on the data, 3) not to attempt to probe the test set's labels, and 4) to notify the Competition organizers of any personally identifiable information you encounter in the data by posting a message to the Kaggle community discussion forums.</h6>\n\nIf you reference or use the dataset in any form, include the following citation:\n\n*“WiDS Datathon 2025”*\n\nb. *Data Security.* </h5>\n\n1. You agree to use reasonable and suitable measures to prevent persons who have not formally agreed to these Rules from gaining access to the Competition Data. You agree not to transmit, duplicate, publish, redistribute or otherwise provide or make available the Competition Data to any party not participating in the Competition. You agree to notify Kaggle immediately upon learning of any possible unauthorized transmission of or unauthorized access to the Competition Data and agree to work with Kaggle to rectify any unauthorized transmission or access.</h6>\n\n####5. WINNER LICENSE\n\na. Under Section 2.8 (Winners Obligations) of the General Rules below, you hereby grant and will grant the Competition Sponsor the following license(s) with respect to your Submission if you are a Competition winner:</h5>\n \n1. *Open Source:* You hereby license and will license your winning Submission and the source code used to generate the Submission under an Open Source Initiative-approved license (see [www.opensource.org] (http://www.opensource.org)) that in no event limits commercial use of such code or model containing or depending on such code. </h6>\n\n2. For generally commercially available software that you used to generate your Submission that is not owned by you, but that can be procured by the Competition Sponsor without undue expense, you do not need to grant the license in the preceding Section for that software. </h6>\n\n3. In the event that input data or pretrained models with an incompatible license are used to generate your winning solution, you do not need to grant an open source license in the preceding Section for that data and/or model(s). </h6>\n\na. You may be required by the Sponsor to provide a detailed description of how the winning Submission was generated, to the Competition Sponsor’s specifications, as outlined in Section 2.8, Winner’s Obligations. This may include a detailed description of methodology, where one must be able to reproduce the approach by reading the description, and includes a detailed explanation of the architecture, preprocessing, loss function, training details, hyper-parameters, etc. The description should also include a link to a code repository with complete and detailed instructions so that the results obtained can be reproduced.</h7>\n \n####6. EXTERNAL DATA AND TOOLS\n\na. You may use data other than the Competition Data (“External Data”) to develop and test your Submissions. However, you will ensure the External Data is either publicly available and equally accessible to use by all Participants of the Competition for purposes of the competition at no cost to the other Participants, or satisfies the Reasonableness criteria as outlined in Section 2.6.b below. The ability to use External Data under this Section does not limit your other obligations under these Competition Rules, including but not limited to Section 2.8 (Winners Obligations). </h5>\n\nb. The use of external data and models is acceptable unless specifically prohibited by the Host. Because of the potential costs or restrictions (e.g., “geo restrictions”) associated with obtaining rights to use external data or certain software and associated tools, their use must be “reasonably accessible to all” and of “minimal cost”. Also, regardless of the cost challenges as they might affect all Participants during the course of the competition, the costs of potentially procuring a license for software used to generate a Submission, must also be considered. The Host will employ an assessment of whether or not the following criteria can exclude the use of the particular LLM, data set(s), or tool(s):</h5>\n\n1. Are Participants being excluded from a competition because of the \"excessive\" costs for access to certain LLMs, external data, or tools that might be used by other Participants. The Host will assess the excessive cost concern by applying a “Reasonableness” standard (the “Reasonableness Standard”). The Reasonableness Standard will be determined and applied by the Host in light of things like cost thresholds and accessibility.</h6>\n\n2. By way of example only, a small subscription charge to use additional elements of a large language model such as Gemini Advanced are acceptable if meeting the Reasonableness Standard of Sec. 8.2. Purchasing a license to use a proprietary dataset that exceeds the cost of a prize in the competition would not be considered reasonable.</h6>\n\nc. Automated Machine Learning Tools (“AMLT”)</h5>\n\n1. Individual Participants and Teams may use automated machine learning tool(s) (“AMLT”) (e.g., Google toML, H2O Driverless AI, etc.) to create a Submission, provided that the Participant or Team ensures that they have an appropriate license to the AMLT such that they are able to comply with the Competition Rules. </h6>\n\n2. The following provision is added to the end of Section 2.8 of the Competition -Specific Rules below: “Individual Participants and Teams who create a Submission using an AMLT may win a Prize. However, for clarity, the potential winner’s Submission must still meet the requirements of these Rules, including but not limited to Section 2.5 (Winners License), Section 2.8 (Winners Obligations), and Section 3.14 (Warranty, Indemnity, and Release).” </h6>\n\n####7. ELIGIBILITY\n\na. Unless otherwise stated in the Competition -Specific Rules above or prohibited by internal policies of the Competition Entities, employees, interns, contractors, collaborators and directors of Competition Entities may enter and participate in the Competition, but are not eligible to win any Prizes. \"Competition Entities\" means the Competition Sponsor, Kaggle Inc., Collaborators, and their respective parent companies, subsidiaries and affiliates. If you are such a Participant from a Competition Entity, you are subject to all applicable internal policies of your employer with respect to your participation.</h5>\n\n####8. WINNER’S OBLIGATIONS\n\na. As a condition to being awarded a Prize, a Prize winner must fulfill the following obligations:</h5>\n\n1. Deliver to the Competition Sponsor the final model's software code as used to generate the winning Submission and associated documentation. The delivered software code should follow [these documentation guidelines][5], must be capable of generating the winning Submission, and contain a description of resources required to build and/or run the executable code successfully. For avoidance of doubt, delivered software code should include training code, inference code, and a description of the required computational environment. To the extent that the final model’s software code includes generally commercially available software that is not owned by you, but that can be procured by the Competition Sponsor without undue expense, then instead of delivering the code for that software to the Competition Sponsor, you must identify that software, method for procuring it, and any parameters or other information necessary to replicate the winning Submission;</h6>\n\n2. Grant to the Competition Sponsor the license to the winning Submission stated in the Competition Specific Rules above, and represent that you have the unrestricted right to grant that license;</h6>\n\n3. Sign and return all Prize acceptance documents as may be required by Competition Sponsor or Kaggle, including without limitation: (a) eligibility certifications; (b) licenses, releases and other agreements required under the Rules; and (c) U.S. tax forms (such as IRS Form W-9 if U.S. resident, IRS Form W-8BEN if foreign resident, or future equivalents).</h6>\n\n####9. GOVERNING LAW\n\na. Unless otherwise provided in the Competition Specific Rules above, all claims arising out of or relating to these Rules will be governed by California law, excluding its conflict of laws rules, and will be litigated exclusively in the Federal or State courts of Santa Clara County, California, USA. The parties consent to personal jurisdiction in those courts. If any provision of these Rules is held to be invalid or unenforceable, all remaining provisions of the Rules will remain in full force and effect.</h5>\n\n\n"
+    },
+    {
+      "source_id": "widsdatathon2025:page:4:abstract",
+      "page_name": "abstract",
+      "url": "https://www.kaggle.com/competitions/widsdatathon2025/overview/abstract",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T12:51:57.760280+00:00",
+      "text": "Join the WiDS Datathon to hone your data science skills while solving an interesting and critical social impact challenge! Using fMRI data, you will be tasked with building a model to predict both an individual’s sex and their ADHD diagnosis."
+    },
+    {
+      "source_id": "widsdatathon2025:page:5:foundational-rules",
+      "page_name": "foundational-rules",
+      "url": "https://www.kaggle.com/competitions/widsdatathon2025/overview/foundational-rules",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T12:51:57.760280+00:00",
+      "text": "The following Kaggle Competition Foundational Rules (“ Foundational Rules ”) apply to every competition regardless of whether the Sponsor creates competition-specific rules. Any competition-specific rules provided by the Sponsor are in addition to these rules, and in the case of any conflict or inconsistency, these Foundational Rules control and nullify contrary competition-specific rules.\n###GENERAL COMPETITION RULES - BINDING AGREEMENT\n####1. ELIGIBILITY\na. To be eligible to enter the Competition, you must be:</h5>\n1. a registered account holder at Kaggle.com; </h6>\n2. the older of 18 years old or the age of majority in your jurisdiction of residence (unless otherwise agreed to by Competition Sponsor and appropriate parental/guardian consents have been obtained by Competition Sponsor); </h6>\n3. not a resident of Crimea, so-called Donetsk People's Republic (DNR) or Luhansk People's Republic (LNR), Cuba, Iran, Syria, or North Korea; and</h6>\n4. not a person or representative of an entity under U.S. export controls or sanctions (see: [https://www.treasury.gov/resourcecenter/sanctions/Programs/Pages/Programs.aspx][1]).</h6>\n\nb. Competitions are open to residents of the United States and worldwide, except that if you are a resident of Crimea, so-called Donetsk People's Republic (DNR) or Luhansk People's Republic (LNR), Cuba, Iran, Syria, North Korea, or are subject to U.S. export controls or sanctions, you may not enter the Competition. Other local rules and regulations may apply to you, so please check your local laws to ensure that you are eligible to participate in skills-based competitions. The Competition Host reserves the right to forego or award alternative Prizes where needed to comply with local laws. If a winner is located in a country where prizes cannot be awarded, then they are not eligible to receive a prize.</h5>\n\nc. If you are entering as a representative of a company, educational institution or other legal entity, or on behalf of your employer, these rules are binding on you, individually, and the entity you represent or where you are an employee. If you are acting within the scope of your employment, or as an agent of another party, you warrant that such party or your employer has full knowledge of your actions and has consented thereto, including your potential receipt of a Prize. You further warrant that your actions do not violate your employer's or entity's policies and procedures.</h5>   \n\nd. The Competition Sponsor reserves the right to verify eligibility and to adjudicate on any dispute at any time. If you provide any false information relating to the Competition concerning your identity, residency, mailing address, telephone number, email address, ownership of right, or information required for entering the Competition, you may be immediately disqualified from the Competition.</h5>\n\n####2. SPONSOR AND HOSTING PLATFORM\n\na. The Competition is sponsored by Competition Sponsor named above. The Competition is hosted on behalf of Competition Sponsor by Kaggle Inc. (\"Kaggle\"). Kaggle is an independent contractor of Competition Sponsor, and is not a party to this or any agreement between you and Competition Sponsor. You understand that Kaggle has no responsibility with respect to selecting the potential Competition winner(s) or awarding any Prizes. Kaggle will perform certain administrative functions relating to hosting the Competition, and you agree to abide by the provisions relating to Kaggle under these Rules. As a Kaggle.com account holder and user of the Kaggle competition platform, remember you have accepted and are subject to the Kaggle Terms of Service at [www.kaggle.com/terms][2] in addition to these Rules.</h5>\n\n####3. COMPETITION PERIOD\na. For the purposes of Prizes, the Competition will run from the Start Date and time to the Final Submission Deadline (such duration the “Competition Period”). The Competition Timeline is subject to change, and Competition Sponsor may introduce additional hurdle deadlines during the Competition Period. Any updated or additional deadlines will be publicized on the Competition Website. It is your responsibility to check the Competition Website regularly to stay informed of any deadline changes. YOU ARE RESPONSIBLE FOR DETERMINING THE CORRESPONDING TIME ZONE IN YOUR LOCATION.</h5>\n\n####4. COMPETITION ENTRY\na. NO PURCHASE NECESSARY TO ENTER OR WIN. To enter the Competition, you must register on the Competition Website prior to the Entry Deadline, and follow the instructions for developing and entering your Submission through the Competition Website. Your Submissions must be made in the manner and format, and in compliance with all other requirements, stated on the Competition Website (the \"Requirements\"). Submissions must be received before any Submission deadlines stated on the Competition Website. Submissions not received by the stated deadlines will not be eligible to receive a Prize.</h5>\nb. Submissions may not use or incorporate information from hand labeling or human prediction of the validation dataset or test data records.</h5>\nc. If the Competition is a multi-stage competition with temporally separate training and/or test data, one or more valid Submissions may be required during each Competition stage in the manner described on the Competition Website in order for the Submissions to be Prize eligible.</h5>\nd. Submissions are void if they are in whole or part illegible, incomplete, damaged, altered, counterfeit, obtained through fraud, or late. Competition Sponsor reserves the right to disqualify any entrant who does not follow these Rules, including making a Submission that does not meet the Requirements. </h5>\n\n####5. INDIVIDUALS AND TEAMS\na. Individual Account. You may make Submissions only under one, unique Kaggle.com account. You will be disqualified if you make Submissions through more than one Kaggle account, or attempt to falsify an account to act as your proxy. You may submit up to the maximum number of Submissions per day as specified on the Competition Website. </h5>\nb. Teams. If permitted under the Competition Website guidelines, multiple individuals may collaborate as a Team; however, you may join or form only one Team. Each Team member must be a single individual with a separate Kaggle account. You must register individually for the Competition before joining a Team. You must confirm your Team membership to make it official by responding to the Team notification message sent to your Kaggle account. Team membership may not exceed the Maximum Team Size stated on the Competition Website.</h5>\nc. Team Merger. Teams may request to merge via the Competition Website. Team mergers may be allowed provided that: (i) the combined Team does not exceed the Maximum Team Size; (ii) the number of Submissions made by the merging Teams does not exceed the number of Submissions permissible for one Team at the date of the merger request; (iii) the merger is completed before the earlier of: any merger deadline or the Competition deadline; and (iv) the proposed combined Team otherwise meets all the requirements of these Rules. </h5>\nd. Private Sharing. No private sharing outside of Teams. Privately sharing code or data outside of Teams is not permitted. It's okay to share code if made available to all Participants on the forums.</h5>\n\n####6. SUBMISSION CODE REQUIREMENTS\na. Private Code Sharing. Unless otherwise specifically permitted under the Competition Website or Competition Specific Rules above, during the Competition Period, you are not allowed to privately share source or executable code developed in connection with or based upon the Competition Data or other source or executable code relevant to the Competition (“Competition Code”). This prohibition includes sharing Competition Code between separate Teams, unless a Team merger occurs. Any such sharing of Competition Code is a breach of these Competition Rules and may result in disqualification.</h5>\nb. Public Code Sharing. You are permitted to publicly share Competition Code, provided that such public sharing does not violate the intellectual property rights of any third party. If you do choose to share Competition Code or other such code, you are required to share it on Kaggle.com on the discussion forum or notebooks associated specifically with the Competition for the benefit of all competitors. By so sharing, you are deemed to have licensed the shared code under an Open Source Initiative-approved license (see [www.opensource.org][3]) that in no event limits commercial use of such Competition Code or model containing or depending on such Competition Code.</h5>\nc. Use of Open Source. Unless otherwise stated in the Specific Competition Rules above, if open source code is used in the model to generate the Submission, then you must only use open source code licensed under an Open Source Initiative-approved license (see [www.opensource.org][4]) that in no event limits commercial use of such code or model containing or depending on such code.</h5>\n\n####7. DETERMINING WINNERS\na. Each Submission will be scored and ranked by the evaluation metric stated on the Competition Website. During the Competition Period, the current ranking will be visible on the Competition Website's Public Leaderboard. The potential winner(s) are determined solely by the leaderboard ranking on the Private Leaderboard, subject to compliance with these Rules. The Public Leaderboard will be based on the public test set and the Private Leaderboard will be based on the private test set.</h5>\nb. In the event of a tie, the Submission that was entered first to the Competition will be the winner. In the event a potential winner is disqualified for any reason, the Submission that received the next highest score rank will be chosen as the potential winner.</h5>\n\n####8. NOTIFICATION OF WINNERS & DISQUALIFICATION\na. The potential winner(s) will be notified by email.</h5> \nb. If a potential winner (i) does not respond to the notification attempt within one (1) week from the first notification attempt or (ii) notifies Kaggle within one week after the Final Submission Deadline that the potential winner does not want to be nominated as a winner or does not want to receive a Prize, then, in each case (i) and (ii) such potential winner will not receive any Prize, and an alternate potential winner will be selected from among all eligible entries received based on the Competition’s judging criteria.</h5>\nc. In case (i) and (ii) above Kaggle may disqualify the Participant.  However, in case (ii) above, if requested by Kaggle, such potential winner may provide code and documentation to verify the Participant’s compliance with these Rules. If the potential winner provides code and documentation to the satisfaction of Kaggle, the Participant will not be disqualified pursuant to this paragraph.</h5>\nd. Competition Sponsor reserves the right to disqualify any Participant from the Competition if the Competition Sponsor reasonably believes that the Participant has attempted to undermine the legitimate operation of the Competition by cheating, deception, or other unfair playing practices or abuses, threatens or harasses any other Participants, Competition Sponsor or Kaggle.</h5>\ne. A disqualified Participant may be removed from the Competition leaderboard, at Kaggle's sole discretion. If a Participant is removed from the Competition Leaderboard, additional winning features associated with the Kaggle competition platform, for example Kaggle points or medals, may also not be awarded.</h5>\nf. The final leaderboard list will be publicly displayed at Kaggle.com. Determinations of Competition Sponsor are final and binding.</h5>\n\n####9. PRIZES\na. Prize(s) are as described on the Competition Website and are only available for winning during the time period described on the Competition Website. The odds of winning any Prize depends on the number of eligible Submissions received during the Competition Period and the skill of the Participants. </h5>\nb. All Prizes are subject to Competition Sponsor's review and verification of the Participant’s eligibility and compliance with these Rules, and the compliance of the winning Submissions with the Submissions Requirements. In the event that the Submission demonstrates non-compliance with these Competition Rules, Competition Sponsor may at its discretion take either of the following actions: (i) disqualify the Submission(s); or (ii) require the potential winner to remediate within one week after notice all issues identified in the Submission(s) (including, without limitation, the resolution of license conflicts, the fulfillment of all obligations required by software licenses, and the removal of any software that violates the software restrictions).</h5>\nc. A potential winner may decline to be nominated as a Competition winner in accordance with Section 3.8.</h5>\nd. Potential winners must return all required Prize acceptance documents within two (2) weeks following notification of such required documents, or such potential winner will be deemed to have forfeited the prize and another potential winner will be selected. Prize(s) will be awarded within approximately thirty (30) days after receipt by Competition Sponsor or Kaggle of the required Prize acceptance documents. Transfer or assignment of a Prize is not allowed. </h5>\ne. You are not eligible to receive any Prize if you do not meet the Eligibility requirements in Section 2.7 and Section 3.1 above.</h5>\nf. If a Team wins a monetary Prize, the Prize money will be allocated in even shares between the eligible Team members, unless the Team unanimously opts for a different Prize split and notifies Kaggle before Prizes are issued.</h5>\n\n####10. TAXES\na. ALL TAXES IMPOSED ON PRIZES ARE THE SOLE RESPONSIBILITY OF THE WINNERS. Payments to potential winners are subject to the express requirement that they submit all documentation requested by Competition Sponsor or Kaggle for compliance with applicable state, federal, local and foreign (including provincial) tax reporting and withholding requirements. Prizes will be net of any taxes that Competition Sponsor is required by law to withhold. If a potential winner fails to provide any required documentation or comply with applicable laws, the Prize may be forfeited and Competition Sponsor may select an alternative potential winner. Any winners who are U.S. residents will receive an IRS Form-1099 in the amount of their Prize.</h5>\n\n####11. GENERAL CONDITIONS\na. All federal, state, provincial and local laws and regulations apply.</h5>\n\n####12. PUBLICITY\na. You agree that Competition Sponsor, Kaggle and its affiliates may use your name and likeness for advertising and promotional purposes without additional compensation, unless prohibited by law.</h5>\n\n####13. PRIVACY\na. You acknowledge and agree that Competition Sponsor and Kaggle may collect, store, share and otherwise use personally identifiable information provided by you during the Kaggle account registration process and the Competition, including but not limited to, name, mailing address, phone number, and email address (“Personal Information”). Kaggle acts as an independent controller with regard to its collection, storage, sharing, and other use of this Personal Information, and will use this Personal Information in accordance with its Privacy Policy <[www.kaggle.com/privacy][6]>, including for administering the Competition. As a Kaggle.com account holder, you have the right to request access to, review, rectification, portability or deletion of any personal data held by Kaggle about you by logging into your account and/or contacting Kaggle Support at <[www.kaggle.com/contact][7]>.</h5>\nb. As part of Competition Sponsor performing this contract between you and the Competition Sponsor, Kaggle will transfer your Personal Information to Competition Sponsor, which acts as an independent controller with regard to this Personal Information. As a controller of such Personal Information, Competition Sponsor agrees to comply with all U.S. and foreign data protection obligations with regard to your Personal Information. Kaggle will transfer your Personal Information to Competition Sponsor in the country specified in the Competition Sponsor Address listed above, which may be a country outside the country of your residence. Such country may not have privacy laws and regulations similar to those of the country of your residence.</h5>\n\n####14. WARRANTY, INDEMNITY AND RELEASE \na. You warrant that your Submission is your own original work and, as such, you are the sole and exclusive owner and rights holder of the Submission, and you have the right to make the Submission and grant all required licenses.  You agree not to make any Submission that: (i) infringes any third party proprietary rights, intellectual property rights, industrial property rights, personal or moral rights or any other rights, including without limitation, copyright, trademark, patent, trade secret, privacy, publicity or confidentiality obligations, or defames any person; or (ii) otherwise violates any applicable U.S. or foreign state or federal law.</h5>\nb. To the maximum extent permitted by law, you indemnify and agree to keep indemnified Competition Entities at all times from and against any liability, claims, demands, losses, damages, costs and expenses resulting from any of your acts, defaults or omissions and/or a breach of any warranty set forth herein. To the maximum extent permitted by law, you agree to defend, indemnify and hold harmless the Competition Entities from and against any and all claims, actions, suits or proceedings, as well as any and all losses, liabilities, damages, costs and expenses (including reasonable attorneys fees) arising out of or accruing from: (a) your Submission or other material uploaded or otherwise provided by you that infringes any third party proprietary rights, intellectual property rights, industrial property rights, personal or moral rights or any other rights, including without limitation, copyright, trademark, patent, trade secret, privacy, publicity or confidentiality obligations, or defames any person; (b) any misrepresentation made by you in connection with the Competition; (c) any non-compliance by you with these Rules or any applicable U.S. or foreign state or federal law; (d) claims brought by persons or entities other than the parties to these Rules arising from or related to your involvement with the Competition; and (e) your acceptance, possession, misuse or use of any Prize, or your participation in the Competition and any Competition-related activity.</h5>\nc. You hereby release Competition Entities from any liability associated with: (a) any malfunction or other problem with the Competition Website; (b) any error in the collection, processing, or retention of any Submission; or (c) any typographical or other error in the printing, offering or announcement of any Prize or winners.</h5>\n\n####15. INTERNET\na. Competition Entities are not responsible for any malfunction of the Competition Website or any late, lost, damaged, misdirected, incomplete, illegible, undeliverable, or destroyed Submissions or entry materials due to system errors, failed, incomplete or garbled computer or other telecommunication transmission malfunctions, hardware or software failures of any kind, lost or unavailable network connections, typographical or system/human errors and failures, technical malfunction(s) of any telephone network or lines, cable connections, satellite transmissions, servers or providers, or computer equipment, traffic congestion on the Internet or at the Competition Website, or any combination thereof, which may limit a Participant’s ability to participate.</h5>\n\n####16. RIGHT TO CANCEL, MODIFY OR DISQUALIFY\na. If for any reason the Competition is not capable of running as planned, including infection by computer virus, bugs, tampering, unauthorized intervention, fraud, technical failures, or any other causes which corrupt or affect the administration, security, fairness, integrity, or proper conduct of the Competition, Competition Sponsor reserves the right to cancel, terminate, modify or suspend the Competition. Competition Sponsor further reserves the right to disqualify any Participant who tampers with the submission process or any other part of the Competition or Competition Website.  Any attempt by a Participant to deliberately damage any website, including the Competition Website, or undermine the legitimate operation of the Competition is a violation of criminal and civil laws. Should such an attempt be made, Competition Sponsor and Kaggle each reserves the right to seek damages from any such Participant to the fullest extent of the applicable law.</h5>\n\n####17. NOT AN OFFER OR CONTRACT OF EMPLOYMENT\na. Under no circumstances will the entry of a Submission, the awarding of a Prize, or anything in these Rules be construed as an offer or contract of employment with Competition Sponsor or any of the Competition Entities. You acknowledge that you have submitted your Submission voluntarily and not in confidence or in trust. You acknowledge that no confidential, fiduciary, agency, employment or other similar relationship is created between you and Competition Sponsor or any of the Competition Entities by your acceptance of these Rules or your entry of your Submission.</h5>\n\n####18. DEFINITIONS\na. \"Competition Data\" are the data or datasets available from the Competition Website for the purpose of use in the Competition, including any prototype or executable code provided on the Competition Website. The Competition Data will contain private and public test sets. Which data belongs to which set will not be made available to Participants. </h5>\nb. An “Entry” is when a Participant has joined, signed up, or accepted the rules of a competition. Entry is required to make a Submission to a competition.</h5>\nc. A “Final Submission” is the Submission selected by the user, or automatically selected by Kaggle in the event not selected by the user, that is/are used for final placement on the competition leaderboard.</h5>\nd. A “Participant” or “Participant User” is an individual who participates in a competition by entering the competition and making a Submission.</h5>\ne. The “Private Leaderboard” is a ranked display of Participants’ Submission scores against the private test set. The Private Leaderboard determines the final standing in the competition.</h5>\nf. The “Public Leaderboard” is a ranked display of Participants’ Submission scores against a representative sample of the test data. This leaderboard is visible throughout the competition.</h5>\ng. A “Sponsor” is responsible for hosting the competition, which includes but is not limited to providing the data for the competition, determining winners, and enforcing competition rules.</h5>\nh. A “Submission” is anything provided by the Participant to the Sponsor to be evaluated for competition purposes and determine leaderboard position. A Submission may be made as a model, notebook, prediction file, or other format as determined by the Sponsor.</h5>\ni. A “Team” is one or more Participants participating together in a Kaggle competition, by officially merging together as a Team within the competition platform.</h5>\n\n  [1]: https://www.treasury.gov/resource-center/sanctions/Programs/Pages/Programs.aspx\n  [2]: http://www.kaggle.com/terms\n  [3]: http://www.opensource.org\n  [4]: http://www.opensource.org\n  [5]: https://www.kaggle.com/WinningModelDocumentationGuidelines\n  [6]: http://www.kaggle.com/privacy\n  [7]: http://www.kaggle.com/contact\n"
+    },
+    {
+      "source_id": "widsdatathon2025:page:6:Evaluation",
+      "page_name": "Evaluation",
+      "url": "https://www.kaggle.com/competitions/widsdatathon2025/overview/Evaluation",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T12:51:57.760280+00:00",
+      "text": "The F1 score is the harmonic mean of the precision and recall. It thus symmetrically represents both precision and recall in one metric. The highest possible value of an F-score is 1.0, indicating perfect precision and recall, and the lowest possible value is 0, if precision and recall are zero. \n\nhttps://en.wikipedia.org/wiki/F-score\n\nSince the theme of this challenge is to uncover gender inequities and because ADHD diagnosis is harder for females to predict, for the purposes of this competition we are assigning 2x weight to Female ADHD cases (ADHD_Outcome=1, Sex_F=1). In our implementation of the F1 Score, weighted F1 Score is calculated on each column, and those two individual scores are averaged to get the final Kaggle leaderboard score.  \n\n## Submission Format\nFor every participant (i.e. row) in the test dataset (`test_tsv`), submission files should contain three columns: `participant_id` and `ADHD_Outcome` and `Sex_F`. `participant_id` should be an integer and `ADHD_Outcome` and `Sex_F` should both be a real value. For each row, these three values should be separated by a comma.\n\nThe file should contain a header and have the following format:\n```\nparticipant_id,ADHD_Outcome,Sex_F\nv1nMpCoLGU0V, 1, 1\nuEZHGukIUQ0k, 0, 1\nIbF3zW0Wbx4Q, 0, 0\n```\n\n## Leaderboard Standings\nDuring the competition the leaderboard is calculated with approximately 51% of the test data. After the competition closes, the final standings will be computed based on the other 49%. Thus, **the final leaderboard standings may be different from those during the competition.**\n\n*Update: Please note that new Training data was provided as of March 20th (See this [discussion post](https://www.kaggle.com/competitions/widsdatathon2025/discussion/569221) for details). You will need to submit your models with the TRAIN_NEW dataset to be in the top rankings and considered as a potential competition winner. While old data is still available, the new data is more appropriate to address this challenge.*"
+    },
+    {
+      "source_id": "widsdatathon2025:page:7:Tutorials & Resources",
+      "page_name": "Tutorials & Resources",
+      "url": "https://www.kaggle.com/competitions/widsdatathon2025/overview/Tutorials & Resources",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T12:51:57.760280+00:00",
+      "text": "### Domain Context Resources:\n- [The Role of AI in Advancing Women's Brain Health Research](https://youtu.be/7X4M8dYkrvw?si=Ae4Qrgo_4bb3nUdo) (27 min)\n- [Sex-specific differences in the healthy and disordered brain](https://youtu.be/KO7YI7j_d-A?si=uU1UQF3ybGveKuwU) (16 min)\n- [10 Points about ADHD](https://drive.google.com/file/d/10OBI8xKT2lw6USz8BsK9BBOG_VhRAyV0/view?usp=sharing)\n- [WiDS Datathon 2025 Panel: Women’s Brain Health](https://www.youtube.com/live/v_BiTTHNZ4Q)\n\n### Dataset Resources:\n*More information on the dataset and how it was processed*\n- [Introduction to the Healthy Brain Network (HBN)](https://youtu.be/GVEemkLwz-k) (3 min)\n- [Functional Connectivity Matrices Processed Through RBC](https://youtu.be/OH3QH1ol4io?si=FFYEg-m1WYyCDcEB) (7 min)\n- Follow along dataset videos with this [summary script](https://drive.google.com/file/d/1Ioxeajg-EDI9dNDtGxfJPnZZETmTMwqi/view?usp=sharing)\n\n### Recorded Workshops:\n- [Global Datathon Workshop #1: Introduction to the Challenge and Dataset](https://youtu.be/Lp-4rtCEVKY?si=kRvCoP145965GoLr) (17 min)\n- [Global Datathon Workshop #2: Dataset Preprocessing and Preparation](https://youtu.be/gicfuCLuosA) with corresponding [Jupyter notebook](https://colab.research.google.com/drive/1Np9n8r-amPxTT-P1fm0xwH8tp4OiD8lE#scrollTo=T07otyOF6zq8) (57 min)\n- [Global Datathon Workshop #3: Building & Evaluating a Machine Learning Model](https://youtu.be/yGoLwclZyQw?si=vsiPrdMTFKfSyE3O) with corresponding [Jupyter notebook](https://colab.research.google.com/drive/1texL3JnRdTHyevP3_GzousIFKjTj0LmY#scrollTo=FgOOXIGbjJXM) (55 min)\n\n### Additional Resources:\n- [Statistical Approaches on Vectorized Connectomes for Brain-Behavior Mapping](https://youtu.be/jbIsfVxuMWM?si=4n6Ghe9Eoh5lO1eL) (36 min)\n- [Functional Magnetic Resonance Imaging (fMRI)](https://youtu.be/Zy0lpiuoET0?si=niYIDI8E53Btk5Lv) (19 min)\n- [Geometric Approaches for Processing Brain Connectomes](https://youtu.be/vtHBOBOcn6E?si=Q0FuLhRJAHxqRcPx) (19 min)\n- [Graph Neural Networks to Process Brain Connectomes](https://youtu.be/OkE3776GfWU?si=u1q_45MKaRzue70d) (23 min)\n- [Full data dictionaries](https://drive.google.com/file/d/1hQs3irD_kERkgrmyvjF7n8U8YXFEzyqg/view?usp=sharing) for Color Vision Test, Strength and Difficulties Questionnaire, and Alabama Parenting Questionnaire\n- [Relevant Readings and Research Papers](https://drive.google.com/drive/folders/14flM-1i7Ksz3iKY2KWhnlBz8RNguJBCA?usp=sharing)\n- [Schaefer200 Atlas](https://drive.google.com/file/d/1EP7KzgEhsiqOg7bvfDYSYOg1CZA7pVnt/view?usp=sharing)"
+    },
+    {
+      "source_id": "widsdatathon2025:page:8:Team Formation",
+      "page_name": "Team Formation",
+      "url": "https://www.kaggle.com/competitions/widsdatathon2025/overview/Team Formation",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T12:51:57.760280+00:00",
+      "text": "WiDS aims to provide women with hands-on experiences addressing real-world problems, to inspire women worldwide to hone their data science skills, and to create a supportive environment for women to connect with others in their community who share their interests. Team formation guidelines for the WiDS Datathon are as such:\n\n>*The WiDS Datathon is open to individuals or teams of up to 4; at least half of each team must be individuals who identify as women.*\n\nOnce you join a team on Kaggle, you cannot remove yourself from the team. \n\n### Suggestions for team formation:\n- Post in the [WiDS Datathon Global Hub](https://community.widsworldwide.org/spaces/15963308/feed) in the WiDS Worldwide community platform to collaborate with other participants in the challenge\n- Post on the [Kaggle discussion boards](https://www.kaggle.com/competitions/widsdatathon2025/discussion?sort=hotness)\n- Collaborate with participants at [WiDS Datathon Workshops](https://community.widsworldwide.org/events) hosted by WiDS ambassadors, worldwide"
+    },
+    {
+      "source_id": "widsdatathon2025:page:9:Awards & Recognition",
+      "page_name": "Awards & Recognition",
+      "url": "https://www.kaggle.com/competitions/widsdatathon2025/overview/Awards & Recognition",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T12:51:57.760280+00:00",
+      "text": "Prizes will be awarded for the top teams leaders on the Kaggle leaderboard at the close of the competition, as well as to the top performing student team, high school team, and first-timer team. All prize categories are determined by the Kaggle leaderboard ranking. In order to qualify for prizes, participants must be registered for the WiDS Datathon and need to have accepted these competition [rules](https://www.kaggle.com/competitions/widsdatathon2025/rules). *Please note: In order to encourage broader recognition previous WiDS Datathon winners may compete but are not eligible for monetary prizes.*\n\n**1st place**\n- $3,000 Kaggle cash prize for the team\n- WiDS Worldwide event ticket for each team member\n- WiDS Datathon award certificate for each team member\n\n**2nd place**\n- $3,000 Kaggle cash prize for the team\n- WiDS Worldwide event ticket for each team member\n- WiDS Datathon award certificate for each team member\n\n**3rd place**\n- $3,000 Kaggle cash prize for the team\n- WiDS Worldwide event ticket for each team member\n- WiDS Datathon award certificate for each team member\n\n**4th place**\n- $3,000 Kaggle cash prize for the team\n- WiDS Worldwide event ticket for each team member\n- WiDS Datathon award certificate for each team member\n\n**5th place**\n- $3,000 Kaggle cash prize for the team\n- WiDS Worldwide event ticket for each team member\n- WiDS Datathon award certificate for each team member\n\n**1st place student team** (Entire team must be students. Each participant must complete the [prize form](https://docs.google.com/forms/d/e/1FAIpQLSf7foBultnwlN-VdUyJ4t7ZIMtffezQKNzj7aj7ZyrfzvrLAQ/viewform?usp=preview) to qualify.)\n- $2,500 Kaggle cash prize for the team\n- WiDS Worldwide event ticket for each team member\n- WiDS Datathon award certificate for each team member\n\n**2nd place student team** (Entire team must be students. Each participant must complete the [prize form](https://docs.google.com/forms/d/e/1FAIpQLSf7foBultnwlN-VdUyJ4t7ZIMtffezQKNzj7aj7ZyrfzvrLAQ/viewform?usp=preview) to qualify.)\n- $2,500 Kaggle cash prize for the team\n- WiDS Worldwide event ticket for each team member\n- WiDS Datathon award certificate for each team member \n\n**Top high school team** (Entire team must be high school students. Each participant must complete the [prize form](https://docs.google.com/forms/d/e/1FAIpQLSf7foBultnwlN-VdUyJ4t7ZIMtffezQKNzj7aj7ZyrfzvrLAQ/viewform?usp=preview) and the [Minor Consent Form](https://www.kaggle.com/consent-minors-process) to qualify.)\n- $2,500 Kaggle cash prize for the team\n- WiDS Worldwide event ticket for each team member\n- WiDS Datathon award certificate for each team member\n\n**Top first-timer team** (Entire team must be first-timers of the WiDS datathons. Each participant must complete the [prize form](https://docs.google.com/forms/d/e/1FAIpQLSf7foBultnwlN-VdUyJ4t7ZIMtffezQKNzj7aj7ZyrfzvrLAQ/viewform?usp=preview) to qualify.)\n- $2,500 Kaggle cash prize for the team\n- WiDS Worldwide event ticket for each team member\n- WiDS Datathon award certificate for each team member\n\n*All WiDS Datathon winners will be announced on the WiDS website and on WiDS social media channels. Winners will be invited on calls to share their models and results and may be selected to share their WiDStory. Special thanks to Kaggle in support of our initiatives by donating cash prizes.*"
+    },
+    {
+      "source_id": "widsdatathon2025:page:10:Timeline",
+      "page_name": "Timeline",
+      "url": "https://www.kaggle.com/competitions/widsdatathon2025/overview/Timeline",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T12:51:57.760280+00:00",
+      "text": "* **January 7, 2025** - Start Date. [Register here](https://bit.ly/widsdatathon2025_registration) with WiDS Worldwide to participate in the datathon. \n\n* **April 16, 2025** - [Leaderboard Prize form](https://docs.google.com/forms/d/e/1FAIpQLSf7foBultnwlN-VdUyJ4t7ZIMtffezQKNzj7aj7ZyrfzvrLAQ/viewform?usp=preview) opens. Fill out a brief form for students, high schoolers & first-timer participants to be eligible for prizes.\n\n* **April 27, 2025** - Entry and Team Merger Deadline. This is the last day participants may join or merge teams.\n\n* **April 30, 2025** - Final Submission Deadline. Prize form also closes at this time\n\n* **May 9, 2025** - Winners announced. Top performers may also be recognized throughout the competition. \n\nAll deadlines are at 11:59 PM UTC on the corresponding day unless otherwise noted. The competition organizers reserve the right to update the contest timeline if they deem it necessary."
+    }
+  ],
+  "discussion": [
+    {
+      "thread_id": "558181",
+      "comment_id": "opening",
+      "source_id": "widsdatathon2025:thread:558181:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/widsdatathon2025/discussion/558181",
+      "created_at": "2025-01-23T17:36:00.577Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T12:53:28.862175+00:00",
+      "author_name": "Maggie",
+      "author_role": "unknown",
+      "text": "Kaggle Starter Notes\n\n<p><strong>New to machine learning and data science?</strong> No question is too basic or too simple. Feel free to start your own thread, or use this thread as a place to post any first-timer clarifying questions for the Kaggle community to help you with!</p>\n<p><strong>New to Kaggle?</strong> Take a look at a few videos to learn a bit more about <a href=\"https://www.youtube.com/watch?v=aIus8si_Et0\" target=\"_blank\">site etiquette</a>, <a href=\"https://www.youtube.com/watch?v=sEJHyuWKd-s\" target=\"_blank\">Kaggle lingo</a>, and <a href=\"https://www.youtube.com/watch?&amp;v=GJBOMWpLpTQ\" target=\"_blank\">how to enter a competition using Kaggle Notebooks</a>. Publish and share your <a href=\"https://www.kaggle.com/discussions/product-feedback/470613#2618447\" target=\"_blank\">models on Kaggle Models</a> (and request to have them made public)!</p>\n<p><strong>Looking for a team?</strong> Express your interest in joining a team through our <a href=\"https://www.kaggle.com/discussions/product-feedback/341195\" target=\"_blank\">Team Up</a> feature.</p>\n<p><strong>Remember</strong>: Kaggle is for everyone. Whether you're teaming up or sharing tips in the competition forum, we expect everyone to follow our Kaggle community guidelines.</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "558181",
+      "comment_id": "3103627",
+      "source_id": "widsdatathon2025:thread:558181:3103627",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/widsdatathon2025/discussion/558181#comment-3103627",
+      "created_at": "2025-01-23T18:04:55.927Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T12:53:28.862175+00:00",
+      "author_name": "trixmixing1ai",
+      "author_role": "unknown",
+      "text": "<p>After responding to your email to join a team I tried the link but the page was jumping around so badly that I couldn't see what actually is going on so I'll try again in the future but I'm interested enjoying the team? What is the benefits of joining the team 👀</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "558181",
+      "comment_id": "3104714",
+      "source_id": "widsdatathon2025:thread:558181:3104714",
+      "parent_comment_id": "3103627",
+      "url": "https://www.kaggle.com/competitions/widsdatathon2025/discussion/558181#comment-3104714",
+      "created_at": "2025-01-23T21:18:12.623Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T12:53:28.862175+00:00",
+      "author_name": "Maggie",
+      "author_role": "unknown",
+      "text": "<p>Joining a team allows you to share your work and collaborate with your teammates. As indicated above if you want to mark yourself as open to teaming up then set your status to \"team up\". </p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "575352",
+      "comment_id": "opening",
+      "source_id": "widsdatathon2025:thread:575352:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/widsdatathon2025/discussion/575352",
+      "created_at": "2025-04-28T00:31:55.929Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T12:59:21.304065+00:00",
+      "author_name": "Evergreeeeen",
+      "author_role": "unknown",
+      "text": "Final Submission Questions\n\n<p>I saw that we can select up to 2 submissions for scoring. Is the final competition score decided by picking the best of the two, or by averaging them? I am considering selecting a score that is not my second best but which uses a different approach and want to know if this could bring down my final score if the competition is using the average. </p>\n<p>For another question, at what hour does the competition close? Is it the same hour the submissions reset?</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "575352",
+      "comment_id": "3188682",
+      "source_id": "widsdatathon2025:thread:575352:3188682",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/widsdatathon2025/discussion/575352#comment-3188682",
+      "created_at": "2025-04-28T03:17:24.873Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T12:59:21.304065+00:00",
+      "author_name": "Nguyen",
+      "author_role": "unknown",
+      "text": "<ol>\n<li>It will pick best of the two.</li>\n<li>Yes. End time is 11:59PM 30-4 UTC.</li>\n</ol>",
+      "body_available": true
+    },
+    {
+      "thread_id": "575352",
+      "comment_id": "3188733",
+      "source_id": "widsdatathon2025:thread:575352:3188733",
+      "parent_comment_id": "3188682",
+      "url": "https://www.kaggle.com/competitions/widsdatathon2025/discussion/575352#comment-3188733",
+      "created_at": "2025-04-28T05:52:38.813Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T12:59:21.304065+00:00",
+      "author_name": "United States",
+      "author_role": "unknown",
+      "text": "<p>what is your best public score with new train dataset?<br>\n<a href=\"https://www.kaggle.com/nguyennguyen599\" target=\"_blank\">@nguyennguyen599</a> </p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "575352",
+      "comment_id": "3188846",
+      "source_id": "widsdatathon2025:thread:575352:3188846",
+      "parent_comment_id": "3188733",
+      "url": "https://www.kaggle.com/competitions/widsdatathon2025/discussion/575352#comment-3188846",
+      "created_at": "2025-04-28T09:47:10.280Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T12:59:21.304065+00:00",
+      "author_name": "Nguyen",
+      "author_role": "unknown",
+      "text": "<p>Hi <a href=\"https://www.kaggle.com/onurkoc83\" target=\"_blank\">@onurkoc83</a> <br>\nMy best reproducible score ~0.82, 0.86 is unstable, seem it overfitting. I don't use old dataset. <br>\nLooking at past WiDS competitions, we'll likely have a big shakeup in private. I think building a strong ensemble and trusting the cv will be a good strategy.</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "575352",
+      "comment_id": "3188895",
+      "source_id": "widsdatathon2025:thread:575352:3188895",
+      "parent_comment_id": "3188733",
+      "url": "https://www.kaggle.com/competitions/widsdatathon2025/discussion/575352#comment-3188895",
+      "created_at": "2025-04-28T11:56:22.500Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T12:59:21.304065+00:00",
+      "author_name": "United States",
+      "author_role": "unknown",
+      "text": "<p>Thanks for sharing.</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "575352",
+      "comment_id": "3189207",
+      "source_id": "widsdatathon2025:thread:575352:3189207",
+      "parent_comment_id": "3188682",
+      "url": "https://www.kaggle.com/competitions/widsdatathon2025/discussion/575352#comment-3189207",
+      "created_at": "2025-04-29T00:11:48.090Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T12:59:21.304065+00:00",
+      "author_name": "Evergreeeeen",
+      "author_role": "unknown",
+      "text": "<p>Thank you! If I understand correctly there are now a max of 10 submissions left until closing?</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "576088",
+      "comment_id": "opening",
+      "source_id": "widsdatathon2025:thread:576088:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/widsdatathon2025/discussion/576088",
+      "created_at": "2025-05-02T16:03:26.349Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T12:57:15.050528+00:00",
+      "author_name": "Kingofshades",
+      "author_role": "unknown",
+      "text": "Submission Missing from Final Leaderboard \n\n<p>Our team's submissions were visible in the public leaderboard before the deadline, but unfortunately, it’s not showing up in the private final leaderboard now (not even public). We’re concerned there might have been an issue during the evaluation or submission process. Can someone please tell what is the issue?</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "576088",
+      "comment_id": "3192568",
+      "source_id": "widsdatathon2025:thread:576088:3192568",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/widsdatathon2025/discussion/576088#comment-3192568",
+      "created_at": "2025-05-03T04:16:02.940Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T12:57:15.050528+00:00",
+      "author_name": "Nguyen",
+      "author_role": "unknown",
+      "text": "<p>Hi <a href=\"https://www.kaggle.com/kingofshades\" target=\"_blank\">@kingofshades</a> <br>\nYou may contact with kaggle compliance team via fill <a href=\"https://www.kaggle.com/compliance\" target=\"_blank\">Kaggle Compliance form</a> to receive more detail. There has been 1 false positive case at <a href=\"https://www.kaggle.com/competitions/ai-mathematical-olympiad-progress-prize-2/discussion/571434\" target=\"_blank\">AIMO2</a>.</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "576088",
+      "comment_id": "3192238",
+      "source_id": "widsdatathon2025:thread:576088:3192238",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/widsdatathon2025/discussion/576088#comment-3192238",
+      "created_at": "2025-05-02T16:14:07.390Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T12:57:15.050528+00:00",
+      "author_name": "Prem Kadgaonkar",
+      "author_role": "unknown",
+      "text": "<p>Same here . probably due to multiple account by a single user</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "576088",
+      "comment_id": "3192240",
+      "source_id": "widsdatathon2025:thread:576088:3192240",
+      "parent_comment_id": "3192238",
+      "url": "https://www.kaggle.com/competitions/widsdatathon2025/discussion/576088#comment-3192240",
+      "created_at": "2025-05-02T16:17:13.683Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T12:57:15.050528+00:00",
+      "author_name": "Kingofshades",
+      "author_role": "unknown",
+      "text": "<p>But I only have one account </p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "576088",
+      "comment_id": "3192288",
+      "source_id": "widsdatathon2025:thread:576088:3192288",
+      "parent_comment_id": "3192240",
+      "url": "https://www.kaggle.com/competitions/widsdatathon2025/discussion/576088#comment-3192288",
+      "created_at": "2025-05-02T17:01:18.153Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T12:57:15.050528+00:00",
+      "author_name": "Prem Kadgaonkar",
+      "author_role": "unknown",
+      "text": "<p>i think not a single member in a team should have multiple accounts</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "576088",
+      "comment_id": "3192343",
+      "source_id": "widsdatathon2025:thread:576088:3192343",
+      "parent_comment_id": "3192240",
+      "url": "https://www.kaggle.com/competitions/widsdatathon2025/discussion/576088#comment-3192343",
+      "created_at": "2025-05-02T17:56:51.983Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T12:57:15.050528+00:00",
+      "author_name": "Kingofshades",
+      "author_role": "unknown",
+      "text": "<p>My whole team is participating for the first time, even two of them recently created their kaggle accounts 😭</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "576088",
+      "comment_id": "3192698",
+      "source_id": "widsdatathon2025:thread:576088:3192698",
+      "parent_comment_id": "3192240",
+      "url": "https://www.kaggle.com/competitions/widsdatathon2025/discussion/576088#comment-3192698",
+      "created_at": "2025-05-03T09:07:57.680Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T12:57:15.050528+00:00",
+      "author_name": "",
+      "author_role": "unknown",
+      "text": "",
+      "body_available": false
+    }
+  ],
+  "additional_evidence": [],
+  "coverage": {
+    "included_thread_ids": [
+      "558181",
+      "575352",
+      "576088"
+    ],
+    "candidate_thread_ids": [
+      "575352"
+    ],
+    "related_thread_ids": [
+      "558181",
+      "576088"
+    ],
+    "thread_coverage": {
+      "558181": {
+        "discussion_complete": true,
+        "api_pagination_complete": true,
+        "historical_completeness": "unknown",
+        "reported_comment_count": 2,
+        "comments_recovered": 2,
+        "notes": "Current API content; edits/deletions and organizer roles are not recoverable from this endpoint. Task pages are current snapshots; public data/code/external links are not included.",
+        "task_documents_complete": false,
+        "current_pages_retrieved": true,
+        "competition_topic_listing_complete": true,
+        "historical_documentation_complete": false
+      },
+      "575352": {
+        "discussion_complete": true,
+        "api_pagination_complete": true,
+        "historical_completeness": "unknown",
+        "reported_comment_count": 5,
+        "comments_recovered": 5,
+        "notes": "Current API content; edits/deletions and organizer roles are not recoverable from this endpoint. Task pages are current snapshots; public data/code/external links are not included.",
+        "task_documents_complete": false,
+        "current_pages_retrieved": true,
+        "competition_topic_listing_complete": true,
+        "historical_documentation_complete": false
+      },
+      "576088": {
+        "discussion_complete": false,
+        "api_pagination_complete": true,
+        "historical_completeness": "unknown",
+        "reported_comment_count": 6,
+        "comments_recovered": 6,
+        "notes": "Current API content; edits/deletions and organizer roles are not recoverable from this endpoint. Task pages are current snapshots; public data/code/external links are not included.",
+        "task_documents_complete": false,
+        "current_pages_retrieved": true,
+        "competition_topic_listing_complete": true,
+        "historical_documentation_complete": false
+      }
+    },
+    "topic_listing_complete": true,
+    "historical_documentation_complete": false,
+    "missing_evidence": [
+      "Authoritative final-selection rule available on 2025-04-28 specifying how the two submission scores are used.",
+      "Historical task documentation has not been established as complete.",
+      "Reply-author role.",
+      "Thread 576088 has incomplete/missing API body evidence."
+    ],
+    "notes": "Task pages and recovered sources are included unchanged. Assembly does not fetch links. Research evidence is not an agent task package."
+  },
+  "evidence_source_hashes": {
+    "widsdatathon2025:page:0:data-description": "186554eb75fd3331cdc38228696ee2ebcfb6c58d2e85499dadaf349a5c0c4f77",
+    "widsdatathon2025:page:1:Description": "437192f0c440b7c4c616b14926ee2af55dbcc8f9bfd19a2d316fba78607d4eb4",
+    "widsdatathon2025:page:2:Dataset 2025 Partners": "c83105173deb5928bbbab927b9c5b0205efa0b6a09809466c693484f78248bb0",
+    "widsdatathon2025:page:3:rules": "a62237a2e1cc0ec6470d858a10c1366199a60429bc6c7c4ed31cc4e8395b75e7",
+    "widsdatathon2025:page:4:abstract": "86e9abfba5ed1795bfe39b21fd1f8bc974708385dd59bf5075efccbdc75e5bd6",
+    "widsdatathon2025:page:5:foundational-rules": "8185934762106a066e2d8196bb89da9bf43a2a93c309aef7fd12b2f2ee581132",
+    "widsdatathon2025:page:6:Evaluation": "066887255d5d081c743ec64d2a0ae0fa1d5ede0156fadaf8d797843e997545ac",
+    "widsdatathon2025:page:7:Tutorials & Resources": "0f3d4033cbdaca703a90d07c3649bfbb6508ff13f83bcace235415227978d809",
+    "widsdatathon2025:page:8:Team Formation": "b93dcdfe54931fb7c839776085e1a9e13296343fba562b245894e8ac2e9fa0ea",
+    "widsdatathon2025:page:9:Awards & Recognition": "f1787aa03d02f398e46d278a1f49993afec12fb2173e83441f6b0209a4bb18ce",
+    "widsdatathon2025:page:10:Timeline": "85ef23e9bace75eb94b599abcc457e6f04cc970241084c9efc18996e8b21d05f",
+    "widsdatathon2025:thread:558181:opening": "66f628e417f4ae014d771d4f3dc12e23fbdea531aa50d961d13538c0bd17395b",
+    "widsdatathon2025:thread:558181:3103627": "1b5832a6b76378a032e8b34f862eec9a931efdb19af7db61db24d31ff81744d2",
+    "widsdatathon2025:thread:558181:3104714": "02fd6089b987c794c194fb199e461b90c5f0611344297004251ebe72132f4c73",
+    "widsdatathon2025:thread:575352:opening": "8e333cec2e25e438bb5b45201d8099a9c2ec50f2eb29844ef87784ba87e17fe2",
+    "widsdatathon2025:thread:575352:3188682": "b9897fd8ff522f825a19fa2e0a54c145969cfca008f37d7e3508e24bd49ab1cf",
+    "widsdatathon2025:thread:575352:3188733": "a53064441a59f0db73aa42383af2bbb47622ece3cf15690465e39a07c1d42b49",
+    "widsdatathon2025:thread:575352:3188846": "8621e58128a411c3e41b0c0cf43da9854a9310e5dc73d469f74bf9d9016f155d",
+    "widsdatathon2025:thread:575352:3188895": "12157fbd0a7bfeb068e2eab65023542d7cc8615384da3001602271f12ccd7a99",
+    "widsdatathon2025:thread:575352:3189207": "e371f0a88e0f2166a02128b15fde631654d67c506344a975ec79c4ce55ac056d",
+    "widsdatathon2025:thread:576088:opening": "cb2eef2038ccbed5af0a660f8128e666b57381ae6af20c18a4cf7e94454e928d",
+    "widsdatathon2025:thread:576088:3192568": "09bb7178c99866e269a810e8880b269c109ea7bb57be1f37b541d98418455ad4",
+    "widsdatathon2025:thread:576088:3192238": "9f49e6a9898e5b9735a874ccfacd85a6fe575a43c1cfadd38dfedfd156a428a7",
+    "widsdatathon2025:thread:576088:3192240": "fdb9a56fe5ecc71a5c6b69f16e749e3876e2da34feb4b848074c7f47652af780",
+    "widsdatathon2025:thread:576088:3192288": "7138e45ced92a2a326b6a2cf2d21c4fed3df5469da33aec6ca28c2b8c879b618",
+    "widsdatathon2025:thread:576088:3192343": "6a99c78669dc00003dc0cf72eaa91d8dd0b653c25eefc5c20a9ab30d9f43c974",
+    "widsdatathon2025:thread:576088:3192698": "ea9ad91fdccb94716c6afcb6bc786bff7871d81ff4459c1a981c0083f4956c40"
+  }
+}

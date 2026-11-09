@@ -1,0 +1,83 @@
+{
+  "competition_id": "bootcamp-challenge-1-used-cars-price-prediction",
+  "task_documents": [
+    {
+      "source_id": "bootcamp-challenge-1-used-cars-price-prediction:page:0:data-description",
+      "page_name": "data-description",
+      "url": "https://www.kaggle.com/competitions/bootcamp-challenge-1-used-cars-price-prediction/overview/data-description",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-11-02T02:21:59.506059+00:00",
+      "text": "### File Description\n\n**train.csv** - training data for your models\n\n**test.csv** - test data for inference and submission\n\n**sample_submission.csv** - format of the submission file\n\n\n### Feature Description\n\n**Name** - Brand and model of the car\n\n**Location** - Location in which the car is being sold\n\n**Year** - The year / edition of the model\n\n**Kilometers_Driven** - Total kms driven by previous owner(s)\n\n**Fuel_Type** - Type of fuel used by car\n\n**Transmission** - Type of transmission used by the car\n\n**Owner_Type** - Whether the ownership is first hand, second hand or other\n\n**Mileage** - The standard mileage offered by the car company in kmpl\n\n**Engine** - The displacement volume of engine in cc\n\n**Power** - Maximum power of the engine in bhp\n\n**Seats** - Number of seats in the car\n\n**New_Price** - Price of a new car of the same model\n\n**Price** - Price of the Used Car in INR Lakhs - Target Variable\n"
+    },
+    {
+      "source_id": "bootcamp-challenge-1-used-cars-price-prediction:page:1:Description",
+      "page_name": "Description",
+      "url": "https://www.kaggle.com/competitions/bootcamp-challenge-1-used-cars-price-prediction/overview/Description",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-11-02T02:21:59.506059+00:00",
+      "text": "Hello!!!\n\nThe task for this week is to predict the prices of used cars. You will be provided with some information about used cars, you will have to process them and train powerful ML models.\n\nImportant Notes:\n* Understand the metric properly and accordingly process, train and evaluate your models.\n* Make sure that your submissions are exactly in the format of the sample_submission.csv file.\n* The final standing will be different from the public leaderboard. The public leaderboard is just to evaluate your models. You will have to select 2 submissions for the final evaluation.\n* Apply what you have learnt in the regression lecture - (hint - in terms of preprocessing)"
+    },
+    {
+      "source_id": "bootcamp-challenge-1-used-cars-price-prediction:page:2:Evaluation",
+      "page_name": "Evaluation",
+      "url": "https://www.kaggle.com/competitions/bootcamp-challenge-1-used-cars-price-prediction/overview/Evaluation",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-11-02T02:21:59.506059+00:00",
+      "text": "### Evaluation Metric\n\nMAE - Mean Absolute Error\n\nReference - https://scikit-learn.org/stable/modules/generated/sklearn.metrics.mean_absolute_error.html"
+    },
+    {
+      "source_id": "bootcamp-challenge-1-used-cars-price-prediction:page:3:rules",
+      "page_name": "rules",
+      "url": "https://www.kaggle.com/competitions/bootcamp-challenge-1-used-cars-price-prediction/overview/rules",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-11-02T02:21:59.506059+00:00",
+      "text": "This is a page where you can include rules that participants must accept before joining. You may wish to include rules like:\n\n - Don't cheat!\n - Apply yourself!\n - Have fun!"
+    }
+  ],
+  "metadata": {
+    "id": 36490,
+    "ref": "https://www.kaggle.com/competitions/bootcamp-challenge-1-used-cars-price-prediction",
+    "title": "Bootcamp Challenge 1 - Used Cars Price Prediction ",
+    "url": "https://www.kaggle.com/competitions/bootcamp-challenge-1-used-cars-price-prediction",
+    "description": "Welcome to the first of many competitions to come for the ML/DL Bootcamp.",
+    "organizationName": null,
+    "organizationRef": null,
+    "category": "Community",
+    "reward": "Kudos",
+    "tags": [
+      {
+        "ref": "rmse",
+        "name": "rmse",
+        "description": "Square root of the average of the squared errors.",
+        "fullPath": "",
+        "competitionCount": 0,
+        "datasetCount": 0,
+        "scriptCount": 0,
+        "totalCount": 0
+      }
+    ],
+    "deadline": "2022-05-07T23:59:00.000Z",
+    "kernelCount": 0,
+    "teamCount": 7,
+    "userHasEntered": false,
+    "userRank": null,
+    "mergerDeadline": "2022-05-07T23:59:00.000Z",
+    "newEntrantDeadline": null,
+    "enabledDate": "2022-05-02T17:10:12.710Z",
+    "maxDailySubmissions": 7,
+    "maxTeamSize": 1,
+    "evaluationMetric": "Root Mean Squared Error",
+    "awardsPoints": false,
+    "isKernelsSubmissionsOnly": false,
+    "submissionsDisabled": false,
+    "thumbnailImageUrl": null,
+    "hostName": "",
+    "dateCreated": "2022-05-01T10:33:36.675Z"
+  },
+  "current_pages_retrieved": true,
+  "historical_documentation_complete": false
+}

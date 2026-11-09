@@ -1,0 +1,46 @@
+{
+  "group_id": "decision-e4c9047d6a77b63180e0",
+  "materials": {
+    "PREPARATION.md": "4ca70f2a5654d42c50bcc1516aa6ea7ed94e77df51f9c8bd36bd06e0fbb1f381",
+    "adapter.mjs": "d1ab54686e36b7c69dd377aa3cdd0307943268022ffaf5d9efddcd5429e2b0bb",
+    "case_utils.py": "1e2cdf4ec35435e4b03f378fe1aec526b8beadeabba7cc266bc1d3b0d84bf23c",
+    "consequences.py": "0653b9590bc6058482c2589b6f981894d903bcafac9820691d77be018faea046",
+    "grader.py": "25b75d6ab65a6b633905b95f645c628ef66d966d847f7c8e0a2e24593c18dd8d",
+    "preparation-inputs/checks.json": "0fd2554c378a9aee85767539ddbceabf01177242ff771fd76bebe0455d24792a",
+    "preparation-inputs/split.json": "6f8f7334318371dd666b6a209c4bcd2ff026336c4d3d8b3ac24f4048db530915",
+    "preparation_spec.json": "83c7e6dbdb764880fa44d8a9a79b0453715411a48db03e30c539aae97c83346a",
+    "prepare.py": "df7418fabb9d0f398ccbbbbb90978775908342e7f925ece4df850129eb03005d",
+    "sources/case-card.json": "0616c40799f86b3abd6212a0f8e25ee3c4c8fd219d8ed29d3314b0971dc7a9e1",
+    "sources/screening-evidence.json": "0fb59ffe09e0432ac9b034446806c003e1d2679cf30a06fed78fcfc3f944e760",
+    "sources/sources.json": "78d16f6d910d27418c69dd75af8248864edf7f281d39366885b5017e1bbb0077",
+    "verify.py": "3419befc91f935a3ae272b1dadb79a7b29c7102f586588e413169c8fa98b7739",
+    "verify_guards.py": "6e7b52e5697937d8142edc314eb4c4b8deab8569fa9a76d0e369f9810c9a5649"
+  },
+  "schema_version": 1,
+  "screening": {
+    "preparation_queues/prepare.json": {
+      "bytes": 63392,
+      "sha256": "df7b35ba2cc1d3fa7a3531f78145a34e880207deba1c84f82713563592aed6bd"
+    },
+    "stage1/threads/you-are-bot/572987/output.json": {
+      "bytes": 2566,
+      "sha256": "9a204b439e698e72d398479e60d57c770bd7f5657e45fba9d10eb72ff85cff7d"
+    },
+    "stage1/threads/you-are-bot/693947/output.json": {
+      "bytes": 891,
+      "sha256": "51ce3cb0ba2e28347d4d4531714b105e6aa27845f516d4f3a585b10380ae600f"
+    },
+    "stage2/competitions/you-are-bot/evidence/decision-e4c9047d6a77b63180e0.json": {
+      "bytes": 52206,
+      "sha256": "0fb59ffe09e0432ac9b034446806c003e1d2679cf30a06fed78fcfc3f944e760"
+    },
+    "stage2/competitions/you-are-bot/groups.json": {
+      "bytes": 2341,
+      "sha256": "1a97cd95158ca99253192b1c67697ad21a4e87a9ec2bb672bffff07af0d57acb"
+    },
+    "stage3/competitions/you-are-bot/decision-e4c9047d6a77b63180e0/output.json": {
+      "bytes": 11860,
+      "sha256": "7ac4b3093338ea711bd86146e0af04adf9a02909910b8529082b8576cf4942a3"
+    }
+  }
+}

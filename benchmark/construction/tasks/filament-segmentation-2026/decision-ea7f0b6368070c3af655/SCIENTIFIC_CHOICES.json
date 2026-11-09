@@ -1,0 +1,39 @@
+{
+  "status": "frozen_proposed_researcher_reconstruction",
+  "historical_configuration_verified": false,
+  "selection_origin": "Researcher default following optional preference question; no user answer or official approval is implied.",
+  "included_classes": {
+    "classes": [
+      "foreground",
+      "background"
+    ],
+    "representation": "Each matched reference and prediction foreground binary mask plus its full-domain complement. Labels/chirality are not classes.",
+    "background_inclusion_identical": true,
+    "source_basis": "August6 participant explicitly raises include_background and micro/macro; two complementary binary classes provide a substantive count-based comparison without introducing predicted category labels."
+  },
+  "evaluation_unit": {
+    "unit": "matched_instance_pair",
+    "source_basis": "Submission page describes overlap matching; July26 thread conditionally hypothesizes matched-pair averaging. Used explicitly as a proposed wrapper, not historical fact; retains instance task rather than discarding instance identities by union.",
+    "matching": "Exact rational maximum-total foreground IoU on positive-overlap pairs; sorted reference UUID/prediction ID optimal lexicographic ties, unmatched last. Shared under both reductions.",
+    "unmatched": "No Dice terms; no-match observations score zero, including reference-empty observations. Shared controlled convention from preceding background case."
+  },
+  "outer_averaging": "Equal pair mean within each batch observation, then equal mean over fixed observation IDs. Never pool counts across units.",
+  "empty_class_denominator": "Omit undefined class ratio from mean of defined ratios; zero numerator/denominator contributes no pooled terms. Explicitly modeled after v1.8.2 nanmean behavior, not a claimed Kaggle default. Positive-overlap units always define foreground ratio.",
+  "annotation_batches": "All independent batches and all reference filaments preserved for selected physical images; one equally weighted observation per original batch ID.",
+  "domain": [
+    2048,
+    2048
+  ],
+  "class_order": [
+    "foreground",
+    "background"
+  ],
+  "substantiveness_gate": "With only foreground included the reductions coincide. The prepared case includes both complementary classes under both rules, with positive denominators for both classes in selected real matched pairs.",
+  "unresolved_construction_choices": [],
+  "unresolved_scientific_history": [
+    "Which classes the original evaluator included and how it built them from class-free instance submissions.",
+    "Original evaluation unit, matching, unmatched-instance handling, outer averaging, repeated-batch policy and empty handling.",
+    "Actual official average argument and pinned library/environment version."
+  ],
+  "sensitivity_not_established": "Results depend on the selected instance wrapper. No whole-image-union or alternate matching sensitivity study is claimed."
+}

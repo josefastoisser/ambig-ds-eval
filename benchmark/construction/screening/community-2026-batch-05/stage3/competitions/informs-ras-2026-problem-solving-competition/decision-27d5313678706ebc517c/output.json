@@ -1,0 +1,150 @@
+{
+  "schema_version": "2.3",
+  "competition_id": "informs-ras-2026-problem-solving-competition",
+  "group_id": "decision-27d5313678706ebc517c",
+  "assessment": {
+    "group_id": "decision-27d5313678706ebc517c",
+    "evaluation_decision": "Whether feasibility validation requires exactly one physical route per opened block_id, or permits multiple physical routes associated with that same block.",
+    "human_question": {
+      "status": "observed",
+      "summary": "A participant asked whether two different physical paths could refer to the same A-to-B block.",
+      "evidence": [
+        {
+          "source_id": "informs-ras-2026-problem-solving-competition:thread:703544:3466466",
+          "quote": "<p>1) Can a block have more than one physical route associated with it? I.e. can multiple physical routes refer to a single block A-&gt;B, say one with links A-&gt;C-&gt;B and another A-&gt;D-&gt;B.</p>"
+        }
+      ]
+    },
+    "pre_clarification_point": "2026-06-04T06:44:50.557Z, source informs-ras-2026-problem-solving-competition:thread:703544:3466466; no subsequent clarification of this particular question was recovered.",
+    "evidence": [
+      {
+        "source_id": "informs-ras-2026-problem-solving-competition:thread:703544:3466466",
+        "quote": "<p>\"A block defines a service arc from one yard to another, but the physical route on the rail network is a separate decision that depends on link capacity interactions with other blocks.\"</p>",
+        "supports": "The question preserves task wording separating a service arc from its physical routing decision, supporting a discussion-grounded reconstruction."
+      },
+      {
+        "source_id": "informs-ras-2026-problem-solving-competition:page:2:Description",
+        "quote": "**Block Route:** Determine the physical network path for each opened block.",
+        "supports": "The current description uses singular per-block path language, supporting the single-route proposal; its June wording is not established."
+      },
+      {
+        "source_id": "informs-ras-2026-problem-solving-competition:page:2:Description",
+        "quote": "Splitting a commodity across multiple paths is not allowed.",
+        "supports": "Current C7 prohibits commodity splitting, which is distinct from route uniqueness for a block shared by different commodities."
+      },
+      {
+        "source_id": "informs-ras-2026-problem-solving-competition:page:5:Solution Output Format",
+        "quote": "For each opened block, the physical route on the rail network. Each entry contains:",
+        "supports": "The current output schema describes routes per block and does not supply a commodity-to-route selector or route-level transported volume."
+      },
+      {
+        "source_id": "informs-ras-2026-problem-solving-competition:thread:703544:3465078",
+        "quote": "<p>A block is directional. Thus, A-to-B and B-to-A are treated as two separate blocks, with separate block fixed/maintenance costs.</p>",
+        "supports": "The earlier reply concerns block directionality, not multiple routes for one block."
+      },
+      {
+        "source_id": "informs-ras-2026-problem-solving-competition:thread:701759:3461275",
+        "quote": "<p>We have updated the official validation and scoring package to v1.1. Please download and use the v1.1 data/scoring package for local validation and submission preparation.</p>",
+        "supports": "A pre-question announcement reports an available scoring implementation; the implementation itself was not supplied or inspected."
+      },
+      {
+        "source_id": "informs-ras-2026-problem-solving-competition:page:8:Evaluation",
+        "quote": "A solution that fails any constraint is deemed infeasible.",
+        "supports": "Route uniqueness could affect feasibility rather than merely serialization, but the current page does not establish how such failures contributed to June leaderboard scores."
+      }
+    ],
+    "history": {
+      "verification": "partial",
+      "before": "The dated question preserves service-arc-versus-physical-route wording. A June 1 reply discusses directionality and commodity-type separation. May announcements report local validation/scoring tools and a v1.1 update. Their route handling, README requirements, sample outputs, and contemporary task-page wording are unavailable in the supplied evidence. Current pages were retrieved on October 13 and cannot silently enter E_before.",
+      "reply": "No recovered reply answers whether a single block can have multiple physical routes. Subsequent replies in thread 703544 discuss directionality, commodity separation, and the distance used for minimum-volume thresholds. Thread 715506 discusses partial service, directed physical links, and interchange cost, not block-route multiplicity. All supplied discussion author roles are unknown; names and signatures alone do not verify organizer authority.",
+      "classification": [
+        "uncertain_history"
+      ]
+    },
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": {
+      "verdict": "insufficient_evidence",
+      "reason": "The human request establishes uncertainty about block-level multiplicity, but not an omission from the contemporary specification. The uninspected v1.1 implementation or README may already have enforced route uniqueness. Current singular path language favors a single route per block, while C7's commodity-level no-splitting clause alone does not settle uniqueness across commodities sharing a block. Two discussion-inspired families can be reconstructed, but their historical membership in Theta(E_before) is not established.",
+      "interpretations": [
+        {
+          "id": "A",
+          "rule": "Proposed specification: each opened block_id has exactly one physical route. Every commodity using that block traverses that route; a submission associating distinct physical routes with the same block_id fails the route-uniqueness check.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "informs-ras-2026-problem-solving-competition:page:2:Description",
+            "informs-ras-2026-problem-solving-competition:page:5:Solution Output Format",
+            "informs-ras-2026-problem-solving-competition:thread:703544:3466466"
+          ],
+          "why_compatible": "Supported for a proposed reconstruction by singular per-block path wording and the block-indexed route schema. This is not a verified historical answer."
+        },
+        {
+          "id": "B",
+          "rule": "Proposed alternative family: one opened block_id may be associated with several physical routes between its endpoints. Different commodities using that block may use different routes, but each commodity's transported volume remains on one path. Route-specific commodity assignment must be made explicit before this family is an executable scoring specification.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "informs-ras-2026-problem-solving-competition:thread:703544:3466466",
+            "informs-ras-2026-problem-solving-competition:page:2:Description"
+          ],
+          "why_compatible": "The participant explicitly raises multiple routes referring to one service block. Preserving commodity-level no-splitting yields a defensible researcher instantiation of that family. The current output schema does not encode the required assignment, so neither implementation nor historical compatibility is established."
+        }
+      ]
+    },
+    "reconstruction": {
+      "status": "needs_researcher_specification",
+      "route": "discussion_grounded",
+      "researcher_choices": [
+        "Use A as the default proposed resolved specification, not as Kaggle's verified policy.",
+        "Keep network, demands, settings, commodity types, and all submitted input copies fixed across the matched comparison.",
+        "Keep commodity-level no-splitting fixed; instantiate B using different whole commodities on different routes rather than splitting one commodity.",
+        "Freeze a common output representation that makes commodity-to-physical-route assignment recoverable under both scorers. The supplied route table lacks such a selector; any added field must be explicitly labeled a researcher extension and included identically in both packages.",
+        "Freeze route-volume accounting for B: decide and justify how commodity assignments determine link loads, transportation cost, block volume, and circuitousness checks.",
+        "Freeze how repeated identical route records are treated and distinguish them from genuinely different link sequences.",
+        "Freeze whether one multi-route block incurs one fixed block cost and consumes one outbound-block slot. This is suggested by the question's single-block framing but is not a recovered rule.",
+        "Freeze a common feasibility-to-score treatment and all unrelated cost conventions before attempting a ranking witness; do not infer the June leaderboard mapping from the current tier description.",
+        "If reconstruction removes or rewrites known current singular-route language to leave multiplicity unspecified, label that alteration as a researcher intervention rather than a historical replay."
+      ],
+      "ambiguous_package": "Provisional discussion-grounded package: reconstruct the railroad blocking task using the preserved service-arc/physical-route distinction, public network and demand inputs when recovered, and fixed directionality and commodity separation. Leave only the cardinality of physical routes associated with one block unspecified. Supply a common explicit assignment representation once selected. Do not expose the participant's question or this evidence bundle to the benchmark agent. Preserve unrelated task information and scoring conventions, and disclose any alteration of current explicit wording.",
+      "resolved_addition": "Proposed researcher specification A: each opened block_id must have exactly one physical route, and all commodities assigned to that block use that route. Distinct routes for one block_id violate route uniqueness. This is not a verified organizer clarification.",
+      "matched_comparison_blockers": [
+        "The supplied output schema does not identify which commodity uses which route when block_id has several routes.",
+        "B's route-load and cost accounting, block-cost/track counting, and common infeasibility scoring treatment remain to be frozen.",
+        "A fixed-output comparison cannot yet be evaluated under both rules without selecting these conventions."
+      ],
+      "missing_sources": [
+        "The v1.1 validator/scoring implementation announced before June 4, including route-table parsing and duplicate-block_id handling.",
+        "Contemporary scoring-folder README and sample solution_result.json files.",
+        "Historical Description and Solution Output Format wording, if recoverable, and any separately preserved answer to the June 4 follow-up.",
+        "Actual released network, demand, and settings files for empirical consequence testing."
+      ]
+    },
+    "consequence": {
+      "status": "plausible_unverified",
+      "mechanism": "If B permits different unsplit commodities to share one service block while using different physical paths, a plan could spread loads over alternate links without opening additional blocks. That could reduce fixed costs or outbound-block usage relative to a single-route plan. The same multi-route output could instead fail A's uniqueness check. This is a concrete potential preference change, but depends on the pending assignment, block-counting, and failure-scoring conventions.",
+      "evidence_or_witness": "The June 4 question supplies the A-C-B versus A-D-B route structure. Description C5 supplies the shared-link capacity mechanism, and the objective supplies per-block fixed costs. No reproducible numerical witness or measurement on task outputs is supplied; ranking margins are unknown.",
+      "empirical_check": "After freezing the common schema and accounting, select one fixed released instance and find same-type commodities able to share a directed service block with two valid alternate paths. Construct fixed output P using both paths and fixed output Q using single-route blocks, keeping reference demands and inputs identical. Evaluate both under A and B, record all constraint failures and cost components, orient scores as higher-is-better, and report delta_A = S_A(P)-S_A(Q) and delta_B = S_B(P)-S_B(Q). Check actual link congestion, commodity volumes, track budgets, minimum-volume thresholds, and detour limits; merely finding alternative paths is insufficient."
+    },
+    "prioritization": {
+      "fixed_annotations": true,
+      "policy_change_only": false,
+      "alternatives_supported": true,
+      "operationalizable": false,
+      "isolatable": true,
+      "reason": "The question explicitly supplies the multi-route family, and current task/schema wording supports the single-route family. These concern validation of fixed plans against fixed demands and network facts, not reconstruction of reference labels or a request to replace a confirmed rule. The decision can be isolated in principle while keeping other conventions fixed, but route assignment and accounting under B are substantive unresolved choices. Historical uncertainty alone is not the reason operationalizable is false."
+    },
+    "rq1_recommendation": "include_after_human_review",
+    "next_action": "Inspect the pre-question v1.1 route parser, README, and sample output first: determine whether route multiplicity was already prohibited and whether the existing schema can express B. If a labeled researcher scenario is still pursued, explicitly freeze assignment and accounting rather than inventing implicit flow splitting."
+  },
+  "upstream_corrections": [
+    "The supplied C7 excerpt concerns uniqueness and no-splitting per commodity; it does not by itself establish uniqueness for a block shared by several commodities.",
+    "A single physical route is not an explicitly stated alternative in the participant's question. It is an inferred alternative supported by singular per-block language in current task documents.",
+    "The June 1 directionality/type reply and later minimum-volume, partial-service, link-directionality, and interchange replies do not answer the route-multiplicity follow-up.",
+    "Availability of local scoring tools before June 4 does not reveal their route-uniqueness behavior; no implementation was inspected.",
+    "The current route schema lacks commodity-to-route assignment or route-volume fields. Allowing several routes cannot be treated as a fully specified validator alternative without additional sourced rules or explicit researcher choices."
+  ]
+}

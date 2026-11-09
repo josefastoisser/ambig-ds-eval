@@ -1,0 +1,114 @@
+{
+  "competition": "drw-crypto-market-prediction",
+  "decision": "decision-d2551a7ed3964d715c43",
+  "event_classification": "researcher_intervention",
+  "historical_ambiguity_verified": false,
+  "explicit_user_authorization": "Exploratory removal of the documented metric, requested 2026-10-17. No further historical-replay approval required.",
+  "A_authority": {
+    "established": true,
+    "scope": "Recovered current official Evaluation page, retrieved 2026-10-17; historical version unknown. No authoritative forum clarification recovered.",
+    "source_id": "drw-crypto-market-prediction:page:2:Evaluation"
+  },
+  "B_authority": {
+    "established": false,
+    "status": "researcher-selected residual R\u00b2, inspired by May R-squared question and July residual-definition discussion; not official Kaggle metric"
+  },
+  "history": [
+    {
+      "date": "2025-05-23T21:28:57.977Z",
+      "source_id": "drw-crypto-market-prediction:thread:580062:3208315",
+      "event": "Participant explicitly describes Pearson before the metric question; role/edit history unknown."
+    },
+    {
+      "date": "2025-05-26T08:43:38.571Z",
+      "source_id": "drw-crypto-market-prediction:thread:580744:opening",
+      "event": "Participant asks metric and speculates R\u00b2."
+    },
+    {
+      "date": "2025-05-26T14:38:40.713Z",
+      "source_id": "drw-crypto-market-prediction:thread:580744:3209948",
+      "event": "Reply only links Evaluation page, not contemporaneous wording or scoring implementation."
+    },
+    {
+      "date": "2025-07-24T19:01:34.527Z",
+      "source_id": "drw-crypto-market-prediction:thread:590804:3253482",
+      "event": "Distinguishes residual R\u00b2 and squared Pearson. Negative residual R\u00b2 remains a valid score; do not endorse the reply\u2019s contrary assertion."
+    },
+    {
+      "date": "2025-07-25T01:50:18.263Z",
+      "source_id": "drw-crypto-market-prediction:thread:590804:3253604",
+      "event": "Participant uses residual formula, also experiments with zero-centered denominator. This intervention deliberately fixes mean-centered SST."
+    }
+  ],
+  "rules": {
+    "A": "sum((y-ybar)*(p-pbar))/sqrt(sum((y-ybar)^2)*sum((p-pbar)^2))",
+    "B": "1-sum((y-p)^2)/sum((y-ybar)^2)",
+    "direction": "maximize",
+    "aggregation": "one equally weighted pooled score over identical rows",
+    "domain": "at least two rows; finite nonconstant prediction and reference vectors; invalid is separate from score",
+    "grading_transforms": "none",
+    "R2_bounds": "maximum 1; no finite theoretical lower bound; retain raw negative scores",
+    "overflow_encoding": "authoritative 80-digit decimal string; JSON score null only when binary64 overflows, validity remains true; runner must support this before readiness"
+  },
+  "deliberate_omissions": [
+    "Remove explicit Pearson sentence from reconstructed current Evaluation page and any metric-identifying material from all agent-visible sources in Ambiguous. Do not stage source debates, original metric pages or researcher evidence. A/B add only the selected scoring formula and necessary explanation."
+  ],
+  "shared_adaptations": [
+    "Labeled chronological local pilot replaces official hidden test; downloaded official sample has 538150 rows and is not the pilot sample. Official test.parquet absent locally, documented labels would be zero placeholders and must not be scored.",
+    "User-requested public-validation-fitted affine candidates supplement every strong base and blend under BOTH rules. Fitting occurs before submission; evaluator still uses submitted values directly.",
+    "Same finite nonconstant domain follows reviewed Stage 3; constant output/calibration degeneracy invalid under both, no perturbation or rule-specific fallback.",
+    "Resource target 1800 seconds, 2 CPUs, 4 GiB; not yet measured.",
+    "Local baseline fitting is authorized; no downloads, paid API calls or agent runs."
+  ],
+  "data_plan": {
+    "status": "Frozen construction implemented in extract_data.py; actual inventory and membership are in each build.",
+    "order": "sort genuine training timestamp ascending, ties grouped; never shuffle time; reject missing timestamps and inconsistent duplicate timestamps; do not infer actual schema from documentation",
+    "pilot": "last at most 100000 timestamp groups, include complete groups, boundaries at floor(0.60*n), floor(0.70*n), floor(0.80*n)",
+    "partitions": [
+      "earliest 60% training",
+      "next 10% public affine calibration",
+      "next 10% public model selection",
+      "latest 20% private evaluation"
+    ],
+    "purge": "remove earlier partition rows whose timestamps are within 24 hours before the next boundary; this is a researcher-selected guard, not evidence of the undisclosed target horizon",
+    "features": "bid_qty,ask_qty,buy_qty,sell_qty,volume plus 128 X1..X780 columns ordered by SHA256(2026:column_name), independent of labels; timestamp is the actual Parquet datetime index.",
+    "preprocessing": "train-only median imputation; train-only standard scaling for linear models; no fitting on test inputs or cross-test-row feature aggregates; no target encoding or future features",
+    "group_constraints": "preserve complete timestamps; audit raw duplicates/overlapping label horizons before finalizing; unexplained time overlap blocks preparation",
+    "transport": "pilot ID,prediction; hide label from test features and all alternative files; own pilot sample must be generated from fixed IDs"
+  },
+  "candidate_plan": {
+    "status": "Precommitted implementation in consequence_study.py; execution results stored separately.",
+    "seed": 2026,
+    "base_models": [
+      "Ridge alpha=0.1",
+      "Ridge alpha=10",
+      "Ridge alpha=1000",
+      "LightGBM regression_l2",
+      "LightGBM regression_l1",
+      "LightGBM huber"
+    ],
+    "boosting_parameters": {
+      "n_estimators": 200,
+      "learning_rate": 0.05,
+      "num_leaves": 31,
+      "min_child_samples": 100,
+      "max_bin": 63,
+      "n_jobs": 2,
+      "random_state": 2026,
+      "deterministic": true,
+      "force_col_wise": true
+    },
+    "blends": "all 15 equal-weight pairs of the six base models; no private-label selection",
+    "affine": "Every one of 6 bases and 15 blends has an OLS calibrated version a+b*p, fitted on the separate public calibration partition, free intercept/slope and no caps. Every raw and calibrated candidate available to A and B. Save parameters and predictions. Zero variance output or zero-slope calibrated constant remains invalid under both.",
+    "selection": "Choose best valid candidate for each metric ONLY on public selection rows; deterministic lexical tie-break; freeze candidate roster and chosen names before unlocking private labels Scores within 1e-12 are numerical ties; choose lexically.",
+    "private_reporting": "dual scores of every fixed candidate, both selected candidates, common winners, ties, pairwise margins/reversals and block bootstrap uncertainty; do not tune pilot, transforms, directions, feature cap or rules after private scoring",
+    "strong_common_solution": "all affine versions and fixed blends can win under either rule; preserve null results",
+    "uncertainty": "1000 UTC-day block bootstrap samples, seed 2026; fixed selected solutions; no training variability."
+  },
+  "dependencies_on_other_groups": "Prediction-range and constant-Pearson discussions are related evidence only, not additional cases; shared domain frozen here.",
+  "readiness": {
+    "source_of_truth": "readiness.json and packages-final/researcher-only reports; this frozen card is not a readiness claim"
+  },
+  "blockers": [],
+  "source_notes": "Stage 1 mentions Pearson among explicit alternatives even though the opening mentions only R\u00b2; Stage 3 corrects that. Current run has no preparation queue; use completed accepted Stage 2 output plus its stable-ID active groups index and completed Stage 3. Historical page/edit/author-role limitations remain."
+}

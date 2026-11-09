@@ -1,0 +1,125 @@
+{
+  "schema_version": "2.3",
+  "competition_id": "beyond-visible-spectrum-ai-for-agriculture-2025p2",
+  "group_id": "decision-417a3340610315c96f11",
+  "assessment": {
+    "group_id": "decision-417a3340610315c96f11",
+    "evaluation_decision": "What evaluations each required submitted FID value represents, and whether the discrepancy reflects repeated per-class sampling, a submission-count error, or a changed computation procedure.",
+    "human_question": {
+      "status": "observed",
+      "summary": "A participant asked how 10 evaluation files could produce the requested 20 submission values. The reply addressed per-class sampling and repeated FID computations, so the request is not merely about CSV syntax.",
+      "evidence": [
+        {
+          "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025p2:thread:575897:3193518",
+          "quote": "and also i dont undertstand there are only 10 files, how are we supposed to generate 20 values."
+        }
+      ]
+    },
+    "pre_clarification_point": "2025-05-04T14:03:41.000Z, beyond-visible-spectrum-ai-for-agriculture-2025p2:thread:575897:3193518; immediately before the reply created at 2025-05-04T15:33:10.500Z.",
+    "evidence": [
+      {
+        "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025p2:thread:575897:3193568",
+        "quote": "for each class, we randomly sample 10 real cubes, generate 10 synthetic ones, and compute FID. We repeat this process once more, so 10 classes × 2 repeats = 20 FID values.",
+        "supports": "A participant supplied a concrete two-repeat explanation, including real and generated sample counts."
+      },
+      {
+        "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025p2:thread:575897:3193568",
+        "quote": "<p>edit: the hosts updated the dataset description without notification. the above explanation is invalid</p>",
+        "supports": "The recovered reply explicitly withdraws that explanation and reports an update; it does not establish what changed or when."
+      },
+      {
+        "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025p2:page:0:data-description",
+        "quote": "2. Generate 50 new images corresponding to the number of evaluation images, maintaining the target class characteristics.",
+        "supports": "The current data-description snapshot specifies generating 50 images for each disease level."
+      },
+      {
+        "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025p2:page:0:data-description",
+        "quote": "3. Calculate the Fréchet Inception Distance (FID) between the generated images and the evaluation images for each class.",
+        "supports": "The current description requests a per-class real-versus-generated FID computation."
+      },
+      {
+        "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025p2:page:0:data-description",
+        "quote": "· 10 FID values corresponding to 10 disease level.",
+        "supports": "The current data-description prose requests 10 values, although its example table continues through ID 20."
+      },
+      {
+        "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025p2:page:5:Evaluation",
+        "quote": "· 20 FID values.",
+        "supports": "The current Evaluation snapshot requests 20 values, without specifying their mapping to comparisons or repetitions."
+      },
+      {
+        "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025p2:thread:575897:3191114",
+        "quote": "<p>We will provide a guide to generate solution soon</p>",
+        "supports": "A reply promises a guide but supplies neither the value mapping nor the scoring procedure; the author's authority is not verified."
+      }
+    ],
+    "history": {
+      "verification": "partial",
+      "before": "The dated participant question establishes that the participant understood 20 values to be required despite seeing 10 files. An earlier reply in the thread describes feature extraction and a FID formula, but does not map submission rows to classes or repetitions. The task pages were retrieved in October 2026 with no publication or version dates, so their wording cannot be placed in E_before. The linked submission notebook and starter were not inspected. Available records therefore do not establish whether the requested mapping was missing, documented elsewhere, or inconsistent at the question time.",
+      "reply": "The May 4 reply proposes two random 10-real/10-generated computations per class. Its recovered text also contains an undated edit declaring the explanation invalid following a reported host update. The supplied author_role is unknown, and nothing verifies this participant as an organizer. Neither the update's nature nor the timing of the edit is established. The current pages contain conflicting counts, including a 20-row example within the data description that says 10 values.",
+      "classification": [
+        "uncertain_history"
+      ]
+    },
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": {
+      "verdict": "insufficient_evidence",
+      "reason": "The records establish a human clarification request and competing descriptions of how to produce FID values, but not two complete scoring specifications compatible with the historical evidence. The two-repeat explanation was withdrawn, and the current 10-versus-20 instructions cannot silently be combined into a contemporaneous regime. Moreover, changing the number of generated images or submitted rows is not by itself an alternative way of scoring the same valid submission. No recovered source specifies how the submitted numeric FID values are scored against reference annotations. The source-supported computation families may support a reconstruction after targeted retrieval, but currently do not define a matched scoring pair.",
+      "interpretations": []
+    },
+    "reconstruction": {
+      "status": "needs_retrieval",
+      "route": "discussion_grounded",
+      "researcher_choices": [
+        "Treat the full-class, 50-generated-image description and the withdrawn two-repeat, 10-sample explanation as leads for reconstruction, not as verified historical scoring rules.",
+        "Require a common valid candidate-output representation and a fixed underlying real evaluation corpus before instantiating A and B.",
+        "Do not treat generating different synthetic samples under each rule as a same-output scoring comparison.",
+        "Do not select arbitrary sample-index sets, aggregation weights, row duplication, or a numeric-submission scoring metric to fill the missing specification.",
+        "Any later use of generated cubes as benchmark outputs instead of the documented numeric CSV must be explicitly justified and labeled as a researcher intervention."
+      ],
+      "ambiguous_package": "Not yet defined. A future package should supply recovered generation-task wording, public data facts, the common output schema, and all unrelated evaluation conventions, while leaving only a defensible value-to-comparison or evaluation-coverage decision unresolved. It must not expose the participant's ambiguity question or this evidence bundle. The supplied contradictory current pages should not be represented as a verified May 2025 package.",
+      "resolved_addition": null,
+      "matched_comparison_blockers": [
+        "It is unknown how the submitted FID numbers are quantitatively evaluated, including whether they are compared with reference numbers, aggregated directly, or recomputed from generated data.",
+        "No common valid output schema has been established for the 10-value and 20-value descriptions.",
+        "The withdrawn explanation changes generated-sample counts as well as real-sample coverage; it does not yet define an isolated scoring alternative on fixed outputs.",
+        "There is no recovered mapping of all required submission IDs to classes, comparison sets, or repetitions."
+      ],
+      "missing_sources": [
+        "The detailed submission notebook linked from the data description: https://www.kaggle.com/code/eenysh/fid-computing-and-submission?kernelSessionId=238182542, including its row mapping and score-generation code.",
+        "The linked starter notebook: https://www.kaggle.com/code/robeson/starter, to determine whether it specifies the output schema and comparison procedure.",
+        "Competition scoring code, reference submission information, or a verified organizer explanation of how the submitted numeric values determine leaderboard scores.",
+        "A submission example with an explicit mapping of IDs 1–20 to evaluation comparisons.",
+        "Historical data-description and Evaluation versions around May 4, 2025, and evidence dating the reported update and withdrawal edit; these are needed for historical verification, not necessarily for a labeled reconstruction."
+      ]
+    },
+    "consequence": {
+      "status": "not_assessable",
+      "mechanism": "If the recovered procedure scores fixed generated cubes by per-class FID, full-class evaluation versus repeated small subsets could favor outputs matching the overall feature distribution versus outputs matching selected subsets. That is a conditional mechanism, not an established property of this competition. If the task instead scores only the submitted numeric CSV, the effect depends on its unrecovered scoring rule. Merely obtaining different FID numbers or submitting a different number of rows does not demonstrate a preference reversal.",
+      "evidence_or_witness": null,
+      "empirical_check": "First recover the common scored-output representation and the row mapping. If a fixed-output coverage comparison is justified, keep all real cubes, class annotations, generated cubes, feature extraction, and FID estimation conventions fixed; evaluate at least two candidate outputs under both rules and report the margins S_A(P;Y)-S_A(Q;Y) and S_B(P;Y)-S_B(Q;Y), with higher-is-better orientation. For sampling rules, compare expected effects over matched sampling seeds rather than selecting a favorable realization, and separate finite-sample variation from systematic preference changes. No ranking margins on actual task outputs are currently available."
+    },
+    "prioritization": {
+      "fixed_annotations": true,
+      "policy_change_only": false,
+      "alternatives_supported": false,
+      "operationalizable": false,
+      "isolatable": false,
+      "reason": "The proposed investigation would hold the underlying real evaluation corpus and disease-level annotations fixed; there is no evidence that the question asks to replace labels. It asks for an existing requirement to be explained, not for a known rule to be replaced. However, the source-supported FID-production descriptions are not yet two operational scoring rules for the same valid outputs. The numeric-submission evaluator, common schema, row mapping, and separation of generation changes from evaluation coverage must be recovered before preparation."
+    },
+    "rq1_recommendation": "include_after_human_review",
+    "next_action": "Inspect the explicitly linked submission notebook and recover the numeric-submission scoring procedure and ID mapping. Use those findings to decide whether this is a reconstructable fixed-output coverage decision, a submission-format inconsistency, or a documented rule change."
+  },
+  "upstream_corrections": [
+    "The current data description is internally inconsistent: its prose requests 10 FID values, but its example table contains IDs 1–20. The discrepancy is therefore not solely between the data-description and Evaluation pages.",
+    "The withdrawal edit reports an update but does not verify a scoring-rule change, its date, or the prior rule. The reply creation timestamp must not be assigned to the edit.",
+    "The listed alternatives describe different FID-production procedures or submission counts; they are not yet established alternatives for scoring the same valid submitted outputs.",
+    "The reply's two-repeat explanation must remain withdrawn and nonauthoritative; neither the reply nor the earlier feature-extraction explanation has a verified organizer role in the supplied records."
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "schema_version": "2.3",
+  "competition_id": "predict-arbitrage",
+  "group_id": "decision-f13051b9ab9a1c2ab7f9",
+  "assessment": {
+    "group_id": "decision-f13051b9ab9a1c2ab7f9",
+    "evaluation_decision": "Whether binary submitted predictions are scored by unweighted macro F1 over both classes or by micro F1 over both classes.",
+    "human_question": {
+      "status": "observed",
+      "summary": "A participant asked whether scoring used macro or micro F1, interpreting the emphasis on one class as a possible hint toward micro F1.",
+      "evidence": [
+        {
+          "source_id": "predict-arbitrage:thread:427434:opening",
+          "quote": "I see in the description that the metric is F1. In some past competition the metric was F1 macro. But here you put emphasis on some class in the description, hinting at some 'micro' F1. Could you clarify what is used ?"
+        }
+      ]
+    },
+    "pre_clarification_point": "predict-arbitrage:thread:427434:opening, posted 2023-07-27T21:54:01.776Z; no substantive clarification was recovered.",
+    "evidence": [
+      {
+        "source_id": "predict-arbitrage:page:1:Description",
+        "quote": "The competition's evaluation metric is a balanced combination of precision and recall, represented by the macro F1-score.",
+        "supports": "The current Description explicitly specifies macro F1, but its historical wording is not established."
+      },
+      {
+        "source_id": "predict-arbitrage:page:1:Description",
+        "quote": "In this binary classification challenge, your goal is to build machine learning models that can predict whether a cryptocurrency trading deal will be profitable arbitrage or not, based on historical market data.",
+        "supports": "The recovered task is binary classification."
+      },
+      {
+        "source_id": "predict-arbitrage:page:2:Evaluation",
+        "quote": "F1-Score is a main metric of competition. \n\nAlso I wish you could focus only on precision and recall for class 1.",
+        "supports": "The current Evaluation text names F1 without an averaging convention and emphasizes class 1."
+      },
+      {
+        "source_id": "predict-arbitrage:page:2:Evaluation",
+        "quote": "For each ID in the test set, you must predict a probability for the TARGET variable.",
+        "supports": "Probability-to-label handling is an additional convention that must be fixed for an isolated reconstruction."
+      },
+      {
+        "source_id": "predict-arbitrage:thread:427434:2362207",
+        "quote": "thank for sharing this information, <br>\nkeep the good work up !",
+        "supports": "The recovered reply is an acknowledgment, not an answer about scoring."
+      }
+    ],
+    "history": {
+      "verification": "partial",
+      "before": "The dated participant question establishes an F1-averaging clarification request in July 2023. It reports generic F1 wording and a class-specific emphasis, but does not reproduce the full contemporary documentation. Pages retrieved in October 2026 explicitly specify macro F1 in Description; neither their publication dates nor historical versions are known. Consequently, the supplied evidence cannot establish whether macro F1 was already documented when the question was asked.",
+      "reply": "The sole recovered reply was posted on 2023-07-27T22:34:46.387Z by DHIRAJ WAGH, whose role is unknown. It thanks the participant without clarifying F1. Neither the mention of @kindspidey787 nor the reply author's name verifies organizer authority. No scoring change or authoritative clarification is recovered.",
+      "classification": [
+        "uncertain_history"
+      ]
+    },
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": {
+      "verdict": "insufficient_evidence",
+      "reason": "Both averaging methods are explicitly raised in the question, but this does not prove both were compatible with the actual documentation available in July 2023. The current macro-F1 statement would select macro averaging if it were contemporary. The class-1 emphasis does not mathematically imply micro F1: all-class micro F1 pools both classes, whereas class-1-only F1 is a different metric. The pair below is a labeled researcher reconstruction, not a finding that Kaggle historically allowed both interpretations.",
+      "interpretations": [
+        {
+          "id": "A",
+          "rule": "Proposed specification: on a fixed binary evaluation set with labels {0,1}, convert submitted probabilities p to predictions 1[p >= 0.5]. For each class c compute F1_c = 2TP_c/(2TP_c+FP_c+FN_c), assigning zero when the denominator is zero. Score S_A = (F1_0+F1_1)/2, with higher scores better.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "predict-arbitrage:page:1:Description",
+            "predict-arbitrage:thread:427434:opening"
+          ],
+          "why_compatible": "Macro F1 is explicitly named in the current Description and participant question. The formula, fixed class set, threshold, and zero-denominator convention are researcher-selected operational details. Compatibility is asserted for the proposed reconstruction; membership in historical Theta(E_before) remains unknown."
+        },
+        {
+          "id": "B",
+          "rule": "Proposed specification: use the same fixed binary evaluation set, labels {0,1}, and predictions 1[p >= 0.5]. Pool TP, FP, and FN across both classes and score S_B = 2 sum_c TP_c/(2 sum_c TP_c+sum_c FP_c+sum_c FN_c), assigning zero when the denominator is zero, with higher scores better.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "predict-arbitrage:thread:427434:opening",
+            "predict-arbitrage:page:2:Evaluation"
+          ],
+          "why_compatible": "Micro F1 is explicitly proposed by the participant, and generic F1 wording does not select an averaging method in the reconstructed package. All-class pooling is a researcher operationalization of that named alternative, not an inference that the class-1 emphasis establishes micro F1 or that Kaggle used it."
+        }
+      ]
+    },
+    "reconstruction": {
+      "status": "ready_to_prepare",
+      "route": "researcher_intervention",
+      "researcher_choices": [
+        "Create a synthetic ambiguity intervention using the recovered task and generic F1 wording; deliberately remove the explicit macro-F1 specification from the current Description. This is not a historical replay.",
+        "Use A, unweighted macro F1 over both binary classes, as the proposed resolved rule; do not attribute it to a verified organizer clarification.",
+        "Treat class-1 precision/recall language as task motivation rather than an additional class-exclusion rule, identically in both packages.",
+        "Freeze the label set to {0,1}, map probabilities to class 1 at p >= 0.5, assign zero to undefined class F1, and use no sample weighting.",
+        "Use one common nonempty evaluation population and identical reference annotations, row alignment, and valid submissions under both rules.",
+        "Preserve public data, features, unrelated task text, annotations, and submission schema identically across packages. Do not supply the participant's question or this evidence bundle to the benchmark agent."
+      ],
+      "ambiguous_package": "Supply the recovered binary arbitrage task, public data and submission instructions, generic F1 evaluation wording, and the class-1 motivation. Explicitly label the reconstruction as an intervention that removes the current Description's macro-F1 specification, without changing unrelated content. Include the common binary-label, probability-threshold, zero-denominator, weighting, and evaluation-population conventions, but leave F1 averaging unspecified. Do not include discussion questions or researcher assessments.",
+      "resolved_addition": "Proposed researcher specification A, not a verified historical clarification: on the fixed binary evaluation set, threshold probabilities at p >= 0.5 and score the unweighted mean of F1 for classes 0 and 1, using F1_c = 2TP_c/(2TP_c+FP_c+FN_c) and zero for a zero denominator.",
+      "matched_comparison_blockers": [],
+      "missing_sources": [
+        "Documentation versions available on 2023-07-27 and dated scoring-rule updates, needed to establish historical ambiguity rather than to define this intervention.",
+        "Authoritative evaluator documentation or scoring code for the relevant period, needed to establish actual Kaggle policy.",
+        "Public data and sample-submission files are not supplied here; they must be obtained for task-package assembly and task-output measurements."
+      ]
+    },
+    "consequence": {
+      "status": "illustrative_witness_only",
+      "mechanism": "All-class micro F1 equals accuracy for single-label binary predictions. Macro F1 can instead prefer a prediction set that recovers minority-class examples despite more total mistakes. The averaging choice can therefore reverse preferences without changing outputs or annotations.",
+      "evidence_or_witness": "Reproducible toy witness, not a measurement on competition data: Y=(0,0,0,0,0,0,0,0,1,1); P=(0,0,0,0,0,0,0,0,0,0); Q=(0,0,0,0,0,1,1,1,1,1). These are also valid endpoint probability vectors under the proposed threshold. P has F1_0=16/18=8/9 and F1_1=0, so S_A(P)=4/9. Q has five correct zeros, three false positives, and two correct ones: F1_0=10/13 and F1_1=4/7, so S_A(Q)=61/91. Thus S_A(P)-S_A(Q)=-185/819, approximately -0.2259. Micro F1 gives S_B(P)=8/10 and S_B(Q)=7/10, so S_B(P)-S_B(Q)=+0.1. This is a strict ranking reversal on fixed labels and outputs.",
+      "empirical_check": "Obtain a fixed labeled validation set from the task data and freeze its rows and annotations. Score the same valid prediction vectors under A and B, including a majority-class baseline and a minority-recovering classifier or threshold variants. Verify that both classes and affected errors occur. Report S_A(P)-S_A(Q) and S_B(P)-S_B(Q) for each compared pair, together with confusion matrices and class frequencies. No task-data reversal has yet been measured; failure to find one in a small pool would not establish order equivalence."
+    },
+    "prioritization": {
+      "fixed_annotations": true,
+      "policy_change_only": false,
+      "alternatives_supported": true,
+      "operationalizable": true,
+      "isolatable": true,
+      "reason": "Macro and micro F1 are explicitly raised in the observed question, and the current Description independently supports macro F1. Their standard all-class formulas can be isolated while fixing labels, outputs, thresholding, class inclusion, and population. The toy witness establishes a concrete preference reversal for the proposed pair. Preparation depends on explicitly labeling removal of the current macro specification as a researcher intervention; historical compatibility and effects on actual task outputs remain unverified."
+    },
+    "rq1_recommendation": "include_after_human_review",
+    "next_action": "Prepare and review the explicitly intervention-labeled matched packages, preserving the same data and output format, then measure both metrics on fixed task-derived predictions. Separately seek dated documentation or evaluator evidence if historical ambiguity is to be claimed."
+  },
+  "upstream_corrections": [
+    "The inventory claim that comment predict-arbitrage:thread:427434:2362207 still needs recovery is stale: its complete acknowledgment text is supplied, and it contains no scoring clarification.",
+    "The current Description explicitly specifies macro F1, but its 2026 retrieval does not establish that this wording was available when the July 2023 question was posted.",
+    "The participant's suggestion that class-1 emphasis hints at micro F1 is not a mathematical identification: all-class micro F1 and class-1-only F1 are distinct. Keep this as participant reasoning, not an established evaluator rule.",
+    "The grouped question supports an observed averaging clarification request, not confirmed historical ambiguity or a separate verified class-inclusion decision."
+  ]
+}

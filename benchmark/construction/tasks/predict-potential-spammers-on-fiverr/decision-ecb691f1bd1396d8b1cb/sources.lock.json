@@ -1,0 +1,94 @@
+{
+  "active-groups.json": {
+    "original_path": "RQ1/results/screening-2022-2023-sol-next-2577-20261102T102718Z/decision_groups.json",
+    "sha256": "503b9f9c2dee3f95316db47bdce288f3b6906c8d3d38b37536b5ecec72ceeab4"
+  },
+  "assessment.json": {
+    "original_path": "RQ1/results/screening-2022-2023-sol-next-2577-20261102T102718Z/stage3/competitions/predict-potential-spammers-on-fiverr/decision-ecb691f1bd1396d8b1cb/output.json",
+    "sha256": "b6c2f851a21515bf960e1e451c75ebafcdebd867866d352021c0ce4e4e255683"
+  },
+  "evidence.json": {
+    "original_path": "RQ1/results/screening-2022-2023-sol-next-2577-20261102T102718Z/stage2/competitions/predict-potential-spammers-on-fiverr/evidence/decision-ecb691f1bd1396d8b1cb.json",
+    "sha256": "21cbb7e9c761948703ee05d2d1054cb30657cb74663f7c1144812d11b8a638c1"
+  },
+  "stage2.json": {
+    "original_path": "RQ1/results/screening-2022-2023-sol-next-2577-20261102T102718Z/stage2/competitions/predict-potential-spammers-on-fiverr/output.json",
+    "sha256": "33ddc5b7c2d96f2d679b42563a4b820fec8e28f7745903b0b05a6d45aee0231d"
+  },
+  "stage2-input.json": {
+    "original_path": "RQ1/results/screening-2022-2023-sol-next-2577-20261102T102718Z/stage2/competitions/predict-potential-spammers-on-fiverr/input.json",
+    "sha256": "395c4d1c023307cd35c86b82488aab55179ec08ac7409f4823f89e6c6bb18306"
+  },
+  "original-task.json": {
+    "original_path": "RQ1/data/screening-2022-2023-sol-next-2577-20261102T102718Z/normalized/predict-potential-spammers-on-fiverr/task.json",
+    "sha256": "ea9dca0c6eeac922e0afeddb0288298ac193b412d3c2d800a16cb7598fb0f66b"
+  },
+  "source-manifest.json": {
+    "original_path": "RQ1/results/screening-2022-2023-sol-next-2577-20261102T102718Z/source_manifest.json",
+    "sha256": "fa1ebd9f5a434cd9a28be81fe7c002270ebb21bfa850110867c09f3f11dc6b16"
+  },
+  "skill.md": {
+    "original_path": "RQ1/dataset_creation_skill/SKILL.md",
+    "sha256": "9fe086c0bf0f87cfc0346537c0584953588f9b853c75b3bd6bd34a5d6562e5cf"
+  },
+  "quality-criteria.md": {
+    "original_path": "RQ1/dataset_quality_criteria.md",
+    "sha256": "f96744d0f8862d44e393071e27df25dd39c5c236c8dcd44f9c384a0538a14f97"
+  },
+  "original-thread-340844.json": {
+    "original_path": "RQ1/data/screening-2022-2023-sol-next-2577-20261102T102718Z/normalized/predict-potential-spammers-on-fiverr/threads/340844.json",
+    "sha256": "78ee67450192ada19009362174c4ba581e0d92e3c76311dc01ea48e57d510f84"
+  },
+  "stage1-340844.json": {
+    "original_path": "RQ1/results/screening-2022-2023-sol-next-2577-20261102T102718Z/stage1/threads/predict-potential-spammers-on-fiverr/340844/output.json",
+    "sha256": "a207233fab5cc5e0034f4494537339086a135ef9ffafdfe14160a8b152599a14"
+  },
+  "original-thread-341191.json": {
+    "original_path": "RQ1/data/screening-2022-2023-sol-next-2577-20261102T102718Z/normalized/predict-potential-spammers-on-fiverr/threads/341191.json",
+    "sha256": "9822445452816911fb1835b2c44a1a2f7e39f10bf44fcaf278105a58743a278a"
+  },
+  "stage1-341191.json": {
+    "original_path": "RQ1/results/screening-2022-2023-sol-next-2577-20261102T102718Z/stage1/threads/predict-potential-spammers-on-fiverr/341191/output.json",
+    "sha256": "62249fa61a7c7a6d3191044e5f3ce0064238f2a0e2f656c87393277b60d3d7f6"
+  },
+  "original-thread-344005.json": {
+    "original_path": "RQ1/data/screening-2022-2023-sol-next-2577-20261102T102718Z/normalized/predict-potential-spammers-on-fiverr/threads/344005.json",
+    "sha256": "5335332023a9a587f753b44bb84b02edbbf2edaf6277a050db7f6f3d051cfa91"
+  },
+  "stage1-344005.json": {
+    "original_path": "RQ1/results/screening-2022-2023-sol-next-2577-20261102T102718Z/stage1/threads/predict-potential-spammers-on-fiverr/344005/output.json",
+    "sha256": "660a9afe8bb57a4e8134c56bd9e828afdac90ed91ef873f4e8df5150f0f4afd4"
+  },
+  "original-thread-344167.json": {
+    "original_path": "RQ1/data/screening-2022-2023-sol-next-2577-20261102T102718Z/normalized/predict-potential-spammers-on-fiverr/threads/344167.json",
+    "sha256": "7d8a9dce4d7e61bb71e9f048390bcd58518ce244e81f9355ce828a89cfc0624a"
+  },
+  "stage1-344167.json": {
+    "original_path": "RQ1/results/screening-2022-2023-sol-next-2577-20261102T102718Z/stage1/threads/predict-potential-spammers-on-fiverr/344167/output.json",
+    "sha256": "d4c5c43bf02e8dced47aba72f32f25fafbbb7027cedf244b3fc60c5e30be4fda"
+  },
+  "original-thread-346139.json": {
+    "original_path": "RQ1/data/screening-2022-2023-sol-next-2577-20261102T102718Z/normalized/predict-potential-spammers-on-fiverr/threads/346139.json",
+    "sha256": "904b1d07bbc3b0596ccf36b70cf86877773f8ed3879d449a1d248a62727a3eef"
+  },
+  "stage1-346139.json": {
+    "original_path": "RQ1/results/screening-2022-2023-sol-next-2577-20261102T102718Z/stage1/threads/predict-potential-spammers-on-fiverr/346139/output.json",
+    "sha256": "4ceb239eff225e6b75fa4cab92c5ee930e18d4edc170ed231353d1ac57dc5328"
+  },
+  "original-thread-349863.json": {
+    "original_path": "RQ1/data/screening-2022-2023-sol-next-2577-20261102T102718Z/normalized/predict-potential-spammers-on-fiverr/threads/349863.json",
+    "sha256": "751d607247146e9d950323301fb99adff97dfa695c15b5fb39d1a0fbf1a4f009"
+  },
+  "stage1-349863.json": {
+    "original_path": "RQ1/results/screening-2022-2023-sol-next-2577-20261102T102718Z/stage1/threads/predict-potential-spammers-on-fiverr/349863/output.json",
+    "sha256": "76ffa2396ca344100b82f6754e04b48029799636ae73b94ac7aaf64628193c06"
+  },
+  "original-thread-341011.json": {
+    "original_path": "RQ1/data/screening-2022-2023-sol-next-2577-20261102T102718Z/normalized/predict-potential-spammers-on-fiverr/threads/341011.json",
+    "sha256": "3e5898bb22b65d640b67b4cbf2f7333e7e4ab15ba3b9cf5e7bdfd117ec2bf7ae"
+  },
+  "original-thread-341090.json": {
+    "original_path": "RQ1/data/screening-2022-2023-sol-next-2577-20261102T102718Z/normalized/predict-potential-spammers-on-fiverr/threads/341090.json",
+    "sha256": "7315a91d7d969b03f2d3f36842136dce503e0ec69efb2958d1f8036d65c685ad"
+  }
+}

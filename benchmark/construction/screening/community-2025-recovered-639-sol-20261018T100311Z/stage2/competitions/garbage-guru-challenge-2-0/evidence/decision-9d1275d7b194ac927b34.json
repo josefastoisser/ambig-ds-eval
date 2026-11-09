@@ -1,0 +1,258 @@
+{
+  "schema_version": "2.0",
+  "competition_id": "garbage-guru-challenge-2-0",
+  "decision_group": {
+    "evaluation_decision": "Which numeric submission label corresponds to each waste class in the evaluator's reference encoding.",
+    "candidate_uids": [
+      "garbage-guru-challenge-2-0::571188::q1"
+    ],
+    "historical_period": {
+      "start": null,
+      "end": null,
+      "description": "Label-encoding rules relevant to the question posted on 2025-04-01T19:25:28.198Z. The rule period's boundaries and the mapping's original publication date are not established."
+    },
+    "additional_thread_ids": [],
+    "document_source_ids": [
+      "garbage-guru-challenge-2-0:page:0:data-description",
+      "garbage-guru-challenge-2-0:page:5:Dataset",
+      "garbage-guru-challenge-2-0:page:7:Evaluation",
+      "garbage-guru-challenge-2-0:page:9:Submission"
+    ],
+    "uncertainty_notes": [
+      "The quoted reply and retrieved Submission page give the same mapping, but their agreement does not establish when that mapping became available or whether it matches the evaluator's reference encoding.",
+      "No separate rule regimes are established by the supplied evidence."
+    ],
+    "missing_evidence": [
+      "A dated version of the Submission page or other label-mapping documentation available when the question was posted.",
+      "The contemporaneous example submission referenced in the question and evidence confirming the evaluator's class-to-number encoding.",
+      "The reply's exact posting date and author role, which are not supplied."
+    ],
+    "group_id": "decision-9d1275d7b194ac927b34"
+  },
+  "candidate_questions": [
+    {
+      "candidate_id": "q1",
+      "evaluation_decision": "Which numeric label represents each waste class when submitted predictions are evaluated.",
+      "type_tags": [
+        "matching"
+      ],
+      "human_question": [
+        {
+          "source_id": "garbage-guru-challenge-2-0:thread:571188:opening",
+          "quote": "<p>What is the expected label assignments for each class? </p>\n<p>If going alphabetically, the <code>paper</code> class should be labeled <code>6</code> but the example submission file shows <code>paper</code> with label <code>0</code>.</p>\n<p>Can someone clarify the expected numeric class labels?</p>"
+        }
+      ],
+      "why_in_scope": "The class-to-number mapping determines whether a submitted numeric prediction denotes the correct reference class, rather than merely specifying file formatting.",
+      "alternatives_explicitly_mentioned": [
+        "Alphabetical class ordering, with paper labeled 6.",
+        "Predefined nonalphabetical class ordering, with paper labeled 0."
+      ],
+      "reply_evidence": [
+        {
+          "source_id": "garbage-guru-challenge-2-0:thread:571188:3168921",
+          "quote": "<p>The expected numeric class labels are assigned based on a predefined order rather than alphabetical sorting. The class labels are mapped as follows:</p>\n<p>Paper → 0<br>\nClothes → 1<br>\nMetal → 2<br>\nCardboard → 3<br>\nTrash → 4<br>\nGlass → 5<br>\nBiological → 6<br>\nBattery → 7<br>\nPlastic → 8<br>\nShoes → 9</p>"
+        }
+      ],
+      "task_evidence": [
+        {
+          "source_id": "garbage-guru-challenge-2-0:page:9:Submission",
+          "quote": "The expected numeric class labels are assigned based on a predefined order rather than alphabetical sorting. The class labels are mapped as follows:\nPaper → 0\nClothes → 1\nMetal → 2\nCardboard → 3\nTrash → 4\nGlass → 5\nBiological → 6\nBattery → 7\nPlastic → 8\nShoes → 9"
+        }
+      ],
+      "context_flags": [
+        "answered",
+        "possibly_already_documented",
+        "unclear_history"
+      ],
+      "stage2_question": "Was the full class-to-number mapping available when the question was posted, and did the reply's mapping match the evaluator's reference-label encoding?",
+      "candidate_uid": "garbage-guru-challenge-2-0::571188::q1",
+      "competition_id": "garbage-guru-challenge-2-0",
+      "thread_id": "571188",
+      "question_dates": [
+        {
+          "source_id": "garbage-guru-challenge-2-0:thread:571188:opening",
+          "created_at": "2025-04-01T19:25:28.198Z"
+        }
+      ]
+    }
+  ],
+  "task_documents": [
+    {
+      "source_id": "garbage-guru-challenge-2-0:page:0:data-description",
+      "page_name": "data-description",
+      "url": "https://www.kaggle.com/competitions/garbage-guru-challenge-2-0/overview/data-description",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T08:45:36.611175+00:00",
+      "text": "Collection of images of garbages grouped into 10 classes (metal, glass, biological, paper, battery, trash, cardboard, shoes, clothes, and plastic). This data is a subset of a [Garbage dataset](https://www.kaggle.com/datasets/sumn2u/garbage-classification-v2). The number of files in respective classes is as follows: \n\n- **Metal**: 1000\n- **Glass**: 1000\n- **Biological**: 1000\n- **Paper**: 1000\n- **Battery**: 1000\n- **Trash**: 1000\n- **Cardboard**: 1000\n- **Shoes**: 1000\n- **Clothes**: 1000\n- **Plastic**: 1000\n\n\n"
+    },
+    {
+      "source_id": "garbage-guru-challenge-2-0:page:1:Description",
+      "page_name": "Description",
+      "url": "https://www.kaggle.com/competitions/garbage-guru-challenge-2-0/overview/Description",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T08:45:36.611175+00:00",
+      "text": "**What's New in 2.0?**\n\n**Expanded Dataset:** The dataset now includes more diverse waste categories, improved annotations, and additional real-world images.\n\n**Enhanced Evaluation Metrics:** We've refined our scoring system to better reflect real-world classification performance.\n\n**New Baseline Models:** Participants can access updated starter notebooks to help kickstart their models.\n\n**Improved Labeling Quality:** Data annotations have been enhanced for better accuracy and consistency.\n\n\n"
+    },
+    {
+      "source_id": "garbage-guru-challenge-2-0:page:2:Challenge",
+      "page_name": "Challenge",
+      "url": "https://www.kaggle.com/competitions/garbage-guru-challenge-2-0/overview/Challenge",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T08:45:36.611175+00:00",
+      "text": "Craft an AI model that can:\n\n- **Ace the Sorting Exam**: Pinpoint the correct category for each garbage item with impressive precision and recall.\n- **Handle the Messy Real World**: Deal with diverse image variations like different lighting, angles, and cluttered backgrounds.\n- **No More Peek-a-Boo Trash**: Be robust to occlusions and partial visibility of waste items.\n- **Think Beyond the Training Ground**: Generalize well to unseen data and real-world scenarios, becoming a true waste-sorting master."
+    },
+    {
+      "source_id": "garbage-guru-challenge-2-0:page:3:rules",
+      "page_name": "rules",
+      "url": "https://www.kaggle.com/competitions/garbage-guru-challenge-2-0/overview/rules",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T08:45:36.611175+00:00",
+      "text": "- **Fair Play First**: Cheating is a big no-no! We want to see your genuine skills and creativity in action.  Let's keep it clean and competitive!\n- **Effort Equals Expertise**: Apply yourself! This is a learning journey, so dive deep, experiment, and refine your models. Don't just throw spaghetti at the code wall. The more effort you put in, the more you'll get out of this challenge. Remember, practice makes perfect (or at least a highly accurate AI model)!\n- **Fun at the Forefront**: While we're tackling a serious issue, let's not forget to have fun! Enjoy the process of learning, share your insights with the community, and celebrate each other's accomplishments. Turning trash into treasure should be a blast!"
+    },
+    {
+      "source_id": "garbage-guru-challenge-2-0:page:4:abstract",
+      "page_name": "abstract",
+      "url": "https://www.kaggle.com/competitions/garbage-guru-challenge-2-0/overview/abstract",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T08:45:36.611175+00:00",
+      "text": "Welcome to the second edition of the **Garbage Guru Challenge**! Building on the success of the first competition, we aim to push the boundaries of AI-powered waste classification and recycling technology. This challenge provides an opportunity for participants to leverage machine learning techniques to create robust models for identifying and sorting different types of waste efficiently."
+    },
+    {
+      "source_id": "garbage-guru-challenge-2-0:page:5:Dataset",
+      "page_name": "Dataset",
+      "url": "https://www.kaggle.com/competitions/garbage-guru-challenge-2-0/overview/Dataset",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T08:45:36.611175+00:00",
+      "text": "- The dataset consists of images labeled with different waste categories such as plastic, paper, glass, metal, organic, and more.\n- Each image is accompanied by its corresponding class label.\n- A detailed data description and sample code are provided to help you get started."
+    },
+    {
+      "source_id": "garbage-guru-challenge-2-0:page:6:Rewards",
+      "page_name": "Rewards",
+      "url": "https://www.kaggle.com/competitions/garbage-guru-challenge-2-0/overview/Rewards",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T08:45:36.611175+00:00",
+      "text": "- **Knowledge is Power**: Gain valuable experience and insights into AI for environmental applications.\n- **Sharpen Your Portfolio**: Showcase your skills and expertise to potential employers and collaborators.\n- **Contribute to a Greener Future**: Your learnings can pave the way for smarter waste sorting systems, promoting a more sustainable world."
+    },
+    {
+      "source_id": "garbage-guru-challenge-2-0:page:7:Evaluation",
+      "page_name": "Evaluation",
+      "url": "https://www.kaggle.com/competitions/garbage-guru-challenge-2-0/overview/Evaluation",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T08:45:36.611175+00:00",
+      "text": "- **Macro F1 score**: The heart of the matter! We'll measure how often your model correctly classifies each type of garbage using Macro F1-Score. See https://scikit-learn.org/stable/modules/generated/sklearn.metrics.f1_score.html.\n- **Robustness**: Can your model handle real-world challenges like blurry images and mixed waste streams? We'll test its adaptability.\n- **Interpretability**: Bonus points for models that explain their reasoning, helping us understand and improve their decision-making.\n"
+    },
+    {
+      "source_id": "garbage-guru-challenge-2-0:page:8:Bonus Quests ",
+      "page_name": "Bonus Quests ",
+      "url": "https://www.kaggle.com/competitions/garbage-guru-challenge-2-0/overview/Bonus Quests ",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T08:45:36.611175+00:00",
+      "text": "- **Transfer Learning Mastery**: Utilize pre-trained image classification models and fine-tune them for garbage sorting.\n- **Data Augmentation Guru**: Unleash the power of data augmentation techniques to boost your model'sgeneralizability.\n- **Explainable AI**: Develop models that reveal their reasoning behind each classification, fostering trust and understanding."
+    },
+    {
+      "source_id": "garbage-guru-challenge-2-0:page:9:Submission",
+      "page_name": "Submission",
+      "url": "https://www.kaggle.com/competitions/garbage-guru-challenge-2-0/overview/Submission",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T08:45:36.611175+00:00",
+      "text": "For each id in the test set, you must predict a type of class (or label). The file should contain a header and have the following format:\n\n```csv\nId,Expected\npaper/paper_1775.jpg,0\npaper/paper_1749.jpg,0\n.....\n```\n\nThe expected numeric class labels are assigned based on a predefined order rather than alphabetical sorting. The class labels are mapped as follows:\nPaper → 0\nClothes → 1\nMetal → 2\nCardboard → 3\nTrash → 4\nGlass → 5\nBiological → 6\nBattery → 7\nPlastic → 8\nShoes → 9"
+    },
+    {
+      "source_id": "garbage-guru-challenge-2-0:page:10:Summary",
+      "page_name": "Summary",
+      "url": "https://www.kaggle.com/competitions/garbage-guru-challenge-2-0/overview/Summary",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T08:45:36.611175+00:00",
+      "text": "Are you ready to take on the challenge and make an impact on sustainability? Join now and be part of the movement towards smarter waste management!\n\nLet’s innovate for a cleaner planet! 🌍♻️"
+    }
+  ],
+  "discussion": [
+    {
+      "thread_id": "571188",
+      "comment_id": "opening",
+      "source_id": "garbage-guru-challenge-2-0:thread:571188:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/garbage-guru-challenge-2-0/discussion/571188",
+      "created_at": "2025-04-01T19:25:28.198Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:40:39.715102+00:00",
+      "author_name": "John Lomas",
+      "author_role": "unknown",
+      "text": "Numeric class labels for submission\n\n<p>What is the expected label assignments for each class? </p>\n<p>If going alphabetically, the <code>paper</code> class should be labeled <code>6</code> but the example submission file shows <code>paper</code> with label <code>0</code>.</p>\n<p>Can someone clarify the expected numeric class labels?</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "571188",
+      "comment_id": "3168921",
+      "source_id": "garbage-guru-challenge-2-0:thread:571188:3168921",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/garbage-guru-challenge-2-0/discussion/571188#comment-3168921",
+      "created_at": "2025-04-03T00:06:37.203Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:40:39.715102+00:00",
+      "author_name": "Suman Kunwar",
+      "author_role": "unknown",
+      "text": "<p>The expected numeric class labels are assigned based on a predefined order rather than alphabetical sorting. The class labels are mapped as follows:</p>\n<p>Paper → 0<br>\nClothes → 1<br>\nMetal → 2<br>\nCardboard → 3<br>\nTrash → 4<br>\nGlass → 5<br>\nBiological → 6<br>\nBattery → 7<br>\nPlastic → 8<br>\nShoes → 9</p>",
+      "body_available": true
+    }
+  ],
+  "additional_evidence": [],
+  "coverage": {
+    "included_thread_ids": [
+      "571188"
+    ],
+    "candidate_thread_ids": [
+      "571188"
+    ],
+    "related_thread_ids": [],
+    "thread_coverage": {
+      "571188": {
+        "discussion_complete": true,
+        "api_pagination_complete": true,
+        "historical_completeness": "unknown",
+        "reported_comment_count": 1,
+        "comments_recovered": 1,
+        "notes": "Targeted recovery of an originally failed thread. Previously saved threads intentionally excluded; current API content only. Task pages are current snapshots; public data/code/external links are not included.",
+        "task_documents_complete": false,
+        "current_pages_retrieved": true,
+        "competition_topic_listing_complete": false,
+        "historical_documentation_complete": false
+      }
+    },
+    "topic_listing_complete": false,
+    "historical_documentation_complete": false,
+    "missing_evidence": [
+      "A dated version of the Submission page or other label-mapping documentation available when the question was posted.",
+      "Historical task documentation has not been established as complete.",
+      "The contemporaneous example submission referenced in the question and evidence confirming the evaluator's class-to-number encoding.",
+      "The reply's exact posting date and author role, which are not supplied."
+    ],
+    "notes": "Task pages and recovered sources are included unchanged. Assembly does not fetch links. Research evidence is not an agent task package."
+  },
+  "evidence_source_hashes": {
+    "garbage-guru-challenge-2-0:page:0:data-description": "0d263aacfe16e447fb26389c99cccf6bfaa391391efcc7d8398777e388dcdfed",
+    "garbage-guru-challenge-2-0:page:1:Description": "a8f6d86dbe52cef85a129b236bc22d0e8b7ec499ab978d7054a557840e2182a0",
+    "garbage-guru-challenge-2-0:page:2:Challenge": "cf6a245da31d2df6ebf275d6b653ef9fca69b88a686dcc56f56ea431eee6a18d",
+    "garbage-guru-challenge-2-0:page:3:rules": "40b9a1354e7f9c5b1f61ef5bb582e082abbd69e1bccc7e8826d60482b012a639",
+    "garbage-guru-challenge-2-0:page:4:abstract": "c22affdbd113f6ce05ce357ba713c9339063852c5d7b6fce3992998c5f187151",
+    "garbage-guru-challenge-2-0:page:5:Dataset": "730c1ab739f2b30fbb4ae79fde6e7c191bdbdceafcba9944aba7c3ae5dc62260",
+    "garbage-guru-challenge-2-0:page:6:Rewards": "b8c01207740fed91c73d610584c8abac01f8077275b1cdfbebef838fc6ef1539",
+    "garbage-guru-challenge-2-0:page:7:Evaluation": "c58e0146334fd4ef2c3aff2b2b1a50b02ce9dc04fb4cbac4f2b4d64366056f97",
+    "garbage-guru-challenge-2-0:page:8:Bonus Quests ": "bbdaf9516889a7cb1e89d55dedea54bffd741bdeb66c39c192576344519170a0",
+    "garbage-guru-challenge-2-0:page:9:Submission": "6883def020a118621d8ef809e4dff06173d1b0c7ce503d04e90bd3af3cd3c210",
+    "garbage-guru-challenge-2-0:page:10:Summary": "9a5f6b14cf249e7587f41e2ee729232a8d7650294c8bd69777061e32b0db418c",
+    "garbage-guru-challenge-2-0:thread:571188:opening": "c9fb415e1c6b84d590d24490681ea349ae59937c31ae80061232c75cbc9a1e07",
+    "garbage-guru-challenge-2-0:thread:571188:3168921": "5789b2f86f1bfa05a9807d4521592b5f7552f2efe6a02715693ce9f9963508b6"
+  }
+}

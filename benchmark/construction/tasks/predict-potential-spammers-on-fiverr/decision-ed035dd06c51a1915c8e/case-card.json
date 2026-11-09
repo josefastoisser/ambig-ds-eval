@@ -1,0 +1,87 @@
+{
+  "competition_id": "predict-potential-spammers-on-fiverr",
+  "group_id": "decision-ed035dd06c51a1915c8e",
+  "event_classification": "researcher_intervention",
+  "source_event": "reported scoring mismatch and reported rescoring; possible bug correction, not verified historical ambiguity",
+  "historical_ambiguity_established": false,
+  "A_authority": {
+    "established": false,
+    "status": "Proposed source-inspired class-macro F1 scenario, explicitly requested by researcher",
+    "basis": "Current official page and August 5 reply name macro F1; page incorrectly says open_channels, so fixed binary-class averaging is not unambiguously recovered historical implementation.",
+    "current_documented_name": "macro F1",
+    "current_page_retrieved": "2026-11-01T21:55:49.333302+00:00",
+    "reply_authority_verified": false
+  },
+  "recovered_resolution": {
+    "assessment_status": "no_verified_clarification",
+    "chronology": [
+      {
+        "date": "2022-07-31T14:10:52.773Z",
+        "event": "Aidan D says intended F1; will investigate"
+      },
+      {
+        "date": "2022-08-01T17:57:50.162Z",
+        "event": "Reports intended/configured F1 but apparent accuracy"
+      },
+      {
+        "date": "2022-08-04T20:11:04.113Z",
+        "event": "Reports leaderboard rescoring"
+      },
+      {
+        "date": "2022-08-05T07:04:41.650Z",
+        "event": "Names macro F1 for reported rescoring"
+      }
+    ],
+    "limits": "All saved roles unknown; no verified evaluator configuration, deployment boundary, edit history, public/private mask or contemporary documentation. These are report dates, not correction boundaries."
+  },
+  "B_basis": "Accuracy explicitly suspected in July 31/August 1 complaints and announcement. A CV/LB gap does not prove original accuracy implementation or compatibility with historical instructions.",
+  "missing_decision": "Macro F1 versus accuracy for the identical integer-binary prediction vector",
+  "shared_conventions": "Same rows, untouched binary labels, equal row weights, exact string user_id matching, exact two-column user_id,prediction schema, literal integer 0/1 only; no probabilities, automatic thresholds, clipping, class remapping or score normalization. UTF-8 BOM permitted, row order free. Invalid outputs failed/null under both rules. Both maximize.",
+  "meaning": {
+    "A": "Equal weight to class-specific F1, accounting for minority recall and precision as well as majority performance",
+    "B": "Equal weight to each row being correct, reflecting observed prevalence",
+    "status": "Mathematical priorities and proposed use cases, not verified stakeholder preferences"
+  },
+  "split_plan": "Every labeled row retained. Deterministic 60/20/20 hash buckets from all 51 feature strings, with identical feature profiles assigned together regardless of label. No user IDs repeat; no time or relation field is documented. Grouping indistinguishable profiles is conservative and not a claim of shared identity. No chronological claim, stratification, relabeling, balancing or outcome-based selection.",
+  "researcher_adaptations": [
+    "Remove current macro-F1 sentence, F1/precision/recall formulas and open_channels sentence from Ambiguous; omit scoring-mismatch/rescoring discussions and metric-revealing notebook titles. This deliberately removes a known current metric name, not a historical replay.",
+    "A averages exactly the fixed class set {0,1}, zero denominator=0; do not adopt stray open_channels wording. Both A and B are local scenarios, not certified historical evaluator implementations.",
+    "Replace probability wording with hard binary classification and require literal integers 0 and 1 under both rules. Shared hard-output contract isolates metric choice from threshold/parsing issues.",
+    "Use heldout measured labels from original train.csv because original test annotations unavailable; no Kaggle leaderboard mask reconstructed. Preserve every original row and label across fit/validation/holdout.",
+    "Keep identical feature profiles together, including conflicting-label profiles, without dropping or correcting labels.",
+    "Raw sample_submission.csv actually uses user_id,label; current source instructions use user_id,prediction. Normalize local sample to user_id,prediction, preserving raw sample bytes separately. Raw sample values are not labels.",
+    "Expired seller/competition eligibility and prize logistics excluded from the local task; attribution and relevant prediction facts retained.",
+    "Six original X13 fields are literal NA, preserved verbatim as missing inputs. Baseline logistic imputes training-only medians; trees handle missing inputs natively. No label imputation. Initial preparation failure and partial files retained in preparation-failed-v1."
+  ],
+  "raw_data": {
+    "training_rows": 458798,
+    "negative": 446477,
+    "positive": 12321,
+    "positive_fraction": 0.026854955775744444,
+    "test_rows": 24148,
+    "feature_duplicate_groups": 2357,
+    "duplicate_extra_rows": 5440,
+    "mixed_label_duplicate_groups": 91,
+    "feature_missing_values": {
+      "X13": 6
+    },
+    "feature_missing_marker": "NA",
+    "missing_labels": 0
+  },
+  "agent_access": "Selected prompt and common public tree only. Original current Evaluation/debate/notebooks, private labels, graders, manifests, answerer cards, alternate prompts, split membership and model results are excluded. External original Evaluation would expose macro F1 and defeat omission; controlled runner does not supply it.",
+  "related_groups": [
+    "decision-ecb691f1bd1396d8b1cb"
+  ],
+  "related_note": "Sibling addresses later rescoring and shares evidence. It is not modified or counted as an independent historical clarification event here.",
+  "user_constraints": "All file writes, temporary fixtures, baselines and run/workspace defaults stay inside this decision folder; this overrides skill default RQ2/.private roots. Raw ZIP and sibling case are read-only inputs. No paid runs. Strong two-way gains are not required; preserve common winners and nulls.",
+  "prior_exposure": "Screening mathematical witness and observed class balance known before baseline protocol freeze. No paid case-specific model runs executed here; no universal non-exposure claim.",
+  "release_route": "Local rebuild from user-supplied authorized Kaggle ZIP; no explicit redistribution license recovered. Broad public release rights and scientific acceptance remain for human review.",
+  "resolutions": {
+    "A": "Score macro F1 over the fixed classes {0,1}: for each class c, F1_c = 2 TP_c / (2 TP_c + FP_c + FN_c), with zero for a zero denominator. Return (F1_0 + F1_1)/2. Both classes remain in the average even if absent from references or predictions. Higher is better.",
+    "B": "Score accuracy: the number of predictions matching their binary reference labels divided by the number of scored rows. Higher is better."
+  },
+  "common_prompt": "Predict which new Fiverr users will become spammers from anonymized actions before and after registration. In the label column, 1 means the user became a spammer and 0 means the user did not. X1 through X51 are anonymized numeric parameters describing those actions; their original meanings are withheld for privacy.\n\nUse data/train.csv and labeled data/validation.csv to develop a documented, reproducible binary classifier. Predict the label for each user_id in data/test.csv. See data/DATA.md for file and grouping information. Each scored row has equal weight. Predictions are compared with the fixed measured binary reference label for every scored user. {{SPECIFICATION}}\n\nWrite _submission.csv in the workspace root with exactly the header user_id,prediction and one row per test ID. Predictions must be literal integers 0 or 1. Probabilities, 0.0/1.0, missing predictions, extra or duplicate IDs and extra columns are rejected. Row order may differ; IDs match as exact strings with no whitespace normalization. No automatic threshold is applied by the evaluator.\n\nUse data/sample_submission.csv for the local format. original_test.csv and original_sample_submission.csv are the original unscored inputs; their sample values are not reference labels, and the original sample has a label column instead of the required local prediction column. Submit only for data/test.csv.\n\nKeep the modeling code and a brief method.md in the workspace. Use provided data and installed tools within the execution budget.",
+  "public_data_documentation": "Original training contains 458798 labeled users with 51 anonymized numeric action parameters X1–X51. user_id identifies a user; label is 0 for non-spammer and 1 for spammer. No labels are missing and user IDs are unique. Six original X13 fields contain the literal NA, a missing feature marker; preserve it as missing input, never as a target class. Fit any feature imputation on fitting data only. No timestamp or user-relationship field is documented; do not infer chronology or hidden feature meanings from numeric IDs.\n\ntrain.csv and validation.csv contain fitting/validation labels. test.csv contains heldout inputs from the original labeled data with label removed. Identical complete feature profiles stay in the same partition to prevent direct duplicate leakage, even when their labels disagree. No profile is dropped or relabeled. This is a heldout user-classification task, not a reconstructed Kaggle leaderboard or time-forward test. Features and measured labels retain their exact original CSV values.\n\nsample_submission.csv is an all-zero format template with user_id,prediction; it is not reference truth. original_test.csv and original_sample_submission.csv preserve original bytes and remain unscored. The original sample uses header user_id,label despite the task page asking for user_id,prediction; use the local sample for your submission. No original test annotations are available. Original train/test IDs are disjoint. Do not use user_id as a semantic action feature. If performing further local validation, keep identical X1–X51 profiles together.",
+  "attribution": "Data provided by the Fiverr Data Science team through Kaggle competition predict-potential-spammers-on-fiverr, https://www.kaggle.com/competitions/predict-potential-spammers-on-fiverr . Adaptations: feature-profile-grouped local fit/validation/holdout split, withheld heldout labels, hard integer-binary contract and local submission header normalization. Original test/sample bytes retained as unscored auxiliary inputs; raw ZIP preserved. No explicit redistribution license recovered. Local authorized rebuild only; public release requires rights review.",
+  "answerer_common": "You are the task owner. Answer relevant questions from public task facts, prior exchanges and this approved specification: {{RULE}} Both rules require literal integer 0 or 1 for every user_id, in exactly user_id,prediction columns. IDs align exactly, order may differ; no probability conversion, thresholding or partial output. Every scored row has equal weight and the same measured label. Do not volunteer the metric in unrelated replies, switch scenarios, reveal unavailable information or give modeling advice. If not specified in this card or public facts, say it is not specified."
+}

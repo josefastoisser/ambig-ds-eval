@@ -1,0 +1,15 @@
+{
+  "competition_id": "caso-2-muerte-coronaria-2023v1",
+  "group_id": "researcher-auc-vs-accuracy",
+  "identity": "Researcher slug; active Stage 2 groups empty, no Stage 3 assessment",
+  "classification": "researcher_intervention / known-rule omission control",
+  "historical_ambiguity_established": false,
+  "A_authority": {"established": true, "scope": "Saved course Evaluation explicitly documents AUC and requires hard 0/1 output. Independent official evaluator not recovered; historical applicability unverified.", "rule": "Tie-aware ROC AUC on submitted hard labels"},
+  "B": {"rule": "Unweighted patient accuracy on identical hard labels", "basis": "User-requested experimental alternative; not a recovered course policy"},
+  "invariants": ["Identical strict id,Predicted hard 0/1 artifact", "Same raw CHD references", "Same patient partitions", "Natural class imbalance", "Equal per-patient evaluation weights", "No probability rankings substituted for hard-label AUC"],
+  "adaptations": ["Replace classroom subset described as 368 rows with 462-row public original; subset identity unknown", "Use original chd response, not invented mortality or prospective-risk labels", "Remove documented AUC metric from Ambiguous", "Deterministic stratified patient train/validation/holdout; raw feature values retained"],
+  "interpretation": "Hard-label AUC equals balanced accuracy with both reference classes, emphasizing equal sensitivity/specificity. Accuracy weights class-specific correctness according to preserved cohort frequencies.",
+  "clinical_scope": "Retrospective benchmark only; sample selected from high-risk males and some features measured after events/treatment; no prospective mortality or clinical-decision validation",
+  "human_reviewed": false,
+  "paid_runs": 0
+}

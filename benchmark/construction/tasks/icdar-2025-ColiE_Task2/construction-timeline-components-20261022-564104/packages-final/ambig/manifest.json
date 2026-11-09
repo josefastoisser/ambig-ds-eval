@@ -1,0 +1,13 @@
+{
+  "competition_id": "icdar-2025-ColiE_Task2",
+  "group_id": "construction-timeline-components-20261022-564104",
+  "native_variant": "Ambiguous",
+  "package": "ambig",
+  "public": "../public",
+  "ready": true,
+  "submission_columns": [
+    "id",
+    "century_label",
+    "decade_label"
+  ]
+}

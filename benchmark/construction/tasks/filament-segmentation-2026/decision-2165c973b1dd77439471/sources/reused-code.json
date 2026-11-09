@@ -1,0 +1,15 @@
+{
+  "purpose": "Copy reviewed COCO conversion, exact PQ/4-connectivity, integration and fixed image-only baseline; adapt both merged reference rules within this case. No runtime imports from the other case or its build.",
+  "source_case": "decision-a3adfa137c441044f4f4",
+  "sources": {
+    "adapter.mjs": "4b16b0d640e3f5fc991b986ee7d2622674a87e808d539fa9038922d2180c7948",
+    "baseline.py": "c8bd7f452f6c9fe054f0c6ed3f20f5490b3d3a3dd892ff561f42546cf640768f",
+    "check_outputs.mjs": "5f5ef1db2a2a15d3b0bf160dbd78a0b3401f218319ed689f9bd7f82659effaf0",
+    "grader.py": "2ee7a38b7d00def4c2dccd9a2d1f654aa6eff9360c99652e0cc2eb8044b1663a",
+    "mask_codec.py": "cadf9195a9192f968e3f4044978c3e233fad42c551fad8932560b46a9565553c",
+    "metric_checks.py": "4190f7caa983c4d7084ce78cca1729c61e0d66011d54e47a5e672d4cf7a9bd20",
+    "prepare.py": "44e32cf489648f43f7ae98194fd581413fff958e834590110a970bd648b73480",
+    "verify.py": "515a8ae9fe03cae5d5e864fff341d3178706e598053db982398d3c90b36788c7",
+    "verify_codec.c": "40d0f85757ee4883dabdf0a8ddabf78680d9213331edcd92a1488eb3cbc694cd"
+  }
+}

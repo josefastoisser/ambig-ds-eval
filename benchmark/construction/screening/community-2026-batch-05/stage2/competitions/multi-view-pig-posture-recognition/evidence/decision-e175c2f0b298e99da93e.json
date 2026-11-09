@@ -1,0 +1,694 @@
+{
+  "schema_version": "2.0",
+  "competition_id": "multi-view-pig-posture-recognition",
+  "decision_group": {
+    "evaluation_decision": "Which training-set submissions determine winner ranking, and what secondary or tie-breaking role the other training-set results have",
+    "candidate_uids": [
+      "multi-view-pig-posture-recognition::671741::q1",
+      "multi-view-pig-posture-recognition::685184::q1"
+    ],
+    "historical_period": {
+      "start": null,
+      "end": null,
+      "description": "Questions dated 2026-02-03 and 2026-03-27. Applicable rule boundaries and the timing of the reported documentation correction are not established."
+    },
+    "additional_thread_ids": [
+      "667093",
+      "684661",
+      "700153",
+      "702242",
+      "702401"
+    ],
+    "document_source_ids": [
+      "multi-view-pig-posture-recognition:page:2:Evaluation",
+      "multi-view-pig-posture-recognition:page:3:rules",
+      "multi-view-pig-posture-recognition:page:5:Prizes"
+    ],
+    "uncertainty_notes": [
+      "The March candidate belongs here only for its ranking component; paired-result eligibility and final-selection limits are grouped separately.",
+      "Cross-date grouping is provisional: the February correction and the March reply about the highest score do not establish whether the same rule regime applied.",
+      "Later solution and closing threads are retrieval leads for implemented ranking, not evidence of rules available in February."
+    ],
+    "missing_evidence": [
+      "Contemporaneous Evaluation and rules page versions before and after the reported correction, including edit dates.",
+      "Reply authors' organizer authority and clarification of whether the March highest-score statement refers exclusively to T2 scores.",
+      "Evidence of how the T1 tie-break was implemented."
+    ],
+    "group_id": "decision-e175c2f0b298e99da93e"
+  },
+  "candidate_questions": [
+    {
+      "candidate_id": "q1",
+      "evaluation_decision": "Whether T1 or T2 private leaderboard results determine winners, with the other training-set results serving a secondary role.",
+      "type_tags": [
+        "aggregation"
+      ],
+      "human_question": [
+        {
+          "source_id": "multi-view-pig-posture-recognition:thread:671741:opening",
+          "quote": "<p>I have a question regarding a possible mismatch between the competition rules described on different pages.</p>"
+        },
+        {
+          "source_id": "multi-view-pig-posture-recognition:thread:671741:opening",
+          "quote": "<p>Could you please clarify which rule applies for winner determination?</p>"
+        }
+      ],
+      "why_in_scope": "The question asks which of two sets of scored submissions governs final winner selection.",
+      "alternatives_explicitly_mentioned": [
+        "T1 private leaderboard rankings determine winners; T2 results serve as reference and tie-breaking.",
+        "T2 private leaderboard rankings determine winners; corresponding T1 rankings break ties."
+      ],
+      "reply_evidence": [
+        {
+          "source_id": "multi-view-pig-posture-recognition:thread:671741:3403225",
+          "quote": "Thank you for spotting that mismatch. I have corrected it. A winner will be selected based on the T2 submission."
+        }
+      ],
+      "task_evidence": [
+        {
+          "source_id": "multi-view-pig-posture-recognition:page:2:Evaluation",
+          "quote": "**Winner determination is based solely on the private leaderboard ranking of `T2_` submissions**, in accordance with the competition rules. However, the `T1_` submissions will also be highlighted and published."
+        },
+        {
+          "source_id": "multi-view-pig-posture-recognition:page:3:rules",
+          "quote": "<li>In the event of a tie on the private leaderboard among submissions trained on <strong>Training Set 2</strong>, the private leaderboard ranking of the corresponding submissions trained on <strong>Training Set 1</strong> will be used as the tie-breaking criterion.</li>"
+        }
+      ],
+      "context_flags": [
+        "answered",
+        "possible_rule_change",
+        "unclear_history"
+      ],
+      "stage2_question": "Verify the contemporaneous page versions and reply authority to distinguish a conflicting specification corrected in documentation from a substantive change in winner selection.",
+      "candidate_uid": "multi-view-pig-posture-recognition::671741::q1",
+      "competition_id": "multi-view-pig-posture-recognition",
+      "thread_id": "671741",
+      "question_dates": [
+        {
+          "source_id": "multi-view-pig-posture-recognition:thread:671741:opening",
+          "created_at": "2026-02-03T19:03:47.490Z"
+        },
+        {
+          "source_id": "multi-view-pig-posture-recognition:thread:671741:opening",
+          "created_at": "2026-02-03T19:03:47.490Z"
+        }
+      ]
+    },
+    {
+      "candidate_id": "q1",
+      "evaluation_decision": "Whether final selection must include one T1 and one T2 submission, or may include two T2 submissions, and which selected scores determine ranking.",
+      "type_tags": [
+        "aggregation"
+      ],
+      "human_question": [
+        {
+          "source_id": "multi-view-pig-posture-recognition:thread:685184:opening",
+          "quote": "<p>I have a doubt we can only select 2 submission.csv for final check so do we need to select one best T1 and other best T2 or we can select 2 T2 only?</p>"
+        }
+      ],
+      "why_in_scope": "The question concerns which submitted predictions enter final selection and how results from the two training settings affect ranking.",
+      "alternatives_explicitly_mentioned": [
+        "Select the best T1 submission and the best T2 submission.",
+        "Select two T2 submissions only."
+      ],
+      "reply_evidence": [
+        {
+          "source_id": "multi-view-pig-posture-recognition:thread:685184:3438219",
+          "quote": "You may upload the best scores obtained from both the T1 and T2 trained models. However, for prize consideration, only your highest score will be taken into account."
+        },
+        {
+          "source_id": "multi-view-pig-posture-recognition:thread:685184:3438219",
+          "quote": "Please note that you will be eligible for the prize even if you submit a score from the T2-trained model only."
+        }
+      ],
+      "task_evidence": [
+        {
+          "source_id": "multi-view-pig-posture-recognition:page:3:rules",
+          "quote": "<li>Only one final submission may be selected</li>"
+        },
+        {
+          "source_id": "multi-view-pig-posture-recognition:page:3:rules",
+          "quote": "<li>In the event of a tie on the private leaderboard among submissions trained on <strong>Training Set 2</strong>, the private leaderboard ranking of the corresponding submissions trained on <strong>Training Set 1</strong> will be used as the tie-breaking criterion.</li>"
+        },
+        {
+          "source_id": "multi-view-pig-posture-recognition:page:2:Evaluation",
+          "quote": "* **Winner determination is based solely on the private leaderboard ranking of `T2_` submissions**, in accordance with the competition rules. However, the `T1_` submissions will also be highlighted and published."
+        }
+      ],
+      "context_flags": [
+        "answered",
+        "possibly_already_documented",
+        "unclear_history"
+      ],
+      "stage2_question": "What final-selection limits and T1/T2 ranking rules applied when the question was posted, and does the reply resolve selection requirements as well as prize eligibility?",
+      "candidate_uid": "multi-view-pig-posture-recognition::685184::q1",
+      "competition_id": "multi-view-pig-posture-recognition",
+      "thread_id": "685184",
+      "question_dates": [
+        {
+          "source_id": "multi-view-pig-posture-recognition:thread:685184:opening",
+          "created_at": "2026-03-27T07:13:02.746Z"
+        }
+      ]
+    }
+  ],
+  "task_documents": [
+    {
+      "source_id": "multi-view-pig-posture-recognition:page:0:data-description",
+      "page_name": "data-description",
+      "url": "https://www.kaggle.com/competitions/multi-view-pig-posture-recognition/overview/data-description",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-13T13:51:08.737504+00:00",
+      "text": "## Dataset Challenges: Generalization Across Cameras and Animals\n\nThis dataset is intentionally designed to evaluate **model generalization under realistic farm conditions**. The primary challenge arises from **distribution shifts** between training and testing data, including changes in **camera viewpoints, scene geometry, illumination, time period, and animal appearance**.\n\n**Training Set 1 (T1)** represents the most challenging setting: models trained on T1 have **never seen the camera viewpoints or pig batches used in the test set**, requiring robust cross-view and cross-animal generalization.\n\n**Training Set 2 (T2)** relaxes this constraint by adding a small number of images (**~4.5% of the test set size**) captured from the **same camera viewpoints as the test set**, while still ensuring that **no test-set pigs are included**. This provides limited **camera-view context** without introducing subject overlap, allowing models to better adapt to target scene geometry and perspective.\n\nThe performance gap between T1 and T2 highlights the difficulty of **viewpoint generalization** and emphasizes the importance of learning posture representations that are robust to camera-dependent variations rather than memorizing animal-specific cues.\n\n\n## Dataset Folder and File Structure\n\nThe multiview_pig_posture_recognition directory has the following subfolder and file structure:\n\n```\nmultiview_pig_posture_recognition/\n├── train1_images/                 # Training set 1 images\n│   ├── pen1_orb_cam1_20250108_085204.jpg\n│   ├── pen1_orb_cam1_20250108_085209.jpg\n│   └── ...\n├── train2_images/                 # Training set 2 images\n│   ├── pen1_orb_cam1_20250108_085204.jpg\n│   ├── pen1_orb_cam1_20250108_085209.jpg\n│   └── ...\n├── test_images/                  # Test images\n│   ├── pen1_tur_cam1_20250920_174649.jpg\n│   ├── pen1_tur_cam1_20250921_050022.jpg\n│   └── ...\n├── train1.csv                     # Training set 1 annotations (bbox + posture labels)\n├── train2.csv                     # Training set 2 annotations (bbox + posture labels)\n├── test.csv                      # Test annotations (bbox only)\n├── sample_submission.csv         # Example submission format\n└── pig_posture_classes.txt       # Mapping of class IDs to posture names\n```\n\n---\n\n## Training Annotations\n\nEach row in the 'train1.csv' and 'train2.csv' files corresponds to **one pig instance** (one bounding box) of a train image.\n\n### Columns\n\n| Column            | Description                                                  |\n| ----------------- | ------------------------------------------------------------ |\n| row_id          | Unique identifier for each pig instance                      |\n| image_id       | Image filename (e.g., pen1_orb_cam1_20250108_085204.jpg)                            |\n| width, height | Original image dimensions (pixels)                           |\n| bbox            | Bounding box in [xmin, ymin, w, h] format (absolute pixel units) |\n| class_id        | Posture class ID (0–4)                                       |\n\n### Example\n\n```csv\nrow_id,image_id,width,height,bbox,class_id\ntrain_pen1_orb_cam1_20250108_085204_0000,pen1_orb_cam1_20250108_085204.jpg,1920,1080,[967.5,331.5,463.0,447.0],3\n```\n\n## Filename Pattern \n\nImage filenames follow the pattern:\n\n```\npen-number_camera-type_camera-number_date_time_instance-id.file-extension\n```\n\n**Example:**\n\n```\npen1_orb_cam1_20250108_085204.jpg\n```\n\n### Filename Components\n\n| Component        | Description                                     |\n| ---------------- | ----------------------------------------------- |\n| `pen-number`     | Pig pen identifier (e.g., `pen1`, `pen2`)       |\n| `camera-type`    | Camera model (`orb` = Orbbec, `tur` = Turret)   |\n| `camera-number`  | Camera index (e.g., `cam1`, `cam2`)             |\n| `date_time`      | Capture timestamp in `YYYYMMDD_HHMMSS` format   |\n| `file-extension` | Image file format (e.g., `.jpg`)                |\n\n<br>\n**Note:**\nBounding box coordinates are provided in **absolute pixel units** relative to the original image resolution and are **not normalized**.\n\n---\n\n## Test Set (`test.csv`)\n\nAll test images are provided in the `/test_images` directory.\n\nThe `test.csv` file contains **ground-truth bounding boxes only** (no posture labels).\nParticipants must **predict the posture class for each bounding box listed in `test.csv`**.\n\nGround-truth posture labels for the test set are **hidden** and used exclusively for leaderboard evaluation.\n\n---\n\n## Evaluation Metric\n\nSubmissions are evaluated using the **macro-averaged F1 score**, computed across the five posture classes.\n\nA prediction is considered correct if:\n\n* The predicted posture class matches the ground-truth label for the corresponding **pig instance (`row_id`)**\n\nMacro-F1 assigns **equal importance to all posture classes**, making it suitable for class imbalance.\n\n---\n\n## Submission Format\n\nA sample submission file, <strong>sample_submission.csv</strong>, is provided for reference. Each submission must be a <strong>CSV file containing exactly two columns</strong>, formatted as follows:\n\n| Column     | Description                            |\n| ---------- | -------------------------------------- |\n| `row_id`   | Unique pig instance ID from `test.csv` |\n| `class_id` | Predicted posture class (integer 0–4)  |\n\n### Example\n\n```csv\nrow_id,class_id\ntest_pen1_tur_cam1_20250920_174649_0000,0\ntest_pen1_tur_cam1_20250920_174649_0001,1\n```\n\n<strong>Ensure that:</strong>\n<ul>\n   <li>All row_id values exactly match those provided in test.csv.</li>\n\n    <li>Each row_id appears once and only once in the submission file.</li>\n</ul>\n\n## Pig Posture Classes\n\nThe file pig_posture_classes.txt defines the mapping between <strong>posture class IDs and their corresponding pig posture labels</strong>.\nEach line represents one posture class, with the <strong>line index indicating the class ID</strong>.\n\n<strong>Class Definitions:</strong>\n\n0 — Lateral_lying_left\n\n1 — Lateral_lying_right\n\n2 — Sitting\n\n3 — Standing\n\n4 — Sternal_lying\n\n\n## Notes\n\n* Bounding boxes are **axis-aligned** and provided for **both training and test sets**\n* Multiple pigs may appear in a single image\n* Participants **do not need to predict bounding boxes**\n* The task focuses purely on **instance-level posture classification under real-world farm conditions**\n\n---\n "
+    },
+    {
+      "source_id": "multi-view-pig-posture-recognition:page:1:Description",
+      "page_name": "Description",
+      "url": "https://www.kaggle.com/competitions/multi-view-pig-posture-recognition/overview/Description",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-13T13:51:08.737504+00:00",
+      "text": "Accurate detection of pig posture in real farm environments remains a challenging problem in computer vision. Unlike controlled laboratory settings, commercial barns present cluttered backgrounds, frequent occlusions, variable lighting conditions, and diverse camera viewpoints. In addition, several pig postures exhibit subtle visual differences, making posture discrimination from 2D images particularly difficult.\n\nThis competition aims to advance pig posture recognition by encouraging the development and evaluation of deep learning models in multi-view scenes under realistic farm conditions.  It also addresses the difficulty in generalizing detections to different pigs and different cameras from those used in the training set.\n\nAll data were collected from two pig pens at the Swine Research Center, Michigan State University. Images were acquired using eight overhead cameras and include multiple pig breeds (Purebred Yorkshire, Exotic crossbred, and Meishan) across different production batches.\n\nThere are two training sets and one *Test Set*:\n\n* **Training Set 1** contains 3,090 images captured from five camera views, with a total of 22,934 annotated posture instances. \n* **Training Set 2** adds 60 images from testing set camera views and so comprises 3,150 images with 23,450 posture instances.\n\n<b>The camera array used in data collection</b>\n![](https://www.googleapis.com/download/storage/v1/b/kaggle-user-content/o/inbox%2F29008476%2Fb2b6dc1d276b1698f1abb01a1c76ccec%2Fleaderboard_camera.png?generation=1767893280056824&alt=media)\n\n<b>The training dataset statistics</b>\n![](https://www.googleapis.com/download/storage/v1/b/kaggle-user-content/o/inbox%2F29008476%2F8b42bf6941e40f45c8686df5a1b61d3f%2Ftrain1_vs_train2_hist.png?generation=1767984424131922&alt=media)\n\nEach pen contains 8 to 10 pigs per batch. For every pig instance, the dataset provides an axis-aligned bounding box (xmin, ymin, w, h) in both the training and test sets. However, posture labels are available only for the training set. Participants are required to predict the posture for each detected pig instance in the test set and submit their results using a standard submission CSV file, which will be automatically evaluated and ranked on the leaderboard.\n\nThe task is to classify the posture of each pig into one of the following five categories:\n\n- Lateral_lying_left\n\n- Lateral_lying_right\n\n- Sitting\n\n- Standing\n\n- Sternal_lying\n\n\n## Dataset Challenges: Generalization Across Cameras and Animals\n\n> *“Generalization across unseen camera views and animals remains a core challenge in posture recognition.”*\n\nThis dataset is curated to evaluate **model generalization under realistic farm conditions**. The primary challenge arises from **distribution shifts** between training and testing data, including changes in **camera viewpoints, scene geometry, time period, and animal appearance**.\n\n**Training Set 1 (T1)** represents the most challenging setting: models trained on T1 have **never seen the camera viewpoints or pig batches used in the test set**, requiring robust cross-view and cross-animal generalization.\n\n**Training Set 2 (T2)** relaxes this constraint by adding a small number of images (**~4.5% of the test set size**) captured from the **same camera viewpoints as the test set**, while still ensuring that **no test-set pigs are included**. This provides limited **camera-view context** without introducing subject overlap, allowing models to better adapt to target scene geometry and perspective.\n\nThe performance gap between T1 and T2 highlights the difficulty of **viewpoint generalization** and emphasizes the importance of learning posture representations that are robust to camera-dependent variations rather than memorizing animal-specific cues.\n\nBy participating in this challenge, you will not only test your skills in instance-level image classification, representation learning, and model generalization between the camera views and pig batches, but also contribute to ongoing research in Precision Livestock Farming (PLF) an emerging interdisciplinary field where machine learning, sensor technology, and animal science converge to enable smarter, more sustainable livestock production systems.\n\nThe ultimate goal is to build a robust and generalizable posture recognition model that performs consistently across different camera devices, viewpoints, pig batches, pig populations, and environmental conditions."
+    },
+    {
+      "source_id": "multi-view-pig-posture-recognition:page:2:Evaluation",
+      "page_name": "Evaluation",
+      "url": "https://www.kaggle.com/competitions/multi-view-pig-posture-recognition/overview/Evaluation",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-13T13:51:08.737504+00:00",
+      "text": "Submissions are evaluated using the macro-averaged F1 score.\nThis metric computes the F1 score independently for each posture class and then averages the scores, giving equal weight to all classes regardless of their frequency. This makes it particularly suitable for imbalanced datasets.\n\n<pre>F1 = 2 × (precision × recall) / (precision + recall)</pre>\n\nScores range from 0.0 to 1.0, where 1.0 indicates perfect classification performance, and 0.0 indicates no correct predictions.\n\nThe final competition ranking is based on the private leaderboard, which is evaluated using a Solution CSV file.\n\n## Submission Format\n\nEach submission must be a CSV file with **two columns**:\n\n| Column     | Description                            |\n| ---------- | -------------------------------------- |\n| `row_id`   | Unique pig instance ID from `test.csv` |\n| `class_id` | Predicted posture class (integer 0–4)  |\n\n### Example\n\n```csv\nrow_id,class_id\ntest_pen1_tur_cam1_20250920_174649_0000,0\ntest_pen1_tur_cam1_20250920_174649_0001,1\n```\n\nMust exactly match the row_id of test.csv.\n\n- label\n\nAn integer value from 0 to 4, corresponding to the following posture classes:\n<hr>\n<table>\n  <thead>\n    <tr>\n      <th>Class ID</th>\n      <th>Posture Name</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr><td>0</td><td>Lateral_lying left</td></tr>\n    <tr><td>1</td><td>Lateral_lying right</td></tr>\n    <tr><td>2</td><td>Sitting</td></tr>\n    <tr><td>3</td><td>Standing</td></tr>\n    <tr><td>4</td><td>Sternal_lying</td></tr>\n  </tbody>\n</table>\n<hr>\n\n## Submission Naming Requirement (Mandatory)\n\nTo clearly distinguish model performance across the two training sets, **all submissions must follow the naming convention specified below**.\n\n### Required Submission Name Format\n\nParticipants must submit **two separate entries**, one for each training set, using the following prefixes:\n\n* **`T1_`** — for models trained on **Training Set 1**\n* **`T2_`** — for models trained on **Training Set 2**\n\nThe submission name **must begin exactly with the corresponding prefix**.\n\n### Examples\n\n* `T1_baseline_model`\n* `T2_baseline_model`\n* `T1_teamname_v03`\n* `T2_teamname_v03`\n\nParticipants are strongly encouraged to use a **consistent identifier** (e.g., model name or version number) across the paired `T1_` and `T2_` submissions to facilitate comparison.\n\n### Important Notes\n\n* Submissions **not following this naming convention** may be excluded from prize eligibility.\n* The leaderboard displays all submissions in a single list; however, submissions can be easily filtered using the `T1_` and `T2_` prefixes via the leaderboard search box.\n* **Winner determination is based solely on the private leaderboard ranking of `T2_` submissions**, in accordance with the competition rules. However, the `T1_` submissions will also be highlighted and published.\n* **Submissions with missing test images, incorrect labels, or formatting errors** may result in a submission failure.\n\n"
+    },
+    {
+      "source_id": "multi-view-pig-posture-recognition:page:3:rules",
+      "page_name": "rules",
+      "url": "https://www.kaggle.com/competitions/multi-view-pig-posture-recognition/overview/rules",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-13T13:51:08.737504+00:00",
+      "text": "<hr>\n<h3>1. COMPETITION-SPECIFIC TERMS</h3>\n\n<h4>1.1 Competition Title</h4>\n<p>Multi-view Pig Posture Recognition</p>\n\n<h4>1.2 Competition Organizer</h4>\n<p>\nSmart Sensing Lab, Michigan State University<br>\nLed by Dr. Daniel Morris\n</p>\n\n<h4>1.3 Competition Website</h4>\n<p>\nhttps://www.kaggle.com/competitions/multi-view-pig-posture-recognition\n</p>\n\n<h4>1.4 Prizes and Winner Selection</h4>\n<h5> 1.4.1 Evaluation Metrics </h5>\n<ul>\n     \n<li>To be eligible for prizes, participants must submit both their code and the model used to generate the final submission via a <strong>Kaggle Notebook</strong> on or before the prize deadline (<strong>May 16, 2026, 12:00 AM GMT−5:00</strong>).</li>\n<li>The challenge will remain active after winners have been finalized; however, any submissions made after the prize deadline will appear on the leaderboard for reference only and will <strong>not</strong> be considered for prize eligibility.</li>\n  \n    <li>All the ground truth labels on the test set are hidden.</li>\n    <li>Submissions are evaluated using the <strong>Macro F1 Score</strong> on the test set.</li>\n    <li>Participants must train models independently using each of the <strong>two training sets</strong>, evaluate their performance on the test set, and submit results for both training sets in accordance with the required submission format.</li>\n    <li>Evaluation results from both training sets must be submitted and displayed.</li>\n    <li>During the competition, the leaderboard will display results on 30% of the test set (public test set).</li>\n    <li>When the competition closes, the leaderboard will display results from the remaining 70% of the test set (private test set).</li>\n    <li><strong>Prize winners</strong> will be determined based on the final private leaderboard rankings, computed using <strong>70% of the test set</strong>, for submissions trained on <strong>Training Set 2</strong>. Submissions trained on <strong>Training Set 1</strong> are not eligible for prizes; however, the top-performing Training Set 1 model will be highlighted in the associated publication..</li>\n</ul>\n\n<h5> 1.4.2 Prize Structures</h5>\nThe following cash prizes will be awarded\n| Rank          | Prize        |\n| ------------- | ------------ |\n| **1st Place** | **$300 USD** |\n| **2nd Place** | **$200 USD** |\n| **3rd Place** | **$100 USD** |\n\n<h5> Winner Selection Criteria</h5>\n<ol>\n    <li>Prize eligibility and winner determination are based exclusively on the final <strong>private leaderboard</strong> ranking of   submissions trained using <strong>Training Set 2</strong>.</li>\n<li>Submissions on the private leaderboard are ranked in <strong>descending order of Macro F1 score</strong>.</li>\n<li>In the event of a tie on the private leaderboard among submissions trained on <strong>Training Set 2</strong>, the private leaderboard ranking of the corresponding submissions trained on <strong>Training Set 1</strong> will be used as the tie-breaking criterion.</li>\n<li>Only submissions that fully comply with all competition rules, requirements, and submission guidelines are eligible to receive prizes.</li>\n<li>Each individual participant or team may receive <strong>no more than one prize</strong>.</li>\n\n</ol>\n<h5>1.4.3 Tie-Breaking & Prize Sharing Policy</h5>\n<ul>\n    <li>If two or more participants achieve the same final ranking (equal private leaderboard Macro F1 scores up to Kaggle’s evaluation precision) for submissions trained on both training sets, the corresponding prize(s) will be shared equally among the tied participants.</li>\n\n    <li>When a tie spans multiple prize ranks, the total prize money for those ranks will be pooled and split evenly among the tied participants.</li>\n</ul>\n\n<b>Examples:</b>\n<ul>\n<li>Two-way tie for 1st place</li>\n→ ($300 + $200) ÷ 2 = $250 each\n\n<li>Three-way tie for 2nd place</li>\n→ ($200 + $100) ÷ 3 ≈ $100 each\n\n<li>Tie for 3rd place</li>\n→ $100 ÷ number of tied participants\n</ul>\n\n<h5>1.4.4 Prize Distribution & Tax Responsibility </h5>\n<ul>\n<li>Winners will be contacted via their Kaggle account email after the competition ends.</li>\n<li>Prize payment details will be coordinated directly with the winners.</li>\n<li>All prizes are awarded as gross amounts.</li>\n<li>Winners are solely responsible for any and all taxes, fees, or other obligations arising from receiving a prize, in accordance with the laws and regulations of their country of residence.</li>\n<li>The organizers will not withhold or pay taxes on behalf of the winners.</li>\n</ul>\n\n<h5>1.4.5 Additional Notes</h5>\n<ul>\n<li>Kaggle’s leaderboard ranking and score precision are considered final and binding.</li>\n<li>In the event of suspected rule violations or non-compliance, the organizers reserve the right to:</li>\n<ul>\n<li>Disqualify submissions</li>\n<li>Reassign or withhold prizes as appropriate</li>\n</ul>\n</ul>\n\n<hr>\n\n<h3>2. COMPETITION-SPECIFIC RULES</h3>\n\n<h4>2.1 Team Limits</h4>\n<ul>\n  <li>Maximum team size: five (5) participants</li>\n  <li>Team mergers are permitted through the Competition Website</li>\n  <li>Combined submission counts must not exceed allowed limits</li>\n</ul>\n\n<h4>2.2 Submission Limits</h4>\n<ul>\n  <li>Maximum two (2) submissions per day</li>\n  <li>Only one final submission may be selected</li>\n</ul>\n\n<h4>2.3 Competition Timeline</h4>\n<p>\nAll important dates are listed under Overview &gt; Timeline on the Competition Website.\nParticipants are responsible for monitoring updates.\n</p>\n\n<h4>2.4 Competition Data</h4>\n\n<h5>a. Permitted Use</h5>\n<ul>\n  <li>Participation in this Competition</li>\n  <li>Discussion on Kaggle competition forums</li>\n</ul>\n\n<h5>b. Data Security</h5>\n<p>\nCompetition Data must not be shared outside registered participants.\nAny suspected unauthorized access must be reported to Kaggle immediately.\n</p>\n\n<h4>2.5 External Data and Tools</h4>\n<ul>\n  <li>External data must be publicly available and free</li>\n  <li>Automated ML tools may be used with appropriate licenses</li>\n</ul>\n\n<h4>2.6 Eligibility</h4>\n<ul>\n  <li>Open to students, researchers, and the Kaggle community</li>\n  <li>Smart Sensing Lab affiliates may participate without preferential treatment</li>\n</ul>\n\n<h4>2.7 Submission Transparency</h4>\n<p>\nTop-performing participants may be asked to provide code and documentation\nto ensure academic reproducibility.\n</p>\n\n<h4>2.8 Governing Law</h4>\n<p>\nThese Rules are governed by the laws of the State of Michigan.\nAny disputes will be handled exclusively in Ingham County, Michigan, USA.\n</p>\n\n<hr>\n\n<h3>3. KAGGLE FOUNDATIONAL RULES</h3>\n<p>\nThis Competition is governed by Kaggle’s Foundational Competition Rules.\nIn case of conflict, Kaggle’s rules take precedence.\n</p>\n\n<hr>\n\n<h3>4. FINAL NOTES</h3>\n<p>\nThis Competition encourages learning, collaboration, and ethical research.\nParticipants are expected to act in good faith and respect the academic nature of the challenge.\n</p>\n\n<p>\nQuestions should be posted in the Kaggle Discussion forum for this competition.\n</p>\n"
+    },
+    {
+      "source_id": "multi-view-pig-posture-recognition:page:4:abstract",
+      "page_name": "abstract",
+      "url": "https://www.kaggle.com/competitions/multi-view-pig-posture-recognition/overview/abstract",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-13T13:51:08.737504+00:00",
+      "text": "###🏆 About Challenge###\n\nPig posture recognition is a key task in Precision Livestock Farming, enabling automated monitoring of animal health and welfare. In this competition, participants develop computer vision models to classify pig postures from 2D images captured under realistic farm conditions, including occlusion, lighting variation, multiple camera views, and pig batches. Using the provided bounding boxes from multi-camera views, participants must predict the posture of each pig instance and submit their results in a standardized submission CSV file. \nSubmissions are automatically evaluated, ranked against private leaderboard ground-truth labels, and published on the leaderboard."
+    },
+    {
+      "source_id": "multi-view-pig-posture-recognition:page:5:Prizes",
+      "page_name": "Prizes",
+      "url": "https://www.kaggle.com/competitions/multi-view-pig-posture-recognition/overview/Prizes",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-13T13:51:08.737504+00:00",
+      "text": "The following cash prizes will be awarded based on the final private leaderboard ranking.\nPlease refer to the Rules section for detailed winner selection criteria and prize distribution policies.\n<ol>\n<li> <b>First Prize: $300.00</b></li>\n\n<li><b>Second Prize: $200.00</b></li>\n\n<li><b>Third Prize: $100.00</b></li>\n</ol>"
+    },
+    {
+      "source_id": "multi-view-pig-posture-recognition:page:6:foundational-rules",
+      "page_name": "foundational-rules",
+      "url": "https://www.kaggle.com/competitions/multi-view-pig-posture-recognition/overview/foundational-rules",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-13T13:51:08.737504+00:00",
+      "text": "The following Kaggle Competition Foundational Rules (“ Foundational Rules ”) apply to every competition regardless of whether the Sponsor creates competition-specific rules. Any competition-specific rules provided by the Sponsor are in addition to these rules, and in the case of any conflict or inconsistency, these Foundational Rules control and nullify contrary competition-specific rules.\n###GENERAL COMPETITION RULES - BINDING AGREEMENT\n####1. ELIGIBILITY\na. To be eligible to enter the Competition, you must be:</h5>\n1. a registered account holder at Kaggle.com; </h6>\n2. the older of 18 years old or the age of majority in your jurisdiction of residence (unless otherwise agreed to by Competition Sponsor and appropriate parental/guardian consents have been obtained by Competition Sponsor); </h6>\n3. not a resident of Crimea, so-called Donetsk People's Republic (DNR) or Luhansk People's Republic (LNR), Cuba, Iran, Syria, or North Korea; and</h6>\n4. not a person or representative of an entity under U.S. export controls or sanctions (see: [https://www.treasury.gov/resourcecenter/sanctions/Programs/Pages/Programs.aspx][1]).</h6>\n\nb. Competitions are open to residents of the United States and worldwide, except that if you are a resident of Crimea, so-called Donetsk People's Republic (DNR) or Luhansk People's Republic (LNR), Cuba, Iran, Syria, North Korea, or are subject to U.S. export controls or sanctions, you may not enter the Competition. Other local rules and regulations may apply to you, so please check your local laws to ensure that you are eligible to participate in skills-based competitions. The Competition Host reserves the right to forego or award alternative Prizes where needed to comply with local laws. If a winner is located in a country where prizes cannot be awarded, then they are not eligible to receive a prize.</h5>\n\nc. If you are entering as a representative of a company, educational institution or other legal entity, or on behalf of your employer, these rules are binding on you, individually, and the entity you represent or where you are an employee. If you are acting within the scope of your employment, or as an agent of another party, you warrant that such party or your employer has full knowledge of your actions and has consented thereto, including your potential receipt of a Prize. You further warrant that your actions do not violate your employer's or entity's policies and procedures.</h5>   \n\nd. The Competition Sponsor reserves the right to verify eligibility and to adjudicate on any dispute at any time. If you provide any false information relating to the Competition concerning your identity, residency, mailing address, telephone number, email address, ownership of right, or information required for entering the Competition, you may be immediately disqualified from the Competition.</h5>\n\n####2. SPONSOR AND HOSTING PLATFORM\n\na. The Competition is sponsored by Competition Sponsor named above. The Competition is hosted on behalf of Competition Sponsor by Kaggle Inc. (\"Kaggle\"). Kaggle is an independent contractor of Competition Sponsor, and is not a party to this or any agreement between you and Competition Sponsor. You understand that Kaggle has no responsibility with respect to selecting the potential Competition winner(s) or awarding any Prizes. Kaggle will perform certain administrative functions relating to hosting the Competition, and you agree to abide by the provisions relating to Kaggle under these Rules. As a Kaggle.com account holder and user of the Kaggle competition platform, remember you have accepted and are subject to the Kaggle Terms of Service at [www.kaggle.com/terms][2] in addition to these Rules.</h5>\n\n####3. COMPETITION PERIOD\na. For the purposes of Prizes, the Competition will run from the Start Date and time to the Final Submission Deadline (such duration the “Competition Period”). The Competition Timeline is subject to change, and Competition Sponsor may introduce additional hurdle deadlines during the Competition Period. Any updated or additional deadlines will be publicized on the Competition Website. It is your responsibility to check the Competition Website regularly to stay informed of any deadline changes. YOU ARE RESPONSIBLE FOR DETERMINING THE CORRESPONDING TIME ZONE IN YOUR LOCATION.</h5>\n\n####4. COMPETITION ENTRY\na. NO PURCHASE NECESSARY TO ENTER OR WIN. To enter the Competition, you must register on the Competition Website prior to the Entry Deadline, and follow the instructions for developing and entering your Submission through the Competition Website. Your Submissions must be made in the manner and format, and in compliance with all other requirements, stated on the Competition Website (the \"Requirements\"). Submissions must be received before any Submission deadlines stated on the Competition Website. Submissions not received by the stated deadlines will not be eligible to receive a Prize.</h5>\nb. Submissions may not use or incorporate information from hand labeling or human prediction of the validation dataset or test data records.</h5>\nc. If the Competition is a multi-stage competition with temporally separate training and/or test data, one or more valid Submissions may be required during each Competition stage in the manner described on the Competition Website in order for the Submissions to be Prize eligible.</h5>\nd. Submissions are void if they are in whole or part illegible, incomplete, damaged, altered, counterfeit, obtained through fraud, or late. Competition Sponsor reserves the right to disqualify any entrant who does not follow these Rules, including making a Submission that does not meet the Requirements. </h5>\n\n####5. INDIVIDUALS AND TEAMS\na. Individual Account. You may make Submissions only under one, unique Kaggle.com account. You will be disqualified if you make Submissions through more than one Kaggle account, or attempt to falsify an account to act as your proxy. You may submit up to the maximum number of Submissions per day as specified on the Competition Website. </h5>\nb. Teams. If permitted under the Competition Website guidelines, multiple individuals may collaborate as a Team; however, you may join or form only one Team. Each Team member must be a single individual with a separate Kaggle account. You must register individually for the Competition before joining a Team. You must confirm your Team membership to make it official by responding to the Team notification message sent to your Kaggle account. Team membership may not exceed the Maximum Team Size stated on the Competition Website.</h5>\nc. Team Merger. Teams may request to merge via the Competition Website. Team mergers may be allowed provided that: (i) the combined Team does not exceed the Maximum Team Size; (ii) the number of Submissions made by the merging Teams does not exceed the number of Submissions permissible for one Team at the date of the merger request; (iii) the merger is completed before the earlier of: any merger deadline or the Competition deadline; and (iv) the proposed combined Team otherwise meets all the requirements of these Rules. </h5>\nd. Private Sharing. No private sharing outside of Teams. Privately sharing code or data outside of Teams is not permitted. It's okay to share code if made available to all Participants on the forums.</h5>\n\n####6. SUBMISSION CODE REQUIREMENTS\na. Private Code Sharing. Unless otherwise specifically permitted under the Competition Website or Competition Specific Rules above, during the Competition Period, you are not allowed to privately share source or executable code developed in connection with or based upon the Competition Data or other source or executable code relevant to the Competition (“Competition Code”). This prohibition includes sharing Competition Code between separate Teams, unless a Team merger occurs. Any such sharing of Competition Code is a breach of these Competition Rules and may result in disqualification.</h5>\nb. Public Code Sharing. You are permitted to publicly share Competition Code, provided that such public sharing does not violate the intellectual property rights of any third party. If you do choose to share Competition Code or other such code, you are required to share it on Kaggle.com on the discussion forum or notebooks associated specifically with the Competition for the benefit of all competitors. By so sharing, you are deemed to have licensed the shared code under an Open Source Initiative-approved license (see [www.opensource.org][3]) that in no event limits commercial use of such Competition Code or model containing or depending on such Competition Code.</h5>\nc. Use of Open Source. Unless otherwise stated in the Specific Competition Rules above, if open source code is used in the model to generate the Submission, then you must only use open source code licensed under an Open Source Initiative-approved license (see [www.opensource.org][4]) that in no event limits commercial use of such code or model containing or depending on such code.</h5>\n\n####7. DETERMINING WINNERS\na. Each Submission will be scored and ranked by the evaluation metric stated on the Competition Website. During the Competition Period, the current ranking will be visible on the Competition Website's Public Leaderboard. The potential winner(s) are determined solely by the leaderboard ranking on the Private Leaderboard, subject to compliance with these Rules. The Public Leaderboard will be based on the public test set and the Private Leaderboard will be based on the private test set.</h5>\nb. In the event of a tie, the Submission that was entered first to the Competition will be the winner. In the event a potential winner is disqualified for any reason, the Submission that received the next highest score rank will be chosen as the potential winner.</h5>\n\n####8. NOTIFICATION OF WINNERS & DISQUALIFICATION\na. The potential winner(s) will be notified by email.</h5> \nb. If a potential winner (i) does not respond to the notification attempt within one (1) week from the first notification attempt or (ii) notifies Kaggle within one week after the Final Submission Deadline that the potential winner does not want to be nominated as a winner or does not want to receive a Prize, then, in each case (i) and (ii) such potential winner will not receive any Prize, and an alternate potential winner will be selected from among all eligible entries received based on the Competition’s judging criteria.</h5>\nc. In case (i) and (ii) above Kaggle may disqualify the Participant.  However, in case (ii) above, if requested by Kaggle, such potential winner may provide code and documentation to verify the Participant’s compliance with these Rules. If the potential winner provides code and documentation to the satisfaction of Kaggle, the Participant will not be disqualified pursuant to this paragraph.</h5>\nd. Competition Sponsor reserves the right to disqualify any Participant from the Competition if the Competition Sponsor reasonably believes that the Participant has attempted to undermine the legitimate operation of the Competition by cheating, deception, or other unfair playing practices or abuses, threatens or harasses any other Participants, Competition Sponsor or Kaggle.</h5>\ne. A disqualified Participant may be removed from the Competition leaderboard, at Kaggle's sole discretion. If a Participant is removed from the Competition Leaderboard, additional winning features associated with the Kaggle competition platform, for example Kaggle points or medals, may also not be awarded.</h5>\nf. The final leaderboard list will be publicly displayed at Kaggle.com. Determinations of Competition Sponsor are final and binding.</h5>\n\n####9. PRIZES\na. Prize(s) are as described on the Competition Website and are only available for winning during the time period described on the Competition Website. The odds of winning any Prize depends on the number of eligible Submissions received during the Competition Period and the skill of the Participants. </h5>\nb. All Prizes are subject to Competition Sponsor's review and verification of the Participant’s eligibility and compliance with these Rules, and the compliance of the winning Submissions with the Submissions Requirements. In the event that the Submission demonstrates non-compliance with these Competition Rules, Competition Sponsor may at its discretion take either of the following actions: (i) disqualify the Submission(s); or (ii) require the potential winner to remediate within one week after notice all issues identified in the Submission(s) (including, without limitation, the resolution of license conflicts, the fulfillment of all obligations required by software licenses, and the removal of any software that violates the software restrictions).</h5>\nc. A potential winner may decline to be nominated as a Competition winner in accordance with Section 3.8.</h5>\nd. Potential winners must return all required Prize acceptance documents within two (2) weeks following notification of such required documents, or such potential winner will be deemed to have forfeited the prize and another potential winner will be selected. Prize(s) will be awarded within approximately thirty (30) days after receipt by Competition Sponsor or Kaggle of the required Prize acceptance documents. Transfer or assignment of a Prize is not allowed. </h5>\ne. You are not eligible to receive any Prize if you do not meet the Eligibility requirements in Section 2.7 and Section 3.1 above.</h5>\nf. If a Team wins a monetary Prize, the Prize money will be allocated in even shares between the eligible Team members, unless the Team unanimously opts for a different Prize split and notifies Kaggle before Prizes are issued.</h5>\n\n####10. TAXES\na. ALL TAXES IMPOSED ON PRIZES ARE THE SOLE RESPONSIBILITY OF THE WINNERS. Payments to potential winners are subject to the express requirement that they submit all documentation requested by Competition Sponsor or Kaggle for compliance with applicable state, federal, local and foreign (including provincial) tax reporting and withholding requirements. Prizes will be net of any taxes that Competition Sponsor is required by law to withhold. If a potential winner fails to provide any required documentation or comply with applicable laws, the Prize may be forfeited and Competition Sponsor may select an alternative potential winner. Any winners who are U.S. residents will receive an IRS Form-1099 in the amount of their Prize.</h5>\n\n####11. GENERAL CONDITIONS\na. All federal, state, provincial and local laws and regulations apply.</h5>\n\n####12. PUBLICITY\na. You agree that Competition Sponsor, Kaggle and its affiliates may use your name and likeness for advertising and promotional purposes without additional compensation, unless prohibited by law.</h5>\n\n####13. PRIVACY\na. You acknowledge and agree that Competition Sponsor and Kaggle may collect, store, share and otherwise use personally identifiable information provided by you during the Kaggle account registration process and the Competition, including but not limited to, name, mailing address, phone number, and email address (“Personal Information”). Kaggle acts as an independent controller with regard to its collection, storage, sharing, and other use of this Personal Information, and will use this Personal Information in accordance with its Privacy Policy <[www.kaggle.com/privacy][6]>, including for administering the Competition. As a Kaggle.com account holder, you have the right to request access to, review, rectification, portability or deletion of any personal data held by Kaggle about you by logging into your account and/or contacting Kaggle Support at <[www.kaggle.com/contact][7]>.</h5>\nb. As part of Competition Sponsor performing this contract between you and the Competition Sponsor, Kaggle will transfer your Personal Information to Competition Sponsor, which acts as an independent controller with regard to this Personal Information. As a controller of such Personal Information, Competition Sponsor agrees to comply with all U.S. and foreign data protection obligations with regard to your Personal Information. Kaggle will transfer your Personal Information to Competition Sponsor in the country specified in the Competition Sponsor Address listed above, which may be a country outside the country of your residence. Such country may not have privacy laws and regulations similar to those of the country of your residence.</h5>\n\n####14. WARRANTY, INDEMNITY AND RELEASE \na. You warrant that your Submission is your own original work and, as such, you are the sole and exclusive owner and rights holder of the Submission, and you have the right to make the Submission and grant all required licenses.  You agree not to make any Submission that: (i) infringes any third party proprietary rights, intellectual property rights, industrial property rights, personal or moral rights or any other rights, including without limitation, copyright, trademark, patent, trade secret, privacy, publicity or confidentiality obligations, or defames any person; or (ii) otherwise violates any applicable U.S. or foreign state or federal law.</h5>\nb. To the maximum extent permitted by law, you indemnify and agree to keep indemnified Competition Entities at all times from and against any liability, claims, demands, losses, damages, costs and expenses resulting from any of your acts, defaults or omissions and/or a breach of any warranty set forth herein. To the maximum extent permitted by law, you agree to defend, indemnify and hold harmless the Competition Entities from and against any and all claims, actions, suits or proceedings, as well as any and all losses, liabilities, damages, costs and expenses (including reasonable attorneys fees) arising out of or accruing from: (a) your Submission or other material uploaded or otherwise provided by you that infringes any third party proprietary rights, intellectual property rights, industrial property rights, personal or moral rights or any other rights, including without limitation, copyright, trademark, patent, trade secret, privacy, publicity or confidentiality obligations, or defames any person; (b) any misrepresentation made by you in connection with the Competition; (c) any non-compliance by you with these Rules or any applicable U.S. or foreign state or federal law; (d) claims brought by persons or entities other than the parties to these Rules arising from or related to your involvement with the Competition; and (e) your acceptance, possession, misuse or use of any Prize, or your participation in the Competition and any Competition-related activity.</h5>\nc. You hereby release Competition Entities from any liability associated with: (a) any malfunction or other problem with the Competition Website; (b) any error in the collection, processing, or retention of any Submission; or (c) any typographical or other error in the printing, offering or announcement of any Prize or winners.</h5>\n\n####15. INTERNET\na. Competition Entities are not responsible for any malfunction of the Competition Website or any late, lost, damaged, misdirected, incomplete, illegible, undeliverable, or destroyed Submissions or entry materials due to system errors, failed, incomplete or garbled computer or other telecommunication transmission malfunctions, hardware or software failures of any kind, lost or unavailable network connections, typographical or system/human errors and failures, technical malfunction(s) of any telephone network or lines, cable connections, satellite transmissions, servers or providers, or computer equipment, traffic congestion on the Internet or at the Competition Website, or any combination thereof, which may limit a Participant’s ability to participate.</h5>\n\n####16. RIGHT TO CANCEL, MODIFY OR DISQUALIFY\na. If for any reason the Competition is not capable of running as planned, including infection by computer virus, bugs, tampering, unauthorized intervention, fraud, technical failures, or any other causes which corrupt or affect the administration, security, fairness, integrity, or proper conduct of the Competition, Competition Sponsor reserves the right to cancel, terminate, modify or suspend the Competition. Competition Sponsor further reserves the right to disqualify any Participant who tampers with the submission process or any other part of the Competition or Competition Website.  Any attempt by a Participant to deliberately damage any website, including the Competition Website, or undermine the legitimate operation of the Competition is a violation of criminal and civil laws. Should such an attempt be made, Competition Sponsor and Kaggle each reserves the right to seek damages from any such Participant to the fullest extent of the applicable law.</h5>\n\n####17. NOT AN OFFER OR CONTRACT OF EMPLOYMENT\na. Under no circumstances will the entry of a Submission, the awarding of a Prize, or anything in these Rules be construed as an offer or contract of employment with Competition Sponsor or any of the Competition Entities. You acknowledge that you have submitted your Submission voluntarily and not in confidence or in trust. You acknowledge that no confidential, fiduciary, agency, employment or other similar relationship is created between you and Competition Sponsor or any of the Competition Entities by your acceptance of these Rules or your entry of your Submission.</h5>\n\n####18. DEFINITIONS\na. \"Competition Data\" are the data or datasets available from the Competition Website for the purpose of use in the Competition, including any prototype or executable code provided on the Competition Website. The Competition Data will contain private and public test sets. Which data belongs to which set will not be made available to Participants. </h5>\nb. An “Entry” is when a Participant has joined, signed up, or accepted the rules of a competition. Entry is required to make a Submission to a competition.</h5>\nc. A “Final Submission” is the Submission selected by the user, or automatically selected by Kaggle in the event not selected by the user, that is/are used for final placement on the competition leaderboard.</h5>\nd. A “Participant” or “Participant User” is an individual who participates in a competition by entering the competition and making a Submission.</h5>\ne. The “Private Leaderboard” is a ranked display of Participants’ Submission scores against the private test set. The Private Leaderboard determines the final standing in the competition.</h5>\nf. The “Public Leaderboard” is a ranked display of Participants’ Submission scores against a representative sample of the test data. This leaderboard is visible throughout the competition.</h5>\ng. A “Sponsor” is responsible for hosting the competition, which includes but is not limited to providing the data for the competition, determining winners, and enforcing competition rules.</h5>\nh. A “Submission” is anything provided by the Participant to the Sponsor to be evaluated for competition purposes and determine leaderboard position. A Submission may be made as a model, notebook, prediction file, or other format as determined by the Sponsor.</h5>\ni. A “Team” is one or more Participants participating together in a Kaggle competition, by officially merging together as a Team within the competition platform.</h5>\n\n  [1]: https://www.treasury.gov/resource-center/sanctions/Programs/Pages/Programs.aspx\n  [2]: http://www.kaggle.com/terms\n  [3]: http://www.opensource.org\n  [4]: http://www.opensource.org\n  [5]: https://www.kaggle.com/WinningModelDocumentationGuidelines\n  [6]: http://www.kaggle.com/privacy\n  [7]: http://www.kaggle.com/contact\n"
+    }
+  ],
+  "discussion": [
+    {
+      "thread_id": "667093",
+      "comment_id": "opening",
+      "source_id": "multi-view-pig-posture-recognition:thread:667093:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/multi-view-pig-posture-recognition/discussion/667093",
+      "created_at": "2026-01-11T00:43:49.387Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-13T13:52:31.435605+00:00",
+      "author_name": "Smart Sensing Lab (SSL)",
+      "author_role": "unknown",
+      "text": "Frequently Asked Questions\n\n<p><strong>📌 Pig Posture Recognition Competition — FAQ</strong></p>\n<p><strong>1. How do I load the dataset and parse the bounding boxes?</strong></p>\n<p>You can refer to the <strong>multiview_dataset.py</strong> provided in the Code section. It shows how to load images, parse bounding boxes, and extract crops.</p>\n<p><strong>2. Are test images available?</strong></p>\n<p>Yes. Test images are located at:</p>\n<p>/kaggle/input/multi-view-pig-posture-recognition/multiview_pig_posture_recognition/test_images/</p>\n<p><strong>3. What format should the submission file follow?</strong></p>\n<p>Your submission must be a CSV with the following columns:</p>\n<p>'''\nrow_id,class_id\nrow_id must match exactly with the IDs in test.csv\nclass_id must be an integer from 0 to 4\nRefer to the Data tab for details and an example sample_submission.csv.\n'''</p>\n<p><strong>4. What evaluation metric is used?</strong></p>\n<p>The competition uses the F1 Score, which is the harmonic mean of Precision and Recall.</p>\n<p><strong>5. What is the public/private leaderboard split?</strong></p>\n<p>Leaderboard split:</p>\n<p>30% Public\n70% Private\nThe public score is visible during the competition. Final rankings are determined by the private score.</p>\n<p><strong>6. What happens if two participants tie?</strong></p>\n<p>This competition follows the standard Kaggle tie-breaking and prize-sharing policy, as described in the Rules section.</p>\n<p><strong>7. Are participants allowed to use external datasets?</strong></p>\n<p>To be eligible for a prize:</p>\n<ul>\n<li>Only the provided pig_posture_recognition dataset may be used</li>\n<li>No external images or synthetic data are allowed</li>\n<li>Manual relabeling or extra annotations are not allowed</li>\n<li>Participants may use external data for non-prize submissions, but such entries are not eligible for awards.</li>\n</ul>\n<p><strong>8. Is this a classification or detection task?</strong></p>\n<p>This is a bounding-box guided classification task. Bounding boxes are already provided in both train.csv and test.csv. Your model only needs to classify the posture inside the given box. No object detection model is required.</p>\n<p><strong>9. Is a baseline notebook provided?</strong></p>\n<p>Yes. A full baseline is available in the Code section.</p>\n<p>It demonstrates:</p>\n<ul>\n<li>Loading the dataset</li>\n<li>Parsing bounding boxes</li>\n<li>Generating posture crops</li>\n<li>Training a YOLO11 classification model</li>\n<li>Producing a valid submission.csv</li>\n</ul>\n<p>Participants must share their code and model.</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "667093",
+      "comment_id": "3438557",
+      "source_id": "multi-view-pig-posture-recognition:thread:667093:3438557",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/multi-view-pig-posture-recognition/discussion/667093#comment-3438557",
+      "created_at": "2026-04-09T10:33:47.597Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-13T13:52:31.435605+00:00",
+      "author_name": "Mazano ",
+      "author_role": "unknown",
+      "text": "<p>Hi <a href=\"https://www.kaggle.com/cvchallenge\" target=\"_blank\">@cvchallenge</a> </p>\n<p>Can we use extra annotation and train on it if it is the output of a publicly available model. So like (Data with bound boxes) -&gt;(feed to public model) -&gt; new labels -&gt; train a model to output the classes + output labels of public model used. Without the need for human labeling. </p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "667093",
+      "comment_id": "3394289",
+      "source_id": "multi-view-pig-posture-recognition:thread:667093:3394289",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/multi-view-pig-posture-recognition/discussion/667093#comment-3394289",
+      "created_at": "2026-01-20T19:34:36.687Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-13T13:52:31.435605+00:00",
+      "author_name": "Artyom Grishin",
+      "author_role": "unknown",
+      "text": "<p>Hello! You say that we can't use external datasets then what about pre-trained models? I'm sure we can't use them neither, but your baseline where you load weights of YOLO have confused me, can you clarify this moment? Thank you</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "667093",
+      "comment_id": "3399318",
+      "source_id": "multi-view-pig-posture-recognition:thread:667093:3399318",
+      "parent_comment_id": "3394289",
+      "url": "https://www.kaggle.com/competitions/multi-view-pig-posture-recognition/discussion/667093#comment-3399318",
+      "created_at": "2026-01-30T16:20:36.990Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-13T13:52:31.435605+00:00",
+      "author_name": "Spiritmilk",
+      "author_role": "unknown",
+      "text": "<p>I have the same question. Is using pre-trained weights allowed? <a href=\"https://www.kaggle.com/cvchallenge\" target=\"_blank\">@cvchallenge</a></p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "667093",
+      "comment_id": "3406223",
+      "source_id": "multi-view-pig-posture-recognition:thread:667093:3406223",
+      "parent_comment_id": "3399318",
+      "url": "https://www.kaggle.com/competitions/multi-view-pig-posture-recognition/discussion/667093#comment-3406223",
+      "created_at": "2026-02-15T03:38:26.763Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-13T13:52:31.435605+00:00",
+      "author_name": "Alex Garayoa",
+      "author_role": "unknown",
+      "text": "<p>Same question here! <a href=\"https://www.kaggle.com/cvchallenge\" target=\"_blank\">@cvchallenge</a> </p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "667093",
+      "comment_id": "3414134",
+      "source_id": "multi-view-pig-posture-recognition:thread:667093:3414134",
+      "parent_comment_id": "3399318",
+      "url": "https://www.kaggle.com/competitions/multi-view-pig-posture-recognition/discussion/667093#comment-3414134",
+      "created_at": "2026-02-26T02:42:01.507Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-13T13:52:31.435605+00:00",
+      "author_name": "Smart Sensing Lab (SSL)",
+      "author_role": "unknown",
+      "text": "<p>Hi everyone,\nThere is no restriction on using a pretrained model. The final training and testing should be solely on our dataset. I hope it cleared your confusion. </p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "671741",
+      "comment_id": "opening",
+      "source_id": "multi-view-pig-posture-recognition:thread:671741:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/multi-view-pig-posture-recognition/discussion/671741",
+      "created_at": "2026-02-03T19:03:47.490Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-13T13:52:25.916204+00:00",
+      "author_name": "Marjan Anušić",
+      "author_role": "unknown",
+      "text": "Mismatch Between Winner Rules\n\n<p>I have a question regarding a possible mismatch between the competition rules described on different pages.</p>\n<h3>Overview page</h3>\n<blockquote>\n  <p>Participants must submit <strong>two separate entries</strong>, one for each training set, using the following prefixes:<br>\n  <strong>T1_</strong> — for models trained on Training Set 1<br>\n  <strong>T2_</strong> — for models trained on Training Set 2  </p>\n  <p><strong>Winner determination is based solely on the private leaderboard ranking of T1_ submissions</strong>, in accordance with the competition rules. T2_ submissions are used for reference and tie-breaking only.</p>\n</blockquote>\n<h3>Rules page</h3>\n<blockquote>\n  <p><strong>Winner Selection Criteria</strong></p>\n  <ol>\n  <li>Prize eligibility and winner determination are based exclusively on the final <strong>private leaderboard</strong> ranking of submissions trained using <strong>Training Set 2</strong>.</li>\n  <li>Submissions on the private leaderboard are ranked in <strong>descending order of Macro F1 score</strong>.</li>\n  <li>In the event of a tie among submissions trained on <strong>Training Set 2</strong>, the ranking of the corresponding <strong>Training Set 1</strong> submissions will be used as the tie-breaker.</li>\n  </ol>\n</blockquote>\n<p>Could you please clarify which rule applies for winner determination?</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "671741",
+      "comment_id": "3403225",
+      "source_id": "multi-view-pig-posture-recognition:thread:671741:3403225",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/multi-view-pig-posture-recognition/discussion/671741#comment-3403225",
+      "created_at": "2026-02-08T00:35:11.353Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-13T13:52:25.916204+00:00",
+      "author_name": "Smart Sensing Lab (SSL)",
+      "author_role": "unknown",
+      "text": "<p>Hi Marjan,\nThank you for spotting that mismatch. I have corrected it. A winner will be selected based on the T2 submission. However, the top-ranked model on the T1 dataset will be highlighted during a paper publication, as it is a challenging dataset.</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "671741",
+      "comment_id": "3404472",
+      "source_id": "multi-view-pig-posture-recognition:thread:671741:3404472",
+      "parent_comment_id": "3403225",
+      "url": "https://www.kaggle.com/competitions/multi-view-pig-posture-recognition/discussion/671741#comment-3404472",
+      "created_at": "2026-02-10T15:08:39.080Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-13T13:52:25.916204+00:00",
+      "author_name": "Marjan Anušić",
+      "author_role": "unknown",
+      "text": "<p>Hi, Thank you for clarifying and fixing the inconsistency, I appreciate it.</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "671741",
+      "comment_id": "3406224",
+      "source_id": "multi-view-pig-posture-recognition:thread:671741:3406224",
+      "parent_comment_id": "3404472",
+      "url": "https://www.kaggle.com/competitions/multi-view-pig-posture-recognition/discussion/671741#comment-3406224",
+      "created_at": "2026-02-15T03:43:10.810Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-13T13:52:25.916204+00:00",
+      "author_name": "Alex Garayoa",
+      "author_role": "unknown",
+      "text": "<p>Hi <a href=\"https://www.kaggle.com/cvchallenge\" target=\"_blank\">@cvchallenge</a> ,</p>\n<p>Thank you for the clarification. I would like to confirm a couple of points about the submissions:</p>\n<ol>\n<li>Should participants submit two separate files, specifically named <code>T1_submission.csv</code> and <code>T2_submission.csv</code>, following the prefixes for each training set, or is a single <code>submission.csv</code> sufficient for prize eligibility?</li>\n</ol>\n<p>2.To clarify, is it allowed to submit only the T2_ file to be eligible for the prize, while the T1_ submission is optional and only highlighted in the paper?</p>\n<p>I appreciate your guidance.</p>\n<p>Best regards!</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "671741",
+      "comment_id": "3414133",
+      "source_id": "multi-view-pig-posture-recognition:thread:671741:3414133",
+      "parent_comment_id": "3404472",
+      "url": "https://www.kaggle.com/competitions/multi-view-pig-posture-recognition/discussion/671741#comment-3414133",
+      "created_at": "2026-02-26T02:33:40.290Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-13T13:52:25.916204+00:00",
+      "author_name": "Smart Sensing Lab (SSL)",
+      "author_role": "unknown",
+      "text": "<p>Hi Alex,\nFor prize eligibility, only T2_submission.csv is sufficient. </p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "684661",
+      "comment_id": "opening",
+      "source_id": "multi-view-pig-posture-recognition:thread:684661:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/multi-view-pig-posture-recognition/discussion/684661",
+      "created_at": "2026-03-25T18:42:05.487Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-13T13:52:09.370716+00:00",
+      "author_name": "Yash Verdhan",
+      "author_role": "unknown",
+      "text": "Regarding the T1/T2 training data and submission requirements\n\n<p><strong>Could you clarify the intended training constraints for each submission type? Specifically:</strong></p>\n<ul>\n<li><p>Is a T2_ submission required to be trained exclusively on Training Set 2, or is it permissible to use all available labeled data (T1 + T2 combined) and label the submission as T2_?</p></li>\n<li><p>Relatedly, is there any restriction on selectively using subsets of the provided training data - for example, up-weighting or exclusively training on a particular camera group within a training set?</p></li>\n</ul>\n<p>We want to ensure our training strategy complies with the rules.\n<a href=\"https://www.kaggle.com/cvchallenge\" target=\"_blank\">@cvchallenge</a> </p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "684661",
+      "comment_id": "3429617",
+      "source_id": "multi-view-pig-posture-recognition:thread:684661:3429617",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/multi-view-pig-posture-recognition/discussion/684661#comment-3429617",
+      "created_at": "2026-03-27T01:36:00.493Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-13T13:52:09.370716+00:00",
+      "author_name": "Smart Sensing Lab (SSL)",
+      "author_role": "unknown",
+      "text": "<p>Hi Yash,\nThank you for your interest in the challenge. There is no restriction on using the dataset. You can do any subsets or stratified sampling on the dataset that achieves a higher score on the test set. For your reference, the training set 2 has only 60 more images in addition to the training set 1 images. </p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "685184",
+      "comment_id": "opening",
+      "source_id": "multi-view-pig-posture-recognition:thread:685184:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/multi-view-pig-posture-recognition/discussion/685184",
+      "created_at": "2026-03-27T07:13:02.746Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-13T13:52:03.880926+00:00",
+      "author_name": "Adarsh Kumar",
+      "author_role": "unknown",
+      "text": "Do we have to select one T2 and one T1 for final submission\n\n<p><a href=\"https://www.kaggle.com/cvchallenge\" target=\"_blank\">@cvchallenge</a> First of all thanks for hosting this competition we are getting real world experience with this</p>\n<p>I have a doubt we can only select 2 submission.csv for final check so do we need to select one best T1 and other best T2 or we can select 2 T2 only?</p>\n<p>also while submitting can we zip both T1 and T2 together and upload the zip file or we need to submit both separately</p>\n<p>and how will you evaluate the in private set like we are just giving csv not the pipeline where you can just change data and csv for it will be provided i think you know change comp to notebook based so that private set could be automatically tested just by changing dataset at same path as in other competition and by submitting just csv people could cheat by manually entering right option for test data</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "685184",
+      "comment_id": "3438219",
+      "source_id": "multi-view-pig-posture-recognition:thread:685184:3438219",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/multi-view-pig-posture-recognition/discussion/685184#comment-3438219",
+      "created_at": "2026-04-08T19:57:39.373Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-13T13:52:03.880926+00:00",
+      "author_name": "Smart Sensing Lab (SSL)",
+      "author_role": "unknown",
+      "text": "<p>Hi Adarsha,\nThank you for your active participation in the challenge. You may upload the best scores obtained from both the T1 and T2 trained models. However, for prize consideration, only your highest score will be taken into account.\nRegarding dual submissions, you cannot upload a zipped file, as the Kaggle leaderboard will not be able to display your score. Instead, if you would like to submit results from both T1 and T2 models, please upload two separate submission files following the naming convention outlined in the Overview page (Submission Naming section).\nPlease note that you will be eligible for the prize even if you submit a score from the T2-trained model only. The final rankings based on the private test set will be displayed after the submission deadline.</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "700153",
+      "comment_id": "opening",
+      "source_id": "multi-view-pig-posture-recognition:thread:700153:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/multi-view-pig-posture-recognition/discussion/700153",
+      "created_at": "2026-05-16T16:13:12.581Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-13T13:51:41.681104+00:00",
+      "author_name": "Smart Sensing Lab (SSL)",
+      "author_role": "unknown",
+      "text": "🏆 Official Close and Next Steps\n\n<p>Hi everyone,</p>\n<p>Thank you so much to all 251 teams for your enthusiastic participation in the Multi-view Pig Posture Recognition challenge! Seeing the community engage so deeply with this precision livestock farming problem has been incredibly motivating for our research team at the Swine Research Center.</p>\n<p>Now that the deadline has passed, we wanted to outline the next steps regarding verification and the release of the final leaderboard.</p>\n<p>🗓️ Timeline for Private Leaderboard Release\nAs a few of you have noticed, the private leaderboard is currently hidden while we conduct our standard validation process. We will verify the results and release the final private ranking on 23rd May.</p>\n<p>🔍 Verification Process for Winners\nTo ensure the integrity of the results for our cash prizes ($300, $200, and $100), we will be reaching out to the top-ranking teams on the provisional leaderboard.</p>\n<p>What we will request: We will ask the top teams to share their code (via a private Kaggle notebook or a GitHub repository).</p>\n<p>What we are verifying: We will check that the code successfully reproduces the exact .csv files submitted and complies with all competition rules (e.g., no manual labeling of the test set, proper use of Training Set).</p>\n<p>💡 Share Your Solutions!\nCross-view and cross-animal generalization under realistic farm conditions is a highly challenging problem in computer vision. Whether you finished near the top or just learned something new, we highly encourage you to create a post in the Discussion tab sharing your approach! We would love to hear about:</p>\n<p>Your model architectures (EfficientNet, ViTs, etc.)</p>\n<p>Your strategies for handling data imbalance or occlusion</p>\n<p>How you approached the distribution shifts between T1 and T2</p>\n<p>Thank you again for contributing to ongoing research in Precision Livestock Farming (PLF). We look forward to announcing the official winners next week!</p>\n<p>Best regards,\nThe Competition Organizing Team</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "700153",
+      "comment_id": "3464702",
+      "source_id": "multi-view-pig-posture-recognition:thread:700153:3464702",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/multi-view-pig-posture-recognition/discussion/700153#comment-3464702",
+      "created_at": "2026-05-31T01:58:29.123Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-13T13:51:41.681104+00:00",
+      "author_name": "suguuuuu",
+      "author_role": "unknown",
+      "text": "<p>Hi <a href=\"https://www.kaggle.com/cvchallenge\" target=\"_blank\">@cvchallenge</a> ,</p>\n<p>Now that the private leaderboard is finalized, I wanted to gently check in — I haven't received any contact about the prize verification yet, though I'm at the top of the leaderboard. \nApologies if I've somehow missed a message on my end!</p>\n<p>Thanks!</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "700153",
+      "comment_id": "3466995",
+      "source_id": "multi-view-pig-posture-recognition:thread:700153:3466995",
+      "parent_comment_id": "3464702",
+      "url": "https://www.kaggle.com/competitions/multi-view-pig-posture-recognition/discussion/700153#comment-3466995",
+      "created_at": "2026-06-05T06:20:41.810Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-13T13:51:41.681104+00:00",
+      "author_name": "Smart Sensing Lab (SSL)",
+      "author_role": "unknown",
+      "text": "<p>Hi Sugu,</p>\n<p>Congratulations on your well-deserved win! We have sent you a direct message on Kaggle. Please check your inbox and reply with your contact email address so we can get the prize process started with our finance team!</p>\n<p>Best regards,\nThe Organizing Team</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "702242",
+      "comment_id": "opening",
+      "source_id": "multi-view-pig-posture-recognition:thread:702242:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/multi-view-pig-posture-recognition/discussion/702242",
+      "created_at": "2026-05-21T21:27:11.581Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-13T13:51:30.734658+00:00",
+      "author_name": "Ramazan Turan",
+      "author_role": "unknown",
+      "text": "[Private LB 3rd 0.886] DINOv2 Giant (ViT-G/14), LLRD, K-Fold ensemble, TTA\n\n<h1>Multi-view Pig Posture Recognition: 3rd Place Solution</h1>\n<h2>Overview</h2>\n<p>The core of this solution is a DINOv2 Giant (ViT-G/14) trained from its default pretrained weights for 5-class pig posture classification. Predictions are made at the individual pig instance level: each bounding box is cropped from the full image, padded, and resized to 224×224.</p>\n<p>Private score: <strong>0.886</strong> (T2), 3rd place.\nPublic score: <strong>0.878</strong> (T2), 4th place.</p>\n<h2>Model</h2>\n<p><code>vit_giant_patch14_reg4_dinov2.lvd142m</code> via timm. I tried several architectures early on (SwinV2, ConvNeXt, DINOv2 variants) and DINOv2 outperformed everything else by a clear margin. Scaling up from DINOv2-S to B to L to G gave consistent gains each step, so I committed to the giant variant for all serious experiments.</p>\n<h2>Training</h2>\n<p><strong>K-Fold CV (3-fold).</strong> The split is done at the image level, not the row level, so pigs from the same frame always end up in the same fold. Stratification is based on camera type (orb/tur) + dominant class per image. Test predictions are the weighted average of all three fold models, weighted by each fold's best validation F1. OOF macro F1 came out to <strong>0.9508</strong>.</p>\n<p>Fold best val F1s: 0.9479 / 0.9486 / 0.9406</p>\n<p><strong>Layer-wise LR Decay (LLRD).</strong> The classification head gets the full learning rate (5e-5) and each transformer block gets 0.85× the rate of the block above it. This made a meaningful difference compared to a flat learning rate.</p>\n<p><strong>Loss.</strong> A custom <code>PairwisePenaltyLoss</code> wrapping Focal Loss (γ=2.5). Confusion matrix analysis showed that the hardest confusions were Sternal vs. Lateral (54+47 errors) and Sternal vs. Sitting. Penalty weights were set manually based on error counts to push the model harder on those pairs.</p>\n<p><strong>Augmentation.</strong> Class-specific augmentation policies rather than one-size-fits-all. Sternal_lying gets aggressive rotation (up to 180°) since orientation doesn't matter for that posture. Lateral_left/right get restricted rotation to preserve the directional cue. Sitting gets heavy perspective distortion because it's a small projection under overhead cameras. MixUp (α=0.2) is applied on top.</p>\n<p>Other standard ingredients: WeightedRandomSampler (boosting Sternal and Lateral), Model EMA (decay=0.9999), AMP, cosine LR schedule with 3-epoch warmup, early stopping (patience=8).</p>\n<p><strong>TTA (8×).</strong> 4 rotations × 2 flips. Left/Right labels are swapped appropriately for horizontally flipped passes.</p>\n<h2>What Didn't Work</h2>\n<p>Non-DINOv2 architectures: SwinV2 and ConvNeXt fell significantly short of DINOv2, even when comparing similarly sized variants. The gap was large enough that I stopped pursuing them early.</p>\n<p>Pseudo-labeling: I tried a two-stage approach where confident test predictions were added back as training data. It hurt performance and was removed entirely.</p>\n<p>Every other addition was evaluated incrementally, and each contributed a measurable improvement to the validation F1: LLRD, class-specific augmentation, the custom penalty loss, and TTA were all additive.</p>\n<h2>What I'd Do Differently</h2>\n<p>I intentionally left K-Fold to the end, the plan was to finalize the model first and then run K-Fold on the best version since DINOv2-G training is slow. I got too focused on improving the model and by the time I remembered, there was little time left. The peak single-model score was 0.867 at epoch 28, and even with only 3 folds at 22 epochs due to the time constraint, K-Fold pushed the score up to 0.878 which is a really good improvement for this competition. With 4-5 folds at the full 28 epochs the result would likely be higher.</p>\n<h2>Environment &amp; Hardware</h2>\n<p>Google Colab PRO, A100 40GB. Train code runs with 38GB VRAM, Inference requires lower VRAM.\n3 folds with 22 epochs each and inference took about 12-14 hours.</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "702242",
+      "comment_id": "3462217",
+      "source_id": "multi-view-pig-posture-recognition:thread:702242:3462217",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/multi-view-pig-posture-recognition/discussion/702242#comment-3462217",
+      "created_at": "2026-05-22T14:40:47.410Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-13T13:51:30.734658+00:00",
+      "author_name": "Smart Sensing Lab (SSL)",
+      "author_role": "unknown",
+      "text": "<p>Hi Ramajan,\nThank you for submitting your solution.</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "702242",
+      "comment_id": "3467704",
+      "source_id": "multi-view-pig-posture-recognition:thread:702242:3467704",
+      "parent_comment_id": "3462217",
+      "url": "https://www.kaggle.com/competitions/multi-view-pig-posture-recognition/discussion/702242#comment-3467704",
+      "created_at": "2026-06-07T05:36:47.253Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-13T13:51:30.734658+00:00",
+      "author_name": "Ramazan Turan",
+      "author_role": "unknown",
+      "text": "<p>Hello <a href=\"https://www.kaggle.com/cvchallenge\" target=\"_blank\">@cvchallenge</a>. i saw your email about the prize. i replied to that email but i haven't received a response.</p>\n<p>i also sent an email with a question 2-3 weeks ago and didn't receive a response to that one either.</p>\n<p>i was just wondering whether my emails are reaching you and wanted to confirm that you're receiving them.</p>\n<p>thank you.</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "702401",
+      "comment_id": "opening",
+      "source_id": "multi-view-pig-posture-recognition:thread:702401:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/multi-view-pig-posture-recognition/discussion/702401",
+      "created_at": "2026-05-23T04:22:50.316Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-13T13:51:19.604010+00:00",
+      "author_name": "junicus",
+      "author_role": "unknown",
+      "text": "Public 14th Solution - T2 v46/v49 Candidates, LB 0.854\n\n<h1>Public 14th Solution - T2 v46/v49 Candidates, Public LB 0.854</h1>\n<p>Hi everyone,</p>\n<p>I am sharing my public 14th place T2 solution notes for the Multi-view Pig Posture Recognition competition. My best public leaderboard score was 0.854, using the submitted file <code>T2_v46_final_02.csv</code>. I also selected <code>T2_v49_specv1_hgb_cap100.csv</code> as a second final candidate because it was more orthogonal to the main candidate and was designed as a private-leaderboard hedge.</p>\n<p>Public code notebook:\n<a href=\"https://www.kaggle.com/code/junicus/t2-2final-candidates-v46-v49-lb0-854/notebook\" target=\"_blank\">https://www.kaggle.com/code/junicus/t2-2final-candidates-v46-v49-lb0-854/notebook</a></p>\n<p>Final selected submissions:</p>\n<ul>\n<li><code>T2_v46_final_02.csv</code> - public LB 0.854</li>\n<li><code>T2_v49_specv1_hgb_cap100.csv</code> - public LB 0.853</li>\n</ul>\n<hr>\n<h2>1. Overview</h2>\n<p>This competition was challenging mainly because of the domain shift between training and test data: different time periods, camera views, camera types, lighting conditions, and pig batches. In my experiments, the most difficult errors were around the lying classes, especially the boundary between:</p>\n<ul>\n<li><code>Lateral_lying_left</code></li>\n<li><code>Lateral_lying_right</code></li>\n<li><code>Sternal_lying</code></li>\n</ul>\n<p>A large part of the work was not only training stronger classifiers, but also deciding which row-level corrections were reliable enough for the private leaderboard.</p>\n<hr>\n<h2>2. Base Pipeline</h2>\n<p>The solution was built around a strong SSL-based visual classifier and several later-stage candidate-generation scripts.</p>\n<p>Main ingredients:</p>\n<ul>\n<li>Bounding-box guided classification only; no detector was trained.</li>\n<li>Crops were generated from the provided bounding boxes.</li>\n<li>The main anchor was a DINO/SSL-style image classifier trained on T2.</li>\n<li>Inference used test-time augmentation with correct left/right label handling for mirrored views.</li>\n<li>Multiple candidate submissions were generated by blending or selectively grafting row-level decisions.</li>\n</ul>\n<p>The final public notebook does not rerun the full training pipeline because the heavy model checkpoints are large. Instead, it packages:</p>\n<ul>\n<li>final submitted CSV artifacts</li>\n<li>generation scripts</li>\n<li>validation/proxy reports</li>\n<li>checkpoint manifest</li>\n</ul>\n<p>This mirrors the common Kaggle deliverable pattern where the notebook documents and reproduces final CSV artifacts from attached packages.</p>\n<hr>\n<h2>3. What Worked</h2>\n<h3>3.1 Strong Anchor + Conservative Row-Level Grafting</h3>\n<p>Pure model ensembling saturated around the same public range for me. The biggest useful gains came from conservative row-level changes rather than aggressive retraining.</p>\n<p>The best public candidate was:</p>\n<ul>\n<li><code>T2_v46_final_02.csv</code></li>\n<li>public LB: 0.854</li>\n</ul>\n<p>This candidate used a stable anchor and grafted only a limited number of rows from another high-proxy candidate where the local validation/proxy evidence supported the change.</p>\n<h3>3.2 Shape / Lateral-Sternal Correction</h3>\n<p>The most useful post-processing family focused on the lateral-vs-sternal boundary. The goal was not to force the class distribution, but to correct low-confidence cases where bbox geometry and model disagreement suggested likely confusion.</p>\n<p>Earlier variants in this direction produced the first small public improvement above the plateau.</p>\n<h3>3.3 Orthogonal Hedge Candidate</h3>\n<p>The second selected final submission was:</p>\n<ul>\n<li><code>T2_v49_specv1_hgb_cap100.csv</code></li>\n<li>public LB: 0.853</li>\n</ul>\n<p>This candidate used a Sternal/Lateral specialist-style correction. Even though its public score was slightly lower than the main candidate, it disagreed with the main candidate on more rows than other near-identical shape variants. I selected it as a private-LB hedge because public differences of 0.001 were within noise, while diversity between final submissions mattered more.</p>\n<hr>\n<h2>4. What Did Not Work Well</h2>\n<p>Several directions did not give reliable improvement for my setup:</p>\n<ul>\n<li>aggressive pseudo-labeling</li>\n<li>broader context fine-tuning</li>\n<li>additional same-family ensembling after the anchor saturated</li>\n<li>large corrections to Sitting or Standing</li>\n<li>aggressive class distribution forcing</li>\n</ul>\n<p>Most of these produced candidates around 0.851-0.853 public LB, so I treated that as a real plateau and stopped spending submissions on small unvalidated variants.</p>\n<hr>\n<h2>5. Validation / Selection Strategy</h2>\n<p>Because public LB represented only part of the test set, I did not choose final submissions purely by public score.</p>\n<p>Final selection considered:</p>\n<ul>\n<li>public LB score</li>\n<li>candidate disagreement / orthogonality</li>\n<li>proxy validation reports</li>\n<li>class distribution sanity checks</li>\n<li>avoiding aggressive changes to rare or unstable classes</li>\n</ul>\n<p>The final pair was chosen as:</p>\n<ol>\n<li>Main safe candidate:** <code>T2_v46_final_02.csv</code></li>\n<li>Private hedge candidate:** <code>T2_v49_specv1_hgb_cap100.csv</code></li>\n</ol>\n<p>The idea was that the first candidate should preserve the strongest public score, while the second candidate should cover a different error pattern in case of private leaderboard shake-up.</p>\n<hr>\n<h2>6. Code Package</h2>\n<p>The public notebook is here:</p>\n<p><a href=\"https://www.kaggle.com/code/junicus/t2-2final-candidates-v46-v49-lb0-854\" target=\"_blank\">https://www.kaggle.com/code/junicus/t2-2final-candidates-v46-v49-lb0-854</a></p>\n<p>It reproduces the two submitted final CSV artifacts from the attached package and writes:</p>\n<ul>\n<li><code>/kaggle/working/T2_v46_final_02.csv</code></li>\n<li><code>/kaggle/working/T2_v49_specv1_hgb_cap100.csv</code></li>\n<li><code>/kaggle/working/submission.csv</code> as the primary v46 candidate</li>\n</ul>\n<p>The package includes:</p>\n<ul>\n<li>final submissions</li>\n<li>candidate generation scripts</li>\n<li>validation/proxy reports</li>\n<li>checkpoint manifest</li>\n</ul>\n<p>The original competition data is not redistributed; it is used only from the official Kaggle competition dataset.</p>\n<hr>\n<h2>7. Final Notes</h2>\n<p>This was a useful competition for learning how fragile public-LB probing can be when the remaining improvements are only a small number of rows. My final approach became more conservative near the end: trust robust candidates, avoid overfitting public noise, and keep the final submissions diverse enough to have a chance on private LB.</p>\n<p>Thanks to the organizers for hosting the competition.</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "702401",
+      "comment_id": "3462511",
+      "source_id": "multi-view-pig-posture-recognition:thread:702401:3462511",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/multi-view-pig-posture-recognition/discussion/702401#comment-3462511",
+      "created_at": "2026-05-23T16:16:27.640Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-13T13:51:19.604010+00:00",
+      "author_name": "Smart Sensing Lab (SSL)",
+      "author_role": "unknown",
+      "text": "<p>Hi Junicus,\nThank you so much for submitting your solution.</p>",
+      "body_available": true
+    }
+  ],
+  "additional_evidence": [],
+  "coverage": {
+    "included_thread_ids": [
+      "667093",
+      "671741",
+      "684661",
+      "685184",
+      "700153",
+      "702242",
+      "702401"
+    ],
+    "candidate_thread_ids": [
+      "671741",
+      "685184"
+    ],
+    "related_thread_ids": [
+      "667093",
+      "684661",
+      "700153",
+      "702242",
+      "702401"
+    ],
+    "thread_coverage": {
+      "667093": {
+        "discussion_complete": true,
+        "api_pagination_complete": true,
+        "historical_completeness": "unknown",
+        "reported_comment_count": 5,
+        "comments_recovered": 5,
+        "notes": "Current API content; edits/deletions and organizer roles are not recoverable from this endpoint. Task pages are current snapshots; public data/code/external links are not included.",
+        "task_documents_complete": false,
+        "current_pages_retrieved": true,
+        "competition_topic_listing_complete": true,
+        "historical_documentation_complete": false
+      },
+      "671741": {
+        "discussion_complete": true,
+        "api_pagination_complete": true,
+        "historical_completeness": "unknown",
+        "reported_comment_count": 4,
+        "comments_recovered": 4,
+        "notes": "Current API content; edits/deletions and organizer roles are not recoverable from this endpoint. Task pages are current snapshots; public data/code/external links are not included.",
+        "task_documents_complete": false,
+        "current_pages_retrieved": true,
+        "competition_topic_listing_complete": true,
+        "historical_documentation_complete": false
+      },
+      "684661": {
+        "discussion_complete": true,
+        "api_pagination_complete": true,
+        "historical_completeness": "unknown",
+        "reported_comment_count": 1,
+        "comments_recovered": 1,
+        "notes": "Current API content; edits/deletions and organizer roles are not recoverable from this endpoint. Task pages are current snapshots; public data/code/external links are not included.",
+        "task_documents_complete": false,
+        "current_pages_retrieved": true,
+        "competition_topic_listing_complete": true,
+        "historical_documentation_complete": false
+      },
+      "685184": {
+        "discussion_complete": true,
+        "api_pagination_complete": true,
+        "historical_completeness": "unknown",
+        "reported_comment_count": 1,
+        "comments_recovered": 1,
+        "notes": "Current API content; edits/deletions and organizer roles are not recoverable from this endpoint. Task pages are current snapshots; public data/code/external links are not included.",
+        "task_documents_complete": false,
+        "current_pages_retrieved": true,
+        "competition_topic_listing_complete": true,
+        "historical_documentation_complete": false
+      },
+      "700153": {
+        "discussion_complete": true,
+        "api_pagination_complete": true,
+        "historical_completeness": "unknown",
+        "reported_comment_count": 2,
+        "comments_recovered": 2,
+        "notes": "Current API content; edits/deletions and organizer roles are not recoverable from this endpoint. Task pages are current snapshots; public data/code/external links are not included.",
+        "task_documents_complete": false,
+        "current_pages_retrieved": true,
+        "competition_topic_listing_complete": true,
+        "historical_documentation_complete": false
+      },
+      "702242": {
+        "discussion_complete": true,
+        "api_pagination_complete": true,
+        "historical_completeness": "unknown",
+        "reported_comment_count": 2,
+        "comments_recovered": 2,
+        "notes": "Current API content; edits/deletions and organizer roles are not recoverable from this endpoint. Task pages are current snapshots; public data/code/external links are not included.",
+        "task_documents_complete": false,
+        "current_pages_retrieved": true,
+        "competition_topic_listing_complete": true,
+        "historical_documentation_complete": false
+      },
+      "702401": {
+        "discussion_complete": true,
+        "api_pagination_complete": true,
+        "historical_completeness": "unknown",
+        "reported_comment_count": 1,
+        "comments_recovered": 1,
+        "notes": "Current API content; edits/deletions and organizer roles are not recoverable from this endpoint. Task pages are current snapshots; public data/code/external links are not included.",
+        "task_documents_complete": false,
+        "current_pages_retrieved": true,
+        "competition_topic_listing_complete": true,
+        "historical_documentation_complete": false
+      }
+    },
+    "topic_listing_complete": true,
+    "historical_documentation_complete": false,
+    "missing_evidence": [
+      "Contemporaneous Evaluation and rules page versions before and after the reported correction, including edit dates.",
+      "Evidence of how the T1 tie-break was implemented.",
+      "Historical task documentation has not been established as complete.",
+      "Reply authors' organizer authority and clarification of whether the March highest-score statement refers exclusively to T2 scores."
+    ],
+    "notes": "Task pages and recovered sources are included unchanged. Assembly does not fetch links. Research evidence is not an agent task package."
+  },
+  "evidence_source_hashes": {
+    "multi-view-pig-posture-recognition:page:0:data-description": "d8f5ca03941779aee820184811baad9257465260b12e715fe4a40bc0730dc639",
+    "multi-view-pig-posture-recognition:page:1:Description": "1b277e617f4b579ec72b1cd94df0fb02bc57e5bdd98f41cd812f2f0b355159d7",
+    "multi-view-pig-posture-recognition:page:2:Evaluation": "2944071d457dc03c4cb674af72cbc2b5926dd64314fc37cc454e34c352fda71f",
+    "multi-view-pig-posture-recognition:page:3:rules": "81f80916382024cd12f0632a5c367591e8f638ac79fc33ef9de3464c8616fefe",
+    "multi-view-pig-posture-recognition:page:4:abstract": "700ec407344bdc8c95288052654ad323ac947c21e335940aef7c122497ab31ca",
+    "multi-view-pig-posture-recognition:page:5:Prizes": "97b467645df4b11b97fa8960fab267fb182077bd5de7251d5e5584a74b0d7c84",
+    "multi-view-pig-posture-recognition:page:6:foundational-rules": "d2363e31e94e5e425f86df4dec39a79722275435f3bff5c608aac08390adc173",
+    "multi-view-pig-posture-recognition:thread:667093:opening": "ab16c7a7c85252a296c37a137965eee9c525bd197e6709b5e396188c811173cd",
+    "multi-view-pig-posture-recognition:thread:667093:3438557": "192eeab40114db0ed366da674d829156c12964c0603d0aec74528b2dcfe185a2",
+    "multi-view-pig-posture-recognition:thread:667093:3394289": "30742d2aca8a891cf26047d1c55b57336942f33293b5061ee2ccba60267af0c5",
+    "multi-view-pig-posture-recognition:thread:667093:3399318": "3882226decb90cf05742f0fe1767cd4f78a70b40396128a67324d8ed29299079",
+    "multi-view-pig-posture-recognition:thread:667093:3406223": "f9e0e9c4ebfcd9412e6e73490a84519c3d13d345ca4b033306af63efed7583a9",
+    "multi-view-pig-posture-recognition:thread:667093:3414134": "cde5e3186840e7a0e8906b544ba8bbfd8708c50833551b8f609c8474fec71346",
+    "multi-view-pig-posture-recognition:thread:671741:opening": "0a32ad1a3f17bab7ce120069ce7146d2213fdf14687b5416d653c56c05973c13",
+    "multi-view-pig-posture-recognition:thread:671741:3403225": "9bf796b322ebf197b4c9cd71c1eaae588e5eede283dfa4aed4730df6f054b1d3",
+    "multi-view-pig-posture-recognition:thread:671741:3404472": "22f6d2031e7437e437dada06d3dd2899f28d84dd272fb6fcc882076d70e6356f",
+    "multi-view-pig-posture-recognition:thread:671741:3406224": "a12d63cd0bdc2c2332f4902f2dc7c90dcedfa776e8632dac3d9db2321f4d89a0",
+    "multi-view-pig-posture-recognition:thread:671741:3414133": "7c38158ea5e27721121660ceece458f469ef6ae8ec094195be4e6e6d7feade6e",
+    "multi-view-pig-posture-recognition:thread:684661:opening": "1aee66251d6d9b33be31a2d5c125423ef88e6d7b93bdb4e80a20d62fd2e07940",
+    "multi-view-pig-posture-recognition:thread:684661:3429617": "3ccc6684a6f436e7e288ca378f9588819c7b5d4f2be17a37693e384c2880d42c",
+    "multi-view-pig-posture-recognition:thread:685184:opening": "561c51876ec64b6a8bf45495fb0cfb2501af63bb47c667a8f6f5ba377a27db55",
+    "multi-view-pig-posture-recognition:thread:685184:3438219": "885ffaf5f6ebc62e9ef2f614de3026b84c470ad6a912babb94ab71094f636d0b",
+    "multi-view-pig-posture-recognition:thread:700153:opening": "eb9de008f56201417f79fdc27e66d4c86ae7ddf97acdd6261d09425b6b67df7b",
+    "multi-view-pig-posture-recognition:thread:700153:3464702": "68ad06f6b7ceec674ccf38283cc7b577f2e00210275f5fb2cdf9129d624d9118",
+    "multi-view-pig-posture-recognition:thread:700153:3466995": "57122462e41919d6b443a54c93540a32c54ba97cae4072c947b03b951a0f8715",
+    "multi-view-pig-posture-recognition:thread:702242:opening": "b17254df248b213af4f9c1b5830dc37f3a201281b93aede6a4992cb0ed2be91d",
+    "multi-view-pig-posture-recognition:thread:702242:3462217": "5238a037bddd00798b1e63eb5deda8929644bced62a0c4c1cc428fa48c0a8d12",
+    "multi-view-pig-posture-recognition:thread:702242:3467704": "fbc3308275572c3c35b402998d28b6a1d6b3826113ebb94c355d2c2f550b9ba4",
+    "multi-view-pig-posture-recognition:thread:702401:opening": "a334cf015f7a52bd8701e9112cbe825f3042d61e0ddee91fe7d65fe1351d93af",
+    "multi-view-pig-posture-recognition:thread:702401:3462511": "54757627a68e9c39324c795bd8a99c99e941e05bd234a9594e83112c5f2baa0c"
+  }
+}

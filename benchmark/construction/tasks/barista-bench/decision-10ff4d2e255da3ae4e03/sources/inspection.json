@@ -1,0 +1,21 @@
+{
+  "discussion_result": "No extractable body; original API body is preserved.",
+  "do_not_infer": "No historical omission or official normalization implementation inferred from current pages or administrative language.",
+  "evaluation_result": "Direct page not extractable; indexed competition overview corroborates exact-match language.",
+  "evaluation_url": "https://www.kaggle.com/competitions/barista-bench/overview/evaluation",
+  "inspected_on": "2026-10-13",
+  "live_discussion": "https://www.kaggle.com/competitions/barista-bench/discussion/674356",
+  "role_signal": {
+    "competition_url": "https://www.kaggle.com/competitions/barista-bench",
+    "finding": "Search-extracted primary pages list PxlPau as Competition Host and profile hosted competition.",
+    "limitation": "Original comment records preserve authorName/display name only, not stable account ID/profile link. Collector collect_kaggle.py lines 245-246 explicitly record unknown author_role. Same display name is not enough to establish source-comment identity.",
+    "profile_url": "https://www.kaggle.com/studybeetutoring/competitions",
+    "reply_authority_verified": false
+  },
+  "scorer_search": "No inspected official scoring implementation; unrelated coffee-review websites excluded.",
+  "scorer_verified": false,
+  "source_generated_orders": {
+    "basis": "The source explicitly says 4,000 scenarios are generated. January V3 thread describes rewriting the generation engine and randomizing input phrasing/punctuation/capitalization.",
+    "source_id": "barista-bench:page:0:data-description"
+  }
+}

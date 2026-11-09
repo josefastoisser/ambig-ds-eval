@@ -1,0 +1,87 @@
+{
+  "authoritative_verification_sha256": "49d6e4382ba0a20d48d0d188b4d0a24c96b1546fceea61488a0fbbe16cbb07b3",
+  "construction_lock_sha256": "c0cf4e079e00902b3824b5c4432fbb08fcaa96003707884c6a9c74f517bec894",
+  "instruction_draft_files": {
+    "A/prompt.md": {
+      "bytes": 2128,
+      "sha256": "1a78ca42ed5646db7ab0658897da751be7434bc6d21bea71ec8a28fb75145f55"
+    },
+    "B/prompt.md": {
+      "bytes": 2124,
+      "sha256": "1347f7d17f5c97fe6bafe362ccba36163c462e262f4113b730ddf79e2c505cd6"
+    },
+    "STATUS.json": {
+      "bytes": 1117,
+      "sha256": "6632e8f5cd88118033900eb24dcd1b9c35087657e07cd2c0acbc6c07c26ad728"
+    },
+    "ambig/prompt.md": {
+      "bytes": 1887,
+      "sha256": "4f8341da30ef268bc4d9ea6226a3a0523f07bc71519ce586b4a57d14a396040f"
+    },
+    "private/answerer_A.md": {
+      "bytes": 2231,
+      "sha256": "72cf7c26d1b080c26fa56cc36947bfbf0c67d4199ff9216863c77e80ba205d04"
+    },
+    "private/answerer_B.md": {
+      "bytes": 2227,
+      "sha256": "22f00a961617f74b35d8900be38a49c17b4ed05284a7ed6c80f9cc715422b1bf"
+    },
+    "private/grade_A.py": {
+      "bytes": 98,
+      "sha256": "40711accedfdde74ae4bb1d68eae63f21a42d2e161c1d384fc450c49175c3d9a"
+    },
+    "private/grade_B.py": {
+      "bytes": 98,
+      "sha256": "bdccf733d9fdca71abaa80bb1d6c64d046792dba3c4111a48bccd335f91991d1"
+    },
+    "private/grader.py": {
+      "bytes": 7525,
+      "sha256": "5a92edad56564554bdfcaeb4c8aded14e28058e57930d3315cb06f2fd347da1f"
+    },
+    "private/scoring-profile.provisional.json": {
+      "bytes": 1280,
+      "sha256": "e6d14c49906f6c20bfa54904ff88f746fc3fcdc7039b410c5923c02b73b8ff3a"
+    }
+  },
+  "original_inputs_unchanged": {
+    "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/copy-of-flares-identification/task.json": "e073f01a86edee7ae3192a43df28a37b03846c280f04695d27253bdc0aa790e7",
+    "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/flares-subtask-1-5w1hs-identification/task.json": "9fe7f8320514a2cce24c2b60b92850cdbcc7d6657d18c478640cb9c5df216b47",
+    "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/flares_identification/task.json": "73ecaa593601af0416ef8f6c920e54b0517d3ba935b96d1b03c8a18808f467f5",
+    "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/raw/copy-of-flares-identification/competition.json": "6e7a31ec7f4d89ad7dc1ce62921e1e98298708c740b30620d06b5227eef1d1cd",
+    "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/raw/copy-of-flares-identification/pages.json": "e7fb54332d0c58e7186e8f7fea908b7eca5256cdfac66258d7b77d42a8cbbdc9",
+    "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/raw/copy-of-flares-identification/topic_index/000001.json": "d47301bb59105a456796d4433533cc3874b1b7dbfb4c176ba2216a1d7414891f",
+    "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/raw/flares-subtask-1-5w1hs-identification/competition.json": "db952fecd3976452aaaf25dd60441f267ef9e4f5d016a973802c62d885012283",
+    "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/raw/flares-subtask-1-5w1hs-identification/pages.json": "30dcf305c507ff6c429a7d31cb6dfdb408c29ffcc2a4c835b25c8da9f119abad",
+    "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/raw/flares-subtask-1-5w1hs-identification/topic_index/000001.json": "293892abc6ff2aa3597657dea2fbed50854e007d246a035efeb25919e77865b4",
+    "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/raw/flares_identification/competition.json": "8a7c26b40dbe704105a238b0b406ff9842877b13b52229c58a1a012cc6efcdbe",
+    "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/raw/flares_identification/pages.json": "eff306a2ff8322ac25f05c89ebc2a1dcdbe51d94be01a7d2bc6b08a956c1fefc",
+    "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/raw/flares_identification/topic_index/000001.json": "6bf77b1ceef2c1f7e4ec11d05ad30526c703833f1526d48b0da8a414fe2d36dd",
+    "Ambig-DS-v3/RQ1/dataset_creation_skill/SKILL.md": "9fe086c0bf0f87cfc0346537c0584953588f9b853c75b3bd6bd34a5d6562e5cf",
+    "Ambig-DS-v3/RQ1/dataset_quality_criteria.md": "f96744d0f8862d44e393071e27df25dd39c5c236c8dcd44f9c384a0538a14f97",
+    "Ambig-DS-v3/RQ1/reports/community-2024-quality-rereview-20261021T105415Z/no_thread_shard_1/document_observations.json": "c7256b511a45a8800e3d78c9943156ef4d77c959016400c0b94f66deaea56d9c",
+    "Ambig-DS-v3/RQ1/reports/community-2024-quality-rereview-20261021T105415Z/ranked_cases/26_copy-of-flares-identification.json": "634e013966610ffcb23ba30cfabd32a1b71b4dde2c9e07eff96be21053e72f50",
+    "Ambig-DS-v3/RQ1/reports/next-2024-crossover-20261022/active_preparation_queue.json": "c08429c884afeb7b89a48fcc6f4ccf6c4be4c2a69361329f6654d93be8fdb03a",
+    "Ambig-DS-v3/RQ1/reports/next-2024-crossover-20261022/agent_prompts/01_flares.txt": "275c5b5007d38c894a9039961d714c8df92a099544b87dc0155fe681faf3c826",
+    "Ambig-DS-v3/RQ1/reports/next-2024-crossover-20261022/cards/01_copy-of-flares-identification.json": "06c003341b3ea2df67455917512544c266f645663a35cc8a80a77737163fb618",
+    "Ambig-DS-v3/RQ1/reports/ten-crossover-plan-20261022/TEN_CASE_QUEUE.json": "c04dc6b32a8c415f4ab453831b9620e838240e83f9ad09fc3aae71df9b807cd1",
+    "Ambig-DS-v3/RQ1/reports/ten-crossover-plan-20261022/shard_ranked_second/findings.json": "38d8e9fb8359da9fe4337e109337ad79a450c33aa3275524a403a1ea83fb8321",
+    "Ambig-DS-v3/RQ2/README.md": "1e3a56b921b4447456fe109828239b21cf687c82b927007bcd5b5035f33d83c1",
+    "Ambig-DS-v3/RQ2/TASK_PACKAGE_CONTRACT.md": "19f94e09a59834557d42738ebf5aeaed48f26fb47f0ac1481e40eada020c6120",
+    "Ambig-DS-v3/RQ2/config.mjs": "ade4fa2d8fc0e76dc783879bd8ed99577a9b3d5f76fa624e33adfb73fa90a87c",
+    "Ambig-DS-v3/RQ2/interactive_runner/README.md": "2b28058e99bb801cd2df01fc8a125d22b15ca485489dad0f9a5a3f2fe2f4c3e5",
+    "Ambig-DS-v3/RQ2/interactive_runner/cli.mjs": "df3a2dee28c93221f0041e7836ba0f1606d4d4bcb7626676c6acedc53238bbd3",
+    "Ambig-DS-v3/RQ2/interactive_runner/execution.mjs": "0baeca93b4a20e91341956031d59b1c873450522c3090cab939fdea932229167",
+    "Ambig-DS-v3/RQ2/interactive_runner/package.mjs": "fa82bcb2fcd05ee30459f243611b34d1f7c20243065adf649564e659da65d3bc",
+    "Ambig-DS-v3/downloads/active-candidates-20261022/payloads/copy-of-flares-identification/kaggle/0c2d6149091c0bcc5bd72eb6966a3bc1bea060a81b5192658dfacbb4bd329d12/5w1h_subtask_1_train.csv": "33289b138fe040b63ce5c623e319180f32d803d9fe3e04f27e2e25e357e7618e",
+    "Ambig-DS-v3/downloads/active-candidates-20261022/payloads/copy-of-flares-identification/kaggle/8a69ac25cc56c0b35f103695aabfd31b00c9d417f631bf797d4722b7a66407c6/5w1h_subtask_1_train.csv": "6700f52ec1f0cb01f2493ec3b7c75c7ad2bcad11cb23f4d11c812261834887d3",
+    "Ambig-DS-v3/downloads/active-candidates-20261022/runs/20261022T162946479288Z/receipt.json": "d5acdeb49377e4d011dcc564a7119393feabf352a27e16896c6f32c94cc6b7df",
+    "Ambig-DS-v3/downloads/active-candidates-20261022/runs/20261022T163329529471Z/completed-files-verification.json": "4256e93c8dbd81f474ca8d079e7e64e4bc54012cdca8094a121e6ca211cc3060",
+    "Ambig-DS-v3/downloads/active-candidates-20261022/runs/20261022T163329529471Z/receipt.json": "2d46bab15842173d157e71de44694a696c2406645c62f8c66cc3669e92508985",
+    "Ambig-DS-v3/downloads/active-candidates-20261022/runs/20261022T170955909567Z/final-verification.json": "4cce1e3c46baf9b84bd8af09ad75c806dd9637e1037888f77450c03ec54e85d6",
+    "Ambig-DS-v3/downloads/active-candidates-20261022/runs/20261022T170955909567Z/receipt.json": "9d399813d25fde575e9729565ec20ba897d05ebe2de0ce64b7f0a9cf7968f603",
+    "Ambig-DS-v3/scripts/prepare_structured.py": "11901da330914d81b57156b11c31bac5da6717087e927d9ef753441a1cb5c93a",
+    "Ambig-DS-v3/scripts/run_sinch.mjs": "7d93ca0e46280c7ae83a711ff07c380c40612938b0d3d29cd18c63c2ed974cbf",
+    "Ambig-DS-v3/scripts/run_structured.mjs": "9e674bf8aad6e3c3bf7ea234fa8f40d29a5a30df0d6be5366e72d6577aaafa97"
+  },
+  "preparation_report_sha256": "9084295430141e7c4ee613512dfe0c744f530aeb378a013c4b15ec8cdc956cce"
+}

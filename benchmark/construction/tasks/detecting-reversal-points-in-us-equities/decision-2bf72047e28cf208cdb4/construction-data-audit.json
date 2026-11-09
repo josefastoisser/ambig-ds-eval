@@ -1,0 +1,38 @@
+{
+  "date_rule": "60% and 80% of distinct sorted global dates (floor), before labels or model outputs; 30 calendar days excluded before validation and test start; strict upper bound",
+  "validation_start": "2024-10-10",
+  "test_start": "2025-04-16",
+  "train_exclusive_end": "2024-09-10",
+  "validation_exclusive_end": "2025-03-17",
+  "gap_days": 30,
+  "unique_dates": 638,
+  "counts": {
+    "train": 1529,
+    "validation": 444,
+    "test": 539,
+    "purged": 171
+  },
+  "class_counts": {
+    "train": {
+      "None": 1442,
+      "H": 43,
+      "L": 44
+    },
+    "validation": {
+      "None": 420,
+      "H": 15,
+      "L": 9
+    },
+    "test": {
+      "H": 12,
+      "None": 517,
+      "L": 10
+    },
+    "purged": {
+      "None": 155,
+      "L": 9,
+      "H": 7
+    }
+  },
+  "limitations": "Source feature-generation and target-lookahead code are unavailable. Chronology, embargoes and train-only fitted transformations prevent construction/training leakage; causality of the supplied opaque precomputed features cannot be independently certified."
+}

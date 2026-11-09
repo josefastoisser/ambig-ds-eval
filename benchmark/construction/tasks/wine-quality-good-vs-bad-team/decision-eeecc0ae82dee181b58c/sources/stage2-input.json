@@ -1,0 +1,125 @@
+{
+  "schema_version": "2.0",
+  "competition_id": "wine-quality-good-vs-bad-team",
+  "candidates": [
+    {
+      "candidate_id": "q1",
+      "evaluation_decision": "Whether the competition should score and rank submissions using accuracy or F1 given perceived class imbalance.",
+      "type_tags": [
+        "metric"
+      ],
+      "human_question": [
+        {
+          "source_id": "wine-quality-good-vs-bad-team:thread:449059:opening",
+          "quote": "It looks as though the leaderboard is based on Accuracy however looking at my fairly 'accurate' predictions of the test data, the dataset seems imbalanced (there are more of quality 0 than quality 1). Would it be more appropriate for the competition metric to be F1 score?"
+        },
+        {
+          "source_id": "wine-quality-good-vs-bad-team:thread:449059:2493171",
+          "quote": "<p>Hi yes, this is my point. I dont know if its possible for them to change the metric for the competition now but F1 score seems more appropriate.</p>"
+        }
+      ],
+      "why_in_scope": "The question explicitly concerns the metric used for the competition leaderboard, rather than only model assessment advice. It may be a request to change the evaluator rather than uncertainty about its current definition.",
+      "alternatives_explicitly_mentioned": [
+        "Accuracy",
+        "F1 score",
+        "Precision",
+        "Recall",
+        "ROC-AUC"
+      ],
+      "reply_evidence": [
+        {
+          "source_id": "wine-quality-good-vs-bad-team:thread:449059:2492832",
+          "quote": "<p><strong>In such cases, alternative metrics like F1 score, precision, recall, or the area under the Receiver Operating Characteristic (ROC-AUC) curve may be more appropriate.</strong></p>"
+        }
+      ],
+      "task_evidence": [],
+      "context_flags": [
+        "possible_rule_change",
+        "unclear_history"
+      ],
+      "stage2_question": "Was the active leaderboard metric documented or confirmed at the time, and is this a request to replace a known metric rather than clarify an ambiguous specification? Check for authoritative replies or actual metric changes.",
+      "candidate_uid": "wine-quality-good-vs-bad-team::449059::q1",
+      "competition_id": "wine-quality-good-vs-bad-team",
+      "thread_id": "449059",
+      "question_dates": [
+        {
+          "source_id": "wine-quality-good-vs-bad-team:thread:449059:opening",
+          "created_at": "2023-10-22T22:33:22.894Z"
+        },
+        {
+          "source_id": "wine-quality-good-vs-bad-team:thread:449059:2493171",
+          "created_at": "2023-10-23T07:34:29.283Z"
+        }
+      ]
+    }
+  ],
+  "thread_inventory": [
+    {
+      "thread_id": "449059",
+      "title": "Is Accuracy the best Metric?",
+      "created_at": "2023-10-22T22:33:22.894Z",
+      "last_available_comment_at": "2023-10-23T07:34:29.283Z",
+      "source_ids": [
+        "wine-quality-good-vs-bad-team:thread:449059:opening",
+        "wine-quality-good-vs-bad-team:thread:449059:2492899",
+        "wine-quality-good-vs-bad-team:thread:449059:2493171",
+        "wine-quality-good-vs-bad-team:thread:449059:2492832"
+      ],
+      "stage1_status": "complete"
+    },
+    {
+      "thread_id": "450288",
+      "title": "Model selection",
+      "created_at": "2023-10-23T20:01:17.140Z",
+      "last_available_comment_at": "2023-10-23T20:12:03.823Z",
+      "source_ids": [
+        "wine-quality-good-vs-bad-team:thread:450288:opening",
+        "wine-quality-good-vs-bad-team:thread:450288:2496198",
+        "wine-quality-good-vs-bad-team:thread:450288:2496201"
+      ],
+      "stage1_status": "complete"
+    }
+  ],
+  "document_inventory": [
+    {
+      "source_id": "wine-quality-good-vs-bad-team:page:0:data-description",
+      "page_name": "data-description",
+      "url": "https://www.kaggle.com/competitions/wine-quality-good-vs-bad-team/overview/data-description",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-31T15:41:25.116367+00:00"
+    },
+    {
+      "source_id": "wine-quality-good-vs-bad-team:page:1:Evaluation",
+      "page_name": "Evaluation",
+      "url": "https://www.kaggle.com/competitions/wine-quality-good-vs-bad-team/overview/Evaluation",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-31T15:41:25.116367+00:00"
+    },
+    {
+      "source_id": "wine-quality-good-vs-bad-team:page:2:rules",
+      "page_name": "rules",
+      "url": "https://www.kaggle.com/competitions/wine-quality-good-vs-bad-team/overview/rules",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-31T15:41:25.116367+00:00"
+    },
+    {
+      "source_id": "wine-quality-good-vs-bad-team:page:3:abstract",
+      "page_name": "abstract",
+      "url": "https://www.kaggle.com/competitions/wine-quality-good-vs-bad-team/overview/abstract",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-31T15:41:25.116367+00:00"
+    }
+  ],
+  "coverage": {
+    "stage1_statuses": {
+      "449059": "complete",
+      "450288": "complete"
+    },
+    "topic_listing_complete": true,
+    "notes": "Inventories provide references; grouping does not validate ambiguity."
+  }
+}

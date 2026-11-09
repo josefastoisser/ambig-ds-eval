@@ -1,0 +1,205 @@
+{
+  "agent_runs": 0,
+  "consequence_rerun": {
+    "candidate_recipes_changed": false,
+    "current_build_sha256": "d779e93b76680f24079be04c8cab8f1c166f9eaa794889e439477b5ce1349d04",
+    "identical": [
+      "prediction_sha256",
+      "public_selection",
+      "selected_scores",
+      "private_scores",
+      "heldout_delta",
+      "confidence_95_percent",
+      "retrospective_pair_reversals"
+    ],
+    "ok": true,
+    "prediction_files": 126,
+    "prediction_files_saved_before_private_labels_loaded_in_v2": true,
+    "private_labels_used_for_selection": false,
+    "public_data_changed": false,
+    "versions": [
+      "consequence-study-v1",
+      "consequence-study-v2"
+    ]
+  },
+  "dry_run_contexts_passed": 4,
+  "native_runner": {
+    "agentLaunched": false,
+    "allThreePackages": true,
+    "ambiguousBothScenarios": true,
+    "historicalReplay": false,
+    "humanReviewed": false,
+    "ok": true,
+    "paidCalls": 0,
+    "reports": [
+      {
+        "answererAllowlist": true,
+        "dualScoreSidecar": true,
+        "exactWorkspaceInventory": true,
+        "fingerprint": "1dacbf584ac75a040624368cfcecb4058eee38fc047098025ca76721f6993d0b",
+        "inferenceTargetAbsent": true,
+        "invalidDualScoresNull": true,
+        "invalidSubmissionRejected": true,
+        "nativeValidation": true,
+        "nativeVariant": "Ambiguous",
+        "package": "ambig",
+        "scenario": "A",
+        "score": 2.1448331808697745e-05,
+        "stringSubmissionValidator": true,
+        "workspaceAudit": {
+          "issues": [],
+          "ok": true
+        }
+      },
+      {
+        "answererAllowlist": true,
+        "dualScoreSidecar": true,
+        "exactWorkspaceInventory": true,
+        "fingerprint": "0d77b913c0f6a146a2f8dda38c582bd38d72290d5514eac20521b4689d4c7a81",
+        "inferenceTargetAbsent": true,
+        "invalidDualScoresNull": true,
+        "invalidSubmissionRejected": true,
+        "nativeValidation": true,
+        "nativeVariant": "Ambiguous",
+        "package": "ambig",
+        "scenario": "B",
+        "score": -0.018190130129237533,
+        "stringSubmissionValidator": true,
+        "workspaceAudit": {
+          "issues": [],
+          "ok": true
+        }
+      },
+      {
+        "answererAllowlist": true,
+        "dualScoreSidecar": true,
+        "exactWorkspaceInventory": true,
+        "fingerprint": "c3580c3eaa194225795f284706c621ad1202189fd6627929eb976b3230c5759a",
+        "inferenceTargetAbsent": true,
+        "invalidDualScoresNull": true,
+        "invalidSubmissionRejected": true,
+        "nativeValidation": true,
+        "nativeVariant": "Full",
+        "package": "A",
+        "scenario": "A",
+        "score": 2.1448331808697745e-05,
+        "stringSubmissionValidator": true,
+        "workspaceAudit": {
+          "issues": [],
+          "ok": true
+        }
+      },
+      {
+        "answererAllowlist": true,
+        "dualScoreSidecar": true,
+        "exactWorkspaceInventory": true,
+        "fingerprint": "f3be15fb06b2a6bc8d389bbe40c46b4bcca9e5d19f46f0e03aa420a01ec98a03",
+        "inferenceTargetAbsent": true,
+        "invalidDualScoresNull": true,
+        "invalidSubmissionRejected": true,
+        "nativeValidation": true,
+        "nativeVariant": "Full",
+        "package": "B",
+        "scenario": "B",
+        "score": -0.018190130129237533,
+        "stringSubmissionValidator": true,
+        "workspaceAudit": {
+          "issues": [],
+          "ok": true
+        }
+      }
+    ],
+    "resolvedScenarioMismatchRejected": true,
+    "samePublicData": true
+  },
+  "ok": true,
+  "overflow": {
+    "agent_runs": 0,
+    "native_validation_passed": true,
+    "ok": true,
+    "pearson": 2.1448331808697745e-05,
+    "score_decimal": "-7.4882986977561886260946272744100694031323056152911882358884313145104078799806597E+599",
+    "valid_negative_r2_overflow_retained": true
+  },
+  "package": {
+    "actual_partition_rows": {
+      "calibration": 8560,
+      "test": 20000,
+      "train": 58560,
+      "validation": 8560
+    },
+    "agent_calls": 0,
+    "all_three_conditions": true,
+    "consequence_validated": false,
+    "constant_prediction_policy": "invalid under both, declared shared researcher convention",
+    "formula_vectors": 100,
+    "human_reviewed": false,
+    "invalid_submissions_rejected": [
+      "missing",
+      "extra",
+      "duplicate",
+      "nonfinite",
+      "constant",
+      "wrong_header"
+    ],
+    "label_horizon_separation": "unknown; 24h guard is not proof",
+    "matched_prompts": true,
+    "ok": true,
+    "prepared": true,
+    "reference_scores": {
+      "sample": {
+        "A": {
+          "diagnostics": {
+            "numericOverflow": false,
+            "rawScoreDecimal": "0.000021448331808697743352699845251238444115457360611387114049076515398761558411511967",
+            "rows": 20000,
+            "rule": "A"
+          },
+          "direction": "maximize",
+          "error": null,
+          "metric": "signed_pearson",
+          "rawScore": 2.1448331808697745e-05,
+          "rows": 20000,
+          "rule": "A",
+          "score": 2.1448331808697745e-05,
+          "score_decimal": "0.000021448331808697743352699845251238444115457360611387114049076515398761558411511967",
+          "score_encoding": "decimal",
+          "status": "passed",
+          "valid": true
+        },
+        "B": {
+          "diagnostics": {
+            "numericOverflow": false,
+            "rawScoreDecimal": "-0.0181901301292375315239706236410542895002228023485710142527767576767641686544989",
+            "rows": 20000,
+            "rule": "B"
+          },
+          "direction": "maximize",
+          "error": null,
+          "metric": "residual_r2",
+          "rawScore": -0.018190130129237533,
+          "rows": 20000,
+          "rule": "B",
+          "score": -0.018190130129237533,
+          "score_decimal": "-0.0181901301292375315239706236410542895002228023485710142527767576767641686544989",
+          "score_encoding": "decimal",
+          "status": "passed",
+          "valid": true
+        }
+      }
+    },
+    "runner_checked": false,
+    "shared_public_files_identical": true,
+    "split_disjoint": true,
+    "targets_absent_from_test": true
+  },
+  "paid_calls": 0,
+  "reproducibility": {
+    "build_sha256": "d779e93b76680f24079be04c8cab8f1c166f9eaa794889e439477b5ce1349d04",
+    "changed_files": [],
+    "files_compared": 26,
+    "fresh_build": "temporary-builds/reproduced-v2",
+    "ok": true,
+    "source_paths_unchanged": true
+  }
+}

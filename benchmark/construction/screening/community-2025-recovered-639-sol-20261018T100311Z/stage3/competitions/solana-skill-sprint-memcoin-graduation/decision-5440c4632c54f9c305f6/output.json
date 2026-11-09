@@ -1,0 +1,144 @@
+{
+  "schema_version": "2.3",
+  "competition_id": "solana-skill-sprint-memcoin-graduation",
+  "group_id": "decision-5440c4632c54f9c305f6",
+  "assessment": {
+    "group_id": "decision-5440c4632c54f9c305f6",
+    "evaluation_decision": "Whether to retain mints affected by the reported mint-time filtering problem in existing holdout scoring or exclude them when rescoring unchanged submissions.",
+    "human_question": {
+      "status": "observed",
+      "summary": "A participant asked how the supplied transaction windows could satisfy the first-100-block restriction given discrepancies in mint times. Replies connected this suspected data bug to a proposed removal of affected mints and recalculation of scores. The opening did not itself ask which scoring coverage rule was already in force.",
+      "evidence": [
+        {
+          "source_id": "solana-skill-sprint-memcoin-graduation:thread:572585:opening",
+          "quote": "The timestamp may be much later, so how do you ensure that you are \"using only data available in the first 100 blocks after the token is minted\"?"
+        },
+        {
+          "source_id": "solana-skill-sprint-memcoin-graduation:thread:572585:opening",
+          "quote": "<p>I think this issue should be clarified because there are a large number of tokens in similar situations.</p>"
+        }
+      ]
+    },
+    "pre_clarification_point": "2025-04-10T09:13:10.024Z, thread 572585 opening, before the investigation and corrective options discussed on 2025-04-13.",
+    "evidence": [
+      {
+        "source_id": "solana-skill-sprint-memcoin-graduation:thread:572585:3177557",
+        "quote": "When filtering for swap data I used an heuristical approach that doesn't account for this scenario:",
+        "supports": "The respondent describes a possible data-filtering defect, rather than two interpretations of a previously announced scoring parameter."
+      },
+      {
+        "source_id": "solana-skill-sprint-memcoin-graduation:thread:572585:3177557",
+        "quote": "I will investigate this thoroughly. Basically, there are two types of decisions here:<br>\n1) Remove such mints recalculate all the scores (it's not the end of the competition, so it should be ok)<br>\n2) Roll with what it but explain why you see that.",
+        "supports": "Retention and removal are explicitly proposed responses to the suspected issue; neither is stated here as a final resolution."
+      },
+      {
+        "source_id": "solana-skill-sprint-memcoin-graduation:thread:572585:3177613",
+        "quote": "I think option 1 is reasonable. Besides affecting the scoring, it also impacts the training data.",
+        "supports": "A participant explicitly connects the proposed correction to scoring as well as training data."
+      },
+      {
+        "source_id": "solana-skill-sprint-memcoin-graduation:thread:573860:3181813",
+        "quote": "<p>is_vaild is only for the test set. In training they filtered out.<br>\nYou can't train your model with the test set data (because it's from future).</p>\n<p>Basically it's there only for compatibility reason. This way old submissions can be simply rescored without the need to resubmit them</p>",
+        "supports": "A later thread supplies evidence of test-row validity metadata and backward-compatible rescoring. It does not explicitly identify the invalid rows with the mint-time problem."
+      },
+      {
+        "source_id": "solana-skill-sprint-memcoin-graduation:page:2:Evaluation",
+        "quote": "Submissions will be evaluated based on **log loss** between your predicted probabilities and the true target values on a private holdout set.",
+        "supports": "The current evaluation page specifies log loss on a holdout, but its historical wording and coverage policy are not established."
+      }
+    ],
+    "history": {
+      "verification": "partial",
+      "before": "The dated opening reports discrepancies and quotes the first-100-block restriction. The supplied pages are October 2026 snapshots with unknown version dates, so they cannot establish the complete April 2025 scoring instructions. No recovered contemporary source establishes whether affected mints were in the scored holdout or whether any coverage correction had already been specified.",
+      "reply": "On April 13, Dmitry Dryomov described a heuristic that could explain the issue and proposed either removing mints and recalculating scores or retaining them with an explanation. His supplied role is unknown; first-person statements about preparing data do not independently verify organizer authority. On April 18, the same named respondent described test-only validity metadata and compatibility with rescoring old submissions. That is relevant later evidence of a correction mechanism, but neither its connection to this bug nor the correction's effective date is established. No final authoritative resolution is recovered.",
+      "classification": [
+        "bug",
+        "rule_change",
+        "uncertain_history"
+      ]
+    },
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": {
+      "verdict": "insufficient_evidence",
+      "reason": "The sources establish two prospective responses to a suspected bug, not two scoring specifications demonstrably compatible with the instructions available before April 10. Historical coverage instructions are incomplete. The proposed alternatives below are discussion-grounded corrective policies, not claims about membership in historical Theta(E_before).",
+      "interpretations": [
+        {
+          "id": "A",
+          "rule": "Proposed retention policy: score every row in the existing scored holdout using negative mean binary log loss, including rows affected by the reported filtering issue, without changing their annotations.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "solana-skill-sprint-memcoin-graduation:thread:572585:3177557",
+            "solana-skill-sprint-memcoin-graduation:page:2:Evaluation"
+          ],
+          "why_compatible": "This operationalizes the discussion's proposal to retain the mints. Negative mean binary log loss is a researcher-selected implementation consistent with the current metric description, not a verified contemporary implementation."
+        },
+        {
+          "id": "B",
+          "rule": "Proposed corrective exclusion policy: preserve the same holdout inputs, submissions and annotations, but score negative mean binary log loss only over rows not marked as affected by the filtering issue, renormalizing by the number of retained rows.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "solana-skill-sprint-memcoin-graduation:thread:572585:3177557",
+            "solana-skill-sprint-memcoin-graduation:thread:573860:3181813",
+            "solana-skill-sprint-memcoin-graduation:page:2:Evaluation"
+          ],
+          "why_compatible": "This operationalizes the proposed removal and recalculation while preserving submission compatibility. The later validity discussion supports the feasibility of such a mechanism, but does not establish that its flag identifies this bug. The actual affected-row mask remains unspecified."
+        }
+      ]
+    },
+    "reconstruction": {
+      "status": "exclude",
+      "route": "discussion_grounded",
+      "researcher_choices": [
+        "Treat A as the default proposed retention policy, not an authoritative answer.",
+        "For the analytical policy comparison, orient scores as negative mean binary log loss using natural logarithms and equal row weights.",
+        "Hold the original test input list, reference labels, submitted probabilities and public/private partition fixed; vary only a scoring mask.",
+        "Do not incorporate proposed training-data corrections or changes to graduation-label horizons into this decision.",
+        "An executable corrective-policy comparison would require a justified affected-row mask; do not assume that the later is_valid flag identifies this mint-time issue.",
+        "No agent-facing ambiguity replay is proposed: turning the prospective corrective choice into an omitted existing rule would be a researcher intervention."
+      ],
+      "ambiguous_package": null,
+      "resolved_addition": "For analytical comparison only, proposed A retains all rows of the existing scored holdout and computes negative mean binary log loss against unchanged annotations. This is not a recovered clarification and is not proposed as a benchmark package.",
+      "matched_comparison_blockers": [
+        "The source-supported contrast concerns whether to change existing scoring after a suspected data bug, rather than clarification of an unresolved existing scoring specification.",
+        "The affected holdout rows and an operational defect-identification mask have not been recovered."
+      ],
+      "missing_sources": [
+        "Contemporary data versions or a correction announcement connecting the mint-time defect to specific test rows and any is_valid flag.",
+        "Evidence identifying the affected rows in the scored holdout and the correction's effective date.",
+        "Contemporary scoring documentation or code establishing pre-correction coverage.",
+        "The unavailable body of comment 3177575 in thread 572585."
+      ]
+    },
+    "consequence": {
+      "status": "illustrative_witness_only",
+      "mechanism": "Excluding affected rows can favor outputs that perform better on unaffected rows but worse on affected rows. This is a systematic coverage change, not merely a change in numerical reporting or random split variation.",
+      "evidence_or_witness": "Researcher toy witness, not task-output evidence: use two fixed test inputs with Y=(1,1), P=(0.9,0.1), Q=(0.6,0.8), and mark only row 2 as affected. Define S_M(p;Y)=mean over rows in M of [y ln(p)+(1-y)ln(1-p)]. Under A, M={1,2}: S_A(P)=ln(0.09)/2=-1.203973 and S_A(Q)=ln(0.48)/2=-0.366985, giving margin S_A(P)-S_A(Q)=-0.836988. Under B, M={1}: S_B(P)=ln(0.9)=-0.105361 and S_B(Q)=ln(0.6)=-0.510826, giving margin +0.405465. Thus unchanged valid probability outputs reverse preference against unchanged labels. This does not establish that the competition holdout contains affected rows or that actual submissions reverse.",
+      "empirical_check": "Recover the original holdout annotations, a justified affected-row mask, and two unchanged submissions with contrasting affected/unaffected performance. Compute negative mean log-loss margins with and without that mask. Report the affected-row count, both ranking margins and row-stratified loss differences. Verify that any recovered validity flag represents this defect rather than another correction. Failure to find a reversal in a small submission pool would not establish order equivalence."
+    },
+    "prioritization": {
+      "fixed_annotations": true,
+      "policy_change_only": true,
+      "alternatives_supported": true,
+      "operationalizable": false,
+      "isolatable": true,
+      "reason": "Retention and corrective removal are explicitly sourced policy families, and a coverage-only comparison could preserve inputs, annotations and outputs. However, the affected-row criterion is not operationally recovered, and the contrast is a prospective correction to existing scores rather than a demonstrated ambiguity about an existing rule. The later rescoring discussion strengthens the correction interpretation without establishing the specific mask or final resolution. Exclude from the prediction-scoring ambiguity benchmark."
+    },
+    "rq1_recommendation": "include_after_human_review",
+    "next_action": "Retain one linked bug/rule-change clarification request in the human-question corpus after review, but do not count it as confirmed scoring ambiguity. If studying corrective-policy consequences separately, recover the dated correction announcement and affected test-row mask first."
+  },
+  "upstream_corrections": [
+    "The opening question concerns mint-time data retrieval and compliance with a feature-window restriction, not an explicit question about the existing scored-set coverage rule. Its scoring relevance comes from the replies.",
+    "Thread 573860 is no longer merely title-level evidence: recovered comment 3181813 explicitly discusses test-only validity metadata and compatibility with rescoring old submissions. Coverage notes listing its replies as missing are stale.",
+    "The available April 18 reply means that 'removal and recalculation are only proposed' is too broad as a summary of all recovered evidence: later evidence describes a rescoring-compatible validity mechanism. Nevertheless, its connection to this mint-time issue and actual scoring implementation remain unverified.",
+    "The discussion extends beyond April 13 through the related thread; the relevant later rescoring evidence is dated April 18, 2025.",
+    "Dmitry Dryomov's name, direct address in the opening, and first-person data-preparation statements do not verify organizer authority in the supplied records.",
+    "The separate graduation-horizon exchange concerns construction of reference labels and must not be folded into this fixed-annotation coverage decision.",
+    "The supplied rules page names the movement-prediction competition and a different competition URL. It should not silently be treated as verified competition-specific historical documentation for this graduation task."
+  ]
+}

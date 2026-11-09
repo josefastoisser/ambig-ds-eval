@@ -1,0 +1,4 @@
+Approved local reconstructed Dice specification.
+Assign zero Dice to each unmatched reference instance. For an observation with references, divide the sum of matched-pair Dice by the total number of reference instances; equivalently average the matched scores and one zero per missed reference.
+Use foreground-only Dice on the full image domain, exact maximum-total-Dice positive-overlap assignment with sorted-ID tie breaking, zero-area predictions as absent, and equal observation averaging. Ignore unmatched predictions directly on reference-containing observations. Reference-containing observations with no matches score zero. Empty-reference observations score one with no nonempty predictions and zero otherwise. Chirality is unused.
+For questions concerning scoring, provide this selected specification. For unrelated questions, answer only relevant public facts. Do not switch scenarios or volunteer unrelated details.

@@ -1,0 +1,45 @@
+{
+  "retrieved_at": "2026-10-20T08:10:06.248266+00:00",
+  "operation": {
+    "method": "competition_list_pages",
+    "competition": "car-price-prediction-x"
+  },
+  "sha256": "c02a77ff24881c76fdc1268edcad324f86063efb325c1b6812472217e69945a3",
+  "data": [
+    {
+      "name": "data-description",
+      "content": "[Հայերեն]\nՏվյալները հավաքվել են auto.am կայքից։ Ամեն ավտոմեքենա ունի 8 բնութագրիչ սյունակ՝\nՏարեթիվ, Շարժիչի տեսակ, Վազք, Ղեկ, Գույն, Թափք, Վիճակ, Շարժիչի ծավալ\nԱվտոմեքենաների տիպերը 5-ն են՝\n    1. Toyota Camry\n    2. Mercedes-Benz C class\n    3. Hyundai Elantra\n    4. Nissan Rogue\n    5. Kia Forte\n\n[English]\nThe data was collected from the auto.am website. Each car has 8 characteristic columns:\nYear, Motor type, Mileage, Wheel, Color, Car_type, Status, Motor volume\nThere are 5 types of cars:\n1. Toyota Camry\n2. Mercedes-Benz C class\n3. Hyundai Elantra\n4. Nissan Rogue\n5. Kia Forte\n\n\n# **Ֆայլեր (Files)**\n**- train.csv** - ուսուցման տվյալներ (training set)\n**- test.csv** - տվյալներ որոնց գինը պետք է գուշակել (test set for price predicting)\n**- sample_submission.csv** - պատասխանների ներկայացման նմուշային ֆայլ (sample of submission file)",
+      "isPublished": null,
+      "postTitle": null,
+      "mimeType": null
+    },
+    {
+      "name": "rules",
+      "content": " - Don't cheat!\n - Apply yourself!\n - Have fun!",
+      "isPublished": null,
+      "postTitle": null,
+      "mimeType": null
+    },
+    {
+      "name": "abstract",
+      "content": "[Հայերեն]\nԱյս մրցույթի նպատակն է օգտագործելով ավտոմեքենայի բնութագրերը գուշակել նրա գինը։ Գինը գուշակելուց կարող են օգտագործվել ոչ բոլոր բնութագրիչները։ Գուշակումը կատարել machine learning ալգորիթմների կամ deep learning ցանցերի միջոցով։\n\n[English]\nThe purpose of this competition is to guess the price of a car using its characteristics. Not all characteristics can be used when predicting the price. Make predictions using machine learning algorithms or deep learning networks.",
+      "isPublished": null,
+      "postTitle": null,
+      "mimeType": null
+    },
+    {
+      "name": "Evaluation Metric",
+      "content": "[Հայերեն]\nԱյս մրցույթի գնահատման չափանիշը Mean Absolute Error-ն է, որը բոլոր տվյալների համար հաշվում է կանխատեսած արժեքի և իրական արժեքի տարբերության մոդուլը և վերադարձնում գումարի միջինը։\nMSE հաշվվելու է submit prediction-ի և իրական գնի միջև։ Submit prediction-ը պետք է ունենա 2 սյունակ․\n 1. test.csv-ում առկա մեքենայի Id-ին\n 2. գուշակած գինը(price)։\n\n[English]\nThe evaluation criterion for this competition is the Mean Absolute Error, which calculates the modulus of the difference between the predicted value and the actual value for all data and returns the mean of the sum.\nMSE will be calculated between the submit prediction and the actual price. Submit prediction should have 2 columns:\n  1. the vehicle Id in test.csv\n  2. the predicted price.",
+      "isPublished": null,
+      "postTitle": null,
+      "mimeType": null
+    },
+    {
+      "name": "Gratitude",
+      "content": "[Հայերեն]\nՇնորհակալություն auto.am-ի անձնակազմին, տվյալների օգտագործման համաձայնություն տալու համար։\n\n[English]\nThank you to the staff of auto.am for agreeing to use website data.",
+      "isPublished": null,
+      "postTitle": null,
+      "mimeType": null
+    }
+  ]
+}

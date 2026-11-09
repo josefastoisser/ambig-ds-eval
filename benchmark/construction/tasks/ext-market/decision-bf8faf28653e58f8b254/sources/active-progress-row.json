@@ -1,0 +1,24 @@
+[
+  {
+    "competition_id": "ext-market",
+    "group_id": "decision-bf8faf28653e58f8b254",
+    "evaluation_decision": "Which test subset is scored and whether its class-0 proportion matches the published test distribution underlying constant-prediction scores",
+    "candidate_count": 1,
+    "status": "complete",
+    "requested_model": "openai_gpt61_sol",
+    "returned_model": "openai_gpt61_sol",
+    "assessment_path": "stage3/competitions/ext-market/decision-bf8faf28653e58f8b254/output.json",
+    "evidence_path": "stage2/competitions/ext-market/evidence/decision-bf8faf28653e58f8b254.json",
+    "human_question": "observed",
+    "ambiguity": "insufficient_evidence",
+    "reconstruction": "exclude",
+    "consequence": "not_established",
+    "rq1_recommendation": "include_after_human_review",
+    "pilot_recommendation": "exclude",
+    "historical_verification": "partial",
+    "reconstruction_route": "undetermined",
+    "preparation_priority": "excluded",
+    "priority_reason": "The original question is a diagnostic evaluation request, not solely a request to replace a known rule. Coverage comparisons could hold annotations fixed, but the sources provide no defensible pair of masks. The later file updates are not shown to preserve inputs or annotations, and the macro-F1 replacement cannot supply a second coverage interpretation. Thus this group is excluded from benchmark preparation on the supplied evidence, independently of its usefulness in the question corpus.",
+    "resolution_status": "no_verified_clarification"
+  }
+]

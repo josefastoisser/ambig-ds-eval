@@ -1,0 +1,14 @@
+{
+  "materials": {
+    "adapter.mjs": "e4f5035e07136f3b3c62223a8c434e5b3b7752891d412c8150a29351625a6ab2",
+    "baselines.py": "fae6b91a0de8c745e5cc62235fb52fb2b627b497f6e34918b94a297d1928c5aa",
+    "case-card.json": "16e4bc7bcab9428ec50a7aa4d4c3aa4b01af0cbf31ce16127a182a362d3452cb",
+    "grader.py": "37854b9ffa2807fb250898e6a607f9ab920cc2385fdda0a33ff18bdbf675858e",
+    "prepare.py": "e06884ff3fe03c9652c218baad23a62710cd55e1ccc818d4b8e4dfa05030bf6d",
+    "raw.lock.json": "2edc002f9b829fa13b388348fd8b67c7325b5fa4c81b4d17a7bb35536b70747d",
+    "sources.lock.json": "b24d25a7e844703550442d8bb806979683cdf7868c0739d15b4669d83a2aa39e",
+    "sources/public-source-review.json": "9867ffa1a702651179b2099c66c320527f9aafb9059c132af7feb1e8473d106c",
+    "supplemental-sources.lock.json": "303b61596751936db13e25a09087ceca01d20d3e28b323020ae5a317ae052c1e",
+    "verify.py": "845d4e78645077f34e146c7e924cd6a7ad4a9e84e342a92893d831dbae1ae18f"
+  }
+}

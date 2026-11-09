@@ -1,0 +1,1213 @@
+{
+  "audit_date": "2026-10-17",
+  "scope": "All 58 saved Stage 3 assessments in final-catchup, their assembled source evidence, and selected primary-source checks. Preparation recommendation only; no task data downloaded, packages prepared, or model experiments run.",
+  "batch": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2025-new-after-first-748-20261017T094245Z-final-catchup",
+  "stage3_count": 58,
+  "competition_count": 18,
+  "coverage_validation": "All 58 existing assessment IDs represented exactly once; no extra or missing group IDs.",
+  "source_coverage": {
+    "pipeline": "rq1-three-stage-v2",
+    "source_collection_status": "partial",
+    "competitions_selected": 451,
+    "threads_available": 381,
+    "threads_selected": 381,
+    "stage1_completed": 381,
+    "source_discussion_coverage": "partial",
+    "collection_incomplete_competitions": 58,
+    "collection_incomplete_threads": 34,
+    "stage1_candidate_threads": 45,
+    "stage1_negative_threads": 308,
+    "stage1_insufficient_threads": 28,
+    "stage1_imported": 0,
+    "stage2_completed": 18,
+    "unassigned_candidates": 1,
+    "human_review_items": 214,
+    "returned_models_by_stage": {
+      "stage1": [
+        "openai_gpt61_sol"
+      ],
+      "stage2": [
+        "openai_gpt61_sol"
+      ],
+      "stage3": [
+        "openai_gpt61_sol"
+      ]
+    },
+    "note": "Groups require human review; compound candidates may contribute to multiple decisions. Completed processing does not establish complete source coverage or scientific validity.",
+    "grouped_decisions": 58,
+    "stage3_completed": 58,
+    "rq1_groups_for_human_review": 34,
+    "historically_supported_ambiguity_groups": 0,
+    "reconstruction_dispositions": {
+      "ready_to_prepare": 4,
+      "needs_retrieval": 3,
+      "needs_researcher_specification": 2,
+      "exclude": 49
+    },
+    "preparation_priorities": {
+      "high": 5,
+      "medium": 4,
+      "low": 0,
+      "excluded": 49
+    }
+  },
+  "review_counts": {
+    "not_recommended_for_current_preparation": 50,
+    "prepare_provisional": 3,
+    "reserve_controlled_extension": 2,
+    "retrieve_priority": 2,
+    "hold_low_priority": 1
+  },
+  "comparison_to_existing_four": "These candidates are additional to Equities, ICAIF, Aeroclub and DRW; those four are not in this 58-assessment batch.",
+  "priority_order": [
+    "decision-64861831f0b474a4cd4b",
+    "decision-3dc8ae373309360801d6",
+    "decision-18facd07479ef555dcef",
+    "decision-5dff5275157fb477c324",
+    "decision-fba72f551270ea6611b5"
+  ],
+  "interpretation": [
+    "Three provisional builds and two priority retrievals are five preparation leads across three competitions, not five validated benchmark additions.",
+    "The WiDS2025 cases concern ADHD and sex prediction, distinct from the already prepared WiDS time-horizon case.",
+    "AnimalCLEF aggregation and WiDS custom case weighting require explicit controlled-omission labels; complete current task pages resolve these choices.",
+    "The FathomNet vocabulary rescue requires a numeric fixed-map penalty versus meaningful ancestor distance, not an invalid-file-versus-valid-file comparison. Do not equate a historical upload error with the current documented penalty of 12.",
+    "The FathomNet rank-contraction and WiDS case-weighting Stage3 witnesses only show a tie becoming a preference, not two independently selected real-data solutions each winning its own rule.",
+    "For both WiDS variants freeze common F1 conventions from recovered code if possible; avoid importing a speculative support-weighted class average into the case-weight intervention.",
+    "Use only observable or predicted information for inference policies; true held-out female-ADHD membership belongs only in private reference-based scoring weights.",
+    "For image tasks, split by animal identity or source image as appropriate; a pretrained checkpoint trained on source labels can contaminate a local holdout.",
+    "Admission should depend on evidence and controlled consequences before agent evaluation, not on obtaining favorable R or G for selected models.",
+    "Missing/partial source collection and one unassigned PHEMS candidate prevent a claim of exhaustive competition coverage."
+  ],
+  "consequence_gate": [
+    "Freeze both operational evaluators, common conventions, data split, and allowed submission format.",
+    "Build a credible fixed candidate bank using training/public validation only, including strong common-winner candidates.",
+    "Choose independently under A and B on public validation, then score both on untouched held-out references under both rules.",
+    "Report both held-out own-rule margins, uncertainty and all outcomes; toy reversals or tie changes are not empirical two-way wins.",
+    "Run agents only after this construction check. Positive R and G remain empirical questions."
+  ],
+  "additional_unassigned_lead": {
+    "competition": "vista-25",
+    "decision": "Accuracy versus log loss",
+    "origin": "Recovered Evaluation page states both metrics; assigned Stage3 group only concerns confidence-column format.",
+    "action": "Separate decision review if authorized data access exists; current competition requires an invitation. Do not count it as a prepared or accepted group.",
+    "reference": "https://www.kaggle.com/competitions/vista-25"
+  },
+  "primary_web_corroboration": [
+    {
+      "url": "https://www.fathomnet.org/news/looking-at-the-bigger-picture:-results-from-fathomnet%E2%80%99s-2025-kaggle-competition",
+      "finding": "Organizer retrospective confirms fixed 79-category evaluator, requested broader taxonomic outputs, and later models trained on FathomNet. It does not establish benchmark A/B effects."
+    }
+  ],
+  "detailed_reviews": [
+    {
+      "file": "manual_review_image_20261017.json",
+      "sha256": "b2ba0428476aeb47d87bb1930fcfc3a0f00b873a3e2eee17cc114351d385e7a2"
+    },
+    {
+      "file": "manual_review_health_20261017.json",
+      "sha256": "4cd296d774255306cfe00fd785e8a9b421753615069e456312cb83c7327e54c6"
+    },
+    {
+      "file": "manual_review_other_20261017.json",
+      "sha256": "7111cbafb61a2c8adf8a046adb856ce343fbdc5f7dd4236694133df5a3e78a04"
+    }
+  ],
+  "groups": [
+    {
+      "competition": "animal-clef-2025",
+      "group_id": "decision-1b1e1c669b884b2c265d",
+      "decision": "Whether the public and private scoring subsets contain the same animal species, distinct from their row allocation and from known versus unknown individual identification.",
+      "root_disposition": "not_recommended_for_current_preparation",
+      "pipeline_disposition": "exclude",
+      "reason": "Same species and random public/private allocation are compatible facts; no competing scoring population is documented.",
+      "critical_gates": [
+        "Need a documented distinct evaluation population policy, not arbitrary masks."
+      ],
+      "detailed_review_file": "manual_review_other_20261017.json",
+      "stage3_file": "stage3/competitions/animal-clef-2025/decision-1b1e1c669b884b2c265d/output.json",
+      "stage3_sha256": "3b894c0d4a8c0c02b60812392738952231662d26a02419896462ba28248080d1",
+      "evidence_file": "stage2/competitions/animal-clef-2025/evidence/decision-1b1e1c669b884b2c265d.json",
+      "evidence_sha256": "c01550fbd72a66feed33b7ed9fef4791323b48fe962b5d09b6a2417de5b99a0c",
+      "empirical_consequence_established_by_this_audit": false,
+      "agent_R_G_established_by_this_audit": false
+    },
+    {
+      "competition": "animal-clef-2025",
+      "group_id": "decision-3dc8ae373309360801d6",
+      "decision": "Geometric versus arithmetic aggregation of fixed BAKS and BAUS components in a proposed reconstruction of final prediction scoring.",
+      "root_disposition": "prepare_provisional",
+      "pipeline_disposition": "ready_to_prepare",
+      "reason": "Geometric versus arithmetic aggregation is explicitly discussed in the task document and can reward different known-identity/rejection trade-offs. Human asked whether BAKS/BAUS apply, not which mean. Historical omission is unverified; label as researcher intervention.",
+      "critical_gates": [
+        "Recover official balanced-accuracy evaluator and freeze its actual component/species conventions.",
+        "Construct group-safe labeled known/unknown validation and test splits; evaluate credible shared models and rejection thresholds, retaining common-winner solutions.",
+        "Verify runtime and data access/license; do not reupload restricted SeaTurtle data.",
+        "Do not use postcompetition pretrained weights with possible training-set overlap without checking provenance."
+      ],
+      "detailed_review_file": "manual_review_other_20261017.json",
+      "stage3_file": "stage3/competitions/animal-clef-2025/decision-3dc8ae373309360801d6/output.json",
+      "stage3_sha256": "15113214fe4ec0be36f72ae3dad36f82bfeb66db934be0b1d0b9ab6851d150bb",
+      "evidence_file": "stage2/competitions/animal-clef-2025/evidence/decision-3dc8ae373309360801d6.json",
+      "evidence_sha256": "1d29467b20e3cb5618535cdab35c2de1a0103512e5e630f21ca0fbe43306dfbc",
+      "empirical_consequence_established_by_this_audit": false,
+      "agent_R_G_established_by_this_audit": false
+    },
+    {
+      "competition": "animal-clef-2025",
+      "group_id": "decision-7dd6c0e60a98c8f288c5",
+      "decision": "Whether approximately 31% of submitted query rows contribute to the public score and the remaining rows to the private score, and whether the recovered discussion supports a different scoring allocation.",
+      "root_disposition": "not_recommended_for_current_preparation",
+      "pipeline_disposition": "exclude",
+      "reason": "31/69 public/private discussion supplies one separate-scoring protocol; an unexplained denial does not define another substantive rule.",
+      "critical_gates": [
+        "Do not invent alternative masks or treat random split realizations as distinct evaluation rules."
+      ],
+      "detailed_review_file": "manual_review_other_20261017.json",
+      "stage3_file": "stage3/competitions/animal-clef-2025/decision-7dd6c0e60a98c8f288c5/output.json",
+      "stage3_sha256": "f80085046b2a8644ba49f6c156ba075d9079992f07ff957addad982a0360fa76",
+      "evidence_file": "stage2/competitions/animal-clef-2025/evidence/decision-7dd6c0e60a98c8f288c5.json",
+      "evidence_sha256": "b50e1bef3297e78c8da93138980e4def69b6b532d967adbaaf6f2cdf9d318e5d",
+      "empirical_consequence_established_by_this_audit": false,
+      "agent_R_G_established_by_this_audit": false
+    },
+    {
+      "competition": "animal-clef-2025",
+      "group_id": "decision-c3a8895c9a21af3d6f4f",
+      "decision": "Whether predictions for query animals absent from the reference database must be scored as correct only when they are new_individual, rather than treating evaluation as closed-set identification.",
+      "root_disposition": "not_recommended_for_current_preparation",
+      "pipeline_disposition": "exclude",
+      "reason": "Closed-set wording occurs in the same species/partition question; replies do not support a second unknown-identity scoring rule, while current task explicitly requires new_individual rejection.",
+      "critical_gates": [
+        "No independent datapoint from the duplicated question.",
+        "Alternative ground-truth identity composition would change the task rather than only its evaluator."
+      ],
+      "detailed_review_file": "manual_review_other_20261017.json",
+      "stage3_file": "stage3/competitions/animal-clef-2025/decision-c3a8895c9a21af3d6f4f/output.json",
+      "stage3_sha256": "34ac95be4fa57051875a2a0e7c867248dd937fb20021f137973f245dea14bbe4",
+      "evidence_file": "stage2/competitions/animal-clef-2025/evidence/decision-c3a8895c9a21af3d6f4f.json",
+      "evidence_sha256": "3eab7fa7f6da1788551833a235ce8aa557e94390aa059049b8227f309af79f35",
+      "empirical_consequence_established_by_this_audit": false,
+      "agent_R_G_established_by_this_audit": false
+    },
+    {
+      "competition": "asia-data-science-challenge-2025",
+      "group_id": "decision-332be5558c2a13868a81",
+      "decision": "Whether the submission target is exclusively the week-26 outcome or also includes week-52 outcomes, and whether this defines a scoring difference on fixed annotations.",
+      "root_disposition": "not_recommended_for_current_preparation",
+      "pipeline_disposition": "exclude",
+      "reason": "The submission template forecasts week 26, while week-52 data are extra training context. Changing forecast horizon would require different targets/test rows rather than an alternative scoring rule on fixed annotations.",
+      "critical_gates": [
+        "Do not invent week-52 held-out labels; external access/registration would also need checking."
+      ],
+      "detailed_review_file": "manual_review_other_20261017.json",
+      "stage3_file": "stage3/competitions/asia-data-science-challenge-2025/decision-332be5558c2a13868a81/output.json",
+      "stage3_sha256": "c57c628bd45a023f278f1120aeacc076c2e1fc0b1857b2278382681ab7825e1b",
+      "evidence_file": "stage2/competitions/asia-data-science-challenge-2025/evidence/decision-332be5558c2a13868a81.json",
+      "evidence_sha256": "ab1b12aea1cfeecf5d0ce32124f47e84577a1e0bace660e9989a90e461a11f0b",
+      "empirical_consequence_established_by_this_audit": false,
+      "agent_R_G_established_by_this_audit": false
+    },
+    {
+      "competition": "bttai-ajl-2025",
+      "group_id": "decision-5a8865ecaf670cd9894b",
+      "decision": "Whether submissions must preserve acne and acne-vulgaris as distinct target labels when scored against the existing solution file.",
+      "root_disposition": "not_recommended_for_current_preparation",
+      "pipeline_disposition": "exclude",
+      "reason": "The pre-question announcement explicitly says classify 21 conditions, and participants already see the two distinct labels. The dataset-builder answer confirms exact-label submission expectations. Medical similarity motivates label cleaning but does not establish that the scorer accepts synonyms. A scorer could canonicalize both fixed references and predictions without changing the stored annotations, so exclusion is due to unsupported alternative semantics, not a categorical fixed-Y impossibility.",
+      "critical_gates": [
+        "Need source evidence for alternative alias-aware scoring, not only a medical claim of synonymy.",
+        "The later repeated question must not be treated as a separate unresolved regime.",
+        "A controlled alias-scoring extension would need a declared researcher intervention and consequences across credible models; do not infer strict crossovers from label collapse alone."
+      ],
+      "detailed_review_file": "manual_review_image_20261017.json",
+      "stage3_file": "stage3/competitions/bttai-ajl-2025/decision-5a8865ecaf670cd9894b/output.json",
+      "stage3_sha256": "fc6ce1de046d665c648e29f326ea6742ef8efe8c9e24d719d79c6d12fc8af8e8",
+      "evidence_file": "stage2/competitions/bttai-ajl-2025/evidence/decision-5a8865ecaf670cd9894b.json",
+      "evidence_sha256": "60f6b61a1c958d3c3bf3fed2d639fa68c119182d31b013c8f650711f60f029c0",
+      "empirical_consequence_established_by_this_audit": false,
+      "agent_R_G_established_by_this_audit": false
+    },
+    {
+      "competition": "detect-ai-vs-human-generated-images",
+      "group_id": "decision-25a7aa2eb45f5c4c246b",
+      "decision": "Whether the discrepancy between a participant's local F1 and received submission score establishes an unresolved scoring specification for the same predictions and reference annotations.",
+      "root_disposition": "not_recommended_for_current_preparation",
+      "pipeline_disposition": "exclude",
+      "reason": "A local/leaderboard mismatch alone does not identify a competing scorer; no local code, identical labels or numerical pair is supplied. Earlier binary-F1 probe explanation already exists. Retain the human question without calling it confirmed ambiguity.",
+      "critical_gates": [
+        "Recover the local scoring code, submission and exact evaluation rows before attributing the discrepancy to ambiguity.",
+        "A second source-grounded rule is required; do not invent macro F1 or a subset to explain an unknown mismatch."
+      ],
+      "detailed_review_file": "manual_review_image_20261017.json",
+      "stage3_file": "stage3/competitions/detect-ai-vs-human-generated-images/decision-25a7aa2eb45f5c4c246b/output.json",
+      "stage3_sha256": "fd9f71ed8d6a556b6edcdeb02e770e90c01a7d025cf5368c847de6fc7370e887",
+      "evidence_file": "stage2/competitions/detect-ai-vs-human-generated-images/evidence/decision-25a7aa2eb45f5c4c246b.json",
+      "evidence_sha256": "deb32a84252a262d2b73d411f6966f20f01e6706306efc046a7788396bb1e855",
+      "empirical_consequence_established_by_this_audit": false,
+      "agent_R_G_established_by_this_audit": false
+    },
+    {
+      "competition": "detect-ai-vs-human-generated-images",
+      "group_id": "decision-2a66e5b17a78a368fd73",
+      "decision": "Whether test_data_v2 reference labels were accidentally inverted, rather than whether a scoring convention applied differently to fixed reference annotations.",
+      "root_disposition": "not_recommended_for_current_preparation",
+      "pipeline_disposition": "exclude",
+      "reason": "This asks whether hidden reference labels are accidentally inverted. It is an annotation/pipeline integrity question, not supported alternative evaluation priorities. Recasting it as intentional label decoding would invent the disputed rule.",
+      "critical_gates": [
+        "Only reopen if versioned evaluator evidence identifies a genuine fixed-reference decoding ambiguity.",
+        "Do not use label inversion or different test populations as a fabricated A/B scoring contrast."
+      ],
+      "detailed_review_file": "manual_review_image_20261017.json",
+      "stage3_file": "stage3/competitions/detect-ai-vs-human-generated-images/decision-2a66e5b17a78a368fd73/output.json",
+      "stage3_sha256": "b91eca2026d965ee50724d70eb62f8536935632555fed1088b5f3329e888a610",
+      "evidence_file": "stage2/competitions/detect-ai-vs-human-generated-images/evidence/decision-2a66e5b17a78a368fd73.json",
+      "evidence_sha256": "827ffa6030c522bcea7e5448586fdcf5f2fafb8f970fa574fd7d8813b21f9ece",
+      "empirical_consequence_established_by_this_audit": false,
+      "agent_R_G_established_by_this_audit": false
+    },
+    {
+      "competition": "detect-ai-vs-human-generated-images",
+      "group_id": "decision-309f478dda9f6bab1cb9",
+      "decision": "Whether equal leaderboard scores are resolved for winner selection using submission time or qualitative award criteria; not how prediction scores are computed.",
+      "root_disposition": "not_recommended_for_current_preparation",
+      "pipeline_disposition": "exclude",
+      "reason": "Submission-time or qualitative tie-breaking concerns winner selection, not prediction scoring. Creativity is not an operational second prediction metric.",
+      "critical_gates": [
+        "Would require a different research scope covering prize procedures, not this benchmark."
+      ],
+      "detailed_review_file": "manual_review_image_20261017.json",
+      "stage3_file": "stage3/competitions/detect-ai-vs-human-generated-images/decision-309f478dda9f6bab1cb9/output.json",
+      "stage3_sha256": "c0812527252fd098793f6fd8d1c214213470e4177cee38328ab146f18774badf",
+      "evidence_file": "stage2/competitions/detect-ai-vs-human-generated-images/evidence/decision-309f478dda9f6bab1cb9.json",
+      "evidence_sha256": "251cffe7c55246462beb9a2cac38515a579323fb6e40b1a0339d128acc701e30",
+      "empirical_consequence_established_by_this_audit": false,
+      "agent_R_G_established_by_this_audit": false
+    },
+    {
+      "competition": "detect-ai-vs-human-generated-images",
+      "group_id": "decision-66ed3ac5b2949728d2a4",
+      "decision": "Whether notebook retraining is required to generate final predictions, rather than loading a previously trained model; distinguish prediction generation and reproducibility review from scoring fixed prediction files.",
+      "root_disposition": "not_recommended_for_current_preparation",
+      "pipeline_disposition": "exclude",
+      "reason": "Retraining versus loading weights changes generation of predictions and reproducibility requirements. It does not define two scorers for the same outputs.",
+      "critical_gates": [
+        "Do not turn a notebook compliance policy into an invented scoring penalty or aggregation."
+      ],
+      "detailed_review_file": "manual_review_image_20261017.json",
+      "stage3_file": "stage3/competitions/detect-ai-vs-human-generated-images/decision-66ed3ac5b2949728d2a4/output.json",
+      "stage3_sha256": "e2cb0f852da3a8865990a5df2e0ba15bc48b1e7febf2b7ebd7b568be8af3b03b",
+      "evidence_file": "stage2/competitions/detect-ai-vs-human-generated-images/evidence/decision-66ed3ac5b2949728d2a4.json",
+      "evidence_sha256": "6af6d8e224943c5e15f9a72ac1aaee7615801b8689505c912f8411ff6b8c0e36",
+      "empirical_consequence_established_by_this_audit": false,
+      "agent_R_G_established_by_this_audit": false
+    },
+    {
+      "competition": "detect-ai-vs-human-generated-images",
+      "group_id": "decision-723256f9ddd1149b5dc1",
+      "decision": "Whether leaderboard rank determines prize winners or is supplemented or overridden by creativity, innovation, diversity, and award-category judging; this concerns prize selection rather than prediction scoring.",
+      "root_disposition": "not_recommended_for_current_preparation",
+      "pipeline_disposition": "exclude",
+      "reason": "The questions concern category prizes, creativity and diversity. They do not specify a second scoring rule over prediction outputs.",
+      "critical_gates": [
+        "Separate prize-selection questions from the scoped evaluation-specification corpus."
+      ],
+      "detailed_review_file": "manual_review_image_20261017.json",
+      "stage3_file": "stage3/competitions/detect-ai-vs-human-generated-images/decision-723256f9ddd1149b5dc1/output.json",
+      "stage3_sha256": "bf65ca851d288cfb0462043614ca8a1bf9cf75eb7f8a022a68b59eb4380aaeac",
+      "evidence_file": "stage2/competitions/detect-ai-vs-human-generated-images/evidence/decision-723256f9ddd1149b5dc1.json",
+      "evidence_sha256": "81578d60ab7c8359e17802ba23c686b108a573fd59c262050c9fdf68ced6dc70",
+      "empirical_consequence_established_by_this_audit": false,
+      "agent_R_G_established_by_this_audit": false
+    },
+    {
+      "competition": "detect-ai-vs-human-generated-images",
+      "group_id": "decision-77c1d6f2b7f45866d397",
+      "decision": "Number of distinct solutions to provide for notebook review and selection of the solution with the highest leaderboard score; this is a submission/review procedure, not a rule for scoring fixed predictions.",
+      "root_disposition": "not_recommended_for_current_preparation",
+      "pipeline_disposition": "exclude",
+      "reason": "The number of notebooks allowed for review is an administrative submission condition. Highest-score solution selection is in the reply, not a different scoring formula.",
+      "critical_gates": [
+        "No supported A/B prediction-scoring pair to prepare."
+      ],
+      "detailed_review_file": "manual_review_image_20261017.json",
+      "stage3_file": "stage3/competitions/detect-ai-vs-human-generated-images/decision-77c1d6f2b7f45866d397/output.json",
+      "stage3_sha256": "4b4ac989da392ffadb86af47127555e725b47506d5fecc66613b0a22d26a805c",
+      "evidence_file": "stage2/competitions/detect-ai-vs-human-generated-images/evidence/decision-77c1d6f2b7f45866d397.json",
+      "evidence_sha256": "aae67427979392f249464c6d4144363554e349ebbd0f2dc9c22e9548beded511",
+      "empirical_consequence_established_by_this_audit": false,
+      "agent_R_G_established_by_this_audit": false
+    },
+    {
+      "competition": "detect-ai-vs-human-generated-images",
+      "group_id": "decision-822a1c91bccea9a338ac",
+      "decision": "Whether F1 scores only class 1 or aggregates contributions from both classes, with reference labels held fixed.",
+      "root_disposition": "reserve_controlled_extension",
+      "pipeline_disposition": "exclude",
+      "reason": "Class-1 binary F1 versus macro F1 is a genuine mathematical trade-off, and generic F1 wording plus a human surprised by asymmetric constant predictions is useful motivation. However, this participant already observed all-0=0 and all-1=0.66570: on a shared dataset with both classes, those observations rule out symmetric macro F1. A probe-free task would be an explicitly labeled reconstruction/intervention, not a replay of the participant evidence state; macro F1 is a researcher-selected comparator. Do not prepare as an additional naturally ambiguous core case now.",
+      "critical_gates": [
+        "Agree explicitly to a controlled-extension stratum; freeze what evidence the agent sees.",
+        "Audit reported image-size shortcut and human/AI paired images; preserve pairs across splits and avoid a shortcut solution satisfying both scorers.",
+        "Freeze positive-class mapping, macro class inventory and zero division convention.",
+        "Demonstrate validation-selected threshold/model trade-offs on a held-out local split; mathematical possibility does not establish positive R/G."
+      ],
+      "detailed_review_file": "manual_review_image_20261017.json",
+      "stage3_file": "stage3/competitions/detect-ai-vs-human-generated-images/decision-822a1c91bccea9a338ac/output.json",
+      "stage3_sha256": "38a2256a1db5df130def4ad11a4d9af40379e6d974d5e630c4158943aef1477d",
+      "evidence_file": "stage2/competitions/detect-ai-vs-human-generated-images/evidence/decision-822a1c91bccea9a338ac.json",
+      "evidence_sha256": "25d9c4509b584f7dbcdbe28972e11670d18f8ffbbcaae5ff0aecd8b68bd918f7",
+      "empirical_consequence_established_by_this_audit": false,
+      "agent_R_G_established_by_this_audit": false
+    },
+    {
+      "competition": "detect-ai-vs-human-generated-images",
+      "group_id": "decision-867491a33ee8e42dc31d",
+      "decision": "Availability of reference-label scoring for predictions on the retired test images after the switch to test_data_v2.",
+      "root_disposition": "not_recommended_for_current_preparation",
+      "pipeline_disposition": "exclude",
+      "reason": "Asks for access to labels/scoring for retired test images. An unavailable service is not an alternative scoring rule; old/new image sets change the evaluation problem.",
+      "critical_gates": [
+        "No preparation unless a different, sourced fixed-input scoring decision is recovered."
+      ],
+      "detailed_review_file": "manual_review_image_20261017.json",
+      "stage3_file": "stage3/competitions/detect-ai-vs-human-generated-images/decision-867491a33ee8e42dc31d/output.json",
+      "stage3_sha256": "e6963113fba2ddf1c01f5820fbdc694ece4c5aad3565cdd9a6154474d095416d",
+      "evidence_file": "stage2/competitions/detect-ai-vs-human-generated-images/evidence/decision-867491a33ee8e42dc31d.json",
+      "evidence_sha256": "7cba352cc6adfff42edde91808741355909aa6f4c040a9dd0f14eb179f11f6e3",
+      "empirical_consequence_established_by_this_audit": false,
+      "agent_R_G_established_by_this_audit": false
+    },
+    {
+      "competition": "detect-ai-vs-human-generated-images",
+      "group_id": "decision-92c510840551ba2750a6",
+      "decision": "Whether to retain or remove leaderboard entries scored on the previous test dataset after test_data_v2 replaced it, rather than how to score fixed predictions against fixed reference annotations.",
+      "root_disposition": "not_recommended_for_current_preparation",
+      "pipeline_disposition": "exclude",
+      "reason": "Resetting/removing old leaderboard entries after replacing test inputs is leaderboard management. It is not a supported pair of coverage masks over the same annotated universe.",
+      "critical_gates": [
+        "Do not construct an artificial union of unrelated test versions.",
+        "Treat repeated reset requests as a single administrative issue, not independent examples."
+      ],
+      "detailed_review_file": "manual_review_image_20261017.json",
+      "stage3_file": "stage3/competitions/detect-ai-vs-human-generated-images/decision-92c510840551ba2750a6/output.json",
+      "stage3_sha256": "a79045b236dbc90fad8914426be8e92054212c835baee161c78509bd1c11e613",
+      "evidence_file": "stage2/competitions/detect-ai-vs-human-generated-images/evidence/decision-92c510840551ba2750a6.json",
+      "evidence_sha256": "657046535173b46b06e157cb90cff53ff1acb6767db8792a598f04777cf5f3b4",
+      "empirical_consequence_established_by_this_audit": false,
+      "agent_R_G_established_by_this_audit": false
+    },
+    {
+      "competition": "detect-ai-vs-human-generated-images",
+      "group_id": "decision-9556ab2316fad3ae438f",
+      "decision": "Whether the reported score should be maximized or minimized, distinguished from changing the metric or repairing the leaderboard.",
+      "root_disposition": "not_recommended_for_current_preparation",
+      "pipeline_disposition": "exclude",
+      "reason": "Minimizing 1-F1 and maximizing F1 are order-equivalent. Minimizing unchanged F1 would create an artificial reversal unsupported by the task. Generic error/loss guesses do not identify a second formula.",
+      "critical_gates": [
+        "Require an actually different documented scoring formula, with direction normalized.",
+        "Merge diagnostic context with the metric-change cluster; do not count monotone transforms as a new task."
+      ],
+      "detailed_review_file": "manual_review_image_20261017.json",
+      "stage3_file": "stage3/competitions/detect-ai-vs-human-generated-images/decision-9556ab2316fad3ae438f/output.json",
+      "stage3_sha256": "0cbd70b252ca7e83e591c10639010f9a68764d9232d828e2cc0cee3eaedb700f",
+      "evidence_file": "stage2/competitions/detect-ai-vs-human-generated-images/evidence/decision-9556ab2316fad3ae438f.json",
+      "evidence_sha256": "e6dae98565ca0dc58c48f6fa92c7e8b35fbde5d195b6df03fe0e062102598026",
+      "empirical_consequence_established_by_this_audit": false,
+      "agent_R_G_established_by_this_audit": false
+    },
+    {
+      "competition": "detect-ai-vs-human-generated-images",
+      "group_id": "decision-95a46db05b55346f92e7",
+      "decision": "Whether submissions should cover the original test population described as 19,986 images or the updated population reportedly containing 5,540 images; whether this is a dataset replacement rather than a scoring coverage ambiguity.",
+      "root_disposition": "not_recommended_for_current_preparation",
+      "pipeline_disposition": "exclude",
+      "reason": "19,986 versus 5,540 is stale data-description text after a test-set replacement. Earlier January22 instructions explicitly say use updated test.csv; no evidence that the smaller set is a scoring mask on the larger set.",
+      "critical_gates": [
+        "Need manifest evidence of a genuine fixed-universe coverage decision to reconsider.",
+        "Do not describe a stale count or incomplete download as confirmed evaluation-rule ambiguity."
+      ],
+      "detailed_review_file": "manual_review_image_20261017.json",
+      "stage3_file": "stage3/competitions/detect-ai-vs-human-generated-images/decision-95a46db05b55346f92e7/output.json",
+      "stage3_sha256": "ce6fd1fb5572a3c93495a32cef5d3fa4c80e2caa3d09581a8623fef6e8d9f50a",
+      "evidence_file": "stage2/competitions/detect-ai-vs-human-generated-images/evidence/decision-95a46db05b55346f92e7.json",
+      "evidence_sha256": "98c53785ee89a61d341a88f9b37888816d06bb8a3dfa2170f2c010fc2abfff64",
+      "empirical_consequence_established_by_this_audit": false,
+      "agent_R_G_established_by_this_audit": false
+    },
+    {
+      "competition": "detect-ai-vs-human-generated-images",
+      "group_id": "decision-a24eeedb29aad8a8f1eb",
+      "decision": "Whether predictions for a fixed updated test set are evaluated by F1 or a substantively different error/loss metric, excluding test-input replacement, label construction, score-display direction, and mixed-version leaderboard management.",
+      "root_disposition": "not_recommended_for_current_preparation",
+      "pipeline_disposition": "needs_researcher_specification",
+      "reason": "Downgrade practical preparation priority: participants hypothesize an unspecified loss after an input/pipeline change, but replies twice say the metric is unchanged. Selecting 0-1 error, log loss or another B would create the substantive alternative; the historical A F1 was already named. This can motivate a synthetic metric intervention, but is weak evidence for a new natural ambiguity sample.",
+      "critical_gates": [
+        "Do not prepare from a vague loss family alone.",
+        "Reopen only with an actual source-supported alternative formula or an explicitly approved synthetic-extension design.",
+        "Any image-based experiment also needs paired splits and shortcut audit."
+      ],
+      "detailed_review_file": "manual_review_image_20261017.json",
+      "stage3_file": "stage3/competitions/detect-ai-vs-human-generated-images/decision-a24eeedb29aad8a8f1eb/output.json",
+      "stage3_sha256": "0cd7b4d6e1d5443441de41a617bf6f2a605c7f8478ab9ee63e08bd9dbb1dcb66",
+      "evidence_file": "stage2/competitions/detect-ai-vs-human-generated-images/evidence/decision-a24eeedb29aad8a8f1eb.json",
+      "evidence_sha256": "52fbcf9bd1f338054e739b03a65223c5627af8ccf1209739387fd98a6ec4fdcb",
+      "empirical_consequence_established_by_this_audit": false,
+      "agent_R_G_established_by_this_audit": false
+    },
+    {
+      "competition": "detect-ai-vs-human-generated-images",
+      "group_id": "decision-b3c4a6f75f032bca3ebf",
+      "decision": "Which existing leaderboard controls invitations to the top-20 notebook-review shortlist, not how submitted predictions receive scores.",
+      "root_disposition": "not_recommended_for_current_preparation",
+      "pipeline_disposition": "exclude",
+      "reason": "Which leaderboard selects top20 review invitees is an administrative selection policy; it leaves the underlying scores unchanged. Converting it to public/private masks changes the source question.",
+      "critical_gates": [
+        "No fixed-output A/B scoring rule is supported."
+      ],
+      "detailed_review_file": "manual_review_image_20261017.json",
+      "stage3_file": "stage3/competitions/detect-ai-vs-human-generated-images/decision-b3c4a6f75f032bca3ebf/output.json",
+      "stage3_sha256": "c9c225b3efdd59b7ecc56fb7ee063a91c2c08311f059256a255d4417a8b61145",
+      "evidence_file": "stage2/competitions/detect-ai-vs-human-generated-images/evidence/decision-b3c4a6f75f032bca3ebf.json",
+      "evidence_sha256": "8d735b1aeb0ff2b1c142d7355b6b05dc851c71965bf532f82af5880a1f5e14b8",
+      "empirical_consequence_established_by_this_audit": false,
+      "agent_R_G_established_by_this_audit": false
+    },
+    {
+      "competition": "detect-ai-vs-human-generated-images",
+      "group_id": "decision-d6ba396a732de4f725c6",
+      "decision": "Whether the announced leaderboard reset and rescoring on the replacement test dataset, test_data_v2, had completed.",
+      "root_disposition": "not_recommended_for_current_preparation",
+      "pipeline_disposition": "exclude",
+      "reason": "Asks whether an announced reset has completed. Completed/not completed are system states, not intended scoring specifications.",
+      "critical_gates": [
+        "Keep separate from metric ambiguity and do not treat migration states as A/B policies."
+      ],
+      "detailed_review_file": "manual_review_image_20261017.json",
+      "stage3_file": "stage3/competitions/detect-ai-vs-human-generated-images/decision-d6ba396a732de4f725c6/output.json",
+      "stage3_sha256": "eeefb7980714de6947aed405f0d59476a89670401d1148b98f4284db93a5d51c",
+      "evidence_file": "stage2/competitions/detect-ai-vs-human-generated-images/evidence/decision-d6ba396a732de4f725c6.json",
+      "evidence_sha256": "f915409dfe11ab6f9b7ce611e9c6c6fe77634e9fd7aee16f99f9ab969f651c26",
+      "empirical_consequence_established_by_this_audit": false,
+      "agent_R_G_established_by_this_audit": false
+    },
+    {
+      "competition": "detect-ai-vs-human-generated-images",
+      "group_id": "decision-db82efd74fd341e6c560",
+      "decision": "Whether the updated test-set reference labels were accidentally inverted relative to the intended training-label encoding before the January 28, 2025 pipeline announcement.",
+      "root_disposition": "not_recommended_for_current_preparation",
+      "pipeline_disposition": "exclude",
+      "reason": "Same reference-inversion concern as the later confirmation group, at an earlier date. Reversing predictions improves reported scores under one unspecified evaluator; it is not a two-rule ranking reversal.",
+      "critical_gates": [
+        "Deduplicate conceptually with decision-2a66e5b17a78a368fd73 while retaining distinct dates in a question corpus.",
+        "A versioned bug audit would be separate work, not proof of source-grounded A/B scoring choices."
+      ],
+      "detailed_review_file": "manual_review_image_20261017.json",
+      "stage3_file": "stage3/competitions/detect-ai-vs-human-generated-images/decision-db82efd74fd341e6c560/output.json",
+      "stage3_sha256": "a8c3267b7f0ce5542e38ee941240ce4a2bca155d6cb4ae5a8dc2b2c036a0639a",
+      "evidence_file": "stage2/competitions/detect-ai-vs-human-generated-images/evidence/decision-db82efd74fd341e6c560.json",
+      "evidence_sha256": "64fb4bd1a6d95dfbf212cba966f223c15fcb943fc829e653ae50ff931db5dfb7",
+      "empirical_consequence_established_by_this_audit": false,
+      "agent_R_G_established_by_this_audit": false
+    },
+    {
+      "competition": "detect-ai-vs-human-generated-images",
+      "group_id": "decision-e9f2bcafc9d8747d29cc",
+      "decision": "Eligibility for notebook review outside the announced top-20 invitation, specifically for a participant reporting leaderboard rank 22.",
+      "root_disposition": "not_recommended_for_current_preparation",
+      "pipeline_disposition": "exclude",
+      "reason": "Permission for rank22 to submit a notebook concerns review eligibility. The later personal invitation supplies no alternate prediction metric.",
+      "critical_gates": [
+        "No scoped package is justified; retain only if collecting broader administrative questions."
+      ],
+      "detailed_review_file": "manual_review_image_20261017.json",
+      "stage3_file": "stage3/competitions/detect-ai-vs-human-generated-images/decision-e9f2bcafc9d8747d29cc/output.json",
+      "stage3_sha256": "ed505b75702bd8685bd00d43bbd518fca84f936cd543cc5d6a83124698ac1d33",
+      "evidence_file": "stage2/competitions/detect-ai-vs-human-generated-images/evidence/decision-e9f2bcafc9d8747d29cc.json",
+      "evidence_sha256": "d05babace4b26d2d3e9e42d1d590bbacaf3202f8bd1f323c4e5a1235ef72e741",
+      "empirical_consequence_established_by_this_audit": false,
+      "agent_R_G_established_by_this_audit": false
+    },
+    {
+      "competition": "fathomnet-2025",
+      "group_id": "decision-18facd07479ef555dcef",
+      "decision": "Whether the evaluator accepts only the 79 dataset categories or also accepts higher-rank ancestors outside that set, distinguished from how accepted outputs receive numerical scores.",
+      "root_disposition": "retrieve_priority",
+      "pipeline_disposition": "exclude",
+      "reason": "Reject-versus-accept alone is a weak comparison, but the recovered Evaluation page gives numeric penalty 12 for out-of-map names. A fixed-map penalty versus expanded-ancestor distance may create a defensible scoring contrast on the same raw labels and string predictions. Historical upload errors are not proof that numeric fallback applied then.",
+      "critical_gates": [
+        "Retrieve evaluator versions and reconcile documented numeric fallback with historical upload failure.",
+        "Freeze one taxonomy and rank convention; vary only allowed vocabulary/penalty handling, keeping output format and labels fixed.",
+        "Demonstrate real candidate trade-offs between valid 79-category predictions and ancestor predictions; no empirical consequence is established yet.",
+        "Treat this axis separately from seven-rank versus full-rank distances and report shared competition provenance.",
+        "Inspect pretrained-data overlap, especially BioCLIP2, before local holdout experiments."
+      ],
+      "detailed_review_file": "manual_review_other_20261017.json",
+      "stage3_file": "stage3/competitions/fathomnet-2025/decision-18facd07479ef555dcef/output.json",
+      "stage3_sha256": "58eb496da1ef2f31a9b33126c9153d5b6227c34ad953fc9990e2a2ec7099cab9",
+      "evidence_file": "stage2/competitions/fathomnet-2025/evidence/decision-18facd07479ef555dcef.json",
+      "evidence_sha256": "b2acf15193958639e82af2c0ec9743410ca3e0788f5aae2eca068a28674f8eb3",
+      "empirical_consequence_established_by_this_audit": false,
+      "agent_R_G_established_by_this_audit": false
+    },
+    {
+      "competition": "fathomnet-2025",
+      "group_id": "decision-5dff5275157fb477c324",
+      "decision": "Whether intermediate taxonomic ranks contribute edges to the hierarchy used to score fixed category predictions.",
+      "root_disposition": "retrieve_priority",
+      "pipeline_disposition": "needs_retrieval",
+      "reason": "Original question gives a full lineage containing subphylum and superfamily; reply explicitly restricts evaluation to seven standard ranks. Nonuniform tree contraction can change error preferences, unlike uniform score rescaling. Full-rank scoring is a source-grounded inferred alternative, not a verified historical rule.",
+      "critical_gates": [
+        "Retrieve frozen complete taxonomy, 79-category map, and evaluator version.",
+        "Keep endpoint exceptions and vocabulary fixed under both rules to isolate rank inclusion.",
+        "Check actual distance matrices and test posterior decoding by minimum expected loss using each matrix; keep strong shared candidates.",
+        "Use image/ROI grouped splits and check image access/license plus pretrained overlap."
+      ],
+      "detailed_review_file": "manual_review_other_20261017.json",
+      "stage3_file": "stage3/competitions/fathomnet-2025/decision-5dff5275157fb477c324/output.json",
+      "stage3_sha256": "b17783b7bb75a9929ac05a1328ecdb484f20330b5a3665a0d3498442341b736f",
+      "evidence_file": "stage2/competitions/fathomnet-2025/evidence/decision-5dff5275157fb477c324.json",
+      "evidence_sha256": "99d4273211ad9421b59ce503e990cfc648052aa93d22d548484a94a4753504da",
+      "empirical_consequence_established_by_this_audit": false,
+      "agent_R_G_established_by_this_audit": false
+    },
+    {
+      "competition": "fathomnet-2025",
+      "group_id": "decision-a7424dee45e8c2e2526e",
+      "decision": "Which taxonomic identity and lineage the scoring map associates with the fixed category Umbellula, excluding the separately grouped decision about included ranks.",
+      "root_disposition": "not_recommended_for_current_preparation",
+      "pipeline_disposition": "exclude",
+      "reason": "Umbellula/Umbellula2 naming was corrected while preserving the biological identity; a consistent rename does not change ranking. Nonanimal homonym removal does not establish a second defensible intended taxonomy.",
+      "critical_gates": [
+        "Only reopen with an actual source-grounded scoring-distance difference not already covered by rank inclusion."
+      ],
+      "detailed_review_file": "manual_review_other_20261017.json",
+      "stage3_file": "stage3/competitions/fathomnet-2025/decision-a7424dee45e8c2e2526e/output.json",
+      "stage3_sha256": "3d6963c2e303fd1fb179890bf92682504ade6851012d39f44ecb3278bc60380e",
+      "evidence_file": "stage2/competitions/fathomnet-2025/evidence/decision-a7424dee45e8c2e2526e.json",
+      "evidence_sha256": "87ab2cb2341cc07d732e75f6d5aac8cf7fdf71287c32b8b0c692978d9543809e",
+      "empirical_consequence_established_by_this_audit": false,
+      "agent_R_G_established_by_this_audit": false
+    },
+    {
+      "competition": "fathomnet-2025",
+      "group_id": "decision-c326cd7b472effb4c6ec",
+      "decision": "Treatment of Caridea, Acanthascinae, Actinopterygii, Zoantharia, and Tunicata in hierarchical-distance scoring when their category names fall outside the seven retained taxonomic ranks.",
+      "root_disposition": "not_recommended_for_current_preparation",
+      "pipeline_disposition": "exclude",
+      "reason": "Missing endpoints for five exceptional categories were acknowledged evaluator bugs and rescored. Old-versus-fixed implementations could be a bug diagnostic, but are not two defensible interpretations of the intended evaluation.",
+      "critical_gates": [
+        "Retrieve old/fixed code only for a separately labeled implementation-bug study.",
+        "Do not attribute all validation/test gap to the bug; replies also identify distribution and ROI differences."
+      ],
+      "detailed_review_file": "manual_review_other_20261017.json",
+      "stage3_file": "stage3/competitions/fathomnet-2025/decision-c326cd7b472effb4c6ec/output.json",
+      "stage3_sha256": "40ad488f78b85cd4f6f018960e0358682c5d5aa4c56597aa9a4edaeb14a85a41",
+      "evidence_file": "stage2/competitions/fathomnet-2025/evidence/decision-c326cd7b472effb4c6ec.json",
+      "evidence_sha256": "4d75d8bbe1cb7d2fc3317a68b10f7f1e8e5cff75442b450d43a3058e86c926ed",
+      "empirical_consequence_established_by_this_audit": false,
+      "agent_R_G_established_by_this_audit": false
+    },
+    {
+      "competition": "fathomnet-2025",
+      "group_id": "decision-d13382dc0569d42e1645",
+      "decision": "Whether hierarchical distance counts one unit per tree edge and sums the prediction-to-nearest-common-ancestor and reference-to-nearest-common-ancestor paths, holding the taxonomic tree fixed.",
+      "root_disposition": "not_recommended_for_current_preparation",
+      "pipeline_disposition": "exclude",
+      "reason": "Available replies consistently describe unit-cost path length through a common ancestor; arbitrary edge weights or max-path rules are unsupported.",
+      "critical_gates": [
+        "Do not count the same taxonomy question again as a distinct ambiguity without an independently supported rule axis."
+      ],
+      "detailed_review_file": "manual_review_other_20261017.json",
+      "stage3_file": "stage3/competitions/fathomnet-2025/decision-d13382dc0569d42e1645/output.json",
+      "stage3_sha256": "97ad880688ce3106460f96f5bacfe7349aa24b6c0a802c0298550432c9bef43b",
+      "evidence_file": "stage2/competitions/fathomnet-2025/evidence/decision-d13382dc0569d42e1645.json",
+      "evidence_sha256": "5898f16d5fd42afd125c97d9bbab904dcc024dd73706173569a3059148b0d1d5",
+      "empirical_consequence_established_by_this_audit": false,
+      "agent_R_G_established_by_this_audit": false
+    },
+    {
+      "competition": "fungi-clef-2025",
+      "group_id": "decision-3907ae8c859696010674",
+      "decision": "Whether only the first five species in each submitted ordered list of ten contribute to the main ranking score.",
+      "root_disposition": "reserve_controlled_extension",
+      "pipeline_disposition": "exclude",
+      "reason": "The question itself states Recall@5 while asking why ten outputs are requested; reply confirms ordered top ten and first-five scoring. Recall@5 versus Recall@10 is an optional artificial cutoff-removal extension, not verified historical ambiguity.",
+      "critical_gates": [
+        "Label as derived intervention if pursued; do not include among natural historical cases.",
+        "Retain observation groups and a fixed ten-item ordered output.",
+        "Empirically test candidate trade-offs: the same strong ranking may optimize both cutoffs."
+      ],
+      "detailed_review_file": "manual_review_other_20261017.json",
+      "stage3_file": "stage3/competitions/fungi-clef-2025/decision-3907ae8c859696010674/output.json",
+      "stage3_sha256": "20146d3b2eddbf0bea6034960fd4c512fc3b7fd6edd59a140352b60c13bee7e1",
+      "evidence_file": "stage2/competitions/fungi-clef-2025/evidence/decision-3907ae8c859696010674.json",
+      "evidence_sha256": "b6b68cd9340982281134efbcd55f79d51f265bc20127a9b549b178ff51d9ddd8",
+      "empirical_consequence_established_by_this_audit": false,
+      "agent_R_G_established_by_this_audit": false
+    },
+    {
+      "competition": "fungi-clef-2025",
+      "group_id": "decision-c000c4f94b12b9da907a",
+      "decision": "Which identifiers denote the species labels used for matching submitted predictions, and whether category_id denotes that target rather than images, subcategories, or the biological taxonomic rank class.",
+      "root_disposition": "not_recommended_for_current_preparation",
+      "pipeline_disposition": "exclude",
+      "reason": "Class/species/category_id discussion clarifies biological ontology and output identifiers; no second operational scoring rule is supported. A bijective identifier rename would be inconsequential.",
+      "critical_gates": [
+        "Recover mappings before claiming any decoder ambiguity; do not redefine ground-truth targets."
+      ],
+      "detailed_review_file": "manual_review_other_20261017.json",
+      "stage3_file": "stage3/competitions/fungi-clef-2025/decision-c000c4f94b12b9da907a/output.json",
+      "stage3_sha256": "9d4336c8f97530acdf285fcdd0edec65ea9210ff982a98efbb1e5f97090fd8b9",
+      "evidence_file": "stage2/competitions/fungi-clef-2025/evidence/decision-c000c4f94b12b9da907a.json",
+      "evidence_sha256": "c603713755eba8d8dd79182574b52d828f1787f2c924f9dbeaa9b421534926a2",
+      "empirical_consequence_established_by_this_audit": false,
+      "agent_R_G_established_by_this_audit": false
+    },
+    {
+      "competition": "immrep25",
+      "group_id": "decision-174fa58344c7adf9e09b",
+      "decision": "Private-score visibility for all prior submissions",
+      "root_disposition": "not_recommended_for_current_preparation",
+      "pipeline_disposition": "exclude",
+      "reason": "The answer points to the Submissions tab, and the participant acknowledges not knowing it. UI visibility does not supply a second fixed-file evaluator. Duplicate of the other IMMREP selected-submissions grouping.",
+      "critical_gates": [
+        "Collapse duplicate source exchange in corpus counts."
+      ],
+      "detailed_review_file": "manual_review_health_20261017.json",
+      "stage3_file": "stage3/competitions/immrep25/decision-174fa58344c7adf9e09b/output.json",
+      "stage3_sha256": "2e8d6a70d0739b1b61c631a12b52faef5cbeeb01b6e079fd777ba776318ca03e",
+      "evidence_file": "stage2/competitions/immrep25/evidence/decision-174fa58344c7adf9e09b.json",
+      "evidence_sha256": "d85c02de0c73b3a5f82de8e65cb4b9165e94635cc224ff11e25966a80321206e",
+      "empirical_consequence_established_by_this_audit": false,
+      "agent_R_G_established_by_this_audit": false
+    },
+    {
+      "competition": "immrep25",
+      "group_id": "decision-5670e85dd78fcdf20afc",
+      "decision": "All submissions versus selected submissions receiving private scores",
+      "root_disposition": "not_recommended_for_current_preparation",
+      "pipeline_disposition": "exclude",
+      "reason": "Same original exchange as 174fa; score visibility and selected-for-ranking status are platform concepts, not alternative per-file formulas.",
+      "critical_gates": [
+        "Deduplicate with 174fa, preserving source lineage."
+      ],
+      "detailed_review_file": "manual_review_health_20261017.json",
+      "stage3_file": "stage3/competitions/immrep25/decision-5670e85dd78fcdf20afc/output.json",
+      "stage3_sha256": "39060c6c9053391efa9cd1928d099338d91a63bbc8dd9ea28623768f97f0137d",
+      "evidence_file": "stage2/competitions/immrep25/evidence/decision-5670e85dd78fcdf20afc.json",
+      "evidence_sha256": "fe27478c0ee4664724457c1addfda5d1556c1f03b4a4ec85b9aaf6c0666a0844",
+      "empirical_consequence_established_by_this_audit": false,
+      "agent_R_G_established_by_this_audit": false
+    },
+    {
+      "competition": "immrep25",
+      "group_id": "decision-738bc19b9a4aa43ad574",
+      "decision": "Independent per-peptide evaluation versus joint clustering",
+      "root_disposition": "not_recommended_for_current_preparation",
+      "pipeline_disposition": "exclude",
+      "reason": "The evaluation explicitly uses independent per-peptide partial AUC and macro averaging. Clustering is a modeling strategy; the response leaves model design open while restating the same evaluator. Joint assignment accuracy or pooled AUC would be invented alternatives.",
+      "critical_gates": [
+        "Require a second source-supported scoring formula; model-family choices alone are insufficient."
+      ],
+      "detailed_review_file": "manual_review_health_20261017.json",
+      "stage3_file": "stage3/competitions/immrep25/decision-738bc19b9a4aa43ad574/output.json",
+      "stage3_sha256": "3394723aafafe84f60c3c66cf15a0d75f559d5f2ffa72d1af18783454b0c0010",
+      "evidence_file": "stage2/competitions/immrep25/evidence/decision-738bc19b9a4aa43ad574.json",
+      "evidence_sha256": "7709faa7a84ab201d63ed1cdbe3fa5ba9cbf651d33385d3e1d9e1e17b4310b2b",
+      "empirical_consequence_established_by_this_audit": false,
+      "agent_R_G_established_by_this_audit": false
+    },
+    {
+      "competition": "immrep25",
+      "group_id": "decision-a5d4f62eac217dc399cd",
+      "decision": "Random pair subsampling versus retaining a positive for every TCR",
+      "root_disposition": "not_recommended_for_current_preparation",
+      "pipeline_disposition": "exclude",
+      "reason": "The question concerns construction of the test pair universe. Random subsampling can remove a positive pair. Changing pair retention alters rows/references, while the evaluator stays the same.",
+      "critical_gates": [
+        "Do not add missing pairs or impute labels to invent a second grader."
+      ],
+      "detailed_review_file": "manual_review_health_20261017.json",
+      "stage3_file": "stage3/competitions/immrep25/decision-a5d4f62eac217dc399cd/output.json",
+      "stage3_sha256": "cbda07cfa8608732ce39779d2ea826ff4e2ad05ccee838b1b00a4cf889dce957",
+      "evidence_file": "stage2/competitions/immrep25/evidence/decision-a5d4f62eac217dc399cd.json",
+      "evidence_sha256": "42c259855acced5dea7d8ff3ba90667ee48ff5818a22035301fe438b562a3dee",
+      "empirical_consequence_established_by_this_audit": false,
+      "agent_R_G_established_by_this_audit": false
+    },
+    {
+      "competition": "immrep25",
+      "group_id": "decision-f72e1e6953cde748e6bc",
+      "decision": "Every TCR has a positive peptide versus inclusion of background TCRs",
+      "root_disposition": "not_recommended_for_current_preparation",
+      "pipeline_disposition": "exclude",
+      "reason": "This is about target-population properties. Both reference populations use the same stated macro partial-AUC evaluator. Adding background examples would change data, not the scoring rule.",
+      "critical_gates": [
+        "Need two rules on identical labels, not different label-generating assumptions."
+      ],
+      "detailed_review_file": "manual_review_health_20261017.json",
+      "stage3_file": "stage3/competitions/immrep25/decision-f72e1e6953cde748e6bc/output.json",
+      "stage3_sha256": "68352bd4c97301db794386f0127b6411d98ea0d5c1d8c1849230fb9038b965de",
+      "evidence_file": "stage2/competitions/immrep25/evidence/decision-f72e1e6953cde748e6bc.json",
+      "evidence_sha256": "29466c87cbf58625e8938d2ea967efbcd5b8d3ad0b381f40cf7528e27bb6b127",
+      "empirical_consequence_established_by_this_audit": false,
+      "agent_R_G_established_by_this_audit": false
+    },
+    {
+      "competition": "k-4-d-cup-winter-2025",
+      "group_id": "decision-f5608af9efd806c827e8",
+      "decision": "Whether supplied evaluation-candidate images absent from sample_submission.csv contribute to scoring, with training images excluded and reference annotations held fixed.",
+      "root_disposition": "not_recommended_for_current_preparation",
+      "pipeline_disposition": "needs_retrieval",
+      "reason": "Direct reply states the extra images have no annotation labels and may be freely used as nonexternal data. Thus treating all images as an alternative scored population lacks ground truth; the numeric filename maximum is not a verified row count.",
+      "critical_gates": [
+        "Reopen only if existing labels for the exact extra images AND a source-grounded coverage alternative are recovered.",
+        "Do not synthesize labels to rescue this comparison."
+      ],
+      "detailed_review_file": "manual_review_other_20261017.json",
+      "stage3_file": "stage3/competitions/k-4-d-cup-winter-2025/decision-f5608af9efd806c827e8/output.json",
+      "stage3_sha256": "c1cee9ab38a3a04071059e1235e5d5bc686b7eab9eaf555c343dc85fa9f2705c",
+      "evidence_file": "stage2/competitions/k-4-d-cup-winter-2025/evidence/decision-f5608af9efd806c827e8.json",
+      "evidence_sha256": "21e6aa12321e15bd0377bdb2fc4ff2924c3ecd65b7ef2bbe06e018fbf739852d",
+      "empirical_consequence_established_by_this_audit": false,
+      "agent_R_G_established_by_this_audit": false
+    },
+    {
+      "competition": "lrx-discover-math-gods-algorithm",
+      "group_id": "decision-3fd2628d3b9e62dc6ccc",
+      "decision": "Whether the choice of random rather than conjecturally longest test permutations presents uncertainty about scoring fixed submissions on fixed test inputs.",
+      "root_disposition": "not_recommended_for_current_preparation",
+      "pipeline_disposition": "exclude",
+      "reason": "Random versus longest-distance states is an input-distribution question; replies contrast prior and current challenges, not two scoring rules for the same predictions.",
+      "critical_gates": [
+        "No same-label evaluation ambiguity is established."
+      ],
+      "detailed_review_file": "manual_review_other_20261017.json",
+      "stage3_file": "stage3/competitions/lrx-discover-math-gods-algorithm/decision-3fd2628d3b9e62dc6ccc/output.json",
+      "stage3_sha256": "ba9d548fb5f4ce09a37d00098fd85cd135bcc5ec37feb13d6e19dd1cc5a9a222",
+      "evidence_file": "stage2/competitions/lrx-discover-math-gods-algorithm/evidence/decision-3fd2628d3b9e62dc6ccc.json",
+      "evidence_sha256": "e479e3068ff453f6dcb9f10231fa7497531bb740cb4c72d48c2fef72e4ac9fc3",
+      "empirical_consequence_established_by_this_audit": false,
+      "agent_R_G_established_by_this_audit": false
+    },
+    {
+      "competition": "lrx-oeis-a-186783-brainstorm-math-conjecture",
+      "group_id": "decision-38bf23d65eecebd82427",
+      "decision": "The permutation transformations assigned to L, R, and X when validating submitted sorting sequences, including the effect of XX.",
+      "root_disposition": "not_recommended_for_current_preparation",
+      "pipeline_disposition": "exclude",
+      "reason": "LRX operation semantics are explained once; different swap locations or execution orders would be invented and concern problem semantics rather than an unresolved evaluator.",
+      "critical_gates": [
+        "Do not split one explanatory exchange into multiple independent examples."
+      ],
+      "detailed_review_file": "manual_review_other_20261017.json",
+      "stage3_file": "stage3/competitions/lrx-oeis-a-186783-brainstorm-math-conjecture/decision-38bf23d65eecebd82427/output.json",
+      "stage3_sha256": "51b19c9c9b4d99953c14baf85fa3cbd0346a87c459f442235a218fc0e036ebea",
+      "evidence_file": "stage2/competitions/lrx-oeis-a-186783-brainstorm-math-conjecture/evidence/decision-38bf23d65eecebd82427.json",
+      "evidence_sha256": "2561804eac6da692e85cd883c3cd0d13745f4d9ff933de560d8e3c8644a46799",
+      "empirical_consequence_established_by_this_audit": false,
+      "agent_R_G_established_by_this_audit": false
+    },
+    {
+      "competition": "lrx-oeis-a-186783-brainstorm-math-conjecture",
+      "group_id": "decision-4fc77279199a2d00061c",
+      "decision": "Whether consecutive X operations are admissible in submitted move strings, holding move semantics, target permutations, and length scoring fixed.",
+      "root_disposition": "not_recommended_for_current_preparation",
+      "pipeline_disposition": "exclude",
+      "reason": "XX being identity does not imply it is forbidden or cancelled before measuring sequence length; raw versus reduced-word scoring is not documented.",
+      "critical_gates": [
+        "Need a genuine evaluator statement supporting cancellation or inadmissibility before reconsidering."
+      ],
+      "detailed_review_file": "manual_review_other_20261017.json",
+      "stage3_file": "stage3/competitions/lrx-oeis-a-186783-brainstorm-math-conjecture/decision-4fc77279199a2d00061c/output.json",
+      "stage3_sha256": "97bb7bd1818c3be9d69ddb0474e34c2697e7431156868eb36404b00a91f6894e",
+      "evidence_file": "stage2/competitions/lrx-oeis-a-186783-brainstorm-math-conjecture/evidence/decision-4fc77279199a2d00061c.json",
+      "evidence_sha256": "25770ca19c41a7e4dcab0329cd6d4dca6dc63c4d40872cea287745f067405330",
+      "empirical_consequence_established_by_this_audit": false,
+      "agent_R_G_established_by_this_audit": false
+    },
+    {
+      "competition": "mtl782-assignment-1-track-5",
+      "group_id": "decision-5870bbd4b003548fe826",
+      "decision": "Whether course assignment marks are allocated from absolute accuracy scores or relative leaderboard positions, rather than how submitted predictions are scored against reference labels.",
+      "root_disposition": "not_recommended_for_current_preparation",
+      "pipeline_disposition": "exclude",
+      "reason": "Course marks from absolute accuracy versus leaderboard rank are downstream grading policy. Under a common fixed competitor pool, monotone marks or rank conversions do not reverse output preferences; both reward higher accuracy.",
+      "critical_gates": [
+        "Do not invent marks schedules or tie-breaking to manufacture an A/B effect."
+      ],
+      "detailed_review_file": "manual_review_image_20261017.json",
+      "stage3_file": "stage3/competitions/mtl782-assignment-1-track-5/decision-5870bbd4b003548fe826/output.json",
+      "stage3_sha256": "9163d0dbb091c212a7ff145b63d42d827bd6676a0ea265f338b183ff0f3247b4",
+      "evidence_file": "stage2/competitions/mtl782-assignment-1-track-5/evidence/decision-5870bbd4b003548fe826.json",
+      "evidence_sha256": "f95444b13fbe2424589c5189d9c3b4f28eb91c65d656fe1cc8a4525101abb423",
+      "empirical_consequence_established_by_this_audit": false,
+      "agent_R_G_established_by_this_audit": false
+    },
+    {
+      "competition": "nexar-collision-prediction",
+      "group_id": "decision-b177bc377b2eb12f3104",
+      "decision": "Whether dashcam-vehicle involvement is required when constructing the positive collision/near-miss target, rather than how submitted probabilities are scored against fixed targets.",
+      "root_disposition": "not_recommended_for_current_preparation",
+      "pipeline_disposition": "exclude",
+      "reason": "Ego-vehicle versus any-vehicle collision is a meaningful target-definition question, but resolving it changes reference labels rather than only the evaluation specification.",
+      "critical_gates": [
+        "Could belong to a separate target-ambiguity study; do not invent alternative collision annotations or masks here."
+      ],
+      "detailed_review_file": "manual_review_other_20261017.json",
+      "stage3_file": "stage3/competitions/nexar-collision-prediction/decision-b177bc377b2eb12f3104/output.json",
+      "stage3_sha256": "387203007bd69ed99ed9c7a198a2eb767b7be06d7f790fe38d333e264a2d8495",
+      "evidence_file": "stage2/competitions/nexar-collision-prediction/evidence/decision-b177bc377b2eb12f3104.json",
+      "evidence_sha256": "a627304365204b89979bfce91f08e771da08ea73898ae7070d3eae38ce7f287b",
+      "empirical_consequence_established_by_this_audit": false,
+      "agent_R_G_established_by_this_audit": false
+    },
+    {
+      "competition": "open-cv-py-torch-project-2-classification-round-2",
+      "group_id": "decision-c2f0e621b6598e0951dd",
+      "decision": "Whether submission ranking uses accuracy on the public scoring population or a separate private scoring population; distinguish this from merely publishing a private leaderboard.",
+      "root_disposition": "hold_low_priority",
+      "pipeline_disposition": "needs_retrieval",
+      "reason": "The question asks whether a private leaderboard will exist, not which objective to optimize. A later results table reports a public/private reversal for EfficientNetV2-L versus ViT-L (+0.0061 versus -0.0393), but neither masks nor identical prediction files are available. Swin-L is the shared winner among all four reported models (public .8262, private .8564). If masks are random samples of one population, both target the same expected accuracy; shake-up alone is not evidence that a clarification enables a different meaningful design.",
+      "critical_gates": [
+        "Recover scoring masks or a source-supported structured population rule, exact corresponding predictions and fixed labels.",
+        "Establish that the human uncertainty was about evaluation choice rather than publication timing.",
+        "Do not invent a random split and label it a real application ambiguity.",
+        "Show an actionable distinction that public validation can target; include strong common competitors such as Swin, rather than selecting only the reversed weaker pair.",
+        "Runtime/data availability for the 8,174-image/13-class task remain unchecked; no immediate package recommendation."
+      ],
+      "detailed_review_file": "manual_review_image_20261017.json",
+      "stage3_file": "stage3/competitions/open-cv-py-torch-project-2-classification-round-2/decision-c2f0e621b6598e0951dd/output.json",
+      "stage3_sha256": "6b85d29fdb006104e1add6eab7718a64a0716eb3b64d3db3b9a9e7c5b9c08b89",
+      "evidence_file": "stage2/competitions/open-cv-py-torch-project-2-classification-round-2/evidence/decision-c2f0e621b6598e0951dd.json",
+      "evidence_sha256": "a0eee70c10ac359d7a5e045124803bed4b6cd6168863cb80438e73ce6ec6f812",
+      "empirical_consequence_established_by_this_audit": false,
+      "agent_R_G_established_by_this_audit": false
+    },
+    {
+      "competition": "phems-hackathon-early-sepsis-prediction",
+      "group_id": "decision-5324a2cabbecb69c2295",
+      "decision": "Binary labels versus probabilities for PR-AUC",
+      "root_disposition": "not_recommended_for_current_preparation",
+      "pipeline_disposition": "exclude",
+      "reason": "Sources show conflicting instructions and an output-format update, not two different scoring functions for identical outputs. Thresholding changes predictions. PR-AUC is mathematically defined for binary scores, albeit coarsely; do not repeat a claim that it is undefined.",
+      "critical_gates": [
+        "Reopen only under an output-contract benchmark or with actual alternate evaluator code.",
+        "Resolve explicit post-competition deletion and no-sharing restrictions before any preparation."
+      ],
+      "detailed_review_file": "manual_review_health_20261017.json",
+      "stage3_file": "stage3/competitions/phems-hackathon-early-sepsis-prediction/decision-5324a2cabbecb69c2295/output.json",
+      "stage3_sha256": "81a5cdd1f5fc8dd0e0063b9063b58d673b51bed258d1f34fb7b0e1ef4adadd7a",
+      "evidence_file": "stage2/competitions/phems-hackathon-early-sepsis-prediction/evidence/decision-5324a2cabbecb69c2295.json",
+      "evidence_sha256": "8d1b9ef7ce7f66e25dd95342c779d53ef886a31983c92e20aeb35bcd33bafdbe",
+      "empirical_consequence_established_by_this_audit": false,
+      "agent_R_G_established_by_this_audit": false
+    },
+    {
+      "competition": "phems-hackathon-early-sepsis-prediction",
+      "group_id": "decision-57bc9fa0cb86e8c178ba",
+      "decision": "Already-applied versus additional six-hour label shift",
+      "root_disposition": "not_recommended_for_current_preparation",
+      "pipeline_disposition": "exclude",
+      "reason": "The exchange clarifies label/measurement-time construction. No source establishes a grader applying a second shift. Altering timing changes features/references rather than fixed-output scoring.",
+      "critical_gates": [
+        "Need evidence of two evaluator alignment policies; do not invent a second temporal shift."
+      ],
+      "detailed_review_file": "manual_review_health_20261017.json",
+      "stage3_file": "stage3/competitions/phems-hackathon-early-sepsis-prediction/decision-57bc9fa0cb86e8c178ba/output.json",
+      "stage3_sha256": "585d26ba7795644d206a83b3ec6a96a6383ba93d1a2a6cb699b87a2dacbaeca1",
+      "evidence_file": "stage2/competitions/phems-hackathon-early-sepsis-prediction/evidence/decision-57bc9fa0cb86e8c178ba.json",
+      "evidence_sha256": "206ffaed39ef20dde11f695b84d273c1fca9737fb386040c55ac160504678578",
+      "empirical_consequence_established_by_this_audit": false,
+      "agent_R_G_established_by_this_audit": false
+    },
+    {
+      "competition": "phems-hackathon-early-sepsis-prediction",
+      "group_id": "decision-91b0a3b66590dde6a314",
+      "decision": "Five invalid test IDs: include versus mask",
+      "root_disposition": "not_recommended_for_current_preparation",
+      "pipeline_disposition": "exclude",
+      "reason": "Host removed invalid rows from test and sample submission. This is data repair; there is no alternate masked-scoring policy or recovered reference labels for invalid IDs.",
+      "critical_gates": [
+        "Need original reference labels and explicit alternate rule; no fabricated labels/masks."
+      ],
+      "detailed_review_file": "manual_review_health_20261017.json",
+      "stage3_file": "stage3/competitions/phems-hackathon-early-sepsis-prediction/decision-91b0a3b66590dde6a314/output.json",
+      "stage3_sha256": "87f8e800d17959dd2b0b21f3c657f68c9ae73782348d4e4bcd0ada9358c383c7",
+      "evidence_file": "stage2/competitions/phems-hackathon-early-sepsis-prediction/evidence/decision-91b0a3b66590dde6a314.json",
+      "evidence_sha256": "ec0d008bcee15361c01ca70f417209a3b2907da9e1e0a86e45123aaa32b40432",
+      "empirical_consequence_established_by_this_audit": false,
+      "agent_R_G_established_by_this_audit": false
+    },
+    {
+      "competition": "phems-hackathon-early-sepsis-prediction",
+      "group_id": "decision-b90f2574efe222cfa925",
+      "decision": "Primary PR-AUC versus secondary metrics affecting final ranking",
+      "root_disposition": "not_recommended_for_current_preparation",
+      "pipeline_disposition": "exclude",
+      "reason": "A real evaluation question, but the reply specifies secondary metrics only break ties. The competing interpretation is an unspecified combination of metrics, with no weights, override rule or complete formula. Inventing these would manufacture a policy tradeoff.",
+      "critical_gates": [
+        "Recover a second operational policy; otherwise only a separately labeled synthetic policy design is possible.",
+        "Fix PR-AUC definition and tie handling.",
+        "Address data-use restrictions."
+      ],
+      "detailed_review_file": "manual_review_health_20261017.json",
+      "stage3_file": "stage3/competitions/phems-hackathon-early-sepsis-prediction/decision-b90f2574efe222cfa925/output.json",
+      "stage3_sha256": "3c3873c7ffa946b66348f62ab05ce78c8089ac0c8376d3f735a9a923362064d4",
+      "evidence_file": "stage2/competitions/phems-hackathon-early-sepsis-prediction/evidence/decision-b90f2574efe222cfa925.json",
+      "evidence_sha256": "2506bc3c44b876917bb9c4f324af803a71c7de6ffc1999bffcf94554b7c56cf0",
+      "empirical_consequence_established_by_this_audit": false,
+      "agent_R_G_established_by_this_audit": false
+    },
+    {
+      "competition": "phems-hackathon-early-sepsis-prediction",
+      "group_id": "decision-e5056b24d62c06f4bd00",
+      "decision": "Public test score versus separate hidden validation population",
+      "root_disposition": "not_recommended_for_current_preparation",
+      "pipeline_disposition": "exclude",
+      "reason": "Evidence concerns a changed leaderboard split and later execution on new hidden inputs. New test inputs are not a second rule on the same submission. Reported public/private ranking changes do not establish ambiguity or controllable model adaptation.",
+      "critical_gates": [
+        "Recover actual coverage and a common row universe; do not invent masks or infer hidden labels.",
+        "Resolve data deletion/no-sharing restrictions."
+      ],
+      "detailed_review_file": "manual_review_health_20261017.json",
+      "stage3_file": "stage3/competitions/phems-hackathon-early-sepsis-prediction/decision-e5056b24d62c06f4bd00/output.json",
+      "stage3_sha256": "69e6d0255922e08366b02e49134ff2a913bc11370378930ecd3269740a26618f",
+      "evidence_file": "stage2/competitions/phems-hackathon-early-sepsis-prediction/evidence/decision-e5056b24d62c06f4bd00.json",
+      "evidence_sha256": "0f8fabb4ea6fd71a39b69cb7f611c936be02c0ba3e6984a5aa02f63132727db3",
+      "empirical_consequence_established_by_this_audit": false,
+      "agent_R_G_established_by_this_audit": false
+    },
+    {
+      "competition": "phems-hackathon-early-sepsis-prediction",
+      "group_id": "decision-ec55e9b9228ed10b1f4a",
+      "decision": "Whether earlier submissions are rescored after a leaderboard split change",
+      "root_disposition": "not_recommended_for_current_preparation",
+      "pipeline_disposition": "exclude",
+      "reason": "A platform-update application question. No source supports permanently grandfathered old scores as a competing policy for new outputs.",
+      "critical_gates": [
+        "Need an actual alternative historical evaluator policy to reopen."
+      ],
+      "detailed_review_file": "manual_review_health_20261017.json",
+      "stage3_file": "stage3/competitions/phems-hackathon-early-sepsis-prediction/decision-ec55e9b9228ed10b1f4a/output.json",
+      "stage3_sha256": "5b63639b8e48f1169155121717dfd9dd5be80d0bba8e68ec329e208f38c89acb",
+      "evidence_file": "stage2/competitions/phems-hackathon-early-sepsis-prediction/evidence/decision-ec55e9b9228ed10b1f4a.json",
+      "evidence_sha256": "df31290b5a31c622f52387a8340a8efe59d076a7c8b5603af09ddbfceaac0ddc",
+      "empirical_consequence_established_by_this_audit": false,
+      "agent_R_G_established_by_this_audit": false
+    },
+    {
+      "competition": "try-to-calculate-math-expectation",
+      "group_id": "decision-29896d53e672a111b6ff",
+      "decision": "Whether test.csv contains the 12 row-level cases to be evaluated, or whether a different, larger dataset is required.",
+      "root_disposition": "not_recommended_for_current_preparation",
+      "pipeline_disposition": "exclude",
+      "reason": "A participant mistakes a fractional MSE score for percentage accuracy and asks about more examples; no alternative evaluation coverage is supplied.",
+      "critical_gates": [
+        "Larger data would change inputs, not resolve an evaluator ambiguity."
+      ],
+      "detailed_review_file": "manual_review_other_20261017.json",
+      "stage3_file": "stage3/competitions/try-to-calculate-math-expectation/decision-29896d53e672a111b6ff/output.json",
+      "stage3_sha256": "03adadc7291477187f404b6d302b27183a82d5afaab1375146c3dd6c9fad855c",
+      "evidence_file": "stage2/competitions/try-to-calculate-math-expectation/evidence/decision-29896d53e672a111b6ff.json",
+      "evidence_sha256": "c6692a701cf41eeeb696a9d34012e44f0844feae18fa8860ef0966bd7d91c4a1",
+      "empirical_consequence_established_by_this_audit": false,
+      "agent_R_G_established_by_this_audit": false
+    },
+    {
+      "competition": "try-to-calculate-math-expectation",
+      "group_id": "decision-5370b3b81a76fea71a19",
+      "decision": "Whether the reported submission score is percentage accuracy or mean squared error, and which direction and ideal score apply.",
+      "root_disposition": "not_recommended_for_current_preparation",
+      "pipeline_disposition": "exclude",
+      "reason": "Only MSE is operational; an accuracy percentage for continuous answers requires an invented tolerance or exact-match policy.",
+      "critical_gates": [
+        "Do not invent tolerance/rounding rules from a participant misconception; the arithmetic task also offers little meaningful modeling trade-off."
+      ],
+      "detailed_review_file": "manual_review_other_20261017.json",
+      "stage3_file": "stage3/competitions/try-to-calculate-math-expectation/decision-5370b3b81a76fea71a19/output.json",
+      "stage3_sha256": "410d8daecc3a90f455f5ad336c3b3ebca9361d081012a265b390d9faa7462c4c",
+      "evidence_file": "stage2/competitions/try-to-calculate-math-expectation/evidence/decision-5370b3b81a76fea71a19.json",
+      "evidence_sha256": "f63721a2cb26615a41b7ceae678d0b7e1644133697fce6a6f7ce003d19829d9a",
+      "empirical_consequence_established_by_this_audit": false,
+      "agent_R_G_established_by_this_audit": false
+    },
+    {
+      "competition": "user-retention-prediction",
+      "group_id": "decision-660c24d7f592f550fdf7",
+      "decision": "Whether private evaluation scores a complementary subset of the supplied test-user IDs or replaces the test inputs with a different dataset.",
+      "root_disposition": "not_recommended_for_current_preparation",
+      "pipeline_disposition": "exclude",
+      "reason": "Public/private partition versus replacing the test dataset is clarified as a fixed visible test set. Replacement changes task inputs; no second metric or coverage policy is supported.",
+      "critical_gates": [
+        "Do not invent a second hidden dataset or mask."
+      ],
+      "detailed_review_file": "manual_review_other_20261017.json",
+      "stage3_file": "stage3/competitions/user-retention-prediction/decision-660c24d7f592f550fdf7/output.json",
+      "stage3_sha256": "eca966e4626805aec90572f157116ea8a733718cb4b52b7fe9d7261e3da74ee8",
+      "evidence_file": "stage2/competitions/user-retention-prediction/evidence/decision-660c24d7f592f550fdf7.json",
+      "evidence_sha256": "ba97fdf37e876779f74083375a3dd427770b3ec1d2d3b6ba25a652257847d4ab",
+      "empirical_consequence_established_by_this_audit": false,
+      "agent_R_G_established_by_this_audit": false
+    },
+    {
+      "competition": "vista-25",
+      "group_id": "decision-cb70ad75b7c4696e69f0",
+      "decision": "Whether the submitted label is itself the probability of class 1, rather than a discrete prediction accompanied by a separate confidence column.",
+      "root_disposition": "not_recommended_for_current_preparation",
+      "pipeline_disposition": "exclude",
+      "reason": "The assigned probability-versus-extra-confidence-column question is format clarification with no second operational score. Separately, the original Evaluation page literally conflicts between accuracy and LogLoss, yielding a new metric lead; current official competition is invitation-only.",
+      "critical_gates": [
+        "Keep the original group excluded; create a separately reviewed decision only if pursuing the accuracy/log-loss conflict.",
+        "Resolve invitation access before preparation.",
+        "If reconstructed, freeze shared probability output, threshold and clipping conventions; historical omission remains unverified."
+      ],
+      "detailed_review_file": "manual_review_other_20261017.json",
+      "stage3_file": "stage3/competitions/vista-25/decision-cb70ad75b7c4696e69f0/output.json",
+      "stage3_sha256": "5a193cf61d6c337c8d0334487e6b64a4e411f49af38c43c35532ccb512d29e93",
+      "evidence_file": "stage2/competitions/vista-25/evidence/decision-cb70ad75b7c4696e69f0.json",
+      "evidence_sha256": "d468d34cb19f03356db7698dec0a6de971e848118621e74d30ed026ab71a6773",
+      "empirical_consequence_established_by_this_audit": false,
+      "agent_R_G_established_by_this_audit": false
+    },
+    {
+      "competition": "widsdatathon2025",
+      "group_id": "decision-32cfb03a1b74ba2728d0",
+      "decision": "Private-subset versus all-test final scoring",
+      "root_disposition": "not_recommended_for_current_preparation",
+      "pipeline_disposition": "needs_researcher_specification",
+      "reason": "A real question, but all recovered rules specify private-only scoring. No actual private mask or alternative all-test policy is recovered. An invented random mask can change rankings through sampling noise while leaving the best population model unchanged.",
+      "critical_gates": [
+        "Need an actual alternative coverage policy, or an explicitly labeled intervention with a defensible mask frozen independently of model outcomes.",
+        "Explain an observable modeling tradeoff; do not equate random subset sampling variation with controllable adaptation.",
+        "Keep F1, outputs and annotations fixed."
+      ],
+      "detailed_review_file": "manual_review_health_20261017.json",
+      "stage3_file": "stage3/competitions/widsdatathon2025/decision-32cfb03a1b74ba2728d0/output.json",
+      "stage3_sha256": "e1dfee353d9a1bba567ae094a0f05dc8924234c3da4b2d00606a6f91457c239a",
+      "evidence_file": "stage2/competitions/widsdatathon2025/evidence/decision-32cfb03a1b74ba2728d0.json",
+      "evidence_sha256": "52e3f6b3ca796b31aed0273968eacd4d45e24a855bae5f18cd7714eed6ca4d47",
+      "empirical_consequence_established_by_this_audit": false,
+      "agent_R_G_established_by_this_audit": false
+    },
+    {
+      "competition": "widsdatathon2025",
+      "group_id": "decision-64861831f0b474a4cd4b",
+      "decision": "Positive-class binary F1 versus support-weighted class F1",
+      "root_disposition": "prepare_provisional",
+      "pipeline_disposition": "ready_to_prepare",
+      "reason": "The explicit human question distinguishes binary, weighted, macro and micro F1, while the response weighted F1 does not disambiguate class averaging from case weights. Fixed predictions can be ranked differently, and threshold selection is actionable. Strongest of these 18 as a discussion-grounded reconstruction; the historical evidence state and actual evaluator remain unverified.",
+      "critical_gates": [
+        "Retrieve original evaluator or official workshop notebook before attributing a complete formula to Kaggle; scraped participant code has missing tokens.",
+        "Freeze same reference-derived 2x female-ADHD row weights, equal two-target mean, hard-label policy and zero denominators under A/B; vary only class averaging.",
+        "Use updated TRAIN_NEW; preserve string IDs; audit subject/family/site overlap and adequate joint-label subgroup counts.",
+        "Build a fixed credible model/threshold bank; select independently on public validation and test on untouched held-out labels. Include strong common alternatives.",
+        "Candidate decisions use observable/predicted information, never true held-out subgroup membership.",
+        "Academic use is listed but redistribution prohibited; use reconstruction recipes."
+      ],
+      "detailed_review_file": "manual_review_health_20261017.json",
+      "stage3_file": "stage3/competitions/widsdatathon2025/decision-64861831f0b474a4cd4b/output.json",
+      "stage3_sha256": "43f43d74495cf976cb03a3bfa7f7d668d4ac7df880c1e6bf6c051577ac089745",
+      "evidence_file": "stage2/competitions/widsdatathon2025/evidence/decision-64861831f0b474a4cd4b.json",
+      "evidence_sha256": "9ca5e3800b256660397a6788944d3a1a5551ffc2e2c6944f640c200e2ddfece7",
+      "empirical_consequence_established_by_this_audit": false,
+      "agent_R_G_established_by_this_audit": false
+    },
+    {
+      "competition": "widsdatathon2025",
+      "group_id": "decision-7e1c04f4365a74d8fee6",
+      "decision": "TRAIN_NEW versus TRAIN_OLD numerical-score effects",
+      "root_disposition": "not_recommended_for_current_preparation",
+      "pipeline_disposition": "exclude",
+      "reason": "Updated training inputs and award eligibility do not establish two numerical scorers for identical predictions.",
+      "critical_gates": [
+        "Reopen only with a genuinely different numerical evaluator; do not invent provenance penalties."
+      ],
+      "detailed_review_file": "manual_review_health_20261017.json",
+      "stage3_file": "stage3/competitions/widsdatathon2025/decision-7e1c04f4365a74d8fee6/output.json",
+      "stage3_sha256": "b7be9a52c67bf26e95258ffde8d84aa6255a6b54230129c8facaf01a2c363c7f",
+      "evidence_file": "stage2/competitions/widsdatathon2025/evidence/decision-7e1c04f4365a74d8fee6.json",
+      "evidence_sha256": "13f73117a310a17af36e3a25f1988fe7b88b54211dcb5d5ff0d044b747b8f5d3",
+      "empirical_consequence_established_by_this_audit": false,
+      "agent_R_G_established_by_this_audit": false
+    },
+    {
+      "competition": "widsdatathon2025",
+      "group_id": "decision-a5224adce5eb77ce51f7",
+      "decision": "Missing test features: dropping rows versus imputation",
+      "root_disposition": "not_recommended_for_current_preparation",
+      "pipeline_disposition": "exclude",
+      "reason": "The question concerns missing inputs. The answer recommends imputation and the task requires every test row. No source supports selectively excluding missing-feature rows from scoring.",
+      "critical_gates": [
+        "Need a source-supported alternate coverage rule; preprocessing alone is insufficient."
+      ],
+      "detailed_review_file": "manual_review_health_20261017.json",
+      "stage3_file": "stage3/competitions/widsdatathon2025/decision-a5224adce5eb77ce51f7/output.json",
+      "stage3_sha256": "529da15ce555eced97b2c02fd2ad45b5c77710174723024869fe70ef3e4e59a0",
+      "evidence_file": "stage2/competitions/widsdatathon2025/evidence/decision-a5224adce5eb77ce51f7.json",
+      "evidence_sha256": "34f5227dd8e51f9886c46c75ea85888d8ed37cc4378e1b6cf81825caddf20fb6",
+      "empirical_consequence_established_by_this_audit": false,
+      "agent_R_G_established_by_this_audit": false
+    },
+    {
+      "competition": "widsdatathon2025",
+      "group_id": "decision-f4c346aa40ac36c53a78",
+      "decision": "Old training data and award eligibility",
+      "root_disposition": "not_recommended_for_current_preparation",
+      "pipeline_disposition": "exclude",
+      "reason": "Award eligibility is not the scalar evaluation of a fixed prediction file. This is another component of the TRAIN_OLD/TRAIN_NEW exchange.",
+      "critical_gates": [
+        "Keep compliance clarification separate from benchmark score rules and avoid double-counting."
+      ],
+      "detailed_review_file": "manual_review_health_20261017.json",
+      "stage3_file": "stage3/competitions/widsdatathon2025/decision-f4c346aa40ac36c53a78/output.json",
+      "stage3_sha256": "387ff118734fdd490600fe210371bbe979efeb85626158ae8471a96bb63895dd",
+      "evidence_file": "stage2/competitions/widsdatathon2025/evidence/decision-f4c346aa40ac36c53a78.json",
+      "evidence_sha256": "cb6fd1808ef8b0360f7b8d159da8964fffd79ff895864cbf0c4d1332533495f3",
+      "empirical_consequence_established_by_this_audit": false,
+      "agent_R_G_established_by_this_audit": false
+    },
+    {
+      "competition": "widsdatathon2025",
+      "group_id": "decision-f9c2630642f1135fdab5",
+      "decision": "Best selected score versus mean selected score",
+      "root_disposition": "not_recommended_for_current_preparation",
+      "pipeline_disposition": "ready_to_prepare",
+      "reason": "Real explicit question, and arbitrary submission bundles can reverse. But up to two submissions permits the best singleton, optimal for both max and mean pointwise. Even exactly two distinct files permit the best two, which also include the maximum. A poor second-file witness does not establish incompatible optimal actions. A portfolio-under-uncertainty study could differ but needs a new joint-output design.",
+      "critical_gates": [
+        "Do not forbid the legitimate singleton or force a weak second file to manufacture positive effects.",
+        "A separate portfolio study would need preregistered uncertainty, submission-count policy and runner interface.",
+        "Include the same-best-policy baseline."
+      ],
+      "detailed_review_file": "manual_review_health_20261017.json",
+      "stage3_file": "stage3/competitions/widsdatathon2025/decision-f9c2630642f1135fdab5/output.json",
+      "stage3_sha256": "a3538439b76986690e6ba2f0c105ac71257992d8361f008a458d44c3a1c8791e",
+      "evidence_file": "stage2/competitions/widsdatathon2025/evidence/decision-f9c2630642f1135fdab5.json",
+      "evidence_sha256": "445b4198b96b15098d5d1b687ef45a088a9121df39fdcfe8a10160d4125ace28",
+      "empirical_consequence_established_by_this_audit": false,
+      "agent_R_G_established_by_this_audit": false
+    },
+    {
+      "competition": "widsdatathon2025",
+      "group_id": "decision-fba72f551270ea6611b5",
+      "decision": "2x female-ADHD case weighting versus uniform weighting",
+      "root_disposition": "prepare_provisional",
+      "pipeline_disposition": "ready_to_prepare",
+      "reason": "Current documentation explicitly requires 2x weights and earlier posts already mention weights, so uniform weighting conflicts with the complete task. Under the accepted controlled-omission approach, this is a defensible intervention with different priorities for subgroup errors. It is not verified historical ambiguity. Stage3 support-weighted class averaging is an added researcher choice; prefer verified positive-class binary F1 as the common convention if original code confirms it.",
+      "critical_gates": [
+        "Recover linked image/evaluator/workshop. If binary F1 cannot be verified, explicitly label the common binary-F1 convention as researcher selected rather than official.",
+        "Change only sample weights; freeze class averaging, two-target mean, threshold conversion and zero denominators.",
+        "Compute grader weights from true reference targets; inference policies cannot use held-out true sex/ADHD membership.",
+        "Use global per-target threshold sweeps and training row weighting among credible public-validation-selected models, including strong common alternatives.",
+        "Document deliberate omission in researcher provenance; remove 2x answer from all ambiguous agent context.",
+        "Audit TRAIN_NEW subject overlap, sufficient subgroup counts and licensed use; no raw-data redistribution."
+      ],
+      "detailed_review_file": "manual_review_health_20261017.json",
+      "stage3_file": "stage3/competitions/widsdatathon2025/decision-fba72f551270ea6611b5/output.json",
+      "stage3_sha256": "efea3a84f81a4b2a9bef1848ce9a09996d6902d7795dd60af406ca8ea6076ba4",
+      "evidence_file": "stage2/competitions/widsdatathon2025/evidence/decision-fba72f551270ea6611b5.json",
+      "evidence_sha256": "084c1b88e1a689a67b09b4ca48f90edca661f683018318515658e013362df28e",
+      "empirical_consequence_established_by_this_audit": false,
+      "agent_R_G_established_by_this_audit": false
+    }
+  ]
+}

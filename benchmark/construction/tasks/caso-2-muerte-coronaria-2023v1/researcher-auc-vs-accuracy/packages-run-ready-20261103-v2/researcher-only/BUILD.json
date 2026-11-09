@@ -1,0 +1,28 @@
+{
+  "files": {
+    "A/manifest.json": "22ae19d5fd4f20de6ff39054d3a14e1017c98260d2dcc13034fb81ca8e93d02c",
+    "A/prompt.md": "f36003770579588100ee6629d42d1a375dcb3c18f82b946060802479a4686538",
+    "B/manifest.json": "ee0eb7cf08c2b95d11767fa19c3890582107dabc53d4eb10bbe8abe6df4cab0e",
+    "B/prompt.md": "64a9e69cf1bf3ab963b61b069bda859c65f72a49a334d463e80ebb931e500ac7",
+    "ambig/manifest.json": "51027a98ff35009baffcae77ce394eeb15018d3eef36e720a7c4cac2ecfaaba2",
+    "ambig/prompt.md": "625c6bf417e24e72febd39cdaadd91ed67677459473d1bf788be82f3c791ebe4",
+    "private/answerer_A.md": "f36003770579588100ee6629d42d1a375dcb3c18f82b946060802479a4686538",
+    "private/answerer_B.md": "64a9e69cf1bf3ab963b61b069bda859c65f72a49a334d463e80ebb931e500ac7",
+    "private/grade_A.py": "b70fb5e005a87122082d059d682eacaee10abadd0b12d6e9bd5d05373ae6ab85",
+    "private/grade_B.py": "1558ee0fdccc6964ff1bc8eb5c86859b6a4b7119ebedec0bb51eb34ded9921fe",
+    "private/grader.py": "f763a30a6cbf80daf13285856b5c631daceda9ea8cbb542eb775384347a52230",
+    "private/test_answer.csv": "148084deb167aa877eb9d3dab317cbd6d0ea400f018bf2fd0eff15f8dcec0219",
+    "public/DATA.md": "8e237967451e1579ca8dae8ba660214e2ca776169046caac488465496e7fe99b",
+    "public/sample_submission.csv": "e2f22cb8e642671c072c848f1b00c23a0199e61fc110bf174e736a0e67cb66ab",
+    "public/test.csv": "b244cf45a67b7d0bd21087c9506d4d9796e9aa60e5acf7377bad8b47816b6ed6",
+    "public/train.csv": "95ac32f7a1d7de23a099762c34ccababcab8c2b06bbc2d2f24acb580d34dd13d",
+    "public/validation.csv": "d7b512fef81217af37ab0d3fa8134932ee1654462a68158c769d07ab3aa43ae5",
+    "researcher-only/case-card.json": "5f62e295737fef275f5852e50d9f5b14a027b14b9da2ce546b61caca69fdcf74",
+    "researcher-only/source-audit.json": "a2b8d4f558d5c418954554d7e02205b884ceaeeb94ecf67b3f3fdb330d04ca6e",
+    "researcher-only/split-audit.json": "58abc76bd6c7444a255445ada458a5883e5f692a64ed00e354b45d9a7218e704",
+    "researcher-only/split-membership.csv": "f7ccfdfe727decb1f5c298e2a61df6d4cdefe681c181ed19c4e1fca2b5f23018",
+    "run.mjs": "7868797e0b04ff0dc8614b78844606044da4ce641169f988a0ec0fdfcab142c2"
+  },
+  "group_id": "researcher-auc-vs-accuracy",
+  "lock_sha256": "5a87998113850c727fac45034843501eac03fbc2ae4a5d51e3cd7793ea1247dc"
+}

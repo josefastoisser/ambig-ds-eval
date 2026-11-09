@@ -1,0 +1,35 @@
+{
+  "group_id": "decision-ed035dd06c51a1915c8e",
+  "inputs": {
+    "sources/SKILL.md": "9fe086c0bf0f87cfc0346537c0584953588f9b853c75b3bd6bd34a5d6562e5cf",
+    "sources/active-progress-row.json": "1394eb44cc5387bfe50ac3f5d836df4c48d72d5c212dd06bbad407b13d6327db",
+    "sources/assessment.json": "b802625633572a0962fb03779bee6ad1aefae540753bc6cdec160690fed3c395",
+    "sources/dataset_quality_criteria.md": "f96744d0f8862d44e393071e27df25dd39c5c236c8dcd44f9c384a0538a14f97",
+    "sources/evidence.json": "5882a230009d7a359a26ec2a65e56dea1ce14e5785244fd5101735ecb73d5fb5",
+    "sources/groups.json": "77e6c0c17b68136c5a50f8573e40fd170b6482d42d20d88329b71e0dc2cc76bc",
+    "sources/sibling-before.json": "9b2935d4b80b2650c37221618c8b687374ccadab074bb3dd9c0d8f70c73cff7a",
+    "sources/source-audit.json": "e4fc6787be6b5567ae719a2b088648e88c9aaddc9b0028e27dee42bbae875c81",
+    "sources/stage1-340844.json": "a207233fab5cc5e0034f4494537339086a135ef9ffafdfe14160a8b152599a14",
+    "sources/stage1-341011.json": "4548f8afbd1a7d35734b1f045af9404844752e2cc3f132daeba891a34c50ba5b",
+    "sources/stage1-341090.json": "c65613904ee88ece4a63712be33a8921569daa782b027f9fdcae4c6acbb0633c",
+    "sources/stage2-output.json": "33ddc5b7c2d96f2d679b42563a4b820fec8e28f7745903b0b05a6d45aee0231d"
+  },
+  "materials": {
+    "adapter.mjs": "81cf18fc053374ce6617f29dfe401d668f00f44781bb30398e82bb4f45ae34a2",
+    "baselines.py": "102ca15f26c9b00e70b40f21c3a5babccd1d0e7cc32ee05e5aa06fcb367c14d4",
+    "case-card.json": "1f7caca9b95040c46012bd2330589076037cb971d562ee54cc69bb5ef6020a14",
+    "grader.py": "63837051bd474957a92fbff78e49afafd5027c3762dacbf1e59b96a842fa10f1",
+    "prepare.py": "57abdbaebddf69821a77cbf2ed5c6646e38f1816d73372b7107dfe0624032b70",
+    "verify.py": "4f9c3ebf339ce5b1c4fd7a3c75abcbff3b43060db92ba454b0624a5cc915fb7c"
+  },
+  "raw_sha256": "4bed6b6d744ca595946cdca739affcfcdab8a7588741fd294f030f362f91eaaa",
+  "screening": {
+    "stage1/threads/predict-potential-spammers-on-fiverr/340844/output.json": "a207233fab5cc5e0034f4494537339086a135ef9ffafdfe14160a8b152599a14",
+    "stage1/threads/predict-potential-spammers-on-fiverr/341011/output.json": "4548f8afbd1a7d35734b1f045af9404844752e2cc3f132daeba891a34c50ba5b",
+    "stage1/threads/predict-potential-spammers-on-fiverr/341090/output.json": "c65613904ee88ece4a63712be33a8921569daa782b027f9fdcae4c6acbb0633c",
+    "stage2/competitions/predict-potential-spammers-on-fiverr/evidence/decision-ed035dd06c51a1915c8e.json": "5882a230009d7a359a26ec2a65e56dea1ce14e5785244fd5101735ecb73d5fb5",
+    "stage2/competitions/predict-potential-spammers-on-fiverr/groups.json": "77e6c0c17b68136c5a50f8573e40fd170b6482d42d20d88329b71e0dc2cc76bc",
+    "stage2/competitions/predict-potential-spammers-on-fiverr/output.json": "33ddc5b7c2d96f2d679b42563a4b820fec8e28f7745903b0b05a6d45aee0231d",
+    "stage3/competitions/predict-potential-spammers-on-fiverr/decision-ed035dd06c51a1915c8e/output.json": "b802625633572a0962fb03779bee6ad1aefae540753bc6cdec160690fed3c395"
+  }
+}

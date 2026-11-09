@@ -1,0 +1,107 @@
+{
+  "baseline": "Original sample constant[0,1e8] and train-only unconditional quantiles retained; strong models satisfying both rules are never removed.",
+  "blends": [
+    {
+      "members": [
+        "hist_raw31",
+        "hist_log31"
+      ],
+      "name": "blend_raw_log"
+    },
+    {
+      "members": [
+        "hist_log31",
+        "hist_log63"
+      ],
+      "name": "blend_log"
+    }
+  ],
+  "calibration": "Separate coordinate groups. Exact ceil((n+1)*coverage) finite-sample order statistic (capped at n); CQR expansion floored at0; residual conformal in fitted raw/log target space. No exchangeability/held-out coverage guarantee claimed.",
+  "calibration_levels": [
+    0.85,
+    0.875,
+    0.9,
+    0.925,
+    0.95,
+    0.975
+  ],
+  "categorical_features": [
+    "sale_warning",
+    "join_status",
+    "city",
+    "zoning",
+    "subdivision",
+    "submarket",
+    "area",
+    "present_use"
+  ],
+  "conformal_width_multipliers": [
+    0.85,
+    1.0,
+    1.05,
+    1.15,
+    1.3
+  ],
+  "hist_parameters": {
+    "early_stopping": false,
+    "l2_regularization": 10.0,
+    "learning_rate": 0.07,
+    "max_iter": 220,
+    "min_samples_leaf": 30,
+    "random_state": 2026
+  },
+  "point_models": [
+    {
+      "leaves": 31,
+      "log_target": false,
+      "name": "hist_point_raw31"
+    },
+    {
+      "leaves": 31,
+      "log_target": true,
+      "name": "hist_point_log31"
+    }
+  ],
+  "preprocessing": "Train-only top128 category encoding, missing/other=-1; train-only median imputation; year/month/epoch-day from sale_date, no IDs as features.",
+  "quantile_models": [
+    {
+      "leaves": 15,
+      "log_target": false,
+      "name": "hist_raw15"
+    },
+    {
+      "leaves": 31,
+      "log_target": false,
+      "name": "hist_raw31"
+    },
+    {
+      "leaves": 31,
+      "log_target": true,
+      "name": "hist_log31"
+    },
+    {
+      "leaves": 63,
+      "log_target": true,
+      "name": "hist_log63"
+    }
+  ],
+  "seed": 2026,
+  "selection": "Identical full bank for A and B. Public validation only: A smallest raw mean Winkler; B greatest reconstructed qualification utility; lexical ties. No refit, no post-holdout changes.",
+  "threads": 2,
+  "width_multipliers": [
+    0.7,
+    0.8,
+    0.85,
+    0.9,
+    0.95,
+    1.0,
+    1.025,
+    1.05,
+    1.1,
+    1.2,
+    1.35,
+    1.5,
+    1.75,
+    2.0
+  ]
+}

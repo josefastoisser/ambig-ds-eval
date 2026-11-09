@@ -1,0 +1,10 @@
+{
+  "competition_id": "fathomnet-2025",
+  "group_id": "decision-607fbb1a3d289eca9a46",
+  "package": "A",
+  "public": "../public",
+  "submission_columns": [
+    "annotation_id",
+    "concept_name"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "competition_id": "IPM3211-City-Heat-Noise",
+  "groups": [
+    {
+      "evaluation_decision": "Whether evaluation requires predictions for all four target columns or permits predicting only thermal comfort.",
+      "candidate_uids": [
+        "IPM3211-City-Heat-Noise::457245::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Rules applicable when the question was asked on 2023-11-23T17:37:47.770Z; rule-period boundaries and contemporaneous task-page versions are not established."
+      },
+      "additional_thread_ids": [
+        "453587"
+      ],
+      "document_source_ids": [
+        "IPM3211-City-Heat-Noise:page:0:data-description",
+        "IPM3211-City-Heat-Noise:page:1:Description",
+        "IPM3211-City-Heat-Noise:page:3:Evaluation",
+        "IPM3211-City-Heat-Noise:page:4:Useful Links"
+      ],
+      "uncertainty_notes": [
+        "Keep this as one target-coverage decision. The reply's statement about averaging four column scores supports the requirement but does not establish a separate human question about aggregation.",
+        "Thread 453587, titled 'Incorrect Link', is a metadata-based retrieval suggestion for possible documentation-access context; its relevance to the evaluation requirement is unconfirmed.",
+        "The supplied reply answers the question, but whether the requirement was documented and accessible at question time remains for Stage 3."
+      ],
+      "missing_evidence": [
+        "A dated version or publication history of the Evaluation page establishing what it stated before the question was asked.",
+        "The timestamp and surrounding context of reply IPM3211-City-Heat-Noise:thread:457245:2536056.",
+        "The contents of thread 453587 to establish whether the incorrect link affected access to relevant task or evaluation documentation."
+      ],
+      "group_id": "decision-40dca05913a773706913"
+    }
+  ],
+  "unassigned_candidates": [],
+  "grouping_notes": [
+    "All supplied candidates are assigned. No cross-candidate merge or compound-question split is required.",
+    "All three inventoried threads have complete Stage 1 screening, and the topic listing is reported complete.",
+    "Document publication and version dates are unavailable; retrieval dates do not establish historical availability.",
+    "Document selections identify potentially relevant sources, not verified contents beyond the supplied quotations; assembly should retain all supplied task pages."
+  ],
+  "grouping_identity": "d5d8ba2ff46f845357f77c23d66fe27f57c8e0c23c3f958d1a77740b21abf89f",
+  "source_stage1_complete": true
+}

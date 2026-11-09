@@ -1,0 +1,40 @@
+{
+  "id": 57228,
+  "ref": "https://www.kaggle.com/competitions/2023-mlmathematical-foundation-of-sia",
+  "title": "2023 ML&Mathematical Foundation of SIA",
+  "url": "https://www.kaggle.com/competitions/2023-mlmathematical-foundation-of-sia",
+  "description": "2023年沈阳自动化研究所的机器学习和数学基础课程作业",
+  "organizationName": null,
+  "organizationRef": null,
+  "category": "Community",
+  "reward": "Kudos",
+  "tags": [
+    {
+      "ref": "mean absolute error",
+      "name": "mean absolute error",
+      "description": "Mean absolute error regression loss. See https://scikit-learn.org/stable/modules/generated/sklearn.metrics.mean_absolute_error.html",
+      "fullPath": "",
+      "competitionCount": 0,
+      "datasetCount": 0,
+      "scriptCount": 0,
+      "totalCount": 0
+    }
+  ],
+  "deadline": "2023-08-25T23:59:00.000Z",
+  "kernelCount": 0,
+  "teamCount": 43,
+  "userHasEntered": false,
+  "userRank": null,
+  "mergerDeadline": "2023-08-25T23:59:00.000Z",
+  "newEntrantDeadline": null,
+  "enabledDate": "2023-07-10T08:10:37.290Z",
+  "maxDailySubmissions": 20,
+  "maxTeamSize": 1,
+  "evaluationMetric": "Mean Absolute Error",
+  "awardsPoints": false,
+  "isKernelsSubmissionsOnly": false,
+  "submissionsDisabled": false,
+  "thumbnailImageUrl": null,
+  "hostName": "",
+  "dateCreated": "2023-07-10T02:35:34.057Z"
+}

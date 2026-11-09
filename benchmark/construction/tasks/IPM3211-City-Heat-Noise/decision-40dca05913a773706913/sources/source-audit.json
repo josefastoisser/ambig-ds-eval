@@ -1,0 +1,28 @@
+{
+  "date": "2026-11-02",
+  "active_run": "screening-2022-2023-sol-4000-prepared-20261101T162155Z/batch-2",
+  "queue_status": "No preparation_queues in active run; exact active progress row/groups/assessment used.",
+  "snapshots": "Original pages/discussions preserved in evidence.json, full assessment/corrections and Stage1/2 retained.",
+  "web_attempts": [
+    {
+      "url": "https://www.kaggle.com/code/mariofrei/ipm3211-base-analysis-and-model-example",
+      "status": "inaccessible via web tool; contents not claimed inspected"
+    },
+    {
+      "url": "https://www.kaggle.com/code/ponybiam/ipm3211-ml-tuning-and-feature-engineering",
+      "status": "inaccessible via web tool; contents not claimed inspected"
+    },
+    {
+      "url": "https://www.kaggle.com/competitions/IPM3211-City-Heat-Noise/overview/Evaluation",
+      "status": "inaccessible via web tool; contents not claimed inspected"
+    }
+  ],
+  "external_search": "Exact competition/notebook searches returned no results. No verified role or historical version recovered.",
+  "corrections": [
+    "Reply timestamp/context now known; role unknown.",
+    "Visualization link complaint is unrelated to evaluation-document access.",
+    "Current official Evaluation specifies mean-four accuracy and complete outputs; historical availability unknown.",
+    "Published submission example has one extra Public field in second example row; raw ZIP has no sample. Freeze complete ID-plus-four schema."
+  ],
+  "license": "No explicit data redistribution license recovered. Local rebuild route: user-supplied original Kaggle ZIP; public redistribution and privacy review pending."
+}

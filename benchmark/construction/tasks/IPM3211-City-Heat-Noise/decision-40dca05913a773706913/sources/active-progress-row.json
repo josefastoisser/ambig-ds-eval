@@ -1,0 +1,24 @@
+[
+  {
+    "competition_id": "IPM3211-City-Heat-Noise",
+    "group_id": "decision-40dca05913a773706913",
+    "evaluation_decision": "Whether evaluation requires predictions for all four target columns or permits predicting only thermal comfort.",
+    "candidate_count": 1,
+    "status": "complete",
+    "requested_model": "openai_gpt61_sol",
+    "returned_model": "openai_gpt61_sol",
+    "assessment_path": "stage3/competitions/IPM3211-City-Heat-Noise/decision-40dca05913a773706913/output.json",
+    "evidence_path": "stage2/competitions/IPM3211-City-Heat-Noise/evidence/decision-40dca05913a773706913.json",
+    "human_question": "observed",
+    "ambiguity": "insufficient_evidence",
+    "reconstruction": "ready_to_prepare",
+    "consequence": "illustrative_witness_only",
+    "rq1_recommendation": "include_after_human_review",
+    "pilot_recommendation": "ready_to_prepare",
+    "historical_verification": "partial",
+    "reconstruction_route": "researcher_intervention",
+    "preparation_priority": "high",
+    "priority_reason": "The page and reply support four-target scoring; the participant's thermal-only focus supports a narrower scoring family for an explicitly labeled researcher intervention. Both masks are concrete and can be compared on identical complete outputs and fixed annotations. The inference from one-column prediction to thermal-only scoring, retention of the complete schema, and removal of current scoring commitments must remain explicit. Historical ambiguity and real-task ranking effects remain unverified.",
+    "resolution_status": "no_verified_clarification"
+  }
+]

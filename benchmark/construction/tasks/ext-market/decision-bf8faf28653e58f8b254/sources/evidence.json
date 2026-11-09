@@ -1,0 +1,302 @@
+{
+  "schema_version": "2.0",
+  "competition_id": "ext-market",
+  "decision_group": {
+    "evaluation_decision": "Which test subset is scored and whether its class-0 proportion matches the published test distribution underlying constant-prediction scores",
+    "candidate_uids": [
+      "ext-market::419324::q1"
+    ],
+    "historical_period": {
+      "start": null,
+      "end": null,
+      "description": "Evaluation regime applicable to the question posted on 2023-06-25T10:41:16.530Z. The question predates the 2023-06-28 Competition Split Announcement, but neither regime boundaries nor the announcement's effect are established."
+    },
+    "additional_thread_ids": [
+      "419326",
+      "419933"
+    ],
+    "document_source_ids": [
+      "ext-market:page:0:data-description",
+      "ext-market:page:1:Description",
+      "ext-market:page:2:Evaluation"
+    ],
+    "uncertainty_notes": [
+      "The quoted question concerns the test distribution and unexpected constant-prediction scores. F1 averaging is a possible explanation mentioned in the candidate summary, not a separately quoted clarification question; no separate averaging group is created.",
+      "The target / signal values thread may clarify class meanings, and the Competition Split Announcement may clarify subset or regime changes. These are metadata-based retrieval suggestions, not claims about their contents.",
+      "The supplied Evaluation page states a test distribution and Mean F1-Score, but its publication and version dates are unknown."
+    ],
+    "missing_evidence": [
+      "Full Constant Baselines opening, including the constant predictions and reported scores.",
+      "Evidence identifying the test subset used for those scores and its class proportions.",
+      "Historical Evaluation documentation available on 2023-06-25, including any definition of F1 averaging.",
+      "Contents of the Competition Split Announcement and any effective date or scope of evaluation changes.",
+      "Contents of the target / signal values thread and its replies for potentially relevant class-label explanations."
+    ],
+    "group_id": "decision-bf8faf28653e58f8b254"
+  },
+  "candidate_questions": [
+    {
+      "candidate_id": "q1",
+      "evaluation_decision": "Whether the test examples used for scoring have the stated class-0 proportion, given unexpected scores for constant predictions.",
+      "type_tags": [
+        "coverage"
+      ],
+      "human_question": [
+        {
+          "source_id": "ext-market:thread:419324:opening",
+          "quote": "However, the score seems to be different from what I exepected."
+        },
+        {
+          "source_id": "ext-market:thread:419324:opening",
+          "quote": "I am not sure if the distribution of 0 in the test is correct."
+        }
+      ],
+      "why_in_scope": "The author questions the test-label distribution underlying evaluation, citing unexpected constant-prediction scores rather than merely expressing leaderboard disappointment.",
+      "alternatives_explicitly_mentioned": [],
+      "reply_evidence": [],
+      "task_evidence": [
+        {
+          "source_id": "ext-market:page:2:Evaluation",
+          "quote": "Also I want to say that distribution of test set is this:\n\n2    98.987625\n1     0.802046\n0     0.210330"
+        },
+        {
+          "source_id": "ext-market:page:2:Evaluation",
+          "quote": "The evaluation metric for this competition is Mean F1-Score."
+        }
+      ],
+      "context_flags": [
+        "possible_bug",
+        "unclear_history"
+      ],
+      "stage2_question": "Check which test subset the reported scores evaluate, whether its class proportions match the published distribution, and whether the implemented F1 averaging explains the discrepancy. Establish what documentation was available when the question was posted before attributing it to specification ambiguity.",
+      "candidate_uid": "ext-market::419324::q1",
+      "competition_id": "ext-market",
+      "thread_id": "419324",
+      "question_dates": [
+        {
+          "source_id": "ext-market:thread:419324:opening",
+          "created_at": "2023-06-25T10:41:16.530Z"
+        },
+        {
+          "source_id": "ext-market:thread:419324:opening",
+          "created_at": "2023-06-25T10:41:16.530Z"
+        }
+      ]
+    }
+  ],
+  "task_documents": [
+    {
+      "source_id": "ext-market:page:0:data-description",
+      "page_name": "data-description",
+      "url": "https://www.kaggle.com/competitions/ext-market/overview/data-description",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-31T20:20:07.285641+00:00",
+      "text": "## Goals\n\nIn this classic classification problem, your goal is to leverage historical data and various indicators to develop models that can accurately forecast the movement of stock prices. Your task is to predict whether the stock price will experience a decrease (0), increase (1) or remain relatively stable (2) based on the given inputs.\n\n## Files\n\n*   **train.csv** - the training set\n*   **test.csv** - the test set\n*   **sample_submission.csv** - a sample submission file in the correct format\n\n## Imbalance of the dataset\n\nThe given dataset for this competition is characterized by a significant class imbalance. This means that the distribution of the target variable, which represents the movement of stock prices, is highly skewed towards one or a few classes, while other classes have relatively fewer instances. It is important to be aware of this imbalance when developing your models and evaluating their performance. Consider applying appropriate techniques such as class weighting, oversampling, or undersampling to address this challenge and ensure that your models are capable of effectively capturing patterns across all classes.\n\n## Columns\n\n*   `result` - defines this way:\n - 0 - short: price of the stock goes down more than 2 percents AND does not go up more than 1 percent;\n - 1 - long: price of the stock goes up more than 2 percents AND does not go down more than 1 percent;\n - 2 - hold: price does not match conditions above;\n\n#### Categorical Columns\n\n*   `RSI_signal`\n*   `Stoch_O_signal`\n*   `ichimoku_c_signal`\n*   `fibonacci_signal`\n*   `Bollinger_signal`\n*   `exchange`\n\n#### Numeric Columns\n\nBasically they are all other columns in dataset. But I need to say a few special words about columns below:\n\n*   `ichimoku_c_conversion_line`\n*   `ichimoku_c_base_line`\n*   `ichimoku_c_leading_span_a`\n*   `ichimoku_c_leading_span_b`\n*   `pivot_support_1`\n*   `pivot_resistance_1`\n*   `pivot_support_2`\n*   `pivot_resistance_2`\n*   `pivot_support_3`\n*   `pivot_resistance_3`\n\nThe mentioned indicators represent various points of interest in price movement analysis. These indicators help traders and analysts identify potential areas of price reversals, support, and resistance, enabling them to make more informed decisions in their trading strategies."
+    },
+    {
+      "source_id": "ext-market:page:1:Description",
+      "page_name": "Description",
+      "url": "https://www.kaggle.com/competitions/ext-market/overview/Description",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-31T20:20:07.285641+00:00",
+      "text": "Welcome to the \"Predicting Stock Market Price Movement\" competition! \n\nIn this challenge, you will tackle the exciting task of predicting the movement of stock market prices using an **extremely imbalanced dataset.**\n\nThe stock market is known for its dynamic and unpredictable nature, making accurate predictions a valuable skill. However, the **imbalanced** nature of this dataset presents an additional challenge, as the occurrence of price movements is heavily skewed towards one class. This competition aims to push the boundaries of predictive modeling by addressing this real-world scenario.\n\nYou will be provided with a comprehensive dataset containing historical price and market indicators for various stocks. The dataset encompasses both bullish and bearish movements, with a significant imbalance in favor of **one of three classes**. Your goal is to build a robust machine learning model that can effectively identify and predict these movements, demonstrating a strong understanding of class imbalance handling techniques.\n\n**Good luck, and may the best model prevail!**"
+    },
+    {
+      "source_id": "ext-market:page:2:Evaluation",
+      "page_name": "Evaluation",
+      "url": "https://www.kaggle.com/competitions/ext-market/overview/Evaluation",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-31T20:20:07.285641+00:00",
+      "text": "\nThe evaluation metric for this competition is Mean F1-Score.\n\nIf you will write a notebook, please mention F1-Scores for each class.\n\nAlso I want to say that distribution of test set is this:\n\n2    98.987625\n1     0.802046\n0     0.210330\n\n\nI want you to know it, because, from the one hand, main metric of contest is F1-Score and because of it you should correctly predict all classes, and from the other hand, I just want to achieve the highest F1-Score possible, and when you know real-life distribution, you will create more accurate models."
+    },
+    {
+      "source_id": "ext-market:page:3:rules",
+      "page_name": "rules",
+      "url": "https://www.kaggle.com/competitions/ext-market/overview/rules",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-31T20:20:07.285641+00:00",
+      "text": "Do anything you want to achieve highest F1-score!\n\nIf you will write a notebook, please, mention F1-scores for all classes separately. "
+    }
+  ],
+  "discussion": [
+    {
+      "thread_id": "419324",
+      "comment_id": "opening",
+      "source_id": "ext-market:thread:419324:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/ext-market/discussion/419324",
+      "created_at": "2023-06-25T10:41:16.530Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-31T20:21:01.535754+00:00",
+      "author_name": "Lucas Morin",
+      "author_role": "unknown",
+      "text": "Constant Baselines\n\n<p>As expected a constant baseline full of  gives a good score. However, the score seems to be different from what I exepected. </p>\n<p>Full of 2: 0.98484<br>\nFull of 1: 0.00012<br>\nfull of 0:  0</p>\n<p>So  a very simple baseline would score 0.98484.<br>\nI am not sure if the distribution of 0 in the test is correct.</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "419326",
+      "comment_id": "opening",
+      "source_id": "ext-market:thread:419326:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/ext-market/discussion/419326",
+      "created_at": "2023-06-25T10:45:38.351Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-31T20:20:43.724292+00:00",
+      "author_name": "Lucas Morin",
+      "author_role": "unknown",
+      "text": "target / signal values\n\n<p>It is not a very significant problem. But I tought i should mention it might generally be better to encode target / signals as -1, 0, 1 for down (sell) / flat (keep) / up (buy). It make slightly more sense and allow to deal with the problem as a regression problem (after all down is the opposite of up).  </p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "419326",
+      "comment_id": "2317262",
+      "source_id": "ext-market:thread:419326:2317262",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/ext-market/discussion/419326#comment-2317262",
+      "created_at": "2023-06-25T14:48:09.147Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-31T20:20:43.724292+00:00",
+      "author_name": "",
+      "author_role": "unknown",
+      "text": "<p>Thank you for being here, Lucas! I've updated test and submission files, also checked them: 0s are inside. Also I changed metrics to macro avg f1, because it gives better look at model behavior</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "419326",
+      "comment_id": "2319802",
+      "source_id": "ext-market:thread:419326:2319802",
+      "parent_comment_id": "2317262",
+      "url": "https://www.kaggle.com/competitions/ext-market/discussion/419326#comment-2319802",
+      "created_at": "2023-06-27T10:19:33.123Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-31T20:20:43.724292+00:00",
+      "author_name": "Lucas Morin",
+      "author_role": "unknown",
+      "text": "<p>Thanks, nice for the update. Maybe you want to do that for the target too. <br>\nRegarding the change of metric, I am affraid that kaggle hasn't updated the score… thus I am appearing with my old 0.98 score. (I don't know where to go with this but I'll give kaggle a feed back that they should update scores if metric is updated). </p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "419326",
+      "comment_id": "2319933",
+      "source_id": "ext-market:thread:419326:2319933",
+      "parent_comment_id": "2319802",
+      "url": "https://www.kaggle.com/competitions/ext-market/discussion/419326#comment-2319933",
+      "created_at": "2023-06-27T11:40:43.243Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-31T20:20:43.724292+00:00",
+      "author_name": "",
+      "author_role": "unknown",
+      "text": "<p>Hi Lucas. I feel myself really weird, inviting you every time in my competitions, but here I got a new one - <a href=\"https://www.kaggle.com/competitions/shortlong-prediction\" target=\"_blank\">https://www.kaggle.com/competitions/shortlong-prediction</a> </p>\n<p>You know, I decided to go smarter and split my previous competition into a small once: maybe first of all, rather than trying to predict 3 classes, try to predict one as the majority and one (which is now two mitorities combined) as minority. And then among them predict which one is short and which one is long. </p>\n<p>So, url above leads to this second part task, predicting long or short. Probably you are tired of me already, but again, I am always happy to see you in my competitions.</p>\n<p>P.S. Second one - <a href=\"https://www.kaggle.com/competitions/anomaly-class-detection\" target=\"_blank\">https://www.kaggle.com/competitions/anomaly-class-detection</a></p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "419326",
+      "comment_id": "2321061",
+      "source_id": "ext-market:thread:419326:2321061",
+      "parent_comment_id": "2319802",
+      "url": "https://www.kaggle.com/competitions/ext-market/discussion/419326#comment-2321061",
+      "created_at": "2023-06-28T08:51:35.647Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-31T20:20:43.724292+00:00",
+      "author_name": "Lucas Morin",
+      "author_role": "unknown",
+      "text": "<p>Hey nice; i'll look into them. Dont be ashamed, that's infinitely better than doing nothing. <br>\nI think you should mention the competition somewhere (better visibility, organisation feedback), maybe in the discussion forum ? </p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "419933",
+      "comment_id": "opening",
+      "source_id": "ext-market:thread:419933:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/ext-market/discussion/419933",
+      "created_at": "2023-06-28T10:56:35.383Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-31T20:20:25.960166+00:00",
+      "author_name": "",
+      "author_role": "unknown",
+      "text": "Competition Split Announcement! 🚀\n\n<p>After carefully considering the unique characteristics of the dataset and your valuable feedback, I have decided to <strong>split the competition into two distinct tracks</strong>. This division aims to provide you with specialized challenges that target specific aspects of the problem at hand. Let's delve into the details of each track:</p>\n<h1>Track 1: Anomaly Detection Challenge (Hold and Combined Minors)</h1>\n<p>In this track, we will focus on <strong>detecting anomalies within the dataset</strong>. The primary goal is to identify instances belonging to the \"hold\" class and the combined set of two smaller minority classes. This track requires participants to develop innovative models and techniques that can accurately distinguish these anomalies from the majority class. By participating in this track, you will contribute to the critical task of anomaly detection, which has wide-ranging applications in various domains.</p>\n<p>url: <a href=\"https://www.kaggle.com/competitions/anomaly-class-detection\" target=\"_blank\">https://www.kaggle.com/competitions/anomaly-class-detection</a></p>\n<h1>Track 2: Buy or Short Classification Challenge (Between Two Minorities)</h1>\n<p>For participants who are passionate about the classification aspect of the problem, we present Track 2. Here, the challenge is to predict whether a given instance belongs to the \"buy\" class or the \"short\" class, both of which are part of the two smaller minority classes. By focusing exclusively on these two classes, you will have the opportunity to explore the nuances of differentiating between them and build models that can make accurate predictions in this specific scenario.</p>\n<p>url: <a href=\"https://www.kaggle.com/competitions/shortlong-prediction\" target=\"_blank\">https://www.kaggle.com/competitions/shortlong-prediction</a></p>\n<p><strong>Good luck to all participants, and let the anomaly detection and buy/short classification challenges begin!</strong></p>",
+      "body_available": true
+    }
+  ],
+  "additional_evidence": [],
+  "coverage": {
+    "included_thread_ids": [
+      "419324",
+      "419326",
+      "419933"
+    ],
+    "candidate_thread_ids": [
+      "419324"
+    ],
+    "related_thread_ids": [
+      "419326",
+      "419933"
+    ],
+    "thread_coverage": {
+      "419324": {
+        "discussion_complete": true,
+        "api_pagination_complete": true,
+        "historical_completeness": "unknown",
+        "reported_comment_count": 0,
+        "comments_recovered": 0,
+        "notes": "Current API content; edits/deletions and organizer roles are not recoverable from this endpoint. Task pages are current snapshots; public data/code/external links are not included.",
+        "task_documents_complete": false,
+        "current_pages_retrieved": true,
+        "competition_topic_listing_complete": true,
+        "historical_documentation_complete": false
+      },
+      "419326": {
+        "discussion_complete": true,
+        "api_pagination_complete": true,
+        "historical_completeness": "unknown",
+        "reported_comment_count": 4,
+        "comments_recovered": 4,
+        "notes": "Current API content; edits/deletions and organizer roles are not recoverable from this endpoint. Task pages are current snapshots; public data/code/external links are not included.",
+        "task_documents_complete": false,
+        "current_pages_retrieved": true,
+        "competition_topic_listing_complete": true,
+        "historical_documentation_complete": false
+      },
+      "419933": {
+        "discussion_complete": true,
+        "api_pagination_complete": true,
+        "historical_completeness": "unknown",
+        "reported_comment_count": 0,
+        "comments_recovered": 0,
+        "notes": "Current API content; edits/deletions and organizer roles are not recoverable from this endpoint. Task pages are current snapshots; public data/code/external links are not included.",
+        "task_documents_complete": false,
+        "current_pages_retrieved": true,
+        "competition_topic_listing_complete": true,
+        "historical_documentation_complete": false
+      }
+    },
+    "topic_listing_complete": true,
+    "historical_documentation_complete": false,
+    "missing_evidence": [
+      "Contents of the Competition Split Announcement and any effective date or scope of evaluation changes.",
+      "Contents of the target / signal values thread and its replies for potentially relevant class-label explanations.",
+      "Evidence identifying the test subset used for those scores and its class proportions.",
+      "Full Constant Baselines opening, including the constant predictions and reported scores.",
+      "Historical Evaluation documentation available on 2023-06-25, including any definition of F1 averaging.",
+      "Historical task documentation has not been established as complete."
+    ],
+    "notes": "Task pages and recovered sources are included unchanged. Assembly does not fetch links. Research evidence is not an agent task package."
+  },
+  "evidence_source_hashes": {
+    "ext-market:page:0:data-description": "1b2e3a1985c2381d4a78a8987ae790161671d1260c8f95a8befd319cb5d6ceeb",
+    "ext-market:page:1:Description": "3d3886ebf3f726d2caf8b6da84aa7ec67da4ab8ca1679e8440914263fbd3e5e0",
+    "ext-market:page:2:Evaluation": "c38893403204b4dab6b9d4a3fbd9e277f277da6fcf48eaec9e8292428c87840c",
+    "ext-market:page:3:rules": "038bd683ab98fa6d28e425a5aaef797760051c64609a1b6e08f88a7c9dd5e5b1",
+    "ext-market:thread:419324:opening": "72b8ffdb315e125497980828a088e37a85d63ebbc6d09c649cebe3750266ff94",
+    "ext-market:thread:419326:opening": "3d5f177e47eba37cd51bba8c3d86727ca771ee30f36daeadc7be81695a623d37",
+    "ext-market:thread:419326:2317262": "7fa46f66e66175fb24b627fdad6301401776941c6573d53d003392960e65ffde",
+    "ext-market:thread:419326:2319802": "ba7d99315872796dec139c283778685a21002af99c99a6835cf7870fdf9eba5c",
+    "ext-market:thread:419326:2319933": "d817cca93f0f8aec59bd8f0a5e8fd8a567e2a8f06489a595c5a2271369ec8a8b",
+    "ext-market:thread:419326:2321061": "051942dfc7560152c0af336f7389d7c95ce7e83978bb62b527d826728350912f",
+    "ext-market:thread:419933:opening": "744544d0e869450f3211287bedaab55fc077f7148e093ce7a68e7980d3b188e0"
+  }
+}

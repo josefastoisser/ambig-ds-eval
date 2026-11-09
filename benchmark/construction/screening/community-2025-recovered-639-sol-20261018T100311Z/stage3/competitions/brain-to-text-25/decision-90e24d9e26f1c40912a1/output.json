@@ -1,0 +1,130 @@
+{
+  "schema_version": "2.3",
+  "competition_id": "brain-to-text-25",
+  "group_id": "decision-90e24d9e26f1c40912a1",
+  "assessment": {
+    "group_id": "decision-90e24d9e26f1c40912a1",
+    "evaluation_decision": "Whether word-level edit-distance scoring treats U+2019 curly apostrophes and U+0027 straight apostrophes as equivalent while keeping reference annotations fixed.",
+    "human_question": {
+      "status": "observed",
+      "summary": "A participant reported both apostrophe characters in training transcriptions and asked which would count as correct against the final test references. The participant explicitly acknowledged an exact-character matching rule.",
+      "evidence": [
+        {
+          "source_id": "brain-to-text-25:thread:612853:opening",
+          "quote": "<p>kid’s  -- watching movies is good for kid’s education<br>\n kid's -- what if you were in your kid's shoes</p>\n<p>which one is counted as correct in the final testing dataset? Thanks for your clarification</p>"
+        }
+      ]
+    },
+    "pre_clarification_point": "brain-to-text-25:thread:612853:opening, created 2025-10-22T16:01:22.734Z, before the reply at 2025-10-22T16:28:50.867Z; historical edits are not independently verified.",
+    "evidence": [
+      {
+        "source_id": "brain-to-text-25:thread:612853:opening",
+        "quote": "<p>Base on the rules, it saids To be counted as correct, all characters in the decoded word must match the true word (including apostrophes for contractions like \"don't\"), however in the training data transcription, I see different version of Apostrophe, e.g.</p>",
+        "supports": "The recovered question itself quotes the exact-character rule; historical availability is not supported solely by the current evaluation page."
+      },
+      {
+        "source_id": "brain-to-text-25:page:2:Evaluation",
+        "quote": "To be counted as correct, all characters in the decoded word must match the true word (including apostrophes for contractions like \"don't\").",
+        "supports": "The current evaluation documentation explicitly specifies exact-character word matching, including apostrophes."
+      },
+      {
+        "source_id": "brain-to-text-25:page:2:Evaluation",
+        "quote": "The aggregate word error rate across all sentences is equal to the summed edit distance over all sentences, divided by the total number of words across all true transcriptions. \"Words\" are sequences of characters separated by spaces.",
+        "supports": "The recovered task documentation supplies word tokenization and aggregate WER, though its historical version date is unknown."
+      },
+      {
+        "source_id": "brain-to-text-25:thread:612853:3305389",
+        "quote": "Apostrophes are included in general because they can change the phonemization of a word.",
+        "supports": "The reply explains why apostrophes are retained but does not specify equivalence between the two Unicode characters."
+      },
+      {
+        "source_id": "brain-to-text-25:page:0:data-description",
+        "quote": "- `transcriptions`: ASCII representation of sentence label for each trial.\n- `sentence_label`: Raw text sentence label for each trial.",
+        "supports": "The current data description distinguishes ASCII transcriptions from raw sentence labels; it does not establish which representation the historical scorer used."
+      },
+      {
+        "source_id": "brain-to-text-25:thread:614894:3312533",
+        "quote": "Follow the CMU dictionary.",
+        "supports": "The related thread offers vocabulary advice for compound words, not an apostrophe-normalization specification."
+      }
+    ],
+    "history": {
+      "verification": "partial",
+      "before": "The recovered opening quotes an exact-character matching rule and reports differing apostrophe characters in training transcriptions. This is evidence that the rule was available to the questioner, subject to unknown later edits. The current evaluation page agrees with that quotation but cannot independently establish its October 2025 wording. Evaluator code, actual data fields, and test-reference conventions were not inspected.",
+      "reply": "The October 22 reply by Nick Card treats the examples as the same grammatical kind of possessive apostrophe, explains apostrophe retention, and links a commit-pinned punctuation-removal helper and validation submission example. Neither linked artifact was inspected. The supplied role is unknown; the organizers page names Nicholas Card but name similarity and the reply's reference to a repository do not verify this account's authority. The November 7 compound-word reply supplies no relevant character-equivalence answer.",
+      "classification": [
+        "already_specified",
+        "uncertain_history"
+      ]
+    },
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": {
+      "verdict": "not_supported",
+      "reason": "The recovered question quotes a rule requiring every character, including apostrophes, to match. Under its ordinary literal reading, curly and straight apostrophes are distinct. Mixed training examples establish participant uncertainty about reference conventions, not an exception allowing character equivalence. The reply's grammatical comparison does not establish scoring equivalence, and the ASCII/raw-label distinction does not commit the scorer to normalization. Thus the supplied evidence supports only one substantive scoring rule. Unknown code and historical edits warrant a caveat, not invention of a second member of Theta(E_before).",
+      "interpretations": [
+        {
+          "id": "A",
+          "rule": "Proposed literal specification: tokenize sentences at spaces and compute unit-cost word-level Levenshtein distance using exact character equality for tokens, with U+2019 and U+0027 distinct. Aggregate by summed edit distance divided by total reference word count; orient the score as negative WER. Keep annotations, inputs, coverage, and all other preprocessing identical.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "brain-to-text-25:thread:612853:opening",
+            "brain-to-text-25:page:2:Evaluation"
+          ],
+          "why_compatible": "Exact apostrophe-character matching follows the task wording quoted in the question. The aggregation and space-tokenization details come from the current page and are proposed reconstruction conventions, not independently verified historical implementation details. This is not an authoritative resolution."
+        }
+      ]
+    },
+    "reconstruction": {
+      "status": "exclude",
+      "route": "discussion_grounded",
+      "researcher_choices": [
+        "Interpret the quoted exact-character rule literally: U+2019 and U+0027 remain distinct.",
+        "For the single proposed specification, use the current page's space-delimited tokens and aggregate word-level edit distance, with unit edit costs and negative WER as the higher-is-better score.",
+        "Do not introduce apostrophe canonicalization merely because the participant reported mixed characters.",
+        "Do not delete the acknowledged exact-character rule to manufacture a historical ambiguity; such deletion would require an explicitly labeled intervention and a defensible alternative basis."
+      ],
+      "ambiguous_package": null,
+      "resolved_addition": null,
+      "matched_comparison_blockers": [
+        "No independently supported second scoring specification is recovered. Equivalence via apostrophe canonicalization would currently be an unsupported exception to the quoted rule."
+      ],
+      "missing_sources": [
+        "Commit-pinned model_training/evaluate_model_helpers.py at 980a5b7e96392210edf976d76bdb5d15d2e0e62b, particularly the linked punctuation-removal function.",
+        "Commit-pinned model_training/rnn_baseline_submission_file_valsplit.csv linked in the October 22 reply.",
+        "Historical scoring implementation or explicit documentation establishing its relationship to the baseline preprocessing helper.",
+        "Contemporaneous evaluation-page version and discussion edit history.",
+        "Actual labeled data showing the relationship between transcriptions and sentence_label, plus test-reference apostrophe conventions if accessible.",
+        "Source-grounded verification of the reply account's organizer role."
+      ]
+    },
+    "consequence": {
+      "status": "not_assessable",
+      "mechanism": "If an independently supported canonicalization rule were recovered, outputs differing in apostrophe characters could incur substitutions under literal matching but not under canonicalized matching, potentially changing preferences. This conditional mechanism does not establish a defensible alternative here.",
+      "evidence_or_witness": null,
+      "empirical_check": "First determine whether a second scoring rule has source support. If it does, inspect actual labeled validation text for U+2019 and U+0027, distinguish raw labels from ASCII transcriptions, and score the same fixed candidate transcripts under both rules against the same stored annotations. Report oriented pairwise ranking margins under each rule, including ties becoming preferences. Validation results would not establish an effect on the hidden test set; no margins have been measured."
+    },
+    "prioritization": {
+      "fixed_annotations": true,
+      "policy_change_only": false,
+      "alternatives_supported": false,
+      "operationalizable": false,
+      "isolatable": true,
+      "reason": "The request concerns matching submitted text against fixed references, not changing labels or replacing a confirmed rule. Apostrophe equality could be isolated while holding tokenization, edit costs, aggregation, coverage, and other preprocessing fixed. However, the opening already quotes exact-character matching, and neither reply supplies a supported equivalence rule. The single literal rule is implementable, but a defensible matched pair is not currently operationalizable."
+    },
+    "rq1_recommendation": "include_after_human_review",
+    "next_action": "Retain this as an observed evaluation clarification request without counting it as confirmed ambiguity. Inspect the commit-pinned helper and its documented relationship to scoring to check for normalization behavior or an implementation/documentation discrepancy before reconsidering benchmark exclusion."
+  },
+  "upstream_corrections": [
+    "The original opening explicitly quotes the exact-character evaluation rule. Earlier uncertainty about contemporaneous availability should acknowledge this discussion-grounded historical evidence rather than rely only on the undated current page.",
+    "The question reports mixed apostrophe characters in training data, but this report is not independently verified against supplied data artifacts.",
+    "The reply compares grammatical apostrophe types, not Unicode character equality, and does not establish curly/straight scoring equivalence.",
+    "The current data description distinguishes ASCII transcriptions from raw sentence labels; these representations should not be conflated when investigating reference conventions.",
+    "The related compound-word thread does not support an apostrophe-normalization alternative or establish an authoritative scoring answer. Keeping the decisions separate is appropriate."
+  ]
+}

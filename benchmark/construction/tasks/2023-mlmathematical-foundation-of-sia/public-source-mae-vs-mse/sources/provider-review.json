@@ -1,0 +1,10 @@
+{
+  "url": "https://github.com/zhouhaoyi/ETDataset",
+  "data_url": "https://raw.githubusercontent.com/zhouhaoyi/ETDataset/main/ETT-small/ETTh1.csv",
+  "date": "2026-11-03",
+  "facts": [
+    "Provider identifies hourly transformer dataset with date, six load variables and OT target.",
+    "Classroom noise is described in original task, not reproduced in public source."
+  ],
+  "network_attempts": "Local DNS and direct-IP retries failed; used preexisting preserved public-originals cache instead."
+}

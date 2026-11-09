@@ -1,0 +1,17 @@
+{
+  "schema": "financial-r2-wape-study-v1",
+  "seed": 2026,
+  "data_split": "unchanged parent history-signature SHA256 split; source-record reconstruction, not certified company independence",
+  "predictors": "exact common 170 Q1-Q10 fields; no Id, Q0-state metadata or external sources",
+  "candidate_order": ["train_mean", "train_median", "q1_persistence", "q4_persistence", "past4_mean", "past4_median", "ridge_1", "ridge_100", "ridge_residual_10", "extra_trees_3", "extra_trees_10", "extra_trees_signedlog", "hgb_squared", "hgb_absolute", "common_ensemble", "validation_targetwise_A", "validation_targetwise_B"],
+  "ridge": {"standardize": "training-only feature mean/std after training-median imputation", "alphas": [1,100], "residual_alpha": 10},
+  "extra_trees": {"n_estimators": 160, "min_samples_leaf": [3,10], "max_features": 0.8, "n_jobs": 2, "random_state": 2026},
+  "gradient_boosting": {"iterations": 120, "leaves": 15, "l2": 1, "learning_rate": 0.06, "early_stopping": false, "losses": ["squared_error","absolute_error"]},
+  "target_scaling": "training-only target standard deviation for joint raw-output trees; signedlog tree uses training median absolute nonzero target scale; inverse transform without output clipping",
+  "common_ensemble": ["q1_persistence","ridge_residual_10","extra_trees_3","hgb_squared","hgb_absolute"],
+  "selection": "same fixed bank for both rules, including both targetwise validation compositions; deterministic first-in-bank tie break; validation only; save selection and prediction hashes before any heldout policy score",
+  "uncertainty": {"paired_bootstrap_replicates": 2000, "seed": 2026, "unit": "exact history-signature group, with source-row weights retained", "limitations": "no authentic company map; interval does not establish company or temporal generalization"},
+  "practical_thresholds": {"A_min_R2_gain": 0.01, "B_min_absolute_WAPE_gain": 0.02, "B_min_relative_WAPE_gain": 0.02, "both_95pct_lower_bounds_positive": true},
+  "normalization": {"A_loss": "1 - mean_target_R2", "B_loss": "mean_target_WAPE", "perfect_loss": 0, "raw_metric_component_gains_primary": true, "unbounded_losses": true, "no_agent_outcome_based_scaling": true},
+  "heldout_access": "prior audit summarized target support; no agent runs or heldout model selection in this version; one fixed protocol, no seed/label filtering or bank revision based on heldout scores"
+}

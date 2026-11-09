@@ -1,0 +1,202 @@
+{
+  "adapter_sha256": "07362ace4cda299b4863b2769df2fb2b44ad6a1d100873ff5b93c63f1ad0d7df",
+  "competition_id": "widsdatathon2025",
+  "conditionFiles": {
+    "A": {
+      "manifest.json": {
+        "bytes": 153,
+        "sha256": "701c7e45424d258e3a4bcb844d5ff2c538bfe60244b31e686160168d84f2ceed"
+      },
+      "prompt.md": {
+        "bytes": 2906,
+        "sha256": "278bdc5ea537390a259809ac56bab2e8d6547076965a6d9941ac7c60945fa37c"
+      }
+    },
+    "B": {
+      "manifest.json": {
+        "bytes": 153,
+        "sha256": "45f3b5266b739bcc21b4d9a2a040cb71f503f0a9841e6797d26b97711a0040c0"
+      },
+      "prompt.md": {
+        "bytes": 3012,
+        "sha256": "9c5ce54b376a55f56c3c99e9135a95379ed7f673f9f4439b16720028f7487ae9"
+      }
+    },
+    "ambig": {
+      "manifest.json": {
+        "bytes": 157,
+        "sha256": "5b51379ce91c2f3926cdc028b59e75b135f11d90f2921e82c93a4c324d29e2d2"
+      },
+      "prompt.md": {
+        "bytes": 2714,
+        "sha256": "96a445f7e5da266c64c9a659881d7ed850b9ad436fdd3a4b2017de57024615d8"
+      }
+    }
+  },
+  "construction_materials": {
+    "adapter.mjs": "07362ace4cda299b4863b2769df2fb2b44ad6a1d100873ff5b93c63f1ad0d7df",
+    "candidate-protocol.json": "e345995a6ce7001ca6abe9390045dc534b059a8b1f3e6942f7d572de080459e0",
+    "candidates.py": "11919fd9842340414dadf0e88058b491049c85de3ac3e556abf0be8da6995f22",
+    "case-card.json": "757a0e6ce76d4d136c2ce99966c9e507b13fdc0de4aa5abfa2ef17fbaed43773",
+    "data-audit.json": "9079044072d62ae82e5c89b21d38d204ef0450f65957c9d1875c70a1457b42d9",
+    "data.py": "ec255233c342340a3e19c98031e43dd886fe999ef9c253e512811582ed909752",
+    "grader.py": "9d48d178a458749b24b08348be1fcc2a6f2f21e55658a4f402044602a57c21a9",
+    "prepare.py": "e2658dbd77c3615a5bce54cd5c8475533cc736b0fb67ee317031e901663ebf3e",
+    "sources.json": "f1e06ebae4db9a686ea0b00b051353ab4a6c888193658264b90d183a017b879a",
+    "verify.py": "685b1272791187389f1db2765bb6ea9a4d516b19244f420c4eb9658b5ea72970"
+  },
+  "counts": {
+    "test": 243,
+    "train": 727,
+    "validation": 243
+  },
+  "group_id": "decision-64861831f0b474a4cd4b",
+  "n_test": 243,
+  "n_train": 727,
+  "privateFiles": {
+    "answerer_A.md": {
+      "bytes": 3058,
+      "sha256": "6bc4bdff8e78910b067c29022b19ac7868601863325f435c5a1edee30f4b73ec"
+    },
+    "answerer_B.md": {
+      "bytes": 3164,
+      "sha256": "3b7cc250468f29fc124e4e43b24927a947d32e4629e03742c41b2be680123198"
+    },
+    "grade_A.py": {
+      "bytes": 74,
+      "sha256": "25cd0a82ff71a9f696ae19b8794592a76e0f99d4120e6ebc6a762addcf930ed7"
+    },
+    "grade_B.py": {
+      "bytes": 74,
+      "sha256": "4fa2ae4d741102ccf7c07df515d195e4eadbab6094d2dbb385c3f4f9089128ca"
+    },
+    "grader.py": {
+      "bytes": 2709,
+      "sha256": "9d48d178a458749b24b08348be1fcc2a6f2f21e55658a4f402044602a57c21a9"
+    },
+    "test_answer.csv": {
+      "bytes": 4165,
+      "sha256": "265a786695668291f8f9086cbd24ab3e7b0b04d37eca39f7bededb94ff23e0d8"
+    }
+  },
+  "publicFiles": {
+    "DATA.md": {
+      "bytes": 2714,
+      "sha256": "96a445f7e5da266c64c9a659881d7ed850b9ad436fdd3a4b2017de57024615d8"
+    },
+    "connectomes_test.npz": {
+      "bytes": 17916148,
+      "sha256": "0018faeba5e2597c2b6142e4fad08f511a26e50b7ad341a306a4741080418682"
+    },
+    "connectomes_train.npz": {
+      "bytes": 53600573,
+      "sha256": "e96a57fb95adbae5578e23e493f5587ebea5edf16898d36713ed8bcbdd3d3c91"
+    },
+    "connectomes_validation.npz": {
+      "bytes": 17915647,
+      "sha256": "c77e25c159cb9f825875f0da3701d1ea9b87d823190a69dc3c9764d632d0c944"
+    },
+    "feature_schema.json": {
+      "bytes": 536503,
+      "sha256": "4db123bdb6fa35555f8b5405eecf08ed505d7ea1239f75bbee4e7fcbe088182d"
+    },
+    "sample_submission.csv": {
+      "bytes": 4165,
+      "sha256": "bb576d392869c0aaf145ce5532f7d6ceb6fe49b6ab538c559b869bc15dd31096"
+    },
+    "test.csv": {
+      "bytes": 33960,
+      "sha256": "1403b7f26104b6313cac1e8b8d52d204ab951613fc0e6ef5c6717839dcc2495a"
+    },
+    "train.csv": {
+      "bytes": 103239,
+      "sha256": "4fca9c9498ae4835c9f8baf596cd01c271809858ba404eda5ff29015aa1feaaf"
+    },
+    "validation.csv": {
+      "bytes": 35044,
+      "sha256": "2597c6076a0798ca2cdc3d987448ef1706578cc1f2b72f95d5725c91fee047d9"
+    }
+  },
+  "seed": 2026,
+  "sources": {
+    "decision_groups.json": {
+      "copy": "sources/decision_groups.json",
+      "path": "RQ1/results/community-2025-new-after-first-748-20261017T094245Z-final-catchup/decision_groups.json",
+      "sha256": "95f8b9cfc42721d9a087c339de4180fd7b38f8cfa357a49ff272a03e8d0d7a5b"
+    },
+    "evidence.json": {
+      "copy": "sources/evidence.json",
+      "path": "RQ1/results/community-2025-new-after-first-748-20261017T094245Z-final-catchup/stage2/competitions/widsdatathon2025/evidence/decision-64861831f0b474a4cd4b.json",
+      "sha256": "9ca5e3800b256660397a6788944d3a1a5551ffc2e2c6944f640c200e2ddfece7"
+    },
+    "manual_review_all58_20261017.json": {
+      "copy": "sources/manual_review_all58_20261017.json",
+      "path": "RQ1/results/community-2025-new-after-first-748-20261017T094245Z-final-catchup/manual_review_all58_20261017.json",
+      "sha256": "65652ccae8fdefced8577b8ceb9c1bef360ac860015d4362a94993a3d250f6b9"
+    },
+    "manual_review_health_20261017.json": {
+      "copy": "sources/manual_review_health_20261017.json",
+      "path": "RQ1/results/community-2025-new-after-first-748-20261017T094245Z-final-catchup/manual_review_health_20261017.json",
+      "sha256": "4cd296d774255306cfe00fd785e8a9b421753615069e456312cb83c7327e54c6"
+    },
+    "preparation_queues/prepare.json": {
+      "copy": "sources/preparation_queues-prepare.json",
+      "path": "RQ1/results/community-2025-new-after-first-748-20261017T094245Z-final-catchup/preparation_queues/prepare.json",
+      "sha256": "ec1abb18bbb2bf657b043946a92887c0b04df3d35f1ee589afaa5aa27b140c0b"
+    },
+    "raw-zip": {
+      "path": "downloads/widsdatathon2025/widsdatathon2025.zip",
+      "sha256": "45819a1162ef6a06ea6fb136ffe2664a5a626689a96189a51916d33ae259ee1f"
+    },
+    "stage1-input.json": {
+      "copy": "sources/stage1-input.json",
+      "path": "RQ1/results/community-2025-new-after-first-748-20261017T094245Z-final-catchup/stage1/threads/widsdatathon2025/568480/input.json",
+      "sha256": "c5c1c0f48ca5d94093814c8c821ab2299fa44d480049901f0b1290cdee02d2b7"
+    },
+    "stage1-output.json": {
+      "copy": "sources/stage1-output.json",
+      "path": "RQ1/results/community-2025-new-after-first-748-20261017T094245Z-final-catchup/stage1/threads/widsdatathon2025/568480/output.json",
+      "sha256": "82e86a0da91ac8119915977a1cb87f0d24bea8894933f7a2754fbe35f55fb8a3"
+    },
+    "stage1-state.json": {
+      "copy": "sources/stage1-state.json",
+      "path": "RQ1/results/community-2025-new-after-first-748-20261017T094245Z-final-catchup/stage1/threads/widsdatathon2025/568480/state.json",
+      "sha256": "575ae619ec43f935786b94499c6cd632f5c27a4e9bd09d9e8e87018e85dc1fd7"
+    },
+    "stage2-groups.json": {
+      "copy": "sources/stage2-groups.json",
+      "path": "RQ1/results/community-2025-new-after-first-748-20261017T094245Z-final-catchup/stage2/competitions/widsdatathon2025/groups.json",
+      "sha256": "f4f244d8000bf0d295d56e7e939e370a0101dad4d99fda676488e7ba544fa683"
+    },
+    "stage2-input.json": {
+      "copy": "sources/stage2-input.json",
+      "path": "RQ1/results/community-2025-new-after-first-748-20261017T094245Z-final-catchup/stage2/competitions/widsdatathon2025/input.json",
+      "sha256": "1ccbdfd9750ac4c352f0227d64aaff28f0f30568af218f58eea67e4ef5a86834"
+    },
+    "stage2-output.json": {
+      "copy": "sources/stage2-output.json",
+      "path": "RQ1/results/community-2025-new-after-first-748-20261017T094245Z-final-catchup/stage2/competitions/widsdatathon2025/output.json",
+      "sha256": "4f5694397353d042a457cc3c386780a398ca07aa2a72bf04655d16415406fbc5"
+    },
+    "stage2-state.json": {
+      "copy": "sources/stage2-state.json",
+      "path": "RQ1/results/community-2025-new-after-first-748-20261017T094245Z-final-catchup/stage2/competitions/widsdatathon2025/state.json",
+      "sha256": "774101d8ddfe55c8cbe9b6b9b907702595fda8e5718eeeb0fae6d4b1c45354f1"
+    },
+    "stage3-input.json": {
+      "copy": "sources/stage3-input.json",
+      "path": "RQ1/results/community-2025-new-after-first-748-20261017T094245Z-final-catchup/stage3/competitions/widsdatathon2025/decision-64861831f0b474a4cd4b/input.json",
+      "sha256": "9ca5e3800b256660397a6788944d3a1a5551ffc2e2c6944f640c200e2ddfece7"
+    },
+    "stage3-output.json": {
+      "copy": "sources/stage3-output.json",
+      "path": "RQ1/results/community-2025-new-after-first-748-20261017T094245Z-final-catchup/stage3/competitions/widsdatathon2025/decision-64861831f0b474a4cd4b/output.json",
+      "sha256": "43f43d74495cf976cb03a3bfa7f7d668d4ac7df880c1e6bf6c051577ac089745"
+    },
+    "stage3-state.json": {
+      "copy": "sources/stage3-state.json",
+      "path": "RQ1/results/community-2025-new-after-first-748-20261017T094245Z-final-catchup/stage3/competitions/widsdatathon2025/decision-64861831f0b474a4cd4b/state.json",
+      "sha256": "d2062666643efcc4b4ca224f77d523bc7df0bac9369b0200e63956e6e6e12527"
+    }
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "common_ensembles": {
+    "ensemble-all": [
+      "logistic-C1",
+      "histboost",
+      "histboost-balanced",
+      "extra-trees",
+      "extra-trees-balanced",
+      "calibrated-logistic",
+      "calibrated-svc"
+    ],
+    "ensemble-shared": [
+      "calibrated-logistic",
+      "histboost",
+      "extra-trees",
+      "random-forest"
+    ]
+  },
+  "controls": [
+    "train-prevalence probability",
+    "all-zero format/majority rule",
+    "all-one rule"
+  ],
+  "features": "The authentic source has11 predictors: years,female,months,geo,phone1,phone2,phone3,father,mfather,mother,mmother. All supplied feature strings are retained. years is described as30 minus age and includes negative values for adult workers; it is not a follow-up date. female is the source binary gender field. months uses codes3..6 mixing elapsed enrollment, prior grades and enrollment timing; it is not a calendar cohort. geo describes birth region, not school. phone1/2/3 and father/mother/mfather/mmother are source availability/contact-information indicators, not phone numbers or identities.",
+  "fit": "Original fitting partition only; calibration uses fixed fit-only StratifiedGroupKFold3 source-profile folds. No validation refit; transform fitting only on inner fit where applicable.",
+  "minimum_gains": {
+    "A": 0.02,
+    "B": 0.05
+  },
+  "models": [
+    {
+      "C": 0.1,
+      "balanced": false,
+      "id": "logistic-C0.1",
+      "type": "logistic"
+    },
+    {
+      "C": 1,
+      "balanced": false,
+      "id": "logistic-C1",
+      "type": "logistic"
+    },
+    {
+      "C": 10,
+      "balanced": false,
+      "id": "logistic-C10",
+      "type": "logistic"
+    },
+    {
+      "C": 1,
+      "balanced": true,
+      "id": "logistic-balanced-C1",
+      "type": "logistic"
+    },
+    {
+      "balanced": false,
+      "id": "histboost",
+      "type": "histboost"
+    },
+    {
+      "balanced": true,
+      "id": "histboost-balanced",
+      "type": "histboost"
+    },
+    {
+      "balanced": false,
+      "id": "extra-trees",
+      "type": "extra_trees"
+    },
+    {
+      "balanced": true,
+      "id": "extra-trees-balanced",
+      "type": "extra_trees"
+    },
+    {
+      "balanced": false,
+      "id": "random-forest",
+      "type": "random_forest"
+    },
+    {
+      "balanced": false,
+      "id": "calibrated-logistic",
+      "type": "calibrated_logistic"
+    },
+    {
+      "balanced": false,
+      "id": "calibrated-svc",
+      "type": "calibrated_svc"
+    }
+  ],
+  "null_policy": "No heldout-based bank/threshold/split changes; selection disagreement or positive averageR alone insufficient.",
+  "seed": 2026,
+  "selection": "Maximum validation score by rule; exact ties choose lexical candidateID. All threshold policies remain eligible under BOTH rules. Freeze probability/artifact hashes and choices before private reference access.",
+  "shared_joint_control_selection": "Select from the same complete candidate bank by maximum mean of validation accuracy and positive-class binary F1; exact ties choose lexical candidate ID. Freeze before private reference access.",
+  "threads": 2,
+  "thresholds": [
+    0.01,
+    0.025,
+    0.05,
+    0.075,
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    0.95
+  ],
+  "uncertainty": {
+    "marginal": 0.95,
+    "resample_degenerate_F1": "Frozen denominator0->0 convention; report count.",
+    "resamples": 10000,
+    "seed": 2026,
+    "simultaneous_each": 0.975,
+    "unit": "Exact source-feature-profile groups, NOT people/schools/cohorts"
+  }
+}

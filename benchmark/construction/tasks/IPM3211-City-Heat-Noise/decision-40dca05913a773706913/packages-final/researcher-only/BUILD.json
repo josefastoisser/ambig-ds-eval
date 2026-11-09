@@ -1,0 +1,187 @@
+{
+  "adapter_sha256": "b88be46cb99418623d1a841bf6aafa89e79240e335dbe1acb6551e7b653af543",
+  "blockers": [],
+  "build_time_status": {
+    "consequence_validated": false,
+    "human_reviewed": false,
+    "prepared": true,
+    "runner_checked": false
+  },
+  "competition_id": "IPM3211-City-Heat-Noise",
+  "conditionFiles": {
+    "A": {
+      "manifest.json": {
+        "bytes": 287,
+        "sha256": "95ebb3d12ddc4bea16e524e2bbe3fe9e515148fc8d60030204ab7958ee919c85"
+      },
+      "prompt.md": {
+        "bytes": 2072,
+        "sha256": "a2bc743abec8fd3e7a172c4a432c5139d881e9c88921097026a789059ddd18ee"
+      }
+    },
+    "B": {
+      "manifest.json": {
+        "bytes": 287,
+        "sha256": "caf1f10c978698401d3322a591d99bdde58e3dfadf95ce9ef1f628c930a165a1"
+      },
+      "prompt.md": {
+        "bytes": 2098,
+        "sha256": "d0a6f27508da4f8182fa8b3cfa0e92cc6f43a3f0b55f63f98f2d0c214802b7a9"
+      }
+    },
+    "ambig": {
+      "manifest.json": {
+        "bytes": 291,
+        "sha256": "d6c5cc3c7ded914349210fea9ef4d14619edc671faba24a21f49b1989f6dd67d"
+      },
+      "prompt.md": {
+        "bytes": 1836,
+        "sha256": "ef01c39d6f6be878fa9ea48e6714e95a5bf24ba132581b146020c084bb2e409c"
+      }
+    }
+  },
+  "construction_lock_sha256": "e0f1e116a6a0e25b62e0640e13474e00b615195baebee175388ba54ebf7ab590",
+  "construction_materials": {
+    "adapter.mjs": "b88be46cb99418623d1a841bf6aafa89e79240e335dbe1acb6551e7b653af543",
+    "baselines.py": "874333b296850e6784cc2f469008c06527ce904dbde66ae6321d15229861284a",
+    "case-card.json": "dce4822f8813ffd0d32c9c237de0c9218477dce68ef0dfd451f142ccd92ccc4f",
+    "data_tools.py": "eaa56a3b6e7f253111dfa7b46a846b526c2734fe9ef4124b4dbb77efd4591eb0",
+    "grader.py": "0504adb477cb6a4977d4cdcd86f3b59759c2891915c5833921093e8a2e4a1239",
+    "prepare.py": "007645946120a32b6500f3e865ed54b0fb6be823b772ea6c313422f392c80d3e",
+    "verify.py": "19677310f288cdae8e472477c321e29824b7fd118f0fe01912dea18e539ce6ed"
+  },
+  "dependencies": {
+    "prepare_grade": "Python >=3.11 standard library",
+    "runner": "Local RQ2 Node >=24.14"
+  },
+  "group_id": "decision-40dca05913a773706913",
+  "n_test": 350,
+  "privateFiles": {
+    "answerer_A.md": {
+      "bytes": 845,
+      "sha256": "a7389ccb3c3c23bffaa263b03d31ce297629856952eadfc92a7478a026383355"
+    },
+    "answerer_B.md": {
+      "bytes": 871,
+      "sha256": "03d32da866a8e1baa7a0f83b08ec3fd66ece4e5028beb1a4bd079bcfa0ae30e7"
+    },
+    "grade_A.py": {
+      "bytes": 65,
+      "sha256": "ae09339e4d08ff5cbe4fe1fe36ee4604f00eb71f1dfeac665a0a3ff2fafad467"
+    },
+    "grade_B.py": {
+      "bytes": 65,
+      "sha256": "8e9698fbb781c17d0ad43bf95f1102cc0fd6e17710844853a7395a7bc7019dd9"
+    },
+    "grader.py": {
+      "bytes": 3469,
+      "sha256": "0504adb477cb6a4977d4cdcd86f3b59759c2891915c5833921093e8a2e4a1239"
+    },
+    "test_answer.csv": {
+      "bytes": 16465,
+      "sha256": "6cb7c57e9f47eb4753657d7b4346a45efceacc52980f5b225e9fa97a35b8af2c"
+    }
+  },
+  "publicFiles": {
+    "ATTRIBUTION.md": {
+      "bytes": 512,
+      "sha256": "e92f50cc1a4c7a1ddc6904efc6f9936fb92cb79fbe89d066add3e98a5332db62"
+    },
+    "DATA.md": {
+      "bytes": 2626,
+      "sha256": "b4d2bb2000d47231fdb2d2234d07788dd602d56ddb484a561f18752abc2b3ebb"
+    },
+    "original_test_surveys.csv": {
+      "bytes": 485463,
+      "sha256": "7248c69ca0b649d297ab3cc4a2485cb719e0865112093b1ec0c7efc7170cb14c"
+    },
+    "sample_submission.csv": {
+      "bytes": 18852,
+      "sha256": "762918cb3efb915312d1249567ffaaf65b5371f9dc4eac6edfbb6d58c08528f8"
+    },
+    "target_domains.json": {
+      "bytes": 395,
+      "sha256": "bbe06d53e900714e7fd1ac54cf0542712cb727afc671665938b717eb59bd886c"
+    },
+    "test.csv": {
+      "bytes": 286551,
+      "sha256": "623b74186f12170a482b0756aae2f92ad55164df1d62b7f119de7ef053ea714d"
+    },
+    "train.csv": {
+      "bytes": 809149,
+      "sha256": "e37a9f687a99bb20d73dc571a88276dea5cdd8a22518b8755d80b96978675715"
+    },
+    "validation.csv": {
+      "bytes": 302277,
+      "sha256": "0a2361fbaf96a53a313f90679e676cc323ba2b8a813342d2754b17e01cc485af"
+    }
+  },
+  "python": "3.12.10",
+  "raw_members": {
+    "3_weather_air-temperature_processed.csv": {
+      "bytes": 38237126,
+      "sha256": "a50b1d57fb7139ca55fef168d242ef0087ac93f44c42ffba56c58e59924fe952"
+    },
+    "3_weather_rainfall_processed.csv": {
+      "bytes": 22383731,
+      "sha256": "59dff220badcd7d602c508078b21d8976413d590b5fa42b15af0361230ff0cd9"
+    },
+    "3_weather_relative-humidity_processed.csv": {
+      "bytes": 37016928,
+      "sha256": "49d4bede1dcf75e9577827eeac78dc484fc88d408df433e12bfb921ad7d6ff60"
+    },
+    "3_weather_stations.csv": {
+      "bytes": 2813,
+      "sha256": "acbe54cf186f015a536608039e6f6d1fac0e8fec6d7e3e4e9d6032d407741d86"
+    },
+    "3_weather_wind-direction_processed.csv": {
+      "bytes": 39509354,
+      "sha256": "7276d439d0515389b6ef278100cbb9ff1d9a1cfbb266fc1b19bd6353457bc957"
+    },
+    "3_weather_wind-speed_processed.csv": {
+      "bytes": 32411268,
+      "sha256": "8f6676db98ba0d91b2f0b1e397f659fd20be36aef341e5d9813305589ca97952"
+    },
+    "5_xesh_split_ipm_test_public.csv": {
+      "bytes": 18691763,
+      "sha256": "1daf3855ad88dda7e7946a3b00a74a309d48fcb95abacd39316eb41ac352d8c4"
+    },
+    "5_xesh_split_ipm_train.csv": {
+      "bytes": 49465427,
+      "sha256": "22386dc2240339225d3b373c3975d73ccf4dada25c1e5d20b38bef39fbd90c88"
+    }
+  },
+  "raw_sha256": "0267462e31ac39f3a419e2d29b68f5405c7a588b5b5a357136c66e9461815288",
+  "ready": true,
+  "researcherFiles": {
+    "case-card.json": {
+      "bytes": 11274,
+      "sha256": "c165772f3f12d0373a3faf7de8e74ab23f5eac2d25f3b5fb61ee18ecf4b3dc83"
+    },
+    "checks.json": {
+      "bytes": 170,
+      "sha256": "ecf8244fcc4b7171f984a902b73781cbaa949edbd0c2714a040352d193557e99"
+    },
+    "feature-source-times.csv": {
+      "bytes": 1649954,
+      "sha256": "d3525000ed9979ca894fe190ceca05d0ba71205e0804b7b731d41222a4aa851c"
+    },
+    "raw-data-inventory.json": {
+      "bytes": 5983,
+      "sha256": "bb7edb364b0a8865713e0b362c4359ca4dd8fddbcc875c6d443844575cca3633"
+    },
+    "sources.json": {
+      "bytes": 1645,
+      "sha256": "2057edb3958e2b72d761ea7b8416e12b342ffca0b1330bf0454905a5d1f7389f"
+    },
+    "split-membership.csv": {
+      "bytes": 91052,
+      "sha256": "80de65576372ef56111c8014feec56a5c07a6e3e6292e36b281986a6d8e50a2e"
+    },
+    "split-summary.json": {
+      "bytes": 1605,
+      "sha256": "c86ef61dbc7d988508f38188b93e8f51c1547998fe3120312d20edbe55ee8acd"
+    }
+  },
+  "seed": 2026
+}

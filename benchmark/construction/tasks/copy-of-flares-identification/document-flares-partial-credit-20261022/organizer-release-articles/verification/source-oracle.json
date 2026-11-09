@@ -1,0 +1,9 @@
+{
+  "bom_unicode_quoted_newline_passed": true,
+  "fraction_score_checks": 3006,
+  "invalid_format_rejections": 38,
+  "published_finite_formula_checked": true,
+  "source_matching_cases": 1503,
+  "source_parser_eval_replaced_with_literal_eval_for_oracle_only": true,
+  "undefined_source_no_match_confirmed": true
+}

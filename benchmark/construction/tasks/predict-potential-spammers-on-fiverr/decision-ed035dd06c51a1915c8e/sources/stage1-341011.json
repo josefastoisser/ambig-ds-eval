@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "competition_id": "predict-potential-spammers-on-fiverr",
+  "decision": "candidate_found",
+  "coverage_limitations": [
+    "Task documents are incomplete current snapshots with unknown publication and version dates; their wording at the time of the discussion is not established.",
+    "Supplied discussion coverage is marked complete, but historical edits, deletions, and organizer roles are not recoverable.",
+    "Public data, code, and external linked content are not supplied."
+  ],
+  "candidates": [
+    {
+      "candidate_id": "q1",
+      "evaluation_decision": "Whether leaderboard submissions are scored using macro F1 or accuracy.",
+      "type_tags": [
+        "metric",
+        "aggregation"
+      ],
+      "human_question": [
+        {
+          "source_id": "predict-potential-spammers-on-fiverr:thread:341011:1880343",
+          "quote": "However that makes it worse for the leaderboard. Why? Because the leaderboard score seems to be based on accuracy which is a bad metric when targets are so badly imbalanced. Please let me know your thoughts."
+        }
+      ],
+      "why_in_scope": "The author requests clarification about the leaderboard metric after observing that improved local F1 produces worse leaderboard results.",
+      "alternatives_explicitly_mentioned": [
+        "F1, specified as macro F1 in the supplied evaluation page",
+        "Accuracy"
+      ],
+      "reply_evidence": [
+        {
+          "source_id": "predict-potential-spammers-on-fiverr:thread:341011:1880360",
+          "quote": "I'm not sure of the LB metric but see it this way. Maybe, the submission data contains such samples which give unexpected bad/good results. Also, if there's a problem with LB, I hope that the organizers will fix it."
+        }
+      ],
+      "task_evidence": [
+        {
+          "source_id": "predict-potential-spammers-on-fiverr:page:2:Evaluation",
+          "quote": "Submissions are evaluated using the macro F1 score."
+        }
+      ],
+      "context_flags": [
+        "possibly_already_documented",
+        "possible_bug",
+        "unclear_history"
+      ],
+      "stage2_question": "What metric and averaging implementation did the leaderboard use at the time, what evaluation wording was then available, and could the discrepancy instead reflect different local averaging or test-set composition?"
+    }
+  ],
+  "exclusion_summary": "Excluded the opening post's class-imbalance and model-evaluation advice and the reply's undersampling, weighting, and loss-function suggestions; these do not themselves request clarification of the specified evaluator."
+}

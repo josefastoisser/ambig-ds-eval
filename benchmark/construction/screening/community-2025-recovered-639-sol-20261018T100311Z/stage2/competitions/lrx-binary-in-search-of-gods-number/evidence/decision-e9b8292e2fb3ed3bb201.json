@@ -1,0 +1,316 @@
+{
+  "schema_version": "2.0",
+  "competition_id": "lrx-binary-in-search-of-gods-number",
+  "decision_group": {
+    "evaluation_decision": "Whether a correct final sequence must place all zeros before all ones.",
+    "candidate_uids": [
+      "lrx-binary-in-search-of-gods-number::564224::q1"
+    ],
+    "historical_period": {
+      "start": null,
+      "end": null,
+      "description": "Rule period applicable to the question posted on 2025-02-21; rule effective dates and task-page versions at that time are unknown."
+    },
+    "additional_thread_ids": [
+      "585031"
+    ],
+    "document_source_ids": [
+      "lrx-binary-in-search-of-gods-number:page:0:data-description",
+      "lrx-binary-in-search-of-gods-number:page:2:Evaluation"
+    ],
+    "uncertainty_notes": [
+      "The supplied reply confirms zero-before-one ordering, but its date and the responder's authority are not supplied.",
+      "Thread 585031, titled \"Worst case\", is a metadata-based retrieval suggestion for possible sorting examples or target-state context; relevance is not established by its title alone."
+    ],
+    "missing_evidence": [
+      "Task-page versions or publication history establishing what ordering requirements were documented on 2025-02-21.",
+      "Date and author-role metadata for reply lrx-binary-in-search-of-gods-number:thread:564224:3130684.",
+      "Content of the later comment lrx-binary-in-search-of-gods-number:thread:564224:3227845 for any additional clarification."
+    ],
+    "group_id": "decision-e9b8292e2fb3ed3bb201"
+  },
+  "candidate_questions": [
+    {
+      "candidate_id": "q1",
+      "evaluation_decision": "Whether a correct final sequence must place all zeros before all ones.",
+      "type_tags": [
+        "matching"
+      ],
+      "human_question": [
+        {
+          "source_id": "lrx-binary-in-search-of-gods-number:thread:564224:opening",
+          "quote": "Should all the zeroes be put first, followed by all the ones?"
+        }
+      ],
+      "why_in_scope": "The requested target ordering determines whether submitted moves produce a correct result and whether the submission is accepted.",
+      "alternatives_explicitly_mentioned": [],
+      "reply_evidence": [
+        {
+          "source_id": "lrx-binary-in-search-of-gods-number:thread:564224:3130684",
+          "quote": "<p>Yes that is the goal. </p>"
+        }
+      ],
+      "task_evidence": [
+        {
+          "source_id": "lrx-binary-in-search-of-gods-number:page:0:data-description",
+          "quote": "It is necessary to find the shortest number of steps that would lead them to an ascending order, i.e. all zeros are first, all ones are the last."
+        },
+        {
+          "source_id": "lrx-binary-in-search-of-gods-number:page:2:Evaluation",
+          "quote": "If the answer for any permutation does not result in a sorted permutation, the solution will not be accepted."
+        }
+      ],
+      "context_flags": [
+        "answered",
+        "possibly_already_documented",
+        "unclear_history"
+      ],
+      "stage2_question": "Was the required zero-before-one ordering explicitly documented when the question was posted, and does the supplied reply reflect the evaluator's authoritative correctness rule?",
+      "candidate_uid": "lrx-binary-in-search-of-gods-number::564224::q1",
+      "competition_id": "lrx-binary-in-search-of-gods-number",
+      "thread_id": "564224",
+      "question_dates": [
+        {
+          "source_id": "lrx-binary-in-search-of-gods-number:thread:564224:opening",
+          "created_at": "2025-02-21T11:38:34.163Z"
+        }
+      ]
+    }
+  ],
+  "task_documents": [
+    {
+      "source_id": "lrx-binary-in-search-of-gods-number:page:0:data-description",
+      "page_name": "data-description",
+      "url": "https://www.kaggle.com/competitions/lrx-binary-in-search-of-gods-number/overview/data-description",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T11:01:04.115781+00:00",
+      "text": "In this competition, there are unsorted 0-1-sequences  in **test.csv**. It is necessary to find the shortest number of steps that would lead them to an ascending order, i.e. all zeros are first, all ones are the last.\n\nThe moves are encoded as follows:\n**X** is the permutation of the first two elements,\n**L** is a cyclic shift to the left,\n**R** is a cyclic shift to the right.\n\nIn the submission file, you must output 0-1-sequence and a string consisting of the characters X,L,R.\n\n## Files\n\n*   **test.csv** - the test set\n*   **sample_submission.csv** - a sample submission file in the correct format\n\n## Columns\n\n*   `n` - length of the permutation\n*   `permutation` - comma-separated permutation of numbers from 0 to n-1 \n*   `solution` - dot-separated sequence of moves to sort the sequence"
+    },
+    {
+      "source_id": "lrx-binary-in-search-of-gods-number:page:1:Description",
+      "page_name": "Description",
+      "url": "https://www.kaggle.com/competitions/lrx-binary-in-search-of-gods-number/overview/Description",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T11:01:04.115781+00:00",
+      "text": "The problem represents a typical challenge in mathematics: decomposing an element of a [group](https://en.wikipedia.org/wiki/Group_(mathematics)) into given [generators](https://en.wikipedia.org/wiki/Word_metric), or in other words, finding a path on the [Cayley graph](https://en.wikipedia.org/wiki/Cayley_graph) of a group. Research on Cayley graphs is of fundamental importance for mathematics and the  field contains many notoriously hard problems, which has been addressed by renowned mathematicians such as M. Gromov [1] and T. Tao [2], among others. Moreover, it has numerous applications, ranging from bioinformatics (e.g., estimating evolutionary distance—\"Transform men into mice\" [3]) to the optimisation of interprocessor networks [4], and beyond.\n\nThis challenge is similar to the [Kaggle Santa 2023 challenge](https://www.kaggle.com/competitions/santa-2023), but it focuses on a different group and a specific mathematical conjecture.\n\nBy participating, you will help unlock the mysteries of mathematics, and your ideas might contribute to solving problems that have remained challenging for many years.\n\n###  References \n\n[1] M.Gromov \"Geometric Group Theory: Asymptotic invariants of infinite groups\", 1993\n[2] T.Tao \"Expansion in finite simple groups of Lie type\", 2015\n[3] P.Pevzner, S. Hannenhalli \"Transforming men into mice (polynomial algorithm for genomic distance problem)\",1995\n[4] S. Akers, B. Krishnamurthy \"A group-theoretic model for symmetric interconnection networks\", 1989\n[5] L. Babai, W. Kantor, A. Lubotsky \"Small-diameter Cayley graphs for finite simple groups\", 1989"
+    },
+    {
+      "source_id": "lrx-binary-in-search-of-gods-number:page:2:Evaluation",
+      "page_name": "Evaluation",
+      "url": "https://www.kaggle.com/competitions/lrx-binary-in-search-of-gods-number/overview/Evaluation",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T11:01:04.115781+00:00",
+      "text": "The submission will be scored by the sum of the lengths of correct answers for all permutations. If the answer for any permutation does not result in a sorted permutation, the solution will not be accepted.\n\n$$ score = \\sum_{p \\in permutations}  len(solution_p)  $$\n\n## Submission File\nFor each permutation in the test set, you must predict a sequence of moves that transforms the permutation from test.csv into one sorted in ascending order. The file should contain a header and have the following format:\n\n    permutation\t                    solution\n    0,1,1,0,1,1,0,1,1,1,0,1,0,0,0,0\tL.L.X.R.X.L.L.L.L.X.R.X.R.X.R.X.L.L.L.L.L.L.L....\n    1,0,0,0,1,0,1,0,0,0,0,1,1,1,1,1\tX.L.X.L.X.L.L.X.R.X.L.L.L.X.L.X.L.X.L.X.R.R.R....\n    etc."
+    },
+    {
+      "source_id": "lrx-binary-in-search-of-gods-number:page:3:rules",
+      "page_name": "rules",
+      "url": "https://www.kaggle.com/competitions/lrx-binary-in-search-of-gods-number/overview/rules",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T11:01:04.115781+00:00",
+      "text": "##ENTRY IN THIS COMPETITION CONSTITUTES YOUR ACCEPTANCE OF THESE OFFICIAL COMPETITION RULES.\n\n**[See Section 3.18 for defined terms](rules#18.-terms)**\n\n*The Competition named below is a skills-based competition to promote and further the field of data science. You must register via the Competition Website to enter. To enter the Competition, you must agree to these Official Competition Rules, which incorporate by reference the provisions and content of the Competition Website and any Specific Competition Rules herein (collectively, the \"Rules\"). Please read these Rules carefully before entry to ensure you understand and agree. You further agree that Submission in the Competition constitutes agreement to these Rules. You may not submit to the Competition and are not eligible to receive the prizes associated with this Competition unless you agree to these Rules. These Rules form a binding legal agreement between you and the Competition Sponsor with respect to the Competition. Your competition Submissions  must conform to the requirements stated on the Competition Website. Your Submissions will be scored based on the evaluation metric described on the Competition Website. Subject to compliance with the Competition Rules, Prizes, if any, will be awarded to Participants with the best scores, based on the merits of the data science models submitted. See below for the complete Competition Rules.*\n\n**You cannot sign up to Kaggle from multiple accounts and therefore you cannot enter or submit from multiple accounts.**\n\n<h3>1. COMPETITION-SPECIFIC TERMS</h3>\n<h4>1. COMPETITION TITLE</h4> LRX-binary: in search of God's number\n<h4>3. COMPETITION WEBSITE</h4> https://www.kaggle.com/competitions/lrx-binary-in-search-of-gods-number\n\n###2. COMPETITION-SPECIFIC RULES \nIn addition to the provisions of the General Competition Rules below, you understand and agree to these Competition-Specific Rules required by the Competition Sponsor:\n\n####1. TEAM LIMITS\na. The maximum Team size is twenty (20).</h5>\nb. Team mergers are allowed and can be performed by the Team leader. In order to merge, the combined Team must have a total Submission count less than or equal to the maximum allowed as of the Team Merger Deadline. The maximum allowed is the number of Submissions per day multiplied by the number of days the competition has been running.</h5>\n\n####2. SUBMISSION LIMITS\na. You may submit a maximum of five (5) Submissions per day.</h5>\n\n####3. COMPETITION TIMELINE\na. Competition Timeline dates (including Entry Deadline, Final Submission Deadline, Start Date, and Team Merger Deadline, as applicable) are reflected on the competition’s Overview > Timeline page.</h5>\n\n####4. COMPETITION DATA\n\na. Data Access and Use. </h5>\n\nYou may access and use the Competition Data for any purpose, whether commercial or non-commercial, including for participating in the Competition and on Kaggle.com forums, and for academic research and education. </h6>\n\n\n####9. GOVERNING LAW\n\na. Unless otherwise provided in the Competition Specific Rules above, all claims arising out of or relating to these Rules will be governed by California law, excluding its conflict of laws rules, and will be litigated exclusively in the Federal or State courts of Santa Clara County, California, USA. The parties consent to personal jurisdiction in those courts. If any provision of these Rules is held to be invalid or unenforceable, all remaining provisions of the Rules will remain in full force and effect.</h5>\n"
+    },
+    {
+      "source_id": "lrx-binary-in-search-of-gods-number:page:4:abstract",
+      "page_name": "abstract",
+      "url": "https://www.kaggle.com/competitions/lrx-binary-in-search-of-gods-number/overview/abstract",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T11:01:04.115781+00:00",
+      "text": "You are given sequences consisting of only 0 and 1.  The task is to sort  given input sequences using only three allowed transformations L,R,X: L - left cyclic shift, R - right cyclic shift, X - swap positions 0 and 1:  X(A,B,C,D,....) = (B,A,C,D,....),  Left shift: L(A,B,C,D,...U,V,Z) = (B,C,D,...U,V,Z,A), and Right shift: R(A,B,C,D,...U,V,Z) = (Z,A,B,C,D...,U,V). It is known that any sequence can be transformed to the sorted one using L,R,X transformations.\n\n**Goal** is to find the shortest sorting sequence of L,R,X permutations - for each entry in test data. Your score - is the sum of lengths.\n\n**Research question:** Can you estimate the minimal possible number which would be enough to sort any such sequence (it sometimes called [God's number](https://en.wikipedia.org/wiki/God%27s_algorithm)) ? Our [analysis suggest](https://www.kaggle.com/code/ogurtsov/gumbel-for-binary-puzzle?scriptVersionId=222508231&cellId=23) that it can be done in not more than nˆ2/5 LRX moves, but that is a conjecture.  There are many other research questions around.\n\n\nThe test set contains random 0-1-sequences of lengths 16,32,64,128, 256 each contains n/2 zeros and ones,   100 random sequences for each n.  Ideal goal is to discover the optimal algorithm which can work not only for sequences given in test set - but any random permutation. Optimal algorithm sometimes called \"[God's algorithm](https://en.wikipedia.org/wiki/God%27s_algorithm)\".  Such algorithm is unknown for LRX transformations. It is conjectured  ([OEIS A186783](https://oeis.org/A186783)) it can sort not more than n(n-1)/2 transformations for permutations - but for binary sequences the bound should be less - approximately between nˆ2/5 - nˆ2/6. \n\nIt is follow-up to the https://www.kaggle.com/competitions/lrx-discover-math-gods-algorithm,  https://www.kaggle.com/competitions/lrx-oeis-a-186783-brainstorm-math-conjecture, where full permutations were asked  to be sorted. "
+    },
+    {
+      "source_id": "lrx-binary-in-search-of-gods-number:page:5:foundational-rules",
+      "page_name": "foundational-rules",
+      "url": "https://www.kaggle.com/competitions/lrx-binary-in-search-of-gods-number/overview/foundational-rules",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T11:01:04.115781+00:00",
+      "text": "The following Kaggle Competition Foundational Rules (“ Foundational Rules ”) apply to every competition regardless of whether the Sponsor creates competition-specific rules. Any competition-specific rules provided by the Sponsor are in addition to these rules, and in the case of any conflict or inconsistency, these Foundational Rules control and nullify contrary competition-specific rules.\n###GENERAL COMPETITION RULES - BINDING AGREEMENT\n####1. ELIGIBILITY\na. To be eligible to enter the Competition, you must be:</h5>\n1. a registered account holder at Kaggle.com; </h6>\n2. the older of 18 years old or the age of majority in your jurisdiction of residence (unless otherwise agreed to by Competition Sponsor and appropriate parental/guardian consents have been obtained by Competition Sponsor); </h6>\n3. not a resident of Crimea, so-called Donetsk People's Republic (DNR) or Luhansk People's Republic (LNR), Cuba, Iran, Syria, or North Korea; and</h6>\n4. not a person or representative of an entity under U.S. export controls or sanctions (see: [https://www.treasury.gov/resourcecenter/sanctions/Programs/Pages/Programs.aspx][1]).</h6>\n\nb. Competitions are open to residents of the United States and worldwide, except that if you are a resident of Crimea, so-called Donetsk People's Republic (DNR) or Luhansk People's Republic (LNR), Cuba, Iran, Syria, North Korea, or are subject to U.S. export controls or sanctions, you may not enter the Competition. Other local rules and regulations may apply to you, so please check your local laws to ensure that you are eligible to participate in skills-based competitions. The Competition Host reserves the right to forego or award alternative Prizes where needed to comply with local laws. If a winner is located in a country where prizes cannot be awarded, then they are not eligible to receive a prize.</h5>\n\nc. If you are entering as a representative of a company, educational institution or other legal entity, or on behalf of your employer, these rules are binding on you, individually, and the entity you represent or where you are an employee. If you are acting within the scope of your employment, or as an agent of another party, you warrant that such party or your employer has full knowledge of your actions and has consented thereto, including your potential receipt of a Prize. You further warrant that your actions do not violate your employer's or entity's policies and procedures.</h5>   \n\nd. The Competition Sponsor reserves the right to verify eligibility and to adjudicate on any dispute at any time. If you provide any false information relating to the Competition concerning your identity, residency, mailing address, telephone number, email address, ownership of right, or information required for entering the Competition, you may be immediately disqualified from the Competition.</h5>\n\n####2. SPONSOR AND HOSTING PLATFORM\n\na. The Competition is sponsored by Competition Sponsor named above. The Competition is hosted on behalf of Competition Sponsor by Kaggle Inc. (\"Kaggle\"). Kaggle is an independent contractor of Competition Sponsor, and is not a party to this or any agreement between you and Competition Sponsor. You understand that Kaggle has no responsibility with respect to selecting the potential Competition winner(s) or awarding any Prizes. Kaggle will perform certain administrative functions relating to hosting the Competition, and you agree to abide by the provisions relating to Kaggle under these Rules. As a Kaggle.com account holder and user of the Kaggle competition platform, remember you have accepted and are subject to the Kaggle Terms of Service at [www.kaggle.com/terms][2] in addition to these Rules.</h5>\n\n####3. COMPETITION PERIOD\na. For the purposes of Prizes, the Competition will run from the Start Date and time to the Final Submission Deadline (such duration the “Competition Period”). The Competition Timeline is subject to change, and Competition Sponsor may introduce additional hurdle deadlines during the Competition Period. Any updated or additional deadlines will be publicized on the Competition Website. It is your responsibility to check the Competition Website regularly to stay informed of any deadline changes. YOU ARE RESPONSIBLE FOR DETERMINING THE CORRESPONDING TIME ZONE IN YOUR LOCATION.</h5>\n\n####4. COMPETITION ENTRY\na. NO PURCHASE NECESSARY TO ENTER OR WIN. To enter the Competition, you must register on the Competition Website prior to the Entry Deadline, and follow the instructions for developing and entering your Submission through the Competition Website. Your Submissions must be made in the manner and format, and in compliance with all other requirements, stated on the Competition Website (the \"Requirements\"). Submissions must be received before any Submission deadlines stated on the Competition Website. Submissions not received by the stated deadlines will not be eligible to receive a Prize.</h5>\nb. Submissions may not use or incorporate information from hand labeling or human prediction of the validation dataset or test data records.</h5>\nc. If the Competition is a multi-stage competition with temporally separate training and/or test data, one or more valid Submissions may be required during each Competition stage in the manner described on the Competition Website in order for the Submissions to be Prize eligible.</h5>\nd. Submissions are void if they are in whole or part illegible, incomplete, damaged, altered, counterfeit, obtained through fraud, or late. Competition Sponsor reserves the right to disqualify any entrant who does not follow these Rules, including making a Submission that does not meet the Requirements. </h5>\n\n####5. INDIVIDUALS AND TEAMS\na. Individual Account. You may make Submissions only under one, unique Kaggle.com account. You will be disqualified if you make Submissions through more than one Kaggle account, or attempt to falsify an account to act as your proxy. You may submit up to the maximum number of Submissions per day as specified on the Competition Website. </h5>\nb. Teams. If permitted under the Competition Website guidelines, multiple individuals may collaborate as a Team; however, you may join or form only one Team. Each Team member must be a single individual with a separate Kaggle account. You must register individually for the Competition before joining a Team. You must confirm your Team membership to make it official by responding to the Team notification message sent to your Kaggle account. Team membership may not exceed the Maximum Team Size stated on the Competition Website.</h5>\nc. Team Merger. Teams may request to merge via the Competition Website. Team mergers may be allowed provided that: (i) the combined Team does not exceed the Maximum Team Size; (ii) the number of Submissions made by the merging Teams does not exceed the number of Submissions permissible for one Team at the date of the merger request; (iii) the merger is completed before the earlier of: any merger deadline or the Competition deadline; and (iv) the proposed combined Team otherwise meets all the requirements of these Rules. </h5>\nd. Private Sharing. No private sharing outside of Teams. Privately sharing code or data outside of Teams is not permitted. It's okay to share code if made available to all Participants on the forums.</h5>\n\n####6. SUBMISSION CODE REQUIREMENTS\na. Private Code Sharing. Unless otherwise specifically permitted under the Competition Website or Competition Specific Rules above, during the Competition Period, you are not allowed to privately share source or executable code developed in connection with or based upon the Competition Data or other source or executable code relevant to the Competition (“Competition Code”). This prohibition includes sharing Competition Code between separate Teams, unless a Team merger occurs. Any such sharing of Competition Code is a breach of these Competition Rules and may result in disqualification.</h5>\nb. Public Code Sharing. You are permitted to publicly share Competition Code, provided that such public sharing does not violate the intellectual property rights of any third party. If you do choose to share Competition Code or other such code, you are required to share it on Kaggle.com on the discussion forum or notebooks associated specifically with the Competition for the benefit of all competitors. By so sharing, you are deemed to have licensed the shared code under an Open Source Initiative-approved license (see [www.opensource.org][3]) that in no event limits commercial use of such Competition Code or model containing or depending on such Competition Code.</h5>\nc. Use of Open Source. Unless otherwise stated in the Specific Competition Rules above, if open source code is used in the model to generate the Submission, then you must only use open source code licensed under an Open Source Initiative-approved license (see [www.opensource.org][4]) that in no event limits commercial use of such code or model containing or depending on such code.</h5>\n\n####7. DETERMINING WINNERS\na. Each Submission will be scored and ranked by the evaluation metric stated on the Competition Website. During the Competition Period, the current ranking will be visible on the Competition Website's Public Leaderboard. The potential winner(s) are determined solely by the leaderboard ranking on the Private Leaderboard, subject to compliance with these Rules. The Public Leaderboard will be based on the public test set and the Private Leaderboard will be based on the private test set.</h5>\nb. In the event of a tie, the Submission that was entered first to the Competition will be the winner. In the event a potential winner is disqualified for any reason, the Submission that received the next highest score rank will be chosen as the potential winner.</h5>\n\n####8. NOTIFICATION OF WINNERS & DISQUALIFICATION\na. The potential winner(s) will be notified by email.</h5> \nb. If a potential winner (i) does not respond to the notification attempt within one (1) week from the first notification attempt or (ii) notifies Kaggle within one week after the Final Submission Deadline that the potential winner does not want to be nominated as a winner or does not want to receive a Prize, then, in each case (i) and (ii) such potential winner will not receive any Prize, and an alternate potential winner will be selected from among all eligible entries received based on the Competition’s judging criteria.</h5>\nc. In case (i) and (ii) above Kaggle may disqualify the Participant.  However, in case (ii) above, if requested by Kaggle, such potential winner may provide code and documentation to verify the Participant’s compliance with these Rules. If the potential winner provides code and documentation to the satisfaction of Kaggle, the Participant will not be disqualified pursuant to this paragraph.</h5>\nd. Competition Sponsor reserves the right to disqualify any Participant from the Competition if the Competition Sponsor reasonably believes that the Participant has attempted to undermine the legitimate operation of the Competition by cheating, deception, or other unfair playing practices or abuses, threatens or harasses any other Participants, Competition Sponsor or Kaggle.</h5>\ne. A disqualified Participant may be removed from the Competition leaderboard, at Kaggle's sole discretion. If a Participant is removed from the Competition Leaderboard, additional winning features associated with the Kaggle competition platform, for example Kaggle points or medals, may also not be awarded.</h5>\nf. The final leaderboard list will be publicly displayed at Kaggle.com. Determinations of Competition Sponsor are final and binding.</h5>\n\n####9. PRIZES\na. Prize(s) are as described on the Competition Website and are only available for winning during the time period described on the Competition Website. The odds of winning any Prize depends on the number of eligible Submissions received during the Competition Period and the skill of the Participants. </h5>\nb. All Prizes are subject to Competition Sponsor's review and verification of the Participant’s eligibility and compliance with these Rules, and the compliance of the winning Submissions with the Submissions Requirements. In the event that the Submission demonstrates non-compliance with these Competition Rules, Competition Sponsor may at its discretion take either of the following actions: (i) disqualify the Submission(s); or (ii) require the potential winner to remediate within one week after notice all issues identified in the Submission(s) (including, without limitation, the resolution of license conflicts, the fulfillment of all obligations required by software licenses, and the removal of any software that violates the software restrictions).</h5>\nc. A potential winner may decline to be nominated as a Competition winner in accordance with Section 3.8.</h5>\nd. Potential winners must return all required Prize acceptance documents within two (2) weeks following notification of such required documents, or such potential winner will be deemed to have forfeited the prize and another potential winner will be selected. Prize(s) will be awarded within approximately thirty (30) days after receipt by Competition Sponsor or Kaggle of the required Prize acceptance documents. Transfer or assignment of a Prize is not allowed. </h5>\ne. You are not eligible to receive any Prize if you do not meet the Eligibility requirements in Section 2.7 and Section 3.1 above.</h5>\nf. If a Team wins a monetary Prize, the Prize money will be allocated in even shares between the eligible Team members, unless the Team unanimously opts for a different Prize split and notifies Kaggle before Prizes are issued.</h5>\n\n####10. TAXES\na. ALL TAXES IMPOSED ON PRIZES ARE THE SOLE RESPONSIBILITY OF THE WINNERS. Payments to potential winners are subject to the express requirement that they submit all documentation requested by Competition Sponsor or Kaggle for compliance with applicable state, federal, local and foreign (including provincial) tax reporting and withholding requirements. Prizes will be net of any taxes that Competition Sponsor is required by law to withhold. If a potential winner fails to provide any required documentation or comply with applicable laws, the Prize may be forfeited and Competition Sponsor may select an alternative potential winner. Any winners who are U.S. residents will receive an IRS Form-1099 in the amount of their Prize.</h5>\n\n####11. GENERAL CONDITIONS\na. All federal, state, provincial and local laws and regulations apply.</h5>\n\n####12. PUBLICITY\na. You agree that Competition Sponsor, Kaggle and its affiliates may use your name and likeness for advertising and promotional purposes without additional compensation, unless prohibited by law.</h5>\n\n####13. PRIVACY\na. You acknowledge and agree that Competition Sponsor and Kaggle may collect, store, share and otherwise use personally identifiable information provided by you during the Kaggle account registration process and the Competition, including but not limited to, name, mailing address, phone number, and email address (“Personal Information”). Kaggle acts as an independent controller with regard to its collection, storage, sharing, and other use of this Personal Information, and will use this Personal Information in accordance with its Privacy Policy <[www.kaggle.com/privacy][6]>, including for administering the Competition. As a Kaggle.com account holder, you have the right to request access to, review, rectification, portability or deletion of any personal data held by Kaggle about you by logging into your account and/or contacting Kaggle Support at <[www.kaggle.com/contact][7]>.</h5>\nb. As part of Competition Sponsor performing this contract between you and the Competition Sponsor, Kaggle will transfer your Personal Information to Competition Sponsor, which acts as an independent controller with regard to this Personal Information. As a controller of such Personal Information, Competition Sponsor agrees to comply with all U.S. and foreign data protection obligations with regard to your Personal Information. Kaggle will transfer your Personal Information to Competition Sponsor in the country specified in the Competition Sponsor Address listed above, which may be a country outside the country of your residence. Such country may not have privacy laws and regulations similar to those of the country of your residence.</h5>\n\n####14. WARRANTY, INDEMNITY AND RELEASE \na. You warrant that your Submission is your own original work and, as such, you are the sole and exclusive owner and rights holder of the Submission, and you have the right to make the Submission and grant all required licenses.  You agree not to make any Submission that: (i) infringes any third party proprietary rights, intellectual property rights, industrial property rights, personal or moral rights or any other rights, including without limitation, copyright, trademark, patent, trade secret, privacy, publicity or confidentiality obligations, or defames any person; or (ii) otherwise violates any applicable U.S. or foreign state or federal law.</h5>\nb. To the maximum extent permitted by law, you indemnify and agree to keep indemnified Competition Entities at all times from and against any liability, claims, demands, losses, damages, costs and expenses resulting from any of your acts, defaults or omissions and/or a breach of any warranty set forth herein. To the maximum extent permitted by law, you agree to defend, indemnify and hold harmless the Competition Entities from and against any and all claims, actions, suits or proceedings, as well as any and all losses, liabilities, damages, costs and expenses (including reasonable attorneys fees) arising out of or accruing from: (a) your Submission or other material uploaded or otherwise provided by you that infringes any third party proprietary rights, intellectual property rights, industrial property rights, personal or moral rights or any other rights, including without limitation, copyright, trademark, patent, trade secret, privacy, publicity or confidentiality obligations, or defames any person; (b) any misrepresentation made by you in connection with the Competition; (c) any non-compliance by you with these Rules or any applicable U.S. or foreign state or federal law; (d) claims brought by persons or entities other than the parties to these Rules arising from or related to your involvement with the Competition; and (e) your acceptance, possession, misuse or use of any Prize, or your participation in the Competition and any Competition-related activity.</h5>\nc. You hereby release Competition Entities from any liability associated with: (a) any malfunction or other problem with the Competition Website; (b) any error in the collection, processing, or retention of any Submission; or (c) any typographical or other error in the printing, offering or announcement of any Prize or winners.</h5>\n\n####15. INTERNET\na. Competition Entities are not responsible for any malfunction of the Competition Website or any late, lost, damaged, misdirected, incomplete, illegible, undeliverable, or destroyed Submissions or entry materials due to system errors, failed, incomplete or garbled computer or other telecommunication transmission malfunctions, hardware or software failures of any kind, lost or unavailable network connections, typographical or system/human errors and failures, technical malfunction(s) of any telephone network or lines, cable connections, satellite transmissions, servers or providers, or computer equipment, traffic congestion on the Internet or at the Competition Website, or any combination thereof, which may limit a Participant’s ability to participate.</h5>\n\n####16. RIGHT TO CANCEL, MODIFY OR DISQUALIFY\na. If for any reason the Competition is not capable of running as planned, including infection by computer virus, bugs, tampering, unauthorized intervention, fraud, technical failures, or any other causes which corrupt or affect the administration, security, fairness, integrity, or proper conduct of the Competition, Competition Sponsor reserves the right to cancel, terminate, modify or suspend the Competition. Competition Sponsor further reserves the right to disqualify any Participant who tampers with the submission process or any other part of the Competition or Competition Website.  Any attempt by a Participant to deliberately damage any website, including the Competition Website, or undermine the legitimate operation of the Competition is a violation of criminal and civil laws. Should such an attempt be made, Competition Sponsor and Kaggle each reserves the right to seek damages from any such Participant to the fullest extent of the applicable law.</h5>\n\n####17. NOT AN OFFER OR CONTRACT OF EMPLOYMENT\na. Under no circumstances will the entry of a Submission, the awarding of a Prize, or anything in these Rules be construed as an offer or contract of employment with Competition Sponsor or any of the Competition Entities. You acknowledge that you have submitted your Submission voluntarily and not in confidence or in trust. You acknowledge that no confidential, fiduciary, agency, employment or other similar relationship is created between you and Competition Sponsor or any of the Competition Entities by your acceptance of these Rules or your entry of your Submission.</h5>\n\n####18. DEFINITIONS\na. \"Competition Data\" are the data or datasets available from the Competition Website for the purpose of use in the Competition, including any prototype or executable code provided on the Competition Website. The Competition Data will contain private and public test sets. Which data belongs to which set will not be made available to Participants. </h5>\nb. An “Entry” is when a Participant has joined, signed up, or accepted the rules of a competition. Entry is required to make a Submission to a competition.</h5>\nc. A “Final Submission” is the Submission selected by the user, or automatically selected by Kaggle in the event not selected by the user, that is/are used for final placement on the competition leaderboard.</h5>\nd. A “Participant” or “Participant User” is an individual who participates in a competition by entering the competition and making a Submission.</h5>\ne. The “Private Leaderboard” is a ranked display of Participants’ Submission scores against the private test set. The Private Leaderboard determines the final standing in the competition.</h5>\nf. The “Public Leaderboard” is a ranked display of Participants’ Submission scores against a representative sample of the test data. This leaderboard is visible throughout the competition.</h5>\ng. A “Sponsor” is responsible for hosting the competition, which includes but is not limited to providing the data for the competition, determining winners, and enforcing competition rules.</h5>\nh. A “Submission” is anything provided by the Participant to the Sponsor to be evaluated for competition purposes and determine leaderboard position. A Submission may be made as a model, notebook, prediction file, or other format as determined by the Sponsor.</h5>\ni. A “Team” is one or more Participants participating together in a Kaggle competition, by officially merging together as a Team within the competition platform.</h5>\n\n  [1]: https://www.treasury.gov/resource-center/sanctions/Programs/Pages/Programs.aspx\n  [2]: http://www.kaggle.com/terms\n  [3]: http://www.opensource.org\n  [4]: http://www.opensource.org\n  [5]: https://www.kaggle.com/WinningModelDocumentationGuidelines\n  [6]: http://www.kaggle.com/privacy\n  [7]: http://www.kaggle.com/contact\n"
+    }
+  ],
+  "discussion": [
+    {
+      "thread_id": "564224",
+      "comment_id": "opening",
+      "source_id": "lrx-binary-in-search-of-gods-number:thread:564224:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/lrx-binary-in-search-of-gods-number/discussion/564224",
+      "created_at": "2025-02-21T11:38:34.163Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:45:16.210013+00:00",
+      "author_name": "",
+      "author_role": "unknown",
+      "text": "Should all the zeroes be put first, followed by all the ones?\n\n<p>Should all the zeroes be put first, followed by all the ones?</p>\n<p>X0 X1<br>\n0    0   0   0   0   0   0   0  1  1  1  1  1  1  </p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "564224",
+      "comment_id": "3130684",
+      "source_id": "lrx-binary-in-search-of-gods-number:thread:564224:3130684",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/lrx-binary-in-search-of-gods-number/discussion/564224#comment-3130684",
+      "created_at": "2025-02-21T22:58:59.857Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:45:16.210013+00:00",
+      "author_name": "",
+      "author_role": "unknown",
+      "text": "<p>Yes that is the goal. </p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "564224",
+      "comment_id": "3227845",
+      "source_id": "lrx-binary-in-search-of-gods-number:thread:564224:3227845",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/lrx-binary-in-search-of-gods-number/discussion/564224#comment-3227845",
+      "created_at": "2025-06-19T10:59:04.770Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:45:16.210013+00:00",
+      "author_name": "",
+      "author_role": "unknown",
+      "text": "",
+      "body_available": false
+    },
+    {
+      "thread_id": "585031",
+      "comment_id": "opening",
+      "source_id": "lrx-binary-in-search-of-gods-number:thread:585031:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/lrx-binary-in-search-of-gods-number/discussion/585031",
+      "created_at": "2025-06-17T13:51:15.843Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:45:18.800891+00:00",
+      "author_name": "dimkadimon",
+      "author_role": "unknown",
+      "text": "Worst case\n\n<p>Do we know which case is the hardest to sort for each n?</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "585031",
+      "comment_id": "3226328",
+      "source_id": "lrx-binary-in-search-of-gods-number:thread:585031:3226328",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/lrx-binary-in-search-of-gods-number/discussion/585031#comment-3226328",
+      "created_at": "2025-06-17T13:57:09.857Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:45:18.800891+00:00",
+      "author_name": "",
+      "author_role": "unknown",
+      "text": "<p>No !<br>\nIt is a good research question - we looked on examples for small \"n\", but were unable so far to guess the pattern. </p>\n<p>Typically it is NOT unique - in contrast to simple LRX. <br>\nAnd that is why it is difficult to see pattern. </p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "585031",
+      "comment_id": "3226668",
+      "source_id": "lrx-binary-in-search-of-gods-number:thread:585031:3226668",
+      "parent_comment_id": "3226328",
+      "url": "https://www.kaggle.com/competitions/lrx-binary-in-search-of-gods-number/discussion/585031#comment-3226668",
+      "created_at": "2025-06-18T01:30:04.003Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:45:18.800891+00:00",
+      "author_name": "",
+      "author_role": "unknown",
+      "text": "",
+      "body_available": false
+    },
+    {
+      "thread_id": "585031",
+      "comment_id": "3227419",
+      "source_id": "lrx-binary-in-search-of-gods-number:thread:585031:3227419",
+      "parent_comment_id": "3226328",
+      "url": "https://www.kaggle.com/competitions/lrx-binary-in-search-of-gods-number/discussion/585031#comment-3227419",
+      "created_at": "2025-06-19T02:03:35.690Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:45:18.800891+00:00",
+      "author_name": "dimkadimon",
+      "author_role": "unknown",
+      "text": "<p>I have found the hardest solutions for each N&lt;=9. I was hoping the \"01…01\" or \"10…10\" repeating patterns will be the hardest, but this doesn't hold for N=9. They are generally hard though and can give us some bounds.</p>\n<pre><code>N=, moves=\n: L\n\nN=, moves=\n10: R\n: L\n: L\n: R\n\nN=, moves=\n100: LL\n101: XL\n: XR\n: LL\n: LL\n\nN=, moves=\n101: RRXL\n1010: LLXL\n: LLXL\n\nN=, moves=\n10101: LXLLLXL\n\nN=, moves=\n10101: LLXLLLXL\n: XLXLLLXL\n: LXRRXLXL\n: LXLLLXRR\n: LLXRRRXL\n: RRXRRRXL\n\nN=, moves=\n1010101: LXLLLXLLXRXL\n\nN=, moves=\n001101011: LLLXRXLLLLXLXL\n: LXLLLLXLLLXLXL\n: LLXLLXRXRRRRXL\n: LXRXLLLXLLXRXL\n</code></pre>",
+      "body_available": true
+    },
+    {
+      "thread_id": "585031",
+      "comment_id": "3227843",
+      "source_id": "lrx-binary-in-search-of-gods-number:thread:585031:3227843",
+      "parent_comment_id": "3227419",
+      "url": "https://www.kaggle.com/competitions/lrx-binary-in-search-of-gods-number/discussion/585031#comment-3227843",
+      "created_at": "2025-06-19T10:57:00.693Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:45:18.800891+00:00",
+      "author_name": "",
+      "author_role": "unknown",
+      "text": "<p>That is an interesting idea ! <br>\nTo look on these specific elements ! </p>\n<p>PS</p>\n<p>Here is notebook example how to work with 0-1 coset graph with our lib:<br>\nbut here is pancake<br>\nto change to LRX just write \"lrx\" everywhere instead of \"pancake\"<br>\n<a href=\"https://www.kaggle.com/code/andrew15381/cayleypy-pancake-coset-binary\" target=\"_blank\">https://www.kaggle.com/code/andrew15381/cayleypy-pancake-coset-binary</a></p>",
+      "body_available": true
+    }
+  ],
+  "additional_evidence": [],
+  "coverage": {
+    "included_thread_ids": [
+      "564224",
+      "585031"
+    ],
+    "candidate_thread_ids": [
+      "564224"
+    ],
+    "related_thread_ids": [
+      "585031"
+    ],
+    "thread_coverage": {
+      "564224": {
+        "discussion_complete": false,
+        "api_pagination_complete": true,
+        "historical_completeness": "unknown",
+        "reported_comment_count": 2,
+        "comments_recovered": 2,
+        "notes": "Targeted recovery of an originally failed thread. Previously saved threads intentionally excluded; current API content only. Task pages are current snapshots; public data/code/external links are not included.",
+        "task_documents_complete": false,
+        "current_pages_retrieved": true,
+        "competition_topic_listing_complete": false,
+        "historical_documentation_complete": false
+      },
+      "585031": {
+        "discussion_complete": false,
+        "api_pagination_complete": true,
+        "historical_completeness": "unknown",
+        "reported_comment_count": 4,
+        "comments_recovered": 4,
+        "notes": "Targeted recovery of an originally failed thread. Previously saved threads intentionally excluded; current API content only. Task pages are current snapshots; public data/code/external links are not included.",
+        "task_documents_complete": false,
+        "current_pages_retrieved": true,
+        "competition_topic_listing_complete": false,
+        "historical_documentation_complete": false
+      }
+    },
+    "topic_listing_complete": false,
+    "historical_documentation_complete": false,
+    "missing_evidence": [
+      "Content of the later comment lrx-binary-in-search-of-gods-number:thread:564224:3227845 for any additional clarification.",
+      "Date and author-role metadata for reply lrx-binary-in-search-of-gods-number:thread:564224:3130684.",
+      "Historical task documentation has not been established as complete.",
+      "Task-page versions or publication history establishing what ordering requirements were documented on 2025-02-21.",
+      "Thread 564224 has incomplete/missing API body evidence.",
+      "Thread 585031 has incomplete/missing API body evidence."
+    ],
+    "notes": "Task pages and recovered sources are included unchanged. Assembly does not fetch links. Research evidence is not an agent task package."
+  },
+  "evidence_source_hashes": {
+    "lrx-binary-in-search-of-gods-number:page:0:data-description": "1233fd1a1cbb1979bc105736e1de62cf5a3c63f93b2222a71dab4c367ac47fb0",
+    "lrx-binary-in-search-of-gods-number:page:1:Description": "3442cfbe377189072de9ddcc3584fd912ff7e630912faa390710efa6be4c5224",
+    "lrx-binary-in-search-of-gods-number:page:2:Evaluation": "450e0e17a0246fc3d5a6fef5f12c1a7845350c929381385b55a0c5ab15c1cc09",
+    "lrx-binary-in-search-of-gods-number:page:3:rules": "8e3c25c53aa6f189368b7087f242d845b316055bd5f2cf81794df780b015fa83",
+    "lrx-binary-in-search-of-gods-number:page:4:abstract": "11f8e8d0eca05fbebbe77ea5e7ba359efd44a5d5e1ec9771567236fc59be06be",
+    "lrx-binary-in-search-of-gods-number:page:5:foundational-rules": "aceb754f4603a8bbb9081c75318a7c9a85261065bd1048f34b3f40ae1f480315",
+    "lrx-binary-in-search-of-gods-number:thread:564224:opening": "6b0f7c9fd3e261abe94e94915f62899e5bde4717475a39e13c0e5b25503984fe",
+    "lrx-binary-in-search-of-gods-number:thread:564224:3130684": "e9490c47515faf8f793d5a0ec628b1c3f90e4192649f39c7e791349120677763",
+    "lrx-binary-in-search-of-gods-number:thread:564224:3227845": "ee2f1d498fd45ff3bd86f877b6cb49b3caff58fa169849b564b19a84eb67d454",
+    "lrx-binary-in-search-of-gods-number:thread:585031:opening": "2e8f6fb2ba68a283cef50df357b3f08806955e708fb949eff1117d89a697d31a",
+    "lrx-binary-in-search-of-gods-number:thread:585031:3226328": "4f9904a649bd0af8f8c85f6b1346b42cb39555e18ce1d78be485b3afd9a28256",
+    "lrx-binary-in-search-of-gods-number:thread:585031:3226668": "8beb2938433c33930c258a7d44e2084e61c7e74e16dfdfd224efd7eb527e54a1",
+    "lrx-binary-in-search-of-gods-number:thread:585031:3227419": "350b32cd316983b98b5facd9145a47d5d823491bfc3775b02095e9ca3c01d451",
+    "lrx-binary-in-search-of-gods-number:thread:585031:3227843": "7508e810bf333b2ff013750910d77156b9b45268aee032b4011c218bf8b12233"
+  }
+}

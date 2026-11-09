@@ -1,0 +1,129 @@
+{
+  "schema_version": "2.3",
+  "competition_id": "aeroclub-recsys-2025",
+  "group_id": "decision-87b239898d7da2106fc6",
+  "assessment": {
+    "group_id": "decision-87b239898d7da2106fc6",
+    "evaluation_decision": "Whether the supplied test set requires complete prediction coverage and contains both hidden public and private leaderboard subsets, rather than only the public subset.",
+    "human_question": {
+      "status": "observed",
+      "summary": "A participant believed only 29% of the test data was supplied and asked how the remaining 71% could be evaluated when submitting prediction files rather than a model.",
+      "evidence": [
+        {
+          "source_id": "aeroclub-recsys-2025:thread:587609:opening",
+          "quote": "<p>Please pardon if this question looks naïve (I am new to kaggle competitions), but we are supposed to submit the .csv/.parquet files on the 29% test data available, but since we are submitting a data file and not a model how will the results on the 71% test data be evaluated?</p>"
+        }
+      ]
+    },
+    "pre_clarification_point": "2025-07-01T20:15:49.955Z, aeroclub-recsys-2025:thread:587609:opening, before the reply posted at 2025-07-01T20:29:03.953Z.",
+    "evidence": [
+      {
+        "source_id": "aeroclub-recsys-2025:thread:587609:3238441",
+        "quote": "you have to submit predictions for 100% test data. At public leaderboard you'll see the scores for 29% test data and in private leaderboard the rest.",
+        "supports": "The recovered reply explains full submission coverage and a public/private scoring partition; its author role is unknown."
+      },
+      {
+        "source_id": "aeroclub-recsys-2025:page:6:foundational-rules",
+        "quote": "The Competition Data will contain private and public test sets. Which data belongs to which set will not be made available to Participants.",
+        "supports": "The current rules snapshot describes supplied data containing both hidden subsets, but does not establish wording available on the question date."
+      },
+      {
+        "source_id": "aeroclub-recsys-2025:page:6:foundational-rules",
+        "quote": "The Public Leaderboard will be based on the public test set and the Private Leaderboard will be based on the private test set.",
+        "supports": "The current rules distinguish the two scoring populations."
+      },
+      {
+        "source_id": "aeroclub-recsys-2025:page:0:data-description",
+        "quote": "2. **Complete rankings:** For each user search request, you must rank ALL flight options returned by the search system",
+        "supports": "Current submission documentation requires complete within-session rankings."
+      },
+      {
+        "source_id": "aeroclub-recsys-2025:thread:585621:opening",
+        "quote": "The condition rank_i ≤ 3 means that the correct option (the one that the user selected) is in the first three positions of the predicted ranked list.",
+        "supports": "An earlier dated discussion explains the ranking metric, not public/private coverage or partition construction."
+      },
+      {
+        "source_id": "aeroclub-recsys-2025:thread:587609:3268430",
+        "quote": "<p>thanks man for explanation</p>",
+        "supports": "The recovered later comment acknowledges the explanation and supplies no further scoring specification."
+      }
+    ],
+    "history": {
+      "verification": "partial",
+      "before": "The question and earlier metric discussion have recovered posting dates. The participant's premise that only 29% of test data was available is not independently established. Task pages were retrieved in October 2026 with no historical version dates; their explicit coverage instructions cannot silently enter E_before. Actual test files, sample submissions, scorer code and contemporaneous partition documentation were not inspected. Missing historical versions prevent distinguishing overlooked documentation from a genuine omission.",
+      "reply": "Samvel Kocharyan replied on 2025-07-01T20:29:03.953Z that predictions must cover all test data, with 29% scored publicly and the remainder privately. The record labels his role unknown. Onboarding and later leaderboard-enforcement posts suggest involvement but do not independently verify organizer authority. The August 12 acknowledgment adds no rule. Post-competition solution reports and probing discussions do not establish the July 1 documentation or an alternative coverage rule. Null edit metadata does not certify unchanged historical text.",
+      "classification": [
+        "uncertain_history"
+      ]
+    },
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": {
+      "verdict": "insufficient_evidence",
+      "reason": "There is an observed clarification request and a recovered explanation, but not two justified scoring specifications compatible with established E_before. The participant's belief that only public inputs were supplied describes data availability and submission coverage, not an operational alternative for scoring the same complete outputs against the same annotations. No source defines how absent private predictions would be scored, or supports a different evaluation mask for the same leaderboard. Current documentation supports the reply's general explanation, while its historical availability remains uncertain.",
+      "interpretations": [
+        {
+          "id": "A",
+          "rule": "Proposed specification, not verified Kaggle policy: require ranks for every supplied test row; given fixed evaluator-provided public and private masks, apply the otherwise unchanged task metric separately to their respective subsets. The reply describes the public share as 29% and the private share as the remainder; it does not specify mask construction or the unit used to measure that share.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "aeroclub-recsys-2025:thread:587609:3238441",
+            "aeroclub-recsys-2025:page:6:foundational-rules",
+            "aeroclub-recsys-2025:page:0:data-description"
+          ],
+          "why_compatible": "This is a discussion-grounded rendering of the recovered explanation, corroborated by current documentation. It is not a verified member of historical Theta(E_before); actual masks and their construction are unrecovered. No supported B is available."
+        }
+      ]
+    },
+    "reconstruction": {
+      "status": "exclude",
+      "route": "discussion_grounded",
+      "researcher_choices": [
+        "Treat A only as a proposed rendering of the reply, not an authoritative answer.",
+        "Do not invent a missing-prediction penalty, a public-only final scorer, a partition-selection algorithm or another split percentage to create B.",
+        "If coverage is studied separately, hold test inputs, annotations, complete rank submissions and all metric conventions fixed; submission validity changes alone are not a scoring-ranking witness."
+      ],
+      "ambiguous_package": "No defensible matched ambiguous/resolved package is proposed. A standalone task explanation could preserve the ranking task, public data and complete submission format, but it would not yield two source-supported scoring alternatives. Any future benchmark package must omit the participant question and this assessment, and must label deliberate removal of an established answer as an intervention.",
+      "resolved_addition": "Proposed researcher specification A, not verified Kaggle policy: require ranks for every supplied test row and score the same submitted file separately using fixed evaluator-provided public and private masks and the unchanged metric. The recovered reply describes a 29% public share but leaves mask construction and percentage units unspecified.",
+      "matched_comparison_blockers": [
+        "No defensible second scoring rule is supplied for the same valid complete outputs and fixed annotations.",
+        "The public-only submission belief does not specify treatment of missing predictions or an alternative scoring population for the same leaderboard."
+      ],
+      "missing_sources": [
+        "Contemporaneous coverage and partition documentation available on July 1, 2025.",
+        "Independent verification of the reply author's organizer authority.",
+        "Actual test and sample-submission files, and any scorer or partition documentation establishing percentage units and mask construction.",
+        "Independent historical confirmation of the stated 29% public share."
+      ]
+    },
+    "consequence": {
+      "status": "not_assessable",
+      "mechanism": "Different fixed coverage masks could mathematically favor outputs with different session-level strengths, but no alternative mask policy is supported here. Comparing public and private scores under one known partition is not itself ambiguity. Submitting an incomplete file instead of a complete file changes validity or available predictions, not necessarily the scoring preference between the same valid outputs.",
+      "evidence_or_witness": null,
+      "empirical_check": "First establish a source-supported B. Only then compare two fixed complete rank files against identical labels under A and B, retaining all other metric conventions. Report both higher-is-better margins S_A(P)-S_A(Q) and S_B(P)-S_B(Q). For any supported split-policy comparison, assess systematic population effects separately from random split variation. The supplied post-competition CV/private scores concern different evaluation inputs and provide neither a matched comparison nor ranking margins for this decision."
+    },
+    "prioritization": {
+      "fixed_annotations": true,
+      "policy_change_only": false,
+      "alternatives_supported": false,
+      "operationalizable": false,
+      "isolatable": false,
+      "reason": "Coverage masks can be within fixed-annotation scoring scope, and this is not a request to change an established policy. However, the sources provide only the full-coverage, hidden-partition explanation. The participant's mistaken-availability premise supplies no second scorer. Consequently a source-grounded pair cannot be implemented or isolated; historical uncertainty is not the reason for these false judgments."
+    },
+    "rq1_recommendation": "include_after_human_review",
+    "next_action": "Retain the observed coverage clarification request in RQ1 with uncertain historical ambiguity, but exclude it from matched scoring preparation unless evidence supplies a substantive alternative rule. Prioritize verifying contemporaneous documentation and reply authority rather than manufacturing a second scorer."
+  },
+  "upstream_corrections": [
+    "The reply timestamp is recovered: 2025-07-01T20:29:03.953Z. Earlier notes listing it as missing are stale; organizer authority remains unverified.",
+    "Comment aeroclub-recsys-2025:thread:587609:3268430 is recovered, dated 2025-08-12T23:21:53.717Z, and contains only an acknowledgment. It is no longer missing clarification evidence.",
+    "The suggested related threads have now been inspected in the supplied records. They do not establish an alternative public/private coverage policy or verify the 29% partition.",
+    "Submitting only the supposedly available 29% is a participant premise about input availability and submission coverage, not a complete alternative scoring specification for identical valid outputs.",
+    "The foundational-rules excerpts are current snapshots, not verified contemporaneous evidence. Their presence supports possible prior documentation but does not prove that the question was already answered in July 2025.",
+    "Grouping submission coverage with leaderboard partitioning is useful organizationally but does not establish historical or consequential scoring ambiguity."
+  ]
+}

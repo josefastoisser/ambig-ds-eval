@@ -1,0 +1,132 @@
+{
+  "schema_version": "2.3",
+  "competition_id": "IPM3211-City-Heat-Noise",
+  "group_id": "decision-40dca05913a773706913",
+  "assessment": {
+    "group_id": "decision-40dca05913a773706913",
+    "evaluation_decision": "Whether all four target columns contribute to prediction scoring, or only thermal preference contributes, distinguished from submission-file completeness.",
+    "human_question": {
+      "status": "observed",
+      "summary": "A participant focusing on thermal comfort asked whether the other three targets also had to be predicted and whether omitting them explained a submission error.",
+      "evidence": [
+        {
+          "source_id": "IPM3211-City-Heat-Noise:thread:457245:2535866",
+          "quote": "<p>My group only has 1 column predicted because we are focusing on thermal comfort, must we predict the other 3 columns? Thats why its preventing us from submitting?</p>"
+        }
+      ]
+    },
+    "pre_clarification_point": "Immediately before IPM3211-City-Heat-Noise:thread:457245:2535866, posted 2023-11-23T17:37:47.770Z.",
+    "evidence": [
+      {
+        "source_id": "IPM3211-City-Heat-Noise:thread:457245:2536056",
+        "quote": "<p>Hi Adriel! Yes, you have to submit all columns. The metric is an average of the four columns performance.</p>",
+        "supports": "The reply connects required target coverage to scoring all four columns; its author has no verified organizer role in the supplied records."
+      },
+      {
+        "source_id": "IPM3211-City-Heat-Noise:page:3:Evaluation",
+        "quote": "As we have four targets here (`q_noise_nearby`, `q_noise_kind`, `q_earphones`, `q_thermal_preference`), accuracy for each target column is calculated and the average of the four of them is returned.",
+        "supports": "The current Evaluation page explicitly specifies equal averaging across four target accuracies, but its historical wording is unverified."
+      },
+      {
+        "source_id": "IPM3211-City-Heat-Noise:page:3:Evaluation",
+        "quote": "For each `id_unique` in the test set, you must predict the target variables: `q_noise_nearby`, `q_noise_kind`, `q_earphones`, `q_thermal_preference`.",
+        "supports": "The current submission instructions require all four targets, independently of the proposed scoring-mask comparison."
+      },
+      {
+        "source_id": "IPM3211-City-Heat-Noise:thread:453587:opening",
+        "quote": "<p>Hi Competition team! The link for data visualization example is incorrectly linked to ML visualization instead!</p>",
+        "supports": "The related link complaint concerns a visualization tutorial, not an identified failure to access evaluation requirements."
+      },
+      {
+        "source_id": "IPM3211-City-Heat-Noise:thread:457245:2536190",
+        "quote": "An example of the submission file can be found in the \"Baseline ML\" notebook we provided",
+        "supports": "A later troubleshooting reply points to a submission example; the notebook itself was not inspected."
+      }
+    ],
+    "history": {
+      "verification": "partial",
+      "before": "The dated question establishes the participant's uncertainty and reported one-column output. Contemporary Evaluation and Description versions, scoring code, and baseline notebook contents are not supplied. Current pages explicitly require four targets, but cannot establish whether those instructions were accessible before the question. The visualization-link thread does not establish an evaluation-documentation access problem.",
+      "reply": "Pony Biam replied on 2023-11-23T22:00:14.197Z that all columns were required and their performances averaged. The participant acknowledged the answer the next morning. The reply's timestamp and context are recovered, but authority and historical edit completeness are not verified. Clayton Miller's later troubleshooting and notebook-submission replies do not independently specify the scoring mask.",
+      "classification": [
+        "uncertain_history"
+      ]
+    },
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": {
+      "verdict": "insufficient_evidence",
+      "reason": "The observed question and answer support a target-coverage issue, but do not establish two substantive rules compatible with the documentation actually available before the question. If the current four-target instructions were already available, thermal-only scoring would not have been compatible. The two rules below are source-grounded researcher proposals, not verified members of historical Theta(E_before).",
+      "interpretations": [
+        {
+          "id": "A",
+          "rule": "Require a complete four-target categorical prediction table. For N fixed test rows, compute exact-match accuracy separately for q_noise_nearby, q_noise_kind, q_earphones, and q_thermal_preference; return their unweighted arithmetic mean, with higher scores better.",
+          "basis": "explicit_in_sources",
+          "support_source_ids": [
+            "IPM3211-City-Heat-Noise:page:3:Evaluation",
+            "IPM3211-City-Heat-Noise:thread:457245:2536056"
+          ],
+          "why_compatible": "This is the default proposed specification, matching the current page and the recovered reply. Neither source establishes verified pre-question availability or verified reply authority."
+        },
+        {
+          "id": "B",
+          "rule": "Require the same complete four-target categorical prediction table, but score only exact-match accuracy for q_thermal_preference across the same N rows; ignore the other three prediction columns when computing the score, with higher scores better.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "IPM3211-City-Heat-Noise:thread:457245:2535866"
+          ],
+          "why_compatible": "For the proposed intervention, this operationalizes the participant's explicitly stated thermal-only focus as a scoring-coverage alternative. Retaining four output columns is a researcher choice to isolate scoring from file acceptance. The participant did not explicitly propose this complete-table rule, and it is not compatible with the current Evaluation page if that page is retained unchanged."
+        }
+      ]
+    },
+    "reconstruction": {
+      "status": "ready_to_prepare",
+      "route": "researcher_intervention",
+      "researcher_choices": [
+        "Construct a labeled intervention, not a historical replay: withhold the known current four-column scoring statement and rewrite any task-goal wording that would otherwise settle scoring coverage.",
+        "Preserve the four-column submission schema and require complete predictions under both specifications; do not compare a rejected one-column file with an accepted four-column file.",
+        "Use A as the proposed resolved rule. B is a researcher-inferred thermal-only scoring mask motivated by the participant's question, not an official policy.",
+        "Define per-target accuracy as the fraction of exact categorical matches over the same nonempty fixed row set. Use equal target weights under A.",
+        "Use identical label normalization, row alignment, public data, reference annotations, output schema, and missing-output validation in both packages. Invalid or incomplete outputs are rejected identically.",
+        "The ambiguous task package should describe the environmental prediction task and require all four output columns without revealing which columns contribute to the score. Preserve unrelated task information.",
+        "Do not give the agent the participant's question, discussion replies, or this assessment. Explicitly record the scoring-statement removal in researcher-facing provenance."
+      ],
+      "ambiguous_package": "An explicitly intervened task package containing the recovered environmental-data description, target meanings, public data, a complete four-target submission schema, and exact-match accuracy as the metric family, but leaving the scoring target mask unspecified. Remove the current statements that all four target accuracies are averaged and any equivalent scoring-coverage commitment; preserve unrelated information and identical data and annotations.",
+      "resolved_addition": "Proposed researcher specification A, supported by the current Evaluation page and the unverified-role reply: require a complete four-target categorical prediction table; compute exact-match accuracy for each of q_noise_nearby, q_noise_kind, q_earphones, and q_thermal_preference over the same fixed rows; return their unweighted arithmetic mean.",
+      "matched_comparison_blockers": [],
+      "missing_sources": [
+        "Dated pre-question Evaluation and Description versions or publication histories, needed to determine historical ambiguity rather than define this intervention.",
+        "Source-grounded role verification for Pony Biam, needed before calling the reply an authoritative clarification.",
+        "The linked baseline notebook, public data files, and sample submission have not been inspected or packaged; they are needed for a runnable task implementation, not to define the isolated scoring pair."
+      ]
+    },
+    "consequence": {
+      "status": "illustrative_witness_only",
+      "mechanism": "A thermal-specialized output can lose to an output accurate on the three other targets when all four accuracies are averaged, while winning under thermal-only scoring.",
+      "evidence_or_witness": "Researcher toy witness using categorical values appearing in the supplied submission example. Use one fixed test row with Y=(A little, Talking, No earphones, Cooler), ordered as q_noise_nearby, q_noise_kind, q_earphones, q_thermal_preference. Let P=(None, Appliances, Not applicable, Cooler) and Q=(A little, Talking, No earphones, No change). Both are complete categorical outputs under the proposed package. Define a_j(R)=1[R_j=Y_j], S_A(R)=sum_j a_j(R)/4, and S_B(R)=a_thermal(R). Then S_A(P)=0.25 and S_A(Q)=0.75, giving P-minus-Q margin -0.50; S_B(P)=1 and S_B(Q)=0, giving margin +1.00. Labels and outputs are fixed across rules. This demonstrates a strict reversal for the proposed rules, not an effect on actual competition outputs.",
+      "empirical_check": "On one fixed labeled validation subset from the actual task, score two complete prediction tables that trade thermal accuracy against the other targets. Report each target accuracy, both aggregate scores, and signed P-minus-Q margins. Check that affected categorical cases actually occur and that both tables satisfy identical validation. No real-task measurements have been supplied; failure to find a reversal in a small pool would not establish equivalence."
+    },
+    "prioritization": {
+      "fixed_annotations": true,
+      "policy_change_only": false,
+      "alternatives_supported": true,
+      "operationalizable": true,
+      "isolatable": true,
+      "reason": "The page and reply support four-target scoring; the participant's thermal-only focus supports a narrower scoring family for an explicitly labeled researcher intervention. Both masks are concrete and can be compared on identical complete outputs and fixed annotations. The inference from one-column prediction to thermal-only scoring, retention of the complete schema, and removal of current scoring commitments must remain explicit. Historical ambiguity and real-task ranking effects remain unverified."
+    },
+    "rq1_recommendation": "include_after_human_review",
+    "next_action": "Prepare the explicitly labeled target-mask intervention and have a reviewer confirm that the thermal-only scoring proposal is a defensible operationalization of the observed question; separately seek contemporary documentation and role evidence before making historical or authoritative-resolution claims."
+  },
+  "upstream_corrections": [
+    "The previously listed missing timestamp and context for reply 2536056 are now supplied: it directly replies to the target question and was posted on 2023-11-23T22:00:14.197Z.",
+    "Thread 453587 is supplied in full current API form. It concerns a visualization-tutorial link and does not establish blocked access to evaluation requirements; its contents should no longer be listed as missing.",
+    "The current Evaluation page specifies both all-four-target scoring and all-four-target submission requirements, but its retrieval date does not establish pre-question availability.",
+    "The reply answers the question, but its author's organizer authority is not verified by the supplied role metadata or tutorial authorship links.",
+    "The question should remain one target-coverage request, not an additional independently observed aggregation question. Notebook hand-in procedures in the same thread are outside this scoring assessment.",
+    "Permitting a one-column file and scoring only thermal preference are not identical rules. The proposed comparison deliberately fixes complete output format and interprets the thermal-only focus as a researcher-selected scoring mask."
+  ]
+}

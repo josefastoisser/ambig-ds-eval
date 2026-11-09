@@ -1,0 +1,37 @@
+{
+  "retrieved_date": "2026-10-10",
+  "successful_checks": [
+    {
+      "url": "https://www.kaggle.com/competitions/cyrillic-morphological-induction-grand-challenge/rules",
+      "supports": "Host display name and CC BY-SA 3.0 data license; not evaluator weights."
+    },
+    {
+      "url": "https://www.kaggle.com/competitions/cyrillic-morphological-induction-grand-challenge/writeups/14th-place-solution-char-transformers-explicit",
+      "supports": "Search-rendered current writeup confirms approximate 1/2/3/4 mapping and links participant repository."
+    },
+    {
+      "url": "https://github.com/Kaggle/kaggle-cli/blob/main/skills/references/competitions.md",
+      "supports": "Current positional competition argument, file/path flags and unzip archive deletion; recovery commands documented but not executed."
+    }
+  ],
+  "failed_checks": [
+    {
+      "url": "https://www.kaggle.com/competitions/cyrillic-morphological-induction-grand-challenge/discussion/742791",
+      "reason": "Direct access inaccessible; frozen supplied body used, authority remains unverified."
+    },
+    {
+      "url": "https://www.kaggle.com/competitions/cyrillic-morphological-induction-grand-challenge/overview/Evaluation",
+      "reason": "Direct access inaccessible; supplied current snapshot used."
+    },
+    {
+      "url": "https://github.com/hamidhosen42/Cyrillic-Morphological-Induction-Grand-Challenge-2026",
+      "reason": "Cache miss."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/hamidhosen42/Cyrillic-Morphological-Induction-Grand-Challenge-2026/main/README.md",
+      "reason": "Fetch failure."
+    }
+  ],
+  "source_code_recovered": false,
+  "dataset_downloads": 0
+}

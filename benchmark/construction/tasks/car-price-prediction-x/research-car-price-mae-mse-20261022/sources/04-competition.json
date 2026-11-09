@@ -1,0 +1,70 @@
+{
+  "id": 89273,
+  "ref": "https://www.kaggle.com/competitions/car-price-prediction-x",
+  "title": "Car price prediction",
+  "url": "https://www.kaggle.com/competitions/car-price-prediction-x",
+  "description": "This compitiion use auto.am data and the goal is to predict car price by it specifications",
+  "organizationName": null,
+  "organizationRef": null,
+  "category": "Community",
+  "reward": "Kudos",
+  "tags": [
+    {
+      "ref": "regression",
+      "name": "regression",
+      "description": "",
+      "fullPath": "task > regression",
+      "competitionCount": 1672,
+      "datasetCount": 3152,
+      "scriptCount": 9273,
+      "totalCount": 14097
+    },
+    {
+      "ref": "armenian",
+      "name": "armenian",
+      "description": "",
+      "fullPath": "language > armenian",
+      "competitionCount": 4,
+      "datasetCount": 16,
+      "scriptCount": 9,
+      "totalCount": 29
+    },
+    {
+      "ref": "english",
+      "name": "english",
+      "description": "",
+      "fullPath": "language > english",
+      "competitionCount": 31,
+      "datasetCount": 5900,
+      "scriptCount": 1611,
+      "totalCount": 7542
+    },
+    {
+      "ref": "mean absolute error",
+      "name": "mean absolute error",
+      "description": "Mean absolute error regression loss. See https://scikit-learn.org/stable/modules/generated/sklearn.metrics.mean_absolute_error.html",
+      "fullPath": "",
+      "competitionCount": 0,
+      "datasetCount": 0,
+      "scriptCount": 0,
+      "totalCount": 0
+    }
+  ],
+  "deadline": "2025-11-24T20:00:00.000Z",
+  "kernelCount": 0,
+  "teamCount": 118,
+  "userHasEntered": false,
+  "userRank": null,
+  "mergerDeadline": "2025-11-24T20:00:00.000Z",
+  "newEntrantDeadline": null,
+  "enabledDate": "2024-11-25T09:34:57.753Z",
+  "maxDailySubmissions": 10,
+  "maxTeamSize": 1,
+  "evaluationMetric": "Mean Absolute Error",
+  "awardsPoints": false,
+  "isKernelsSubmissionsOnly": false,
+  "submissionsDisabled": false,
+  "thumbnailImageUrl": null,
+  "hostName": "",
+  "dateCreated": "2024-11-25T09:33:36.366Z"
+}

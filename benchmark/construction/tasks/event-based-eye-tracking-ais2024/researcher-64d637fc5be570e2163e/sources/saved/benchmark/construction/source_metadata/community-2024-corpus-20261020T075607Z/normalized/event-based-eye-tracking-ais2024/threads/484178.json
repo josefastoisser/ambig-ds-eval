@@ -1,0 +1,31 @@
+{
+  "competition_id": "event-based-eye-tracking-ais2024",
+  "thread_id": "484178",
+  "discussion": [
+    {
+      "thread_id": "484178",
+      "comment_id": "opening",
+      "source_id": "event-based-eye-tracking-ais2024:thread:484178:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/event-based-eye-tracking-ais2024/discussion/484178",
+      "created_at": "2024-03-15T16:16:28.102Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-20T18:49:13.758450+00:00",
+      "author_name": "Zuowen Wang",
+      "author_role": "unknown",
+      "text": "Please enable email sharing to host\n\n<p>Dear Challengers,<br>\nCould you please enable <strong>'Share your email address with the host'</strong> button under the <strong>'Team'</strong> section in the Kaggle system, and don't forget to <strong>'save changes'</strong> after enabling it. So we can send notifications and communicate with you via email. Many thanks!</p>\n<p>The challenge host</p>",
+      "body_available": true
+    }
+  ],
+  "raw_pages": [
+    "raw/event-based-eye-tracking-ais2024/threads/484178/000001.json"
+  ],
+  "coverage": {
+    "discussion_complete": true,
+    "api_pagination_complete": true,
+    "historical_completeness": "unknown",
+    "reported_comment_count": 0,
+    "comments_recovered": 0,
+    "notes": "Current API content; edits/deletions and organizer roles are not recoverable from this endpoint."
+  }
+}

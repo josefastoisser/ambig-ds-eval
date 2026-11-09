@@ -1,0 +1,8 @@
+{
+  "group_id": "researcher-accuracy-vs-logloss",
+  "package": "A",
+  "submission_columns": [
+    "test_id",
+    "is_duplicate"
+  ]
+}

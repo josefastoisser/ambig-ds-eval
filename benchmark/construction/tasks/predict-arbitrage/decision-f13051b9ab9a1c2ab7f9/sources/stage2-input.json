@@ -1,0 +1,104 @@
+{
+  "schema_version": "2.0",
+  "competition_id": "predict-arbitrage",
+  "candidates": [
+    {
+      "candidate_id": "q1",
+      "evaluation_decision": "Whether submitted predictions are scored using macro F1 or micro F1, given the emphasis on a particular class.",
+      "type_tags": [
+        "metric",
+        "aggregation"
+      ],
+      "human_question": [
+        {
+          "source_id": "predict-arbitrage:thread:427434:opening",
+          "quote": "I see in the description that the metric is F1. In some past competition the metric was F1 macro. But here you put emphasis on some class in the description, hinting at some 'micro' F1. Could you clarify what is used ?"
+        }
+      ],
+      "why_in_scope": "The question asks which F1 definition and class aggregation govern scoring submitted predictions.",
+      "alternatives_explicitly_mentioned": [
+        "Macro F1",
+        "Micro F1"
+      ],
+      "reply_evidence": [],
+      "task_evidence": [
+        {
+          "source_id": "predict-arbitrage:page:1:Description",
+          "quote": "The competition's evaluation metric is a balanced combination of precision and recall, represented by the macro F1-score."
+        },
+        {
+          "source_id": "predict-arbitrage:page:2:Evaluation",
+          "quote": "F1-Score is a main metric of competition. \n\nAlso I wish you could focus only on precision and recall for class 1."
+        }
+      ],
+      "context_flags": [
+        "possibly_already_documented",
+        "unclear_history"
+      ],
+      "stage2_question": "Did the documentation available when the question was posted specify macro F1, and what F1 definition and class aggregation did the actual evaluator use?",
+      "candidate_uid": "predict-arbitrage::427434::q1",
+      "competition_id": "predict-arbitrage",
+      "thread_id": "427434",
+      "question_dates": [
+        {
+          "source_id": "predict-arbitrage:thread:427434:opening",
+          "created_at": "2023-07-27T21:54:01.776Z"
+        }
+      ]
+    }
+  ],
+  "thread_inventory": [
+    {
+      "thread_id": "427434",
+      "title": "Micro or Macro F1 ? ",
+      "created_at": "2023-07-27T21:54:01.776Z",
+      "last_available_comment_at": "2023-07-27T22:34:46.387Z",
+      "source_ids": [
+        "predict-arbitrage:thread:427434:opening",
+        "predict-arbitrage:thread:427434:2362207"
+      ],
+      "stage1_status": "complete"
+    }
+  ],
+  "document_inventory": [
+    {
+      "source_id": "predict-arbitrage:page:0:data-description",
+      "page_name": "data-description",
+      "url": "https://www.kaggle.com/competitions/predict-arbitrage/overview/data-description",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-31T19:06:22.298570+00:00"
+    },
+    {
+      "source_id": "predict-arbitrage:page:1:Description",
+      "page_name": "Description",
+      "url": "https://www.kaggle.com/competitions/predict-arbitrage/overview/Description",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-31T19:06:22.298570+00:00"
+    },
+    {
+      "source_id": "predict-arbitrage:page:2:Evaluation",
+      "page_name": "Evaluation",
+      "url": "https://www.kaggle.com/competitions/predict-arbitrage/overview/Evaluation",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-31T19:06:22.298570+00:00"
+    },
+    {
+      "source_id": "predict-arbitrage:page:3:rules",
+      "page_name": "rules",
+      "url": "https://www.kaggle.com/competitions/predict-arbitrage/overview/rules",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-31T19:06:22.298570+00:00"
+    }
+  ],
+  "coverage": {
+    "stage1_statuses": {
+      "427434": "complete"
+    },
+    "topic_listing_complete": true,
+    "notes": "Inventories provide references; grouping does not validate ambiguity."
+  }
+}

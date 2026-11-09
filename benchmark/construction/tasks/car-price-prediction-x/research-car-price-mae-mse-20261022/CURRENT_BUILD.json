@@ -1,0 +1,8 @@
+{
+  "build_sha256": "db464537619c3d2c636afe8fc95eef1de8212999a471072ceac667d64c334467",
+  "canonical_build": "packages-final",
+  "readiness_path": "READINESS.json",
+  "schema_version": "P16.current-build.1",
+  "scientific_admission": false,
+  "validation_status": "offline_runner_checked_private_pilot"
+}

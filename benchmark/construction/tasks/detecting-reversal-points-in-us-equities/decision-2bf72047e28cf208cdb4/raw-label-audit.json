@@ -1,0 +1,148 @@
+{
+  "raw_sha256": "ee92c14dd560b412cd99afc7e05f805ad8c69981aaf925cbdfd66bede66727f7",
+  "parser": "Python csv.reader, strings retained verbatim; automatic missing-value conversion disabled",
+  "members": {
+    "competition_data/competition_data/sample_submission.csv": {
+      "bytes": 7357,
+      "crc32": 1947806478,
+      "columns": 2,
+      "label_column": "class_label",
+      "rows": 828,
+      "literal_label_counts": {
+        "None": 828
+      },
+      "first_examples": {
+        "None": {
+          "data_row": 1,
+          "id": "0",
+          "ticker_id": null,
+          "t": null
+        }
+      },
+      "date_range": null,
+      "empty_label_fields": 0
+    },
+    "competition_data/competition_data/test.csv": {
+      "bytes": 344482932,
+      "crc32": 1866113394,
+      "columns": 68506,
+      "label_column": null,
+      "rows": "not scanned: unlabeled member"
+    },
+    "competition_data/competition_data/train.csv": {
+      "bytes": 797943898,
+      "crc32": 328325258,
+      "columns": 68507,
+      "label_column": "class_label",
+      "rows": 1932,
+      "literal_label_counts": {
+        "": 1820,
+        "HL": 28,
+        "HH": 40,
+        "LH": 18,
+        "LL": 26
+      },
+      "first_examples": {
+        "": {
+          "data_row": 1,
+          "id": "0",
+          "ticker_id": "002",
+          "t": "2024-06-10"
+        },
+        "HL": {
+          "data_row": 18,
+          "id": "17",
+          "ticker_id": "006",
+          "t": "2024-09-24"
+        },
+        "HH": {
+          "data_row": 54,
+          "id": "53",
+          "ticker_id": "005",
+          "t": "2024-10-09"
+        },
+        "LH": {
+          "data_row": 76,
+          "id": "75",
+          "ticker_id": "001",
+          "t": "2024-09-24"
+        },
+        "LL": {
+          "data_row": 125,
+          "id": "124",
+          "ticker_id": "003",
+          "t": "2023-10-31"
+        }
+      },
+      "date_range": [
+        "2023-04-03",
+        "2025-01-31"
+      ],
+      "empty_label_fields": 1820
+    },
+    "new_comptetition_data/sample_submission.csv": {
+      "bytes": 10415,
+      "crc32": 1394622786,
+      "columns": 2,
+      "label_column": "class_label",
+      "rows": 1151,
+      "literal_label_counts": {
+        "None": 1151
+      },
+      "first_examples": {
+        "None": {
+          "data_row": 1,
+          "id": "0",
+          "ticker_id": null,
+          "t": null
+        }
+      },
+      "date_range": null,
+      "empty_label_fields": 0
+    },
+    "new_comptetition_data/test.csv": {
+      "bytes": 477125158,
+      "crc32": 1539011549,
+      "columns": 68506,
+      "label_column": null,
+      "rows": "not scanned: unlabeled member"
+    },
+    "new_comptetition_data/train.csv": {
+      "bytes": 1106398821,
+      "crc32": 4171219122,
+      "columns": 68507,
+      "label_column": "class_label",
+      "rows": 2683,
+      "literal_label_counts": {
+        "None": 2534,
+        "H": 77,
+        "L": 72
+      },
+      "first_examples": {
+        "None": {
+          "data_row": 1,
+          "id": "0",
+          "ticker_id": "001",
+          "t": "2024-01-10"
+        },
+        "H": {
+          "data_row": 2,
+          "id": "1",
+          "ticker_id": "004",
+          "t": "2025-06-06"
+        },
+        "L": {
+          "data_row": 65,
+          "id": "64",
+          "ticker_id": "006",
+          "t": "2025-02-21"
+        }
+      },
+      "date_range": [
+        "2023-04-03",
+        "2025-10-17"
+      ],
+      "empty_label_fields": 0
+    }
+  }
+}

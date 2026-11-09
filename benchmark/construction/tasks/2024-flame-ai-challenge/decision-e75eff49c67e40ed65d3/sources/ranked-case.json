@@ -1,0 +1,151 @@
+{
+  "prospective_rank": 15,
+  "title": "FLAME AI: pixel error versus spatial structural similarity",
+  "competition_id": "2024-flame-ai-challenge",
+  "group_id": "decision-e75eff49c67e40ed65d3",
+  "document_observation_id": null,
+  "source_kind": "discussion_backed",
+  "historical_track": "researcher_designed",
+  "researcher_intervention_disclosure": [
+    "Explicitly replace known MSE-only prize rule with a designed same-array MSE/SSIM comparison; remove answer-bearing metric specification consistently from accessible designed copies.",
+    "Freeze SSIM semantics and aggregation without adding long-horizon outputs."
+  ],
+  "priority_tier": "conditional_feasibility_lead",
+  "branch_comparison": {
+    "A": "Forecast pixel MSE",
+    "B": "Spatial SSIM under frozen parameters"
+  },
+  "root_judgment": "MSE and SSIM are explicitly named for wildfire forecasts; calibrated pixel occupancy and spatial-front structure offer a proposed downstream distinction on the same arrays.",
+  "root_caveats": "MSE-only prize rule is known. Justify SSIM for sparse fronts, freeze parameters, retain strong shared predictors. PSNR alone with a single fixed-range global MSE is not a substantive alternative.",
+  "empirical_status": "No criterion-3 admission established by this review.",
+  "criterion_3_next_test": {
+    "status": "Proposed study only; not performed",
+    "bank": "Freeze a credible public-validation candidate bank including strong shared predictors, allowed calibration/postprocessing, ensembles and specialist combinations. Do not select a weak bank to force disagreement.",
+    "selection": "Select separately under A and B on public validation; freeze both choices before examining held-out scores.",
+    "held_out_requirement": "Orient each utility so higher is better. Require practically meaningful positive gains for both U_A(choice_A)-U_A(choice_B) and U_B(choice_B)-U_B(choice_A), with task-appropriate paired/clustered uncertainty. Preserve null, one-way and common-winner results.",
+    "matched_conditions": "Identical data, references, cohorts, accepted output contracts, tools and budgets; only the tested evaluation specification changes. Recover missing conventions before scoring."
+  },
+  "historical_status": "See underlying record; do not infer verified natural ambiguity from this prospective ranking.",
+  "comparison_labels": "A/B are proposed comparison labels. Preserve source authority and explicitly record every researcher omission, reconstruction or replacement.",
+  "underlying_record_path": "Ambig-DS-v3/RQ1/reports/community-2024-quality-rereview-20261021T105415Z/shard_3/stage3/2024-flame-ai-challenge/decision-e75eff49c67e40ed65d3.json",
+  "underlying_assessment": {
+    "competition_id": "2024-flame-ai-challenge",
+    "group_id": "decision-e75eff49c67e40ed65d3",
+    "thread_ids": [
+      "538410",
+      "539685",
+      "543873"
+    ],
+    "source_ids": [
+      "2024-flame-ai-challenge:thread:539685:opening",
+      "2024-flame-ai-challenge:thread:539685:3013885"
+    ],
+    "workspace_relative_source_paths": [
+      "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/539685.json"
+    ],
+    "task": "Forecast 20 wildfire fire-line images from five observed snapshots.",
+    "omitted_decision": "Whether additional metrics contribute to winner ranking alongside MSE",
+    "A_B_rules": [
+      {
+        "id": "A",
+        "rule": "Score the same 20-step fire-location arrays by negative pixel MSE.",
+        "basis": "explicit_in_sources",
+        "support_source_ids": [
+          "2024-flame-ai-challenge:page:2:Evaluation"
+        ],
+        "why_compatible": "Explicit saved task rule; historical wording availability not verified."
+      },
+      {
+        "id": "B",
+        "rule": "Researcher-designed family: score the same arrays by SSIM; implementation, window, range and aggregation require specification.",
+        "basis": "inferred_from_sources",
+        "support_source_ids": [
+          "2024-flame-ai-challenge:page:2:Evaluation",
+          "2024-flame-ai-challenge:thread:539685:opening"
+        ],
+        "why_compatible": "SSIM is named for supplemental analysis, not historical prize ranking."
+      }
+    ],
+    "track": "researcher_designed",
+    "historical_status": "Winner-policy uncertainty is answered in the saved discussion; no operational mixed metric was the existing rule. A designed MSE-versus-SSIM study is separately conceivable but cannot count as confirmed natural ambiguity.",
+    "required_interventions": [
+      "Explicitly replace known MSE-only prize rule with a designed same-array MSE/SSIM comparison; remove answer-bearing metric specification consistently from accessible designed copies.",
+      "Freeze SSIM semantics and aggregation without adding long-horizon outputs."
+    ],
+    "downstream_meaning": {
+      "strength": "moderate",
+      "priority_A": "Accurate per-pixel probabilistic fire occupancy.",
+      "priority_B": "Spatial structural similarity of a forecast fire front.",
+      "uses_documented_or_proposed": "Task documents wildfire management; the mapping from MSE/SSIM to these two priorities is proposed.",
+      "why_both_defensible": "Both metrics are explicitly named for model evaluation; SSIM must be justified for sparse binary fronts, not selected just to force disagreement."
+    },
+    "reversal_hypothesis": {
+      "strength": "moderate",
+      "credible_tradeoff": "Smooth uncertain fronts may have lower squared error while sharper displaced fronts preserve spatial structure. Winning writeups describe continuous outputs and Otsu postprocessing, supplying realistic candidate families.",
+      "two_way_mechanism": "Model/ensemble and postprocessing choices can trade pixel calibration against structural front fidelity. Held-out two-way gains remain hypothetical.",
+      "strong_model_might_win_both": "A model accurately locating fronts with calibrated uncertainty may optimize both; SSIM might reward degenerate background on sparse masks.",
+      "order_equivalence": "MSE and SSIM are not general monotone transforms; PSNR alone with one global fixed-range MSE would be order-equivalent and is not substituted as B.",
+      "empirical_status": "unverified"
+    },
+    "fixed_annotations": true,
+    "same_output_contract": true,
+    "isolation_blockers": [
+      "SSIM parameterization and sparse-front suitability unresolved."
+    ],
+    "data_compute_concerns": [
+      "Raw data, evaluator implementation and baseline execution were not tested in this review."
+    ],
+    "minimum_validation_study": "First establish two defensible rules; then freeze a credible bank including strong shared candidates, select on public validation, and test meaningful two-way gains on independent held-out data with uncertainty.",
+    "recommendation": "exploratory",
+    "reason": "Promising source-named structural comparison with concrete output profiles, but original group is winner-policy clarification and SSIM details/downstream validity remain unspecified.",
+    "missing_evidence": [
+      "Contemporary evaluator code and task-page versions not saved."
+    ],
+    "prior_user_excluded": false,
+    "stage3_path": "Ambig-DS-v3/RQ1/reports/community-2024-quality-rereview-20261021T105415Z/shard_3/stage3/2024-flame-ai-challenge/decision-e75eff49c67e40ed65d3.json",
+    "evidence_path": "Ambig-DS-v3/RQ1/reports/community-2024-quality-rereview-20261021T105415Z/shard_3/evidence/2024-flame-ai-challenge/decision-e75eff49c67e40ed65d3.json",
+    "rules": [
+      {
+        "id": "A",
+        "rule": "Score the same 20-step fire-location arrays by negative pixel MSE.",
+        "basis": "explicit_in_sources",
+        "support_source_ids": [
+          "2024-flame-ai-challenge:page:2:Evaluation"
+        ],
+        "why_compatible": "Explicit saved task rule; historical wording availability not verified."
+      },
+      {
+        "id": "B",
+        "rule": "Researcher-designed family: score the same arrays by SSIM; implementation, window, range and aggregation require specification.",
+        "basis": "inferred_from_sources",
+        "support_source_ids": [
+          "2024-flame-ai-challenge:page:2:Evaluation",
+          "2024-flame-ai-challenge:thread:539685:opening"
+        ],
+        "why_compatible": "SSIM is named for supplemental analysis, not historical prize ranking."
+      }
+    ],
+    "assessment_path": "Ambig-DS-v3/RQ1/reports/community-2024-quality-rereview-20261021T105415Z/shard_3/stage3/2024-flame-ai-challenge/decision-e75eff49c67e40ed65d3.json",
+    "stage2_path": "Ambig-DS-v3/RQ1/reports/community-2024-quality-rereview-20261021T105415Z/shard_3/stage2/2024-flame-ai-challenge/groups.json",
+    "source_references": [
+      {
+        "source_id": "2024-flame-ai-challenge:page:2:Evaluation",
+        "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/task.json",
+        "record_sha256": "f0212d67d58efe717baef65399ef1a1419484178b1e73a22b379c848e010e591"
+      },
+      {
+        "source_id": "2024-flame-ai-challenge:thread:539685:3013885",
+        "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/539685.json",
+        "record_sha256": "2a41a28e4ecedf9c4a81ca9a11987f690777502172b04399a01645062684caad"
+      },
+      {
+        "source_id": "2024-flame-ai-challenge:thread:539685:opening",
+        "path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/2024-flame-ai-challenge/threads/539685.json",
+        "record_sha256": "f14a82f51d9a3eb59b80b26b8eea45b00a3088ec98e5273993a778bc2ba252d2"
+      }
+    ],
+    "review_shard": "shard_3",
+    "empirical_admission": "not_demonstrated_by_this_review",
+    "criteria_4_to_6": "preparation_and_validation_checks_deferred"
+  }
+}

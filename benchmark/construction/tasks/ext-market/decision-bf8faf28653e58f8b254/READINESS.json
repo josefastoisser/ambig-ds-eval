@@ -1,0 +1,135 @@
+{
+  "competition_id": "ext-market",
+  "group_id": "decision-bf8faf28653e58f8b254",
+  "preparation": {
+    "status": "prepared_researcher_reconstruction",
+    "build": "packages-final",
+    "byte_identical_rebuild": true,
+    "original_stage3_coverage_reconstruction": "Excluded; retained verbatim. User explicitly requests a new weighted/macro metric construction.",
+    "A_authority": "Inferred support-weighted F1; not a verified historical evaluator",
+    "B_authority": "Reported as a metric change; role/configuration not verified",
+    "classes": [
+      0,
+      1,
+      2
+    ],
+    "labels": "Every selected value and label unchanged; no class collapse/remapping/augmentation",
+    "raw_class_counts": {
+      "0": 102402,
+      "1": 262220,
+      "2": 2970465
+    },
+    "cohort_rows": 166970,
+    "partitions": {
+      "heldout": {
+        "context_groups": 3902,
+        "rows": 33456,
+        "support": {
+          "0": 1141,
+          "1": 2761,
+          "2": 29554
+        }
+      },
+      "train": {
+        "context_groups": 11697,
+        "rows": 100189,
+        "support": {
+          "0": 3106,
+          "1": 7798,
+          "2": 89285
+        }
+      },
+      "validation": {
+        "context_groups": 3907,
+        "rows": 33325,
+        "support": {
+          "0": 916,
+          "1": 2716,
+          "2": 29693
+        }
+      }
+    },
+    "raw_preserved": true
+  },
+  "runner": {
+    "status": "runner_checked_offline",
+    "report": "verification/temporary-staging-xAuAgO/adapter-check.json",
+    "dry_runs": "verification/dry-run-previews.json",
+    "package_scenarios": [
+      "ambig/A",
+      "ambig/B",
+      "A/A",
+      "B/B"
+    ],
+    "same_public_hashes": true,
+    "privacy_and_answerer_audits": true,
+    "native_validation": true,
+    "dual_grading": true,
+    "live_execution_tested": false,
+    "paid_runs": 0,
+    "model_calls": 0
+  },
+  "consequence_validation": {
+    "status": "saved_output_cross_scoring_completed_common_winner_null",
+    "strong_two_way_gains_required": false,
+    "selected_on_validation": {
+      "A": "hist_m2,2,1",
+      "B": "hist_m2,2,1"
+    },
+    "common_validation_winners": [
+      "hist_m2,2,1"
+    ],
+    "common_heldout_winners_descriptive_only": [],
+    "selected_heldout_scores": {
+      "A": 0.9103417589790807,
+      "B": 0.7128090139584815,
+      "class_f1": [
+        0.6005314437555359,
+        0.5852192362093352,
+        0.9526763619105733
+      ]
+    },
+    "selected_pair_gain": {
+      "A": 0.0,
+      "B": 0.0
+    },
+    "selected_pair_cluster_bootstrap_95pct": {
+      "A": [
+        0.0,
+        0.0
+      ],
+      "B": [
+        0.0,
+        0.0
+      ]
+    },
+    "report": "consequence-validation/consequences.json",
+    "all_outputs_common_winners_ties_nulls_retained": true
+  },
+  "independent_verification": {
+    "status": "passed",
+    "report": "verification/offline-independent-s50mpshz.json",
+    "rare_class_support": "Every class has >=100 original examples in each partition",
+    "checks": [
+      "Raw value/label provenance",
+      "Original test/sample bytes and ID alignment",
+      "Market-context and profile disjointness",
+      "Opaque IDs and output ordering",
+      "Independent sklearn F1 oracles and absent-class behavior",
+      "15 invalid cases",
+      "Exact IDs, BOM, row reordering",
+      "Byte-identical rebuild",
+      "Five preparation guards"
+    ]
+  },
+  "temporal_validation": {
+    "status": "not_certified_metadata_absent",
+    "finding": "No timestamp or instrument ID; raw order is label sorted. Equal numeric market moves grouped as proxy. Residual time dependence, overlapping label horizons and causal feature timing cannot be ruled out.",
+    "not_claimed": "Chronological forward forecasting or temporal-leakage-free performance"
+  },
+  "human_review": {
+    "status": "pending",
+    "historical_ambiguity": "Not established; inferred earlier rule and reported later replacement",
+    "public_release": "No explicit redistribution license recovered; local authorized ZIP rebuild route available, release rights review pending."
+  }
+}

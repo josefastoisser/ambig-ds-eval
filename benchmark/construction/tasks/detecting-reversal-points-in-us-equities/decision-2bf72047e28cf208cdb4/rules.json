@@ -1,0 +1,12 @@
+{
+  "A": "unweighted per-row exact-match accuracy",
+  "B": "unweighted arithmetic mean of F1 over exactly H,L,None; F1=2TP/(2TP+FP+FN), zero if denominator zero",
+  "serialization": "Exact case-sensitive literal H,L,None only; None is a string, no automatic missing-value parsing; N,NONE,blank,null,NaN invalid; same strict CSV validation and fixed rows for A and B",
+  "supporting_decision": "decision-7cbcf37ccfcb42916b25 is supporting evidence only: micro F1 equals accuracy; no second case",
+  "split": "Extended train only; distinct global dates at floor60% and floor80% define validation/test starts; remove 30 calendar days immediately before each start; preserve every remaining row and all supplied features. No date adjustment based on outcomes; require H and L in all partitions or stop.",
+  "feature_transport": "All 68499 source Boolean signals stored losslessly as bool NPZ arrays; all four source numeric features stored float64; CSV row order binds each vector; ticker IDs remain strings. No old-release labels/features or official unlabelled test inputs staged.",
+  "candidate_plan": "Train-only positive-count chi-square scores for Boolean features, support >=5 and <=n-5, select top1024 with source-index tie break; include four numeric and train-fitted one-hot ticker features. LogisticRegression C1 max_iter1000 ordinary/balanced; HistGradientBoostingClassifier100iterations,15leaves,l2=5,early_stoppingFalse ordinary/balanced sample weights. Precommitted minority probability multipliers [.25,.5,1,2,4,8,16] apply equally to H/L; class tie order None,H,L. Public validation chooses A/B multipliers/candidates; all fixed-grid private outputs saved before opening private references. All-None baseline included; no tuning to force reversals.",
+  "seed":2026,
+  "budget":{"minutes":30,"cpus":2,"memory_gib":4},
+  "history":"Reported September metric replacement to accuracy after F1 backend errors; November data replacement; December unresolved final-primary metric. Not an authoritative clarification or exact historical replay."
+}

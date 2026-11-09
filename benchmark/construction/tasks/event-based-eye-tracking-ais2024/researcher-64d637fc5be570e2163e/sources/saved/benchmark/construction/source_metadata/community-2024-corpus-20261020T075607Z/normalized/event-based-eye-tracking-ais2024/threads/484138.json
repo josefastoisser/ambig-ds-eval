@@ -1,0 +1,31 @@
+{
+  "competition_id": "event-based-eye-tracking-ais2024",
+  "thread_id": "484138",
+  "discussion": [
+    {
+      "thread_id": "484138",
+      "comment_id": "opening",
+      "source_id": "event-based-eye-tracking-ais2024:thread:484138:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/event-based-eye-tracking-ais2024/discussion/484138",
+      "created_at": "2024-03-15T14:10:25.829Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-20T18:49:14.873042+00:00",
+      "author_name": "Zuowen Wang",
+      "author_role": "unknown",
+      "text": "Notification on important timelines of the Event-based Eye Tracking Challenge\n\n<p>Dear Event-based Eye Tracking Challengers, <br>\nThis is a message from the Event-based Eye Tracking AI for Streaming CVPR 2024 Challenge: </p>\n<p><strong>Message:</strong><br>\nDear Participants, <br>\nWe are writing to remind you that the submission phase of our Event-based Eye Tracking Challenge will end soon. Please double-check your local time with the deadline on Kaggle. If you still need to submit your final results, please do so as soon as possible. </p>\n<ul>\n<li><p><strong>About the Challenges Final Submission (code &amp; factsheet):</strong><br>\nWe will soon send out invitations to the top-performing teams on the Kaggle leaderboard to submit your code and a factsheet that briefly describes your methods(we will provide a factsheet template for you). All invited teams that submitted their detailed factsheet and code have a very good chance of co-authoring a final challenge report which will be published. The deadline for submitting the code and factsheet is March 25, 2024. </p></li>\n<li><p><strong>About the Challenge Paper submission deadline</strong><br>\nRegardless of the ranking on the Kaggle leaderboard, every team is welcome to submit an 8-page challenge paper to present their results in greater length. If the team is also invited to submit the factsheet, we kindly ask you to indicate in the factsheet whether you will submit a challenge paper, and, whether you are planning to present the work at the AIS CVPR workshop in person (June 2024, 17th in Seattle). Accepted and presented papers will be published after the conference in CVPR Workshops proceedings together with the CVPR 2024 main conference papers. The deadline for submitting the challenge paper is April 5, 2024. </p></li>\n</ul>\n<p>If you have any questions please feel free to reach out to us. We hope you enjoy the challenge and look forward to your wonderful work. </p>\n<p>Best regards,<br>\nthe Event-based Eye Tracking AI for Streaming CVPR 2024 Challenge</p>",
+      "body_available": true
+    }
+  ],
+  "raw_pages": [
+    "raw/event-based-eye-tracking-ais2024/threads/484138/000001.json"
+  ],
+  "coverage": {
+    "discussion_complete": true,
+    "api_pagination_complete": true,
+    "historical_completeness": "unknown",
+    "reported_comment_count": 0,
+    "comments_recovered": 0,
+    "notes": "Current API content; edits/deletions and organizer roles are not recoverable from this endpoint."
+  }
+}

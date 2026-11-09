@@ -1,0 +1,8 @@
+{
+  "build_sha256": "d779e93b76680f24079be04c8cab8f1c166f9eaa794889e439477b5ce1349d04",
+  "changed_files": [],
+  "files_compared": 26,
+  "fresh_build": "temporary-builds/reproduced-v2",
+  "ok": true,
+  "source_paths_unchanged": true
+}

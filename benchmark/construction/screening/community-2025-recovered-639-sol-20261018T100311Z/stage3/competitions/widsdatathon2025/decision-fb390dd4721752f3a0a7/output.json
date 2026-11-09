@@ -1,0 +1,147 @@
+{
+  "schema_version": "2.3",
+  "competition_id": "widsdatathon2025",
+  "group_id": "decision-fb390dd4721752f3a0a7",
+  "assessment": {
+    "group_id": "decision-fb390dd4721752f3a0a7",
+    "evaluation_decision": "Assigning the two submitted prediction columns to fixed ADHD_Outcome and Sex_F reference columns by physical position versus by header name.",
+    "human_question": {
+      "status": "observed",
+      "summary": "A participant asked whether accepted submissions with arbitrary prediction-column names could receive unintended scores because column order determined target assignment.",
+      "evidence": [
+        {
+          "source_id": "widsdatathon2025:thread:572189:opening",
+          "quote": "Hi! After some confusing results I made a submission with columns named \"foo,\" and \"bar\" and it went through. Could this mess with the score, I wasn't working off the columns being in a specific order."
+        }
+      ]
+    },
+    "pre_clarification_point": "2025-04-08T07:25:19.550Z — widsdatathon2025:thread:572189:opening, before the supplied replies.",
+    "evidence": [
+      {
+        "source_id": "widsdatathon2025:thread:572189:3176160",
+        "quote": "as far as I know, only the order of columns is concerned. That is First column must be <strong>participant_id</strong> then <strong>ADHD_Outcome</strong> and the last one <strong>Sex_F</strong>",
+        "supports": "An author of unknown role described positional assignment on April 11, 2025."
+      },
+      {
+        "source_id": "widsdatathon2025:thread:572189:3174412",
+        "quote": "I did test it out by making the same submissions with different column orders and got different results.",
+        "supports": "The questioner reported order-dependent results on April 9, but supplied neither files nor numerical scores."
+      },
+      {
+        "source_id": "widsdatathon2025:thread:572189:3173685",
+        "quote": "it is better to work with the same structure as the original data submission.csv file to be safe!",
+        "supports": "An April 8 reply recommended following an existing example file rather than explaining the evaluator."
+      },
+      {
+        "source_id": "widsdatathon2025:page:6:Evaluation",
+        "quote": "For every participant (i.e. row) in the test dataset (`test_tsv`), submission files should contain three columns: `participant_id` and `ADHD_Outcome` and `Sex_F`.",
+        "supports": "The current page names the required columns, providing a basis for a proposed name-based interpretation, but does not establish historical wording."
+      },
+      {
+        "source_id": "widsdatathon2025:page:6:Evaluation",
+        "quote": "participant_id,ADHD_Outcome,Sex_F\nv1nMpCoLGU0V, 1, 1\nuEZHGukIUQ0k, 0, 1\nIbF3zW0Wbx4Q, 0, 0",
+        "supports": "The current example uses the order described in the positional reply."
+      },
+      {
+        "source_id": "widsdatathon2025:page:6:Evaluation",
+        "quote": "In our implementation of the F1 Score, weighted F1 Score is calculated on each column, and those two individual scores are averaged to get the final Kaggle leaderboard score.",
+        "supports": "The current page supplies a per-target F1 aggregation family that can be held fixed in a reconstruction."
+      },
+      {
+        "source_id": "widsdatathon2025:thread:575638:3191366",
+        "quote": "No, we do not typically provide test solutions after the competition closes",
+        "supports": "The related thread concerns access to test labels, not target-column mapping; the reply author's authority is unverified."
+      }
+    ],
+    "history": {
+      "verification": "partial",
+      "before": "The dated question documents uncertainty about column order and reports acceptance of arbitrary headers. An April 8 reply refers to an original submission.csv example. Its actual historical contents, the April 8 instructions, and the evaluator implementation were not inspected. Task pages were retrieved in October 2026 and have no supplied historical version dates. Consequently, neither an omitted mapping requirement nor permission to reorder named columns is historically established.",
+      "reply": "The questioner reported order-dependent results on April 9. On April 11, random_accountttt_1 described positional mapping, qualified by 'as far as I know'. All supplied author roles are unknown, so this is not a verified organizer clarification. The related April 30 and May threads discuss publication of labels and post-competition submissions; they do not answer the mapping question. Available dates do not exclude later edits.",
+      "classification": [
+        "uncertain_history"
+      ]
+    },
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": {
+      "verdict": "insufficient_evidence",
+      "reason": "The sources support a substantive positional-versus-name mapping comparison for a proposed reconstruction. They do not verify that both rules were compatible with the complete April 8 E_before: a historical example or instruction might already have required the displayed order. Participant confusion and the unverified result report cannot establish an omission, intended policy, or bug. The reconstructed pair therefore must not be counted as confirmed historical ambiguity.",
+      "interpretations": [
+        {
+          "id": "A",
+          "rule": "Proposed positional rule: for accepted files with participant_id first and the two uniquely named target columns in either order, align rows by participant_id, score physical column 2 against ADHD_Outcome and physical column 3 against Sex_F, ignoring prediction-column names for assignment. Apply the same fixed weighted-F1 calculation and target average as B.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "widsdatathon2025:thread:572189:3176160",
+            "widsdatathon2025:thread:572189:3174412",
+            "widsdatathon2025:page:6:Evaluation"
+          ],
+          "why_compatible": "Compatible with the proposed reconstruction and directly motivated by the positional reply and reported order dependence. Acceptance of both named-column orders is a researcher-selected common-domain convention, not a verified historical requirement."
+        },
+        {
+          "id": "B",
+          "rule": "Proposed name-based rule: for the same accepted files, align rows by participant_id, select the column headed ADHD_Outcome for the ADHD reference and the column headed Sex_F for the sex reference, regardless of their physical order. Apply the same fixed weighted-F1 calculation and target average as A.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "widsdatathon2025:thread:572189:opening",
+            "widsdatathon2025:page:6:Evaluation"
+          ],
+          "why_compatible": "A researcher-inferred alternative motivated by the questioner's assumption that order need not matter and by task wording naming each target column. It is compatible with the proposed package, but its membership in historical Theta(E_before) is unknown. No arbitrary-header fallback is inferred for this rule."
+        }
+      ]
+    },
+    "reconstruction": {
+      "status": "ready_to_prepare",
+      "route": "discussion_grounded",
+      "researcher_choices": [
+        "Use A as the default proposed resolved specification, not as an authoritative account of Kaggle policy.",
+        "Define a common accepted-output domain: participant_id first, exactly one ADHD_Outcome header and one Sex_F header in either order, binary predictions, and exactly one row per evaluated ID. Exclude arbitrary headers from the comparison to avoid inventing a name-based fallback.",
+        "Explicitly permit either target-column order in the reconstructed task. Treat the displayed canonical order as an example, not an enforced validity constraint. This is a labeled reconstruction choice, not a historical finding.",
+        "Align rows by exact participant_id values under both rules; keep annotations, evaluation rows, and reference target meanings unchanged.",
+        "Freeze the otherwise underspecified metric for this scenario: reference-derived row weight w_i=2 when both reference labels are 1 and w_i=1 otherwise; calculate F1 separately for each class using weighted confusion counts, average class F1 values using weighted reference class supports, then take the arithmetic mean of the two target scores. Set a class F1 with zero denominator to zero. This is a researcher-selected implementation of the sourced weighted-F1 family.",
+        "Use all rows of a fixed local evaluation set for the matched comparison; do not vary the public/private mask or training-data version.",
+        "Preserve task context, public data, target definitions, annotations, and output-domain instructions across ambiguous and resolved packages. Do not give the agent discussion questions, participant replies, this assessment, or the toy labels as task evidence.",
+        "Use the current task wording as reconstruction material with explicit provenance, not as proof of its April 2025 availability. No verified historical answer is being deleted."
+      ],
+      "ambiguous_package": "Provide a labeled reconstructed two-target prediction task using the supplied task context and target definitions, the same public data and fixed evaluation annotations, and a CSV example headed participant_id,ADHD_Outcome,Sex_F. Specify the common accepted-output domain, row alignment, and frozen weighted-F1 formula listed in researcher_choices. State that either target-column order is accepted, but leave unspecified whether physical positions or target headers determine scoring assignment. Retain unrelated information unchanged and omit the participant's question and replies.",
+      "resolved_addition": "Proposed researcher specification A, not a verified Kaggle clarification: for accepted files with participant_id first and the two uniquely named target columns in either order, align rows by participant_id, score physical column 2 against ADHD_Outcome and physical column 3 against Sex_F, ignoring prediction-column names for assignment. Apply the same fixed weighted-F1 calculation and target average as B.",
+      "matched_comparison_blockers": [],
+      "missing_sources": [
+        "April 8, 2025 submission instructions and original submission.csv version, needed to verify historical ambiguity rather than define the proposed pair.",
+        "Evaluator implementation or contemporaneous authoritative mapping confirmation and source-grounded role verification.",
+        "The questioner's reordered submission files and associated scores, needed to verify the reported task-output effect.",
+        "Linked workshop notebooks, public data files, and other historical documentation were not inspected.",
+        "One unavailable comment body in thread 576515; its relevance to mapping is not established."
+      ]
+    },
+    "consequence": {
+      "status": "illustrative_witness_only",
+      "mechanism": "For a reversed-header file, positional assignment can score predictions intended for one target against the other. Models or serializations that differ in how values correspond to those headers can therefore reverse preference without changing the test inputs or annotations.",
+      "evidence_or_witness": "Reproducible toy witness under the frozen metric: use two IDs a,b with fixed reference pairs (ADHD_Outcome,Sex_F) equal to (1,0) and (0,1). Both row weights are 1. Both outputs have header participant_id,Sex_F,ADHD_Outcome. P has rows a,1,0 and b,0,1; Q has rows a,0,1 and b,1,0. Under A, P is perfect on both reference targets and Q is wrong on every target entry. Each perfect target has class F1 values 1 and 1; each fully inverted target has class F1 values 0 and 0. Thus S_A(P)=1, S_A(Q)=0, and the ranking margin is +1. Under B, P is fully inverted and Q is perfect, yielding S_B(P)=0, S_B(Q)=1 and margin -1. These are the same valid output files and fixed annotations under both rules. This is a toy reversal, not a measurement on Kaggle outputs.",
+      "empirical_check": "On an authorized labeled task validation set, identify whether the two reference targets differ for any rows. Freeze IDs, annotations, row weights, and the metric. Take actual model prediction files with distinct target vectors, create canonical and reversed-header serializations while preserving each named column's values, and score every fixed file under A and B. Report each pair's two signed ranking margins, ties, the fraction of discordant reference labels, and the fraction of differing predicted target values. Separately obtain the reported submission files and scores if historical behavior is to be checked. Do not infer a task-level reversal from the participant's unquantified report or probe hidden test labels."
+    },
+    "prioritization": {
+      "fixed_annotations": true,
+      "policy_change_only": false,
+      "alternatives_supported": true,
+      "operationalizable": true,
+      "isolatable": true,
+      "reason": "The positional reply and order-dependent result report support A; the observed order-independence assumption and named-column task wording ground inferred B. Both mappings are implementable and can differ only in prediction-to-reference assignment. The common acceptance domain, row matching, and precise weighted-F1 implementation are explicitly researcher-selected and fixed. A toy strict reversal establishes a concrete preparation mechanism, while historical compatibility and real-data consequences remain unverified."
+    },
+    "rq1_recommendation": "include_after_human_review",
+    "next_action": "Prepare the explicitly labeled discussion-grounded matched package and unit-test the toy reversal; independently retrieve the April 8 instructions and sample file to assess whether the historical question concerned an omitted rule, overlooked documentation, or unintended evaluator behavior."
+  },
+  "upstream_corrections": [
+    "The candidate's 'alternatives_explicitly_mentioned' overstates the evidence: positional mapping is explicitly described, but name-based evaluator assignment is an inference from the question and named-column documentation, not an explicitly stated competing algorithm.",
+    "The supplied 'answered' flag does not establish authoritative resolution. The positional reply's author role is unknown and its wording is qualified.",
+    "Current Evaluation wording and its canonical example cannot establish the submission requirements available on April 8, 2025.",
+    "The additional threads provide no recovered target-layout examples or numerical mapping measurements. Their actual contents concern test-label availability and unrelated follow-up discussion, despite the initially suggestive titles.",
+    "The participant's report of different results supplies neither a controlled file comparison nor a ranking reversal; it must not be counted as demonstrated consequential ambiguity on task outputs.",
+    "The current page describes participant_id as an integer but displays alphanumeric IDs. This is an unrelated formatting inconsistency; the reconstruction fixes exact ID matching without treating it as a second interpretation of target-column assignment."
+  ]
+}

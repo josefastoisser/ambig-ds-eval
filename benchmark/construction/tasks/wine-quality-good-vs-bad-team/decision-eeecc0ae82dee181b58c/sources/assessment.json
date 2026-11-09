@@ -1,0 +1,138 @@
+{
+  "schema_version": "2.3",
+  "competition_id": "wine-quality-good-vs-bad-team",
+  "group_id": "decision-eeecc0ae82dee181b58c",
+  "assessment": {
+    "group_id": "decision-eeecc0ae82dee181b58c",
+    "evaluation_decision": "Whether to replace the presumed accuracy-based leaderboard metric with F1 because of perceived class imbalance.",
+    "human_question": {
+      "status": "observed",
+      "summary": "A participant asked whether F1 would be more appropriate than accuracy, then explicitly asked about changing the competition metric. This is a metric-policy request, not a demonstrated uncertainty about how the existing metric is calculated.",
+      "evidence": [
+        {
+          "source_id": "wine-quality-good-vs-bad-team:thread:449059:opening",
+          "quote": "It looks as though the leaderboard is based on Accuracy however looking at my fairly 'accurate' predictions of the test data, the dataset seems imbalanced (there are more of quality 0 than quality 1). Would it be more appropriate for the competition metric to be F1 score?"
+        },
+        {
+          "source_id": "wine-quality-good-vs-bad-team:thread:449059:2493171",
+          "quote": "<p>Hi yes, this is my point. I dont know if its possible for them to change the metric for the competition now but F1 score seems more appropriate.</p>"
+        }
+      ]
+    },
+    "pre_clarification_point": "2023-10-22T22:33:22.894Z, wine-quality-good-vs-bad-team:thread:449059:opening; no verified clarification was recovered.",
+    "evidence": [
+      {
+        "source_id": "wine-quality-good-vs-bad-team:thread:449059:2492832",
+        "quote": "<p>The F1 score takes into account both precision and recall and is often a good choice for imbalanced datasets. It provides a balance between these two metrics and can be more informative when you want to capture the trade-off between false positives and false negatives.</p>",
+        "supports": "The reply advocates F1 as an alternative; it does not establish the competition's actual evaluator."
+      },
+      {
+        "source_id": "wine-quality-good-vs-bad-team:thread:450288:2496198",
+        "quote": "I think XGB had the best F1 score for me which seems like it might be a more appropriate competition metric..",
+        "supports": "The related thread reinforces the request for a different competition metric, without supplying fixed-output scoring evidence."
+      },
+      {
+        "source_id": "wine-quality-good-vs-bad-team:thread:450288:2496201",
+        "quote": "<p>Ah I was using the AUC ROC score… maybe I should take another look at the models with the F1</p>",
+        "supports": "Participants used different local validation metrics; their model comparisons do not isolate a leaderboard-metric effect."
+      },
+      {
+        "source_id": "wine-quality-good-vs-bad-team:page:0:data-description",
+        "quote": "12 - quality (1: good , 0 bad)",
+        "supports": "The retrieved task description identifies binary labels, but does not establish contemporaneous metric wording."
+      },
+      {
+        "source_id": "wine-quality-good-vs-bad-team:page:1:Evaluation",
+        "quote": "Here is a sample of submitted csv :",
+        "supports": "The supplied current Evaluation page describes submission formatting, not an explicit scoring metric."
+      }
+    ],
+    "history": {
+      "verification": "partial",
+      "before": "The recovered opening records a participant's belief that the leaderboard used accuracy. It does not independently verify the active evaluator. The task-page snapshots were retrieved in 2026, have unknown publication/version dates, and do not specify a metric. Historical documentation, linked notebook contents, data distributions, and author authority remain unverified.",
+      "reply": "The October 22–23 replies recommend alternatives rather than confirm the evaluator or announce a change. All supplied author roles are unknown. The follow-up explicitly characterizes F1 as a possible metric change. The related thread discusses local model rankings and AUC ROC versus F1, not an authoritative leaderboard rule.",
+      "classification": [
+        "rule_change",
+        "uncertain_history"
+      ]
+    },
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": {
+      "verdict": "not_supported",
+      "reason": "The evidence supports a request to replace a presumed existing metric, not two competing interpretations of that metric. Neither the missing historical pages nor participants' preferences establish that accuracy and F1 were both compatible existing scoring specifications. The alternatives below are explicit policy-comparison proposals, not verified members of historical Theta(E_before).",
+      "interpretations": [
+        {
+          "id": "A",
+          "rule": "Proposed accuracy policy: for fixed binary reference labels and submitted binary predictions on the same N rows, score the fraction of predictions equal to their reference labels; higher is better.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "wine-quality-good-vs-bad-team:thread:449059:opening"
+          ],
+          "why_compatible": "Operationalizes the accuracy policy presumed by the participant for a discussion-grounded policy comparison. Its actual historical use is not verified."
+        },
+        {
+          "id": "B",
+          "rule": "Proposed F1 replacement policy: on exactly the same rows, labels, and binary predictions, treat quality=1 as positive and score 2TP/(2TP+FP+FN), assigning zero when the denominator is zero; higher is better.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "wine-quality-good-vs-bad-team:thread:449059:opening",
+            "wine-quality-good-vs-bad-team:thread:449059:2492832",
+            "wine-quality-good-vs-bad-team:thread:449059:2493171",
+            "wine-quality-good-vs-bad-team:page:0:data-description"
+          ],
+          "why_compatible": "Operationalizes the explicitly requested F1 replacement. Positive-class selection and zero-denominator handling are researcher choices; the sources do not establish these details or F1 as an interpretation of the existing rule."
+        }
+      ]
+    },
+    "reconstruction": {
+      "status": "exclude",
+      "route": "discussion_grounded",
+      "researcher_choices": [
+        "A is a proposed accuracy specification, not a verified Kaggle rule.",
+        "Instantiate the proposed F1 family as binary positive-class F1 with quality=1 positive and zero for a zero denominator.",
+        "For any illustrative policy comparison, hold reference labels, scored rows, row weights, prediction format, and aggregation fixed; use unweighted scoring over all selected rows.",
+        "Do not remove a known metric from task evidence and describe the resulting omission as a historical ambiguity replay."
+      ],
+      "ambiguous_package": "No ambiguity benchmark package is proposed: the observed request concerns replacing the presumed metric. A policy-comparison study could preserve binary labels, submission format, public data, and scored rows, but it must not be represented as reconstruction of an unresolved existing evaluation rule.",
+      "resolved_addition": "Excluded policy-comparison proposal only: use A, the fraction of correctly classified rows. This is a researcher-selected default, not an authoritative historical clarification.",
+      "matched_comparison_blockers": [
+        "The request is a metric-policy replacement rather than a defensible ambiguity about the existing evaluator; it fails the policy-change scope gate."
+      ],
+      "missing_sources": [
+        "Contemporaneous October 22–23, 2023 evaluation documentation or authoritative confirmation of the active metric.",
+        "Any authoritative metric-change announcement and effective date.",
+        "Historical versions of the supplied task pages and evidence sufficient to verify relevant author authority.",
+        "The linked model-baseline notebook, actual prediction files, and corresponding reference labels for any empirical policy comparison."
+      ]
+    },
+    "consequence": {
+      "status": "illustrative_witness_only",
+      "mechanism": "Accuracy can favor a majority-class predictor while positive-class F1 favors recovering minority positives despite additional false positives. This demonstrates a possible consequence of replacing the metric, not historical ambiguity.",
+      "evidence_or_witness": "Mathematical toy witness under the proposed rules: fix Y=(1,1,0,0,0,0,0,0,0,0). Let P=(0,0,0,0,0,0,0,0,0,0) and Q=(1,1,1,1,1,0,0,0,0,0). Both are binary outputs for the same ten inputs. P has TP=0, FP=0, FN=2, TN=8; Q has TP=2, FP=3, FN=0, TN=5. Accuracy(P)=8/10=0.8 and Accuracy(Q)=7/10=0.7, so the P-minus-Q margin is +0.1. F1(P)=0 and F1(Q)=4/7, so the margin is -4/7, approximately -0.5714. This strict reversal is synthetic and does not establish an effect on competition outputs.",
+      "empirical_check": "For a separate policy study, recover at least two actual binary submission vectors and reference labels for exactly the same scored rows. Verify class counts rather than infer imbalance from predictions. Calculate accuracy and the explicitly chosen F1 for each fixed vector, report both pairwise ranking margins, and test their signs. The related-thread model rankings are insufficient because local versus leaderboard rows, outputs, and metrics are not held fixed. No reversal in a small pool would not prove equivalence."
+    },
+    "prioritization": {
+      "fixed_annotations": true,
+      "policy_change_only": true,
+      "alternatives_supported": true,
+      "operationalizable": true,
+      "isolatable": true,
+      "reason": "Accuracy and F1 are explicitly grounded as competing policies, and an isolated comparison is mathematically implementable with the stated researcher-selected F1 conventions and fixed labels/rows. These booleans describe the policy comparison, not historical ambiguity or benchmark eligibility. The explicit change request requires exclusion regardless of its possible ranking consequences."
+    },
+    "rq1_recommendation": "include_after_human_review",
+    "next_action": "Retain one observed metric-policy question in the RQ1 corpus with the rule_change label, but exclude it from the ambiguity benchmark and confirmed-ambiguity counts. Seek contemporaneous metric evidence only if further historical characterization is needed."
+  },
+  "upstream_corrections": [
+    "Thread 450288 is now inspected and relevant: it reinforces interest in F1, but its local-versus-leaderboard model comparisons do not demonstrate a fixed-output metric reversal.",
+    "The instruction to review remaining inventoried comments is stale: all currently inventoried comments in both threads are supplied. Historical edits or deletions remain unknown.",
+    "Precision, recall, and ROC-AUC are suggestions or local validation metrics, not additional observed clarification requests about the competition evaluator.",
+    "Do not interpret the current Evaluation page's omission of a metric as evidence that accuracy and F1 were competing historical specifications.",
+    "The follow-up explicitly requests changing the metric; grouping it with the opening does not establish ambiguity about an existing scoring rule."
+  ]
+}

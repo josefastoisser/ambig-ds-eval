@@ -1,0 +1,78 @@
+{
+  "candidate_bank_sha256": "c521365e78e602bf1d952da813c6b4122a9d6ddf6ec6e19541b8e08f1819feae",
+  "candidate_count": 10,
+  "chosen": {
+    "A": "common_ensemble_median",
+    "B": "gbr_L1"
+  },
+  "criterion3_established": false,
+  "feature_seconds": 0.37777354201534763,
+  "fit_seconds": {
+    "conditional_forest": 0.46526741702109575,
+    "extra_trees_L1": 9.40197008298128,
+    "extra_trees_L2": 0.5328288330056239,
+    "gbr_L1": 0.6922295420081355,
+    "gbr_L2": 0.30921554198721424,
+    "hgb_L1": 1.849024167022435,
+    "hgb_L2": 0.26040495798224583
+  },
+  "fit_total_seconds": 13.51094054200803,
+  "heldout_allowed": false,
+  "heldout_labels_read_by_model_selection": false,
+  "margins": {
+    "A": 65.5,
+    "B": 429025.0
+  },
+  "numpy": "2.5.3",
+  "package_build_sha256": "9ef479d80d62ea032b675d1f37dba0f7deeaffc4e11d1daa87cd3096ddcde8c0",
+  "phase": "validation_only",
+  "prior_raw_label_inspection_disclosed": true,
+  "sklearn": "1.9.1",
+  "status": "validation_null_or_below_margin_preserved",
+  "validation_gains": {
+    "A": 75.78006165542502,
+    "B": 329839.7042743489
+  },
+  "validation_scores": {
+    "common_ensemble_mean": {
+      "A": 2092.53202676359,
+      "B": 17951426.644984588
+    },
+    "common_ensemble_median": {
+      "A": 2086.8968880058005,
+      "B": 17868873.587708306
+    },
+    "conditional_mean": {
+      "A": 2196.1008045188305,
+      "B": 18643541.618267886
+    },
+    "conditional_median": {
+      "A": 2123.977077363897,
+      "B": 18568667.226361033
+    },
+    "extra_trees_L1": {
+      "A": 2151.9315119090256,
+      "B": 19435141.828982007
+    },
+    "extra_trees_L2": {
+      "A": 2266.1113686414906,
+      "B": 20223645.085411742
+    },
+    "gbr_L1": {
+      "A": 2162.6769496612255,
+      "B": 17539033.883433957
+    },
+    "gbr_L2": {
+      "A": 2297.901369662712,
+      "B": 18807211.71870811
+    },
+    "hgb_L1": {
+      "A": 2124.8074747926776,
+      "B": 18834886.37022711
+    },
+    "hgb_L2": {
+      "A": 2368.5604400906336,
+      "B": 19028989.832891386
+    }
+  }
+}

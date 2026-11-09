@@ -1,0 +1,6 @@
+{
+  "schema_version": "AltScore.current-build.1",
+  "canonical_build": "packages-ready-20261022-v2",
+  "build_sha256": "47aad63d84dbc16875005e2d4fac78d8319a4f17c0d3da9c00392cb234450566",
+  "readiness": "READINESS.json"
+}

@@ -1,0 +1,57 @@
+{
+  "competition": "drw-crypto-market-prediction",
+  "decision": "decision-d2551a7ed3964d715c43",
+  "screening_run": "RQ1/results/community-2025-new-after-first-748-20261017T094245Z",
+  "evidence": {
+    "stage2-groups.json": {
+      "path": "RQ1/results/community-2025-new-after-first-748-20261017T094245Z/stage2/competitions/drw-crypto-market-prediction/groups.json",
+      "sha256": "9b1e5df4168085cca9bcb3ba140f7407c131a4918d2e18d11db35c6efc9cbf23"
+    },
+    "stage2-output.json": {
+      "path": "RQ1/results/community-2025-new-after-first-748-20261017T094245Z/stage2/competitions/drw-crypto-market-prediction/output.json",
+      "sha256": "5c68ae7d711a9cb6fccb01414d24254d812a9f7ffa501a7163b0b7eeacf65830"
+    },
+    "stage2-state.json": {
+      "path": "RQ1/results/community-2025-new-after-first-748-20261017T094245Z/stage2/competitions/drw-crypto-market-prediction/state.json",
+      "sha256": "2e21810a69418174407a1714c3b1d908da7f7a56b641c1d1f12f2c031632c4c4"
+    },
+    "evidence.json": {
+      "path": "RQ1/results/community-2025-new-after-first-748-20261017T094245Z/stage2/competitions/drw-crypto-market-prediction/evidence/decision-d2551a7ed3964d715c43.json",
+      "sha256": "4ec7b0a8eb13b112c6f273f4b073ac8608098b4bf95697075e22ef4ceed12eda"
+    },
+    "stage3-input.json": {
+      "path": "RQ1/results/community-2025-new-after-first-748-20261017T094245Z/stage3/competitions/drw-crypto-market-prediction/decision-d2551a7ed3964d715c43/input.json",
+      "sha256": "4ec7b0a8eb13b112c6f273f4b073ac8608098b4bf95697075e22ef4ceed12eda"
+    },
+    "stage3-output.json": {
+      "path": "RQ1/results/community-2025-new-after-first-748-20261017T094245Z/stage3/competitions/drw-crypto-market-prediction/decision-d2551a7ed3964d715c43/output.json",
+      "sha256": "b6efe22bfbcef2556ecebd0eafc683fca9b35668ecc7ea8374dc0fa10b02135c"
+    },
+    "stage3-state.json": {
+      "path": "RQ1/results/community-2025-new-after-first-748-20261017T094245Z/stage3/competitions/drw-crypto-market-prediction/decision-d2551a7ed3964d715c43/state.json",
+      "sha256": "668fe8ea3a05afb20d96b76924e88d6489c726bf493f7a7b4cec600839afdf2d"
+    },
+    "stage1-input.json": {
+      "path": "RQ1/results/community-2025-new-after-first-748-20261017T094245Z/stage1/threads/drw-crypto-market-prediction/580744/input.json",
+      "sha256": "ca9f8130ea42fe29fb0fdef55d7cea5793b82ef22999a5cb9fe789d40f2f1ae9"
+    },
+    "stage1-output.json": {
+      "path": "RQ1/results/community-2025-new-after-first-748-20261017T094245Z/stage1/threads/drw-crypto-market-prediction/580744/output.json",
+      "sha256": "fd07846e3320c8020071a2d71d2d8fc4674e7fa1c501f47c955c9afbc683290e"
+    },
+    "stage1-state.json": {
+      "path": "RQ1/results/community-2025-new-after-first-748-20261017T094245Z/stage1/threads/drw-crypto-market-prediction/580744/state.json",
+      "sha256": "d4d545d72687ba93152894d74bef8d90c530e714fb61c196aa5dbfd58e94f6af"
+    }
+  },
+  "raw": {
+    "sample_submission.csv": {
+      "size": 14219741,
+      "sha256": "8d679343358ec4bf8f28d74b6296d3503cabb3f4a4b0c2dd7c922577ad9e66a9"
+    },
+    "train.parquet": {
+      "size": 3326714949,
+      "sha256": "9ed0792a0d3e5d7deb92d1b56ada53a873b2b17eb0642051afc52b264ec85fb1"
+    }
+  }
+}

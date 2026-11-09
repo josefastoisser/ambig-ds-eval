@@ -1,0 +1,133 @@
+{
+  "schema_version": "2.3",
+  "competition_id": "beyond-visible-spectrum-ai-for-agriculture-2025p2",
+  "group_id": "decision-19ec24cff51ecece1eb4",
+  "assessment": {
+    "group_id": "decision-19ec24cff51ecece1eb4",
+    "evaluation_decision": "Which Inception feature-extraction and image-preprocessing pipeline defines the FID calculation, distinguishing participant-computed FID from scoring of the submitted numeric CSV.",
+    "human_question": {
+      "status": "observed",
+      "summary": "A participant requested the specific feature extractor, pretrained weights, or evaluation script needed to compute local FID values matching the public leaderboard.",
+      "evidence": [
+        {
+          "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025p2:thread:575897:opening",
+          "quote": "Which specific feature extractor model should be used for calculating FID?"
+        },
+        {
+          "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025p2:thread:575897:opening",
+          "quote": "<p>need to compute local FID scores that match the public leaderboard.</p>"
+        },
+        {
+          "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025p2:thread:575897:opening",
+          "quote": "<p>specific architecture + pretrained weights or evaluation script you’ve used to extract features for FID computation. </p>"
+        }
+      ]
+    },
+    "pre_clarification_point": "2025-05-01T11:52:03.464Z, opening of thread 575897, before the guide promise and detailed pipeline reply.",
+    "evidence": [
+      {
+        "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025p2:thread:575897:3191114",
+        "quote": "<p>We will provide a guide to generate solution soon</p>",
+        "supports": "A reply shortly after the question promises guidance but does not supply an embedding specification; the author's role is unknown."
+      },
+      {
+        "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025p2:thread:575897:3191541",
+        "quote": "The resulting false-color image is resized to 299 × 299 px and normalised with ImageNet means and standard deviations before being passed through Inception V3 up to the global-average-pool layer, yielding a 2048-dimensional embedding for each sample.",
+        "supports": "The detailed reply describes one feature pipeline."
+      },
+      {
+        "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025p2:thread:575897:3191541",
+        "quote": "weights = Inception_V3_Weights.IMAGENET1K_V1",
+        "supports": "The reply explicitly selects one pretrained weight set."
+      },
+      {
+        "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025p2:page:0:data-description",
+        "quote": "3. Calculate the Fréchet Inception Distance (FID) between the generated images and the evaluation images for each class.",
+        "supports": "The current task page instructs participants to calculate FID, but does not establish contemporary wording or the extractor."
+      },
+      {
+        "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025p2:page:5:Evaluation",
+        "quote": "Participants must submit a CSV file containing:\n\n· 20 FID values.",
+        "supports": "The recovered submission format contains numeric FID values rather than image cubes; the relationship between their computation and leaderboard scoring needs verification."
+      },
+      {
+        "source_id": "beyond-visible-spectrum-ai-for-agriculture-2025p2:thread:575897:3193568",
+        "quote": "<p>edit: the hosts updated the dataset description without notification. the above explanation is invalid</p>",
+        "supports": "A participant reports changed documentation concerning the separate 20-value explanation; this does not establish a change to the embedding pipeline."
+      }
+    ],
+    "history": {
+      "verification": "partial",
+      "before": "The dated opening establishes the participant's request. The supplied current pages name FID and link a computing/submission notebook, but were retrieved in October 2026 and have no historical version dates. The linked notebook and starter were not inspected. It is therefore unknown whether an embedding specification was already accessible on May 1, 2025. The term FID alone does not establish a particular library implementation or weight set.",
+      "reply": "robeson promised guidance at 2025-05-01T12:04:39.337Z. eenysh described an Inception V3 pipeline at 2025-05-01T20:34:23.143Z. Both author roles are recorded as unknown. The current task page's link to an eenysh notebook does not verify the reply author's organizer authority or the notebook's earlier availability. The detailed reply's recovered code has missing identifiers, arguments, normalization values, and layer-selection details. Publication timestamps are supplied, but absence of an edit timestamp does not prove unchanged bodies.",
+      "classification": [
+        "uncertain_history"
+      ]
+    },
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": {
+      "verdict": "insufficient_evidence",
+      "reason": "The request documents uncertainty and the reply supplies one pipeline, but no second substantive extractor, weight set, or preprocessing rule is grounded in the supplied sources. Generic FID wording cannot justify an arbitrary alternative implementation. Historical documentation may also have specified the answer before the question. Neither historical multiplicity nor a defensible reconstructed A/B pair is established.",
+      "interpretations": [
+        {
+          "id": "A",
+          "rule": "Proposed discussion-derived rule: apply the reply's normalized, resampled SRF projections to form Green, Red, NIR channels; resize to 299 × 299 using bilinear interpolation with align_corners=False; apply ImageNet mean/standard-deviation normalization; extract 2048-dimensional global-average-pool features from Inception V3 with IMAGENET1K_V1 weights; calculate FID from the real and generated feature means and sample covariances. Exact executable preprocessing and network configuration remain incompletely recovered.",
+          "basis": "explicit_in_sources",
+          "support_source_ids": [
+            "beyond-visible-spectrum-ai-for-agriculture-2025p2:thread:575897:3191541"
+          ],
+          "why_compatible": "This is a proposed specification based on the detailed reply, not a verified member of historical Theta(E_before) or an official Kaggle policy. Its broad components are explicit, but the malformed code prevents treating it as a complete executable evaluator."
+        }
+      ]
+    },
+    "reconstruction": {
+      "status": "exclude",
+      "route": "undetermined",
+      "researcher_choices": [],
+      "ambiguous_package": "No matched benchmark package is justified by this bundle. Any future reconstruction must provide task wording, public data, fixed reference cubes, and a verified output format without supplying the participant's question or this assessment.",
+      "resolved_addition": "Proposed researcher specification A, not an authoritative answer: use the reply-described SRF-to-Green/Red/NIR, 299 × 299 bilinear, ImageNet-normalized Inception V3 IMAGENET1K_V1 global-average-pool pipeline. This is not yet a complete executable specification or a supported matched pair.",
+      "matched_comparison_blockers": [
+        "No defensible second embedding-pipeline rule is recovered; selecting another architecture, weight set, or normalization arbitrarily would manufacture the alternative.",
+        "The recovered code omits substantive network and normalization details.",
+        "The documents require submitted numeric FID values. It is not established whether the evaluator recomputes FID from fixed generated cubes, compares the submitted numbers with reference numbers, or follows another scoring procedure. Recomputing a participant's CSV under another pipeline would change submitted outputs rather than rescore the same CSV."
+      ],
+      "missing_sources": [
+        "The linked notebook https://www.kaggle.com/code/eenysh/fid-computing-and-submission?kernelSessionId=238182542, including executable source and available version dates.",
+        "The linked starter https://www.kaggle.com/code/robeson/starter, including contemporary versions if recoverable.",
+        "Evaluator code or documentation explaining how submitted FID numbers become leaderboard scores and whether generated cubes are independently scored.",
+        "Contemporaneous task-page versions specifying the embedding pipeline.",
+        "Source-grounded verification of reply-author authority and available reply edit history."
+      ]
+    },
+    "consequence": {
+      "status": "not_assessable",
+      "mechanism": "Different non-equivalent embeddings could emphasize different spectral or spatial discrepancies, potentially preferring different fixed generated image sets. However, no source-supported second pipeline is defined here, and that mechanism does not establish a preference change for the same submitted numeric CSV.",
+      "evidence_or_witness": null,
+      "empirical_check": "First establish the evaluator's scored object and recover a defensible second pipeline. If fixed generated cubes are scored, evaluate two frozen generated sets P,Q against the same reference cubes Y under both pipelines, holding projection, class membership, sample counts, covariance estimation, and aggregation fixed except for the isolated decision. Orient scores as negative FID and report both margins S_A(P;Y)-S_A(Q;Y) and S_B(P;Y)-S_B(Q;Y). If numeric CSVs are scored instead, compare the same CSVs under documented evaluator alternatives without recomputing their entries. No ranking margins have been measured."
+    },
+    "prioritization": {
+      "fixed_annotations": true,
+      "policy_change_only": false,
+      "alternatives_supported": false,
+      "operationalizable": false,
+      "isolatable": false,
+      "reason": "This question concerns an existing scoring computation, not replacement of reference annotations or a requested policy change. Reference cubes can conceptually remain fixed, but the supplied evidence supports only one incomplete pipeline. The malformed code and unresolved relationship between image-based FID and numeric CSV scoring prevent an isolated operational matched pair. Historical uncertainty is not itself the reason for these negative preparation judgments."
+    },
+    "rq1_recommendation": "include_after_human_review",
+    "next_action": "Retain the observed evaluation clarification request in RQ1 without counting it as confirmed ambiguity. Inspect the linked computing/submission notebook and evaluator documentation to establish the scored object and determine whether any substantive alternative pipeline has source support; reopen benchmark preparation only if such support is recovered."
+  },
+  "upstream_corrections": [
+    "The upstream statement that reply publication timing is unknown is too broad: the supplied record dates the detailed pipeline reply to 2025-05-01T20:34:23.143Z. Authority, effective-rule timing, and edit history remain unverified.",
+    "An 'answered' context flag should mean that a descriptive reply exists, not that an authoritative evaluation clarification was recovered.",
+    "Grouping extractor, weights, and preprocessing does not establish multiple compatible scoring specifications; only one pipeline is recovered.",
+    "The current submission documents require FID numbers, not generated image outputs. The feature pipeline cannot automatically be treated as the leaderboard's scoring rule for unchanged submitted CSVs.",
+    "The recovered code is materially malformed and cannot be characterized as a complete evaluator implementation.",
+    "The 10-versus-20-value discussion and reported documentation update concern a separate output-count or sampling decision; they do not establish ambiguity or a rule change in this embedding-pipeline group."
+  ]
+}

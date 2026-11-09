@@ -1,0 +1,73 @@
+{
+  "review_date": "2026-10-17",
+  "review_type": "supplement to preserved construction; no changes to rule identity or candidate protocol",
+  "original_evaluator_verified": false,
+  "A_authority_established": false,
+  "local_source_checks": [
+    {
+      "file": "sources/evidence.json",
+      "finding": "Opening question explicitly lists binary, weighted, macro and micro F1. March21 binary reply retains case weights and equal two-target mean. March27 weighted reply leaves class averaging unspecified. All recovered reply-author roles are unknown."
+    },
+    {
+      "file": "sources/evidence.json",
+      "finding": "March24 participant code has missing syntax/values, so is not executable and cannot verify an original evaluator. March28 image is referenced but absent. Do not repair missing tokens and attribute the resulting code to Kaggle."
+    },
+    {
+      "file": "sources/stage3-output.json",
+      "finding": "assessment.resolution.status=no_verified_clarification. Active manual-review hashes match current originals; queue/state hashes use canonical JSON whereas manual review uses file bytes."
+    },
+    {
+      "file": "sources/stage1-input.json",
+      "finding": "Recovered Evaluation page specifies double female-ADHD weights and averaging of two column scores. It does not specify class averaging or a hard-label threshold. Its publication/version dates are unknown; it is not a March16 snapshot."
+    }
+  ],
+  "online_checks": [
+    {
+      "url": "https://www.kaggle.com/competitions/widsdatathon2025/overview/evaluation",
+      "checked_date": "2026-10-17",
+      "result": "Browser returned page title and no readable body; no new evaluator or authoritative formula verified."
+    },
+    {
+      "url": "https://www.kaggle.com/competitions/widsdatathon2025/discussion/568480",
+      "checked_date": "2026-10-17",
+      "result": "Browser returned page title and no readable body; frozen original API evidence remains the inspected thread source."
+    },
+    {
+      "url": "https://www.widsworldwide.org/get-inspired/video/wids-2025-global-datathon-workshop-3-building-evaluating-a-machine-learning-model/",
+      "page_date": "2025-02-05",
+      "checked_date": "2026-10-17",
+      "result": "Official WiDS page identifies Workshop3, its presenters and linked slides/notebook, but supplies no executable scoring formula. Notebook body, slide deck and video not fetched. Does not establish either complete local formula."
+    }
+  ],
+  "missing_required_data_assets": [],
+  "missing_authority_assets": [
+    {
+      "name": "Original Kaggle evaluator and dated March16 Evaluation page",
+      "status": "not supplied; no verified downloadable URL; organizer release or archived source required"
+    },
+    {
+      "name": "Official Workshop3 notebook",
+      "url": "https://colab.research.google.com/drive/1texL3JnRdTHyevP3_GzousIFKjTj0LmY",
+      "status": "linked by frozen Tutorials & Resources page; not downloaded or inspected"
+    },
+    {
+      "name": "March28 code image",
+      "url": "https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F16303884%2Fa585c4b286e6a20baa73c85c25c35e2c%2Fcode.png?generation=1743135573824946&alt=media",
+      "status": "linked in original thread; not downloaded or inspected"
+    },
+    {
+      "name": "Reply-author authority evidence",
+      "status": "unknown; username alone insufficient"
+    }
+  ],
+  "conventions_selected_by_researcher": [
+    "A positive label 1",
+    "B support uses the case-weighted reference counts",
+    "zero-denominator class F1 is zero",
+    "hard literal 0/1 labels; exact string IDs and row order",
+    "local all-heldout coverage, not original leaderboard mask"
+  ],
+  "source_exposure_to_agents": "Only reconstructed prompt and allowlisted public data; discussions, evaluator, notebooks, later replies and source records are excluded. Resolved cards are answerer-only.",
+  "downloads_performed": 0,
+  "data_rights_note": "Frozen sources restrict redistribution. Keep generated participant data local; share reconstruction recipes only. This audit is not an independent legal-use determination."
+}

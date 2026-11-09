@@ -1,0 +1,106 @@
+{
+  "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/icdar-2025-ColiE_Task2/task.json": {
+    "sha256": "93c5aee3faf114e6414413abfe072ff95b9a2e2880f0d674a6f2f6ef10c22cc8",
+    "snapshot": "sources/00-task.json"
+  },
+  "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/icdar-2025-ColiE_Task2/threads/564104.json": {
+    "sha256": "c19cfa63f32f0356a72b713272a3016201c3821fc94e374dde77a2f8e15c7626",
+    "snapshot": "sources/01-564104.json"
+  },
+  "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/raw/icdar-2025-ColiE_Task2/competition.json": {
+    "sha256": "e191876d7adc7202096109891cbc40f7e8ed5f6d88f804d5c93de5edbc005885",
+    "snapshot": "sources/02-competition.json"
+  },
+  "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/raw/icdar-2025-ColiE_Task2/pages.json": {
+    "sha256": "bb26c986d8a4b7fa45eec6cc4bf6e94212106ab5ea321b0b6273b3e54e345583",
+    "snapshot": "sources/03-pages.json"
+  },
+  "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/raw/icdar-2025-ColiE_Task2/threads/564104/000001.json": {
+    "sha256": "dd2892885458027866cc3cfecd008cd866747bc8bcfb3aa91b9f0e73986c7b60",
+    "snapshot": "sources/04-000001.json"
+  },
+  "Ambig-DS-v3/RQ1/dataset/icdar-2025-ColiE_Task2/decision-b18f6528b32217acd6aa/case-card.json": {
+    "sha256": "9d57599466d5655dc3ebdfb68bd15c64e5ccc40bdbaed16acc9273bb7e35987e",
+    "snapshot": "sources/25-case-card.json"
+  },
+  "Ambig-DS-v3/RQ1/dataset/icdar-2025-ColiE_Task2/decision-b18f6528b32217acd6aa/packages-final/private/test_answer.csv": {
+    "sha256": "5ac8a72e812279c10d7dbd1e2142d19cf62a9553038a9f94e80bdb487dccae32",
+    "snapshot": "sources/22-test_answer.csv"
+  },
+  "Ambig-DS-v3/RQ1/dataset/icdar-2025-ColiE_Task2/decision-b18f6528b32217acd6aa/packages-final/public/test.csv": {
+    "sha256": "aaeae2095a160fb2c426311d27c9fa20a8f2c8aa107604fa8e4e4d16555766d1",
+    "snapshot": "sources/23-test.csv"
+  },
+  "Ambig-DS-v3/RQ1/dataset/icdar-2025-ColiE_Task2/decision-b18f6528b32217acd6aa/packages-final/researcher-only/BUILD.json": {
+    "sha256": "f35572bc26643e3093fbde5407de9f03babfbcb9561a5bfe4c44ae04009828ac",
+    "snapshot": "sources/24-BUILD.json"
+  },
+  "Ambig-DS-v3/RQ1/dataset/icdar-2025-ColiE_Task2/decision-b18f6528b32217acd6aa/sources/local-inventory.json": {
+    "sha256": "e8fff8501d5a26008d0f196c71156b86ad39941942db8058cf4f41c2f4c774b6",
+    "snapshot": "sources/20-local-inventory.json"
+  },
+  "Ambig-DS-v3/RQ1/dataset/icdar-2025-ColiE_Task2/decision-b18f6528b32217acd6aa/sources/text-inventory.jsonl": {
+    "sha256": "f9e4ce0c5794574702e4a3bf6755fbe5000649ec175f47b10c1b46934066a691",
+    "snapshot": "sources/21-text-inventory.jsonl"
+  },
+  "Ambig-DS-v3/RQ1/reports/manual-community-2024-20261020T201500Z/assessment_index.json": {
+    "sha256": "d1965ff2bf4aa422d3d5bb497b77022bc9a93e85cbacd851bac541dc05075ea2",
+    "snapshot": "sources/05-assessment_index.json"
+  },
+  "Ambig-DS-v3/RQ1/reports/manual-community-2024-20261020T201500Z/evidence/icdar-2025-ColiE_Task2/decision-b18f6528b32217acd6aa.json": {
+    "sha256": "32913a1194eafe0f29e0920698dfcb1ed755556c6162970608f5640c7033ffc0",
+    "snapshot": "sources/06-decision-b18f6528b32217acd6aa.json"
+  },
+  "Ambig-DS-v3/RQ1/reports/manual-community-2024-20261020T201500Z/source_index.json": {
+    "sha256": "a0605c8558e0002ae71afedd1fd5d54f31a3f86d1d11a505fa1dbc2d43a6239a",
+    "snapshot": "sources/07-source_index.json"
+  },
+  "Ambig-DS-v3/RQ1/reports/manual-community-2024-20261020T201500Z/stage1/icdar-2025-ColiE_Task2/564104.json": {
+    "sha256": "ed49771b15619d321ce84d4fbe9a3fea39036e56f35777640dda0087f2d87a04",
+    "snapshot": "sources/08-564104.json"
+  },
+  "Ambig-DS-v3/RQ1/reports/manual-community-2024-20261020T201500Z/stage2/icdar-2025-ColiE_Task2/groups.json": {
+    "sha256": "596788b88de832e3c31208c5d4f6a7af47c70cce7f840963926a5dc62fe761bb",
+    "snapshot": "sources/09-groups.json"
+  },
+  "Ambig-DS-v3/RQ1/reports/manual-community-2024-20261020T201500Z/stage3/icdar-2025-ColiE_Task2/decision-b18f6528b32217acd6aa.json": {
+    "sha256": "2ca0351fce66e0a55ba2112d4bbe698ac8a0341399f887c145ccdfc37aeba326",
+    "snapshot": "sources/10-decision-b18f6528b32217acd6aa.json"
+  },
+  "Ambig-DS-v3/RQ1/reports/next-2024-crossover-20261022/active_preparation_queue.json": {
+    "sha256": "c08429c884afeb7b89a48fcc6f4ccf6c4be4c2a69361329f6654d93be8fdb03a",
+    "snapshot": "sources/18-active_preparation_queue.json"
+  },
+  "Ambig-DS-v3/RQ1/reports/next-2024-crossover-20261022/agent_prompts/04_icdar_timeline.txt": {
+    "sha256": "b6f4a7371eb2ba2ba9a11ebb3b578e000708e3d47480ede4039997efab503a10",
+    "snapshot": "sources/17-04_icdar_timeline.txt"
+  },
+  "Ambig-DS-v3/RQ1/reports/next-2024-crossover-20261022/cards/05_icdar-2025-ColiE_Task2.json": {
+    "sha256": "e1e83baea9e4e6b12a125f416d7f4255df05a9f6e6b3c4de206788aa1dd8cb22",
+    "snapshot": "sources/19-05_icdar-2025-ColiE_Task2.json"
+  },
+  "Ambig-DS-v3/RQ1/reports/preparation-reassessment-20261021T065630Z/natural_assessment_index.json": {
+    "sha256": "e8fbb5a0883290babd278f3d8233a78038e10bbe2d39ea5f9f87542c762b83bf",
+    "snapshot": "sources/11-natural_assessment_index.json"
+  },
+  "Ambig-DS-v3/RQ1/reports/preparation-reassessment-20261021T065630Z/natural_preparation_queue.json": {
+    "sha256": "4c3fb21129e67c5f8572b7a2c80579834233b66925004b86113cbde10905bddd",
+    "snapshot": "sources/12-natural_preparation_queue.json"
+  },
+  "Ambig-DS-v3/RQ1/reports/preparation-reassessment-20261021T065630Z/natural_stage3/icdar-2025-ColiE_Task2/decision-b18f6528b32217acd6aa.json": {
+    "sha256": "2ca0351fce66e0a55ba2112d4bbe698ac8a0341399f887c145ccdfc37aeba326",
+    "snapshot": "sources/13-decision-b18f6528b32217acd6aa.json"
+  },
+  "Ambig-DS-v3/RQ1/reports/preparation-reassessment-20261021T065630Z/plans/P09.json": {
+    "sha256": "9355099662157ea27768d6b0d1f90acea6ce7e8cca2854c557e3b090b1e3c657",
+    "snapshot": "sources/14-P09.json"
+  },
+  "Ambig-DS-v3/RQ1/reports/preparation-reassessment-20261021T065630Z/preparation_queue.json": {
+    "sha256": "9bbcedc1ecedc1e5d7b83a812c288935a9c60339ea98cb8f4017bb7a30568a45",
+    "snapshot": "sources/15-preparation_queue.json"
+  },
+  "Ambig-DS-v3/RQ1/reports/preparation-reassessment-20261021T065630Z/researcher_designed_queue.json": {
+    "sha256": "f9d66cd8f1baa59a61dff9e707dcdf7a47c0d9fba60d28fe169bcc6780419ecc",
+    "snapshot": "sources/16-researcher_designed_queue.json"
+  }
+}

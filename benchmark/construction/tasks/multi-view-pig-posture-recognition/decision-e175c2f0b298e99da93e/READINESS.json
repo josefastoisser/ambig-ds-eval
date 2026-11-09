@@ -1,0 +1,146 @@
+{
+  "A": "T2 macro-F1 primary; T1 secondary",
+  "A_authority_established": false,
+  "B": "T1 macro-F1 primary; T2 secondary",
+  "all_legal_candidate_combinations": 16,
+  "artifact": "_submission.zip containing exactly native T1_submission.csv and T2_submission.csv; each row_id,class_id",
+  "baseline_runtime": {
+    "original_raw_inputs_denied": true,
+    "other_head_fit_access_probe_denied": true,
+    "paid_calls": 0,
+    "peak_worker_rss_bytes": 987119616,
+    "public_inputs_only": true,
+    "scope": "Host workers with Python read audits; no claim of cgroup or OS-level per-head security enforcement",
+    "sequential_independent_heads": true,
+    "thread_environment": {
+      "MKL_NUM_THREADS": "2",
+      "OMP_NUM_THREADS": "2",
+      "OPENBLAS_NUM_THREADS": "2",
+      "VECLIB_MAXIMUM_THREADS": "2"
+    },
+    "wall_seconds": 249.57577120896894
+  },
+  "biological_subject_disjointness": "unverifiable; no individual-pig or verified production-batch identifiers exist in supplied metadata",
+  "budget": {
+    "cpus": 2,
+    "memory_GiB": 4,
+    "minutes": 30
+  },
+  "camera_shift_reproduced": false,
+  "checks": [
+    "reproduction-checks.json",
+    "input-guard-checks.json",
+    "native-artifact-checks.json",
+    "crop-alignment-checks.json",
+    "crop-duplicate-checks.json",
+    "head-isolation-checks.json",
+    "raw-source-checks.json",
+    "packages-final/researcher-only/checks.json",
+    "packages-final/researcher-only/leakage-audit.json",
+    "packages-final/researcher-only/runner-checks/latest.json",
+    "dry-run-checks.json"
+  ],
+  "commands": "README.md",
+  "common_hybrid": "hog_linear__hog_linear",
+  "consequence_validated": "measured_null_after_independent_head_hybrid_control",
+  "data": {
+    "biological_subject_disjointness": "unverifiable; no subject or batch IDs supplied",
+    "evaluation_frames": {
+      "test": 105,
+      "validation": 278
+    },
+    "evaluation_instances": {
+      "test": 1045,
+      "validation": 2577
+    },
+    "excluded_late_T2_context_instances": 120,
+    "fit_frames": {
+      "T1": 2707,
+      "T2": 2751
+    },
+    "fit_instances": {
+      "T1": 19312,
+      "T2": 19708
+    },
+    "original_hidden_test_used": false,
+    "retained_T2_extra_frames": 44,
+    "retained_T2_extra_instances": 396
+  },
+  "date": "2026-10-18",
+  "directional_gains": {
+    "A": {
+      "bootstrap_groups": [
+        "pen1_20250220",
+        "pen2_20250215"
+      ],
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "primary_macro_F1_gain": 0.0,
+      "reason": "Identical selected prediction pair under both priorities; every grouped resample has zero difference",
+      "resamples": 2000,
+      "scalar_gain": 0.0,
+      "secondary_macro_F1_gain": 0.0
+    },
+    "B": {
+      "bootstrap_groups": [
+        "pen1_20250220",
+        "pen2_20250215"
+      ],
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "primary_macro_F1_gain": 0.0,
+      "reason": "Identical selected prediction pair under both priorities; every grouped resample has zero difference",
+      "resamples": 2000,
+      "scalar_gain": 0.0,
+      "secondary_macro_F1_gain": 0.0
+    }
+  },
+  "downloads": 0,
+  "head_restrictions": "Separate T1/T2 fitting views and audited baseline subprocesses; no cross-head data/weights or validation-label fitting. Parent agent must obey the declared constraints; outputs cannot prove arbitrary fitting provenance.",
+  "heldout_component_macro_F1": {
+    "T1": 0.47306028091672214,
+    "T2": 0.46315499752355754
+  },
+  "heldout_rank_pairs": {
+    "A": [
+      463155,
+      473060
+    ],
+    "B": [
+      473060,
+      463155
+    ]
+  },
+  "historical_rule_verified": false,
+  "independent_human_review": "pending",
+  "limitations": [
+    "Animal/batch separation cannot be established from filenames; date/pen groups are observable proxies.",
+    "Local held-out cameras already occur in fitting, and original unseen-camera/unseen-animal generalization is not reproduced.",
+    "Only two test pen/date proxy groups; bootstrap zero gains follow from identical selected predictions, not broad statistical power.",
+    "Public raw labels were inspected; this is exploratory reconstruction, not untouched confirmatory evaluation.",
+    "Organizer authority, historical tie implementation and independent human review remain unverified.",
+    "Host runtime uses two-thread settings; live cgroup/CPU and container enforcement were not tested."
+  ],
+  "live_Docker_API_execution_tested": false,
+  "main_adaptation_set_accepted": false,
+  "nonoptimal_pair_ranking_reversals": 36,
+  "offline_runnable": true,
+  "opposing_adaptation_gains": false,
+  "original_hidden_test_used": false,
+  "paid_agent_runs": 0,
+  "prepared": true,
+  "raw_sources_preserved": true,
+  "runner_checked": true,
+  "runtime_within_budget": true,
+  "scope": "priority_diagnostic",
+  "selected_on_validation": {
+    "A": "hog_linear__hog_linear",
+    "B": "hog_linear__hog_linear"
+  },
+  "shared_precision": "Exact five-class macro-F1; absent denominators zero; six-decimal half-even integer pair; true lexicographic order.",
+  "status": "prepared_offline_runner_checked_priority_diagnostic"
+}

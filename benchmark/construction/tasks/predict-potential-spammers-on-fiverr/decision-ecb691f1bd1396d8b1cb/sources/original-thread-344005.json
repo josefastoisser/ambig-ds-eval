@@ -1,0 +1,59 @@
+{
+  "competition_id": "predict-potential-spammers-on-fiverr",
+  "thread_id": "344005",
+  "discussion": [
+    {
+      "thread_id": "344005",
+      "comment_id": "opening",
+      "source_id": "predict-potential-spammers-on-fiverr:thread:344005:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/predict-potential-spammers-on-fiverr/discussion/344005",
+      "created_at": "2022-08-13T13:10:37.195Z",
+      "edited_at": null,
+      "retrieved_at": "2026-11-01T22:00:40.486510+00:00",
+      "author_name": "Lucas Morin",
+      "author_role": "unknown",
+      "text": "Warning: macro F1 score\n\n<p>Just a heads-up the metric used is not the standard F1 score but the macro average. In sklearn you can get it by setting the average option of the standard f1_score: </p>\n<pre><code>from sklearn.metrics import f1_score\n\nf1_score(y_true, y_hat, average='macro')\n</code></pre>",
+      "body_available": true
+    },
+    {
+      "thread_id": "344005",
+      "comment_id": "1897457",
+      "source_id": "predict-potential-spammers-on-fiverr:thread:344005:1897457",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/predict-potential-spammers-on-fiverr/discussion/344005#comment-1897457",
+      "created_at": "2022-08-13T18:31:39.237Z",
+      "edited_at": null,
+      "retrieved_at": "2026-11-01T22:00:40.486510+00:00",
+      "author_name": "Ravi Ramakrishnan",
+      "author_role": "unknown",
+      "text": "<p>Good to know this, thanks for sharing this!!</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "344005",
+      "comment_id": "1909597",
+      "source_id": "predict-potential-spammers-on-fiverr:thread:344005:1909597",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/predict-potential-spammers-on-fiverr/discussion/344005#comment-1909597",
+      "created_at": "2022-08-22T18:33:28.937Z",
+      "edited_at": null,
+      "retrieved_at": "2026-11-01T22:00:40.486510+00:00",
+      "author_name": "Mohammed HADANI",
+      "author_role": "unknown",
+      "text": "<p>yeah, or you can just calculate it by yourself f1_score = 2<em>priscision</em>recall/(priscision+recall)</p>",
+      "body_available": true
+    }
+  ],
+  "raw_pages": [
+    "raw/predict-potential-spammers-on-fiverr/threads/344005/000001.json"
+  ],
+  "coverage": {
+    "discussion_complete": true,
+    "api_pagination_complete": true,
+    "historical_completeness": "unknown",
+    "reported_comment_count": 2,
+    "comments_recovered": 2,
+    "notes": "Current API content; edits/deletions and organizer roles are not recoverable from this endpoint."
+  }
+}

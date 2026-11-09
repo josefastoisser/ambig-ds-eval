@@ -1,0 +1,99 @@
+{
+  "schema_version": "2.3",
+  "competition_id": "financial-performance-prediction",
+  "group_id": "decision-8166e5612ce67844e243",
+  "assessment": {
+    "group_id": "decision-8166e5612ce67844e243",
+    "evaluation_decision": "Which financial target columns enter scoring",
+    "human_question": {
+      "status": "observed",
+      "summary": "Which financial target columns enter scoring",
+      "evidence": [
+        {
+          "source_id": "financial-performance-prediction:thread:483483:opening",
+          "quote": "Target Variable\n\n<p>According to description target variables have prefix Q0. So does this means only features with Q0 are target variables or features of similar type are target variables.?</p>",
+          "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/financial-performance-prediction/threads/483483.json"
+        }
+      ]
+    },
+    "pre_clarification_point": null,
+    "evidence": [
+      {
+        "source_id": "financial-performance-prediction:thread:483483:opening",
+        "quote": "Target Variable\n\n<p>According to description target variables have prefix Q0. So does this means only features with Q0 are target variables or features of similar type are target variables.?</p>",
+        "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/financial-performance-prediction/threads/483483.json"
+      },
+      {
+        "source_id": "financial-performance-prediction:thread:483483:2693734",
+        "quote": "<p>Here is the complete list of targets:<br>\nQ0_TOTAL_ASSETS<br>\nQ0_TOTAL_LIABILITIES<br>\nQ0_TOTAL_STOCKHOLDERS_EQUITY<br>\nQ0_GROSS_PROFIT<br>\nQ0_COST_OF_REVENUES<br>\nQ0_REVENUES<br>\nQ0_OPERATING_INCOME<br>\nQ0_OPERATING_EXPENSES<br>\nQ0_EBITDA</p>\n<p>Does that answer your question?</p>",
+        "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/financial-performance-prediction/threads/483483.json"
+      },
+      {
+        "source_id": "financial-performance-prediction:page:5:Evaluation",
+        "quote": "Submissions are evaluated on the [R2 score](https://en.wikipedia.org/wiki/Coefficient_of_determination) (coefficient of determination) between their predicted financial indicators and the actual data. R2 score shall be calculated separately for each of the 9 predicted financial data points then averaged.\n\n\n## Submission File\nFor each `Id` in the test set, you must predict 9 financial data points. The file should contain a header and have the following format:\n\n    Id,Q0_TOTAL_ASSETS,Q0_TOTAL_LIABILITIES,Q0_TOTAL_STOCKHOLDERS_EQUITY,Q0_GROSS_PROFIT,Q0_COST_OF_REVENUES,Q0_REVENUES,Q0_OPERATING_INCOME,Q0_OPERATING_EXPENSES,Q0_EBITDA\n    2,0,0,0,0,0,0,0,0,0\n    5,0,0,0,0,0,0,0,0,0\n    6,0,0,0,0,0,0,0,0,0\n    etc.\n\nPlease check the sample_submission.csv for reference.",
+        "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/financial-performance-prediction/task.json"
+      }
+    ],
+    "history": {
+      "verification": "partial",
+      "before": "Question asks which target columns to predict. Reply lists nine Q0 columns; current Evaluation specifies average of nine target R2 values. Rules also mention MAPE, but no participant questions that metric conflict here.",
+      "reply": "Saved replies are retained in evidence. Roles unknown; no authoritative resolution asserted.",
+      "classification": [
+        "already_specified",
+        "uncertain_history"
+      ]
+    },
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": {
+      "verdict": "not_supported",
+      "reason": "Target-scope question is answered by explicit nine-column list. Do not turn a separate unqueried MAPE/R2 document inconsistency into an observed metric question.",
+      "interpretations": []
+    },
+    "reconstruction": {
+      "status": "exclude",
+      "route": "undetermined",
+      "researcher_choices": [],
+      "ambiguous_package": null,
+      "resolved_addition": null,
+      "matched_comparison_blockers": [],
+      "missing_sources": [
+        "Contemporary task document versions and evaluator implementation."
+      ]
+    },
+    "consequence": {
+      "status": "not_established",
+      "mechanism": "No second concrete target set on the same valid output domain.",
+      "evidence_or_witness": null,
+      "empirical_check": null
+    },
+    "prioritization": {
+      "fixed_annotations": true,
+      "policy_change_only": false,
+      "alternatives_supported": false,
+      "operationalizable": false,
+      "isolatable": false,
+      "reason": "Target-scope question is answered by explicit nine-column list. Do not turn a separate unqueried MAPE/R2 document inconsistency into an observed metric question."
+    },
+    "rq1_recommendation": "include_after_human_review",
+    "next_action": "Preserve observed question and exclusion; reopen only if source-supported fixed-annotation alternatives emerge."
+  },
+  "upstream_corrections": [],
+  "source_paths": {
+    "financial-performance-prediction:page:0:data-description": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/financial-performance-prediction/task.json",
+    "financial-performance-prediction:page:1:Description": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/financial-performance-prediction/task.json",
+    "financial-performance-prediction:page:2:Prizes": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/financial-performance-prediction/task.json",
+    "financial-performance-prediction:page:3:rules": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/financial-performance-prediction/task.json",
+    "financial-performance-prediction:page:4:abstract": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/financial-performance-prediction/task.json",
+    "financial-performance-prediction:page:5:Evaluation": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/financial-performance-prediction/task.json",
+    "financial-performance-prediction:thread:483483:opening": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/financial-performance-prediction/threads/483483.json",
+    "financial-performance-prediction:thread:483483:2759539": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/financial-performance-prediction/threads/483483.json",
+    "financial-performance-prediction:thread:483483:2693734": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/financial-performance-prediction/threads/483483.json",
+    "financial-performance-prediction:thread:483483:2693750": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/financial-performance-prediction/threads/483483.json"
+  }
+}

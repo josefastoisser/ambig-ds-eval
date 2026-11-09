@@ -1,0 +1,12 @@
+{
+  "materials": {
+    "adapter.mjs": "276dfadf65540431a6722922ba42a2438cc4517b52fdb93db9e420097208e18f",
+    "baselines.py": "6162d25ea9bf7898b9f1c335340f323aba134f9266f2356d87a362de59095585",
+    "case-card.json": "03ed85cba9918acfd5fd7680e3371fdd5994fda68571194a48b792eb0d3a57c3",
+    "grader.py": "a94c7e826ac062d92a96ca1c7ac666fef76f95bf59641a7670fc6963e5953a79",
+    "prepare.py": "c7fe6f28c878f2fc0c49d3df0092a0473cb16f2fae4ac909cc46d8395ab931db",
+    "raw.lock.json": "17e31d22a11209973f0273bcd12f7bb38c49ea67dcbab54f42f7a8cafc03db1f",
+    "sources.lock.json": "740f9257aefeeb6b35c42113db8862dd5e641b7431cff30b3b64a275ffd5e9d1",
+    "verify.py": "fc192a1779fd97150ff8593f033cb322782d3fa8cc1f54b5ad8912a22c94e67c"
+  }
+}

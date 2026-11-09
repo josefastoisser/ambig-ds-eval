@@ -1,0 +1,28 @@
+{
+  "retrieved_at": "2026-10-20T18:49:09.559739+00:00",
+  "operation": {
+    "method": "forums_topic_show",
+    "topic_id": 485824,
+    "page_size": 100,
+    "page_token": null
+  },
+  "sha256": "037a03548e30e779d77e0c7e06d870686219664ec89396abca392d4926fb8a2f",
+  "data": [
+    {
+      "id": 485824,
+      "title": "Factsheet submission format follows the old plan",
+      "url": "/competitions/event-based-eye-tracking-ais2024/discussion/485824",
+      "postDate": "2024-03-22T09:08:51.682Z",
+      "lastCommentDate": null,
+      "authorName": "Zuowen Wang",
+      "authorUrl": "https://www.kaggle.com/zuowenwang0000",
+      "votes": 0,
+      "commentCount": 0,
+      "forumName": "Event-based Eye Tracking - AIS2024 CVPR Workshop",
+      "forumId": 4434816,
+      "content": "<p>Dear Challengers,<br>\nSorry if the previous post (and email) causing some confusion. We stick to the old submission guideline and factsheet template which is located on the challenge github repo: </p>\n<p><a href=\"https://github.com/EETChallenge/challenge_demo_code/tree/master/submission_guideline_and_factsheet_template\" target=\"_blank\">https://github.com/EETChallenge/challenge_demo_code/tree/master/submission_guideline_and_factsheet_template</a></p>\n<p>That is, the submission has to be sent via email. The deadline for submitting is the <strong>end of 25. March anywhere on earth</strong>.</p>\n<p>Sorry again for the inconvenience!<br>\nbest,<br>\nThe challenge hosts</p>"
+    },
+    [],
+    ""
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "format_helper": {
+    "origin": "decision-10cd430272ebb855a251/mask_codec.py",
+    "sha256": "cadf9195a9192f968e3f4044978c3e233fad42c551fad8932560b46a9565553c",
+    "purpose": "COCO encoding and polygon rasterization only; no Dice scorer reused"
+  },
+  "independent_C_codec_check": {
+    "origin": "decision-10cd430272ebb855a251/verify_codec.c",
+    "sha256": "40d0f85757ee4883dabdf0a8ddabf78680d9213331edcd92a1488eb3cbc694cd"
+  },
+  "matching_source": "Exact rational Hungarian and lexicographic refinement from inspected prior Dice case; metric weights replaced with thresholded IoU; independently reverified"
+}

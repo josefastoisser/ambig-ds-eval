@@ -1,0 +1,47 @@
+{
+  "retrieved_at": "2026-10-09T10:50:54.073655+00:00",
+  "operation": {
+    "method": "forums_topic_show",
+    "topic_id": 724492,
+    "page_size": 100,
+    "page_token": null
+  },
+  "sha256": "1c9ca87ce93249897f149233667e8e9a6c336f90610680ea27df66b755f69303",
+  "data": [
+    {
+      "id": 724492,
+      "title": "Git repository",
+      "url": "/competitions/filament-segmentation-2026/discussion/724492",
+      "postDate": "2026-07-11T13:40:36.091Z",
+      "lastCommentDate": null,
+      "authorName": "Mathew131",
+      "authorUrl": "https://www.kaggle.com/mathew131",
+      "votes": 0,
+      "commentCount": 2,
+      "forumName": "Solar Filament Segmentation Challenge 2026",
+      "forumId": 11317517,
+      "content": "<p>Where should I attach the link to the git repository after the competition?</p>"
+    },
+    [
+      {
+        "id": 3495142,
+        "authorName": "Azim Ahmadzadeh",
+        "authorUrl": "",
+        "postDate": "2026-07-11T14:29:58.313Z",
+        "content": "<p>Hi Mathew,\nThanks for participating and for your question. It is too early to collect code and reports. We will do so closer to the deadline when we have a well-established leaderboard. Please stay tuned.</p>",
+        "votes": 0,
+        "replies": []
+      },
+      {
+        "id": 3502678,
+        "authorName": "",
+        "authorUrl": "",
+        "postDate": "2026-07-24T16:35:43.290Z",
+        "content": "",
+        "votes": 1,
+        "replies": []
+      }
+    ],
+    ""
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "competition_id": "cvpr-metafood-3d-food-reconstruction-challenge",
+  "decision": "candidate_found",
+  "coverage_limitations": [
+    "Current task snapshots do not establish historical wording; no linked data/code inspected."
+  ],
+  "candidates": [
+    {
+      "candidate_id": "q1",
+      "evaluation_decision": "How reference volumes are computed for non-watertight meshes",
+      "type_tags": [
+        "other"
+      ],
+      "human_question": [
+        {
+          "source_id": "cvpr-metafood-3d-food-reconstruction-challenge:thread:508768:2847926",
+          "quote": "Some meshes are not watertight (e.g., mesh number 1), so we cannot see the actual volumes to validate phase 1.",
+          "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/cvpr-metafood-3d-food-reconstruction-challenge/threads/508768.json"
+        }
+      ],
+      "why_in_scope": "Concerns construction/recovery of scored reference volumes; Stage 3 must apply fixed-annotation scope gate.",
+      "alternatives_explicitly_mentioned": [
+        "Reference volume via trimesh",
+        "MeshLab cannot compute volume for non-watertight mesh"
+      ],
+      "reply_evidence": [
+        {
+          "source_id": "cvpr-metafood-3d-food-reconstruction-challenge:thread:508768:2848029",
+          "quote": "<p>Thanks for pointing these out! </p>\n<ol>\n<li>While some of the meshes may not be watertight, we are still able to obtain the volume of these meshes and that is what is used in our calculation. We use trimesh python library for this volume calculation. Additionally, you can use the 3D print toolbox add-on in Blender and obtain the volume of the mesh too.</li>\n<li>Further, we are able to open the 6.obj file on all of our software and libraries including Windows 3D Viewer, Blender, MeshLab, and Trimesh. We haven't checked with Open3D but the format of the vertices, faces, normals and other information in the obj file is consistent with the rest so you shouldn't be facing any issues there. A quick suggestion could be redownloading the files and trying to open them without any modifications for sanity check. If it still fails to open, you can try other software or libraries to check if the issue persists.</li>\n</ol>\n<p>Please let us know if there are further questions, thank you! </p>",
+          "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/cvpr-metafood-3d-food-reconstruction-challenge/threads/508768.json"
+        }
+      ],
+      "task_evidence": [],
+      "context_flags": [
+        "answered",
+        "possible_bug",
+        "unclear_history"
+      ],
+      "stage2_question": "Check earlier documentation, substantive alternatives, authority and fixed-output ranking consequences."
+    }
+  ],
+  "exclusion_summary": "Retain reference-volume question concerning non-watertight meshes; score publication/deadlines excluded."
+}

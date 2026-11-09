@@ -1,0 +1,16 @@
+{
+  "access": "Original attribution and saved competition rules retained; local rebuild, no external redistribution permission established.",
+  "authority": "No verified mask or clarification; both A/B are proposed scenarios.",
+  "downloads": 0,
+  "historical_ambiguity_confirmed": false,
+  "human_question": "David Holzmueller,thread588017 comment3241019,2025-07-04T12:50:15.893Z",
+  "intervention": "New fixed labeled local split; omit scoring time population; source full-test newer proportion2833/200000 represented by142/10000.",
+  "new_web_retrievals": 0,
+  "original_evaluator": "Linked executable notebook/formula image not inspected; explicit Winkler formula frozen by handoff with independent pinball identity checks.",
+  "paid_agent_runs": 0,
+  "preparation_queue": "No preparation_queues directory in this screening run; active decision_groups.json and human_review_queue.json read and frozen.",
+  "reply": "Omer Yassir,comment3241298,2025-07-04T17:37:37.117Z: actual split unknown",
+  "representative_sample_caveat": "Current rules promise a representative sample while withholding membership. B systematic temporal exclusion is a proposed scenario and not verified historical compatibility.",
+  "route": "frozen_local_assets_only",
+  "screening_run": "RQ1/results/community-2025-new-after-first-748-20261017T094245Z"
+}

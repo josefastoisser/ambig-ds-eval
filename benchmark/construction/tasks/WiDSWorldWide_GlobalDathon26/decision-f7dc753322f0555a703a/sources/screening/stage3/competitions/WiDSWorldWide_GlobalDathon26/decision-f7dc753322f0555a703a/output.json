@@ -1,0 +1,151 @@
+{
+  "schema_version": "2.3",
+  "competition_id": "WiDSWorldWide_GlobalDathon26",
+  "group_id": "decision-f7dc753322f0555a703a",
+  "assessment": {
+    "group_id": "decision-f7dc753322f0555a703a",
+    "evaluation_decision": "Whether the C-index component uses only prob_12h or the equal-weight average of four C-indices computed from the four submitted horizon columns, holding reference annotations and Brier scoring fixed.",
+    "human_question": {
+      "status": "observed",
+      "summary": "The January participant explicitly asked about four-horizon averaging versus 12-hour-only C-index. The March participant asked whether prob_12h affects the final score despite its absence from weighted Brier scoring.",
+      "evidence": [
+        {
+          "source_id": "WiDSWorldWide_GlobalDathon26:thread:670444:opening",
+          "quote": "<h1>How does C-index work?</h1>\n<ul>\n<li>case1: (C_index12+C_index24+C_index48+C_index72)/4   </li>\n<li>case2: just C_index12 </li>\n</ul>"
+        },
+        {
+          "source_id": "WiDSWorldWide_GlobalDathon26:thread:680745:opening",
+          "quote": "<p>However, the sample_submission.csv shows a <code>prob_12h</code> column. Does <code>prob_12h</code> impact the final score?</p>"
+        }
+      ]
+    },
+    "pre_clarification_point": "Immediately before the January reply dated 2026-01-28T14:06:14.920Z; the question was posted at 2026-01-28T04:08:41.490Z.",
+    "evidence": [
+      {
+        "source_id": "WiDSWorldWide_GlobalDathon26:thread:670444:3398048",
+        "quote": "I'm one of the hosts for the competition and wanted to provide clarification and respond to your questions:",
+        "supports": "The reply contains an explicit declaration of competition-host authority, rather than merely a host-like username."
+      },
+      {
+        "source_id": "WiDSWorldWide_GlobalDathon26:thread:670444:3398048",
+        "quote": "The&nbsp;C-index&nbsp;is&nbsp;computed once&nbsp;using&nbsp;time_to_hit_hours, event, and&nbsp;the&nbsp;12-hour&nbsp;risk score&nbsp;from&nbsp;the submission&nbsp;(it&nbsp;is&nbsp;not averaged&nbsp;across&nbsp;horizons, so case2).",
+        "supports": "The host explicitly selects the 12-hour-only rule."
+      },
+      {
+        "source_id": "WiDSWorldWide_GlobalDathon26:thread:680745:3422957",
+        "quote": "<p>As far as I understand, <code>prob_12h</code> is used to compute the C-index. See <a href=\"https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/discussion/670444#3398048\" target=\"_blank\">this discussion</a>.</p>",
+        "supports": "The March reply points directly to the recovered January clarification; the linked discussion is not missing."
+      },
+      {
+        "source_id": "WiDSWorldWide_GlobalDathon26:page:2:Evaluation",
+        "quote": "**Hybrid Score = 0.3 x C-index + 0.7 x (1 - Weighted Brier Score)**",
+        "supports": "The current task document supplies the hybrid aggregation formula, but does not establish its pre-January wording."
+      },
+      {
+        "source_id": "WiDSWorldWide_GlobalDathon26:thread:680745:opening",
+        "quote": "<p>According to the Evaluation, the Weighted Brier Score is calculated as: 0.3 x Brier@24h + 0.4 x Brier@48h + 0.3 x Brier@72h.</p>",
+        "supports": "The March question independently recovers the Brier weights as task wording reported by a participant."
+      },
+      {
+        "source_id": "WiDSWorldWide_GlobalDathon26:page:6:Code Requirements",
+        "quote": "- Monotonicity enforced row-wise (prob_12h <= prob_24h <= prob_48h <= prob_72h)",
+        "supports": "The reconstructed package can preserve the current documented validity constraint across both specifications."
+      }
+    ],
+    "history": {
+      "verification": "partial",
+      "before": "The January question establishes that both C-index constructions were actually considered by a participant. Its quotations recover some censoring documentation, but not the complete contemporary C-index specification. Current October pages omit the C-index input column, yet cannot prove that the same omission existed in January. Other available documentation or code could already have specified the answer.",
+      "reply": "On January 28, widsdatathon explicitly identifies themself as a competition host and selects 12-hour-only C-index. A February 2 reply repeats that rule. The March reply is tentative but links back to the January answer, so March should not be treated as independent evidence of an unresolved rule. API role metadata remains unknown and original edit history is unavailable; the authority finding rests on the explicit host declaration in the original reply. No supplied source documents a horizon-rule change.",
+      "classification": [
+        "uncertain_history",
+        "already_specified"
+      ]
+    },
+    "resolution": {
+      "status": "authoritative_clarification",
+      "rule": "Compute C-index once from the fixed (time_to_hit_hours, event) annotations and prob_12h; use it as the 30% ranking component of the hybrid score, without averaging C-indices across horizons.",
+      "evidence": [
+        {
+          "source_id": "WiDSWorldWide_GlobalDathon26:thread:670444:3398048",
+          "quote": "I'm one of the hosts for the competition and wanted to provide clarification and respond to your questions:"
+        },
+        {
+          "source_id": "WiDSWorldWide_GlobalDathon26:thread:670444:3398048",
+          "quote": "The&nbsp;C-index&nbsp;is&nbsp;computed once&nbsp;using&nbsp;time_to_hit_hours, event, and&nbsp;the&nbsp;12-hour&nbsp;risk score&nbsp;from&nbsp;the submission&nbsp;(it&nbsp;is&nbsp;not averaged&nbsp;across&nbsp;horizons, so case2)."
+        }
+      ],
+      "authority_basis": "Explicit first-person identification as a competition host in the same substantive reply. This is textual authority evidence, not inference from username, writing style, or participant acceptance; no independent role badge is supplied.",
+      "date": "2026-01-28T14:06:14.920Z"
+    },
+    "ambiguity": {
+      "verdict": "insufficient_evidence",
+      "reason": "The recovered question supplies two substantive alternatives and the host resolves them, but the complete pre-January evidence is unavailable. Participant uncertainty and current-page omission do not establish that both rules belonged to historical Theta(E_before). Both are defensible alternatives for a labeled discussion-grounded reconstruction. By March, the January answer was already present in the recovered discussion chronology, subject to the edit-history caveat.",
+      "interpretations": [
+        {
+          "id": "A",
+          "rule": "Compute C-index once from the fixed (time_to_hit_hours, event) annotations and prob_12h; use it as the 30% ranking component of the hybrid score, without averaging C-indices across horizons.",
+          "basis": "explicit_in_sources",
+          "support_source_ids": [
+            "WiDSWorldWide_GlobalDathon26:thread:670444:opening",
+            "WiDSWorldWide_GlobalDathon26:thread:670444:3398048"
+          ],
+          "why_compatible": "This is the documented host resolution and the proposed resolved reconstruction. Compatibility with all pre-January documentation cannot be verified."
+        },
+        {
+          "id": "B",
+          "rule": "Compute four C-indices against the same fixed (time_to_hit_hours, event) annotations, using prob_12h, prob_24h, prob_48h, and prob_72h separately; their arithmetic mean is the 30% ranking component. Do not truncate annotations by horizon.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "WiDSWorldWide_GlobalDathon26:thread:670444:opening"
+          ],
+          "why_compatible": "The participant explicitly proposes equal averaging. Using identical annotations and comparability conventions for each C-index is a researcher operationalization that isolates horizon selection. B is compatible with the reconstructed underspecified task, not with the subsequent host answer; historical pre-answer membership remains uncertain."
+        }
+      ]
+    },
+    "reconstruction": {
+      "status": "ready_to_prepare",
+      "route": "discussion_grounded",
+      "researcher_choices": [
+        "Anchor the scenario to the January decision, not a claimed March replay. Use recovered task wording and current documents as explicitly identified reconstruction material, without claiming every provision was historically available in January.",
+        "Use A as the resolved horizon-selection rule. Construct B from the January participant's equal-average proposal; it is not Kaggle's documented policy.",
+        "Freeze C-index as follows: comparable pairs have an observed event for the strictly earlier time; higher risk for the earlier event earns 1, equal risks earn 0.5, and lower risk earns 0. Exclude equal-time pairs. Apply the identical pair set at every horizon, without horizon truncation, IPCW, or clipping to 0.5.",
+        "Freeze weighted Brier as 0.3 times Brier@24h plus 0.4 times Brier@48h plus 0.3 times Brier@72h, each an unweighted mean squared error over eligible rows. Observed events receive label 1 when time <= H and otherwise 0; censored rows with time >= H receive 0, and those with time < H are excluded. Equality handling is researcher-selected.",
+        "Restrict prepared evaluation instances to those with at least one comparable pair and at least one eligible row at each Brier horizon, avoiding unsupported empty-denominator policies.",
+        "Preserve schema, exact IDs, probabilities in [0,1], row-wise monotonicity, public inputs, fixed annotations, and all unrelated task information in both packages.",
+        "The agent receives task evidence only, not participant questions, alternative-rule discussions, or this assessment. This is a reconstruction of the pre-answer decision, not deletion of a known answer from a claimed March historical replay."
+      ],
+      "ambiguous_package": "Supply the wildfire forecasting task, fixed data and annotations, four cumulative probability columns, validation constraints, hybrid score formula, full fixed Brier specification, and the common C-index pair/tie conventions. Describe C-index as ranking urgency, but leave unspecified which submitted horizon column or columns supply its risk scores. Preserve all unrelated task information. Label document provenance as a discussion-grounded reconstruction rather than a verified historical snapshot.",
+      "resolved_addition": "Compute C-index once using time_to_hit_hours, event, and prob_12h. Do not average C-indices across horizons. This horizon-selection addition follows the January host clarification; detailed shared implementation conventions are researcher-selected.",
+      "matched_comparison_blockers": [],
+      "missing_sources": [
+        "Complete pre-January task-document versions and edit history, needed to verify historical omission rather than to define the reconstructed pair.",
+        "Original evaluator code, needed to audit implementation fidelity and shared C-index edge cases.",
+        "Public CSV files and actual candidate prediction artifacts are not supplied; they are needed for empirical task-output testing.",
+        "Independent account-role metadata and discussion edit history are unavailable."
+      ]
+    },
+    "consequence": {
+      "status": "illustrative_witness_only",
+      "mechanism": "A model can rank urgency correctly at 12h but incorrectly at later horizons, while another does the opposite. Equal horizon averaging can outweigh the first model's 12h advantage even with identical Brier performance.",
+      "evidence_or_witness": "Researcher toy witness, not a Kaggle-output measurement: two fixed inputs have annotations (time,event)=(1,1) and (2,1). P submits rows (0.4,0.8,0.8,0.8) and (0.3,0.9,0.9,0.9); Q submits (0.3,0.9,0.9,0.9) and (0.4,0.8,0.8,0.8), with columns ordered 12h,24h,48h,72h. All rows are bounded and monotone. Both labels are 1 at all Brier horizons, so each Brier is ((1-0.8)^2+(1-0.9)^2)/2=0.025, and weighted Brier is 0.025 for both outputs. The single comparable pair gives C12(P)=1 and C12(Q)=0; each later C-index is 0 for P and 1 for Q. Under A, S(P)=0.3+0.7*0.975=0.9825 and S(Q)=0.6825, margin +0.3000. Under B, mean C(P)=0.25 and mean C(Q)=0.75, giving S(P)=0.7575 and S(Q)=0.9075, margin -0.1500. Thus the same valid outputs and fixed annotations exhibit a strict reversal. The current page's stated 0.5-to-1.0 range is not adopted as a clipping rule; the mathematical concordance fraction can be below 0.5.",
+      "empirical_check": "Retrieve train.csv and freeze one labeled validation set with comparable pairs and eligible rows at every Brier horizon. Obtain two or more fixed, valid out-of-fold prediction arrays, preferably comparing survival-oriented and horizon-specific models. Score every identical array under A and B and report each pair's hybrid margins, C-index contributions, and common Brier difference. Examine whether horizon rankings actually differ on these task examples. No supplied prediction arrays permit real-task margins now; failure to find a reversal in a small pool would not establish equivalence."
+    },
+    "prioritization": {
+      "fixed_annotations": true,
+      "policy_change_only": false,
+      "alternatives_supported": true,
+      "operationalizable": true,
+      "isolatable": true,
+      "reason": "The January question explicitly supplies both horizon constructions, and the host selects A. Shared pair rules, Brier scoring, validity constraints, and annotation handling can be frozen without changing reference annotations. The toy witness supplies a concrete reversal mechanism. Remaining retrieval concerns historical fidelity and empirical testing, not definition of the isolated proposed pair."
+    },
+    "rq1_recommendation": "include_after_human_review",
+    "next_action": "Prepare one January-anchored discussion-grounded case with the stated shared conventions, then retrieve public labels and fixed prediction artifacts to measure actual ranking margins; separately audit pre-January documentation if historical ambiguity counts are required."
+  },
+  "upstream_corrections": [
+    "The linked March discussion is present: comment 3422957 links to thread 670444, reply 3398048. Remove the claim that this linked discussion is absent from the supplied inventory.",
+    "The January original reply explicitly states that its author is a competition host. Earlier summaries overlooked this textual authority evidence; unknown API role metadata is a separate limitation.",
+    "The March question follows the recovered January clarification and February reiteration. It is a repeated clarification request, not independent proof that horizon selection remained unresolved.",
+    "Do not describe prob_12h usage and omission from weighted Brier as two competing scoring rules: they coexist under A. The substantive matched alternatives come from January's 12-hour-only versus four-horizon-average C-index proposal.",
+    "Grouping the two questions is organizationally reasonable, but does not establish a single historically ambiguous regime or two confirmed ambiguity examples."
+  ]
+}

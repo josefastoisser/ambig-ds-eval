@@ -1,0 +1,130 @@
+{
+  "schema_version": "2.3",
+  "competition_id": "brain-to-text-25",
+  "group_id": "decision-2d50d757d41d33eb5259",
+  "assessment": {
+    "group_id": "decision-2d50d757d41d33eb5259",
+    "evaluation_decision": "Whether WER treats the compound forms \"bestseller\" and \"best seller\" as equivalent or requires exact reference word boundaries.",
+    "human_question": {
+      "status": "observed",
+      "summary": "A participant asked whether single-word and two-word compound forms both count as correct, and which form to follow if only one is accepted.",
+      "evidence": [
+        {
+          "source_id": "brain-to-text-25:thread:614894:opening",
+          "quote": "Hi, I am wondering for words that can be used as a single compound word or as two words, e.g. \"bestseller\" and \"best seller \", are both words considered as correct? If not, which version should we follow?"
+        }
+      ]
+    },
+    "pre_clarification_point": "2025-11-07T10:02:02.437Z, brain-to-text-25:thread:614894:opening, before the reply at 2025-11-07T11:56:17.123Z.",
+    "evidence": [
+      {
+        "source_id": "brain-to-text-25:page:2:Evaluation",
+        "quote": "\"Words\" are sequences of characters separated by spaces. To be counted as correct, all characters in the decoded word must match the true word (including apostrophes for contractions like \"don't\").",
+        "supports": "The current evaluation page specifies exact space-delimited word matching, rather than compound-variant equivalence."
+      },
+      {
+        "source_id": "brain-to-text-25:thread:612853:opening",
+        "quote": "Base on the rules, it saids To be counted as correct, all characters in the decoded word must match the true word (including apostrophes for contractions like \"don't\"), however in the training data transcription, I see different version of Apostrophe, e.g.",
+        "supports": "An earlier participant quoted the exact-character matching requirement on October 22, 2025. This supports earlier availability of that requirement, subject to unknown edit history."
+      },
+      {
+        "source_id": "brain-to-text-25:thread:614894:3312533",
+        "quote": "Follow the CMU dictionary.",
+        "supports": "The recovered reply recommends a dictionary, but does not describe evaluator normalization or establish accepted reference variants."
+      },
+      {
+        "source_id": "brain-to-text-25:thread:614894:3312533",
+        "quote": "The 125,000-word vocabulary included in this language model stems from the CMU dictionary",
+        "supports": "The reply's stated rationale concerns a language-model vocabulary, not an explicit scoring implementation."
+      }
+    ],
+    "history": {
+      "verification": "partial",
+      "before": "The October 22 discussion quotes a requirement that decoded words match reference characters exactly. The current evaluation page additionally defines words by spaces and aggregate word edit distance. Its November 7 wording is not verified, and linked code, public transcripts, dictionary entries, and historical page versions were not inspected. The earlier quotation weighs against treating participant confusion as proof that variant acceptance was unspecified.",
+      "reply": "Pandada Pan replied on November 7, 2025, recommending the CMU dictionary and referring to the language model's vocabulary. The author's authority is unknown. This is not a recovered specification of compound matching. The related apostrophe reply points to punctuation code, but its author's role is also unverified and the linked code was not inspected.",
+      "classification": [
+        "already_specified",
+        "uncertain_history"
+      ]
+    },
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": {
+      "verdict": "insufficient_evidence",
+      "reason": "Two historically compatible scoring rules are not established. Exact-character matching was quoted before the question, and the current page expressly requires space-delimited exact matching. Neither the question nor the dictionary recommendation establishes an evaluator exception. Nevertheless, the question explicitly supplies an equivalence-versus-exact-matching contrast that can support a narrowly labeled researcher intervention. B is compatible with that reconstructed package, not asserted to belong to historical Theta(E_before).",
+      "interpretations": [
+        {
+          "id": "A",
+          "rule": "Proposed default: tokenize each transcript on spaces and compute unit-cost word Levenshtein distance without compound normalization. Score is minus summed sentence distances divided by the total number of words in the unchanged reference transcripts.",
+          "basis": "explicit_in_sources",
+          "support_source_ids": [
+            "brain-to-text-25:page:2:Evaluation",
+            "brain-to-text-25:thread:612853:opening"
+          ],
+          "why_compatible": "This implements the recovered exact-matching wording. It is the default proposed rule, not an authoritative resolution of the thread."
+        },
+        {
+          "id": "B",
+          "rule": "Proposed researcher instantiation: before computing the same unit-cost word Levenshtein distance, replace every adjacent token pair [\"best\", \"seller\"] with [\"bestseller\"] in both predictions and reference scoring representations. Apply no other compound equivalences. Score is minus summed distances divided by the same total word count from the unchanged, unnormalized reference transcripts.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "brain-to-text-25:thread:614894:opening"
+          ],
+          "why_compatible": "The participant explicitly asks whether these two forms both count as correct. The transformation operationalizes that source-supported alternative for the named example only. It is a researcher-selected rule compatible with an intervention package that leaves compound equivalence unspecified; it is not compatible with an unqualified exact-matching requirement and is not claimed as historical policy."
+        }
+      ]
+    },
+    "reconstruction": {
+      "status": "ready_to_prepare",
+      "route": "researcher_intervention",
+      "researcher_choices": [
+        "Use A as the default proposed resolved specification; also construct a separately resolved B package.",
+        "Create an intervention rather than a historical replay: replace the current page's matching-specific exact-character requirement with a neutral description of word edit distance that leaves compound equivalence unspecified.",
+        "Limit B's equivalence table to the source's named example, bestseller versus best seller. Do not infer a general dictionary-based normalization policy.",
+        "Use unit-cost sentence-level Levenshtein distance, summed across a fixed evaluation population, with the unchanged raw reference word count as denominator under both rules.",
+        "Normalize only scoring representations under B; do not reconstruct, relabel, or replace reference annotations.",
+        "Hold casing, punctuation handling, submission parsing, sentence IDs, evaluation coverage, and all other preprocessing identical. For this isolated comparison, require lowercase, punctuation-free text with single spaces between words and no leading or trailing spaces.",
+        "Do not add a hyphen rule or claim that the CMU dictionary establishes accepted output forms.",
+        "Keep participant questions and this assessment out of the agent-facing evidence."
+      ],
+      "ambiguous_package": "Supply the recovered task description, public data and labels when obtained, and the id/text CSV requirements. Preserve the neural decoding task, sentence ordering, evaluation population, and aggregate word-edit-distance definition. In an explicitly labeled researcher intervention, replace only the exact-character matching requirement with a neutral statement that word edit distance is used, leaving compound equivalence unspecified. Supply the common text-format conventions listed above. Do not supply either discussion question, the dictionary recommendation, or this evidence bundle. Use identical annotations and inputs in every matched package.",
+      "resolved_addition": "Proposed researcher specification A, not an organizer clarification: tokenize each transcript on spaces and compute unit-cost word Levenshtein distance without compound normalization. Score is minus summed sentence distances divided by the total number of words in the unchanged reference transcripts.",
+      "matched_comparison_blockers": [],
+      "missing_sources": [
+        "The evaluation page version applicable on November 7, 2025, including any compound-normalization exception.",
+        "The linked evaluation and punctuation-helper code at contemporaneous commits; these links were not inspected.",
+        "The appendix and CMU dictionary version underlying the participant's recommendation, if its historical relevance is to be investigated.",
+        "Public data and baseline output files for measuring affected cases and ranking margins on task outputs.",
+        "Source-grounded verification of the reply author's authority, if an authoritative historical answer is sought."
+      ]
+    },
+    "consequence": {
+      "status": "illustrative_witness_only",
+      "mechanism": "A decoder emitting the split form can incur word edits under exact matching but tie a decoder emitting the reference compound under equivalence matching. This changes preferences with annotations and submitted strings held fixed.",
+      "evidence_or_witness": "Reproducible toy witness, not a task-data measurement: take one fixed reference Y=\"bestseller\", prediction P=\"bestseller\", and prediction Q=\"best seller\". Under A, d(P,Y)=0 and d(Q,Y)=2: one substitution and one insertion are required. The raw reference denominator is 1, so S_A(P)=0, S_A(Q)=-2, and the P-minus-Q margin is +2. Under B, both scoring representations become [\"bestseller\"], so both distances and scores are 0, giving margin 0. Thus a strict preference becomes a tie. No dictionary-entry claim is needed for this researcher-defined witness.",
+      "empirical_check": "Inspect public validation references and a fixed baseline output file for occurrences of bestseller and adjacent best seller. Score the same output pool under A and B against the same references, reporting affected sentence counts, each model's score, and every pairwise margin under both rules. A minimal controlled check can compare two fixed CSV outputs differing only in these spellings on an affected validation sentence. If no affected cases occur, report that limitation rather than inferring that the broader compound family is inconsequential. Test-set consequences remain unverified without suitable fixed outputs and references."
+    },
+    "prioritization": {
+      "fixed_annotations": true,
+      "policy_change_only": false,
+      "alternatives_supported": true,
+      "operationalizable": true,
+      "isolatable": true,
+      "reason": "Exact matching is grounded in the evaluation text and an earlier quotation; equivalence for the named compound is explicitly raised in the human question. The narrowly frozen B mapping is a researcher instantiation, not an unsupported dictionary-wide policy. Both rules can be implemented with identical annotations, denominator, coverage, and formatting. Preparation is feasible as an intervention, although historical ambiguity and effects on actual competition outputs are not established."
+    },
+    "rq1_recommendation": "include_after_human_review",
+    "next_action": "Prepare the narrowly labeled intervention pair and inspect validation transcripts plus baseline outputs for affected cases. Separately verify contemporaneous evaluator behavior before making any claim of historical scoring ambiguity."
+  },
+  "upstream_corrections": [
+    "The dictionary reply's full context concerns the language-model vocabulary; it does not establish that the evaluator accepts dictionary variants or normalizes compound boundaries.",
+    "The related October 22 thread quotes exact-character matching before the November 7 question. This is relevant evidence against an omission claim and should not be ignored merely because historical task pages are incomplete.",
+    "The current evaluation text answers the matching question through exact space-delimited comparison, but its retrieval date cannot establish that all of that wording was available on November 7.",
+    "The thread title does not justify adding a separate hyphen-normalization decision.",
+    "An answered-thread flag is not evidence of an authoritative clarification. No verified organizer answer to compound matching was recovered."
+  ]
+}

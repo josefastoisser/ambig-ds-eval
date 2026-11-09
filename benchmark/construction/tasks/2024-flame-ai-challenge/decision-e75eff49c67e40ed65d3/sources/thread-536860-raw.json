@@ -1,0 +1,48 @@
+{
+  "retrieved_at": "2026-10-20T09:55:56.534890+00:00",
+  "operation": {
+    "method": "forums_topic_show",
+    "topic_id": 536860,
+    "page_size": 100,
+    "page_token": null
+  },
+  "sha256": "543c33028f2229e681944c851f4b99c4cf1c0c6bcc8739c2f76bd90d18546d34",
+  "data": [
+    {
+      "id": 536860,
+      "title": "unclarity about test dataset",
+      "url": "/competitions/2024-flame-ai-challenge/discussion/536860",
+      "postDate": "2024-09-30T11:06:36.998Z",
+      "lastCommentDate": null,
+      "authorName": "Rafał Pawłowski",
+      "authorUrl": "https://www.kaggle.com/jankowalski2000",
+      "votes": 1,
+      "commentCount": 2,
+      "forumName": "2024 FLAME AI Challenge",
+      "forumId": 5911403,
+      "content": "<p>Test dataset contains 5 time steps, so I understand we have to predict the next 20 time steps for fire location?<br>\nThere is no information about potential temperature and ustar velocity for 6-25 time steps, but I need them in my neural network.  Should I predict them too? </p>"
+    },
+    [
+      {
+        "id": 3002854,
+        "authorName": "Bassem Akoush",
+        "authorUrl": "",
+        "postDate": "2024-09-30T13:20:12.877Z",
+        "content": "<p>Yes, you're correct that you need to forecast the next 20 time steps based on the initial 5. Given that you don’t have information on potential temperature and ustar velocity for time steps 6-25, it’s important to align your approach with both the task requirements and real-world scenarios, where future data is typically unavailable. Whether or not you need to predict these features will depend on your model's architecture. You may need to consider predicting them if your model requires those inputs.</p>",
+        "votes": 3,
+        "replies": [
+          {
+            "id": 3002905,
+            "authorName": "Rafał Pawłowski",
+            "authorUrl": "",
+            "postDate": "2024-09-30T14:01:48.370Z",
+            "content": "<p>Thank you for clarification. </p>",
+            "votes": 0,
+            "replies": []
+          }
+        ]
+      }
+    ],
+    ""
+  ]
+}

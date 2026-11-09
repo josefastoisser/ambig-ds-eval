@@ -1,0 +1,866 @@
+[
+  {
+    "competition_id": "harmonizing-the-data-of-your-data",
+    "group_id": "decision-00290505f7479f4e9fff",
+    "evaluation_decision": "Whether public-score coverage selects entire test PXDs or annotation columns across test PXDs, while retaining the same test inputs and reference annotations.",
+    "queue": "specify",
+    "shortlisted": true,
+    "requires_human_review": true,
+    "rq1_recommendation": "include_after_human_review",
+    "preparation_priority": "medium",
+    "priority_reason": "The March 18 question directly grounds PXD-level and column-level coverage families. Both can operate as masks over unchanged references and identical pair scores, so coverage is isolatable. However, substantive subset-selection parameters and the common evaluator still require explicit specification; arbitrary split realizations would not establish a defensible matched comparison. Historical uncertainty is separate from these preparation blockers.",
+    "fixed_annotations": true,
+    "policy_change_only": false,
+    "reconstruction": "needs_researcher_specification",
+    "reconstruction_route": "discussion_grounded",
+    "historical_verification": "partial",
+    "resolution_status": "no_verified_clarification",
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": "insufficient_evidence",
+    "consequence": "plausible_unverified",
+    "researcher_choices": [
+      "Interpret the question as public-score coverage rather than construction of new test inputs; label this interpretation explicitly.",
+      "Use A as the default proposed resolved specification, not as Kaggle's verified policy.",
+      "Freeze defensible subset-selection conventions, coverage fractions and concrete masks for both families. Do not choose masks retrospectively to manufacture a reversal.",
+      "Freeze one common pair-level evaluator, including string harmonization, column eligibility, duplicate-column handling, missing predictions and empty-set conventions. The current evaluation page can ground this common specification, but its historical availability must not be claimed.",
+      "Keep all publication inputs, reference annotations, submission fields and unrelated task information identical; apply coverage masks only during scoring.",
+      "For partition effects, predefine repeated or balanced mask comparisons that separate systematic coverage effects from one random split realization."
+    ],
+    "missing_sources": [
+      "Actual public/private partition configuration and evaluator filtering code.",
+      "Contemporaneous documentation identifying which PXD-column pairs contributed to the public score.",
+      "The linked evaluation notebook, repository scoring code and submission/data files were not inspected.",
+      "Historical versions of the supplied current pages and independent verification of reply-author authority."
+    ],
+    "blockers": [
+      "No justified and frozen coverage fractions, subset selectors or concrete masks for A and B.",
+      "The common pair-level evaluator has not been frozen sufficiently to isolate coverage from matching and missing-column effects."
+    ],
+    "next_action": "Freeze defensible, prediction-independent coverage designs and a shared evaluator for the discussion-grounded scenario; separately seek the actual partition configuration to assess historical ambiguity.",
+    "upstream_corrections": [
+      "The original question says 'test dataset divided by pxds or columns'; it does not explicitly say public/private. Treat that framing as a contextual interpretation rather than a verified quotation-level fact.",
+      "The reply 'The test data consists of unseen PXDs.' does not establish PXD-level public/private partitioning and must not be used as its authoritative resolution.",
+      "Current foundational rules distinguish public and private sets but do not establish the partition unit or their March 18 availability.",
+      "The row-duplication and final-submission threads do not resolve this coverage decision; matching, missing-column penalties and later threshold changes should remain separate."
+    ],
+    "candidate_uids": [
+      "harmonizing-the-data-of-your-data::680135::q3"
+    ],
+    "assessment_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage3/competitions/harmonizing-the-data-of-your-data/decision-00290505f7479f4e9fff/output.json",
+    "evidence_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage2/competitions/harmonizing-the-data-of-your-data/evidence/decision-00290505f7479f4e9fff.json",
+    "assessment_sha256": "8cda27712cfd5ef7372de2f53c14b0ef13ad7547d8e03d30be2f129e93fdbd78",
+    "evidence_sha256": "236afec499f730041d186611ea9252be2518494f92cfb5cc2718f12825a0cff3"
+  },
+  {
+    "competition_id": "harmonizing-the-data-of-your-data",
+    "group_id": "decision-7bd8550610459e847815",
+    "evaluation_decision": "Whether post-competition prediction scoring credits a correct free-text or NT value without a correct ontology accession, holding reference annotations fixed.",
+    "queue": "specify",
+    "shortlisted": true,
+    "requires_human_review": true,
+    "rq1_recommendation": "include_after_human_review",
+    "preparation_priority": "medium",
+    "priority_reason": "The original questions explicitly support NT-only versus accession-required acceptance, and the replies support A. This is an observed clarification request, not a participant request to replace a confirmed rule. Acceptance can be isolated with fixed labels and common matching/F1 conventions, but those conventions and the automatic-versus-expert scoring boundary still need freezing. Historical uncertainty does not invalidate the proposed pair; unresolved implementation choices prevent preparation readiness.",
+    "fixed_annotations": true,
+    "policy_change_only": false,
+    "reconstruction": "needs_researcher_specification",
+    "reconstruction_route": "discussion_grounded",
+    "historical_verification": "partial",
+    "resolution_status": "no_verified_clarification",
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": "insufficient_evidence",
+    "consequence": "illustrative_witness_only",
+    "researcher_choices": [
+      "Use A as the proposed default resolved specification, explicitly without claiming organizer authority.",
+      "Restrict the isolated comparison to prediction matching in ontology-bearing Instrument and CleavageAgent fields; hold underlying reference annotations unchanged.",
+      "Use the current page's unique-entity, per-(PXD, column) set-F1 structure as a researcher-adopted convention, not verified contemporary wording.",
+      "Freeze the common name similarity function, clustering algorithm, threshold, parser grammar, case normalization, duplicate handling, null handling, and evaluation mask before preparation.",
+      "Decide whether the proposed package represents only the automatic final-scoring component. Do not invent a deterministic expert-review policy or silently equate automatic scores with final adjudicated ranks.",
+      "Specify handling of malformed encodings and references lacking AC; preferably restrict the scoring comparison to well-formed ontology-bearing references while preserving all original annotation files.",
+      "Keep threshold changes outside this acceptance comparison. Do not use the April replacement thresholds as clarification of an earlier acceptance rule."
+    ],
+    "missing_sources": [
+      "Historical versions of the linked evaluation notebook and repository Scoring.py, neither of which was inspected.",
+      "The actual SampleSubmission.csv and annotation files, needed to check encoding validity and prevalence of affected reference fields.",
+      "An operational description or implementation of expert review and its relationship to final numerical scores.",
+      "Verified author-role evidence and historical task-page versions; these are historical verification gaps, not by themselves matched-comparison blockers."
+    ],
+    "blockers": [
+      "The common parser and name-harmonization implementation have not been frozen.",
+      "The proposed automatic-scoring boundary versus expert adjudication must be explicitly selected.",
+      "Eligibility and handling of reference cells without well-formed ontology accessions remain unspecified."
+    ],
+    "next_action": "Freeze a narrowly labeled automatic-scoring reconstruction and its common parser/matcher after inspecting the submission template and ontology-bearing annotation cells; separately verify reply authority and historical evaluator availability.",
+    "upstream_corrections": [
+      "The full final-submission and ranking announcements are already supplied as threads 686554, 688827, and 694356; listing them as wholly missing is incorrect.",
+      "Dates of the recovered acceptance statements are known: March 11 and March 26, 2026. Their effective scope and historical edit status remain uncertain.",
+      "The March 11 reply explicitly describes NT extraction by the scoring function before its separate final-scoring promise. It should not be summarized solely as a prospective expert-review acceptance statement.",
+      "The March 23 NT question followed the recovered March 11 acceptance answer, so it is not independent evidence of an unanswered historical omission.",
+      "The April 24 acceptance statement is nested under manual inspection and accompanies documented threshold modifications. It neither specifies automatic acceptance implementation nor constitutes clarification of an unchanged earlier metric.",
+      "No supplied record verifies the discussion authors' organizer roles. Organizer-like language and matching notebook-author names are insufficient authority verification.",
+      "The two questions are retained here as one related acceptance decision, not counted again as independent confirmed ambiguities merely because they also concern contemporaneous leaderboard matching."
+    ],
+    "candidate_uids": [
+      "harmonizing-the-data-of-your-data::680135::q2",
+      "harmonizing-the-data-of-your-data::683992::q1"
+    ],
+    "assessment_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage3/competitions/harmonizing-the-data-of-your-data/decision-7bd8550610459e847815/output.json",
+    "evidence_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage2/competitions/harmonizing-the-data-of-your-data/evidence/decision-7bd8550610459e847815.json",
+    "assessment_sha256": "739c9ab74ef7be4110b90f39f3aeaa41512a27bc8bcc82744f530cf0bbfa3760",
+    "evidence_sha256": "aa5c47a0247e2aa09c764277341bdddeee5a540699c3fde6c1e1e8f26ae06090"
+  },
+  {
+    "competition_id": "harmonizing-the-data-of-your-data",
+    "group_id": "decision-d2dc346e1676fb92ae1d",
+    "evaluation_decision": "Whether a numerically approximate annotation receives fractional credit, as distinct from full binary credit after string harmonization.",
+    "queue": "specify",
+    "shortlisted": true,
+    "requires_human_review": true,
+    "rq1_recommendation": "include_after_human_review",
+    "preparation_priority": "medium",
+    "priority_reason": "The question and reply ground fractional-versus-binary credit families for a proposed reconstruction, but do not specify a fractional scoring function. Concrete implementation therefore awaits justified numeric parameters and shared matching conventions. The decision can be isolated while preserving annotations, inputs and other scoring rules. This is a request about an existing evaluator, not solely a request to replace a known policy; historical ambiguity and actual ranking consequences remain unverified.",
+    "fixed_annotations": true,
+    "policy_change_only": false,
+    "reconstruction": "needs_researcher_specification",
+    "reconstruction_route": "researcher_intervention",
+    "historical_verification": "partial",
+    "resolution_status": "no_verified_clarification",
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": "insufficient_evidence",
+    "consequence": "plausible_unverified",
+    "researcher_choices": [
+      "Use A as the default proposed resolved specification, without claiming organizer authorization.",
+      "Create a labeled intervention rather than replaying March 23: reopening the credit decision would require withholding the current page's explicit binary set-comparison answer and the recovered reply.",
+      "Preserve publication inputs, reference annotations, public training material, evaluated pairs, submission format and unrelated scoring conventions across both packages.",
+      "Propose maximum-weight one-to-one matching and weighted F1 for B; this mathematical construction is researcher-selected, not stated in the discussion.",
+      "Pending: justify and freeze the numeric proximity function and all substantive parameters. The single 70Y-versus-80years question does not establish a tolerance, decay scale or functional form.",
+      "Pending: freeze eligible numeric columns, numeric parsing, unit conversions, treatment of ranges and malformed values, and the interaction between existing fuzzy equivalence and additional numeric credit.",
+      "Pending: freeze a common string-similarity implementation, clustering algorithm, preprocessing, evaluated-column coverage and empty-set conventions. Do not infer these from an uninspected notebook or a library default.",
+      "Do not introduce the final rescoring thresholds as an answer to this decision, and do not change reference ages because they are absent from publication text."
+    ],
+    "missing_sources": [
+      "Evaluation notebook linked from the Evaluation page and applicable versions of src/Scoring.py, including numeric normalization and clustering implementation; these links were not inspected.",
+      "Contemporary March 2026 evaluation documentation or version history, needed for historical verification but not inherently required for a labeled intervention.",
+      "Independent source establishing the reply author's organizer or evaluator authority.",
+      "Actual training SDRFs, publication texts and SampleSubmission.csv, needed to validate affected numeric cases and submission validity."
+    ],
+    "blockers": [
+      "B lacks a justified and frozen numeric proximity function and parameters.",
+      "Numeric eligibility, parsing, units and interaction with fuzzy harmonization remain unspecified.",
+      "The common harmonizer and scoring edge-case conventions have not been frozen."
+    ],
+    "next_action": "Retrieve the evaluator and representative numeric training cases, then decide whether a defensible fractional-credit instantiation can be justified and frozen. Independently verify reply authority and historical documentation before counting this as confirmed historical ambiguity.",
+    "upstream_corrections": [
+      "The supplied partial-credit and no-partial-credit alternatives describe a discussion-grounded family, not proof of two rules compatible with contemporary task evidence.",
+      "The reply is observed and dated, but 'answered' must not be upgraded to an authoritative clarification: all supplied author-role records are unknown.",
+      "The current Evaluation page's binary fuzzy acceptance is distinct from fractional numeric credit. A near numeric prediction could receive full entity-match credit despite the denial of partial scoring.",
+      "The February missing-column bug fix is not evidence resolving numeric credit, and the later final fuzzy-threshold changes are rule modifications rather than clarification of an old fractional-credit parameter.",
+      "The asserted omission of age from PXD010603 publication text and its reference age have not been verified against actual public data."
+    ],
+    "candidate_uids": [
+      "harmonizing-the-data-of-your-data::683992::q2"
+    ],
+    "assessment_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage3/competitions/harmonizing-the-data-of-your-data/decision-d2dc346e1676fb92ae1d/output.json",
+    "evidence_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage2/competitions/harmonizing-the-data-of-your-data/evidence/decision-d2dc346e1676fb92ae1d.json",
+    "assessment_sha256": "48dbb1e802a843ad8124b1001aecaa597e3e667f16db4e2853581fa30b78b149",
+    "evidence_sha256": "c76f54cfff673de82e9b6e4685bc0e334a2493be9a7721292d0da9a64483f839"
+  },
+  {
+    "competition_id": "informs-ras-2026-problem-solving-competition",
+    "group_id": "decision-1f42bacec8bec278f80d",
+    "evaluation_decision": "Whether C3 counts only block-to-block intermediate transfers or also originating classification traffic. Terminal handling is not independently specified by the recovered alternatives.",
+    "queue": "specify",
+    "shortlisted": true,
+    "requires_human_review": true,
+    "rq1_recommendation": "include_after_human_review",
+    "preparation_priority": "medium",
+    "priority_reason": "The reply supports intermediate-transfer accounting, and the follow-up supports a classification-only outgoing-volume alternative. Both can operate on identical demand records and submitted plans, with costs and other constraints held fixed. C3 load calculation is implementable, but the matched scoring comparison still requires an explicit violation-handling specification. Historical authority remains uncertain, and withholding the preceding reply requires an intervention label.",
+    "fixed_annotations": true,
+    "policy_change_only": false,
+    "reconstruction": "needs_researcher_specification",
+    "reconstruction_route": "researcher_intervention",
+    "historical_verification": "partial",
+    "resolution_status": "no_verified_clarification",
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": "insufficient_evidence",
+    "consequence": "plausible_unverified",
+    "researcher_choices": [
+      "Select A as the proposed resolved C3 rule; do not label it an official Kaggle answer.",
+      "Select B from the participant's classification-only outgoing-volume alternative, rather than the separate all-commodity outgoing-volume proposal.",
+      "Narrow the matched decision to originating versus intermediate classification volume; exclude terminating-only volume in both rules because no independent terminal-inclusive accumulation formula is recovered.",
+      "Use a single merchandise, coal, or grain commodity type in the initial matched instance to avoid confounding C3 with the separate cross-type aggregation issue.",
+      "Hold handling-cost accounting intermediate-only under both rules. Hold demand volumes, capacities, physical network, block identities, output format, and all other constraints fixed.",
+      "Pending: freeze how a C3 violation affects scored outputs, served-volume attribution, and case eligibility. The current pages do not isolate those implementation details.",
+      "Pending: choose and document the scalar scoring or rejection convention needed to compare a plan feasible under A but infeasible under B, without inventing an undocumented broad Kaggle policy.",
+      "Because the final follow-up already had an explicit preceding answer, a package withholding that answer must be labeled a researcher intervention, not a historical replay."
+    ],
+    "missing_sources": [
+      "Contemporary C3 accumulation and violation-handling code, including fast_validator_v1_1.py and any June/July successor used for scoring.",
+      "Contemporary scoring README and case-eligibility implementation.",
+      "Historical June task-page versions and source-grounded verification of Peiran Han's role.",
+      "Any answer to comment 3477334; no such answer is recovered.",
+      "The missing body of related-thread comment 3464899."
+    ],
+    "blockers": [
+      "The scoring treatment of C3-invalid plans and attribution of served versus stranded volume must be frozen before a scalar ranking comparison can be defined."
+    ],
+    "next_action": "Recover the C3 violation-handling implementation, or explicitly freeze a researcher-selected scoring convention, before preparing the matched intervention. Independently verify reply authority to improve the historical assessment.",
+    "upstream_corrections": [
+      "The cited sentence 'Only inbound flow at intermediate yards is counted.' belongs to classification handling cost, not directly to C3 capacity accounting.",
+      "The final follow-up was posted after comment 3477276 had already explicitly described intermediate-transfer C3 accounting; it should not be treated as an unanswered initial omission.",
+      "Peiran Han's organizer authority is not verified by the supplied author-role fields or by participant behavior.",
+      "The numerical example supplies outgoing block volumes but not W_A or complete commodity blocking sequences, so it does not demonstrate a feasibility or ranking change.",
+      "The broad group title includes terminating traffic, but the recovered alternative calculations directly support outgoing/originating accounting. A terminal-inclusive rule would require additional support.",
+      "Related reports of direct-block and C2 validator bugs, and the later update announcement, do not establish a C3 implementation bug or a C3 rule replacement."
+    ],
+    "candidate_uids": [
+      "informs-ras-2026-problem-solving-competition::704289::q8"
+    ],
+    "assessment_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage3/competitions/informs-ras-2026-problem-solving-competition/decision-1f42bacec8bec278f80d/output.json",
+    "evidence_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage2/competitions/informs-ras-2026-problem-solving-competition/evidence/decision-1f42bacec8bec278f80d.json",
+    "assessment_sha256": "39929bbb37fd9678b63d6e0849735160265d5fb42adaf133be05d2bc26ff15ff",
+    "evidence_sha256": "ffdecc749067b9acab2059e4246b7297a63b31850994a841fa49a07e6060bb1d"
+  },
+  {
+    "competition_id": "informs-ras-2026-problem-solving-competition",
+    "group_id": "decision-27d5313678706ebc517c",
+    "evaluation_decision": "Whether feasibility validation requires exactly one physical route per opened block_id, or permits multiple physical routes associated with that same block.",
+    "queue": "specify",
+    "shortlisted": true,
+    "requires_human_review": true,
+    "rq1_recommendation": "include_after_human_review",
+    "preparation_priority": "medium",
+    "priority_reason": "The question explicitly supplies the multi-route family, and current task/schema wording supports the single-route family. These concern validation of fixed plans against fixed demands and network facts, not reconstruction of reference labels or a request to replace a confirmed rule. The decision can be isolated in principle while keeping other conventions fixed, but route assignment and accounting under B are substantive unresolved choices. Historical uncertainty alone is not the reason operationalizable is false.",
+    "fixed_annotations": true,
+    "policy_change_only": false,
+    "reconstruction": "needs_researcher_specification",
+    "reconstruction_route": "discussion_grounded",
+    "historical_verification": "partial",
+    "resolution_status": "no_verified_clarification",
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": "insufficient_evidence",
+    "consequence": "plausible_unverified",
+    "researcher_choices": [
+      "Use A as the default proposed resolved specification, not as Kaggle's verified policy.",
+      "Keep network, demands, settings, commodity types, and all submitted input copies fixed across the matched comparison.",
+      "Keep commodity-level no-splitting fixed; instantiate B using different whole commodities on different routes rather than splitting one commodity.",
+      "Freeze a common output representation that makes commodity-to-physical-route assignment recoverable under both scorers. The supplied route table lacks such a selector; any added field must be explicitly labeled a researcher extension and included identically in both packages.",
+      "Freeze route-volume accounting for B: decide and justify how commodity assignments determine link loads, transportation cost, block volume, and circuitousness checks.",
+      "Freeze how repeated identical route records are treated and distinguish them from genuinely different link sequences.",
+      "Freeze whether one multi-route block incurs one fixed block cost and consumes one outbound-block slot. This is suggested by the question's single-block framing but is not a recovered rule.",
+      "Freeze a common feasibility-to-score treatment and all unrelated cost conventions before attempting a ranking witness; do not infer the June leaderboard mapping from the current tier description.",
+      "If reconstruction removes or rewrites known current singular-route language to leave multiplicity unspecified, label that alteration as a researcher intervention rather than a historical replay."
+    ],
+    "missing_sources": [
+      "The v1.1 validator/scoring implementation announced before June 4, including route-table parsing and duplicate-block_id handling.",
+      "Contemporary scoring-folder README and sample solution_result.json files.",
+      "Historical Description and Solution Output Format wording, if recoverable, and any separately preserved answer to the June 4 follow-up.",
+      "Actual released network, demand, and settings files for empirical consequence testing."
+    ],
+    "blockers": [
+      "The supplied output schema does not identify which commodity uses which route when block_id has several routes.",
+      "B's route-load and cost accounting, block-cost/track counting, and common infeasibility scoring treatment remain to be frozen.",
+      "A fixed-output comparison cannot yet be evaluated under both rules without selecting these conventions."
+    ],
+    "next_action": "Inspect the pre-question v1.1 route parser, README, and sample output first: determine whether route multiplicity was already prohibited and whether the existing schema can express B. If a labeled researcher scenario is still pursued, explicitly freeze assignment and accounting rather than inventing implicit flow splitting.",
+    "upstream_corrections": [
+      "The supplied C7 excerpt concerns uniqueness and no-splitting per commodity; it does not by itself establish uniqueness for a block shared by several commodities.",
+      "A single physical route is not an explicitly stated alternative in the participant's question. It is an inferred alternative supported by singular per-block language in current task documents.",
+      "The June 1 directionality/type reply and later minimum-volume, partial-service, link-directionality, and interchange replies do not answer the route-multiplicity follow-up.",
+      "Availability of local scoring tools before June 4 does not reveal their route-uniqueness behavior; no implementation was inspected.",
+      "The current route schema lacks commodity-to-route assignment or route-volume fields. Allowing several routes cannot be treated as a fully specified validator alternative without additional sourced rules or explicit researcher choices."
+    ],
+    "candidate_uids": [
+      "informs-ras-2026-problem-solving-competition::703544::q3"
+    ],
+    "assessment_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage3/competitions/informs-ras-2026-problem-solving-competition/decision-27d5313678706ebc517c/output.json",
+    "evidence_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage2/competitions/informs-ras-2026-problem-solving-competition/evidence/decision-27d5313678706ebc517c.json",
+    "assessment_sha256": "514801931b52d91f6e5f0b4ba8c226f802d0ad1c1aae4ae6aa866ee2400c41ac",
+    "evidence_sha256": "1889b0859706790ca6145b46dffe1b8c40f69743e50ae3d35bc962d416727312"
+  },
+  {
+    "competition_id": "informs-ras-2026-problem-solving-competition",
+    "group_id": "decision-3cb0be7c2492720c4c86",
+    "evaluation_decision": "Whether capacity usage on two explicitly listed opposing directed links is checked independently or combined against a shared physical-segment capacity. Implicit reverse-edge creation is held separate.",
+    "queue": "specify",
+    "shortlisted": true,
+    "requires_human_review": true,
+    "rq1_recommendation": "include_after_human_review",
+    "preparation_priority": "medium",
+    "priority_reason": "The question and reply ground shared versus independent capacity families. Both evaluate the same submitted routes and transported volumes against fixed demands and network facts; this is not a request to alter labels or replace a confirmed policy. Capacity aggregation can be isolated from reverse-edge creation and same-direction deduplication. Implementation of the full matched pair still depends on freezing B's pairing/common-capacity conventions and violation handling, especially because related threads document parallel link records. Historical uncertainty is separate from those operational blockers.",
+    "fixed_annotations": true,
+    "policy_change_only": false,
+    "reconstruction": "needs_researcher_specification",
+    "reconstruction_route": "discussion_grounded",
+    "historical_verification": "partial",
+    "resolution_status": "no_verified_clarification",
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": "insufficient_evidence",
+    "consequence": "plausible_unverified",
+    "researcher_choices": [
+      "Use A as the default proposed resolved specification, not as a verified authoritative answer.",
+      "Hold directed edge existence fixed: neither package creates implicit reverse links.",
+      "Preserve all link rows and link IDs; do not deduplicate same-direction parallel records.",
+      "Pending: freeze a source-defensible physical-segment pairing convention for B. Endpoint reversal alone is insufficient where multiple links share endpoints.",
+      "Pending: specify B's shared capacity when paired rows have unequal capacity values, or restrict the comparison explicitly to uniquely paired equal-capacity reciprocal rows.",
+      "Hold demand records, volumes, multiplier, network, output format, cost formulas, commodity aggregation and all non-C5 constraints identical across packages.",
+      "Pending: freeze how C5 violations affect the comparison score or eligibility. Do not invent an unserved-volume allocation policy for overloaded links.",
+      "Use a reconstructed task package rather than give the agent the participant question or this evidence bundle. Any removal of an inspected implementation that already answers the decision must be labeled a researcher intervention, not historical replay."
+    ],
+    "missing_sources": [
+      "Question-date v1.1 validator/scoring source and bundled README, especially C5 accumulation keys and infeasibility handling.",
+      "Released link.csv for checking reciprocal multiplicities and capacities.",
+      "Any physical-segment identifier or documentation relating reverse-direction rows.",
+      "Historical June 28 task-page versions and edit history.",
+      "Independent account-role evidence for the July 8 reply author."
+    ],
+    "blockers": [
+      "B needs an explicit reciprocal-row/physical-segment pairing rule in the presence of parallel links.",
+      "B needs a common-capacity convention or an explicitly justified equal-capacity comparison domain.",
+      "The score or eligibility treatment of capacity-violating submitted plans must be frozen to support a preference comparison."
+    ],
+    "next_action": "Inspect the question-date validator and released link table, then freeze a defensible reciprocal-pair domain and violation-scoring convention before constructing matched packages.",
+    "upstream_corrections": [
+      "The quoted July 8 answer is present verbatim, but the upstream answered flag must not be treated as independently verified organizer authority or proof of historical ambiguity.",
+      "The human question combines implicit reverse-edge creation with capacity sharing. This assessment isolates capacity aggregation on already listed opposing rows and does not infer reverse links.",
+      "Earlier June 18 and June 20 replies, and the May 20 commitment to v1.1 local/backend scoring, are relevant pre-question evidence; their existence prevents inferring omission from participant confusion alone.",
+      "The current C5 page excerpt does not establish its question-date wording.",
+      "Same-direction parallel-link identity and the July duplicate-record clarifications remain separate decisions; they are relevant here only because they complicate physical-segment pairing."
+    ],
+    "candidate_uids": [
+      "informs-ras-2026-problem-solving-competition::715506::q3"
+    ],
+    "assessment_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage3/competitions/informs-ras-2026-problem-solving-competition/decision-3cb0be7c2492720c4c86/output.json",
+    "evidence_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage2/competitions/informs-ras-2026-problem-solving-competition/evidence/decision-3cb0be7c2492720c4c86.json",
+    "assessment_sha256": "86142290ffbfbf2cabeeee24bb37f3bdc3395ab9b03dcad061c682e1887f0ee0",
+    "evidence_sha256": "0c518111d8802ccd6767fed0369bf0c0efcad5315f0f238a3f43fbed934ceeb9"
+  },
+  {
+    "competition_id": "informs-ras-2026-problem-solving-competition",
+    "group_id": "decision-5945f7915b013b3a137c",
+    "evaluation_decision": "Whether same-endpoint link IDs provide independent capacity resources, or evaluation treats those records as duplicates of one usable link.",
+    "queue": "specify",
+    "shortlisted": true,
+    "requires_human_review": true,
+    "rq1_recommendation": "include_after_human_review",
+    "preparation_priority": "medium",
+    "priority_reason": "Independent link-ID resources and canonical deduplication are explicitly grounded in the July discussion. They can be isolated as evaluator interpretations while preserving network rows, reference demands, output format, and unrelated conventions. However, the complete common scoring treatment of infeasible outputs and the fixed release/base evaluator remain pending. The question requests interpretation of an existing rule, not replacement of a confirmed rule.",
+    "fixed_annotations": true,
+    "policy_change_only": false,
+    "reconstruction": "needs_researcher_specification",
+    "reconstruction_route": "discussion_grounded",
+    "historical_verification": "partial",
+    "resolution_status": "no_verified_clarification",
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": "insufficient_evidence",
+    "consequence": "plausible_unverified",
+    "researcher_choices": [
+      "Focus on the July decision; use June evidence as context without assuming unchanged link semantics across releases.",
+      "Use A as the default proposed resolved specification, without calling it an authoritative Kaggle answer.",
+      "For proposed B, select the explicitly suggested smallest-link_id canonical record; group by ordered endpoints and reject discarded IDs rather than silently aliasing them.",
+      "Keep released input rows, demand/reference facts, submitted JSON fields, and candidate outputs identical. B changes evaluator interpretation, not the files or reference demands.",
+      "Hold all non-link constraints, commodity conventions, cost coefficients, shortest-path conventions, and aggregation fixed across evaluators.",
+      "Pending: freeze a complete common scalar scoring treatment of route and capacity violations. The current feasibility rejection, stress scoring, and case-coverage description do not supply an exact implementable invalid-case ranking rule.",
+      "Pending: select one fixed release and instance for the proposed package, then verify its link records and base evaluator conventions before making task-specific consequence claims.",
+      "Do not include the participant questions or researcher evidence bundle in agent-facing task evidence. Any removal of an explicit answer or revealing evaluator code from a supplied task package must be labeled a researcher intervention, not historical replay."
+    ],
+    "missing_sources": [
+      "Release-specific link.csv files and validator/scoring code, including the July v2.0/v2.1 packages and their READMEs.",
+      "Historical task-page versions and discussion edit histories.",
+      "Independent organizer-role evidence for the July 25 reply author.",
+      "The June participant's externally linked parallel-record list; it was not inspected."
+    ],
+    "blockers": [
+      "A common, complete higher-is-better score for route/capacity violations and case failures remains to be frozen; a feasibility difference alone is not yet a scalar ranking witness.",
+      "The fixed release/instance and common base evaluator conventions remain to be selected and checked."
+    ],
+    "next_action": "Freeze the common feasibility-to-score convention and one release-specific base evaluator, then inspect parallel-link capacities and test two unchanged outputs. Independently verify reply authority before upgrading the historical resolution.",
+    "upstream_corrections": [
+      "The July 25 reply supplies explicit no-deduplication wording, but author_role is unknown; the upstream answered flag must not become a verified authoritative clarification.",
+      "The documented explicit reply is dated July 25, beyond the group's stated July 18 question-period endpoint.",
+      "The June question asks about physical provenance as well as scoring implications. Retain only its link-identity/capacity relevance here; physical truth is not established by record-based evaluation.",
+      "June and July questions cross the announced v2.0/v2.1 release boundary. Their grouping does not establish continuity of the evaluator or historical ambiguity.",
+      "The July 10 choose-either reply and June use-given-capacity reply must be considered in E_before; neither should be omitted to manufacture two historically compatible rules.",
+      "Current C5 wording and output schemas support reconstruction but do not establish their wording or completeness before the questions. The external record list and validator code were not inspected."
+    ],
+    "candidate_uids": [
+      "informs-ras-2026-problem-solving-competition::701759::q2",
+      "informs-ras-2026-problem-solving-competition::723558::q1"
+    ],
+    "assessment_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage3/competitions/informs-ras-2026-problem-solving-competition/decision-5945f7915b013b3a137c/output.json",
+    "evidence_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage2/competitions/informs-ras-2026-problem-solving-competition/evidence/decision-5945f7915b013b3a137c.json",
+    "assessment_sha256": "866e3f271f175ebe5341ea71c7209753e446f44922f329fb8b4f2e2fc8c9e00b",
+    "evidence_sha256": "e6843a9931ec0be86dbccbd9a9f85706c0924ea6da32c84c1a50f9b1c2d47161"
+  },
+  {
+    "competition_id": "ml-gen-x-bioreasoning-challenge-track-c",
+    "group_id": "decision-4d708c1a0044e413d98d",
+    "evaluation_decision": "Whether scoring masks for the public and private leaderboards follow predefined biological validation/test splits or sample rows across those splits, holding submitted rows and reference labels fixed.",
+    "queue": "specify",
+    "shortlisted": true,
+    "requires_human_review": true,
+    "rq1_recommendation": "include_after_human_review",
+    "preparation_priority": "medium",
+    "priority_reason": "The participant explicitly contrasts aligned masks with cross-split row sampling, supporting two substantive families. This is an existing-rule clarification request, not a request to replace a confirmed policy. Coverage masks can be varied while holding rows, labels, predictions and the metric fixed. Implementation remains conditional on establishing V/T membership and justifying and freezing the sampling design; the missing historical archive alone is not the blocker.",
+    "fixed_annotations": true,
+    "policy_change_only": false,
+    "reconstruction": "needs_researcher_specification",
+    "reconstruction_route": "discussion_grounded",
+    "historical_verification": "partial",
+    "resolution_status": "no_verified_clarification",
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": "insufficient_evidence",
+    "consequence": "plausible_unverified",
+    "researcher_choices": [
+      "Treat this as a coverage-mask comparison over one fixed submitted row universe and one fixed annotation vector; do not regenerate biological splits, labels, or test inputs separately for A and B.",
+      "Establish and freeze the predefined validation/test membership represented by V and T. Verify whether both can be represented within the existing submitted universe; otherwise do not claim a task-faithful reconstruction.",
+      "Use A as the default proposed resolved specification, assigning validation rows to public and test rows to private. This assignment is researcher-selected, not an authoritative answer.",
+      "Freeze B's sampling fraction, sampling design, seed, and masks with a source-grounded or explicitly justified design. Do not treat an arbitrary seed realization as evidence of a substantive population effect.",
+      "Decide whether to match public/private row counts between A and B, and document that control. Avoid introducing label-stratified sampling without justification.",
+      "For a labeled reconstruction, hold the currently documented average DE/DIR AUROC metric fixed under both masks; freeze score validity, tie handling, zero-denominator handling, and class-degenerate-mask handling before execution.",
+      "Evaluate private ranking as the primary consequence, with public ranking reported separately. Preserve all unrelated task evidence, metadata requirements, public inputs, annotations, and output format."
+    ],
+    "missing_sources": [
+      "The split_heatmap_clean.png attachment linked in thread 727502, including its labels and legend; the surrounding reply text has been recovered.",
+      "Contemporary split documentation or versioned code identifying predefined validation/test populations and their relationship to submitted rows.",
+      "Actual public test files and recoverable split metadata needed to establish V and T membership.",
+      "Historical task-page versions and any authoritative mapping statement, for historical verification rather than as an automatic prerequisite for a labeled researcher scenario.",
+      "The unavailable comment body in thread 728345; its relevance to this decision is unknown."
+    ],
+    "blockers": [
+      "The biological validation/test populations within the fixed submission universe have not been established.",
+      "B's sampling design, fraction, and reproducible mask construction have not been justified and frozen.",
+      "Matched row-count controls and metric edge-case conventions remain to be specified."
+    ],
+    "next_action": "Inspect the linked split image and available split metadata to establish whether predefined validation and test populations coexist in the submitted row universe; then freeze a justified cross-split sampling design and matched metric conventions.",
+    "upstream_corrections": [
+      "The recovered reply establishes biological-axis disjointness, not the requested public/private mapping. It should not be treated as resolution of this question.",
+      "The full textual reply and surrounding discussion in thread 727502 are supplied; the remaining attachment gap is the image itself, not an entirely missing discussion explanation.",
+      "Thread 728199 explains how one CSV supplies both leaderboard scores but does not establish sampling across predefined biological splits.",
+      "Thread 728345 documents compliance validation and possible disqualifications, not a recovered change to scoring masks. Its prize and authorship discussion should not be merged into this prediction-scoring decision.",
+      "Current task pages do not establish their July wording or availability. The upstream 'possibly_already_documented' flag remains a hypothesis, not a verified classification."
+    ],
+    "candidate_uids": [
+      "ml-gen-x-bioreasoning-challenge-track-c::727502::q1"
+    ],
+    "assessment_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage3/competitions/ml-gen-x-bioreasoning-challenge-track-c/decision-4d708c1a0044e413d98d/output.json",
+    "evidence_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage2/competitions/ml-gen-x-bioreasoning-challenge-track-c/evidence/decision-4d708c1a0044e413d98d.json",
+    "assessment_sha256": "b6cab5688e7351d64effacdb66c61b59434cf99b6244dd377c58fa650659541c",
+    "evidence_sha256": "a1fd9d766378120232353d7d20ec90e60e1af214bc44dd64f9131a8a7fb5ce38"
+  },
+  {
+    "competition_id": "the-freuid-challenge-2026-ijcai-ecai",
+    "group_id": "decision-2f231a338f027ecf0a67",
+    "evaluation_decision": "Whether the AuDET component integrates error rates in linear probability coordinates or transformed normal-deviate coordinates, holding labels, outputs and the other score component fixed.",
+    "queue": "specify",
+    "shortlisted": true,
+    "requires_human_review": true,
+    "rq1_recommendation": "include_after_human_review",
+    "preparation_priority": "medium",
+    "priority_reason": "The July 5 question directly supports linear and probit coordinate families for the same predictions and labels; it is not a request to replace a known policy. The coordinate decision can be isolated by fixing the empirical curve, APCER computation and combination. Operationalization remains incomplete because a bounded finite probit-area specification needs justified parameters and the common APCER convention needs freezing. Historical uncertainty is separate from these preparation blockers.",
+    "fixed_annotations": true,
+    "policy_change_only": false,
+    "reconstruction": "needs_researcher_specification",
+    "reconstruction_route": "discussion_grounded",
+    "historical_verification": "partial",
+    "resolution_status": "no_verified_clarification",
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": "insufficient_evidence",
+    "consequence": "plausible_unverified",
+    "researcher_choices": [
+      "Use A as the proposed default resolved rule, without attributing it to Kaggle.",
+      "Use fraud label 1 as positive and preserve the same rows, reference labels, numeric predictions and submission format in both packages.",
+      "Use the full empirical threshold sequence, advance tied scores together, include endpoints, and retain all points rather than apply library-dependent point pruning.",
+      "For B, approve or revise the proposed finite normalized probit-area construction and justify and freeze epsilon. An arbitrary epsilon is not evidence of a historically plausible exact rule.",
+      "Freeze one common APCER@1%BPCER threshold/interpolation and tie convention; the supplied sources identify the operating point but do not operationally specify it.",
+      "Preserve the current page's harmonic combination, orient scores as its goodness harmonic mean, and define the zero-denominator result as zero.",
+      "Treat the current evaluation wording as reconstruction material rather than a verified July snapshot; do not expose the participant question or researcher assessment to the benchmark agent."
+    ],
+    "missing_sources": [
+      "Contents and version history of https://www.kaggle.com/code/irelic1/freuid-score, including any version accessible before July 5, 2026.",
+      "Contemporaneous evaluation-page wording or other evidence establishing the pre-question metric documentation.",
+      "Independent source-grounded verification of the July 6 reply author's organizer or evaluator authority."
+    ],
+    "blockers": [
+      "The finite bounded probit construction and its clipping parameter require explicit justification and approval before B is a concrete scoring specification.",
+      "The shared APCER operating-point convention must be frozen before the full combined scores can be compared."
+    ],
+    "next_action": "Specify and justify a finite bounded probit alternative and freeze the shared APCER convention; in parallel retrieve the linked implementation and its version history to assess whether the question reflected an omitted rule or overlooked documentation.",
+    "upstream_corrections": [
+      "The code-location reply is not itself a recovered answer about integration coordinates, and its author's authority is not verified by the supplied records.",
+      "The current evaluation page cannot establish wording available on July 5, 2026.",
+      "The two axes do not automatically define two complete bounded scoring rules: raw probit endpoints are infinite, so endpoint treatment, normalization and integration conventions must be specified.",
+      "The participant's statement that area values differ does not establish consequential ambiguity; a fixed-label, fixed-output preference change remains unverified."
+    ],
+    "candidate_uids": [
+      "the-freuid-challenge-2026-ijcai-ecai::719756::q1"
+    ],
+    "assessment_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage3/competitions/the-freuid-challenge-2026-ijcai-ecai/decision-2f231a338f027ecf0a67/output.json",
+    "evidence_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage2/competitions/the-freuid-challenge-2026-ijcai-ecai/evidence/decision-2f231a338f027ecf0a67.json",
+    "assessment_sha256": "6fac73b4dab3a4445ab8994f300ec3ffc7eb71b35f12ab19a1c5a53f8352251c",
+    "evidence_sha256": "80392b4054a91b1226ce52f7b13487ad0bcfd90a95c6f1dc6cf663597ff5d129"
+  },
+  {
+    "competition_id": "ts-forecasting",
+    "group_id": "decision-811b60488ddce4803e6f",
+    "evaluation_decision": "Whether the February test-point exclusion procedure applies to final private-leaderboard scoring, rather than only to updated public scoring.",
+    "queue": "specify",
+    "shortlisted": true,
+    "requires_human_review": true,
+    "rq1_recommendation": "include_after_human_review",
+    "preparation_priority": "medium",
+    "priority_reason": "Broad test-score wording and the narrower current-ranking reply ground two proposed applicability families, although historical membership remains uncertain. The human asks about an existing update's scope, not to replace a confirmed private rule. Coverage changes can keep annotations fixed, and other scoring conventions can be held constant. Operational preparation still requires a justified fixed mask with affected private rows; the toy mask does not supply that justification.",
+    "fixed_annotations": true,
+    "policy_change_only": false,
+    "reconstruction": "needs_researcher_specification",
+    "reconstruction_route": "discussion_grounded",
+    "historical_verification": "partial",
+    "resolution_status": "no_verified_clarification",
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": "insufficient_evidence",
+    "consequence": "illustrative_witness_only",
+    "researcher_choices": [
+      "Use A as the proposed resolved specification; clearly label it as researcher-selected rather than authoritative.",
+      "Freeze the private subset J identically across packages; do not compare different public/private split realizations.",
+      "Freeze one submission-independent exclusion mask M. Pending: justify its affected-row definition using recoverable overlap evidence or explicitly specified risk flags, and establish that M intersects J. Do not invent the organizer's undisclosed mask or choose arbitrary rows solely to obtain a reversal.",
+      "Use the current page's weighted squared-error ratio, clipping, and square root as a sourced reconstruction convention, without claiming its exact historical availability.",
+      "Interpret ignoring rows as removing them from both numerator and denominator; hold nonnegative weights and positive evaluated denominators fixed.",
+      "Hold submission validity, sequential inference restrictions, output format, labels, and public scoring constant; exclude notebook review and prize eligibility from the matched scoring comparison.",
+      "Supply reconstructed task evidence rather than participant questions or this assessment. Any later deletion of a recovered known answer would require an intervention label."
+    ],
+    "missing_sources": [
+      "Dated private-evaluator statement or configuration establishing actual private exclusions and any intervening changes.",
+      "Historical March task-page versions and verified author-role metadata.",
+      "Public data or target-overlap construction evidence needed if researchers choose an overlap-grounded exclusion proxy.",
+      "Missing discussion bodies identified in coverage for threads 672938, 688968, and 691256; their relevance is unknown."
+    ],
+    "blockers": [
+      "A defensible operational exclusion mask or affected-row definition has not been selected and justified; the supplied sources disclose neither the actual mask nor enough data to instantiate an overlap-based proxy."
+    ],
+    "next_action": "Select and justify a fixed affected-row mask for the labeled discussion-grounded reconstruction, preferably using recovered overlap evidence; separately seek private-evaluator confirmation without treating archival uncertainty as the reconstruction blocker.",
+    "upstream_corrections": [
+      "The February 9 replies establish updated current ranking data and a request for leaderboard rescoring, not completion of rescoring or confirmed private-subset exclusions.",
+      "The March question combines uniform new-submission scoring with final-private relevance; this group assesses only private applicability and should not count those components as separate confirmed ambiguities.",
+      "Public/private ranking differences and April notebook disqualifications do not establish a difference in scoring coverage and must not be substituted for private evaluator evidence.",
+      "The observed question is a clarification request following a rule update, not itself a request to change a known private policy.",
+      "Current task pages and unknown API author roles do not verify March documentation or authoritative resolution."
+    ],
+    "candidate_uids": [
+      "ts-forecasting::672612::q2"
+    ],
+    "assessment_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage3/competitions/ts-forecasting/decision-811b60488ddce4803e6f/output.json",
+    "evidence_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage2/competitions/ts-forecasting/evidence/decision-811b60488ddce4803e6f.json",
+    "assessment_sha256": "5772e0497d0be2d46b2464bfcaac1aed486336a945f2c1fcd69142f37f98665e",
+    "evidence_sha256": "ef5347fd61bddd384d0d69acb46b04355a968c632478550982724b97a9ab5357"
+  },
+  {
+    "competition_id": "ts-forecasting",
+    "group_id": "decision-fbf00dd9533cd8403099",
+    "evaluation_decision": "Selection of the fixed test-row coverage masks for public and private scoring: chronological partition by ts_index versus random partition.",
+    "queue": "specify",
+    "shortlisted": true,
+    "requires_human_review": true,
+    "rq1_recommendation": "include_after_human_review",
+    "preparation_priority": "medium",
+    "priority_reason": "The question explicitly supplies random and chronological families, and the reply supplies chronological direction. Both can be isolated as coverage masks while fixing annotations, predictions and the metric. Operationalization remains pending exact boundary/quota conventions and a precommitted random procedure; a favorable selected random realization alone would not establish systematic consequences. Historical authority uncertainty is separate from these preparation judgments.",
+    "fixed_annotations": true,
+    "policy_change_only": false,
+    "reconstruction": "needs_researcher_specification",
+    "reconstruction_route": "discussion_grounded",
+    "historical_verification": "partial",
+    "resolution_status": "no_verified_clarification",
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": "insufficient_evidence",
+    "consequence": "plausible_unverified",
+    "researcher_choices": [
+      "Use A as the proposed default resolved specification; do not attribute it to a verified organizer.",
+      "Hold every test input, reference target, row weight and submitted prediction fixed; change only leaderboard coverage masks.",
+      "Use row-level rather than entity-level or timestamp-block random sampling for proposed B; this is a researcher instantiation, not a recovered implementation.",
+      "Pending: freeze the exact quota and rounding rule, and whether A may divide rows sharing the boundary ts_index. If it may, freeze a deterministic id tie-breaker.",
+      "Pending: freeze B's pseudorandom algorithm and seed before inspecting labels or candidate score differences; retain its mask across all submissions.",
+      "Freeze the current displayed score as a reconstruction convention: sqrt(1 - clip(sum(w*(y-p)^2)/sum(w*y^2), 0, 1)), with higher scores better. This does not establish the metric used in January.",
+      "Pending: freeze treatment of zero denominators and invalid numeric outputs, identically for A and B.",
+      "Preserve the supplied output contract, public features and unrelated sequential-prediction constraints. Keep researcher access to evaluation annotations separate from agent-visible task evidence.",
+      "Do not turn the current membership-nondisclosure language into an invented historical omission. If that language must be altered for the proposed package, explicitly label the alteration as a researcher intervention."
+    ],
+    "missing_sources": [
+      "Contemporaneous January evaluation and partition documentation, for historical verification.",
+      "Source-grounded author-role or competition-host verification for the January 14 reply.",
+      "Actual partition implementation or mask, for historical implementation verification.",
+      "Public data files and labeled evaluation outputs, not supplied here, for empirical assessment."
+    ],
+    "blockers": [
+      "Exact quota, chronological boundary/tie convention, and random-mask algorithm and seed are not yet frozen.",
+      "Identical denominator-zero and invalid-output handling must be specified.",
+      "The treatment of membership-nondisclosure wording must be explicit so the proposed package does not contain an unexamined instruction conflict."
+    ],
+    "next_action": "Freeze and document the quota, boundary/tie convention, random-mask procedure, shared numeric edge handling, and membership-nondisclosure treatment. Seek authority and contemporary-document verification separately, without making archive completeness a prerequisite for the labeled reconstruction.",
+    "upstream_corrections": [
+      "The candidate's answered flag records an explicit reply, not a verified authoritative resolution; supplied author-role metadata remain unknown.",
+      "The October evaluation snapshot establishes neither January wording nor the implemented partition.",
+      "Public/private score warnings, horizon semantics and distributional-similarity questions do not independently determine the partition algorithm.",
+      "The group description references a February scoring-update thread, but that thread is not supplied and cannot establish a metric history here.",
+      "The participant's validation scores compare different validation populations and do not demonstrate consequential ambiguity for fixed outputs and fixed annotations."
+    ],
+    "candidate_uids": [
+      "ts-forecasting::667906::q1"
+    ],
+    "assessment_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage3/competitions/ts-forecasting/decision-fbf00dd9533cd8403099/output.json",
+    "evidence_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage2/competitions/ts-forecasting/evidence/decision-fbf00dd9533cd8403099.json",
+    "assessment_sha256": "c657e8f299ea08bb4eb7ed3785298d321cf450372a931928ca2459e23e910d22",
+    "evidence_sha256": "69ca9903fff79101d21e58741c4f3d587cc7b2912f6f74f3220144bd5d964aca"
+  },
+  {
+    "competition_id": "umud-challenge-muscle-architecture-in-ultrasound-data",
+    "group_id": "decision-345872efe0480330f8d9",
+    "evaluation_decision": "Whether the public/private scoring masks are assigned at image level or constrained to keep images from the same person or video clip together, while holding submitted predictions and reference measurements fixed.",
+    "queue": "specify",
+    "shortlisted": true,
+    "requires_human_review": true,
+    "rq1_recommendation": "include_after_human_review",
+    "preparation_priority": "medium",
+    "priority_reason": "The observed question explicitly supports image-level and grouped partition families, and current task wording supports video groups. This concerns coverage masks over fixed annotations, not new test inputs or relabeling, and asks about an existing rule rather than replacing a known one. The unit can be isolated while holding predictions and metric conventions fixed. Operationalization remains pending because split parameters, sampling and balancing conventions, clip membership, and scoring details are not frozen; historical uncertainty is a separate limitation.",
+    "fixed_annotations": true,
+    "policy_change_only": false,
+    "reconstruction": "needs_researcher_specification",
+    "reconstruction_route": "discussion_grounded",
+    "historical_verification": "partial",
+    "resolution_status": "no_verified_clarification",
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": "insufficient_evidence",
+    "consequence": "plausible_unverified",
+    "researcher_choices": [
+      "Use A as the default proposed resolved specification, not as an authoritative historical answer.",
+      "Select video-clip grouping for B rather than combining person and clip grouping into an unsupported broad policy.",
+      "Freeze the public/private split fraction and justify it from recovered implementation evidence or explicitly label it as a researcher-selected parameter.",
+      "Freeze the random sampling procedures, treatment of unequal group sizes, and any target-size balancing constraints. Do not choose two convenient mask realizations merely because they reverse a ranking.",
+      "Recover or construct a justified image-to-clip mapping; treat genuinely non-video images as singleton groups.",
+      "Freeze one scoring implementation, including tolerances, variable weights, aggregation, and validity checks, identically across A and B.",
+      "Keep every test input, reference PA/FL/MT measurement, full prediction CSV, and unrelated task convention unchanged; vary only the scoring-mask procedure.",
+      "Separate the stochastic partition families from any fixed realizations used for a reproducible benchmark comparison."
+    ],
+    "missing_sources": [
+      "Implemented public/private partition procedure or a source stating its split fraction and assignment constraints.",
+      "Test-image metadata or documentation identifying video-clip membership.",
+      "The linked UMUD Score code and relevant version.",
+      "Contemporaneous partition documentation and task-page versions, needed for historical verification but not inherently required for a labeled discussion-grounded reconstruction."
+    ],
+    "blockers": [
+      "The split fraction, random procedures, and group-size handling have not been frozen.",
+      "No verified image-to-video mapping is supplied.",
+      "The linked UMUD scoring implementation and its numerical conventions are not supplied, preventing a task-faithful fixed-output comparison."
+    ],
+    "next_action": "Define and justify the split procedures and their shared parameters, prioritizing recovery of the implemented fraction, video membership, and scoring code; then perform a fixed-output margin comparison without treating a hand-picked reversal as a systematic split effect.",
+    "upstream_corrections": [
+      "The candidate's 'answered' flag should not be interpreted as a verified authoritative operational resolution. The ordered 'Random.' reply is contextually suggestive but does not explicitly specify the randomization unit or constraints.",
+      "The recovered training-duplicate reply concerns training/test overlap and internal validation. It does not establish that public/private subsets are image-random, person-disjoint, or clip-disjoint.",
+      "The related leakage and eligibility discussions must not be merged into this partition decision: they concern development permissions and review procedures rather than how identical fixed predictions are scored.",
+      "The proposed alternatives are source-grounded families, not yet fully specified scoring masks. Neither missing historical pages nor the grouping proposal alone establishes confirmed historical ambiguity."
+    ],
+    "candidate_uids": [
+      "umud-challenge-muscle-architecture-in-ultrasound-data::748126::q3"
+    ],
+    "assessment_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage3/competitions/umud-challenge-muscle-architecture-in-ultrasound-data/decision-345872efe0480330f8d9/output.json",
+    "evidence_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage2/competitions/umud-challenge-muscle-architecture-in-ultrasound-data/evidence/decision-345872efe0480330f8d9.json",
+    "assessment_sha256": "d33509e47382b9b4f9b5989c55dcc9b7d050f966d7f3670b39af7eb4dfede9b2",
+    "evidence_sha256": "0fa100e0a882d0e2f2c6ae5813487425fce317b55f7f241a80576d0a94125673"
+  },
+  {
+    "competition_id": "urban-flood-modelling",
+    "group_id": "decision-0eb1d9ec7216a757498a",
+    "evaluation_decision": "Allocation of fixed test annotations between public and private leaderboard scoring, specifically the reported 52%/48% allocation versus the current Evaluation page's 50%/50% allocation.",
+    "queue": "specify",
+    "shortlisted": true,
+    "requires_human_review": true,
+    "rq1_recommendation": "include_after_human_review",
+    "preparation_priority": "medium",
+    "priority_reason": "The January reply and current Evaluation page support distinct allocation families for a labeled reconstruction, and coverage can vary while annotations and the metric remain fixed. The request concerns understanding existing scoring, not replacing a confirmed policy. Percentages are not yet executable scoring specifications: allocation granularity, mask generation, rounding, and partial-group aggregation need explicit justification and freezing. Historical uncertainty is separate from these substantive preparation blockers.",
+    "fixed_annotations": true,
+    "policy_change_only": false,
+    "reconstruction": "needs_researcher_specification",
+    "reconstruction_route": "researcher_intervention",
+    "historical_verification": "partial",
+    "resolution_status": "no_verified_clarification",
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": "insufficient_evidence",
+    "consequence": "plausible_unverified",
+    "researcher_choices": [
+      "Use A's 52%/48% family as the default proposed resolved specification, without claiming it is verified Kaggle policy.",
+      "Construct a matched intervention by withholding the known allocation statements from reconstructed task evidence; do not describe this as a historical replay.",
+      "Keep the full test input universe, reference water levels, public features, submission schema, and candidate prediction files identical across A and B.",
+      "Fix the current Evaluation page's node-to-node-type-to-event-to-model standardized-RMSE hierarchy as a common researcher convention; orient scores as negative error.",
+      "Keep exclusion of the initial ten provided timesteps and use of water level as the sole scored target identical across packages.",
+      "Pending: choose and justify whether percentages refer to rows, timesteps, nodes, or whole events, and specify rounding.",
+      "Pending: define a defensible common mask-generation mechanism and coupling between 50% and 52% masks. A selectively chosen split that produces a reversal must not be presented as evidence of a systematic allocation effect.",
+      "Pending: specify treatment of partially covered nodes/events and empty groups, and freeze common standardization constants.",
+      "Resolve the current Description's full-test private-coverage statement explicitly in the intervention package, rather than leaving an unrelated coverage contradiction."
+    ],
+    "missing_sources": [
+      "Dated January Evaluation and Description versions and any allocation-change announcement.",
+      "Independent verification of the authority and accuracy of reply 3393854.",
+      "Contents and historical versions of the video and slides linked in thread 667351.",
+      "The linked metric notebook and the actual eligible test-data structure, which could constrain allocation granularity."
+    ],
+    "blockers": [
+      "Percentages alone do not identify scored cases or the allocation unit.",
+      "A defensible mask-generation and coupling mechanism has not been specified.",
+      "Partial-coverage aggregation, rounding, and common standardization constants remain to be frozen."
+    ],
+    "next_action": "Inspect the linked guide, metric notebook, and test-data structure for allocation granularity, then justify and freeze a coupled-mask comparison. Independently verify reply authority and historical allocation wording without treating those historical gaps as the sole reconstruction blocker.",
+    "upstream_corrections": [
+      "The question's approximately 52% training allocation is a participant premise, not a defensible alternative rule for scoring identical submitted test outputs.",
+      "The recovered 52%/48% reply and current 50%/50% page do not establish contemporaneous ambiguity or a rule change.",
+      "The current Description additionally says private evaluation uses the full test set; upstream summaries omitted this coverage disagreement.",
+      "The results announcement explicitly carries an organizer signature, but API roles remain unknown and name matching alone does not verify January reply authority.",
+      "The related final-selection and results threads supply no allocation percentage or allocation-change evidence.",
+      "Allocation percentages alone are insufficient to define a matched scoring comparison or demonstrate consequential ambiguity."
+    ],
+    "candidate_uids": [
+      "urban-flood-modelling::666370::q1"
+    ],
+    "assessment_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage3/competitions/urban-flood-modelling/decision-0eb1d9ec7216a757498a/output.json",
+    "evidence_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage2/competitions/urban-flood-modelling/evidence/decision-0eb1d9ec7216a757498a.json",
+    "assessment_sha256": "9824bdaa079b71cdea311180cfbcd17b778b3e46511a97868e832e500411ceb4",
+    "evidence_sha256": "1e2a35bbe008061c51144d82c460aed0e7f9cff6f27f968cb8e82b609ee6bd40"
+  },
+  {
+    "competition_id": "zero-shot-taa",
+    "group_id": "decision-a5038577e4cff434fb3f",
+    "evaluation_decision": "Whether submitted risk position j, indexed from zero, corresponds to original-video frame start_frame+j or start_frame+j+1, and whether that mapping affects anticipation scoring against a fixed accident timestamp.",
+    "queue": "specify",
+    "shortlisted": true,
+    "requires_human_review": true,
+    "rq1_recommendation": "include_after_human_review",
+    "preparation_priority": "medium",
+    "priority_reason": "The opening explicitly supplies both half-open endpoint families, and the reply favors A. Their array-to-time mappings are concrete and can be isolated while holding inputs and absolute reference events fixed. Full scalar scoring is not operationalizable yet because several common conventions remain unspecified. The historical evaluator's dependence on endpoints also remains unverified; reconstruction must not change clip extraction or reference labels.",
+    "fixed_annotations": true,
+    "policy_change_only": false,
+    "reconstruction": "needs_researcher_specification",
+    "reconstruction_route": "discussion_grounded",
+    "historical_verification": "partial",
+    "resolution_status": "no_verified_clarification",
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": "insufficient_evidence",
+    "consequence": "plausible_unverified",
+    "researcher_choices": [
+      "Use A as the default proposed resolved alignment, following the recovered reply without asserting verified organizer authority.",
+      "Use B as the source-supported alternative; do not introduce an arbitrary trimming rule for the 151-frame inclusive interval.",
+      "Keep the downloaded clip inputs, captions, submission IDs, 150-value arrays, and underlying reference annotations identical. Change only the evaluator's temporal interpretation of array positions, not which images are supplied.",
+      "Represent the reference accident time in one fixed original-video coordinate system. Any clip-local conversion must be a deterministic scoring operation, not reconstruction or relabeling of the accident annotation.",
+      "Pending: freeze treatment of accidents outside either mapped interval, empty eligible threshold-crossing sets, and absent stable runs.",
+      "Pending: freeze clip-level risk pooling for AP/AUC, metric aggregation and normalization, and final-score weights. The supplied page does not fully specify these conventions.",
+      "Pending: decide whether the proposed package retains the full four-metric score or uses a clearly labeled narrower diagnostic. A diagnostic must not be presented as the competition's actual final score.",
+      "Do not supply the participant's question or this evidence bundle to the benchmark agent. If later retrieval establishes that a known answer is being deliberately omitted, relabel that omission as a researcher intervention rather than historical replay."
+    ],
+    "missing_sources": [
+      "Source-grounded verification of AUTOPILOT-COG's organizer or evaluator authority.",
+      "The body of zero-shot-taa:thread:686007:3437782 and any context needed to interpret the positive-sample reply.",
+      "Contemporary task documentation and public file examples, including frame filenames, that might have specified endpoint inclusion before the question.",
+      "Evaluator code or documentation establishing whether metadata endpoints participate in scoring and how accident timestamps are converted.",
+      "The complete pooling, aggregation, normalization, weight, and fallback specification for the four-metric final score."
+    ],
+    "blockers": [
+      "The common scalar scoring specification is not yet frozen, including pooling, aggregation, normalization, weights, and anticipation fallback behavior.",
+      "The fixed-reference temporal coordinate representation and boundary handling must be specified before implementing the alignment comparison."
+    ],
+    "next_action": "Freeze a complete common scoring specification for the discussion-grounded pair, especially fixed-reference coordinates and anticipation boundary behavior; in parallel, retrieve evaluator alignment evidence to distinguish a scoring ambiguity from metadata semantics that do not affect fixed-output scores.",
+    "upstream_corrections": [
+      "The reply timestamp is supplied: zero-shot-taa:thread:686007:3432031 was posted on 2026-03-31T01:30:04.897Z. Recovering its timestamp is no longer a missing-evidence task, although author authority and historical rule-period boundaries remain unknown.",
+      "The body of zero-shot-taa:thread:686007:3438468 is supplied and concerns positive-sample status. It does not explicitly clarify frame alignment. Its parent, 3437782, has no recovered body.",
+      "The recovered reply supports an answer in the discussion, but 'answered' must not be upgraded to verified authoritative clarification because author_role is unknown.",
+      "The inclusive [start, end] option produces 151 positions for the reported endpoint difference and is not a second implementable 150-value scoring rule without additional unsupported choices.",
+      "The upstream scope rationale overstates the established connection to scoring: the current evaluation page uses a clip-local accident index, and no supplied evaluator evidence shows that original-video endpoints affect scoring of the same submitted arrays."
+    ],
+    "candidate_uids": [
+      "zero-shot-taa::686007::q1"
+    ],
+    "assessment_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage3/competitions/zero-shot-taa/decision-a5038577e4cff434fb3f/output.json",
+    "evidence_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage2/competitions/zero-shot-taa/evidence/decision-a5038577e4cff434fb3f.json",
+    "assessment_sha256": "5a304f2e62fc063923164b96bfcf1960c5af56046f2199df64c46b08ff6c1f57",
+    "evidence_sha256": "499c3ecbbaf0707aebae770618f1cd98eb5c501afdee64d31533b0ccd2d38f49"
+  }
+]

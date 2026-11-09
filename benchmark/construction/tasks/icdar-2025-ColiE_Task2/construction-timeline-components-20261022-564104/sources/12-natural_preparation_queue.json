@@ -1,0 +1,107 @@
+[
+  {
+    "schema_version": "preparation-plan.1.0",
+    "plan_id": "P01",
+    "rank": 1,
+    "title": "Tokopedia: micro versus macro F1",
+    "competition_id": "tokopedia-sentiment-analysis",
+    "source_group_id": "decision-4edeb422deb5b262b022",
+    "source_thread_ids": [
+      "518873"
+    ],
+    "track": "discussion_grounded",
+    "preparation_disposition": "ready_to_start_preparation",
+    "readiness_definition": "The scoring comparison and researcher choices are specified. This is design readiness, not runnable readiness, historical confirmation or empirical validation.",
+    "satisfies_original_stage3_ready_to_prepare": true,
+    "source_relationship": "Micro/macro/weighted are explicitly named by the participant; reply chooses micro. Historical completeness is unknown. The micro/macro pair is operationalized without requiring proof of historical omission; no natural-historical confirmation is claimed.",
+    "comparison": {
+      "changed_factor": "Class averaging",
+      "fixed_annotations": true,
+      "same_test_inputs": true,
+      "same_valid_outputs": true,
+      "shared_conventions": [
+        "Use exactly the same source inputs, reference annotation files Y, row/object identifiers and valid submitted artifacts P/Q for A and B. Hash these files once acquired; do not regenerate labels.",
+        "Align tabular rows by unique explicit IDs unless a plan states otherwise. Require complete unique ID coverage, finite numeric outputs and the identical admission checks for A/B.",
+        "Evaluate the complete frozen cohort listed in the preparation manifest, not a newly sampled public/private partition. Preserve any original known split as metadata; do not claim the chosen cohort reproduces Kaggle hidden scoring.",
+        "The source/researcher bundle stays outside the benchmark agent context. A resolved task adds the exact A rule; an alternative resolved task adds B. No question thread or assessment is supplied to the agent.",
+        "No tie-breaking by upload date, notebook quality, prizes or model provenance enters these score comparisons. Compare oriented scores and report ties as ties.",
+        "All specified constants/edge conventions below are researcher choices unless explicitly attributed. Asset acquisition, implementation and task-output validation remain preparation work; none has been executed here.",
+        "C is the fixed class-token catalog shipped with the sourced classification data. Preserve the exact tokens/encoding; do not translate Bad to positive, or invent an alias mapping. Obtain catalog metadata during preparation and reject unknown labels.",
+        "Use every class in C, including a catalog class absent from Y. For class c, F1_c = 2 TP_c/(2 TP_c+FP_c+FN_c), with value0 if denominator0. Compute counts globally over the common cohort.",
+        "Micro F1 pools TP/FP/FN before division; macro F1 gives every catalog class equal weight; support-weighted F1 uses n_c/N. Use no positive-class shortcut, smoothing or threshold conversion for hard-label predictions.",
+        "Common admission predicate: accuracy(P;Y)>accuracy(B0;Y) for the same frozen source baseline predictions B0 on the same frozen cohort; apply identically to A/B. Preserve notebook obligations without introducing a notebook-quality ranking component."
+      ],
+      "rule_A": "S_A = micro F1 over C, using pooled global counts and zero if pooled denominator0.",
+      "rule_B": "S_B = sum_{c in C} F1_c / |C|.",
+      "score_orientation": "Both rules above are oriented higher is better."
+    },
+    "researcher_specification": {
+      "status": "frozen_for_this_proposal",
+      "choices": [
+        "C is the fixed class-token catalog shipped with the sourced classification data. Preserve the exact tokens/encoding; do not translate Bad to positive, or invent an alias mapping. Obtain catalog metadata during preparation and reject unknown labels.",
+        "Use every class in C, including a catalog class absent from Y. For class c, F1_c = 2 TP_c/(2 TP_c+FP_c+FN_c), with value0 if denominator0. Compute counts globally over the common cohort.",
+        "Micro F1 pools TP/FP/FN before division; macro F1 gives every catalog class equal weight; support-weighted F1 uses n_c/N. Use no positive-class shortcut, smoothing or threshold conversion for hard-label predictions.",
+        "Common admission predicate: accuracy(P;Y)>accuracy(B0;Y) for the same frozen source baseline predictions B0 on the same frozen cohort; apply identically to A/B. Preserve notebook obligations without introducing a notebook-quality ranking component."
+      ],
+      "remaining_semantic_choices": [],
+      "resolved_rule": "A"
+    },
+    "agent_package": {
+      "ambiguous": "Use all saved task pages with their generic F1 wording and the same original data/output contract. Preserve accuracy-baseline admission and notebook obligations. Supply the exact class-token catalog when assets are prepared. Do not add a researcher A/B menu, participant question or later discussion reply. No saved task-page averaging answer is deleted.",
+      "resolved_A": "Same package with this added sentence: S_A = micro F1 over C, using pooled global counts and zero if pooled denominator0.",
+      "resolved_B": "Same package with this added sentence: S_B = sum_{c in C} F1_c / |C|.",
+      "original_information_handling": "Preserve the saved F1 wording, CSV structure, accuracy-baseline requirement and notebook requirement as task context. Assess the automatic F1 component only. Baseline admission is the same condition for A/B; a frozen baseline artifact/score is an acquisition dependency, not a changed rule. No saved averaging answer is removed from task pages; the later discussion reply stays in researcher evidence."
+    },
+    "intervention_log": [],
+    "historical_claim": {
+      "confirmed_natural_ambiguity": false,
+      "verified_organizer_resolution": false,
+      "original_assessment_path": "Ambig-DS-v3/RQ1/reports/manual-community-2024-20261020T201500Z/stage3/tokopedia-sentiment-analysis/decision-4edeb422deb5b262b022.json",
+      "original_disposition": "needs_researcher_specification",
+      "original_reason": "Strong explicit three-way averaging question and micro reply; plausible aggregation consequence, but pending shared conventions and source audit prevent preparation readiness."
+    },
+    "source_evidence": [
+      {
+        "source_id": "tokopedia-sentiment-analysis:thread:518873:opening",
+        "quote": "F1 Score Metric, Micro, Macro, or Weighted?\n\n<p>Halo kak, untuk average-nya sendiri pakai yang mana ya?</p>",
+        "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/tokopedia-sentiment-analysis/threads/518873.json",
+        "supports": "Recovered question/reply motivating this decision; proposed variant rules are separately labeled."
+      },
+      {
+        "source_id": "tokopedia-sentiment-analysis:thread:518873:2911981",
+        "quote": "<p>Untuk averagenya pakai yang micro ya </p>",
+        "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/tokopedia-sentiment-analysis/threads/518873.json",
+        "supports": "Recovered question/reply motivating this decision; proposed variant rules are separately labeled."
+      },
+      {
+        "source_id": "tokopedia-sentiment-analysis:page:2:Evaluation",
+        "source_path": "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/normalized/tokopedia-sentiment-analysis/task.json",
+        "quote": "Models will be evaluated based on their accuracy in predicting the correct sentiment. A leaderboard will be maintained to track participants' performance throughout the competition. The evaluation metric will be the F1 score, which balances precision and recall, providing a robust measure of model performance.\n\n---\n\nSubmissions are evaluated on not only by the score but by the notebook itself.\n\n\n## Submission File\nFor each ID in the test set, you must predict a probability for the TARGET variable. The file should contain a header and have the following format:\n\n    id,Review_Status\n    2,Bad\n    5,Bad\n    6,Bad\n    etc.",
+        "supports": "Current task specification; not proof of pre-question availability."
+      }
+    ],
+    "evidence_bundle_path": "Ambig-DS-v3/RQ1/reports/manual-community-2024-20261020T201500Z/evidence/tokopedia-sentiment-analysis/decision-4edeb422deb5b262b022.json",
+    "evidence_bundle_sha256": "c118e002a0bbd130435e0db9fe50b73ebe773dfb16d695fe98cefb1d29adb3f5",
+    "consequence": {
+      "status": "plausible_unverified",
+      "mechanism": "Class-specific errors can trade off; pooled accuracy-equivalent micro F1 and equal-class macro F1 can prefer different classifiers. No class imbalance or reversal is asserted as measured.",
+      "empirical_check": "After source assets and valid saved outputs are acquired, score identical P/Q under A/B, retain unchanged Y/input/output hashes, and compare sign(S_A(P)-S_A(Q)) with sign(S_B(P)-S_B(Q)); report both margins. Do not claim a reversal until measured. If the relevant case variation is absent, deprioritize this plan rather than synthesizing evidence.",
+      "experiments_performed": false,
+      "executable_witness_constructed": false
+    },
+    "missing_assets": [
+      "Original test inputs, exact class-token catalog, reference labels, valid hard-label submissions and original baseline admission artifact/score."
+    ],
+    "semantic_blockers": [],
+    "preparation_steps": [
+      "Recover the named existing data/annotation assets and record licenses/availability; do not manufacture hidden labels.",
+      "Implement the exact shared contract and both symbolic rules above in an isolated preparation folder.",
+      "Freeze common public task context and class/row/object catalogs; keep researcher evidence private.",
+      "Validate identical inputs, Y and output admissibility across packages; run the proposed task-output comparison only in a separately authorized preparation step.",
+      "Publish acceptance/drop decision with measured margins and all unrecovered-asset limitations."
+    ],
+    "candidate_thread_ids": [
+      "518873"
+    ]
+  }
+]

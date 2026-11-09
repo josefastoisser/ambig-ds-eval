@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "competition_id": "prediction-interval-competition-ii-house-price",
+  "decision": "no_candidate_found",
+  "coverage_limitations": [
+    "Task documents are incomplete current snapshots with unknown historical wording and availability.",
+    "Discussion coverage is reported complete for the supplied current API content; historical edits, deletions, and author roles are not recoverable.",
+    "Linked discussions, notebooks, public data, and external resources are not included."
+  ],
+  "candidates": [],
+  "exclusion_summary": "The discussion analyzes a CV–leaderboard gap through temporal distribution differences and validation strategies. Its question about whether future data could explain the gap is a hypothesis about model performance, not a request to clarify which examples are scored or how the evaluator computes scores. Replies offer praise and modeling observations, with no evaluation-specification clarification requests."
+}

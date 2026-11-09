@@ -1,0 +1,59 @@
+{
+  "competition_id": "wine-quality-good-vs-bad-team",
+  "thread_id": "450288",
+  "discussion": [
+    {
+      "thread_id": "450288",
+      "comment_id": "opening",
+      "source_id": "wine-quality-good-vs-bad-team:thread:450288:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/wine-quality-good-vs-bad-team/discussion/450288",
+      "created_at": "2023-10-23T20:01:17.140Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-31T15:41:27.355749+00:00",
+      "author_name": "Shane Simon",
+      "author_role": "unknown",
+      "text": "Model selection\n\n<p>Interestingly, when I tested my baselines in this <a href=\"https://www.kaggle.com/m000sey/wine-eda-w-model-baseline\" target=\"_blank\">notebook</a>, I found that RandomForestClassifier and ExtraTreesClassifier have the best scores, but XGB gave me the best baseline score on the leaderboard. <strong>Note:</strong> I haven't tuned any hyperparameters yet.</p>\n<p>What models have y'all tested so far? And which ones do you expect to perform well on these data? </p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "450288",
+      "comment_id": "2496198",
+      "source_id": "wine-quality-good-vs-bad-team:thread:450288:2496198",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/wine-quality-good-vs-bad-team/discussion/450288#comment-2496198",
+      "created_at": "2023-10-23T20:10:47.723Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-31T15:41:27.355749+00:00",
+      "author_name": "George Tyler",
+      "author_role": "unknown",
+      "text": "<p>I found similar except for me it was the other way round - Random Forest performed best on the test data but XGB was best in my notebook but the difference was very small. I think XGB had the best F1 score for me which seems like it might be a more appropriate competition metric..</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "450288",
+      "comment_id": "2496201",
+      "source_id": "wine-quality-good-vs-bad-team:thread:450288:2496201",
+      "parent_comment_id": "2496198",
+      "url": "https://www.kaggle.com/competitions/wine-quality-good-vs-bad-team/discussion/450288#comment-2496201",
+      "created_at": "2023-10-23T20:12:03.823Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-31T15:41:27.355749+00:00",
+      "author_name": "Shane Simon",
+      "author_role": "unknown",
+      "text": "<p>Ah I was using the AUC ROC score… maybe I should take another look at the models with the F1</p>",
+      "body_available": true
+    }
+  ],
+  "raw_pages": [
+    "raw/wine-quality-good-vs-bad-team/threads/450288/000001.json"
+  ],
+  "coverage": {
+    "discussion_complete": true,
+    "api_pagination_complete": true,
+    "historical_completeness": "unknown",
+    "reported_comment_count": 2,
+    "comments_recovered": 2,
+    "notes": "Current API content; edits/deletions and organizer roles are not recoverable from this endpoint."
+  }
+}

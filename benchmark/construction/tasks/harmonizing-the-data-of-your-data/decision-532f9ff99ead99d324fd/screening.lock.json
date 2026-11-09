@@ -1,0 +1,181 @@
+{
+  "competition_id": "harmonizing-the-data-of-your-data",
+  "files": [
+    {
+      "path": "stage3/competitions/harmonizing-the-data-of-your-data/decision-532f9ff99ead99d324fd/input.json",
+      "sha256": "5d517dbb961a12f721dae49e1ca6f6b7466769c66939e4afb5538be40269fe55",
+      "snapshot": "sources/screening/stage3/competitions/harmonizing-the-data-of-your-data/decision-532f9ff99ead99d324fd/input.json"
+    },
+    {
+      "path": "stage3/competitions/harmonizing-the-data-of-your-data/decision-532f9ff99ead99d324fd/output.json",
+      "sha256": "bd97a81cc07b1be8f5b10d8e03f2d263e19b5b6816a1e7fe875bdce1eeddc600",
+      "snapshot": "sources/screening/stage3/competitions/harmonizing-the-data-of-your-data/decision-532f9ff99ead99d324fd/output.json"
+    },
+    {
+      "path": "stage3/competitions/harmonizing-the-data-of-your-data/decision-532f9ff99ead99d324fd/state.json",
+      "sha256": "f7e285170a5cb0aa801f10941f6a0befaa7b8017dc27739eabfc7ce4f8a6439c",
+      "snapshot": "sources/screening/stage3/competitions/harmonizing-the-data-of-your-data/decision-532f9ff99ead99d324fd/state.json"
+    },
+    {
+      "path": "stage3/competitions/harmonizing-the-data-of-your-data/decision-7bd8550610459e847815/input.json",
+      "sha256": "0eb0cb0decb4abb1f46a179d31ddd2a3a1e7e82b69cd42b7242ccabd349db2d4",
+      "snapshot": "sources/screening/stage3/competitions/harmonizing-the-data-of-your-data/decision-7bd8550610459e847815/input.json"
+    },
+    {
+      "path": "stage3/competitions/harmonizing-the-data-of-your-data/decision-7bd8550610459e847815/output.json",
+      "sha256": "83778051ed7ce3a49b7f3c972582153941bd1f3b303eb8519665eb4a214caf18",
+      "snapshot": "sources/screening/stage3/competitions/harmonizing-the-data-of-your-data/decision-7bd8550610459e847815/output.json"
+    },
+    {
+      "path": "stage3/competitions/harmonizing-the-data-of-your-data/decision-7bd8550610459e847815/state.json",
+      "sha256": "5f73276ac59952e05517654afcfd31e1916786a618a8442d045d5a90454d025c",
+      "snapshot": "sources/screening/stage3/competitions/harmonizing-the-data-of-your-data/decision-7bd8550610459e847815/state.json"
+    },
+    {
+      "path": "stage2/competitions/harmonizing-the-data-of-your-data/evidence/decision-532f9ff99ead99d324fd.json",
+      "sha256": "5d517dbb961a12f721dae49e1ca6f6b7466769c66939e4afb5538be40269fe55",
+      "snapshot": "sources/screening/stage2/competitions/harmonizing-the-data-of-your-data/evidence/decision-532f9ff99ead99d324fd.json"
+    },
+    {
+      "path": "stage2/competitions/harmonizing-the-data-of-your-data/evidence/decision-7bd8550610459e847815.json",
+      "sha256": "0eb0cb0decb4abb1f46a179d31ddd2a3a1e7e82b69cd42b7242ccabd349db2d4",
+      "snapshot": "sources/screening/stage2/competitions/harmonizing-the-data-of-your-data/evidence/decision-7bd8550610459e847815.json"
+    },
+    {
+      "path": "stage2/competitions/harmonizing-the-data-of-your-data/input.json",
+      "sha256": "15498660414298ac5ce4871bf9248d918ebd0d1cc09f8fb33d6eadf0034d4af4",
+      "snapshot": "sources/screening/stage2/competitions/harmonizing-the-data-of-your-data/input.json"
+    },
+    {
+      "path": "stage2/competitions/harmonizing-the-data-of-your-data/output.json",
+      "sha256": "ed62bc10d1cea657766b2b9ba532ab2967d3bff836d9e8095ae2620ab9a0749c",
+      "snapshot": "sources/screening/stage2/competitions/harmonizing-the-data-of-your-data/output.json"
+    },
+    {
+      "path": "stage2/competitions/harmonizing-the-data-of-your-data/state.json",
+      "sha256": "fc532f8a845a5a8fd632286a04f03dec0106083ea6f0796204ae14b985e76d47",
+      "snapshot": "sources/screening/stage2/competitions/harmonizing-the-data-of-your-data/state.json"
+    },
+    {
+      "path": "stage2/competitions/harmonizing-the-data-of-your-data/groups.json",
+      "sha256": "5511dc7bc4e6691c9e492a0c3cc7ed0aaa6c95025c6183b4721979d19e78a9e8",
+      "snapshot": "sources/screening/stage2/competitions/harmonizing-the-data-of-your-data/groups.json"
+    },
+    {
+      "path": "stage2/competitions/harmonizing-the-data-of-your-data/candidates.json",
+      "sha256": "0fc77b35301bb59465f27250ac683eac66b9a91b7935bdf69145931ab6ba423c",
+      "snapshot": "sources/screening/stage2/competitions/harmonizing-the-data-of-your-data/candidates.json"
+    },
+    {
+      "path": "stage1/threads/harmonizing-the-data-of-your-data/670893/input.json",
+      "sha256": "fa659a68549978697bf9958f129faf14ceb1d05ed3d61dd8fc2d64268f224287",
+      "snapshot": "sources/screening/stage1/threads/harmonizing-the-data-of-your-data/670893/input.json"
+    },
+    {
+      "path": "stage1/threads/harmonizing-the-data-of-your-data/670893/output.json",
+      "sha256": "e835c486a9afee5788bb16fe9248f91976fd4a59d3ec8f861f789e8b975f9437",
+      "snapshot": "sources/screening/stage1/threads/harmonizing-the-data-of-your-data/670893/output.json"
+    },
+    {
+      "path": "stage1/threads/harmonizing-the-data-of-your-data/670893/state.json",
+      "sha256": "d74811df21edf458977511eab56a209f2ca1cbae5a1cd265c6941274fe9a4948",
+      "snapshot": "sources/screening/stage1/threads/harmonizing-the-data-of-your-data/670893/state.json"
+    },
+    {
+      "path": "stage1/threads/harmonizing-the-data-of-your-data/674908/input.json",
+      "sha256": "899768aa78e3f1f8466dde5325cbe141e654e212be701f6529126f8870e40a39",
+      "snapshot": "sources/screening/stage1/threads/harmonizing-the-data-of-your-data/674908/input.json"
+    },
+    {
+      "path": "stage1/threads/harmonizing-the-data-of-your-data/674908/output.json",
+      "sha256": "1c897b3960008540cb26599911de7e25c8e0da39bab0da8f3654f5e5383d90b9",
+      "snapshot": "sources/screening/stage1/threads/harmonizing-the-data-of-your-data/674908/output.json"
+    },
+    {
+      "path": "stage1/threads/harmonizing-the-data-of-your-data/674908/state.json",
+      "sha256": "183a58d09b321758d8fbbab59e81107578ad46ed84c4faaf5b95ab4551625749",
+      "snapshot": "sources/screening/stage1/threads/harmonizing-the-data-of-your-data/674908/state.json"
+    },
+    {
+      "path": "stage1/threads/harmonizing-the-data-of-your-data/680135/input.json",
+      "sha256": "307c8e21002c4e78c658b743fab97c395422a54dd30c0f5a44c0a535ae2af20f",
+      "snapshot": "sources/screening/stage1/threads/harmonizing-the-data-of-your-data/680135/input.json"
+    },
+    {
+      "path": "stage1/threads/harmonizing-the-data-of-your-data/680135/output.json",
+      "sha256": "610c0574f6fb77944da93a7f492d57b8d32dc971719d048023b3ec16deb1c888",
+      "snapshot": "sources/screening/stage1/threads/harmonizing-the-data-of-your-data/680135/output.json"
+    },
+    {
+      "path": "stage1/threads/harmonizing-the-data-of-your-data/680135/state.json",
+      "sha256": "a132c3d16fe2f0b1ef7bd88d356d7715672e8952f63db3f15f23fba2ba2209de",
+      "snapshot": "sources/screening/stage1/threads/harmonizing-the-data-of-your-data/680135/state.json"
+    },
+    {
+      "path": "stage1/threads/harmonizing-the-data-of-your-data/683992/input.json",
+      "sha256": "4b5a2e3337a59ca07720b48ec26035df3d2f1037f12d4c4ea4df9d2f54e90ff4",
+      "snapshot": "sources/screening/stage1/threads/harmonizing-the-data-of-your-data/683992/input.json"
+    },
+    {
+      "path": "stage1/threads/harmonizing-the-data-of-your-data/683992/output.json",
+      "sha256": "016c8da870dbc92b73dba4c1d1724f7c176ccbe2c1317c5c55861ea76ed32b0d",
+      "snapshot": "sources/screening/stage1/threads/harmonizing-the-data-of-your-data/683992/output.json"
+    },
+    {
+      "path": "stage1/threads/harmonizing-the-data-of-your-data/683992/state.json",
+      "sha256": "54077bbb6ece70b9333316ea4edc0f50be0e60cbe78933e4becafb47e423e68c",
+      "snapshot": "sources/screening/stage1/threads/harmonizing-the-data-of-your-data/683992/state.json"
+    },
+    {
+      "path": "stage1/threads/harmonizing-the-data-of-your-data/686554/input.json",
+      "sha256": "a2ce251ee963110dbba859d2c3a09229eab3fb270e238ea0ea9b46f4546ac33d",
+      "snapshot": "sources/screening/stage1/threads/harmonizing-the-data-of-your-data/686554/input.json"
+    },
+    {
+      "path": "stage1/threads/harmonizing-the-data-of-your-data/686554/output.json",
+      "sha256": "c04f3049fab66f4c40a54dc45d9072658c03e2146694f2284dd985a1dc52b137",
+      "snapshot": "sources/screening/stage1/threads/harmonizing-the-data-of-your-data/686554/output.json"
+    },
+    {
+      "path": "stage1/threads/harmonizing-the-data-of-your-data/686554/state.json",
+      "sha256": "de21ff69753724622eaf11b2bc8db8e11b20d280b01a1a159ec254d8f5aed4de",
+      "snapshot": "sources/screening/stage1/threads/harmonizing-the-data-of-your-data/686554/state.json"
+    },
+    {
+      "path": "stage1/threads/harmonizing-the-data-of-your-data/688827/input.json",
+      "sha256": "5320c2eb1bbca232d65e438fe34fe39f29e771d8421369b79d46cb732b73e066",
+      "snapshot": "sources/screening/stage1/threads/harmonizing-the-data-of-your-data/688827/input.json"
+    },
+    {
+      "path": "stage1/threads/harmonizing-the-data-of-your-data/688827/output.json",
+      "sha256": "01365b51d19c9bc2986b57ba3b526d997e04df914837690edd7dad9b0178daa0",
+      "snapshot": "sources/screening/stage1/threads/harmonizing-the-data-of-your-data/688827/output.json"
+    },
+    {
+      "path": "stage1/threads/harmonizing-the-data-of-your-data/688827/state.json",
+      "sha256": "52df49394a7d367e3fc873099963ada2a645cf2cc2ff98a7b2ca7bc8f6d84ec9",
+      "snapshot": "sources/screening/stage1/threads/harmonizing-the-data-of-your-data/688827/state.json"
+    },
+    {
+      "path": "stage1/threads/harmonizing-the-data-of-your-data/694356/input.json",
+      "sha256": "49c017c04b857c8fda4f0ec557cc57f6ccb2b2d3999c7e4945bb84db06457639",
+      "snapshot": "sources/screening/stage1/threads/harmonizing-the-data-of-your-data/694356/input.json"
+    },
+    {
+      "path": "stage1/threads/harmonizing-the-data-of-your-data/694356/output.json",
+      "sha256": "7cd93fa25d6a38140359f8a5012108e5139339e45ca3a33f231bd6cd2d7f564e",
+      "snapshot": "sources/screening/stage1/threads/harmonizing-the-data-of-your-data/694356/output.json"
+    },
+    {
+      "path": "stage1/threads/harmonizing-the-data-of-your-data/694356/state.json",
+      "sha256": "0a8c22607d3995de2012196387754d4d53d732621b970f8cabf275ac93769b5d",
+      "snapshot": "sources/screening/stage1/threads/harmonizing-the-data-of-your-data/694356/state.json"
+    }
+  ],
+  "group_id": "decision-532f9ff99ead99d324fd",
+  "screening_run": "RQ1/results/community-2026-batch-05",
+  "selection": "Both completed Stage3 assessments and original bundles; active per-competition groups.json. No batch-wide queue/index mutation.",
+  "supporting_group_ids": [
+    "decision-7bd8550610459e847815"
+  ]
+}

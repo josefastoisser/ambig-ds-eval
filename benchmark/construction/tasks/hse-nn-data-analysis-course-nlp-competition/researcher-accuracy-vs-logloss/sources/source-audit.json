@@ -1,0 +1,13 @@
+{
+  "review_date": "2026-11-03",
+  "course_snapshot": "sources/task.json: task description, Evaluation and data description inspected. Log loss is explicit. Rules contain unrelated Disaster Tweets boilerplate and are not used as authority or as QQP licensing terms.",
+  "screening": "sources/groups.json: no decision groups. No Stage 3 assessment exists to read. This is a user-requested intervention, not a fabricated screened decision.",
+  "public_dataset_card": "https://huggingface.co/datasets/nyu-mll/glue",
+  "public_parquet_listing": "https://huggingface.co/datasets/nyu-mll/glue/blob/main/qqp/train-00000-of-00001.parquet",
+  "independent_primary_schema": "https://github.com/tensorflow/datasets/blob/master/docs/catalog/glue.md",
+  "semantic_label_instructions": "https://nyu-mll.github.io/GLUE-human-performance/qqp.html",
+  "findings": "QQP is semantic question equivalence. GLUE distribution has 363846 training and 40430 labeled validation rows with question1/question2/label/idx, matching local files. Human instructions distinguish equivalent meaning from merely similar wording. Public GLUE card refers users to original dataset licenses rather than granting one universal license.",
+  "recovery_limits": ["Live Kaggle Evaluation inaccessible; saved snapshot used", "Original Quora release page inaccessible", "GLUE FAQ live page JS-only; searchable primary FAQ states original licenses apply"],
+  "release_route": "Local deterministic reconstruction from supplied public parquet files. No unrestricted redistribution license inferred; original Quora conditions and external release review pending.",
+  "frozen_files": "Both raw hashes and copied course/index hashes recorded in construction.lock.json"
+}

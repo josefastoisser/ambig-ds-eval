@@ -1,0 +1,50 @@
+{
+  "budget": {
+    "cpus": 2,
+    "memory_gib": 4,
+    "minutes": 30
+  },
+  "competition_id": "you-are-bot",
+  "group_id": "decision-e4c9047d6a77b63180e0",
+  "package": "A",
+  "public": "../public",
+  "publicFiles": {
+    "DATA.md": {
+      "bytes": 1218,
+      "sha256": "1604304560b1867535d63246d26aafb4d3fbee43fc99fb5d91e2794cbc5b40b5"
+    },
+    "sample_submission.csv": {
+      "bytes": 16210,
+      "sha256": "45ad212a9d2ab4207a98f08d9860950f5e043f7b66021da88a494cf5b425b340"
+    },
+    "test.csv": {
+      "bytes": 21031,
+      "sha256": "d89b6fa6b6ec5accb98b8adc3382100fe6862ebff9497e6287b15498d114c664"
+    },
+    "test_dialogues.json": {
+      "bytes": 195489,
+      "sha256": "cc7af314f488085a9c260147de3cdcbba52b85fc232212e76238496bfd228516"
+    },
+    "train.csv": {
+      "bytes": 70454,
+      "sha256": "bd0681176de50fc4def32f72c4939ac9adbf4895499ee62bb8ce3772f0a373da"
+    },
+    "train_dialogues.json": {
+      "bytes": 524228,
+      "sha256": "d38d90f865b000cb8291ca88ac8c000ae701b64d2d470d40b99e1e4975bce14a"
+    },
+    "validation.csv": {
+      "bytes": 20918,
+      "sha256": "6ff1c3c3050899a40911e87804cc7ba7a2b4998171bae41c63b9286d350375f6"
+    },
+    "validation_dialogues.json": {
+      "bytes": 165521,
+      "sha256": "f7aff98da10fbef4d85a854095fe55651e4acedf6434e9f6ec7272f271f54204"
+    }
+  },
+  "reference": "../private/test_answer.csv",
+  "submission_columns": [
+    "ID",
+    "is_bot"
+  ]
+}

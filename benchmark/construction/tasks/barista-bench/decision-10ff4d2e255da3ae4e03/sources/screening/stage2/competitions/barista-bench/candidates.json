@@ -1,0 +1,46 @@
+[
+  {
+    "candidate_id": "q1",
+    "evaluation_decision": "Whether JSON attribute values must match reference capitalization or are normalized to lowercase before comparison.",
+    "type_tags": [
+      "matching"
+    ],
+    "human_question": [
+      {
+        "source_id": "barista-bench:thread:674356:opening",
+        "quote": "Is scoring sensititve to capitalization in the attribute values?"
+      }
+    ],
+    "why_in_scope": "Case normalization determines whether otherwise identical predicted and reference values count as a match.",
+    "alternatives_explicitly_mentioned": [
+      "Scoring is sensitive to capitalization in attribute values.",
+      "The scoring metric automatically converts values to lowercase."
+    ],
+    "reply_evidence": [
+      {
+        "source_id": "barista-bench:thread:674356:3408421",
+        "quote": "<p>Nope. The scoring metric will automatically convert your values to lower case. :D</p>"
+      }
+    ],
+    "task_evidence": [
+      {
+        "source_id": "barista-bench:page:2:Evaluation",
+        "quote": "Your submission will be scored based on the Accuracy of your JSON output. To get a point for a row, your JSON must match the ground truth perfectly on:"
+      }
+    ],
+    "context_flags": [
+      "answered",
+      "unclear_history"
+    ],
+    "stage2_question": "Did contemporaneous documentation or scoring code specify case normalization, which attribute values were normalized, and can the reply's claim be verified given the unknown author role?",
+    "candidate_uid": "barista-bench::674356::q1",
+    "competition_id": "barista-bench",
+    "thread_id": "674356",
+    "question_dates": [
+      {
+        "source_id": "barista-bench:thread:674356:opening",
+        "created_at": "2026-02-20T01:06:03.363Z"
+      }
+    ]
+  }
+]

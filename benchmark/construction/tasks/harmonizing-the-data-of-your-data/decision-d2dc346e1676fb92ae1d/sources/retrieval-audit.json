@@ -1,0 +1,16 @@
+{
+  "access": "Original saved competition terms restrict use to competition/noncommercial academic research and restrict redistribution to nonparticipants; local rebuild only.",
+  "authority": "Frozen handoff A_authority established=true applies narrowly to no-partial-credit reply semantics. Canonical age-only A is an adaptation; no original official scorer claimed.",
+  "downloads": 0,
+  "historical_ambiguity_confirmed": false,
+  "human_question": "thread683992,2026-03-23T09:55:14.812Z",
+  "intervention": "Withhold reply and binary-credit specification; age-only/rational parsing/matching/B proximity formula are disclosed researcher adaptations.",
+  "new_web_retrievals": 0,
+  "original_evaluator": "Linked original notebook/src/Scoring.py not recovered or inspected; not used or claimed as implementation authority.",
+  "paid_agent_runs": 0,
+  "reply": "3429317,2026-03-26T15:58:16.917Z,denies partial scoring",
+  "reply_role": "unknown; not independently identity-verified",
+  "route": "frozen_local_assets_only",
+  "screening_run": "RQ1/results/community-2026-batch-05",
+  "upstream": "Screening Stage3 reported no verified authority and incomplete scorer; handoff freezes operational choices and preserves those limits."
+}

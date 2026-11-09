@@ -1,0 +1,115 @@
+{
+  "competition_id": "cvpr-metafood-3d-food-reconstruction-challenge",
+  "thread_id": "507475",
+  "discussion": [
+    {
+      "thread_id": "507475",
+      "comment_id": "opening",
+      "source_id": "cvpr-metafood-3d-food-reconstruction-challenge:thread:507475:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/cvpr-metafood-3d-food-reconstruction-challenge/discussion/507475",
+      "created_at": "2024-05-26T01:25:08.171Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-20T16:03:31.102824+00:00",
+      "author_name": "metafood-cvpr",
+      "author_role": "unknown",
+      "text": "Phase 2 update\n\n<p>Thank you to everyone who participated in the Physically Informed 3D Food Reconstruction competition. We are now entering Phase 2 of the competition, where we will select the top 5 teams to submit their 3D object models. These models will be evaluated based on chamfer distance. The final score will be calculated by averaging the rankings from Phase 1 and Phase 2. In the event of a tie, the Phase 1 score will determine the final ranking.</p>\n<p>For the Phase 2 evaluation (for the top 5 teams), we were unable to find a fair and automatic way to align the pose between the submissions and the ground truth objects. Therefore, we are updating the evaluation procedure, and the winner announcement will be delayed to June 7th. The revised steps are as follows:</p>\n<ol>\n<li>Upload Models: Upload all 20 of your 3D models (.obj files named with the object ID) to a location where we can download them.</li>\n<li>Send Link: Send us the link to your models along with your team ID (or other ways to identify yourself) by May 27th, 11:59 PM AOE. Email: metafood.cvpr@gmail.com. If you encounter any issues, please post on the Kaggle discussion forum.</li>\n<li>Model Verification: We will check your models against your final Phase 1 submission to ensure they are the same models used in Phase 1. We will also visually inspect the models to ensure no team is violating the rules by submitting primitive objects such as spheres.</li>\n<li>Ground Truth Models: We will upload our ground truth 3D models, along with the script used to compute the final chamfer distance, on Kaggle by May 28th, 11:59 PM AOE.</li>\n<li>Align Models: Align the models yourself and prepare a transform matrix for each object you submitted. Your final chamfer distance score will be computed using your submitted models and transform matrices.</li>\n<li>Submit Transform Matrices: Send us your transform matrices by June 4th, 11:59 PM AOE.<br>\nWe will announce the winner on June 7th.</li>\n</ol>\n<p>Thank you for your understanding and cooperation.</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "507475",
+      "comment_id": "2839845",
+      "source_id": "cvpr-metafood-3d-food-reconstruction-challenge:thread:507475:2839845",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/cvpr-metafood-3d-food-reconstruction-challenge/discussion/507475#comment-2839845",
+      "created_at": "2024-05-27T18:19:44.963Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-20T16:03:31.102824+00:00",
+      "author_name": "Umair Haroon",
+      "author_role": "unknown",
+      "text": "<p>Thank you so much for organizing the challenge. We, the VolETA team, tried to submit our results (the 20 3D models) using Kaggle, but unfortunately, we can only upload CSV files. Instead, we send an email to <a href=\"mailto:metafood.cvpr@gmail.com\">metafood.cvpr@gmail.com</a>. Can you please confirm via email that you received the data? looking forward to hearing from you soon!</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "507475",
+      "comment_id": "2839947",
+      "source_id": "cvpr-metafood-3d-food-reconstruction-challenge:thread:507475:2839947",
+      "parent_comment_id": "2839845",
+      "url": "https://www.kaggle.com/competitions/cvpr-metafood-3d-food-reconstruction-challenge/discussion/507475#comment-2839947",
+      "created_at": "2024-05-27T19:58:36.930Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-20T16:03:31.102824+00:00",
+      "author_name": "metafood-cvpr",
+      "author_role": "unknown",
+      "text": "<p>We received your submission. Thank you!</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "507475",
+      "comment_id": "2839713",
+      "source_id": "cvpr-metafood-3d-food-reconstruction-challenge:thread:507475:2839713",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/cvpr-metafood-3d-food-reconstruction-challenge/discussion/507475#comment-2839713",
+      "created_at": "2024-05-27T16:54:18.960Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-20T16:03:31.102824+00:00",
+      "author_name": "Jiadong Tang_ININ",
+      "author_role": "unknown",
+      "text": "<p>One more question~ Are the meshes of the 20 objects waterproof, or is the side that is close to the the table missing?</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "507475",
+      "comment_id": "2839789",
+      "source_id": "cvpr-metafood-3d-food-reconstruction-challenge:thread:507475:2839789",
+      "parent_comment_id": "2839713",
+      "url": "https://www.kaggle.com/competitions/cvpr-metafood-3d-food-reconstruction-challenge/discussion/507475#comment-2839789",
+      "created_at": "2024-05-27T17:47:37.783Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-20T16:03:31.102824+00:00",
+      "author_name": "metafood-cvpr",
+      "author_role": "unknown",
+      "text": "<p>They are waterproof. They are scanned by a scanner. </p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "507475",
+      "comment_id": "2839568",
+      "source_id": "cvpr-metafood-3d-food-reconstruction-challenge:thread:507475:2839568",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/cvpr-metafood-3d-food-reconstruction-challenge/discussion/507475#comment-2839568",
+      "created_at": "2024-05-27T15:28:04.337Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-20T16:03:31.102824+00:00",
+      "author_name": "Jiadong Tang_ININ",
+      "author_role": "unknown",
+      "text": "<p>Thank you for your efforts in the competition. I would like to know if the Chamfer distance in the phase 2 is calculated using the sum or the mean?</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "507475",
+      "comment_id": "2839944",
+      "source_id": "cvpr-metafood-3d-food-reconstruction-challenge:thread:507475:2839944",
+      "parent_comment_id": "2839568",
+      "url": "https://www.kaggle.com/competitions/cvpr-metafood-3d-food-reconstruction-challenge/discussion/507475#comment-2839944",
+      "created_at": "2024-05-27T19:53:11.173Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-20T16:03:31.102824+00:00",
+      "author_name": "metafood-cvpr",
+      "author_role": "unknown",
+      "text": "<p>Mean will be used when calculating the Chamfer distance for each direction. Final score for a model is the sum of the two chamfer distance under two directions. Reference: (<a href=\"https://pytorch3d.readthedocs.io/en/latest/_modules/pytorch3d/loss/chamfer.html\" target=\"_blank\">https://pytorch3d.readthedocs.io/en/latest/_modules/pytorch3d/loss/chamfer.html</a>)</p>",
+      "body_available": true
+    }
+  ],
+  "raw_pages": [
+    "raw/cvpr-metafood-3d-food-reconstruction-challenge/threads/507475/000001.json"
+  ],
+  "coverage": {
+    "discussion_complete": true,
+    "api_pagination_complete": true,
+    "historical_completeness": "unknown",
+    "reported_comment_count": 6,
+    "comments_recovered": 6,
+    "notes": "Current API content; edits/deletions and organizer roles are not recoverable from this endpoint."
+  }
+}

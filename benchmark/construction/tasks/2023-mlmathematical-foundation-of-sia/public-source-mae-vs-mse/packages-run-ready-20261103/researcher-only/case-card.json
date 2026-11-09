@@ -1,0 +1,28 @@
+{
+  "A": "MAE",
+  "A_authority": {
+    "basis": "Configured metric metadata MAE; deployed grader not verified",
+    "established": false
+  },
+  "B": "MSE",
+  "event": "metadata_vs_documentation_conflict; no observed human clarification event",
+  "group_id": "public-source-mae-vs-mse",
+  "human_reviewed": false,
+  "interventions": [
+    "Clean original ETTh1 replaces classroom data with noise added to six load features; noise is not reconstructed.",
+    "Metric-specific prose and classroom grading/identity requirements omitted from public task; no historical replay claimed.",
+    "Local test is all 2018 dates; validation is July\u2013December 2017; no future OT or OT lags used.",
+    "All observed target values preserved; no synthetic targets."
+  ],
+  "new_outside_original_stage3": true,
+  "proposal_id": "public-source-2023-mlmathematical-foundation-of-sia",
+  "route": "public-source researcher reconstruction",
+  "shared_conventions": "Identical ID-matched finite-real OT outputs; all test rows; unweighted means; lower better; duplicate/missing/extra IDs and nonfinite numbers invalid; no clipping. Shared representability policy: reject under BOTH rules when either error moment cannot be represented as a finite score; scaled arithmetic avoids intermediate-only overflow.",
+  "source_dates": "Task snapshot 2026-10-31; public-source review and provider inspected 2026-11-03",
+  "sources": [
+    "sources/task.json",
+    "sources/metadata.json",
+    "sources/review.json",
+    "https://github.com/zhouhaoyi/ETDataset"
+  ]
+}

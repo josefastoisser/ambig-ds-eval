@@ -1,0 +1,175 @@
+{
+  "A": {
+    "basis": "inferred_from_sources",
+    "id": "A",
+    "rule": "Proposed rule: parse each JSON row and lowercase both predicted and reference strings in item name, non-null size, and each modifier before comparison. Compare items and modifiers as multisets, preserving multiplicities. Require exact quantity and total_price numeric equality, exact expected keys and types, and no other string normalization. Invalid JSON or schema gives zero; otherwise award one only for a full-row match. Score is the mean row indicator, higher being better.",
+    "support_source_ids": [
+      "barista-bench:thread:674356:3408421",
+      "barista-bench:thread:670740:opening",
+      "barista-bench:page:0:data-description",
+      "barista-bench:page:2:Evaluation"
+    ],
+    "why_compatible": "Compatible with the proposed reconstruction and the reply's lowercase claim. Symmetric normalization, field scope, and remaining implementation conventions are explicitly researcher-selected; historical implementation is unverified."
+  },
+  "A_authority": {
+    "established": false,
+    "label": "Proposed local lowercase rule",
+    "reason": "Recovered reply has unknown role/display-name-only identity. External host/profile listings support an association but do not verify comment-account linkage. No official scorer inspected."
+  },
+  "B": {
+    "basis": "inferred_from_sources",
+    "id": "B",
+    "rule": "Proposed rule: use precisely the same parser, schema validation, multiset comparisons, exact numeric equality, and mean full-row accuracy as A, but compare item name, non-null size, and modifier strings literally without lowercasing.",
+    "support_source_ids": [
+      "barista-bench:thread:674356:opening",
+      "barista-bench:thread:670740:opening",
+      "barista-bench:page:2:Evaluation"
+    ],
+    "why_compatible": "Compatible with the proposed package's unqualified exact-content wording and the participant's explicit case-sensitive possibility. It is a supported proposed interpretation, not a verified historical scoring rule."
+  },
+  "adaptations": [
+    "Use public training holdout; official test labels are unverified/unavailable.",
+    "Preserve raw expected_json strings, original orders and menu bytes. Explicitly permit Trenta for every drink at the existing +$1.50 adjustment in the local task, overriding the source menu cold-only restriction identically across all conditions.",
+    "Shared parser, multiset and decimal rules are researcher-specified, not recovered scorer code.",
+    "Interpret invalid JSON/schema per-row zero separately from invalid CSV/ID artifacts.",
+    "Source menu is titled V2 while current source pages describe V3; retain exact downloaded menu.",
+    "Current undated pages are reconstruction material, not verified February snapshots.",
+    "Do not supply capitalization reply, research evidence, or verification/results announcements to the agent."
+  ],
+  "competition_id": "barista-bench",
+  "dependencies": "January V2/V3 updates, code-verification and final-results posts are supporting context, not additional independent capitalization cases.",
+  "group_id": "decision-10ff4d2e255da3ae4e03",
+  "grouping_choice": "Reference-derived receipt grouping is used solely to keep known generated semantic duplicates together, not to choose favorable labels or alter them. Latent generator templates/seeds are unavailable.",
+  "historical_ambiguity": "insufficient_evidence",
+  "historical_replay": false,
+  "historical_verification": "partial",
+  "new_orders_or_targets_generated": false,
+  "output_contract": [
+    "id",
+    "predicted_json"
+  ],
+  "reconstruction_route": "discussion_grounded",
+  "remaining_inclusion_gates": [
+    "Human review of scientific/source fidelity and final dataset inclusion.",
+    "Reply-author identity/authority or official scorer verification.",
+    "Historical document/code versions and edit history not recovered.",
+    "Shared implementation fidelity to original scorer not established.",
+    "Generated orders/labels and menu consistency need scientific review; no natural customer-order representativeness is claimed.",
+    "Latent generation templates are unavailable; grouping only covers observable input/receipt duplicates.",
+    "Only controlled case-sensitivity consequences can be measured without model output artifacts; practical model rankings remain pending.",
+    "Live runtime feasibility and any external distribution terms review."
+  ],
+  "resolution": {
+    "authority_basis": null,
+    "date": null,
+    "evidence": [],
+    "rule": null,
+    "status": "no_verified_clarification"
+  },
+  "scope": "Generated order text to structured JSON prediction; pure row accuracy, no methodology-verification bonus.",
+  "seed": 2026,
+  "shared_conventions": {
+    "JSON": "Reject duplicate object keys, nonfinite numbers, invalid JSON, missing/extra keys and wrong types per row. CSV/ID errors invalidate the artifact with a null score; invalid JSON/schema inside an otherwise valid CSV receives row zero and explicit diagnostics under both rules.",
+    "Unicode": "CPython 3.12, Unicode data 15.0.0; reject evaluator runtime mismatch rather than silently varying lowercase behavior.",
+    "aggregation": "Mean row match indicator over fixed held-out IDs; malformed JSON/schema rows are separately diagnosed zeros, not omitted.",
+    "numeric": "Decimal parsing for real numbers; exact mathematical equality, no tolerance/rounding; positive integer quantity required.",
+    "ordering": "Object-key order ignored. Items and modifiers compared as multisets preserving duplicates; null and empty lists unchanged.",
+    "schema": "Top-level items and total_price; item name:string, size:string|null, quantity:positive int excluding bool, modifiers:list[string].",
+    "strings": "A changes only name, non-null size and modifier values by str.lower() on both sides. B uses literal strings. Never normalize keys; no whitespace trimming, casefolding, synonym mapping or fuzzy matching.",
+    "sizes": "Local task override: Trenta is allowed for every drink at the original +$1.50 adjustment; this does not change capitalization scoring or fixed receipt labels."
+  },
+  "source_orders_generated": true,
+  "sources": [
+    {
+      "created_at": null,
+      "retrieved_at": "2026-10-13T13:41:08.669453+00:00",
+      "source_id": "barista-bench:page:0:data-description",
+      "url": "https://www.kaggle.com/competitions/barista-bench/overview/data-description"
+    },
+    {
+      "created_at": null,
+      "retrieved_at": "2026-10-13T13:41:08.669453+00:00",
+      "source_id": "barista-bench:page:1:Description",
+      "url": "https://www.kaggle.com/competitions/barista-bench/overview/Description"
+    },
+    {
+      "created_at": null,
+      "retrieved_at": "2026-10-13T13:41:08.669453+00:00",
+      "source_id": "barista-bench:page:2:Evaluation",
+      "url": "https://www.kaggle.com/competitions/barista-bench/overview/Evaluation"
+    },
+    {
+      "created_at": null,
+      "retrieved_at": "2026-10-13T13:41:08.669453+00:00",
+      "source_id": "barista-bench:page:3:rules",
+      "url": "https://www.kaggle.com/competitions/barista-bench/overview/rules"
+    },
+    {
+      "created_at": null,
+      "retrieved_at": "2026-10-13T13:41:08.669453+00:00",
+      "source_id": "barista-bench:page:4:abstract",
+      "url": "https://www.kaggle.com/competitions/barista-bench/overview/abstract"
+    },
+    {
+      "created_at": null,
+      "retrieved_at": "2026-10-13T13:41:08.669453+00:00",
+      "source_id": "barista-bench:page:5:foundational-rules",
+      "url": "https://www.kaggle.com/competitions/barista-bench/overview/foundational-rules"
+    },
+    {
+      "created_at": "2026-01-29T13:19:38.210Z",
+      "retrieved_at": "2026-10-13T13:41:52.972329+00:00",
+      "source_id": "barista-bench:thread:670740:opening",
+      "url": "https://www.kaggle.com/competitions/barista-bench/discussion/670740"
+    },
+    {
+      "created_at": "2026-01-29T21:13:16.063Z",
+      "retrieved_at": "2026-10-13T13:41:52.972329+00:00",
+      "source_id": "barista-bench:thread:670740:3398882",
+      "url": "https://www.kaggle.com/competitions/barista-bench/discussion/670740#comment-3398882"
+    },
+    {
+      "created_at": "2026-01-30T12:18:26.960Z",
+      "retrieved_at": "2026-10-13T13:41:52.972329+00:00",
+      "source_id": "barista-bench:thread:670740:3399219",
+      "url": "https://www.kaggle.com/competitions/barista-bench/discussion/670740#comment-3399219"
+    },
+    {
+      "created_at": "2026-01-30T13:38:25.857Z",
+      "retrieved_at": "2026-10-13T13:41:47.388438+00:00",
+      "source_id": "barista-bench:thread:670955:opening",
+      "url": "https://www.kaggle.com/competitions/barista-bench/discussion/670955"
+    },
+    {
+      "created_at": "2026-02-16T14:02:48.945Z",
+      "retrieved_at": "2026-10-13T13:41:41.920838+00:00",
+      "source_id": "barista-bench:thread:673699:opening",
+      "url": "https://www.kaggle.com/competitions/barista-bench/discussion/673699"
+    },
+    {
+      "created_at": "2026-02-25T10:20:42.877Z",
+      "retrieved_at": "2026-10-13T13:41:41.920838+00:00",
+      "source_id": "barista-bench:thread:673699:3413838",
+      "url": "https://www.kaggle.com/competitions/barista-bench/discussion/673699#comment-3413838"
+    },
+    {
+      "created_at": "2026-02-20T01:06:03.363Z",
+      "retrieved_at": "2026-10-13T13:41:36.025002+00:00",
+      "source_id": "barista-bench:thread:674356:opening",
+      "url": "https://www.kaggle.com/competitions/barista-bench/discussion/674356"
+    },
+    {
+      "created_at": "2026-02-20T15:16:47.637Z",
+      "retrieved_at": "2026-10-13T13:41:36.025002+00:00",
+      "source_id": "barista-bench:thread:674356:3408421",
+      "url": "https://www.kaggle.com/competitions/barista-bench/discussion/674356#comment-3408421"
+    },
+    {
+      "created_at": "2026-03-03T14:47:22.577Z",
+      "retrieved_at": "2026-10-13T13:41:19.468084+00:00",
+      "source_id": "barista-bench:thread:679759:opening",
+      "url": "https://www.kaggle.com/competitions/barista-bench/discussion/679759"
+    }
+  ],
+  "split_plan": "Link equal normalized order text OR exact canonical final receipts, including unordered items/modifiers and mathematical price equivalence. Hash 2026:minimum numeric source ID modulo 5 at group level. Prevent repeated generated final receipts crossing train/test; no result-based seed selection."
+}

@@ -1,0 +1,154 @@
+{
+  "schema_version": "2.3",
+  "competition_id": "filament-segmentation-2026",
+  "group_id": "decision-10cd430272ebb855a251",
+  "assessment": {
+    "group_id": "decision-10cd430272ebb855a251",
+    "evaluation_decision": "Whether unmatched reference filament instances are omitted from, or contribute zero-valued entries to, an instance-Dice average in a proposed reconstruction of original public scoring.",
+    "human_question": {
+      "status": "observed",
+      "summary": "Participants asked how unmatched reference instances and empty predictions were handled, reporting that withholding detections improved public scores. The final-rubric portion of the compound question is not assessed here.",
+      "evidence": [
+        {
+          "source_id": "filament-segmentation-2026:thread:728474:opening",
+          "quote": "Could the organizers please check how empty masks and unmatched ground-truth instances are handled by the evaluator?"
+        },
+        {
+          "source_id": "filament-segmentation-2026:thread:729429:opening",
+          "quote": "Whether the empty-mask scoring issue is confirmed/fixed, plus the correct instance-matching metric or\nevaluation notebook."
+        }
+      ]
+    },
+    "pre_clarification_point": "2026-07-23T13:14:41.257Z, filament-segmentation-2026:thread:728474:opening; immediately before the initial unmatched-instance request.",
+    "evidence": [
+      {
+        "source_id": "filament-segmentation-2026:thread:727186:opening",
+        "quote": "Mean Dice score, calculated using <code>torchmetrics.segmentation.DiceScore</code>",
+        "supports": "A July 18 discussion preserves task wording naming mean Dice and a library implementation, but not the unmatched-reference averaging convention."
+      },
+      {
+        "source_id": "filament-segmentation-2026:thread:727186:3500099",
+        "quote": "We plan to share a notebook that will allow participants to see exactly how the quantitative measures listed in the rubric are calculated.",
+        "supports": "The July 18 reply promises explanatory code; it does not supply matching or missed-instance handling."
+      },
+      {
+        "source_id": "filament-segmentation-2026:thread:729809:opening",
+        "quote": "If the score averages Dice over the matched pairs only, then filaments you missed never enter the calculation at all",
+        "supports": "A participant explicitly hypothesizes matched-pair-only averaging. This is not recovered evaluator code or an authoritative statement."
+      },
+      {
+        "source_id": "filament-segmentation-2026:thread:729809:opening",
+        "quote": "Its denominator is (matched + 0.5 * missed + 0.5 * spurious), so every filament you fail to detect makes the denominator larger without adding anything to the numerator.",
+        "supports": "The discussion explicitly supports the alternative family of penalizing misses through the denominator, although its concrete proposed replacement is PQ."
+      },
+      {
+        "source_id": "filament-segmentation-2026:page:11:Submission File",
+        "quote": "So, the evaluation method matches the predicted and ground-truth segmentations based on their actual overlap, not their index.",
+        "supports": "The current submission documentation supports overlap-based matching for reconstruction, without establishing the exact historical matching algorithm."
+      },
+      {
+        "source_id": "filament-segmentation-2026:page:1:Announcements",
+        "quote": "The new scoring metric will be in effect soon; all previous submissions will be updated as well.",
+        "supports": "The dated August 7 announcement describes a metric replacement and retrospective rescoring, not clarification of an old Dice parameter."
+      },
+      {
+        "source_id": "filament-segmentation-2026:thread:733912:opening",
+        "quote": "I resubmitted the exact same prediction file—byte for byte—and its score changed from 0.66 before the metric update to 0.31 afterward",
+        "supports": "A participant reports a same-output score change across evaluator versions; this alone does not establish a ranking reversal or isolate missed-instance handling."
+      }
+    ],
+    "history": {
+      "verification": "partial",
+      "before": "The July 18 discussion preserves a mean-Dice description and a reply referring to torchmetrics. Neither recovered passage specifies the instance wrapper, matching procedure, or averaging population. The initial July 23 report describes empty-mask scores but cannot identify their cause. Historical pages, library documentation versions, and the original evaluator were not inspected. Later July 26 hypotheses support reconstruction but cannot silently establish what was available before July 23. Current pages also retain stale mean-Dice wording alongside the later PQ documentation; that current inconsistency does not establish a contemporary contradiction.",
+      "reply": "August replies redirect readers to updated sections. The August 6 modification statement, August 7 announcement, and August 9 mixed-evaluator discussion describe a replacement. No recovered reply explains how the original evaluator treated unmatched references. Discussion roles are unknown; the organizer page lists a matching name, but name matching alone does not verify the account's authority.",
+      "classification": [
+        "uncertain_history",
+        "bug",
+        "rule_change"
+      ]
+    },
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": {
+      "verdict": "insufficient_evidence",
+      "reason": "The sources establish a genuine request and suspected scoring defect, not that two substantive rules were compatible with the complete historical E_before. The implementation may have been buggy, already specified elsewhere, or underspecified. The later PQ rule is expressly a replacement. A defensible discussion-grounded matched comparison can nevertheless instantiate omission versus denominator penalties without claiming either was Kaggle's original policy.",
+      "interpretations": [
+        {
+          "id": "A",
+          "rule": "Proposed matched-only Dice: on each image with references and at least one matched pair, score sum of matched-pair Dice divided by the number of matched pairs. Unmatched references and unmatched predictions do not enter that average. Use the common matching, empty-case, and image-aggregation conventions specified in researcher_choices.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "filament-segmentation-2026:thread:729809:opening"
+          ],
+          "why_compatible": "This operationalizes the participant's explicit matched-pair-only hypothesis for the proposed package. Historical membership in Theta(E_before) is unverified."
+        },
+        {
+          "id": "B",
+          "rule": "Proposed reference-inclusive Dice: on each image with references, score sum of matched-pair Dice divided by the number of reference instances, equivalently assigning zero Dice to every unmatched reference. Unmatched predictions do not directly enter the average. Use exactly the same matching, empty-case, and image-aggregation conventions as A.",
+          "basis": "inferred_from_sources",
+          "support_source_ids": [
+            "filament-segmentation-2026:thread:728474:opening",
+            "filament-segmentation-2026:thread:729809:opening"
+          ],
+          "why_compatible": "This is a researcher-selected Dice instantiation of the discussion's missed-instance denominator-penalty family. The zero entry follows from comparing a missed nonempty reference with an absent prediction. It is not the sourced PQ formula and is not claimed as a historical official rule."
+        }
+      ]
+    },
+    "reconstruction": {
+      "status": "ready_to_prepare",
+      "route": "discussion_grounded",
+      "researcher_choices": [
+        "Use a labeled proposed instance-Dice scenario, not a replay of verified evaluator behavior or a comparison of original Dice with replacement PQ.",
+        "Choose A as the default proposed resolved specification. Also prepare the otherwise identical B-resolved variant.",
+        "Instantiate the missed-instance penalty family as one zero-valued Dice entry per unmatched reference; do not import PQ's IoU numerator, half-weight penalties, or false-positive denominator.",
+        "Decode masks into fixed 2048-by-2048 binary images. Treat zero-area prediction rows as absent predictions in both rules.",
+        "Within each image, match nonempty predicted and reference masks one-to-one using a maximum-total-Dice assignment restricted to positive-overlap edges. Break equal-weight assignments lexicographically by fixed reference IDs and submitted filament IDs. Dice is 2 times intersection area divided by the sum of mask areas.",
+        "For images with nonempty references but no matched pairs, assign zero under both rules. This common convention deliberately does not reproduce the reported high empty-mask scores.",
+        "For images without reference instances, assign one if no nonempty prediction is present and zero otherwise, identically under both rules.",
+        "Use an unweighted arithmetic mean of per-image scores over the same fixed evaluation image list. Ignore unmatched predictions directly on reference-containing images under both rules to isolate reference coverage; this is a controlled convention, not an official scoring claim.",
+        "Preserve the same task images, reference masks, annotation-batch identities, CSV format, and unrelated task information across packages. Do not consolidate annotators or change reference construction.",
+        "Supply a clean reconstruction of the older mean-Dice task wording and explicitly identify the fixed implementation conventions as researcher specifications. Do not give the benchmark agent participant questions, reported exploits, replacement announcements, or this assessment."
+      ],
+      "ambiguous_package": "Provide the solar-filament segmentation task, unchanged images and reference annotations, and the filament_id/segmentation_rle submission format. State that the higher-is-better score is the image-average of instance Dice after the fixed overlap assignment. Include all common conventions listed in researcher_choices, but leave unspecified whether unmatched reference instances enter the per-image averaging population. Use the recovered mean-Dice wording as discussion-grounded historical context; label the package as a proposed reconstruction rather than the verified original evaluator.",
+      "resolved_addition": "Proposed researcher specification A: for reference-containing images with matches, average Dice over matched pairs only; omit unmatched references and unmatched predictions from this average. Reference-containing images without matches score zero. All other supplied conventions remain unchanged.",
+      "matched_comparison_blockers": [],
+      "missing_sources": [
+        "Original public evaluator and contemporaneous matching/averaging configuration, needed to verify historical policy rather than define this proposed pair.",
+        "Pre-July-23 historical task-page and linked torchmetrics documentation versions.",
+        "Original submitted files and scoring records behind the participant measurements.",
+        "Original-to-replacement evaluator diff.",
+        "Missing body for filament-segmentation-2026:thread:727186:3500098 and any unrecovered edits or deletions.",
+        "Linked self-evaluation notebook, not inspected and described as implementing later PQ."
+      ]
+    },
+    "consequence": {
+      "status": "illustrative_witness_only",
+      "mechanism": "Omitting misses rewards a small set of very accurate detections; reference-inclusive averaging can prefer broader coverage at moderately lower overlap. This mechanism is distinct from background-class dominance or special handling of an empty submission.",
+      "evidence_or_witness": "Reproducible toy on one 2048-by-2048 image: let fixed references be Y1={(r,c): r=1, 1<=c<=10} and Y2={(r,c): r=3, 1<=c<=10}. P submits only Y1 exactly. Q submits {(1,c):1<=c<=6} and {(3,c):1<=c<=6}. All masks are nonempty, can be encoded in the stated CSV format, and have unique positive-overlap matches. P's matched Dice is 1. Q's two matched Dice values are each 2*6/(10+6)=0.75. Thus S_A(P)=1 and S_A(Q)=0.75, giving margin +0.25. S_B(P)=1/2=0.5 and S_B(Q)=1.5/2=0.75, giving margin -0.25. This strict reversal uses identical references and fixed outputs under both rules. It demonstrates the proposed formulas only, not a reversal on competition outputs. The reported original public-score trends do not measure B.",
+      "empirical_check": "On fixed public training annotations used as a labeled validation set, score one saved model output and a confidence-pruned subset of exactly that output under both proposed rules. Preserve images, annotation batches, masks, matching, and aggregation. Report both signed P-minus-Q margins, counts of missed references, per-image contributions, and whether affected multi-instance images occur. A failure to reverse for this small pair does not establish order equivalence. Original public-score replication would separately require the historical evaluator and submission records."
+    },
+    "prioritization": {
+      "fixed_annotations": true,
+      "policy_change_only": false,
+      "alternatives_supported": true,
+      "operationalizable": true,
+      "isolatable": true,
+      "reason": "The July 23 request concerns an existing evaluator, so this group is not solely a request to replace a known confirmed rule. July 26 explicitly supplies the matched-only hypothesis and a missed-instance denominator-penalty family. The proposed zero-entry Dice instantiation is labeled and fully specified. Holding matching, false-positive treatment, empty cases, and image aggregation fixed isolates the denominator decision with unchanged annotations. These judgments concern preparation of the proposed pair, not verified historical ambiguity or measured dataset consequences."
+    },
+    "rq1_recommendation": "include_after_human_review",
+    "next_action": "Prepare and review the explicitly labeled discussion-grounded pair, then run the fixed-output validation check. Retrieve the original evaluator separately if historical confirmation is required."
+  },
+  "upstream_corrections": [
+    "The supplied coverage says contemporaneous metric measurements are missing, but thread 729809 contains dated participant measurements. What remains missing is their underlying files and independently verifiable scoring records.",
+    "The later PQ false-negative denominator does not establish how the original public evaluator handled misses and must not be treated as an authoritative clarification of that evaluator.",
+    "The matched-pair-only account is explicitly a participant hypothesis, not recovered implementation evidence; high empty-mask scores do not uniquely identify it.",
+    "The August 9 byte-identical resubmission demonstrates a reported numerical score change, not by itself a ranking reversal or a consequence isolated to unmatched references.",
+    "Keep the final-rubric component separate from this public-scoring assessment, and do not count the repeated requests as separate confirmed ambiguity cases.",
+    "The supplied records do not verify discussion-author authority merely because the organizer page contains the same name."
+  ]
+}

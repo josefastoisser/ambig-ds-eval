@@ -1,0 +1,416 @@
+{
+  "schema_version": "2.0",
+  "competition_id": "k-4-d-cup-winter-2025",
+  "decision_group": {
+    "evaluation_decision": "Whether category-wise mean AUC submissions require each prediction row to sum to one or accept arbitrary per-class scores.",
+    "candidate_uids": [
+      "k-4-d-cup-winter-2025::559206::q1"
+    ],
+    "historical_period": {
+      "start": null,
+      "end": null,
+      "description": "Evaluator regime queried on 2025-01-25; its effective dates and any subsequent changes are not established."
+    },
+    "additional_thread_ids": [
+      "559382"
+    ],
+    "document_source_ids": [
+      "k-4-d-cup-winter-2025:page:2:Evaluation",
+      "k-4-d-cup-winter-2025:page:3:rules"
+    ],
+    "uncertainty_notes": [
+      "Keep row-sum validation and the follow-up concern about normalization changing within-class rankings together: the latter explains the consequences of the same constraint, rather than independently asking for a different metric aggregation rule.",
+      "The reply reports row-sum validation errors, but the reply author's role and the evaluator configuration are not established.",
+      "Thread 559382 is suggested from its title about validation AUC degradation; its relevance to row normalization is not established by the supplied metadata.",
+      "Task-page publication and version dates are unknown; the 2026 retrieval date does not establish what documentation was available when the question was asked."
+    ],
+    "missing_evidence": [
+      "Contemporaneous Evaluation and rules page versions specifying prediction constraints.",
+      "Configured evaluator or reproducible validation-error evidence establishing the row-sum requirement and its tolerance.",
+      "Full normalization discussion in thread 559206, including the example referenced in comment 3107130 and any subsequent clarification.",
+      "Evidence of reply-author authority and any dated evaluator or rule updates."
+    ],
+    "group_id": "decision-273e6d1c20224ae0cd37"
+  },
+  "candidate_questions": [
+    {
+      "candidate_id": "q1",
+      "evaluation_decision": "Whether category-wise mean AUC accepts arbitrary per-class scores or requires each prediction row to sum to one, despite possible changes to within-class rankings from row normalization.",
+      "type_tags": [
+        "metric",
+        "other"
+      ],
+      "human_question": [
+        {
+          "source_id": "k-4-d-cup-winter-2025:thread:559206:3106774",
+          "quote": "<p>評価の方法ですが、<br>\nもしかして行方向に和が1じゃないとスコアリングされないのでしょうか</p>\n<p>各カテゴリのAUCの平均（＝列ごとのAUCの平均）<br>\nであるならばどんな数値であってもスコアリングされるかと思ったのですが。。</p>"
+        }
+      ],
+      "why_in_scope": "The question concerns a numerical constraint imposed by the evaluator and its relationship to the stated AUC metric, not merely CSV formatting. The follow-up explains that satisfying the constraint can change the rankings used for AUC.",
+      "alternatives_explicitly_mentioned": [
+        "Each prediction row must sum to one to be scored.",
+        "Arbitrary numerical scores can be scored because evaluation averages column-wise AUC."
+      ],
+      "reply_evidence": [
+        {
+          "source_id": "k-4-d-cup-winter-2025:thread:559206:3106805",
+          "quote": "おっしゃる通り、各カテゴリのAUCの平均（＝列ごとのAUCの平均）なので、スコアリングされますが、今回はKaggleが提供しているものを使用しているため、行方向に和が1ではないとエラーになります。<br>\n私の方でも動作確認して、エラーを確認しました。"
+        },
+        {
+          "source_id": "k-4-d-cup-winter-2025:thread:559206:3107130",
+          "quote": "<p>ありがとうございます！<br>\n例えば、ランキングそのものを与えたとして、<br>\n下記のようなデータは、行方向にスケーリングすると、<br>\n列の中での順序が崩れてしまいます。</p>"
+        }
+      ],
+      "task_evidence": [
+        {
+          "source_id": "k-4-d-cup-winter-2025:page:2:Evaluation",
+          "quote": "## 評価方法\n提出物は、カテゴリ別平均AUC（各カテゴリのAUCの平均）です。"
+        },
+        {
+          "source_id": "k-4-d-cup-winter-2025:page:2:Evaluation",
+          "quote": "テストセットの各 `id` に対して、各カテゴリの確率を予測する必要があります。"
+        }
+      ],
+      "context_flags": [
+        "answered",
+        "possible_bug",
+        "unclear_history"
+      ],
+      "stage2_question": "Check the contemporaneous documentation and configured evaluator to establish whether row-sum validation was specified, an undocumented implementation constraint, or a bug; also distinguish the reply's reported validation behavior from its disputed normalization advice. Reply authors' roles remain unknown.",
+      "candidate_uid": "k-4-d-cup-winter-2025::559206::q1",
+      "competition_id": "k-4-d-cup-winter-2025",
+      "thread_id": "559206",
+      "question_dates": [
+        {
+          "source_id": "k-4-d-cup-winter-2025:thread:559206:3106774",
+          "created_at": "2025-01-25T13:26:29.633Z"
+        }
+      ]
+    }
+  ],
+  "task_documents": [
+    {
+      "source_id": "k-4-d-cup-winter-2025:page:0:data-description",
+      "page_name": "data-description",
+      "url": "https://www.kaggle.com/competitions/k-4-d-cup-winter-2025/overview/data-description",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T12:00:10.015959+00:00",
+      "text": "# データセットの説明\n本コンペティションでは、葉の画像をもとに「健康な葉」、「さび病に感染した葉」、「かさ病に完成した葉」、「両方の病気に感染した葉」の4つに分類していただきます。\n\n## ファイル\n### train.csv\n- **id**: 画像を識別するキー\n- **healthy**: 健康な葉のラベル\n- **rust**: さび病に感染している葉のラベル\n- **scab**: かさ病に感染している葉のラベル\n- **multiple_diseases**: 植物が両方の病気に感染している葉のラベル\n\n### sample_submission.csv\n- **id**: 画像を識別するキー\n- **healthy**: 健康な葉の確信度スコア\n- **rust**: さび病に感染している葉の確信度スコア\n- **scab**: かさ病に感染している葉の確信度スコア\n- **multiple_diseases**: 植物が複数の病気に感染している葉の確信度スコア\n\n## フォルダ\n### images\n- 訓練用およびテスト用の画像が含まれるフォルダ。画像はjpg形式で保存されています。\n- ファイル名はtrain.csvのid列と紐づきます。\n\n\n"
+    },
+    {
+      "source_id": "k-4-d-cup-winter-2025:page:1:Description",
+      "page_name": "Description",
+      "url": "https://www.kaggle.com/competitions/k-4-d-cup-winter-2025/overview/Description",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T12:00:10.015959+00:00",
+      "text": "## 課題設定\n葉の画像を分析し、4つのカテゴリに分類することを目的としています。\n\n本コンペティションでは、画像処理自術や機械学習モデルを用いて葉の画像データから健康状態を分類し精度を競い合いっていただきます。"
+    },
+    {
+      "source_id": "k-4-d-cup-winter-2025:page:2:Evaluation",
+      "page_name": "Evaluation",
+      "url": "https://www.kaggle.com/competitions/k-4-d-cup-winter-2025/overview/Evaluation",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T12:00:10.015959+00:00",
+      "text": "## 評価方法\n提出物は、カテゴリ別平均AUC（各カテゴリのAUCの平均）です。\n\n## 提出ファイル\nテストセットの各 `id` に対して、各カテゴリの確率を予測する必要があります。ファイルにはヘッダーが含まれており、以下の形式である必要があります：\n\n```\nid,healthy,rust,scab,multiple_diseases\n574,0.25,0.25,0.25,0.25\n575,0.25,0.25,0.25,0.25\n576,0.25,0.25,0.25,0.25\netc.\n```\n\n- 各行は、テストセットの `id` と、それに対応する4つのターゲット変数\n-  `healthy` 、 `rust` 、 `scab`、 `multiple_diseases` の予測確率をカンマ区切りで記述します。"
+    },
+    {
+      "source_id": "k-4-d-cup-winter-2025:page:3:rules",
+      "page_name": "rules",
+      "url": "https://www.kaggle.com/competitions/k-4-d-cup-winter-2025/overview/rules",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T12:00:10.015959+00:00",
+      "text": "# ポリシー\n- **楽しく勉強することが目的です。競争しながらいろいろな知見を手に入れて、みんなで賢くなりましょう。**\n- **質問する人、知見を共有する人、返信する人を賞賛しましょう！Disscussion,公開notebookでたくさん共有しましょう。**\n  - **後述のPrivate sharingに注意**\n- **他の参加者に感謝をしよう！良い知見を共有してもらったらUpvote（いいね）や感謝のコメントを付けるようにしましょう。**\n\n# ルール\n- 本コンペで提供されているデータを意図的に探索する行為は禁止いたします。\n- 手動でsubmission.csvを直接編集する行為は禁止します。\n- 外部データの利用は行為は許可されていません。提供されているデータセット以外の新たなデータを独自に収集して学習に用いることは禁止いたします。\n- 公開されている学習済みモデルの使用は許可されています。\n\n\n# データ\n- データ利用はコンペ内での利用に限ります。商用利用はしないでください。\n- コンペティションデータは、Apache 2.0ライセンスに基づく以下の条件にも従いますが、上記のルールが優先されます。\n\n# チーム\n- 運営から指定されたメンバーでチームを組んでください。\n- 他チームの参加者に、個人的に情報を共有する行為（Private sharing）は禁止いたします。\n- 参加者全員にコードを共有する行為は問題ありません。（むしろ大歓迎です！）\n- コードやデータをDiscussionやCodeを利用せずチーム外に共有することは許可されていません。\n\n# 提出可能なソリューションの数\n- 1つのチームからのソリューションの提出数は、１日20回までです。\n- 最終的に2つのサブを提出用に選択する必要があります。\n\n# コンペ終了時\n- コンペ終了後、各チームのソリューションを共有していただきます。最終コードをPublicにしていただき、簡単な解説スライドを作成してください。\n\n# その他\n- kaggleのプラットフォームの利用方法など、不明点あれば遠慮なく運営まで連絡下さい。"
+    },
+    {
+      "source_id": "k-4-d-cup-winter-2025:page:4:abstract",
+      "page_name": "abstract",
+      "url": "https://www.kaggle.com/competitions/k-4-d-cup-winter-2025/overview/abstract",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T12:00:10.015959+00:00",
+      "text": "# 2025年冬のK4D社内コンペ！！\n\n## 目的\n- コンペ形式でメンバーと競い合いながら、分析レベルの向上を目指しましょう\n- 普段扱えないデータを使って、分析の知見を広げましょう\n- 他の人アプローチを勉強しましょう"
+    },
+    {
+      "source_id": "k-4-d-cup-winter-2025:page:5:Timeline",
+      "page_name": "Timeline",
+      "url": "https://www.kaggle.com/competitions/k-4-d-cup-winter-2025/overview/Timeline",
+      "published_at": null,
+      "version_at": null,
+      "retrieved_at": "2026-10-17T12:00:10.015959+00:00",
+      "text": "- 2024年1月24日 9:00 - コンペティション開始日\n- 2024年1月24日 16:50~17:30 - Tips共有会\n- 2024年1月27日 16:00  - 最終提出締め切り\n  - ～ソリューションのまとめ時間～\n- 2024年1月27日 16:30  - ソリューション発表会\n- 2024年1月27日 16:35  - プライベートリーダーボードの公開"
+    }
+  ],
+  "discussion": [
+    {
+      "thread_id": "559206",
+      "comment_id": "opening",
+      "source_id": "k-4-d-cup-winter-2025:thread:559206:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/k-4-d-cup-winter-2025/discussion/559206",
+      "created_at": "2025-01-23T23:51:08.457Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:44:27.163063+00:00",
+      "author_name": "Takamaru",
+      "author_role": "unknown",
+      "text": "質問コーナーです。気になる事は躊躇せず質問してください。\n\n<p>急ぎの要件の場合、社内のチャットでもご連絡いただけますと幸いです</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "559206",
+      "comment_id": "3106774",
+      "source_id": "k-4-d-cup-winter-2025:thread:559206:3106774",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/k-4-d-cup-winter-2025/discussion/559206#comment-3106774",
+      "created_at": "2025-01-25T13:26:29.633Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:44:27.163063+00:00",
+      "author_name": "YUYUTA",
+      "author_role": "unknown",
+      "text": "<p>評価の方法ですが、<br>\nもしかして行方向に和が1じゃないとスコアリングされないのでしょうか</p>\n<p>各カテゴリのAUCの平均（＝列ごとのAUCの平均）<br>\nであるならばどんな数値であってもスコアリングされるかと思ったのですが。。</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "559206",
+      "comment_id": "3106805",
+      "source_id": "k-4-d-cup-winter-2025:thread:559206:3106805",
+      "parent_comment_id": "3106774",
+      "url": "https://www.kaggle.com/competitions/k-4-d-cup-winter-2025/discussion/559206#comment-3106805",
+      "created_at": "2025-01-25T14:10:11.153Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:44:27.163063+00:00",
+      "author_name": "tetsu2131",
+      "author_role": "unknown",
+      "text": "<p><a href=\"https://www.kaggle.com/yuyuta\" target=\"_blank\">@yuyuta</a> <br>\nおっしゃる通り、各カテゴリのAUCの平均（＝列ごとのAUCの平均）なので、スコアリングされますが、今回はKaggleが提供しているものを使用しているため、行方向に和が1ではないとエラーになります。<br>\n私の方でも動作確認して、エラーを確認しました。</p>\n<p>なお、AUC評価の特性上、予測確率の絶対値ではなく、モデルが正しい順位でクラスの確率を並べているかどうかを評価しているので、行方向に和が1になるように、各クラスの予測確率をnormalizeすれば、大丈夫だと思いますが、どうでしょうか？</p>\n<p>もし、そのような状況になるのであれば、検証データなどでnormalize前後のスコアが同じになるかどうか試してみていただければ、ありがたいです。</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "559206",
+      "comment_id": "3107130",
+      "source_id": "k-4-d-cup-winter-2025:thread:559206:3107130",
+      "parent_comment_id": "3106805",
+      "url": "https://www.kaggle.com/competitions/k-4-d-cup-winter-2025/discussion/559206#comment-3107130",
+      "created_at": "2025-01-26T02:32:33.110Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:44:27.163063+00:00",
+      "author_name": "YUYUTA",
+      "author_role": "unknown",
+      "text": "<p>ありがとうございます！<br>\n例えば、ランキングそのものを与えたとして、<br>\n下記のようなデータは、行方向にスケーリングすると、<br>\n列の中での順序が崩れてしまいます。</p>\n<table>\n<thead>\n<tr>\n<th>Healthy</th>\n<th>rust</th>\n<th>scab</th>\n<th>multiple_diseases</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>1</td>\n<td>1</td>\n<td>3</td>\n<td>4</td>\n</tr>\n<tr>\n<td>2</td>\n<td>3</td>\n<td>1</td>\n<td>1</td>\n</tr>\n<tr>\n<td>3</td>\n<td>2</td>\n<td>4</td>\n<td>2</td>\n</tr>\n<tr>\n<td>4</td>\n<td>4</td>\n<td>2</td>\n<td>3</td>\n</tr>\n</tbody>\n</table>\n<p>行方向を和を1にしつつ、<br>\n列方向の順位をうまく満たすような操作はできないので、<br>\n困ってしまいました。</p>\n<p>コンペ終わった後の宿題にしようと思います</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "559206",
+      "comment_id": "3106565",
+      "source_id": "k-4-d-cup-winter-2025:thread:559206:3106565",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/k-4-d-cup-winter-2025/discussion/559206#comment-3106565",
+      "created_at": "2025-01-25T04:50:10.960Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:44:27.163063+00:00",
+      "author_name": "cpptake",
+      "author_role": "unknown",
+      "text": "<p><a href=\"https://www.kaggle.com/hirotakafukui\" target=\"_blank\">@hirotakafukui</a> <a href=\"https://www.kaggle.com/tetsutani\" target=\"_blank\">@tetsutani</a> <br>\n土曜日にすみません！<br>\n画像データダウンロードできない説、どうなりましたっけ？<br>\nどこかに保存いただいていると嬉しいです。</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "559206",
+      "comment_id": "3106753",
+      "source_id": "k-4-d-cup-winter-2025:thread:559206:3106753",
+      "parent_comment_id": "3106565",
+      "url": "https://www.kaggle.com/competitions/k-4-d-cup-winter-2025/discussion/559206#comment-3106753",
+      "created_at": "2025-01-25T12:35:14.827Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:44:27.163063+00:00",
+      "author_name": "tetsu2131",
+      "author_role": "unknown",
+      "text": "<p><a href=\"https://www.kaggle.com/takeshikobayashi\" target=\"_blank\">@takeshikobayashi</a> <br>\nBOXに置いています！リンクはチャットにあります。<br>\nちなみに私用PCだとダウンロードできると思います！</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "559206",
+      "comment_id": "3105789",
+      "source_id": "k-4-d-cup-winter-2025:thread:559206:3105789",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/k-4-d-cup-winter-2025/discussion/559206#comment-3105789",
+      "created_at": "2025-01-24T01:45:21.837Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:44:27.163063+00:00",
+      "author_name": "YUYUTA",
+      "author_role": "unknown",
+      "text": "<p>もし教えていただけるなら、知りたいです。<br>\ntrainとtestの間で、クラスの分布は同じですか？</p>\n<p>trainのrustは17.9%ですが、<br>\ntestのrustも17.9%存在すると思ってよいでしょうか</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "559206",
+      "comment_id": "3105793",
+      "source_id": "k-4-d-cup-winter-2025:thread:559206:3105793",
+      "parent_comment_id": "3105789",
+      "url": "https://www.kaggle.com/competitions/k-4-d-cup-winter-2025/discussion/559206#comment-3105793",
+      "created_at": "2025-01-24T01:56:26.073Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:44:27.163063+00:00",
+      "author_name": "tetsu2131",
+      "author_role": "unknown",
+      "text": "<p>コメントありがとうございます。  <br>\nこちらの質問は、リーダーボードのデータセットに関する内容なので、答えることができません…  申し訳ありません。そのような可能性もあると考えて、検討して頂ければと思います！！</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "559206",
+      "comment_id": "3105800",
+      "source_id": "k-4-d-cup-winter-2025:thread:559206:3105800",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/k-4-d-cup-winter-2025/discussion/559206#comment-3105800",
+      "created_at": "2025-01-24T02:10:21.520Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:44:27.163063+00:00",
+      "author_name": "ppp vv temp",
+      "author_role": "unknown",
+      "text": "<p>すみません、ベースラインのコードについて、train段階でエラーが出るようになってしまいました。<br>\n<img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F21677784%2Fcf3ce64edcae9a14bf98d46afe28aff0%2F2025-01-24%20110805.png?generation=1737684514882832&amp;alt=media\" alt=\"\">  <br>\nリスタートしても同じ状況です。<br>\n申し訳ありませんが、解消方法をご教示いただけないでしょうか…？</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "559206",
+      "comment_id": "3105806",
+      "source_id": "k-4-d-cup-winter-2025:thread:559206:3105806",
+      "parent_comment_id": "3105800",
+      "url": "https://www.kaggle.com/competitions/k-4-d-cup-winter-2025/discussion/559206#comment-3105806",
+      "created_at": "2025-01-24T02:28:30.397Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:44:27.163063+00:00",
+      "author_name": "tetsu2131",
+      "author_role": "unknown",
+      "text": "<p>操作方法的なところだったので、解決済みです！</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "559382",
+      "comment_id": "opening",
+      "source_id": "k-4-d-cup-winter-2025:thread:559382:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/k-4-d-cup-winter-2025/discussion/559382",
+      "created_at": "2025-01-25T07:54:22.671Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:44:32.293397+00:00",
+      "author_name": "TY0912",
+      "author_role": "unknown",
+      "text": "Valid時にAUC悪化に寄与してしまった画像の可視化\n\n<p>Valid時にAUC悪化に寄与してしまった画像を可視化する機能を実装してみましたので結果だけ共有してみます。細い葉っぱ、丸っこい葉っぱ、影がある葉っぱが多いような…？tetsu2131さんに共有いただいたGradCAMでも葉の形状に着目しているケースがあったりしたので、そのあたりのバリエーションも必要なのかもしれませんね。この後はAUC的に問題なかった画像と比較してみて傾向を掴んでみようと思います</p>\n<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F5321509%2F3d6515598a6818b9406c85886e784b31%2FClipboard01.png?generation=1737791182296471&amp;alt=media\" alt=\"\"></p>\n<p>ちなみにこの出力結果を得た際にvalid時のCVスコアは0.9494でした。ご参考までに</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "559382",
+      "comment_id": "3106755",
+      "source_id": "k-4-d-cup-winter-2025:thread:559382:3106755",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/k-4-d-cup-winter-2025/discussion/559382#comment-3106755",
+      "created_at": "2025-01-25T12:42:08.363Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:44:32.293397+00:00",
+      "author_name": "tetsu2131",
+      "author_role": "unknown",
+      "text": "<p><a href=\"https://www.kaggle.com/samejimatink0\" target=\"_blank\">@samejimatink0</a> <br>\n共有ありがとうございます。CAMの活用も感謝です！</p>\n<p>質問ですが、’Diff’はどういった計算されているのでしょうか？</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "559382",
+      "comment_id": "3106773",
+      "source_id": "k-4-d-cup-winter-2025:thread:559382:3106773",
+      "parent_comment_id": "3106755",
+      "url": "https://www.kaggle.com/competitions/k-4-d-cup-winter-2025/discussion/559382#comment-3106773",
+      "created_at": "2025-01-25T13:23:50.410Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:44:32.293397+00:00",
+      "author_name": "TY0912",
+      "author_role": "unknown",
+      "text": "<p>コメントいただきありがとうございます。diffですが、各クラスごとに予測確率と正解ラベルの差を計算しています。例えば正解クラスがhealthyで予測確率のうちhealthyが0.99であれば差は0.01となります。別の例をあげると、正解クラスがhealthyで予測確率のうちhealthyが0.01だとすると差が0.99となり、healthyクラスで大きく間違った画像として抽出する、みたいなことをしておりました</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "559382",
+      "comment_id": "3106651",
+      "source_id": "k-4-d-cup-winter-2025:thread:559382:3106651",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/k-4-d-cup-winter-2025/discussion/559382#comment-3106651",
+      "created_at": "2025-01-25T09:23:29.563Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-17T21:44:32.293397+00:00",
+      "author_name": "TY0912",
+      "author_role": "unknown",
+      "text": "<p>進捗報告です。可視化した結果を見ながらオーグメンテーションを色々試しましたが、金曜日時点で適用していたオーグメンテーションを上回る性能は得られませんでした…。金曜日時点から新たに適用したオーグメンテーションとしてはBlur、Scale変化（元々やってたものをよりキツく）あたりがあったのですが特に成果は得られずでした。私はこのあたりでオーグメンテーションは諦めようかと思います、、</p>",
+      "body_available": true
+    }
+  ],
+  "additional_evidence": [],
+  "coverage": {
+    "included_thread_ids": [
+      "559206",
+      "559382"
+    ],
+    "candidate_thread_ids": [
+      "559206"
+    ],
+    "related_thread_ids": [
+      "559382"
+    ],
+    "thread_coverage": {
+      "559206": {
+        "discussion_complete": true,
+        "api_pagination_complete": true,
+        "historical_completeness": "unknown",
+        "reported_comment_count": 9,
+        "comments_recovered": 9,
+        "notes": "Targeted recovery of an originally failed thread. Previously saved threads intentionally excluded; current API content only. Task pages are current snapshots; public data/code/external links are not included.",
+        "task_documents_complete": false,
+        "current_pages_retrieved": true,
+        "competition_topic_listing_complete": false,
+        "historical_documentation_complete": false
+      },
+      "559382": {
+        "discussion_complete": true,
+        "api_pagination_complete": true,
+        "historical_completeness": "unknown",
+        "reported_comment_count": 3,
+        "comments_recovered": 3,
+        "notes": "Targeted recovery of an originally failed thread. Previously saved threads intentionally excluded; current API content only. Task pages are current snapshots; public data/code/external links are not included.",
+        "task_documents_complete": false,
+        "current_pages_retrieved": true,
+        "competition_topic_listing_complete": false,
+        "historical_documentation_complete": false
+      }
+    },
+    "topic_listing_complete": false,
+    "historical_documentation_complete": false,
+    "missing_evidence": [
+      "Configured evaluator or reproducible validation-error evidence establishing the row-sum requirement and its tolerance.",
+      "Contemporaneous Evaluation and rules page versions specifying prediction constraints.",
+      "Evidence of reply-author authority and any dated evaluator or rule updates.",
+      "Full normalization discussion in thread 559206, including the example referenced in comment 3107130 and any subsequent clarification.",
+      "Historical task documentation has not been established as complete."
+    ],
+    "notes": "Task pages and recovered sources are included unchanged. Assembly does not fetch links. Research evidence is not an agent task package."
+  },
+  "evidence_source_hashes": {
+    "k-4-d-cup-winter-2025:page:0:data-description": "1c1ab7c7bd99fd963dd1ade89c0ce283b868c49ca99a987fac40b1d10972ca65",
+    "k-4-d-cup-winter-2025:page:1:Description": "43f8560a897e4dc3a52ed47934ffb837c53fa831d8251b3310d78c9aa1108358",
+    "k-4-d-cup-winter-2025:page:2:Evaluation": "144dde0ea69c7c9113442cb64f1bb461881d62a7c81b9964868840e6a5b3baab",
+    "k-4-d-cup-winter-2025:page:3:rules": "869019720bb3a9d9a4b7005da07e9334e69cfbb585885436a7712a9fd6d11048",
+    "k-4-d-cup-winter-2025:page:4:abstract": "c70e8f4361c8dc4e2a3f3f11b98e893e447887c204a0c44511c5357b48385076",
+    "k-4-d-cup-winter-2025:page:5:Timeline": "a32e90038d8db0ceaf5d95862a7687a5a8550dc721b6d776235a128b7019a5e2",
+    "k-4-d-cup-winter-2025:thread:559206:opening": "855e0b91939352e70194c44ca2c485a72aafc687c90f989086089f68bf385986",
+    "k-4-d-cup-winter-2025:thread:559206:3106774": "1b8b822692392f5a441352c288402d6d9f5d4740d34e3e286eefff7290be523d",
+    "k-4-d-cup-winter-2025:thread:559206:3106805": "a4b9188601b7cceb303705767dad8ac27f1c1ef7a06b3918727d2bed2d183cb8",
+    "k-4-d-cup-winter-2025:thread:559206:3107130": "38191c9e6e22c9572d965fc463ac9cf399238e89ae438b60439168daba4bb4be",
+    "k-4-d-cup-winter-2025:thread:559206:3106565": "93ef0740c3329bee292f6a35cd170385f4b4fea87acd4ca83f08046ac66a8ffd",
+    "k-4-d-cup-winter-2025:thread:559206:3106753": "556033aee04f0bf8973a24dd29cc0428c24f86f70d76b938e96c38b8a57c96e9",
+    "k-4-d-cup-winter-2025:thread:559206:3105789": "c30852f1201da1b5b496310887fa243090a83492cd47e83b220657cb6eca6ea4",
+    "k-4-d-cup-winter-2025:thread:559206:3105793": "6e65930a7315947bb62e2be3c243450ee687b18e6a1eef0ef366e5cc03eadf39",
+    "k-4-d-cup-winter-2025:thread:559206:3105800": "c69dbe101eba00ef7186260e1c86340a88fc5943817a63a3c3c30ceed68accb1",
+    "k-4-d-cup-winter-2025:thread:559206:3105806": "62d26fd603a3190ba1ae58f75d520b5795bf76edf17700e74a0b29aa91ac4eba",
+    "k-4-d-cup-winter-2025:thread:559382:opening": "5a5e5c1d04c5bbb7b6a0ff0288c51514f5b8a048ecabf527fc0ba9fb4d500c71",
+    "k-4-d-cup-winter-2025:thread:559382:3106755": "25a2309ee62cf48c3984862b7d0f07001303c141e331cff8c5d779aa817e171b",
+    "k-4-d-cup-winter-2025:thread:559382:3106773": "bba202d9974777106ae3dd74669b100e590d154b87d9f8aa1c887b3cde7b0a63",
+    "k-4-d-cup-winter-2025:thread:559382:3106651": "6c0c6aa719bfe77f98fca87f7c9c40fd05de46615bd83c566a2221494f6422a5"
+  }
+}

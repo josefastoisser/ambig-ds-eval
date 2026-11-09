@@ -1,0 +1,237 @@
+[
+  {
+    "competition_id": "animal-clef-2025",
+    "group_id": "decision-3dc8ae373309360801d6",
+    "evaluation_decision": "Geometric versus arithmetic aggregation of fixed BAKS and BAUS components in a proposed reconstruction of final prediction scoring.",
+    "queue": "prepare",
+    "shortlisted": true,
+    "requires_human_review": true,
+    "rq1_recommendation": "include_after_human_review",
+    "preparation_priority": "high",
+    "priority_reason": "The Evaluation page explicitly contrasts sqrt(x*y) and 0.5*(x+y), grounding both rules for an intervention. They can be implemented while keeping component definitions, species pooling, inputs, identity annotations and predictions fixed. A strict toy reversal supplies a consequence mechanism. The human did not request replacement of a confirmed policy; the artificial removal is a researcher choice. Historical availability, author authority and real-output ranking effects remain unverified.",
+    "fixed_annotations": true,
+    "policy_change_only": false,
+    "reconstruction": "ready_to_prepare",
+    "reconstruction_route": "researcher_intervention",
+    "historical_verification": "partial",
+    "resolution_status": "no_verified_clarification",
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": "insufficient_evidence",
+    "consequence": "illustrative_witness_only",
+    "researcher_choices": [
+      "Construct a synthetic aggregation-underspecification scenario rather than claim a historical replay.",
+      "Retain the task objective, database/query distinction, public inputs, reference identities, image_id rows and existing submission format unchanged across packages.",
+      "Freeze the component definitions as identity-macro accuracies: exact identity correctness for known animals and new_individual correctness for unknown animals.",
+      "Pool identity-level component accuracies across species, with no additional species weighting; this convention is researcher-selected rather than verified against the linked evaluator.",
+      "Require both known and unknown reference identity groups to be nonempty; preserve the same evaluation population in both packages.",
+      "Remove the aggregation sentence, the geometric-versus-arithmetic rationale and answer-revealing evaluator material from the ambiguous package. This is artificial removal of a currently documented answer and must be labeled an intervention.",
+      "Use A, geometric averaging, as the proposed resolved rule; B is the document-grounded rejected arithmetic alternative, not an authoritative historical policy.",
+      "Supply reconstructed task evidence to the agent, not the participant question or this assessment."
+    ],
+    "missing_sources": [
+      "Evaluation page snapshot and revision history preceding 2025-05-01T11:49:14.203Z, needed to establish historical availability rather than to define this intervention.",
+      "Versioned contents of https://www.kaggle.com/code/wildlifedatasets/balanced-accuracy at the selected time, needed to verify historical implementation and prior disclosure.",
+      "Independent source identifying wildlifedatasets as an authorized competition representative."
+    ],
+    "blockers": [],
+    "next_action": "Review inclusion as an observed final-metric clarification request, without counting it as confirmed historical ambiguity. Prepare the explicitly labeled aggregation intervention using the frozen conventions; retrieve historical evaluator/page versions separately if historical classification is required.",
+    "upstream_corrections": [
+      "The complete discussion supplies the reply timestamp: animal-clef-2025:thread:575849:3191110 was created at 2025-05-01T11:53:48.093Z. Earlier missing-evidence statements that the exact timestamp is unknown are outdated; author authority remains unknown.",
+      "The participant asked whether BAKS and BAUS apply to final evaluation, not explicitly whether their geometric mean is used. Aggregation enters through the reply and task document.",
+      "The current Evaluation page also explicitly discusses and rejects arithmetic averaging. This grounds an intervention alternative, but does not prove that both aggregation rules were compatible with historical E_before.",
+      "An earlier reply in thread 575838 linked the same evaluator before the selected question. Historical assessment must consider possible prior specification in that code rather than treat participant uncertainty as proof of omission.",
+      "The related deadline-update and solution-sharing threads were supplied and inspected here, not merely retrieval suggestions. Neither documents a scoring-rule change."
+    ],
+    "candidate_uids": [
+      "animal-clef-2025::575849::q1"
+    ],
+    "assessment_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2025-new-after-first-748-20261017T094245Z-final-catchup/stage3/competitions/animal-clef-2025/decision-3dc8ae373309360801d6/output.json",
+    "evidence_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2025-new-after-first-748-20261017T094245Z-final-catchup/stage2/competitions/animal-clef-2025/evidence/decision-3dc8ae373309360801d6.json",
+    "assessment_sha256": "e80a7f97cecda03f3850fc0b29ab67d124158c419a27f2d9ad96a56e59065ee4",
+    "evidence_sha256": "99721f042dcd94ca3996fb2fe5c9f5650947d076e3a53e94fd445ddff3876859"
+  },
+  {
+    "competition_id": "widsdatathon2025",
+    "group_id": "decision-64861831f0b474a4cd4b",
+    "evaluation_decision": "Whether each target-column score is positive-class binary F1 with case weights or a support-weighted average of the two class-specific F1 scores, holding case weights and cross-column averaging fixed.",
+    "queue": "prepare",
+    "shortlisted": true,
+    "requires_human_review": true,
+    "rq1_recommendation": "include_after_human_review",
+    "preparation_priority": "high",
+    "priority_reason": "The opening explicitly distinguishes binary and weighted F1, and the binary reply retains the competition weights. This supports a binary-versus-class-weighted proposed pair, with B's precise support convention labeled as researcher-selected. Both formulas are implementable while fixing annotations, row weights, outputs, and cross-column averaging. A toy reversal establishes a concrete consequence mechanism, but effects on actual task outputs and historical compatibility remain unverified.",
+    "fixed_annotations": true,
+    "policy_change_only": false,
+    "reconstruction": "ready_to_prepare",
+    "reconstruction_route": "discussion_grounded",
+    "historical_verification": "partial",
+    "resolution_status": "no_verified_clarification",
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": "insufficient_evidence",
+    "consequence": "illustrative_witness_only",
+    "researcher_choices": [
+      "Use A as the default proposed resolved specification; do not represent it as Kaggle's verified policy.",
+      "Instantiate B as support-weighted averaging over classes 0 and 1, with support measured using the same case weights used in confusion counts.",
+      "Fix row weights from both reference targets, applying the same vector to both columns; do not vary customized case weighting in this decision group.",
+      "Fix positive label 1 for A, both classes for B, zero-denominator F1 to 0, and equal averaging across target columns.",
+      "Require nonempty evaluation inputs and hard binary predictions for this reconstructed scenario, avoiding an unsupported threshold rule for real-valued submissions.",
+      "Preserve participant identifiers as supplied and require exact row alignment; do not introduce numeric conversion based on the page's inconsistent identifier prose and examples.",
+      "Freeze one annotation version, one evaluation mask, the public task inputs, and all unrelated task information across packages. Do not introduce the March 20 label/data update as an alternative.",
+      "Retain weighted-F1 terminology in the ambiguous package without adding a class-averaging definition. This is a labeled reconstruction from recovered sources, not a verified March 16 replay, and does not require deleting a recovered authoritative answer."
+    ],
+    "missing_sources": [
+      "Evaluation documentation or evaluator code demonstrably available on March 16, 2025, needed to verify historical ambiguity rather than to define the proposed pair.",
+      "The March 28 code image and any actual evaluator implementation specifying class-averaging arguments.",
+      "Source-grounded verification of reply-author authority.",
+      "Linked evaluation-workshop and participant notebooks, including relevant version dates; these were not inspected."
+    ],
+    "blockers": [],
+    "next_action": "Prepare the explicitly labeled discussion-grounded matched pair and validate both implementations against the toy calculations; separately retrieve the code image, dated evaluator material, and authority evidence before upgrading any historical or authoritative-resolution claim.",
+    "upstream_corrections": [
+      "The context flag answered must not be interpreted as authoritatively resolved: all supplied reply-author roles are unknown, and the name widsdatathon does not verify authority.",
+      "Weighted F1 is not itself a precise class-averaging specification. It may refer to case-weighted binary F1, so the recovered replies do not establish an actual contradiction.",
+      "The March 24 code contribution has missing tokens in the original supplied record and cannot establish an executable evaluator implementation.",
+      "The current evaluation page cannot establish what was documented before the March 16 question; its version date is unknown.",
+      "The binary reply's claim that other F1 variants are used only for multiclass problems is mathematically incorrect: class-averaged F1 can also be applied to binary labels.",
+      "Cross-column averaging is supporting context to hold fixed, not another observed clarification question in this group.",
+      "The related CV reports are neither common-output comparisons nor evidence of a scoring reversal; one author explicitly says their reported CV preceded application of the competition weighting scheme."
+    ],
+    "candidate_uids": [
+      "widsdatathon2025::568480::q1"
+    ],
+    "assessment_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2025-new-after-first-748-20261017T094245Z-final-catchup/stage3/competitions/widsdatathon2025/decision-64861831f0b474a4cd4b/output.json",
+    "evidence_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2025-new-after-first-748-20261017T094245Z-final-catchup/stage2/competitions/widsdatathon2025/evidence/decision-64861831f0b474a4cd4b.json",
+    "assessment_sha256": "1ba178b2be46e817794cf61ceff579696e7161739a5adc4d16b7dafac21129e7",
+    "evidence_sha256": "4ec666e289763dcef35307a0e66c8861485901907be2dfd912b13ed5b9b6f388"
+  },
+  {
+    "competition_id": "widsdatathon2025",
+    "group_id": "decision-f9c2630642f1135fdab5",
+    "evaluation_decision": "Aggregate the independently computed scores of up to two selected final prediction files by their maximum or their arithmetic mean, holding reference annotations, evaluation rows, and the per-file metric fixed.",
+    "queue": "prepare",
+    "shortlisted": true,
+    "requires_human_review": true,
+    "rq1_recommendation": "include_after_human_review",
+    "preparation_priority": "high",
+    "priority_reason": "The question explicitly supplies maximum and score-mean alternatives, and the reply independently supports maximum. Both operators are concrete and can be isolated above one fixed per-file scorer. The proposed package explicitly freezes the weighted-F1 instantiation and binary output domain, avoiding dependencies on unrelated metric and test-mask decisions. Historical policy remains uncertain, and only a toy consequence is demonstrated.",
+    "fixed_annotations": true,
+    "policy_change_only": false,
+    "reconstruction": "ready_to_prepare",
+    "reconstruction_route": "discussion_grounded",
+    "historical_verification": "partial",
+    "resolution_status": "no_verified_clarification",
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": "insufficient_evidence",
+    "consequence": "illustrative_witness_only",
+    "researcher_choices": [
+      "Treat a candidate output as a selected bundle of one or two complete prediction files, rather than changing which files are selected between scoring rules.",
+      "Use A, maximum of independently computed file scores, as the explicitly proposed default resolved specification; also construct the B-resolved variant.",
+      "For the proposed package, freeze the per-file metric as binary positive-class F1 for each target with reference-derived sample weights w_j=2 when both reference targets equal 1, otherwise w_j=1; average the two target F1 scores. This is a researcher instantiation of the page's weighted-F1 description, not a verified implementation.",
+      "For each target, define weighted TP, FP, and FN and F1=2TP/(2TP+FP+FN), assigning zero when the denominator is zero.",
+      "Restrict the prepared candidate outputs to binary 0/1 predictions, a subset illustrated by the supplied submission example, so no probability threshold convention is needed.",
+      "Use exactly the same evaluation-row mask, reference labels, public training data, input rows, participant identifiers, and prediction-file format in every matched package. Do not compare the public/private split alternatives.",
+      "Compare numeric scores only; leave prize eligibility, compliance decisions, and timestamp tie-breaking outside the isolated comparison.",
+      "Do not supply the participant question, reply, or this evidence bundle to the benchmark agent. Present reconstructed task wording instead, with package provenance identifying the researcher-selected metric conventions."
+    ],
+    "missing_sources": [
+      "The authoritative final-selection documentation available on 2025-04-28, needed to verify historical ambiguity rather than to define the proposed pair.",
+      "Source-grounded verification of Nguyen's role or authority.",
+      "Contemporary scoring code or documentation verifying the precise weighted-F1 implementation; the proposed package explicitly freezes a researcher instantiation instead.",
+      "Public data and actual prediction artifacts were not supplied, so task-output consequences have not been measured."
+    ],
+    "blockers": [],
+    "next_action": "Prepare the labeled discussion-grounded matched packages with the stated frozen scorer and bundle-output interface, then test actual fixed prediction bundles on a labeled holdout; separately retrieve contemporary final-selection documentation and reply-author authority to refine the historical verdict.",
+    "upstream_corrections": [
+      "The best-of-two reply is observed but not verified as authoritative; an answered question must not be treated as a recovered official clarification.",
+      "The Evaluation page's averaging of two target-column scores does not establish averaging across selected final submissions.",
+      "The decision applies to a selected bundle of prediction files, not a change in the reference labels or the public/private evaluation subset.",
+      "Current rules and foundational rules do not establish their wording on 2025-04-28. Their individual-submission ranking language should nevertheless be considered rather than treating the two-submission limit alone as proof of omission.",
+      "The related missing-leaderboard thread concerns possible compliance or submission-process issues and supplies no evidence resolving this aggregation decision."
+    ],
+    "candidate_uids": [
+      "widsdatathon2025::575352::q1"
+    ],
+    "assessment_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2025-new-after-first-748-20261017T094245Z-final-catchup/stage3/competitions/widsdatathon2025/decision-f9c2630642f1135fdab5/output.json",
+    "evidence_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2025-new-after-first-748-20261017T094245Z-final-catchup/stage2/competitions/widsdatathon2025/evidence/decision-f9c2630642f1135fdab5.json",
+    "assessment_sha256": "c5833d101bb0d75fc5434303c57e751e0a40d7beae4b42a73925ddce8b2e1494",
+    "evidence_sha256": "39bda927dbcb6ae56ea7209cb8e7504f1832de3b77ce0c6bb780ff3fcb4ef4cc"
+  },
+  {
+    "competition_id": "widsdatathon2025",
+    "group_id": "decision-fba72f551270ea6611b5",
+    "evaluation_decision": "Whether female-ADHD reference cases receive double sample weight inside the per-target F1 calculation, holding class averaging and target aggregation fixed.",
+    "queue": "prepare",
+    "shortlisted": true,
+    "requires_human_review": true,
+    "rq1_recommendation": "include_after_human_review",
+    "preparation_priority": "high",
+    "priority_reason": "The current evaluation page supports customized 2x female-ADHD weighting, and the March 28 question explicitly supplies the noncustomized alternative family. A researcher-selected support-weighted F1 implementation makes both operational while freezing the separate class-averaging decision. Only case weights differ; annotations, outputs and target aggregation remain fixed. This supports preparation of a labeled intervention with a toy preference change, not confirmed historical ambiguity or a measured dataset effect. The human asked about the existing evaluator rather than requesting a policy replacement.",
+    "fixed_annotations": true,
+    "policy_change_only": false,
+    "reconstruction": "ready_to_prepare",
+    "reconstruction_route": "researcher_intervention",
+    "historical_verification": "partial",
+    "resolution_status": "no_verified_clarification",
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": "insufficient_evidence",
+    "consequence": "illustrative_witness_only",
+    "researcher_choices": [
+      "Use A as the default proposed resolved specification, without attributing its complete formula to Kaggle.",
+      "Construct an intervention rather than a historical replay: remove the current page's explicit customized-weight answer from the ambiguous package and label this removal in researcher metadata.",
+      "Fix weighted class-support averaging for both targets in both packages, so this group does not also vary binary versus macro versus support-weighted F1.",
+      "Apply the reference-derived sample weights to TP, FP, FN and reference class supports for both targets under A; use uniform sample weights under B.",
+      "Use zero when a class F1 denominator is zero, include both binary classes, and average the two target scores equally.",
+      "Use the same hard binary candidate outputs in both packages, preserving participant identifiers, row alignment, annotations, data and output schema. Any output validation or probability conversion used beyond these hard-label candidates must be identical between packages.",
+      "Do not expose the participant's question, attached-image reference, discussion records, or this assessment to the benchmark agent.",
+      "Package licensed task data without unauthorized redistribution, consistent with the supplied data-use rules."
+    ],
+    "missing_sources": [
+      "The code.png attachment linked in widsdatathon2025:thread:568480:3161529, needed to identify the participant's exact referenced implementation, though not to implement this labeled intervention.",
+      "Contemporaneous evaluation-page versions establishing when the 2x statement became available.",
+      "Original evaluator code establishing sample-weight placement, class averaging and edge-case behavior.",
+      "Source-grounded organizer-role verification and any historical authoritative response to the customized-weight follow-up."
+    ],
+    "blockers": [],
+    "next_action": "Prepare and review the explicitly labeled intervention with tests reproducing the toy witness, then measure pairwise ranking margins on authorized fixed task predictions. Recover the attachment and contemporary weighting documentation in parallel to refine the historical assessment.",
+    "upstream_corrections": [
+      "The supplied follow-up establishes a question about customized weights, but its missing attachment prevents identifying a particular weighted-F1 implementation or library default.",
+      "Earlier thread evidence does mention weights before March 28: the March 21 reply and March 24 participant code should be considered when assessing whether weighting was already documented or understood.",
+      "The March 24 code is partially corrupted but still shows the same weights passed to both target calculations; it is not equivalent to having no implementation evidence at all.",
+      "The name widsdatathon does not verify organizer authority, and its March 27 weighted-F1 reply does not resolve the later customized-weight question.",
+      "The current 2x statement cannot be assigned a historical effective date from its retrieval timestamp. Conversely, retaining that statement would rule out a no-customized-weight interpretation in the reconstructed task.",
+      "Customized row contributions can be isolated from F1 class averaging, but doing so requires explicit common conventions. The proposed support-weighted class averaging is a researcher choice, not a recovered evaluator fact.",
+      "The related performance and solution threads do not provide evidence of a weighting clarification or actual score-order consequences."
+    ],
+    "candidate_uids": [
+      "widsdatathon2025::568480::q2"
+    ],
+    "assessment_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2025-new-after-first-748-20261017T094245Z-final-catchup/stage3/competitions/widsdatathon2025/decision-fba72f551270ea6611b5/output.json",
+    "evidence_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2025-new-after-first-748-20261017T094245Z-final-catchup/stage2/competitions/widsdatathon2025/evidence/decision-fba72f551270ea6611b5.json",
+    "assessment_sha256": "10906802d51eb8dcf1bec92d9628749f599a70431af6afa36c96bd94117be349",
+    "evidence_sha256": "2cec7f61df5b46da82c2ca40d64f94e4febd23e7b8b96b557272be9398780060"
+  }
+]

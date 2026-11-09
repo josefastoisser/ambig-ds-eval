@@ -1,0 +1,116 @@
+{
+  "schema_version": "2.3",
+  "competition_id": "drw-crypto-market-prediction",
+  "group_id": "decision-3c95c02c99e797354c6c",
+  "assessment": {
+    "group_id": "decision-3c95c02c99e797354c6c",
+    "evaluation_decision": "Whether to replace Pearson correlation as the submission-scoring metric, rather than clarify an unspecified parameter of that metric.",
+    "human_question": {
+      "status": "observed",
+      "summary": "The participant asked whether other evaluation techniques could be used instead of Pearson correlation, citing a reported RSME of 0.33 and Pearson correlation of 0.006. This is an observed scoring-policy change request, not evidence that two metrics were permissible under the existing rule.",
+      "evidence": [
+        {
+          "source_id": "drw-crypto-market-prediction:thread:587226:opening",
+          "quote": "<p>Can't we use other problem evaluation techniques as we do seem to have high complex, non-linear relationship between our final predictors and label have a sound RSME - 0.33 but still the pearson correlation is really low - 0.006 indicating that we have high influence of final predictors on target label though not direct linear relationship?</p>"
+        }
+      ]
+    },
+    "pre_clarification_point": "2025-06-30T08:17:53.213Z — drw-crypto-market-prediction:thread:587226:opening, before the July 1 rationale reply; no verified clarification was recovered.",
+    "evidence": [
+      {
+        "source_id": "drw-crypto-market-prediction:page:2:Evaluation",
+        "quote": "Submissions will be evaluated based on the [Pearson correlation coefficient](https://en.wikipedia.org/wiki/Pearson_correlation_coefficient) between the labels and your predicted values over the private testing set.",
+        "supports": "The supplied current Evaluation page specifies Pearson correlation, without offering a choice of metrics. Its wording on June 30 is not verified."
+      },
+      {
+        "source_id": "drw-crypto-market-prediction:thread:583526:opening",
+        "quote": "Most models are minimizing RMSE — but the leaderboard uses Pearson correlation. Could this mismatch be hurting performance?",
+        "supports": "A discussion posted June 7 explicitly distinguishes a training objective from the leaderboard metric and identifies the latter as Pearson. Historical edits remain unknown."
+      },
+      {
+        "source_id": "drw-crypto-market-prediction:thread:581111:opening",
+        "quote": "<p>I'm here to share a function to give best weights for your multiple models to ensemble to generate maximized correlation coefficient.</p>",
+        "supports": "The May 28 discussion concerns optimizing correlation through ensembling, not permission to select a different submission metric."
+      },
+      {
+        "source_id": "drw-crypto-market-prediction:thread:587226:3237175",
+        "quote": "<p>Just my 2 cents, but - Pearson is popular because many trading strategies simply scale positions up or down based on signal strength - so it directly shows how well your predictions will work in practice! Plus, linear relationships are much easier to manage risk-wise and fit nicely into other, sometimes legacy, portfolio tools.</p>",
+        "supports": "The July 1 reply offers a rationale for Pearson. It neither authorizes a replacement nor resolves an unspecified scoring rule; the supplied author role is unknown."
+      }
+    ],
+    "history": {
+      "verification": "partial",
+      "before": "The question itself treats Pearson as the operative evaluation technique, and the recovered June 7 discussion explicitly says the leaderboard uses Pearson. The current Evaluation page agrees. However, that page was retrieved in October 2026 with no historical version date, and discussion post dates do not establish that the recovered text is unedited. These sources support a known-metric change request, not verified June 30 page wording.",
+      "reply": "Taylor S. Amarel replied on 2025-07-01T00:37:02.920Z with a trading-oriented rationale for Pearson. No source verifies organizer authority, and no organizer ruling on substitution was recovered.",
+      "classification": [
+        "rule_change",
+        "uncertain_history"
+      ]
+    },
+    "resolution": {
+      "status": "no_verified_clarification",
+      "rule": null,
+      "evidence": [],
+      "authority_basis": null,
+      "date": null
+    },
+    "ambiguity": {
+      "verdict": "not_supported",
+      "reason": "No recovered source supports another metric as a permissible interpretation of the existing submission-scoring rule. The participant asks to use other techniques because Pearson gives an unsatisfactory result, while another thread explicitly identifies Pearson as the leaderboard metric. Missing historical page versions limit verification but do not establish a second compatible specification. RMSE is discussed as a training objective or performance comparison, not an alternative existing scoring rule.",
+      "interpretations": [
+        {
+          "id": "A",
+          "rule": "Proposed operationalization of the recovered Pearson specification: for finite prediction and label vectors with nonzero variance on one fixed evaluation set, score by centered Pearson correlation, S(P;Y) = sum_i((P_i-mean(P))(Y_i-mean(Y))) / sqrt(sum_i(P_i-mean(P))^2 * sum_i(Y_i-mean(Y))^2), with higher values better.",
+          "basis": "explicit_in_sources",
+          "support_source_ids": [
+            "drw-crypto-market-prediction:page:2:Evaluation",
+            "drw-crypto-market-prediction:thread:583526:opening"
+          ],
+          "why_compatible": "This operationalization matches the recovered metric wording and the earlier participant account. It is not a verified authoritative answer about June 30 implementation details. Restricting to finite, nonconstant vectors avoids inventing undocumented invalid-output handling."
+        }
+      ]
+    },
+    "reconstruction": {
+      "status": "exclude",
+      "route": "discussion_grounded",
+      "researcher_choices": [
+        "Classify the observed request as a proposed metric replacement, not an unresolved choice between Pearson and RMSE.",
+        "For the single operational rule recorded as A, restrict mathematical discussion to finite, nonconstant vectors; no historical edge-case policy is asserted.",
+        "Do not create a matched ambiguous/resolved package by deleting the explicitly named Pearson metric. Such deletion would be a researcher intervention rather than a historical replay."
+      ],
+      "ambiguous_package": null,
+      "resolved_addition": null,
+      "matched_comparison_blockers": [
+        "The request is policy-change-only and therefore excluded from the prediction-scoring ambiguity benchmark.",
+        "No defensible second interpretation of the existing scoring rule is recovered; an unspecified request for other techniques does not define one."
+      ],
+      "missing_sources": [
+        "The Evaluation-page version available on June 30, 2025.",
+        "Any organizer response addressing the requested metric substitution.",
+        "Historical edit/version records for the recovered discussion text."
+      ]
+    },
+    "consequence": {
+      "status": "not_assessable",
+      "mechanism": "Replacing Pearson with an error metric could favor calibrated prediction magnitudes over correlation, but that would be a policy comparison rather than a consequence of two supported interpretations of the existing rule. The reported 0.33 and 0.006 values concern different metrics for an unspecified output, not a ranking reversal between two fixed outputs.",
+      "evidence_or_witness": null,
+      "empirical_check": "No ambiguity-benchmark experiment is warranted for this excluded case. If a separate metric-policy study is desired, first specify the replacement metric, then score at least two fixed prediction vectors against the same held-out labels under Pearson and that metric, orient both higher-is-better, and report both signed P-minus-Q margins. No such task-output comparison is supplied."
+    },
+    "prioritization": {
+      "fixed_annotations": true,
+      "policy_change_only": true,
+      "alternatives_supported": false,
+      "operationalizable": false,
+      "isolatable": false,
+      "reason": "The request concerns scoring the same predicted labels, so fixed annotations are possible. However, the opening asks to replace Pearson, the June 7 thread identifies Pearson as the leaderboard metric, and the current Evaluation page specifies it. There is no supported existing-rule pair to operationalize or isolate; mathematical implementability of a hypothetical replacement does not satisfy those preparation criteria."
+    },
+    "rq1_recommendation": "include_after_human_review",
+    "next_action": "Retain this observed evaluation-policy request in the human-question corpus with the rule_change label, but exclude it from confirmed ambiguity and matched benchmark counts. Historical page or organizer-response retrieval could refine the policy history, not supply an ambiguity pair by itself."
+  },
+  "upstream_corrections": [
+    "The candidate's submission-evaluation relevance is valid for the human-question corpus, but does not establish eligibility for the prediction-scoring ambiguity benchmark: this is a metric-change request.",
+    "Pearson correlation, the participant's RSME report, and unspecified other techniques are not three supported interpretations of the existing evaluation rule. The June 7 source explicitly distinguishes RMSE training from Pearson leaderboard scoring.",
+    "The July 1 reply is a rationale from an author whose role is unknown, not a verified organizer clarification or decision.",
+    "The participant's claim that the reported error and correlation establish strong nonlinear influence is not demonstrated by the supplied evidence; those two reported numbers alone do not establish nonlinear dependence or a ranking consequence."
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "agent_runs": 0,
+  "baseline_peak_rss_mib": 882.703125,
+  "baseline_seconds": 22.78622362500755,
+  "blockers": [],
+  "build_sha256": "d779e93b76680f24079be04c8cab8f1c166f9eaa794889e439477b5ce1349d04",
+  "classification": "runnable_exploratory_researcher_intervention",
+  "confidence_95_percent": {
+    "A": [
+      -0.030616000380520255,
+      0.22651664797186224
+    ],
+    "B": [
+      0.0955637158354188,
+      0.5591624787496506
+    ]
+  },
+  "consequence_rerun_identical": true,
+  "consequence_study_completed": true,
+  "consequence_validated": true,
+  "consequence_validation_scope": "One frozen candidate bank and chronological held-out split; two positive point estimates, A confidence interval crosses zero. No claim of robust or unavoidable crossovers.",
+  "core_historical_ambiguity_eligible": false,
+  "dependency_installs": 0,
+  "downloads": 0,
+  "heldout_delta": {
+    "A": 0.11890428436167914,
+    "B": 0.2409618968516074
+  },
+  "historical_ambiguity_verified": false,
+  "human_reviewed": false,
+  "limitations": [
+    "The official source specifies Pearson; B is an authorized researcher counterfactual, not a verified historical alternative.",
+    "Earlier-week unrestricted affine calibration gives a negative Ridge slope. Other nonnegative, shrunken or more recent calibration policies could allow a common winner; this bank is not exhaustive.",
+    "Only 14 held-out calendar-day blocks; Pearson-gain interval includes zero, and fitting/split uncertainty is not estimated.",
+    "Target horizon is undisclosed; the 24h temporal purges are guards rather than proof of label independence.",
+    "Baseline runtime measured on host with two-thread libraries; no Docker agent execution was launched."
+  ],
+  "live_agent_execution_tested": false,
+  "native_dry_runs_passed": true,
+  "numeric_overflow_preserved": true,
+  "output_created": true,
+  "package_verification_passed": true,
+  "packages_final_exists": true,
+  "paid_calls": 0,
+  "positive_selected_gains": true,
+  "prediction_artifacts_frozen_before_private_scoring": true,
+  "prepared": true,
+  "reports": {
+    "consequence_repeat": "consequence-reproducibility-v2.json",
+    "consequences": "consequence-study-v2/results.json",
+    "dry_run": "dry-run-checks.json",
+    "overflow": "packages-final/researcher-only/runner-checks/overflow-latest.json",
+    "package": "packages-final/researcher-only/checks.json",
+    "package_refresh": "package-refresh-v2.json",
+    "reproducibility": "reproducibility.json",
+    "runner": "packages-final/researcher-only/runner-checks/latest.json",
+    "selection": "consequence-study-v2/selection.json"
+  },
+  "reproducible_build": true,
+  "resource_target": {
+    "cpus": 2,
+    "ram_gib": 4,
+    "seconds": 1800
+  },
+  "runner_checked": true,
+  "runner_contexts": 4
+}

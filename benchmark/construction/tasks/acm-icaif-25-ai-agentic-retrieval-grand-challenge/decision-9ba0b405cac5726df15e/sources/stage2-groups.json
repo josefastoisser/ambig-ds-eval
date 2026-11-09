@@ -1,0 +1,247 @@
+{
+  "competition_id": "acm-icaif-25-ai-agentic-retrieval-grand-challenge",
+  "groups": [
+    {
+      "evaluation_decision": "Which metric or metric aggregate determines leaderboard ranking, as distinct from metrics reported separately.",
+      "candidate_uids": [
+        "acm-icaif-25-ai-agentic-retrieval-grand-challenge::607948::q1",
+        "acm-icaif-25-ai-agentic-retrieval-grand-challenge::613060::q2"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Questions dated September 17, October 10, and October 24, 2025. The applicable metric-rule period and any intervening change are not established."
+      },
+      "additional_thread_ids": [
+        "609026",
+        "612625",
+        "613462"
+      ],
+      "document_source_ids": [
+        "acm-icaif-25-ai-agentic-retrieval-grand-challenge:page:0:data-description",
+        "acm-icaif-25-ai-agentic-retrieval-grand-challenge:page:2:Evaluation",
+        "acm-icaif-25-ai-agentic-retrieval-grand-challenge:page:3:rules",
+        "acm-icaif-25-ai-agentic-retrieval-grand-challenge:page:5:foundational-rules"
+      ],
+      "uncertainty_notes": [
+        "Merged because both candidates ask which score governs ranking; the later candidate adds a three-metric aggregate rather than a separate averaging-across-runs question.",
+        "The October 24 candidate distinguishes public and private evaluation. Split by leaderboard or historical regime if recovered evidence establishes different scoring rules.",
+        "The NDCG@5 reply's authority and date are not supplied."
+      ],
+      "missing_evidence": [
+        "Contemporaneous versions of the metric descriptions at each question date.",
+        "Implemented public and private leaderboard scoring definitions.",
+        "Any dated metric-rule update and the author role of the NDCG@5 reply."
+      ],
+      "group_id": "decision-9ba0b405cac5726df15e"
+    },
+    {
+      "evaluation_decision": "Whether inference runtime affects scoring or evaluated-solution eligibility.",
+      "candidate_uids": [
+        "acm-icaif-25-ai-agentic-retrieval-grand-challenge::611211::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Question dated October 9, 2025; the supplied reply was available by October 20. Applicable rule boundaries are unknown."
+      },
+      "additional_thread_ids": [
+        "607939",
+        "611653",
+        "613060",
+        "613462"
+      ],
+      "document_source_ids": [
+        "acm-icaif-25-ai-agentic-retrieval-grand-challenge:page:2:Evaluation",
+        "acm-icaif-25-ai-agentic-retrieval-grand-challenge:page:3:rules",
+        "acm-icaif-25-ai-agentic-retrieval-grand-challenge:page:5:foundational-rules"
+      ],
+      "uncertainty_notes": [
+        "Runtime is separated from token budgets and execution environment because each is a distinct constraint decision.",
+        "The supplied reply says inference time is unconstrained, but its authority and implications for score versus final review remain unverified."
+      ],
+      "missing_evidence": [
+        "Contemporaneous runtime and reproducibility requirements.",
+        "Reply timestamp and author role.",
+        "Whether runtime was used in prediction scoring, eligibility checks, or final review."
+      ],
+      "group_id": "decision-0d80266a045a57b2c771"
+    },
+    {
+      "evaluation_decision": "Whether token or thinking-token limits affect scoring or evaluated-solution eligibility.",
+      "candidate_uids": [
+        "acm-icaif-25-ai-agentic-retrieval-grand-challenge::611211::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Question dated October 9, 2025; the supplied reply was available by October 20. Applicable rule boundaries are unknown."
+      },
+      "additional_thread_ids": [
+        "607961",
+        "613060",
+        "613462"
+      ],
+      "document_source_ids": [
+        "acm-icaif-25-ai-agentic-retrieval-grand-challenge:page:2:Evaluation",
+        "acm-icaif-25-ai-agentic-retrieval-grand-challenge:page:3:rules",
+        "acm-icaif-25-ai-agentic-retrieval-grand-challenge:page:5:foundational-rules"
+      ],
+      "uncertainty_notes": [
+        "The compound question is retained here specifically for token-budget effects.",
+        "The supplied reply says token limits are unconstrained; it does not explicitly establish how final review treats token use."
+      ],
+      "missing_evidence": [
+        "Dated token-budget or think-mode requirements.",
+        "Reply timestamp and author role.",
+        "Any distinction between permitted token use and its treatment in final evaluation."
+      ],
+      "group_id": "decision-e7269412a1682b6dc1d1"
+    },
+    {
+      "evaluation_decision": "Whether local-GPU training or inference and Databricks Free Edition notebook/resource requirements affect scoring or evaluated-solution eligibility.",
+      "candidate_uids": [
+        "acm-icaif-25-ai-agentic-retrieval-grand-challenge::611211::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Question dated October 9, 2025. Earlier September clarifications and later October review requirements may provide context, but rule-regime boundaries are unknown."
+      },
+      "additional_thread_ids": [
+        "607246",
+        "607939",
+        "607940",
+        "611658",
+        "612629",
+        "613060",
+        "613462"
+      ],
+      "document_source_ids": [
+        "acm-icaif-25-ai-agentic-retrieval-grand-challenge:page:2:Evaluation",
+        "acm-icaif-25-ai-agentic-retrieval-grand-challenge:page:3:rules",
+        "acm-icaif-25-ai-agentic-retrieval-grand-challenge:page:5:foundational-rules"
+      ],
+      "uncertainty_notes": [
+        "Local GPUs and Databricks resource constraints are provisionally grouped as the required execution environment.",
+        "Training location, inference location, and notebook reproducibility may require separate groups if recovered rules treat them independently.",
+        "Kept separate from the October 24 final-standing question because compliance with an environment requirement is not necessarily a ranking component."
+      ],
+      "missing_evidence": [
+        "Contemporaneous training, inference, notebook, and resource requirements.",
+        "Full constraints reply and author role.",
+        "Whether platform reproducibility was an eligibility condition or a component of final ranking, and when that treatment applied."
+      ],
+      "group_id": "decision-0865f824035d570a4c3f"
+    },
+    {
+      "evaluation_decision": "Whether use of a multi-component system affects scoring or evaluated-solution eligibility.",
+      "candidate_uids": [
+        "acm-icaif-25-ai-agentic-retrieval-grand-challenge::611211::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Question dated October 9, 2025; no architecture-specific rule period is established."
+      },
+      "additional_thread_ids": [
+        "607951",
+        "609026",
+        "612928",
+        "613060"
+      ],
+      "document_source_ids": [
+        "acm-icaif-25-ai-agentic-retrieval-grand-challenge:page:1:Description",
+        "acm-icaif-25-ai-agentic-retrieval-grand-challenge:page:2:Evaluation",
+        "acm-icaif-25-ai-agentic-retrieval-grand-challenge:page:3:rules"
+      ],
+      "uncertainty_notes": [
+        "Split from resource limits because architecture restrictions are a distinct decision.",
+        "No architecture-specific answer is included in the supplied reply quotations."
+      ],
+      "missing_evidence": [
+        "Full constraints reply, including any treatment of multi-component systems.",
+        "Dated architecture eligibility requirements and any architecture-based final-review criteria."
+      ],
+      "group_id": "decision-9a3dc91579bd29cbed20"
+    },
+    {
+      "evaluation_decision": "How ranked and unranked chunks in the relevance annotations define correct retrieval predictions.",
+      "candidate_uids": [
+        "acm-icaif-25-ai-agentic-retrieval-grand-challenge::612131::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Development-label question dated October 17, 2025; no annotation-version or evaluator-rule boundaries are supplied."
+      },
+      "additional_thread_ids": [
+        "609026",
+        "612625"
+      ],
+      "document_source_ids": [
+        "acm-icaif-25-ai-agentic-retrieval-grand-challenge:page:0:data-description",
+        "acm-icaif-25-ai-agentic-retrieval-grand-challenge:page:2:Evaluation"
+      ],
+      "uncertainty_notes": [
+        "Kept as one annotation-interpretation group because the supplied evidence does not establish independent relevance and coverage rules.",
+        "Parsing errors, label noise, and annotation coverage remain possibilities for Stage 3, not grouping conclusions.",
+        "The supplied reply is speculative and its author role is unknown."
+      ],
+      "missing_evidence": [
+        "Full spot-checked examples and the associated parsing procedure.",
+        "Annotation guidance, treatment of unlisted chunks, and dataset version history.",
+        "Relationship between development qrel annotations and official evaluation labels.",
+        "Any authoritative response to the reported examples."
+      ],
+      "group_id": "decision-c99ed909bf74c176ef71"
+    },
+    {
+      "evaluation_decision": "How private leaderboard rank, reproducibility, and methodology explanation determine final standing.",
+      "candidate_uids": [
+        "acm-icaif-25-ai-agentic-retrieval-grand-challenge::613060::q1"
+      ],
+      "historical_period": {
+        "start": null,
+        "end": null,
+        "description": "Question dated October 24, 2025, with replies available through October 28. A possible evaluation-rule change is mentioned, but its date and scope are not established."
+      },
+      "additional_thread_ids": [
+        "607939",
+        "609026",
+        "611211",
+        "612629",
+        "612928",
+        "613462"
+      ],
+      "document_source_ids": [
+        "acm-icaif-25-ai-agentic-retrieval-grand-challenge:page:2:Evaluation",
+        "acm-icaif-25-ai-agentic-retrieval-grand-challenge:page:3:rules",
+        "acm-icaif-25-ai-agentic-retrieval-grand-challenge:page:5:foundational-rules"
+      ],
+      "uncertainty_notes": [
+        "Separate from leaderboard metric selection: this concerns final selection using performance and review components.",
+        "The quoted reply and foundational rules describe different treatments of final standing; their contemporaneous applicability and authority require recovery.",
+        "A participant's statement about a significant shift does not establish a rule-change date or the earlier regime. Split historical regimes if authoritative evidence establishes them."
+      ],
+      "missing_evidence": [
+        "Rules and announcements available when the October 24 question was posted.",
+        "Reply timestamps and author roles.",
+        "Whether reproducibility and methodology were eligibility checks, ranking components, or both.",
+        "Any dated final-selection update and the final decision procedure."
+      ],
+      "group_id": "decision-b20bcc8a96c4e0e2e55f"
+    }
+  ],
+  "unassigned_candidates": [],
+  "grouping_notes": [
+    "All five supplied candidate UIDs are assigned. The constraints candidate appears in four groups because its compound question raises distinct decisions.",
+    "Additional thread IDs are metadata-based retrieval suggestions, not claims about unseen contents; threads without accepted candidates remain potentially useful supporting sources.",
+    "All collected threads have complete Stage 1 status and the topic listing is reported complete. Complete screening does not establish that quotations contain all relevant answers.",
+    "Task-document publication and version dates are unknown. Retrieval timestamps are not used as historical publication dates.",
+    "All supplied task pages must remain available during assembly, including pages not selected for a particular group.",
+    "No ambiguity, consequentiality, or authoritative resolution is adjudicated here."
+  ],
+  "grouping_identity": "c82e69a3cbee3f26f1f590f8e9a0d3a5008440f7e43191f56a41031c58232ac3",
+  "source_stage1_complete": true
+}

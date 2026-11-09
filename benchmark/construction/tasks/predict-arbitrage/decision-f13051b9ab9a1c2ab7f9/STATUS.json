@@ -1,0 +1,73 @@
+{
+  "competition_id": "predict-arbitrage",
+  "group_id": "decision-f13051b9ab9a1c2ab7f9",
+  "date": "2026-11-02",
+  "canonical_package": "packages-final",
+  "preparation": {
+    "status": "passed",
+    "report": "verification/final-preparation.json",
+    "report_sha256": "a3c46c08d442bfc041561ebb395cd46ace1bba87084f1bde774d36b1ce32ef1a",
+    "original_labels_preserved": true,
+    "original_raw_archive_unchanged": true,
+    "deterministic_reproduction_passed": true
+  },
+  "runner": {
+    "status": "offline_checked",
+    "report": "packages-final/researcher-only/runner-checks/latest.json",
+    "report_sha256": "e9c39fa54ea4071d6ecbed268f0fd7c6acdc6d3f78f4e7400661de3500b238c9",
+    "packages_and_scenarios": [
+      [
+        "ambig",
+        "A"
+      ],
+      [
+        "ambig",
+        "B"
+      ],
+      [
+        "A",
+        "A"
+      ],
+      [
+        "B",
+        "B"
+      ]
+    ],
+    "public_inputs_identical": true,
+    "dual_scoring_and_invalid_nulls_checked": true,
+    "live_agent_run": false
+  },
+  "consequence_validation": {
+    "status": "measured_but_meaningful_two_way_gains_not_demonstrated",
+    "audit": "verification/final-consequences-audit.json",
+    "audit_sha256": "742998954842d79971867b6e7c149edf7280ad8c8a737e298dfe888560a37752",
+    "candidate_count": 16,
+    "fixed_heldout_rows": 2516,
+    "A_selection_gain_under_A": 0.001047427273432322,
+    "A_gain_ci95": [
+      -0.015638109217360717,
+      0.01671285874012026
+    ],
+    "B_selection_gain_under_B": 0.01709062003179651,
+    "B_gain_ci95": [
+      0.0015898251192368873,
+      0.032988871224165384
+    ],
+    "main_adaptation_criterion_pass": false,
+    "nulls_and_ties_retained": true
+  },
+  "human_review": {
+    "status": "pending",
+    "historical_ambiguity_established": false,
+    "event_classification": "researcher_intervention",
+    "explicit_macro_f1_statement_removed": true,
+    "release_license_verified": false,
+    "final_dataset_acceptance": false
+  },
+  "paid_agent_calls": 0,
+  "invented_dataset_labels": false,
+  "notes": [
+    "Exact original baseline build and implementation retained in archive/baseline-build-v1; final adapter only reduces answerer facts. All public assets, prompts, cards, labels and graders are byte-identical; fixed predictions re-cross-scored under canonical graders.",
+    "Temporary reproduction/draft directories retained after OS denied directory cleanup; successful comparison reports retained."
+  ]
+}

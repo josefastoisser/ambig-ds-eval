@@ -1,0 +1,45 @@
+{
+  "competition_id": "cvpr-metafood-3d-food-reconstruction-challenge",
+  "thread_id": "509899",
+  "discussion": [
+    {
+      "thread_id": "509899",
+      "comment_id": "opening",
+      "source_id": "cvpr-metafood-3d-food-reconstruction-challenge:thread:509899:opening",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/cvpr-metafood-3d-food-reconstruction-challenge/discussion/509899",
+      "created_at": "2024-06-04T10:58:48.960Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-20T16:01:28.563614+00:00",
+      "author_name": "Andreea Dogaru",
+      "author_role": "unknown",
+      "text": "Chamfer distance computation issue \n\n<p>Hello,</p>\n<p>While checking out the Chamfer evaluation code, I noticed that the distance is computed between the sets of vertices of the two meshes. However, the correct way of computing Chamfer between meshes is by sampling a fixed large number of points from the surface of each mesh (eg. 500k). This way, it accounts in a fair manner for different mesh resolutions and topologies.  <br>\nI suggest the loading function in the evaluation script to be modified as follows:</p>\n<pre><code>def load_obj_as_pointcloud(file_path):\n     = trimesh.(file_path)\n     .(.sample())\n</code></pre>\n<p>Thank you!</p>",
+      "body_available": true
+    },
+    {
+      "thread_id": "509899",
+      "comment_id": "2861099",
+      "source_id": "cvpr-metafood-3d-food-reconstruction-challenge:thread:509899:2861099",
+      "parent_comment_id": null,
+      "url": "https://www.kaggle.com/competitions/cvpr-metafood-3d-food-reconstruction-challenge/discussion/509899#comment-2861099",
+      "created_at": "2024-06-08T03:11:04.880Z",
+      "edited_at": null,
+      "retrieved_at": "2026-10-20T16:01:28.563614+00:00",
+      "author_name": "metafood-cvpr",
+      "author_role": "unknown",
+      "text": "<p>Sampling adds randomness. That is the reason we don't resample.</p>",
+      "body_available": true
+    }
+  ],
+  "raw_pages": [
+    "raw/cvpr-metafood-3d-food-reconstruction-challenge/threads/509899/000001.json"
+  ],
+  "coverage": {
+    "discussion_complete": true,
+    "api_pagination_complete": true,
+    "historical_completeness": "unknown",
+    "reported_comment_count": 1,
+    "comments_recovered": 1,
+    "notes": "Current API content; edits/deletions and organizer roles are not recoverable from this endpoint."
+  }
+}

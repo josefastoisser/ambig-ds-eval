@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "competition_id": "harmonizing-the-data-of-your-data",
+  "decision": "candidate_found",
+  "coverage_limitations": [
+    "Task documents are current snapshots with unknown publication and version dates; their wording at the time of the discussion is unknown.",
+    "Linked notebooks, code, data, and external sources are not supplied.",
+    "The supplied current discussion is marked complete, but historical edits, deletions, and author roles are not recoverable."
+  ],
+  "candidates": [
+    {
+      "candidate_id": "q1",
+      "evaluation_decision": "Whether the corrected scoring metric was applied to all prior submissions used for leaderboard ranking.",
+      "type_tags": [
+        "coverage",
+        "other"
+      ],
+      "human_question": [
+        {
+          "source_id": "harmonizing-the-data-of-your-data:thread:674908:3409457",
+          "quote": "<p>My LB score is based on that file, so I guess My LB score should be more lower(sadly).</p>\n<p>Is there any possibility some files weren't re-scored?</p>"
+        }
+      ],
+      "why_in_scope": "The question concerns which existing predictions receive the corrected evaluator for leaderboard ranking, prompted by different scores for the same file.",
+      "alternatives_explicitly_mentioned": [
+        "All leaderboard submissions were re-scored.",
+        "Some files were not re-scored."
+      ],
+      "reply_evidence": [
+        {
+          "source_id": "harmonizing-the-data-of-your-data:thread:674908:3413760",
+          "quote": "<p>I just tried re-scoring all of your submissions so give it 20 min and then check again. </p>"
+        },
+        {
+          "source_id": "harmonizing-the-data-of-your-data:thread:674908:opening",
+          "quote": "<p>Evaluates all columns present in the solution, whether or not they appear in the submission. Missing columns in submissions are now correctly penalized.    </p>"
+        },
+        {
+          "source_id": "harmonizing-the-data-of-your-data:thread:674908:opening",
+          "quote": "<p>We have completed the re-scoring of the leader-board. If you believe there is an issue with your re-score please don't hesitate to reach out 😄</p>"
+        }
+      ],
+      "task_evidence": [],
+      "context_flags": [
+        "answered",
+        "possible_bug",
+        "possible_rule_change",
+        "unclear_history"
+      ],
+      "stage2_question": "Was retrospective application of the corrected metric clearly specified, and was the discrepancy merely an incomplete re-scoring operation rather than uncertainty about the applicable evaluation rule?"
+    }
+  ],
+  "exclusion_summary": "Excluded external LLM API permission and cost questions as tool-use eligibility rather than prediction scoring. The scoring-update announcement and current final-scoring documentation describe evaluation changes but do not independently contain human clarification requests."
+}

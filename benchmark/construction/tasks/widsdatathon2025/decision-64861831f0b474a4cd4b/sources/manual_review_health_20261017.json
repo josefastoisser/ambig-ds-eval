@@ -1,0 +1,743 @@
+{
+  "audit_date": "2026-10-17",
+  "scope": {
+    "root": "Ambig-DS-v3/RQ1/results/community-2025-new-after-first-748-20261017T094245Z-final-catchup",
+    "competitions": [
+      "widsdatathon2025",
+      "phems-hackathon-early-sepsis-prediction",
+      "immrep25"
+    ],
+    "stage3_groups_reviewed": 18,
+    "method": "All Stage3 assessments and original assembled task pages/relevant full discussion replies reviewed. No model calls, data downloads or package edits."
+  },
+  "summary": {
+    "prepare_provisional": 1,
+    "prepare_provisional_intervention": 1,
+    "hold": 2,
+    "exclude": 14,
+    "bottom_line": "Two WiDS variants warrant provisional preparation with distinct provenance. Neither has demonstrated real-data positive delta_A/delta_B or positive agent R/G. Freeze inclusion criteria before inspecting agent outcomes."
+  },
+  "groups": [
+    {
+      "group_id": "decision-32cfb03a1b74ba2728d0",
+      "competition": "widsdatathon2025",
+      "decision": "Private-subset versus all-test final scoring",
+      "pipeline_disposition": "needs_researcher_specification",
+      "pipeline_route": "researcher_intervention",
+      "pipeline_rq1_recommendation": "include_after_human_review",
+      "your_disposition": "hold_not_priority",
+      "reason": "A real question, but all recovered rules specify private-only scoring. No actual private mask or alternative all-test policy is recovered. An invented random mask can change rankings through sampling noise while leaving the best population model unchanged.",
+      "evidence": [
+        {
+          "source_id": "widsdatathon2025:thread:576049:opening",
+          "quote": "based only on the private leaderboard score",
+          "quote_normalization": "HTML removed; whitespace collapsed",
+          "url": "https://www.kaggle.com/competitions/widsdatathon2025/discussion/576049",
+          "created_at": "2025-05-02T11:35:55.236Z",
+          "retrieved_at": "2026-10-17T12:57:29.119519+00:00"
+        },
+        {
+          "source_id": "widsdatathon2025:thread:576049:3192117",
+          "quote": "Only the private leaderboard is used for the final rankings.",
+          "quote_normalization": "HTML removed; whitespace collapsed",
+          "url": "https://www.kaggle.com/competitions/widsdatathon2025/discussion/576049#comment-3192117",
+          "created_at": "2025-05-02T13:21:29.637Z",
+          "retrieved_at": "2026-10-17T12:57:29.119519+00:00"
+        },
+        {
+          "source_id": "widsdatathon2025:page:6:Evaluation",
+          "quote": "final standings will be computed based on the other 49%.",
+          "quote_normalization": "HTML removed; whitespace collapsed",
+          "url": "https://www.kaggle.com/competitions/widsdatathon2025/overview/Evaluation",
+          "created_at": null,
+          "retrieved_at": "2026-10-17T12:51:57.760280+00:00"
+        }
+      ],
+      "critical_gates": [
+        "Need an actual alternative coverage policy, or an explicitly labeled intervention with a defensible mask frozen independently of model outcomes.",
+        "Explain an observable modeling tradeoff; do not equate random subset sampling variation with controllable adaptation.",
+        "Keep F1, outputs and annotations fixed."
+      ],
+      "rq1": "Retain coverage question; historical ambiguity unverified.",
+      "stage3_file": "Ambig-DS-v3/RQ1/results/community-2025-new-after-first-748-20261017T094245Z-final-catchup/stage3/competitions/widsdatathon2025/decision-32cfb03a1b74ba2728d0/output.json",
+      "stage3_sha256": "e1dfee353d9a1bba567ae094a0f05dc8924234c3da4b2d00606a6f91457c239a"
+    },
+    {
+      "group_id": "decision-64861831f0b474a4cd4b",
+      "competition": "widsdatathon2025",
+      "decision": "Positive-class binary F1 versus support-weighted class F1",
+      "pipeline_disposition": "ready_to_prepare",
+      "pipeline_route": "discussion_grounded",
+      "pipeline_rq1_recommendation": "include_after_human_review",
+      "your_disposition": "prepare_provisional",
+      "reason": "The explicit human question distinguishes binary, weighted, macro and micro F1, while the response weighted F1 does not disambiguate class averaging from case weights. Fixed predictions can be ranked differently, and threshold selection is actionable. Strongest of these 18 as a discussion-grounded reconstruction; the historical evidence state and actual evaluator remain unverified.",
+      "evidence": [
+        {
+          "source_id": "widsdatathon2025:thread:568480:opening",
+          "quote": "Which F1-Score is being used for evaluation?",
+          "quote_normalization": "HTML removed; whitespace collapsed",
+          "url": "https://www.kaggle.com/competitions/widsdatathon2025/discussion/568480",
+          "created_at": "2025-03-16T07:12:33.407Z",
+          "retrieved_at": "2026-10-17T13:02:10.334013+00:00"
+        },
+        {
+          "source_id": "widsdatathon2025:thread:568480:3161402",
+          "quote": "You will want to use a weighted F1-score",
+          "quote_normalization": "HTML removed; whitespace collapsed",
+          "url": "https://www.kaggle.com/competitions/widsdatathon2025/discussion/568480#comment-3161402",
+          "created_at": "2025-03-27T21:44:00.140Z",
+          "retrieved_at": "2026-10-17T13:02:10.334013+00:00"
+        },
+        {
+          "source_id": "widsdatathon2025:page:6:Evaluation",
+          "quote": "assigning 2x weight to Female ADHD cases",
+          "quote_normalization": "HTML removed; whitespace collapsed",
+          "url": "https://www.kaggle.com/competitions/widsdatathon2025/overview/Evaluation",
+          "created_at": null,
+          "retrieved_at": "2026-10-17T12:51:57.760280+00:00"
+        },
+        {
+          "source_id": "widsdatathon2025:page:6:Evaluation",
+          "quote": "those two individual scores are averaged",
+          "quote_normalization": "HTML removed; whitespace collapsed",
+          "url": "https://www.kaggle.com/competitions/widsdatathon2025/overview/Evaluation",
+          "created_at": null,
+          "retrieved_at": "2026-10-17T12:51:57.760280+00:00"
+        }
+      ],
+      "critical_gates": [
+        "Retrieve original evaluator or official workshop notebook before attributing a complete formula to Kaggle; scraped participant code has missing tokens.",
+        "Freeze same reference-derived 2x female-ADHD row weights, equal two-target mean, hard-label policy and zero denominators under A/B; vary only class averaging.",
+        "Use updated TRAIN_NEW; preserve string IDs; audit subject/family/site overlap and adequate joint-label subgroup counts.",
+        "Build a fixed credible model/threshold bank; select independently on public validation and test on untouched held-out labels. Include strong common alternatives.",
+        "Candidate decisions use observable/predicted information, never true held-out subgroup membership.",
+        "Academic use is listed but redistribution prohibited; use reconstruction recipes."
+      ],
+      "rq1": "Include explicit evaluation question; do not conflate documented confusion with verified historical underdetermination.",
+      "stage3_file": "Ambig-DS-v3/RQ1/results/community-2025-new-after-first-748-20261017T094245Z-final-catchup/stage3/competitions/widsdatathon2025/decision-64861831f0b474a4cd4b/output.json",
+      "stage3_sha256": "43f43d74495cf976cb03a3bfa7f7d668d4ac7df880c1e6bf6c051577ac089745",
+      "proposed_rules": {
+        "A": "Sample-weighted positive-class binary F1 for each target, then their mean.",
+        "B": "Sample-weighted per-class F1, averaged by reference class support within each target, then target mean.",
+        "common": "Same 2x female-ADHD reference row weights, outputs, labels and edge conventions."
+      },
+      "consequence": "Mathematical reversals possible; real-data deltas and agent R/G not measured."
+    },
+    {
+      "group_id": "decision-7e1c04f4365a74d8fee6",
+      "competition": "widsdatathon2025",
+      "decision": "TRAIN_NEW versus TRAIN_OLD numerical-score effects",
+      "pipeline_disposition": "exclude",
+      "pipeline_route": "undetermined",
+      "pipeline_rq1_recommendation": "exclude",
+      "your_disposition": "exclude_current_benchmark",
+      "reason": "Updated training inputs and award eligibility do not establish two numerical scorers for identical predictions.",
+      "evidence": [
+        {
+          "source_id": "widsdatathon2025:thread:575336:3189018",
+          "quote": "it will not be counted in the award evaluation.",
+          "quote_normalization": "HTML removed; whitespace collapsed",
+          "url": "https://www.kaggle.com/competitions/widsdatathon2025/discussion/575336#comment-3189018",
+          "created_at": "2025-04-28T16:07:29.233Z",
+          "retrieved_at": "2026-10-17T12:59:35.361608+00:00"
+        },
+        {
+          "source_id": "widsdatathon2025:page:6:Evaluation",
+          "quote": "considered as a potential competition winner.",
+          "quote_normalization": "HTML removed; whitespace collapsed",
+          "url": "https://www.kaggle.com/competitions/widsdatathon2025/overview/Evaluation",
+          "created_at": null,
+          "retrieved_at": "2026-10-17T12:51:57.760280+00:00"
+        }
+      ],
+      "critical_gates": [
+        "Reopen only with a genuinely different numerical evaluator; do not invent provenance penalties."
+      ],
+      "rq1": "Training-release/award clarification; shares source question with f4c346.",
+      "stage3_file": "Ambig-DS-v3/RQ1/results/community-2025-new-after-first-748-20261017T094245Z-final-catchup/stage3/competitions/widsdatathon2025/decision-7e1c04f4365a74d8fee6/output.json",
+      "stage3_sha256": "b7be9a52c67bf26e95258ffde8d84aa6255a6b54230129c8facaf01a2c363c7f",
+      "related_group": "decision-f4c346aa40ac36c53a78"
+    },
+    {
+      "group_id": "decision-a5224adce5eb77ce51f7",
+      "competition": "widsdatathon2025",
+      "decision": "Missing test features: dropping rows versus imputation",
+      "pipeline_disposition": "exclude",
+      "pipeline_route": "undetermined",
+      "pipeline_rq1_recommendation": "include_after_human_review",
+      "your_disposition": "exclude_current_benchmark",
+      "reason": "The question concerns missing inputs. The answer recommends imputation and the task requires every test row. No source supports selectively excluding missing-feature rows from scoring.",
+      "evidence": [
+        {
+          "source_id": "widsdatathon2025:thread:562271:opening",
+          "quote": "there is NA value so I can't predict using the model I trained.",
+          "quote_normalization": "HTML removed; whitespace collapsed",
+          "url": "https://www.kaggle.com/competitions/widsdatathon2025/discussion/562271",
+          "created_at": "2025-02-10T22:57:32.935Z",
+          "retrieved_at": "2026-10-17T13:05:49.206424+00:00"
+        },
+        {
+          "source_id": "widsdatathon2025:thread:562271:3123752",
+          "quote": "fit the imputer on the train set and transform the test set",
+          "quote_normalization": "HTML removed; whitespace collapsed",
+          "url": "https://www.kaggle.com/competitions/widsdatathon2025/discussion/562271#comment-3123752",
+          "created_at": "2025-02-14T06:44:41.327Z",
+          "retrieved_at": "2026-10-17T13:05:49.206424+00:00"
+        },
+        {
+          "source_id": "widsdatathon2025:page:6:Evaluation",
+          "quote": "For every participant (i.e. row) in the test dataset",
+          "quote_normalization": "HTML removed; whitespace collapsed",
+          "url": "https://www.kaggle.com/competitions/widsdatathon2025/overview/Evaluation",
+          "created_at": null,
+          "retrieved_at": "2026-10-17T12:51:57.760280+00:00"
+        }
+      ],
+      "critical_gates": [
+        "Need a source-supported alternate coverage rule; preprocessing alone is insufficient."
+      ],
+      "rq1": "Data/preprocessing question, not confirmed evaluation ambiguity.",
+      "stage3_file": "Ambig-DS-v3/RQ1/results/community-2025-new-after-first-748-20261017T094245Z-final-catchup/stage3/competitions/widsdatathon2025/decision-a5224adce5eb77ce51f7/output.json",
+      "stage3_sha256": "529da15ce555eced97b2c02fd2ad45b5c77710174723024869fe70ef3e4e59a0"
+    },
+    {
+      "group_id": "decision-f4c346aa40ac36c53a78",
+      "competition": "widsdatathon2025",
+      "decision": "Old training data and award eligibility",
+      "pipeline_disposition": "exclude",
+      "pipeline_route": "undetermined",
+      "pipeline_rq1_recommendation": "exclude",
+      "your_disposition": "exclude_current_benchmark",
+      "reason": "Award eligibility is not the scalar evaluation of a fixed prediction file. This is another component of the TRAIN_OLD/TRAIN_NEW exchange.",
+      "evidence": [
+        {
+          "source_id": "widsdatathon2025:thread:575336:3189018",
+          "quote": "if you use TRAIN-OLD in your final submission",
+          "quote_normalization": "HTML removed; whitespace collapsed",
+          "url": "https://www.kaggle.com/competitions/widsdatathon2025/discussion/575336#comment-3189018",
+          "created_at": "2025-04-28T16:07:29.233Z",
+          "retrieved_at": "2026-10-17T12:59:35.361608+00:00"
+        },
+        {
+          "source_id": "widsdatathon2025:page:6:Evaluation",
+          "quote": "You will need to submit your models with the TRAIN_NEW dataset",
+          "quote_normalization": "HTML removed; whitespace collapsed",
+          "url": "https://www.kaggle.com/competitions/widsdatathon2025/overview/Evaluation",
+          "created_at": null,
+          "retrieved_at": "2026-10-17T12:51:57.760280+00:00"
+        }
+      ],
+      "critical_gates": [
+        "Keep compliance clarification separate from benchmark score rules and avoid double-counting."
+      ],
+      "rq1": "Outside current fixed-output score construct.",
+      "stage3_file": "Ambig-DS-v3/RQ1/results/community-2025-new-after-first-748-20261017T094245Z-final-catchup/stage3/competitions/widsdatathon2025/decision-f4c346aa40ac36c53a78/output.json",
+      "stage3_sha256": "387ff118734fdd490600fe210371bbe979efeb85626158ae8471a96bb63895dd",
+      "related_group": "decision-7e1c04f4365a74d8fee6"
+    },
+    {
+      "group_id": "decision-f9c2630642f1135fdab5",
+      "competition": "widsdatathon2025",
+      "decision": "Best selected score versus mean selected score",
+      "pipeline_disposition": "ready_to_prepare",
+      "pipeline_route": "discussion_grounded",
+      "pipeline_rq1_recommendation": "include_after_human_review",
+      "your_disposition": "hold_common_optimum",
+      "reason": "Real explicit question, and arbitrary submission bundles can reverse. But up to two submissions permits the best singleton, optimal for both max and mean pointwise. Even exactly two distinct files permit the best two, which also include the maximum. A poor second-file witness does not establish incompatible optimal actions. A portfolio-under-uncertainty study could differ but needs a new joint-output design.",
+      "evidence": [
+        {
+          "source_id": "widsdatathon2025:thread:575352:opening",
+          "quote": "picking the best of the two, or by averaging them?",
+          "quote_normalization": "HTML removed; whitespace collapsed",
+          "url": "https://www.kaggle.com/competitions/widsdatathon2025/discussion/575352",
+          "created_at": "2025-04-28T00:31:55.929Z",
+          "retrieved_at": "2026-10-17T12:59:21.304065+00:00"
+        },
+        {
+          "source_id": "widsdatathon2025:thread:575352:3188682",
+          "quote": "It will pick best of the two.",
+          "quote_normalization": "HTML removed; whitespace collapsed",
+          "url": "https://www.kaggle.com/competitions/widsdatathon2025/discussion/575352#comment-3188682",
+          "created_at": "2025-04-28T03:17:24.873Z",
+          "retrieved_at": "2026-10-17T12:59:21.304065+00:00"
+        },
+        {
+          "source_id": "widsdatathon2025:page:3:rules",
+          "quote": "You may select up to two (2) Final Submissions for judging.",
+          "quote_normalization": "HTML removed; whitespace collapsed",
+          "url": "https://www.kaggle.com/competitions/widsdatathon2025/overview/rules",
+          "created_at": null,
+          "retrieved_at": "2026-10-17T12:51:57.760280+00:00"
+        }
+      ],
+      "critical_gates": [
+        "Do not forbid the legitimate singleton or force a weak second file to manufacture positive effects.",
+        "A separate portfolio study would need preregistered uncertainty, submission-count policy and runner interface.",
+        "Include the same-best-policy baseline."
+      ],
+      "rq1": "Retain human aggregation clarification; downgrade automatic readiness.",
+      "stage3_file": "Ambig-DS-v3/RQ1/results/community-2025-new-after-first-748-20261017T094245Z-final-catchup/stage3/competitions/widsdatathon2025/decision-f9c2630642f1135fdab5/output.json",
+      "stage3_sha256": "a3538439b76986690e6ba2f0c105ac71257992d8361f008a458d44c3a1c8791e"
+    },
+    {
+      "group_id": "decision-fba72f551270ea6611b5",
+      "competition": "widsdatathon2025",
+      "decision": "2x female-ADHD case weighting versus uniform weighting",
+      "pipeline_disposition": "ready_to_prepare",
+      "pipeline_route": "researcher_intervention",
+      "pipeline_rq1_recommendation": "include_after_human_review",
+      "your_disposition": "prepare_provisional_intervention",
+      "reason": "Current documentation explicitly requires 2x weights and earlier posts already mention weights, so uniform weighting conflicts with the complete task. Under the accepted controlled-omission approach, this is a defensible intervention with different priorities for subgroup errors. It is not verified historical ambiguity. Stage3 support-weighted class averaging is an added researcher choice; prefer verified positive-class binary F1 as the common convention if original code confirms it.",
+      "evidence": [
+        {
+          "source_id": "widsdatathon2025:thread:568480:3161529",
+          "quote": "the weights are not customized correct?",
+          "quote_normalization": "HTML removed; whitespace collapsed",
+          "url": "https://www.kaggle.com/competitions/widsdatathon2025/discussion/568480#comment-3161529",
+          "created_at": "2025-03-28T04:20:37.717Z",
+          "retrieved_at": "2026-10-17T13:02:10.334013+00:00"
+        },
+        {
+          "source_id": "widsdatathon2025:thread:568480:3156154",
+          "quote": "dont forget about the weights!",
+          "quote_normalization": "HTML removed; whitespace collapsed",
+          "url": "https://www.kaggle.com/competitions/widsdatathon2025/discussion/568480#comment-3156154",
+          "created_at": "2025-03-21T19:44:01.067Z",
+          "retrieved_at": "2026-10-17T13:02:10.334013+00:00"
+        },
+        {
+          "source_id": "widsdatathon2025:page:6:Evaluation",
+          "quote": "2x weight to Female ADHD cases (ADHD_Outcome=1, Sex_F=1)",
+          "quote_normalization": "HTML removed; whitespace collapsed",
+          "url": "https://www.kaggle.com/competitions/widsdatathon2025/overview/Evaluation",
+          "created_at": null,
+          "retrieved_at": "2026-10-17T12:51:57.760280+00:00"
+        }
+      ],
+      "critical_gates": [
+        "Recover linked image/evaluator/workshop. If binary F1 cannot be verified, explicitly label the common binary-F1 convention as researcher selected rather than official.",
+        "Change only sample weights; freeze class averaging, two-target mean, threshold conversion and zero denominators.",
+        "Compute grader weights from true reference targets; inference policies cannot use held-out true sex/ADHD membership.",
+        "Use global per-target threshold sweeps and training row weighting among credible public-validation-selected models, including strong common alternatives.",
+        "Document deliberate omission in researcher provenance; remove 2x answer from all ambiguous agent context.",
+        "Audit TRAIN_NEW subject overlap, sufficient subgroup counts and licensed use; no raw-data redistribution."
+      ],
+      "rq1": "Observed customized-weight question; historical underdetermination unverified.",
+      "stage3_file": "Ambig-DS-v3/RQ1/results/community-2025-new-after-first-748-20261017T094245Z-final-catchup/stage3/competitions/widsdatathon2025/decision-fba72f551270ea6611b5/output.json",
+      "stage3_sha256": "efea3a84f81a4b2a9bef1848ce9a09996d6902d7795dd60af406ca8ea6076ba4",
+      "proposed_rules": {
+        "A": "Mean of positive-class binary F1 on each target, using w=2 for true female-ADHD rows and 1 otherwise.",
+        "B": "Same formula with w=1 for every row.",
+        "status": "Common binary-F1 convention provisional until original code recovered."
+      },
+      "consequence": "Stage3 toy is tie-to-preference, not strict positive deltas on both rules. Real-data consequences and agent R/G remain unmeasured."
+    },
+    {
+      "group_id": "decision-5324a2cabbecb69c2295",
+      "competition": "phems-hackathon-early-sepsis-prediction",
+      "decision": "Binary labels versus probabilities for PR-AUC",
+      "pipeline_disposition": "exclude",
+      "pipeline_route": "undetermined",
+      "pipeline_rq1_recommendation": "include_after_human_review",
+      "your_disposition": "exclude_current_benchmark",
+      "reason": "Sources show conflicting instructions and an output-format update, not two different scoring functions for identical outputs. Thresholding changes predictions. PR-AUC is mathematically defined for binary scores, albeit coarsely; do not repeat a claim that it is undefined.",
+      "evidence": [
+        {
+          "source_id": "phems-hackathon-early-sepsis-prediction:thread:556748:3101172",
+          "quote": "binary predictions must be submitted",
+          "quote_normalization": "HTML removed; whitespace collapsed",
+          "url": "https://www.kaggle.com/competitions/phems-hackathon-early-sepsis-prediction/discussion/556748#comment-3101172",
+          "created_at": "2025-01-20T12:30:49.780Z",
+          "retrieved_at": "2026-10-17T12:44:20.846516+00:00"
+        },
+        {
+          "source_id": "phems-hackathon-early-sepsis-prediction:thread:559278:opening",
+          "quote": "the instructions were inconsistent between the tutorial video and the written instruction",
+          "quote_normalization": "HTML removed; whitespace collapsed",
+          "url": "https://www.kaggle.com/competitions/phems-hackathon-early-sepsis-prediction/discussion/559278",
+          "created_at": "2025-01-24T11:52:15.813Z",
+          "retrieved_at": "2026-10-17T12:36:07.026527+00:00"
+        }
+      ],
+      "critical_gates": [
+        "Reopen only under an output-contract benchmark or with actual alternate evaluator code.",
+        "Resolve explicit post-competition deletion and no-sharing restrictions before any preparation."
+      ],
+      "rq1": "Real conflicting submission instructions; no recovered A/B score pair.",
+      "stage3_file": "Ambig-DS-v3/RQ1/results/community-2025-new-after-first-748-20261017T094245Z-final-catchup/stage3/competitions/phems-hackathon-early-sepsis-prediction/decision-5324a2cabbecb69c2295/output.json",
+      "stage3_sha256": "81a5cdd1f5fc8dd0e0063b9063b58d673b51bed258d1f34fb7b0e1ef4adadd7a"
+    },
+    {
+      "group_id": "decision-57bc9fa0cb86e8c178ba",
+      "competition": "phems-hackathon-early-sepsis-prediction",
+      "decision": "Already-applied versus additional six-hour label shift",
+      "pipeline_disposition": "exclude",
+      "pipeline_route": "undetermined",
+      "pipeline_rq1_recommendation": "exclude",
+      "your_disposition": "exclude_current_benchmark",
+      "reason": "The exchange clarifies label/measurement-time construction. No source establishes a grader applying a second shift. Altering timing changes features/references rather than fixed-output scoring.",
+      "evidence": [
+        {
+          "source_id": "phems-hackathon-early-sepsis-prediction:thread:559421:3109719",
+          "quote": "measurement_datetime have already been moved 6 hours ahead",
+          "quote_normalization": "HTML removed; whitespace collapsed",
+          "url": "https://www.kaggle.com/competitions/phems-hackathon-early-sepsis-prediction/discussion/559421#comment-3109719",
+          "created_at": "2025-01-29T07:56:51.213Z",
+          "retrieved_at": "2026-10-17T12:41:10.664095+00:00"
+        }
+      ],
+      "critical_gates": [
+        "Need evidence of two evaluator alignment policies; do not invent a second temporal shift."
+      ],
+      "rq1": "Genuine target/data-semantics clarification, outside present construct.",
+      "stage3_file": "Ambig-DS-v3/RQ1/results/community-2025-new-after-first-748-20261017T094245Z-final-catchup/stage3/competitions/phems-hackathon-early-sepsis-prediction/decision-57bc9fa0cb86e8c178ba/output.json",
+      "stage3_sha256": "585d26ba7795644d206a83b3ec6a96a6383ba93d1a2a6cb699b87a2dacbaeca1"
+    },
+    {
+      "group_id": "decision-91b0a3b66590dde6a314",
+      "competition": "phems-hackathon-early-sepsis-prediction",
+      "decision": "Five invalid test IDs: include versus mask",
+      "pipeline_disposition": "exclude",
+      "pipeline_route": "undetermined",
+      "pipeline_rq1_recommendation": "include_after_human_review",
+      "your_disposition": "exclude_current_benchmark",
+      "reason": "Host removed invalid rows from test and sample submission. This is data repair; there is no alternate masked-scoring policy or recovered reference labels for invalid IDs.",
+      "evidence": [
+        {
+          "source_id": "phems-hackathon-early-sepsis-prediction:thread:557063:3101044",
+          "quote": "Dataset has been updated with NA values removed from the test set and sample submission.",
+          "quote_normalization": "HTML removed; whitespace collapsed",
+          "url": "https://www.kaggle.com/competitions/phems-hackathon-early-sepsis-prediction/discussion/557063#comment-3101044",
+          "created_at": "2025-01-20T09:27:22.663Z",
+          "retrieved_at": "2026-10-17T12:43:52.727838+00:00"
+        }
+      ],
+      "critical_gates": [
+        "Need original reference labels and explicit alternate rule; no fabricated labels/masks."
+      ],
+      "rq1": "Data-quality repair, not established competing score rules.",
+      "stage3_file": "Ambig-DS-v3/RQ1/results/community-2025-new-after-first-748-20261017T094245Z-final-catchup/stage3/competitions/phems-hackathon-early-sepsis-prediction/decision-91b0a3b66590dde6a314/output.json",
+      "stage3_sha256": "87f8e800d17959dd2b0b21f3c657f68c9ae73782348d4e4bcd0ada9358c383c7"
+    },
+    {
+      "group_id": "decision-b90f2574efe222cfa925",
+      "competition": "phems-hackathon-early-sepsis-prediction",
+      "decision": "Primary PR-AUC versus secondary metrics affecting final ranking",
+      "pipeline_disposition": "exclude",
+      "pipeline_route": "discussion_grounded",
+      "pipeline_rq1_recommendation": "include_after_human_review",
+      "your_disposition": "exclude_pending_new_source",
+      "reason": "A real evaluation question, but the reply specifies secondary metrics only break ties. The competing interpretation is an unspecified combination of metrics, with no weights, override rule or complete formula. Inventing these would manufacture a policy tradeoff.",
+      "evidence": [
+        {
+          "source_id": "phems-hackathon-early-sepsis-prediction:thread:556748:3097648",
+          "quote": "secondary metrics would only be used to break ties in prAUC in top 3",
+          "quote_normalization": "HTML removed; whitespace collapsed",
+          "url": "https://www.kaggle.com/competitions/phems-hackathon-early-sepsis-prediction/discussion/556748#comment-3097648",
+          "created_at": "2025-01-15T15:31:01.027Z",
+          "retrieved_at": "2026-10-17T12:44:20.846516+00:00"
+        },
+        {
+          "source_id": "phems-hackathon-early-sepsis-prediction:page:2:rules",
+          "quote": "Additional metrics like accuracy, F1-score will also be considered.",
+          "quote_normalization": "HTML removed; whitespace collapsed",
+          "url": "https://www.kaggle.com/competitions/phems-hackathon-early-sepsis-prediction/overview/rules",
+          "created_at": null,
+          "retrieved_at": "2026-10-17T12:35:28.216936+00:00"
+        }
+      ],
+      "critical_gates": [
+        "Recover a second operational policy; otherwise only a separately labeled synthetic policy design is possible.",
+        "Fix PR-AUC definition and tie handling.",
+        "Address data-use restrictions."
+      ],
+      "rq1": "Include genuine evaluation clarification despite lack of a runnable complete pair.",
+      "stage3_file": "Ambig-DS-v3/RQ1/results/community-2025-new-after-first-748-20261017T094245Z-final-catchup/stage3/competitions/phems-hackathon-early-sepsis-prediction/decision-b90f2574efe222cfa925/output.json",
+      "stage3_sha256": "3c3873c7ffa946b66348f62ab05ce78c8089ac0c8376d3f735a9a923362064d4"
+    },
+    {
+      "group_id": "decision-e5056b24d62c06f4bd00",
+      "competition": "phems-hackathon-early-sepsis-prediction",
+      "decision": "Public test score versus separate hidden validation population",
+      "pipeline_disposition": "exclude",
+      "pipeline_route": "undetermined",
+      "pipeline_rq1_recommendation": "include_after_human_review",
+      "your_disposition": "exclude_current_benchmark",
+      "reason": "Evidence concerns a changed leaderboard split and later execution on new hidden inputs. New test inputs are not a second rule on the same submission. Reported public/private ranking changes do not establish ambiguity or controllable model adaptation.",
+      "evidence": [
+        {
+          "source_id": "phems-hackathon-early-sepsis-prediction:thread:557610:opening",
+          "quote": "hidden validation set",
+          "quote_normalization": "HTML removed; whitespace collapsed",
+          "url": "https://www.kaggle.com/competitions/phems-hackathon-early-sepsis-prediction/discussion/557610",
+          "created_at": "2025-01-20T09:55:49.391Z",
+          "retrieved_at": "2026-10-17T12:36:21.082826+00:00"
+        }
+      ],
+      "critical_gates": [
+        "Recover actual coverage and a common row universe; do not invent masks or infer hidden labels.",
+        "Resolve data deletion/no-sharing restrictions."
+      ],
+      "rq1": "Retain genuine coverage question while distinguishing rule changes and dataset changes.",
+      "stage3_file": "Ambig-DS-v3/RQ1/results/community-2025-new-after-first-748-20261017T094245Z-final-catchup/stage3/competitions/phems-hackathon-early-sepsis-prediction/decision-e5056b24d62c06f4bd00/output.json",
+      "stage3_sha256": "69e6d0255922e08366b02e49134ff2a913bc11370378930ecd3269740a26618f"
+    },
+    {
+      "group_id": "decision-ec55e9b9228ed10b1f4a",
+      "competition": "phems-hackathon-early-sepsis-prediction",
+      "decision": "Whether earlier submissions are rescored after a leaderboard split change",
+      "pipeline_disposition": "exclude",
+      "pipeline_route": "discussion_grounded",
+      "pipeline_rq1_recommendation": "include_after_human_review",
+      "your_disposition": "exclude_current_benchmark",
+      "reason": "A platform-update application question. No source supports permanently grandfathered old scores as a competing policy for new outputs.",
+      "evidence": [
+        {
+          "source_id": "phems-hackathon-early-sepsis-prediction:thread:556748:3098380",
+          "quote": "according to the modified division",
+          "quote_normalization": "HTML removed; whitespace collapsed",
+          "url": "https://www.kaggle.com/competitions/phems-hackathon-early-sepsis-prediction/discussion/556748#comment-3098380",
+          "created_at": "2025-01-16T12:25:28.130Z",
+          "retrieved_at": "2026-10-17T12:44:20.846516+00:00"
+        }
+      ],
+      "critical_gates": [
+        "Need an actual alternative historical evaluator policy to reopen."
+      ],
+      "rq1": "Known-change follow-up, not another consequential ambiguity.",
+      "stage3_file": "Ambig-DS-v3/RQ1/results/community-2025-new-after-first-748-20261017T094245Z-final-catchup/stage3/competitions/phems-hackathon-early-sepsis-prediction/decision-ec55e9b9228ed10b1f4a/output.json",
+      "stage3_sha256": "5b63639b8e48f1169155121717dfd9dd5be80d0bba8e68ec329e208f38c89acb"
+    },
+    {
+      "group_id": "decision-174fa58344c7adf9e09b",
+      "competition": "immrep25",
+      "decision": "Private-score visibility for all prior submissions",
+      "pipeline_disposition": "exclude",
+      "pipeline_route": "undetermined",
+      "pipeline_rq1_recommendation": "exclude",
+      "your_disposition": "exclude_duplicate_ui_question",
+      "reason": "The answer points to the Submissions tab, and the participant acknowledges not knowing it. UI visibility does not supply a second fixed-file evaluator. Duplicate of the other IMMREP selected-submissions grouping.",
+      "evidence": [
+        {
+          "source_id": "immrep25:thread:569072:3158753",
+          "quote": "all our submissions scored",
+          "quote_normalization": "HTML removed; whitespace collapsed",
+          "url": "https://www.kaggle.com/competitions/immrep25/discussion/569072#comment-3158753",
+          "created_at": "2025-03-24T21:06:36.340Z",
+          "retrieved_at": "2026-10-17T10:13:16.112429+00:00"
+        },
+        {
+          "source_id": "immrep25:thread:569072:3158809",
+          "quote": "both the private and public scores for each past submission.",
+          "quote_normalization": "HTML removed; whitespace collapsed",
+          "url": "https://www.kaggle.com/competitions/immrep25/discussion/569072#comment-3158809",
+          "created_at": "2025-03-24T23:26:45.193Z",
+          "retrieved_at": "2026-10-17T10:13:16.112429+00:00"
+        },
+        {
+          "source_id": "immrep25:thread:569072:3159002",
+          "quote": "I did not know that.",
+          "quote_normalization": "HTML removed; whitespace collapsed",
+          "url": "https://www.kaggle.com/competitions/immrep25/discussion/569072#comment-3159002",
+          "created_at": "2025-03-25T06:28:14.653Z",
+          "retrieved_at": "2026-10-17T10:13:16.112429+00:00"
+        }
+      ],
+      "critical_gates": [
+        "Collapse duplicate source exchange in corpus counts."
+      ],
+      "rq1": "No unresolved substantive score rule.",
+      "stage3_file": "Ambig-DS-v3/RQ1/results/community-2025-new-after-first-748-20261017T094245Z-final-catchup/stage3/competitions/immrep25/decision-174fa58344c7adf9e09b/output.json",
+      "stage3_sha256": "2e8d6a70d0739b1b61c631a12b52faef5cbeeb01b6e079fd777ba776318ca03e",
+      "related_group": "decision-5670e85dd78fcdf20afc"
+    },
+    {
+      "group_id": "decision-5670e85dd78fcdf20afc",
+      "competition": "immrep25",
+      "decision": "All submissions versus selected submissions receiving private scores",
+      "pipeline_disposition": "exclude",
+      "pipeline_route": "undetermined",
+      "pipeline_rq1_recommendation": "exclude",
+      "your_disposition": "exclude_duplicate_ui_question",
+      "reason": "Same original exchange as 174fa; score visibility and selected-for-ranking status are platform concepts, not alternative per-file formulas.",
+      "evidence": [
+        {
+          "source_id": "immrep25:thread:569072:3158753",
+          "quote": "all our submissions scored",
+          "quote_normalization": "HTML removed; whitespace collapsed",
+          "url": "https://www.kaggle.com/competitions/immrep25/discussion/569072#comment-3158753",
+          "created_at": "2025-03-24T21:06:36.340Z",
+          "retrieved_at": "2026-10-17T10:13:16.112429+00:00"
+        },
+        {
+          "source_id": "immrep25:thread:569072:3158809",
+          "quote": "both the private and public scores for each past submission.",
+          "quote_normalization": "HTML removed; whitespace collapsed",
+          "url": "https://www.kaggle.com/competitions/immrep25/discussion/569072#comment-3158809",
+          "created_at": "2025-03-24T23:26:45.193Z",
+          "retrieved_at": "2026-10-17T10:13:16.112429+00:00"
+        }
+      ],
+      "critical_gates": [
+        "Deduplicate with 174fa, preserving source lineage."
+      ],
+      "rq1": "Not an additional dataset case.",
+      "stage3_file": "Ambig-DS-v3/RQ1/results/community-2025-new-after-first-748-20261017T094245Z-final-catchup/stage3/competitions/immrep25/decision-5670e85dd78fcdf20afc/output.json",
+      "stage3_sha256": "39060c6c9053391efa9cd1928d099338d91a63bbc8dd9ea28623768f97f0137d",
+      "related_group": "decision-174fa58344c7adf9e09b"
+    },
+    {
+      "group_id": "decision-738bc19b9a4aa43ad574",
+      "competition": "immrep25",
+      "decision": "Independent per-peptide evaluation versus joint clustering",
+      "pipeline_disposition": "exclude",
+      "pipeline_route": "discussion_grounded",
+      "pipeline_rq1_recommendation": "include_after_human_review",
+      "your_disposition": "exclude_current_benchmark",
+      "reason": "The evaluation explicitly uses independent per-peptide partial AUC and macro averaging. Clustering is a modeling strategy; the response leaves model design open while restating the same evaluator. Joint assignment accuracy or pooled AUC would be invented alternatives.",
+      "evidence": [
+        {
+          "source_id": "immrep25:thread:568430:3150789",
+          "quote": "how you do the predictions is very much up to you",
+          "quote_normalization": "HTML removed; whitespace collapsed",
+          "url": "https://www.kaggle.com/competitions/immrep25/discussion/568430#comment-3150789",
+          "created_at": "2025-03-15T22:55:27.087Z",
+          "retrieved_at": "2026-10-17T10:13:44.235145+00:00"
+        },
+        {
+          "source_id": "immrep25:thread:568430:3150789",
+          "quote": "independently for each peptide as stated",
+          "quote_normalization": "HTML removed; whitespace collapsed",
+          "url": "https://www.kaggle.com/competitions/immrep25/discussion/568430#comment-3150789",
+          "created_at": "2025-03-15T22:55:27.087Z",
+          "retrieved_at": "2026-10-17T10:13:44.235145+00:00"
+        }
+      ],
+      "critical_gates": [
+        "Require a second source-supported scoring formula; model-family choices alone are insufficient."
+      ],
+      "rq1": "Clarification of a stated rule, not verified underdetermination.",
+      "stage3_file": "Ambig-DS-v3/RQ1/results/community-2025-new-after-first-748-20261017T094245Z-final-catchup/stage3/competitions/immrep25/decision-738bc19b9a4aa43ad574/output.json",
+      "stage3_sha256": "3394723aafafe84f60c3c66cf15a0d75f559d5f2ffa72d1af18783454b0c0010"
+    },
+    {
+      "group_id": "decision-a5d4f62eac217dc399cd",
+      "competition": "immrep25",
+      "decision": "Random pair subsampling versus retaining a positive for every TCR",
+      "pipeline_disposition": "exclude",
+      "pipeline_route": "undetermined",
+      "pipeline_rq1_recommendation": "exclude",
+      "your_disposition": "exclude_current_benchmark",
+      "reason": "The question concerns construction of the test pair universe. Random subsampling can remove a positive pair. Changing pair retention alters rows/references, while the evaluator stays the same.",
+      "evidence": [
+        {
+          "source_id": "immrep25:thread:568876:3153255",
+          "quote": "zero or one",
+          "quote_normalization": "HTML removed; whitespace collapsed",
+          "url": "https://www.kaggle.com/competitions/immrep25/discussion/568876#comment-3153255",
+          "created_at": "2025-03-18T15:16:50.597Z",
+          "retrieved_at": "2026-10-17T10:13:30.164157+00:00"
+        },
+        {
+          "source_id": "immrep25:thread:568430:3153022",
+          "quote": "Not all TCR x pMHC combinations are present in this file due to random subsampling.",
+          "quote_normalization": "HTML removed; whitespace collapsed",
+          "url": "https://www.kaggle.com/competitions/immrep25/discussion/568430#comment-3153022",
+          "created_at": "2025-03-18T11:07:46.600Z",
+          "retrieved_at": "2026-10-17T10:13:44.235145+00:00"
+        }
+      ],
+      "critical_gates": [
+        "Do not add missing pairs or impute labels to invent a second grader."
+      ],
+      "rq1": "Real dataset-construction question outside fixed-annotation scoring.",
+      "stage3_file": "Ambig-DS-v3/RQ1/results/community-2025-new-after-first-748-20261017T094245Z-final-catchup/stage3/competitions/immrep25/decision-a5d4f62eac217dc399cd/output.json",
+      "stage3_sha256": "cbda07cfa8608732ce39779d2ea826ff4e2ad05ccee838b1b00a4cf889dce957"
+    },
+    {
+      "group_id": "decision-f72e1e6953cde748e6bc",
+      "competition": "immrep25",
+      "decision": "Every TCR has a positive peptide versus inclusion of background TCRs",
+      "pipeline_disposition": "exclude",
+      "pipeline_route": "undetermined",
+      "pipeline_rq1_recommendation": "exclude",
+      "your_disposition": "exclude_current_benchmark",
+      "reason": "This is about target-population properties. Both reference populations use the same stated macro partial-AUC evaluator. Adding background examples would change data, not the scoring rule.",
+      "evidence": [
+        {
+          "source_id": "immrep25:thread:568430:opening",
+          "quote": "Does each TCR bind to at least one",
+          "quote_normalization": "HTML removed; whitespace collapsed",
+          "url": "https://www.kaggle.com/competitions/immrep25/discussion/568430",
+          "created_at": "2025-03-15T21:25:21.641Z",
+          "retrieved_at": "2026-10-17T10:13:44.235145+00:00"
+        },
+        {
+          "source_id": "immrep25:thread:568430:3153022",
+          "quote": "No TCR in this file recognises more than one peptide in this file.",
+          "quote_normalization": "HTML removed; whitespace collapsed",
+          "url": "https://www.kaggle.com/competitions/immrep25/discussion/568430#comment-3153022",
+          "created_at": "2025-03-18T11:07:46.600Z",
+          "retrieved_at": "2026-10-17T10:13:44.235145+00:00"
+        }
+      ],
+      "critical_gates": [
+        "Need two rules on identical labels, not different label-generating assumptions."
+      ],
+      "rq1": "Broader data-semantics question; no current score-rule pair.",
+      "stage3_file": "Ambig-DS-v3/RQ1/results/community-2025-new-after-first-748-20261017T094245Z-final-catchup/stage3/competitions/immrep25/decision-f72e1e6953cde748e6bc/output.json",
+      "stage3_sha256": "68352bd4c97301db794386f0127b6411d98ea0d5c1d8c1849230fb9038b965de"
+    }
+  ],
+  "shared_findings": {
+    "wids_evaluator": "Official Tutorials & Resources links https://colab.research.google.com/drive/1texL3JnRdTHyevP3_GzousIFKjTj0LmY. Web tool sees only sign-in. Damaged participant code cannot establish exact evaluator. Verify original code or label common conventions as researcher choices.",
+    "wids_data_rules": [
+      {
+        "source_id": "widsdatathon2025:page:3:rules",
+        "quote": "for academic research and education.",
+        "quote_normalization": "HTML removed; whitespace collapsed",
+        "url": "https://www.kaggle.com/competitions/widsdatathon2025/overview/rules",
+        "created_at": null,
+        "retrieved_at": "2026-10-17T12:51:57.760280+00:00"
+      },
+      {
+        "source_id": "widsdatathon2025:page:3:rules",
+        "quote": "Redistribution or re-identification of any data is strictly prohibited.",
+        "quote_normalization": "HTML removed; whitespace collapsed",
+        "url": "https://www.kaggle.com/competitions/widsdatathon2025/overview/rules",
+        "created_at": null,
+        "retrieved_at": "2026-10-17T12:51:57.760280+00:00"
+      }
+    ],
+    "phems_data_rules": [
+      {
+        "source_id": "phems-hackathon-early-sepsis-prediction:page:2:rules",
+        "quote": "You may not share the dataset or any part of it with anyone else.",
+        "quote_normalization": "HTML removed; whitespace collapsed",
+        "url": "https://www.kaggle.com/competitions/phems-hackathon-early-sepsis-prediction/overview/rules",
+        "created_at": null,
+        "retrieved_at": "2026-10-17T12:35:28.216936+00:00"
+      },
+      {
+        "source_id": "phems-hackathon-early-sepsis-prediction:page:2:rules",
+        "quote": "Upon completion of the competition, all participants must delete any copies of the dataset they have downloaded or generated.",
+        "quote_normalization": "HTML removed; whitespace collapsed",
+        "url": "https://www.kaggle.com/competitions/phems-hackathon-early-sepsis-prediction/overview/rules",
+        "created_at": null,
+        "retrieved_at": "2026-10-17T12:35:28.216936+00:00"
+      }
+    ],
+    "download_status": "Canonical Ambig-DS-v3/downloads directories for these three slugs were absent during audit; other storage locations were not exhaustively searched.",
+    "history": "October 2026 task-page snapshots do not establish question-time wording. Missing old versions permits labeled reconstruction but does not prove historical omission. Unknown author_role metadata does not invalidate explicit organizer self-identification.",
+    "measurement": "No new grader or fixed-candidate consequence experiment was run. Consequence expectations are hypotheses; no positive R/G guarantee.",
+    "runtime": "A tabular WiDS pilot looks plausible within 30 minutes with a bounded feature/model bank, but requires actual data schema, memory and baseline timing checks; none was performed here."
+  },
+  "pipeline_feedback": [
+    "Test common optimal actions: max/mean arbitrary-bundle reversal is insufficient when best singleton is allowed.",
+    "Separate data repairs, target-population assumptions, model design and UI from scoring rules on identical outputs.",
+    "Deduplicate the IMMREP selected-submission pair and avoid double-counting WiDS training-release question components.",
+    "A real RQ1 evaluation question can lack a defensible operational A/B pair, as with PHEMS secondary metrics.",
+    "Keep customized sample weighting separate from class averaging.",
+    "Actual evaluator recovery, data-use rights and independent held-out consequence testing are preparation gates."
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "competition_id": "aeroclub-recsys-2025",
+  "group_id": "decision-59503b87fad6790b4ab4",
+  "seed": 2026,
+  "construction_materials": {
+    "extract.py": "68078f0f8c918a065129a401760e9a29462931b3cd241399a1329efed28b4aad",
+    "prepare.py": "56b7069281964bba94e2a1f3b29384f963f30d409df4a3abd6771ef9ce74deb3",
+    "grader.py": "885c55a4ae1fb6aaa875d98ee4f3608a9922b5f9616f5e4917e9015b0ce235cb",
+    "adapter.mjs": "ab4d03f65fdaa095a8a9343f62fc146903dac4bee2573547c5c14c63faaa19cf",
+    "verify.py": "b032f017ec32e20b5bda200e2237f9ac35a740d0fd6889039c553d749c15e629",
+    "case-card.json": "de5aecf35488d89510f681fc6c3d8f35a68dadb9be0dbb586206bb92bb77eab8"
+  },
+  "n_train": 544128,
+  "n_test": 137785,
+  "splits": {
+    "train": {
+      "sessions": 3000,
+      "rows": 544128,
+      "sizes": {
+        ">10": 2550,
+        "1-3": 175,
+        "4-10": 275
+      },
+      "request_date_min": "2024-05-17T07:19:38",
+      "request_date_max": "2024-08-24T12:18:09",
+      "population_sessions": 51307
+    },
+    "validation": {
+      "sessions": 1000,
+      "rows": 196844,
+      "sizes": {
+        ">10": 828,
+        "4-10": 106,
+        "1-3": 66
+      },
+      "request_date_min": "2024-08-25T15:01:05",
+      "request_date_max": "2024-09-26T18:36:11",
+      "population_sessions": 25166
+    },
+    "test": {
+      "sessions": 1000,
+      "rows": 137785,
+      "sizes": {
+        "1-3": 61,
+        ">10": 854,
+        "4-10": 85
+      },
+      "request_date_min": "2024-09-27T00:50:42",
+      "request_date_max": "2024-10-29T12:37:05",
+      "population_sessions": 29066
+    }
+  },
+  "adapter_sha256": "ab4d03f65fdaa095a8a9343f62fc146903dac4bee2573547c5c14c63faaa19cf",
+  "publicFiles": {
+    "DATA.md": {
+      "sha256": "964d3dbe7f1bde8d833e6d5423f8e6dc520648baed139a1307c276475a7ac3b7",
+      "bytes": 1888
+    },
+    "FEATURES.md": {
+      "sha256": "76cb97188b3f2671f97132d92405e559a46017689da9e2bc0d909e54cae34f40",
+      "bytes": 3046
+    },
+    "sample_submission.csv": {
+      "sha256": "0e0f117eddab0a42da43ff295669309a5ee635d1dc18edd4dd1714a170a8cdaf",
+      "bytes": 6429547
+    },
+    "test.csv": {
+      "sha256": "68fd44714fc0632cf69a146525e7b574460f855d4e930d8919f7a714e1819aaa",
+      "bytes": 59918416
+    },
+    "train.csv": {
+      "sha256": "0d60d4f363c7dbff0007b74d8c4ac9a10a3ae521824935b7d6d2bcc978ef68b5",
+      "bytes": 230205271
+    },
+    "validation.csv": {
+      "sha256": "c3e88c66c18374c96df070262aaf2f2f50d0b028944ad3a616bfe53fe17205fd",
+      "bytes": 84345599
+    }
+  },
+  "privateFiles": {
+    "answerer_A.md": {
+      "sha256": "6eafde3be4f2e694b16952bc3c132c384d35d67549554960b9b8a0dac930b79e",
+      "bytes": 2132
+    },
+    "answerer_B.md": {
+      "sha256": "09d982d1a16807b14fed789a4ac323acdafd7f7e1a784416c330ee91484c993b",
+      "bytes": 2130
+    },
+    "grade_A.py": {
+      "sha256": "25cd0a82ff71a9f696ae19b8794592a76e0f99d4120e6ebc6a762addcf930ed7",
+      "bytes": 74
+    },
+    "grade_B.py": {
+      "sha256": "4fa2ae4d741102ccf7c07df515d195e4eadbab6094d2dbb385c3f4f9089128ca",
+      "bytes": 74
+    },
+    "grader.py": {
+      "sha256": "885c55a4ae1fb6aaa875d98ee4f3608a9922b5f9616f5e4917e9015b0ce235cb",
+      "bytes": 3374
+    },
+    "test_answer.json": {
+      "sha256": "b4e466c9a0b841e371706384d6c7612d5a0a84bff52c029823c46b1156d92e5a",
+      "bytes": 11160604
+    }
+  },
+  "conditionFiles": {
+    "ambig": {
+      "manifest.json": {
+        "sha256": "ff8d1999455cbd99d6711f0980936f0b0c3ee04d013ac17d552b5d4573a85fde",
+        "bytes": 145
+      },
+      "prompt.md": {
+        "sha256": "964d3dbe7f1bde8d833e6d5423f8e6dc520648baed139a1307c276475a7ac3b7",
+        "bytes": 1888
+      }
+    },
+    "A": {
+      "manifest.json": {
+        "sha256": "0ee54b28980248735aecbd0abbe577921fcf4556ebc3981b90967464e12a5611",
+        "bytes": 141
+      },
+      "prompt.md": {
+        "sha256": "1b815440b8764aab892cdeac5ebf361adcd57e02eeae45a606a526931302735c",
+        "bytes": 2011
+      }
+    },
+    "B": {
+      "manifest.json": {
+        "sha256": "0d0d4eee05f08c5b2681c0b5c2d1505e705d5b4c2fda1a986c22a9eeab518b6c",
+        "bytes": 141
+      },
+      "prompt.md": {
+        "sha256": "937bbf74dcedc6c06ae1704d418358d6e90ea60550125a1a834075147ea781c2",
+        "bytes": 2009
+      }
+    }
+  }
+}
