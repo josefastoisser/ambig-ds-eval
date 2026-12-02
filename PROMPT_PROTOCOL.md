@@ -48,7 +48,7 @@ python3 release.py run 006 --package ambig --scenario A --condition generic --mo
 
 `--package` is `ambig`, `A` or `B`; `--scenario` selects the simulated user's answer card (Full A uses A, Full B uses B, Ambiguous may use either). `--mode dry-run` (default) builds the run plan without model calls; `--mode check` runs the package's offline checks. Without `--execute` the command only prints the plan and the agent message.
 
-`release.py run` sets the paper's 30-minute budget (`AMBIG_DS_EXECUTION_LIMIT_MS=1800000`); the runner's own default is 15 minutes. The case adapters (`run.mjs`) are hash-locked and accept only the condition names `Ordinary`, `Generic-invitation` and `Explicit-clarification`. For `--condition evaluation`, `release.py run` therefore passes `Explicit-clarification` with `AMBIG_DS_EVALUATION_CLARIFICATION=1`, which the runner CLI maps to the evaluation-specific invitation. This is the same route the paper's evaluation-invitation runs used.
+The runner's default execution budget is 30 minutes, which is the budget stated in the agent message. The case adapters (`run.mjs`) are hash-locked and accept only the condition names `Ordinary`, `Generic-invitation` and `Explicit-clarification`. For `--condition evaluation`, `release.py run` therefore passes `Explicit-clarification` with `AMBIG_DS_EVALUATION_CLARIFICATION=1`, which the runner CLI maps to the evaluation-specific invitation.
 
 ## Simulated user
 

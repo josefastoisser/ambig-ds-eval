@@ -36,7 +36,7 @@
     "dual_scores": true,
     "privacy_and_answerer_context_audits": true,
     "native_validation": true,
-    "default_budget": "15 minutes, 2 CPUs, 4 GiB, four interactions; identical conditions",
+    "default_budget": "30 minutes, 2 CPUs, 4 GiB, four interactions; identical conditions",
     "live_tested": false,
     "paid_runs": 0,
     "model_calls": 0

@@ -325,7 +325,7 @@ export async function main(argv=process.argv.slice(2)){
  if(!p.frozen.ready){console.log(JSON.stringify({mode,package:pkg,scenario,nativeVariant:pkg==='ambig'?'Ambiguous':'Full',status:'blocked',blockers:p.frozen.blockers,modelCalls:0},null,2));process.exitCode=2;return;}
  const nativeResult=await executeCLI({argv:['--package-root',root,'--task',TASK,'--variant',pkg==='ambig'?'Ambiguous':'Full','--condition',condition,
   '--private-runs-root',runsRoot??path.join(V3,'RQ2/.private/interactive-runs'),'--workspace-root',workspaceRoot??path.join(V3,'RQ2/.private/interactive-workspaces'),...(model?['--model',model]:[]),...(mode==='dry-run'?['--dry-run']:[])],
-  environment:{...process.env,AMBIG_DS_EVALUATOR_PYTHON:python,AMBIG_DS_EXECUTION_LIMIT_MS:String(p.frozen.runtime?.executionLimitMs??900000)},discoverCatalog:async()=>[{track:'Custom',taskID:TASK,ready:true,issues:[]}],
+  environment:{...process.env,AMBIG_DS_EVALUATOR_PYTHON:python,AMBIG_DS_EXECUTION_LIMIT_MS:String(p.frozen.runtime?.executionLimitMs??1800000)},discoverCatalog:async()=>[{track:'Custom',taskID:TASK,ready:true,issues:[]}],
   writeOutput:()=>{},
   operationsFactory:o=>operations(o,root,pkg,scenario),executeRun:({cells,...rest})=>executeTaskRuns({...rest,cells:cells.map(c=>({...c,cellID:`${c.cellID}::${pkg}::${scenario}`,package:pkg,scenario}))})});
  console.log(JSON.stringify({package:pkg,scenario,mode,nativeMode:nativeResult.mode,modelCalls:mode==='dry-run'?0:'runner-controlled',

@@ -36,7 +36,7 @@
     "live_agent_runs": 0,
     "model_calls": 0,
     "docker_runs": 0,
-    "default_budget": "15 minutes, 2 CPUs, 4 GiB, four interactions; same across conditions",
+    "default_budget": "30 minutes, 2 CPUs, 4 GiB, four interactions; same across conditions",
     "compatibility_field_note": "Dry-run scientificReadiness boolean reflects technical BUILD.ready, not scientific acceptance. See QUALITY_REVIEW.md."
   },
   "consequence_validation": {

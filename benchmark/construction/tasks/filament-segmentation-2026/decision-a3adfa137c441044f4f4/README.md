@@ -254,7 +254,7 @@ matched all107 manifested files byte-for-byte.
 Four native contexts (ambig/A,ambig/B,A/A,B/B) passed identical asset staging,
 leakage audits, exact public inventories, approved answerer allowlists/cards,
 distinct fingerprints, malformed-artifact null scores and private dual-grading
-sidecars. Four dry-run plans use identical15-minute/two-CPU/4GB budgets and launch
+sidecars. Four dry-run plans use identical30-minute/two-CPU/4GB budgets and launch
 no models. All reports are retained under verification/, with full staging evidence
 under packages-final/researcher-only/runner-checks/. New checks never overwrite
 experiment artifacts. Build metadata records preparation-time status; READINESS.json

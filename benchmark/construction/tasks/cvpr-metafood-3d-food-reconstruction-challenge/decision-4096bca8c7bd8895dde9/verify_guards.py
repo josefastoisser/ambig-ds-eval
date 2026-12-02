@@ -89,7 +89,7 @@ console.log(JSON.stringify({ok:true,fixtures:fixtures.length}));'''
    assert r.returncode==0 and value['mode']=='dry-run' and value['nativeMode']=='dry-run',r.stderr
    assert value['package']==pkg and value['scenario']==scenario and value['modelCalls']==0
    assert all(c['package']==pkg and c['scenario']==scenario and c['taskVariant']==('Ambiguous' if pkg=='ambig' else 'Full') for c in value['cells'])
-   assert value['plan']['settings']['executionLimitMs']==build.get('runtime',{}).get('executionLimitMs',900000)
+   assert value['plan']['settings']['executionLimitMs']==build.get('runtime',{}).get('executionLimitMs',1800000)
   else:assert r.returncode==2 and value['status']=='blocked',r.stderr
   (folder/f'dry-{pkg}-{scenario}.txt').write_text(r.stdout+r.stderr);events.append({'guard':'credential-free native dry plan' if ready else 'dry-run missing-candidate gate','package':pkg,'scenario':scenario})
  for pkg,scenario in [('A','B'),('B','A')]:

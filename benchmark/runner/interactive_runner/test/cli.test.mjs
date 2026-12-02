@@ -132,10 +132,10 @@ test('explicit execution timeout reaches the plan and operations without changin
   };
   const environment = { AMBIG_DS_AGENT_IMAGE: `agent@sha256:${'a'.repeat(64)}`, AMBIG_DS_EVALUATOR_PYTHON: '/evaluator/python' };
   const ordinary = await executeCLI({ ...options, environment });
-  const extended = await executeCLI({ ...options, environment: { ...environment, AMBIG_DS_EXECUTION_LIMIT_MS: '1800000' } });
-  assert.equal(ordinary.plan.settings.executionLimitMs, 900000);
-  assert.equal(extended.plan.settings.executionLimitMs, 1800000);
-  assert.equal(runtime.plan.settings.executionLimitMs, 1800000);
+  const extended = await executeCLI({ ...options, environment: { ...environment, AMBIG_DS_EXECUTION_LIMIT_MS: '1000' } });
+  assert.equal(ordinary.plan.settings.executionLimitMs, 1800000);
+  assert.equal(extended.plan.settings.executionLimitMs, 1000);
+  assert.equal(runtime.plan.settings.executionLimitMs, 1000);
 });
 
 test('invalid execution time limits are rejected before attempt allocation', async () => {

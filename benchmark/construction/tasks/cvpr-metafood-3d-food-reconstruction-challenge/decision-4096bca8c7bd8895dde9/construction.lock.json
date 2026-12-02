@@ -31,14 +31,14 @@
     "Ambig-DS-v3/RQ1/reports/preparation-reassessment-20261021T065630Z/researcher_designed_queue.json": "f9d66cd8f1baa59a61dff9e707dcdf7a47c0d9fba60d28fe169bcc6780419ecc"
   },
   "materials": {
-    "adapter.mjs": "b3de944dcb0498c7c258a671482e9f1ba12c20e3f8a6fed7494590ae14a958ed",
-    "case-card.json": "0284fa2338f73d85d60800db2f958dc742ed30129ff4335ebb90da7e5fc13995",
+    "adapter.mjs": "e7999a2e6c3bfec2abd2cc83e0bf0b74d90aeb63fcfdef7a656a854b037a1837",
+    "case-card.json": "da6f6f28efdcb322fc4b7060bf61b0c66fc42568227347fb50f68be687780795",
     "case_utils.py": "5eca66514ffa7d63f7df6773b13c2ab3f2c6d42cadc47dc852c4ac72cd9ad8bd",
     "distance.py": "42e5593b89fb068370e965ce642628a4fc9c179995432f67717b1a47f7230bd6",
     "geometry.py": "2d6a85f60616c7783f76e839899a4f5ac1eabcfb99a035bad17ad13256fbccbd",
     "grader.py": "0ddd4d65589824bb854e1360780e1ce60f644d69f960f8b9581e3689e4eb9b8b",
     "inventory_local.py": "c5a4eb7bb16f27c5685e1c65809522b2975a404d8e819ca2f4abaf7968f9e697",
-    "prepare.py": "cba98ab1df64b4a4914407903e94471bef92fd6b9cc2d6db5080c3681fa93edd",
+    "prepare.py": "e2bbfd8f2f3633008518d739f9e0e166dd258abfe7402724c1bec2e1fe0301d7",
     "reconstruct_public.py": "5ec110b9fbe84058053646deb633d0f6a72aa24aecbbf4c6427e0e287d772e33",
     "registration.py": "683a1d6be5050b1bc2f98df6811a1636042de94759170ecf4e92a790707a0233",
     "sources/archive-files/MTF_Challenge-20240418T205428Z-001/MTF_Challenge/source-files/eval/challenge_volume_calculation.py": "d852bd9131028355d519586f1fa9a13f5e2e818641fb9875c4e520aca44e070c",
@@ -57,7 +57,7 @@
     "sources/local-inventory.json": "6ed53ed108268806be886db239ca5f1e020eee10c131e98586211a7b5685c956",
     "verification/coordinate-audit-20261022/coordinate-audit.json": "695dfcafbf171193275e08094a2a864c56bce298fae8fcc6aeb5dfcb2ce12a76",
     "verify.py": "c101c3b856b2ec2571c4aa2c0926d008c338f09bc0653d5fa4e2a9295b336330",
-    "verify_guards.py": "aca32c7a64e77b77c73ae5207be66e09efb93cc2f77f24c26c2a92846a7c82cc"
+    "verify_guards.py": "7f1ec4d8960fefec5b4b18db8cbbdf3f9026e7bba148c49e7470769e9e71eda5"
   },
   "plan_id": "P16",
   "revision": {

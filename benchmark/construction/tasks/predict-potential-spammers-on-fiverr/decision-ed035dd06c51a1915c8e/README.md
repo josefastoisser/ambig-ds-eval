@@ -57,7 +57,7 @@ Submission validation rejects float strings (`0.0`, `1.0`), probabilities, unkno
 
 The adapter reuses local RQ2 `executeCLI`/`createTaskOperations`, staging, isolation, recording, native questions, budgets and exports. It resolves V3 by walking upward and selects evaluator Python via `RQ2/config.mjs`; no sibling checkout, absolute machine path or third-party package loader is required. Ambiguous defaults to scenario A; resolved A/B enforce matching scenarios and map to native Full. Package/scenario identities enter private controls, attempt IDs and fingerprints.
 
-**Explicit user scope overrides the usual runner-root default:** runs and workspaces default to this decision's `private-runs/` and `private-workspaces/`; overrides must remain decision-local. The default matched budget is 15 minutes, two CPUs, 4 GiB and four interactions. No live Docker/model run was performed.
+**Explicit user scope overrides the usual runner-root default:** runs and workspaces default to this decision's `private-runs/` and `private-workspaces/`; overrides must remain decision-local. The default matched budget is 30 minutes, two CPUs, 4 GiB and four interactions. No live Docker/model run was performed.
 
 ## Preparation and commands
 

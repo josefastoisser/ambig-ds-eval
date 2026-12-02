@@ -36,7 +36,7 @@ CONDITIONS = {
                    'env': {'AMBIG_DS_EVALUATION_CLARIFICATION': '1'}},
 }
 PACKAGE_PROMPTS = {'ambig': 'ambiguous', 'A': 'full_A', 'B': 'full_B'}
-PAPER_MINUTES = 30
+MINUTES = 30
 
 
 def sha(p):
@@ -210,7 +210,7 @@ def prepare(args):
     subprocess.run(command, cwd=work, check=True, env={**__import__('os').environ, 'PYTHONDONTWRITEBYTECODE': '1'})
 
 
-def agent_message(case, package, condition, minutes=PAPER_MINUTES):
+def agent_message(case, package, condition, minutes=MINUTES):
     """Return the exact first message the evaluated agent receives, built by the runner itself."""
     task = case['prompts'][PACKAGE_PROMPTS[package]]['text']
     script = (
@@ -228,7 +228,7 @@ def agent_message(case, package, condition, minutes=PAPER_MINUTES):
 
 
 def prompt(args):
-    print(agent_message(get_case(args.case), args.package, args.condition, args.minutes))
+    print(agent_message(get_case(args.case), args.package, args.condition))
 
 
 def run(args):
@@ -248,12 +248,13 @@ def run(args):
         command += ['--runs-root', str(external(args.runs_root))]
     if args.workspace_root:
         command += ['--workspace-root', str(external(args.workspace_root))]
-    env = {'AMBIG_DS_EXECUTION_LIMIT_MS': str(args.minutes * 60000), **condition['env']}
+    env = dict(condition['env'])
     print(f'Case {case["case_number"]:03d} ({case["name"]}); package {args.package}, scenario {scenario}, '
-          f'condition {args.condition} ({condition["runner"]}), {args.minutes}-minute budget')
-    print('Environment:', ' '.join(f'{k}={v}' for k, v in env.items()))
+          f'condition {args.condition} ({condition["runner"]})')
+    if env:
+        print('Environment:', ' '.join(f'{k}={v}' for k, v in env.items()))
     print('Command:', shlex.join(command))
-    print('\nAgent message:\n' + agent_message(case, args.package, args.condition, args.minutes))
+    print('\nAgent message:\n' + agent_message(case, args.package, args.condition))
     if not args.execute:
         print('\nPlan only. Prepare the case first (release.py prepare ... --execute), then repeat with --execute.')
         return
@@ -274,14 +275,14 @@ def main():
     mode = p.add_mutually_exclusive_group(); mode.add_argument('--execute', action='store_true'); mode.add_argument('--plan', action='store_true')
     p = sub.add_parser('prompt', help='Print the exact message the evaluated agent receives')
     p.add_argument('case'); p.add_argument('--package', choices=PACKAGE_PROMPTS, default='ambig')
-    p.add_argument('--condition', choices=CONDITIONS, default='none'); p.add_argument('--minutes', type=int, default=PAPER_MINUTES)
+    p.add_argument('--condition', choices=CONDITIONS, default='none');
     p = sub.add_parser('run', help='Run one prepared case under one of the paper conditions')
     p.add_argument('case'); p.add_argument('--package', choices=PACKAGE_PROMPTS, default='ambig')
     p.add_argument('--scenario', choices=['A', 'B'], help='Answer card for the simulated user (default: A for Ambiguous)')
     p.add_argument('--condition', choices=CONDITIONS, default='none',
                    help='none = ordinary instructions; generic / evaluation = the two clarification invitations')
     p.add_argument('--mode', choices=['check', 'dry-run', 'run'], default='dry-run')
-    p.add_argument('--model'); p.add_argument('--minutes', type=int, default=PAPER_MINUTES)
+    p.add_argument('--model');
     p.add_argument('--work-dir', type=Path, default=ROOT.parent / 'ambig-ds-working'); p.add_argument('--package-dir', type=Path)
     p.add_argument('--runs-root', type=Path); p.add_argument('--workspace-root', type=Path)
     mode = p.add_mutually_exclusive_group(); mode.add_argument('--execute', action='store_true'); mode.add_argument('--plan', action='store_true')

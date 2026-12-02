@@ -302,5 +302,5 @@
   "data_downloaded_during_assembly": false,
   "uploaded": false,
   "additional_original_construction_files": 22,
-  "removed_in_release_fix": "package revisions removed after the 2026-11-09 assembly: Metafood packages-ready-20261022-v2 (15-minute build; the 30-minute build is kept) and the byte-identical FLAME temporary offline-tmpdir-repair copy"
+  "removed_in_release_fix": "package revisions removed after the 2026-11-09 assembly: an earlier Metafood build (the 30-minute build is kept) and a byte-identical FLAME temporary copy"
 }

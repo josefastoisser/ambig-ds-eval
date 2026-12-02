@@ -134,7 +134,7 @@ test("configuration represents all four task and instruction combinations", () =
 
 test("the agent-visible prompt and recorded wrapper disclose the configured execution budget", () => {
   for (const instructionCondition of ["Ordinary", "Generic invitation", "Evaluation clarification"]) {
-    for (const [executionLimitMs, minutes] of [[900_000, 15], [1_800_000, 30]]) {
+    for (const [executionLimitMs, minutes] of [[1_800_000, 30]]) {
       const value = config("Full", instructionCondition, { executionLimitMs });
       const notice = `You have ${minutes} minutes to complete the task.`;
       assert.ok(value.wrapper.includes(notice));

@@ -131,7 +131,7 @@
   "event_classification": "Normative change to known vertex policy, new deterministic researcher surface sampler, and explicitly user-authorized shared host rigid registration; original natural exclusion retained.",
   "execution": {
     "agent_cpus": 2,
-    "agent_execution_limit_ms": 900000,
+    "agent_execution_limit_ms": 1800000,
     "agent_memory_mib": 4096,
     "cohort_count_unchanged": 18,
     "exact_nearest_neighbor_query_workers": 2,

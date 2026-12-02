@@ -69,7 +69,7 @@ node Ambig-DS-v3/RQ1/dataset/cvpr-metafood-3d-food-reconstruction-challenge/deci
 Use `--dry-run --package A --scenario A` to inspect the native live-run plan.
 Use `--run --package ambig --scenario A`, `--run --package A --scenario A`, or
 `--run --package B --scenario B` only when launching the intended model experiment.
-The configured agent execution budget is 15 minutes, 2 CPUs and 4 GiB per attempt;
+The configured agent execution budget is 30 minutes, 2 CPUs and 4 GiB per attempt;
 host-private grading has a separate 30-minute timeout per rule. Exact distance
 queries use two workers. Source/data/matrix/version-bound per-object checkpoints
 and completed-rule reports allow interrupted host scoring to resume. The first

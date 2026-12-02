@@ -138,7 +138,7 @@ export const DEFAULT_RUNTIME_CONFIG = Object.freeze({
   }),
   isolation: Object.freeze({ network: Object.freeze({ mode: "none" }) }),
   settings: Object.freeze({
-    executionLimitMs: 900_000,
+    executionLimitMs: 1_800_000,
     interactionLimit: 4,
     answererRetryLimit: 1,
     cpus: "2",

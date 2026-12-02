@@ -34,7 +34,7 @@
     }
   },
   "consequence_validated": false,
-  "construction_lock_sha256": "fff24834b431ebe5d189c769c1a66d36d8a95b0b52695429b10382438091062a",
+  "construction_lock_sha256": "015334862bb4fd3f663bac066070ef4bf213f66695f09bbeffa8d8d6a9860ed7",
   "construction_materials": {
     "acquire_article_source.py": "f1575358f3c1104df729830a6f03bd696438a46144a55dd10957d8fd03d43310",
     "adapter.mjs": "b860de459064fd641fcd6d11573f97bc3d65cf81f1564dcbb5cab85949e92628",

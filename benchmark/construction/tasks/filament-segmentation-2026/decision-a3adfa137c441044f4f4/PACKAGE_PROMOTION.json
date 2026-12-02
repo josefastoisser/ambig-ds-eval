@@ -62,7 +62,7 @@
   },
   "scientific_assets_changed": false,
   "source_file_hashes": {
-    "READINESS.json": "0d6c34b257bedd64f91ac4a9ad68ea50ec8b64348c8d72ba1b36f831c6de526e",
+    "READINESS.json": "bcc4e05acd01c9e97f2d38521291d2d4271c335e09806b538c0003ce982832a2",
     "adapter.mjs": "4b16b0d640e3f5fc991b986ee7d2622674a87e808d539fa9038922d2180c7948",
     "archive-before.json": "366a6050ed1c1c32018fa834bdfdaa269ebe8672e581ff7e0618748ce9876bb2",
     "baseline.py": "c8bd7f452f6c9fe054f0c6ed3f20f5490b3d3a3dd892ff561f42546cf640768f",

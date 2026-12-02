@@ -45,7 +45,7 @@
   "runtime": {
     "cpus": 2,
     "distanceQueryWorkers": 2,
-    "executionLimitMs": 900000,
+    "executionLimitMs": 1800000,
     "hostGradingTimeoutMs": 1800000,
     "memoryMiB": 4096
   },

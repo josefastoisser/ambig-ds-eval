@@ -214,7 +214,7 @@
     "metric_depth_choice": "Current primary Record3D normalized hue convention, explicitly distinguished from archived uint8 OpenCV helper and not claimed historical equivalence."
   },
   "execution": {
-    "agent_execution_limit_ms": 900000,
+    "agent_execution_limit_ms": 1800000,
     "agent_cpus": 2,
     "agent_memory_mib": 4096,
     "private_host_grader_timeout_ms": 1800000,

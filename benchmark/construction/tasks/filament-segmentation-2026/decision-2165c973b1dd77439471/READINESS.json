@@ -407,7 +407,7 @@
   "runtime_plan": {
     "answererRetryLimit": 1,
     "cpus": "2",
-    "executionLimitMs": 900000,
+    "executionLimitMs": 1800000,
     "interactionLimit": 4,
     "memory": "4g",
     "pids": 256

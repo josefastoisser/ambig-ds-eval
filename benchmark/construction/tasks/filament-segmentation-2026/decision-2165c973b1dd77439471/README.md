@@ -216,7 +216,7 @@ matched all 108 files byte-for-byte.
 Native checks cover ambig/A, ambig/B, A/A and B/B: identical staged public assets,
 exact inventories, private-label isolation, approved answerer cards, four distinct
 fingerprints, invalid null scores, intended scenario and both full structured
-scores in private evaluation-rules.json. Four dry-run plans share 15-minute,
+scores in private evaluation-rules.json. Four dry-run plans share 30-minute,
 two-CPU, 4GB settings and make zero model calls. Reports are in verification/;
 full native staging evidence is in packages-final/researcher-only/runner-checks/.
 Preparation-time BUILD flags remain frozen; READINESS.json records later checks.

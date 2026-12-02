@@ -59,7 +59,7 @@
     "dual_grading": true,
     "native_validation": true,
     "privacy_and_answerer_context_checks": true,
-    "default_budget": "15 minutes, two CPUs, 4 GiB, four interactions; matched across conditions",
+    "default_budget": "30 minutes, two CPUs, 4 GiB, four interactions; matched across conditions",
     "run_and_workspace_roots": "Decision-local private-runs/ and private-workspaces/ per explicit user constraint",
     "live_execution_tested": false,
     "paid_runs": 0,

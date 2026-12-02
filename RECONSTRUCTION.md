@@ -26,17 +26,17 @@ The original research builders sometimes require **more than the raw competition
 
 ## After preparation
 
-The fresh package contains public inputs and private grading references. Run it through the release helper, which selects one of the paper's three instruction conditions and sets the 30-minute budget:
+The fresh package contains public inputs and private grading references. Run it through the release helper, which selects one of the paper's three instruction conditions:
 
 ```bash
 python3 release.py run 001 --package ambig --scenario A --condition none --mode check --execute --work-dir /path/to/ambig-ds-working
 python3 release.py run 001 --package ambig --scenario A --condition evaluation --mode run --model MODEL --execute --work-dir /path/to/ambig-ds-working
 ```
 
-The helper calls the package's original `run.mjs`; pass `--package-dir` if the package was written somewhere other than the default `packages-reconstructed` output. Calling `run.mjs` directly uses the runner's 15-minute default and cannot select the evaluation-specific invitation by name; see [PROMPT_PROTOCOL.md](PROMPT_PROTOCOL.md).
+The helper calls the package's original `run.mjs`; pass `--package-dir` if the package was written somewhere other than the default `packages-reconstructed` output. Calling `run.mjs` directly cannot select the evaluation-specific invitation by name; see [PROMPT_PROTOCOL.md](PROMPT_PROTOCOL.md).
 
 Use the fresh package's own grader CLI for local scoring. Inspect `private/grade_A.py`, `private/grade_B.py`, and `private/grader.py`; argument contracts vary across cases. Keep grading references and clarification cards outside the evaluated agent's workspace.
 
 ## Evaluated revisions
 
-There are 50 cases, each with exactly one package. Case 034 (Metafood) is the 30-minute build (`packages-ready-20261026-30min`). The paper's first repetition of Metafood ran on an earlier build that differed only in its execution budget (15 minutes); that build is not part of this release. `cases.jsonl` records each case's package root.
+There are 50 cases, each with exactly one package. `cases.jsonl` records each case's package root.
