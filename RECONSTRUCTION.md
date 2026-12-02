@@ -4,19 +4,21 @@ The released files are copied from the retained 50-case source snapshot. Prepara
 
 ## Workflow
 
-1. Find the case with `python3 release.py list` or `python3 release.py show 001`.
-2. Follow DATA_ACCESS.md. Accept the actual source's terms and download its inputs outside this folder. FLARES additionally uses the pinned organizer/RUN-AS sources in the acquisition receipts. Preserve archived ZIPs; extract them if the case expects a directory layout.
-3. Install the original preparation dependencies listed in copied requirements and case documentation. Python 3.11, Node and the Python scientific stack are commonly needed. Additional cases use Pillow, PyArrow, OpenCV, h5py or trimesh. No environment or credentials are included.
-4. Plan and then prepare a separate copy:
-
 ```bash
-python3 release.py prepare 001 --plan --work-dir /path/to/ambig-ds-working --data-root /path/to/ambig-ds-data
-python3 release.py prepare 001 --execute --work-dir /path/to/ambig-ds-working --data-root /path/to/ambig-ds-data --raw-data /path/to/extracted/filament-data
+pip install -r requirements-prepare.txt
+python3 release.py doctor 001           # checks this machine and explains anything missing
+python3 release.py reconstruct 001      # fetch -> prepare -> verify
 ```
 
-`prepare --execute` restores the source files into their original internal layout in a fresh working directory using the manifest mapping, points the documented raw location at the external download directory, and calls the original builder with a fresh `packages-reconstructed` output under the copied case directory. Keeping this location is necessary because the original adapters find the construction lock and runner code through their parent directories. It never overwrites the release's template package. Use `--builder-args` for case-specific options such as a reader Python or screening-run path. Several source archives need further subdirectory layout or supplementary files; inspect the original case README and script.
+`reconstruct` runs three commands you can also run separately:
 
-See [PREPARATION_STATUS.md](PREPARATION_STATUS.md) for the affected cases and exact missing-material paths.
+1. `python3 release.py fetch 001` downloads and extracts the sources into `../ambig-ds-data/<source-id>/` and is safe to repeat. Kaggle sources need your account and an accepted rules page ([MANUAL_STEPS.md](MANUAL_STEPS.md)); if the host refuses, the command prints the exact link or the folder to place a manual download in. FLARES additionally uses pinned organizer repositories (see its receipts).
+2. `python3 release.py prepare 001 --execute` restores the hash-locked source layout in `../ambig-ds-working` and runs the original builder, with the downloaded data linked in at the location the builder expects. It stops early, and lists the files, if the case needs locked inputs that are not distributed (see below). `--attempt-anyway` runs the builder regardless.
+3. `python3 release.py verify 001` compares the rebuilt package with the release: the three prompts (hash), and every data and condition file whose hash the release records (the case's `researcher-only/BUILD.json`), then runs the package's offline check. The result is `FAITHFUL`, `PARTIAL` (prompts match but no data hashes are recorded for the case), `DIFFERS` or `MISSING`.
+
+Install the pinned libraries before preparing: some builders split data with scikit-learn, and the split depends on its version (case 040, for example, gives a different split with scikit-learn 1.2 than with the recorded 1.9.1). `verify` says so when it finds differences and your libraries differ from the recorded ones.
+
+Use `--data-root` and `--work-dir` to choose other folders (both must be outside this one), and `--plan` on `fetch` and `prepare` to preview without changing anything. Several source archives need extra layout or supplementary files; the case README and `prepare.py` describe them.
 
 ## Historical construction gates
 

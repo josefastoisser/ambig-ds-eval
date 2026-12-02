@@ -1,0 +1,15 @@
+# Python libraries used by the case builders (release.py prepare / verify).
+# These are the versions recorded in the build locks (Python 3.12). Use Python 3.11 or newer:
+#   python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements-prepare.txt
+# `python3 release.py doctor` checks your installation against this file.
+numpy==2.5.3
+pandas==3.0.6
+scipy==1.18.1
+scikit-learn==1.9.1
+threadpoolctl==3.7.0
+
+# Needed only by some cases (doctor tells you which):
+Pillow==12.3.0   # image cases: 001-003, 008, 009, 016, 020, 025, 034
+h5py==3.14.0     # case 032
+pyarrow          # cases 011, 013, 030, 038
+lightgbm         # case 011

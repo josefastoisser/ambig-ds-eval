@@ -12,7 +12,8 @@ Validated offline on 2026-12-02T19:41:57.917647+00:00.
 | Python syntax | 710 executable source files parse; two captured browser excerpts recorded separately |
 | JavaScript syntax | 212 / 212 pass Node syntax checks |
 | JSON syntax | 1496 / 1496 parse at the validation snapshot |
-| Download/preparation/run offline plans | 150 / 150 pass, covering every case |
+| Download/fetch/preparation/run offline plans | 200 / 200 pass, covering every case |
+| `release.py` helper tests (doctor, fetch, prepare, verify, reconstruct; no network) | 18 / 18 pass |
 | Instruction conditions | Runner tests check that the three conditions produce the paper text exactly; wrappers match those recorded in the paper runs |
 | Data destination guard | Rejects downloads inside the release folder |
 | Forbidden data file formats / external symlinks / credential literals | No findings in the checked release files |
@@ -32,4 +33,4 @@ Most files were copied from the verified 50-case snapshot; missing FLARES case-l
 
 ## Descriptive layout verification
 
-The public tree contains no version-labelled filenames/directories and no research-question directory labels. All 2,963 copied source files match their manifest hashes; four runner files were deliberately changed for the paper-matched instruction conditions and keep their frozen snapshot hash as `source_manifest_sha256`; all 150 primary prompts and 50 package cores pass. The 150 offline download/preparation/run plans also pass. `layout_mapping_audit.json` verifies a one-to-one restoration map, runner-root discovery for all 50 adapters, and working links in the newly authored documentation. This is read-only mapping verification; an actual full restoration and data rebuild were not executed for this rename.
+The public tree contains no version-labelled filenames/directories and no research-question directory labels. All 2,963 copied source files match their manifest hashes; four runner files were deliberately changed for the paper-matched instruction conditions and keep their frozen snapshot hash as `source_manifest_sha256`; all 150 primary prompts and 50 package cores pass. The 200 offline download/fetch/preparation/run plans also pass. `layout_mapping_audit.json` verifies a one-to-one restoration map, runner-root discovery for all 50 adapters, and working links in the newly authored documentation. This is read-only mapping verification; an actual full restoration and data rebuild were not executed for this rename.

@@ -4,6 +4,8 @@ This release supplies task instructions and executable scoring code. It excludes
 
 ## Kaggle access
 
+`python3 release.py fetch CASE` does the download (step 4) for you; the account, CLI and rules steps (1-3) are the only manual part, collected in [MANUAL_STEPS.md](MANUAL_STEPS.md).
+
 1. Open the rules link for the actual data source below while signed into your own Kaggle account.
 2. Read and accept the applicable rules through Kaggle's join/accept flow. Some hosts require an invitation or additional approval; this repository cannot grant access.
 3. Install and authenticate the official Kaggle CLI using its [documentation](https://github.com/Kaggle/kaggle-cli/blob/main/docs/README.md). Keep credentials outside this release folder.

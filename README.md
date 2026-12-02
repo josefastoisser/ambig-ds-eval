@@ -31,29 +31,25 @@ Code and prompts for Ambig-DS, a benchmark of 50 tasks from 42 Kaggle competitio
 | `cases.jsonl`, `cases.tsv` | Catalogue of the 50 cases (prompt text, hashes, package paths) |
 | `benchmark/construction/` | Task builders, A/B graders, simulated-user answer cards, source provenance |
 | `benchmark/runner/` | Agent runner (OpenCode in Docker) and the simulated user |
-| `release.py` | One entry point: list cases, download, prepare, print prompts, run |
+| `release.py` | One entry point: doctor, reconstruct (fetch, prepare, verify), prompt, run |
+| [MANUAL_STEPS.md](MANUAL_STEPS.md) | The few steps that cannot be automated (Kaggle rules, manual downloads) |
 | [CASES.md](CASES.md) | Per-case source and rebuild status |
 | [PROMPT_PROTOCOL.md](PROMPT_PROTOCOL.md) | Exact agent message and the three instruction conditions |
 
 ## Quick start
 
-Requirements: Python 3.9+, Node 24, Docker, and the [Kaggle CLI](https://github.com/Kaggle/kaggle-cli) for Kaggle sources.
+Requirements: Python 3.11+, and for model runs Node 24 and Docker. For Kaggle sources, an account and the [Kaggle CLI](https://github.com/Kaggle/kaggle-cli) (see [MANUAL_STEPS.md](MANUAL_STEPS.md)).
 
 ```bash
-python3 release.py list                                   # the 50 cases
-python3 release.py prompt 006 --condition evaluation      # exact message the agent receives
-python3 release.py download 006 --plan                    # show the download command and rules link
+pip install -r requirements-prepare.txt        # builder libraries (use a virtual environment)
+python3 release.py doctor 006                  # what is missing on this machine, and why
+python3 release.py reconstruct 006             # download + build + verify the case
+python3 release.py run 006 --package ambig --condition evaluation --mode run --model MODEL --execute
 ```
 
-To run a case, accept the source's rules, then (all paths outside this folder):
+`reconstruct` accepts one case, a list (`006,036`) or `all`. Data and builds go to `../ambig-ds-data` and `../ambig-ds-working` (change with `--data-root` and `--work-dir`). The one step it cannot do for you is accepting each Kaggle competition's rules; if a download is refused it prints the link and stops. `verify` then reports whether the rebuilt package matches the release (identical prompts, and identical data hashes wherever the release records them).
 
-```bash
-python3 release.py download 006 --execute --extract --data-root ../ambig-ds-data
-python3 release.py prepare 006 --execute --work-dir ../ambig-ds-working --data-root ../ambig-ds-data
-python3 release.py run 006 --package ambig --condition evaluation --mode run --model MODEL --execute --work-dir ../ambig-ds-working
-```
-
-`--package` is `ambig`, `A` or `B`. `--condition` is `none`, `generic` or `evaluation`, the paper's three instruction settings. Runs use the paper's 30-minute budget. Without `--execute`, every command only prints its plan. Details: [DATA_ACCESS.md](DATA_ACCESS.md), [RECONSTRUCTION.md](RECONSTRUCTION.md), [PROMPT_PROTOCOL.md](PROMPT_PROTOCOL.md).
+Other commands: `list`, `prompt` (exact agent message), `fetch` / `prepare` / `verify` (the three steps separately), and `--plan` on `fetch`, `prepare` and `run` to preview. `--package` is `ambig`, `A` or `B`; `--condition` is `none`, `generic` or `evaluation`, the paper's three instruction settings, with the paper's 30-minute budget. Details: [DATA_ACCESS.md](DATA_ACCESS.md), [RECONSTRUCTION.md](RECONSTRUCTION.md), [PROMPT_PROTOCOL.md](PROMPT_PROTOCOL.md).
 
 ## Known limits
 
