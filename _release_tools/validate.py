@@ -97,8 +97,9 @@ def main():
                 failures.append({'check': 'json_syntax', 'path': str(rel), 'error': str(exc)[:200]})
     plans = []
     for number in [f'{n:03d}' for n in range(1, 51)]:
-        for verb in ['download', 'prepare']:
-            result = subprocess.run([sys.executable, '-B', str(ROOT / 'release.py'), verb, number, '--plan'], capture_output=True, text=True, timeout=30)
+        for verb in ['download', 'prepare', 'run']:
+            extra = ['--condition', 'evaluation'] if verb == 'run' else []
+            result = subprocess.run([sys.executable, '-B', str(ROOT / 'release.py'), verb, number, '--plan', *extra], capture_output=True, text=True, timeout=30)
             plans.append({'case': number, 'command': verb, 'exit_code': result.returncode})
             if result.returncode:
                 failures.append({'check': 'plan_command', 'case': number, 'command': verb, 'error': result.stderr[:500]})

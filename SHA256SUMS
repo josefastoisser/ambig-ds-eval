@@ -3,16 +3,16 @@ db4fcb880932b2f790df110991b13ac0a7a2308776814e00d34996228b0c2615  .gitattributes
 4379aa06ceff83af26405f6dcf23fa76bfcb08123c3c6fd80b150cb35f795235  DATA_ACCESS.md
 6b7be8dab622491d452bc0101ff33daa2155e345ba53834d9680d84cae86586f  LICENSES.md
 82cfc977e74cf23a3127bdbd6f08d01ccf2c16c06a2d39a4d6b11ce54c6292b3  PREPARATION_STATUS.md
-48fd81045e55fc551bf129cce3bbce5a3a9fb68dd9962bd67ee4efcac3c51533  PROMPT_PROTOCOL.md
-71613d02e3555a29f1fcc36200853a51d3d895acefe8fc65ebed2f2de0dfa150  README.md
-c67000588272a75d5820644437fde9c4d124bd1b91697100e885b4f39facaf1d  RECONSTRUCTION.md
+9e4256b9afb095347cfab456bc287ab7cd6681d5bd327804e84ea765d27b23f6  PROMPT_PROTOCOL.md
+8e7b70c29a924b7510dce5abe66714f69f70801eef573ab8787d4af77fdcc9d3  README.md
+7eac02e27e16236539bdfdfbc4beb3ba704958b01441eab3c685cc7784e66490  RECONSTRUCTION.md
 dea39918c623432a8a3755147c3278d84e90982bae22af7daf22c00599dda923  SOURCE_LAYOUT.md
-9f2f1b0d12732be0f4c7cbdfc60d8f1db775ffbb2b4e76c6d3fcceceeac7f503  VALIDATION.md
+4c90ba3f03f1f4bd521bdd66956b9c75d0fee37727b0a21b285acb5fc6c6d82d  VALIDATION.md
 baaaad2af93b9abbd8d3a2dd63f06f6f6ba989f9ca3f8f1eede663da57319434  _release_tools/provenance/assemble.py
 37270232380e326b99b0174196c5af65a9234e599016cd2c3abf05c71a34d151  _release_tools/provenance/augment.py
 672ecff6c83907e3bc6a71cce8d0b12cf72acda478c887ac103aeaf8d7656fbc  _release_tools/provenance/document.py
 2bc667973a39282955c6c2f69bc8918034e55730ed668fa9f55e8367770ae5e1  _release_tools/provenance/rename_layout.py
-da79febe7b99eb9a94c66d5b67d840340526bd7c9708e2b6ce84e283720e6706  _release_tools/validate.py
+cad61b02f9adaa74faf0f0950869a92f526ff56e34a72471ba4a942d0a6fa2d9  _release_tools/validate.py
 9a8743f25fc4db901323fd94a8df5fa9a288ab53766dcc3873e24fb27ccb31af  benchmark/acquisition_receipts/flares-organizer-20261022T181124Z/download-receipt.json
 b318774736c096262a5e348f9c4c2b8161da91c8fc2f2426b8f33560eaad2172  benchmark/acquisition_receipts/run-as-organizer-20261022T183224Z/download-receipt.json
 1d29467b20e3cb5618535cdab35c2de1a0103512e5e630f21ca0fbe43306dfbc  benchmark/construction/screening/community-2025-new-after-first-748-20261017T094245Z-final-catchup/stage2/competitions/animal-clef-2025/evidence/decision-3dc8ae373309360801d6.json
@@ -271,6 +271,7 @@ d83d3ca9e3e5a1634bc56162962afbf4ac88b5707f67c2a22dd2eb57c3cfd466  benchmark/cons
 c7fe6f28c878f2fc0c49d3df0092a0473cb16f2fae4ac909cc46d8395ab931db  benchmark/construction/tasks/2023-mlmathematical-foundation-of-sia/public-source-mae-vs-mse/prepare.py
 17e31d22a11209973f0273bcd12f7bb38c49ea67dcbab54f42f7a8cafc03db1f  benchmark/construction/tasks/2023-mlmathematical-foundation-of-sia/public-source-mae-vs-mse/raw.lock.json
 e0b7fc494cb77cd3c0ba10d284baef25df401d503e5790d27259d326323e0769  benchmark/construction/tasks/2023-mlmathematical-foundation-of-sia/public-source-mae-vs-mse/requirements-baselines.txt
+740f9257aefeeb6b35c42113db8862dd5e641b7431cff30b3b64a275ffd5e9d1  benchmark/construction/tasks/2023-mlmathematical-foundation-of-sia/public-source-mae-vs-mse/sources.lock.json
 b30f0d2b6cee408475d5ae28ca46ddc40ffe876d52d9674c67392b4e275368e5  benchmark/construction/tasks/2023-mlmathematical-foundation-of-sia/public-source-mae-vs-mse/sources/license-review.json
 279ba2e1c6d785bb9bfc52bc76a9c1c7640070c48540c6a9ea98ff549874d0d9  benchmark/construction/tasks/2023-mlmathematical-foundation-of-sia/public-source-mae-vs-mse/sources/metadata.json
 507eaed2261841d5d579a6d2b50ca5d1ad01428506fa7ebef2c6be2af1a2f58a  benchmark/construction/tasks/2023-mlmathematical-foundation-of-sia/public-source-mae-vs-mse/sources/provider-review.json
@@ -278,7 +279,6 @@ f96744d0f8862d44e393071e27df25dd39c5c236c8dcd44f9c384a0538a14f97  benchmark/cons
 c9ca0c20c6ca2e327f09c3d2c8ee221d8ab6ecce9615a5e8cbfd707fe5a07898  benchmark/construction/tasks/2023-mlmathematical-foundation-of-sia/public-source-mae-vs-mse/sources/review.json
 9fe086c0bf0f87cfc0346537c0584953588f9b853c75b3bd6bd34a5d6562e5cf  benchmark/construction/tasks/2023-mlmathematical-foundation-of-sia/public-source-mae-vs-mse/sources/skill.md
 86a2d54320a536615fc3ff223da57f635332ab2da203fb311b719c9b0a4b6597  benchmark/construction/tasks/2023-mlmathematical-foundation-of-sia/public-source-mae-vs-mse/sources/task.json
-740f9257aefeeb6b35c42113db8862dd5e641b7431cff30b3b64a275ffd5e9d1  benchmark/construction/tasks/2023-mlmathematical-foundation-of-sia/public-source-mae-vs-mse/sources.lock.json
 08e52e982b777027a2576d9ab7fa60407745e009b1fc6015aa61b3eb1fa64255  benchmark/construction/tasks/2023-mlmathematical-foundation-of-sia/public-source-mae-vs-mse/supplemental-sources.lock.json
 452624f5f3fd0fad91f7986861de773f0d4c955b1dd9a7dd3fe40462fb3007a1  benchmark/construction/tasks/2023-mlmathematical-foundation-of-sia/public-source-mae-vs-mse/verification/reproduction/private/grade_A.py
 30eca137fb61574d175941a63009a473a269cfd6f8fbc8a84c38735d16f03ea8  benchmark/construction/tasks/2023-mlmathematical-foundation-of-sia/public-source-mae-vs-mse/verification/reproduction/private/grade_B.py
@@ -772,6 +772,7 @@ e8a8212573d05a0a33d6f2b05c44b41195813bc384db65c77e24407077f6fc51  benchmark/cons
 2e3998e1ec63ab46180925c281459a93664f61637584716a86ddbb0a66eed2d6  benchmark/construction/tasks/bootcamp-challenge-1-used-cars-price-prediction/public-source-rmse-vs-mae/prepare.py
 bb35d7c852015ac51874b2d025ac30bc556a52dfbd0fd0b30301c18ccfd38e96  benchmark/construction/tasks/bootcamp-challenge-1-used-cars-price-prediction/public-source-rmse-vs-mae/raw.lock.json
 c4e77ae82f1ac8b8a81d61351d580432c07760798595d0f34d488c4b5cd57022  benchmark/construction/tasks/bootcamp-challenge-1-used-cars-price-prediction/public-source-rmse-vs-mae/requirements-baselines.txt
+73f946a1e382cf7ba7c1ea395e94d78fb28df0d406bbf3bb891b92e690fd9ae4  benchmark/construction/tasks/bootcamp-challenge-1-used-cars-price-prediction/public-source-rmse-vs-mae/sources.lock.json
 a60f7a2d84a0f3358b8409c090a40789108fc4b2d14696f9208d1fc228d35572  benchmark/construction/tasks/bootcamp-challenge-1-used-cars-price-prediction/public-source-rmse-vs-mae/sources/acquisition.json
 c802bfc8af682a1a16ef8904d6e4eb594e29468870a154a439016015d00951a7  benchmark/construction/tasks/bootcamp-challenge-1-used-cars-price-prediction/public-source-rmse-vs-mae/sources/metadata.json
 1f8f17a634ea1bb13e9b1008d552c0280a40ef3395e7708089d8280f32c33e2e  benchmark/construction/tasks/bootcamp-challenge-1-used-cars-price-prediction/public-source-rmse-vs-mae/sources/public-source-review.json
@@ -779,7 +780,6 @@ f96744d0f8862d44e393071e27df25dd39c5c236c8dcd44f9c384a0538a14f97  benchmark/cons
 c9ca0c20c6ca2e327f09c3d2c8ee221d8ab6ecce9615a5e8cbfd707fe5a07898  benchmark/construction/tasks/bootcamp-challenge-1-used-cars-price-prediction/public-source-rmse-vs-mae/sources/review.json
 9fe086c0bf0f87cfc0346537c0584953588f9b853c75b3bd6bd34a5d6562e5cf  benchmark/construction/tasks/bootcamp-challenge-1-used-cars-price-prediction/public-source-rmse-vs-mae/sources/skill.md
 3e501358e6098f9b24af55e7bebeeb0427d1d69f365f23abedcb72b5ebeda28b  benchmark/construction/tasks/bootcamp-challenge-1-used-cars-price-prediction/public-source-rmse-vs-mae/sources/task.json
-73f946a1e382cf7ba7c1ea395e94d78fb28df0d406bbf3bb891b92e690fd9ae4  benchmark/construction/tasks/bootcamp-challenge-1-used-cars-price-prediction/public-source-rmse-vs-mae/sources.lock.json
 fe15f6de0ff7959d8b5d36b1a51321de5a36dac0586a94c75f2652eaffb4ae9c  benchmark/construction/tasks/bootcamp-challenge-1-used-cars-price-prediction/public-source-rmse-vs-mae/units.py
 452624f5f3fd0fad91f7986861de773f0d4c955b1dd9a7dd3fe40462fb3007a1  benchmark/construction/tasks/bootcamp-challenge-1-used-cars-price-prediction/public-source-rmse-vs-mae/verification/reproduction/private/grade_A.py
 30eca137fb61574d175941a63009a473a269cfd6f8fbc8a84c38735d16f03ea8  benchmark/construction/tasks/bootcamp-challenge-1-used-cars-price-prediction/public-source-rmse-vs-mae/verification/reproduction/private/grade_B.py
@@ -829,6 +829,7 @@ e37099abaa425db4a1a06e8c9d62371ef14bf5ed539359b6a84cb2a6f9e85351  benchmark/cons
 14e3a5a2b21c74b6728dfaf4e92c3fdfa3098e2aeaaf413d587a63a59d565ddd  benchmark/construction/tasks/car-price-prediction-x/research-car-price-mae-mse-20261022/reused-v2-study/selection/selection.json
 c9eaa62f4182634f4b04e6723e8adb3d637960f5d8da114e3fa67668b9fc75be  benchmark/construction/tasks/car-price-prediction-x/research-car-price-mae-mse-20261022/scaffold.py
 b1d20d382d74beaefb919e38666306d4215a7cf139b71cb7bd8c87c153be258d  benchmark/construction/tasks/car-price-prediction-x/research-car-price-mae-mse-20261022/source-records.lock.json
+b72ac6909bdc8212627d6b71ce91c709d66397e5b38f10532ef69484fd5d31cf  benchmark/construction/tasks/car-price-prediction-x/research-car-price-mae-mse-20261022/sources.lock.json
 cc3c4c0f41653133aa6cdd8765da8fd1b91aa569c065a4745b8b7d55775d66d8  benchmark/construction/tasks/car-price-prediction-x/research-car-price-mae-mse-20261022/sources/00-03_car_price.txt
 c08429c884afeb7b89a48fcc6f4ccf6c4be4c2a69361329f6654d93be8fdb03a  benchmark/construction/tasks/car-price-prediction-x/research-car-price-mae-mse-20261022/sources/01-active_preparation_queue.json
 e5c55ff8500badd757e22607f9a9b2f4462e7eb204ad60f22d6b5a627460acd5  benchmark/construction/tasks/car-price-prediction-x/research-car-price-mae-mse-20261022/sources/02-04_car-price-prediction-x.json
@@ -844,7 +845,6 @@ d5acdeb49377e4d011dcc564a7119393feabf352a27e16896c6f32c94cc6b7df  benchmark/cons
 2d46bab15842173d157e71de44694a696c2406645c62f8c66cc3669e92508985  benchmark/construction/tasks/car-price-prediction-x/research-car-price-mae-mse-20261022/sources/12-receipt.json
 9d399813d25fde575e9729565ec20ba897d05ebe2de0ce64b7f0a9cf7968f603  benchmark/construction/tasks/car-price-prediction-x/research-car-price-mae-mse-20261022/sources/13-receipt.json
 4256e93c8dbd81f474ca8d079e7e64e4bc54012cdca8094a121e6ca211cc3060  benchmark/construction/tasks/car-price-prediction-x/research-car-price-mae-mse-20261022/sources/14-completed-files-verification.json
-b72ac6909bdc8212627d6b71ce91c709d66397e5b38f10532ef69484fd5d31cf  benchmark/construction/tasks/car-price-prediction-x/research-car-price-mae-mse-20261022/sources.lock.json
 7a90f4027f23f3dc2fabe61efb90f8e2bbc59384984bb1f3e710ae16940d16b1  benchmark/construction/tasks/car-price-prediction-x/research-car-price-mae-mse-20261022/study-reuse-provenance.json
 40711accedfdde74ae4bb1d68eae63f21a42d2e161c1d384fc450c49175c3d9a  benchmark/construction/tasks/car-price-prediction-x/research-car-price-mae-mse-20261022/verification/offline-lx9_3qp6/reproduction/private/grade_A.py
 bdccf733d9fdca71abaa80bb1d6c64d046792dba3c4111a48bccd335f91991d1  benchmark/construction/tasks/car-price-prediction-x/research-car-price-mae-mse-20261022/verification/offline-lx9_3qp6/reproduction/private/grade_B.py
@@ -969,6 +969,7 @@ cb534ddc32595eb14730252132a20f0f8f12112d84a45b1ce89db1dfe8fa0146  benchmark/cons
 275e3ae022e4228d6a88eee414b8f4f41cd4a1239de21a0ff4875180739d3380  benchmark/construction/tasks/copy-of-flares-identification/document-flares-partial-credit-20261022/scaffold.py
 e6d14c49906f6c20bfa54904ff88f746fc3fcdc7039b410c5923c02b73b8ff3a  benchmark/construction/tasks/copy-of-flares-identification/document-flares-partial-credit-20261022/scoring-profile.provisional.json
 8a6afc4c6970b8a9d606b53fab592c8971fb4d40554c753595f80fe76f1ae84f  benchmark/construction/tasks/copy-of-flares-identification/document-flares-partial-credit-20261022/source-records.lock.json
+8604ca8bef6e5a4082e86c8f661a171dd7d82975a90767ea10868f7977d96b3e  benchmark/construction/tasks/copy-of-flares-identification/document-flares-partial-credit-20261022/sources.lock.json
 275c5b5007d38c894a9039961d714c8df92a099544b87dc0155fe681faf3c826  benchmark/construction/tasks/copy-of-flares-identification/document-flares-partial-credit-20261022/sources/00-01_flares.txt
 c08429c884afeb7b89a48fcc6f4ccf6c4be4c2a69361329f6654d93be8fdb03a  benchmark/construction/tasks/copy-of-flares-identification/document-flares-partial-credit-20261022/sources/01-active_preparation_queue.json
 06c003341b3ea2df67455917512544c266f645663a35cc8a80a77737163fb618  benchmark/construction/tasks/copy-of-flares-identification/document-flares-partial-credit-20261022/sources/02-01_copy-of-flares-identification.json
@@ -996,7 +997,6 @@ eff306a2ff8322ac25f05c89ebc2a1dcdbe51d94be01a7d2bc6b08a956c1fefc  benchmark/cons
 30dcf305c507ff6c429a7d31cb6dfdb408c29ffcc2a4c835b25c8da9f119abad  benchmark/construction/tasks/copy-of-flares-identification/document-flares-partial-credit-20261022/sources/24-pages.json
 db952fecd3976452aaaf25dd60441f267ef9e4f5d016a973802c62d885012283  benchmark/construction/tasks/copy-of-flares-identification/document-flares-partial-credit-20261022/sources/25-competition.json
 293892abc6ff2aa3597657dea2fbed50854e007d246a035efeb25919e77865b4  benchmark/construction/tasks/copy-of-flares-identification/document-flares-partial-credit-20261022/sources/26-000001.json
-8604ca8bef6e5a4082e86c8f661a171dd7d82975a90767ea10868f7977d96b3e  benchmark/construction/tasks/copy-of-flares-identification/document-flares-partial-credit-20261022/sources.lock.json
 40711accedfdde74ae4bb1d68eae63f21a42d2e161c1d384fc450c49175c3d9a  benchmark/construction/tasks/copy-of-flares-identification/document-flares-partial-credit-20261022/verification/offline-0vhz347g/draft-one/private/grade_A.py
 bdccf733d9fdca71abaa80bb1d6c64d046792dba3c4111a48bccd335f91991d1  benchmark/construction/tasks/copy-of-flares-identification/document-flares-partial-credit-20261022/verification/offline-0vhz347g/draft-one/private/grade_B.py
 5a92edad56564554bdfcaeb4c8aded14e28058e57930d3315cb06f2fd347da1f  benchmark/construction/tasks/copy-of-flares-identification/document-flares-partial-credit-20261022/verification/offline-0vhz347g/draft-one/private/grader.py
@@ -1077,10 +1077,10 @@ b3de944dcb0498c7c258a671482e9f1ba12c20e3f8a6fed7494590ae14a958ed  benchmark/cons
 cba98ab1df64b4a4914407903e94471bef92fd6b9cc2d6db5080c3681fa93edd  benchmark/construction/tasks/cvpr-metafood-3d-food-reconstruction-challenge/decision-4096bca8c7bd8895dde9/prepare.py
 5ec110b9fbe84058053646deb633d0f6a72aa24aecbbf4c6427e0e287d772e33  benchmark/construction/tasks/cvpr-metafood-3d-food-reconstruction-challenge/decision-4096bca8c7bd8895dde9/reconstruct_public.py
 683a1d6be5050b1bc2f98df6811a1636042de94759170ecf4e92a790707a0233  benchmark/construction/tasks/cvpr-metafood-3d-food-reconstruction-challenge/decision-4096bca8c7bd8895dde9/registration.py
-d852bd9131028355d519586f1fa9a13f5e2e818641fb9875c4e520aca44e070c  benchmark/construction/tasks/cvpr-metafood-3d-food-reconstruction-challenge/decision-4096bca8c7bd8895dde9/sources/archive-files/MTF_Challenge/MTF_Challenge/source-files/eval/challenge_volume_calculation.py
-d8ca4cd8349a6f355e17e7c03a433f0f551d15fc7947e1e9cfc7deaed173f33a  benchmark/construction/tasks/cvpr-metafood-3d-food-reconstruction-challenge/decision-4096bca8c7bd8895dde9/sources/archive-files/MTF_Challenge/MTF_Challenge/source-files/eval/environment.yml
 d852bd9131028355d519586f1fa9a13f5e2e818641fb9875c4e520aca44e070c  benchmark/construction/tasks/cvpr-metafood-3d-food-reconstruction-challenge/decision-4096bca8c7bd8895dde9/sources/archive-files/MTF_Challenge-20240418T205428Z-001/MTF_Challenge/source-files/eval/challenge_volume_calculation.py
 d8ca4cd8349a6f355e17e7c03a433f0f551d15fc7947e1e9cfc7deaed173f33a  benchmark/construction/tasks/cvpr-metafood-3d-food-reconstruction-challenge/decision-4096bca8c7bd8895dde9/sources/archive-files/MTF_Challenge-20240418T205428Z-001/MTF_Challenge/source-files/eval/environment.yml
+d852bd9131028355d519586f1fa9a13f5e2e818641fb9875c4e520aca44e070c  benchmark/construction/tasks/cvpr-metafood-3d-food-reconstruction-challenge/decision-4096bca8c7bd8895dde9/sources/archive-files/MTF_Challenge/MTF_Challenge/source-files/eval/challenge_volume_calculation.py
+d8ca4cd8349a6f355e17e7c03a433f0f551d15fc7947e1e9cfc7deaed173f33a  benchmark/construction/tasks/cvpr-metafood-3d-food-reconstruction-challenge/decision-4096bca8c7bd8895dde9/sources/archive-files/MTF_Challenge/MTF_Challenge/source-files/eval/environment.yml
 a8eae5d94c44bc812fe0a43ed669ed0123cb69ac32a9dbe9c31132ec4a7355bb  benchmark/construction/tasks/cvpr-metafood-3d-food-reconstruction-challenge/decision-4096bca8c7bd8895dde9/sources/archive-files/convert_depth/convert_depth.py
 dd8b968e180ba8cba85a88775785fadff626d03c9e2f1c5f57007c525f4b4f21  benchmark/construction/tasks/cvpr-metafood-3d-food-reconstruction-challenge/decision-4096bca8c7bd8895dde9/sources/archive-files/ground_truth_scaled/vis_pcl.py
 f1717bed9a0f7300ea4e72f2fc5f7b558221f1135ac9402537c46f9c516e2282  benchmark/construction/tasks/cvpr-metafood-3d-food-reconstruction-challenge/decision-4096bca8c7bd8895dde9/sources/archive-files/phase_2_data_and_scripts/example_transform/transform.json
@@ -1201,16 +1201,16 @@ b02e5930daa937c12d21f3b800c79b9e256cd9fe1752b78f5eb20acc6fc4c813  benchmark/cons
 f57b1c3ae1747d2bde5a6eafc337f2910e3d7835fb5e762698f8d281ad641080  benchmark/construction/tasks/cyrillic-morphological-induction-grand-challenge/decision-a4b6b23c702351af4cb6/sources/assessment.json
 6a8ac31dc09684ec3fe8faf3e74a7c6d763da9d27861e98157ed9e0d9f6ee592  benchmark/construction/tasks/cyrillic-morphological-induction-grand-challenge/decision-a4b6b23c702351af4cb6/sources/evidence.json
 6316b86ad3f31f32e3f2f973a976d904879e7ed36eace9d2e0b73ebe6c9edeb5  benchmark/construction/tasks/cyrillic-morphological-induction-grand-challenge/decision-a4b6b23c702351af4cb6/sources/provenance.json
+76819ac0cd47cfb95c60fc053d0a3244c351ccc8f652498e1e9c097272089c33  benchmark/construction/tasks/cyrillic-morphological-induction-grand-challenge/decision-a4b6b23c702351af4cb6/verification-temporary/guards/construction/data.py
+0c6ca1ffa0a28b3ad6c6fdfd7a67f57a9a5a95f412d62ba4c4a2587d72d769d7  benchmark/construction/tasks/cyrillic-morphological-induction-grand-challenge/decision-a4b6b23c702351af4cb6/verification-temporary/guards/construction/metric_core.py
+2071367fc211bb95e18507baa6891510e4dc3bd80d4019152ed955d5784909f5  benchmark/construction/tasks/cyrillic-morphological-induction-grand-challenge/decision-a4b6b23c702351af4cb6/verification-temporary/guards/construction/prepare.py
+70883df2db198d2a3a386deb4722c13c0aeab8c061d6069ed4eaad9fcf734987  benchmark/construction/tasks/cyrillic-morphological-induction-grand-challenge/decision-a4b6b23c702351af4cb6/verification-temporary/guards/construction/verify.py
 5ff5d9fa5d7fc68949c2a3a5035ddd826cb1c956efce43afe6d9c7ba711f662a  benchmark/construction/tasks/cyrillic-morphological-induction-grand-challenge/decision-a4b6b23c702351af4cb6/verification/request-audit-2026-10-14-ny7vcvr6/audit.py
 f945025e2285bce3f54401337d6eb3e9aa20ddcccf25a93f4ec552830f0b361d  benchmark/construction/tasks/cyrillic-morphological-induction-grand-challenge/decision-a4b6b23c702351af4cb6/verification/request-audit-2026-10-14-ny7vcvr6/reproduced/private/grade_A.py
 0f623addece3e9c3877c40aa70a35073bd2ee43e4d9152cb0fc54a84275d124b  benchmark/construction/tasks/cyrillic-morphological-induction-grand-challenge/decision-a4b6b23c702351af4cb6/verification/request-audit-2026-10-14-ny7vcvr6/reproduced/private/grade_B.py
 9dab14a6117951217e9f551de0493f7a7636e0ac13ffe267133b48f7d96dc0fb  benchmark/construction/tasks/cyrillic-morphological-induction-grand-challenge/decision-a4b6b23c702351af4cb6/verification/request-audit-2026-10-14-ny7vcvr6/reproduced/private/grader.py
 cc34eb1356093e38beb51c5f6c328d70e18da9644422a2fb28bbffdbea174721  benchmark/construction/tasks/cyrillic-morphological-induction-grand-challenge/decision-a4b6b23c702351af4cb6/verification/request-audit-2026-10-14-ny7vcvr6/reproduced/private/metric_core.py
 b02e5930daa937c12d21f3b800c79b9e256cd9fe1752b78f5eb20acc6fc4c813  benchmark/construction/tasks/cyrillic-morphological-induction-grand-challenge/decision-a4b6b23c702351af4cb6/verification/request-audit-2026-10-14-ny7vcvr6/reproduced/run.mjs
-76819ac0cd47cfb95c60fc053d0a3244c351ccc8f652498e1e9c097272089c33  benchmark/construction/tasks/cyrillic-morphological-induction-grand-challenge/decision-a4b6b23c702351af4cb6/verification-temporary/guards/construction/data.py
-0c6ca1ffa0a28b3ad6c6fdfd7a67f57a9a5a95f412d62ba4c4a2587d72d769d7  benchmark/construction/tasks/cyrillic-morphological-induction-grand-challenge/decision-a4b6b23c702351af4cb6/verification-temporary/guards/construction/metric_core.py
-2071367fc211bb95e18507baa6891510e4dc3bd80d4019152ed955d5784909f5  benchmark/construction/tasks/cyrillic-morphological-induction-grand-challenge/decision-a4b6b23c702351af4cb6/verification-temporary/guards/construction/prepare.py
-70883df2db198d2a3a386deb4722c13c0aeab8c061d6069ed4eaad9fcf734987  benchmark/construction/tasks/cyrillic-morphological-induction-grand-challenge/decision-a4b6b23c702351af4cb6/verification-temporary/guards/construction/verify.py
 1e6f1eb596f8c08227728a3285f7312be61c1ade2dd7ac9a1b4c681cfa82f190  benchmark/construction/tasks/cyrillic-morphological-induction-grand-challenge/decision-a4b6b23c702351af4cb6/verify.py
 957ec4c1dfa0130ac171b03c1d4aa31e99818ed578d62de3532ccf4eab7dd70f  benchmark/construction/tasks/detecting-reversal-points-in-us-equities/decision-2bf72047e28cf208cdb4/README.md
 44f2286f1b21d0bd483417c2bdc5b432a75d1aff791de9e89a226022b5ee49dd  benchmark/construction/tasks/detecting-reversal-points-in-us-equities/decision-2bf72047e28cf208cdb4/STATUS.md
@@ -1288,6 +1288,7 @@ d3129ad8fd5a12840d771eadc202d491273c3d90674768b5df728390fec227bf  benchmark/cons
 2d96f83d7a7b97930cde52a5925acb335365d9d5d6ea47dd7f199aa70ab3e8f5  benchmark/construction/tasks/drw-crypto-market-prediction/decision-d2551a7ed3964d715c43/readiness.json
 ac14c08738d3282926463c1ed75415688bfd1dfe76421464b75ed82b657b3445  benchmark/construction/tasks/drw-crypto-market-prediction/decision-d2551a7ed3964d715c43/reproducibility.json
 c03f65e9bf3997d37045fc5796fafebb3a30bd18e45404c10a367d1adccb8df2  benchmark/construction/tasks/drw-crypto-market-prediction/decision-d2551a7ed3964d715c43/requirements-preparation.txt
+08600644fd4e86d91d19d1b14b6a8b8437bde66ffe010c0aec8b11e6e9ac955b  benchmark/construction/tasks/drw-crypto-market-prediction/decision-d2551a7ed3964d715c43/sources.json
 4ec7b0a8eb13b112c6f273f4b073ac8608098b4bf95697075e22ef4ceed12eda  benchmark/construction/tasks/drw-crypto-market-prediction/decision-d2551a7ed3964d715c43/sources/evidence.json
 ca9f8130ea42fe29fb0fdef55d7cea5793b82ef22999a5cb9fe789d40f2f1ae9  benchmark/construction/tasks/drw-crypto-market-prediction/decision-d2551a7ed3964d715c43/sources/stage1-input.json
 fd07846e3320c8020071a2d71d2d8fc4674e7fa1c501f47c955c9afbc683290e  benchmark/construction/tasks/drw-crypto-market-prediction/decision-d2551a7ed3964d715c43/sources/stage1-output.json
@@ -1298,7 +1299,6 @@ d4d545d72687ba93152894d74bef8d90c530e714fb61c196aa5dbfd58e94f6af  benchmark/cons
 4ec7b0a8eb13b112c6f273f4b073ac8608098b4bf95697075e22ef4ceed12eda  benchmark/construction/tasks/drw-crypto-market-prediction/decision-d2551a7ed3964d715c43/sources/stage3-input.json
 b6efe22bfbcef2556ecebd0eafc683fca9b35668ecc7ea8374dc0fa10b02135c  benchmark/construction/tasks/drw-crypto-market-prediction/decision-d2551a7ed3964d715c43/sources/stage3-output.json
 668fe8ea3a05afb20d96b76924e88d6489c726bf493f7a7b4cec600839afdf2d  benchmark/construction/tasks/drw-crypto-market-prediction/decision-d2551a7ed3964d715c43/sources/stage3-state.json
-08600644fd4e86d91d19d1b14b6a8b8437bde66ffe010c0aec8b11e6e9ac955b  benchmark/construction/tasks/drw-crypto-market-prediction/decision-d2551a7ed3964d715c43/sources.json
 021d05e010249024a0c9a4563989440370e29f3b2e3aab0efee81af4d948cb54  benchmark/construction/tasks/drw-crypto-market-prediction/decision-d2551a7ed3964d715c43/verify.py
 f2dcd5427152acd6b69f7bc2a06f93ce501f344737d23cc0a0934037b89822dd  benchmark/construction/tasks/education-leaving-uncertain-future/research-education-accuracy-f1-20261022-v2/READINESS.json
 71280be9d7c9171ecca72814960031198402e30bcdf84852eee5935e01523133  benchmark/construction/tasks/education-leaving-uncertain-future/research-education-accuracy-f1-20261022-v2/README.md
@@ -1327,6 +1327,7 @@ b70fb5e005a87122082d059d682eacaee10abadd0b12d6e9bd5d05373ae6ab85  benchmark/cons
 3f9af9ba9732bbce4bdecaaddbaf86da29a673291e30850601a9e67a9845f73a  benchmark/construction/tasks/education-leaving-uncertain-future/research-education-accuracy-f1-20261022-v2/packages-final/run.mjs
 dce22f936323d0dd1b377c530db6159446648c2ce1d427fa9f514c7694d3ef97  benchmark/construction/tasks/education-leaving-uncertain-future/research-education-accuracy-f1-20261022-v2/prepare.py
 a57a363535bdba3461f1cb535051840e7b4a8f3bb175f0bc6ce63225ac7c544f  benchmark/construction/tasks/education-leaving-uncertain-future/research-education-accuracy-f1-20261022-v2/preservation-before.json
+4c982cdea8548f5d4aa66604938a1786ed04aa07cd4106614dbe33f8bed8b1a1  benchmark/construction/tasks/education-leaving-uncertain-future/research-education-accuracy-f1-20261022-v2/sources.lock.json
 634f51e634746542cef7a0babb73c05feaf6deafad901a3e9660030377cc282c  benchmark/construction/tasks/education-leaving-uncertain-future/research-education-accuracy-f1-20261022-v2/sources/acquisition_status.json
 b83e58a57409bf7daff216f25ed8df8eaf71cf3ab726a104f41a665cbee68872  benchmark/construction/tasks/education-leaving-uncertain-future/research-education-accuracy-f1-20261022-v2/sources/brief.txt
 9a0211360de6a58feee6ed528f448bf55527efb5353d8cb5c8dd1244797b0567  benchmark/construction/tasks/education-leaving-uncertain-future/research-education-accuracy-f1-20261022-v2/sources/card.json
@@ -1339,7 +1340,6 @@ c08429c884afeb7b89a48fcc6f4ccf6c4be4c2a69361329f6654d93be8fdb03a  benchmark/cons
 19f94e09a59834557d42738ebf5aeaed48f26fb47f0ac1481e40eada020c6120  benchmark/construction/tasks/education-leaving-uncertain-future/research-education-accuracy-f1-20261022-v2/sources/runner_contract.md
 9fe086c0bf0f87cfc0346537c0584953588f9b853c75b3bd6bd34a5d6562e5cf  benchmark/construction/tasks/education-leaving-uncertain-future/research-education-accuracy-f1-20261022-v2/sources/skill.md
 07d1e2acde0e87a352a70151339ca46258e6afc7d29908a4b4de79ee854fdbd9  benchmark/construction/tasks/education-leaving-uncertain-future/research-education-accuracy-f1-20261022-v2/sources/task.json
-4c982cdea8548f5d4aa66604938a1786ed04aa07cd4106614dbe33f8bed8b1a1  benchmark/construction/tasks/education-leaving-uncertain-future/research-education-accuracy-f1-20261022-v2/sources.lock.json
 b70fb5e005a87122082d059d682eacaee10abadd0b12d6e9bd5d05373ae6ab85  benchmark/construction/tasks/education-leaving-uncertain-future/research-education-accuracy-f1-20261022-v2/verification/numeric-rebuild-m3_zct3c/reports/reproduced-packages/private/grade_A.py
 1558ee0fdccc6964ff1bc8eb5c86859b6a4b7119ebedec0bb51eb34ded9921fe  benchmark/construction/tasks/education-leaving-uncertain-future/research-education-accuracy-f1-20261022-v2/verification/numeric-rebuild-m3_zct3c/reports/reproduced-packages/private/grade_B.py
 7a76a4a7ff10d57f629abdb5754b80b78581e051b52cfc48d6e97525cab1e0a7  benchmark/construction/tasks/education-leaving-uncertain-future/research-education-accuracy-f1-20261022-v2/verification/numeric-rebuild-m3_zct3c/reports/reproduced-packages/private/grader.py
@@ -2227,10 +2227,10 @@ f7b7f621baf69f856d208d8841bed77c3bd28a256b5468fac195dd54524d4ad7  benchmark/cons
 48748334becba5d028e38e9424ec69a080fd8b29379ec90f1fb3cf86ad5c1e76  benchmark/construction/tasks/icdar-2025-ColiE_Task2/construction-timeline-components-20261022-564104/PROMOTION.json
 1131bbf97ac5de7845bbb78106fb342b15777dc59a64858f12c6bed80eccd7a7  benchmark/construction/tasks/icdar-2025-ColiE_Task2/construction-timeline-components-20261022-564104/README.md
 9256cc4352298cf40d4dcdd5c9dab8a72d45da1a481de4934311761b98ed6141  benchmark/construction/tasks/icdar-2025-ColiE_Task2/construction-timeline-components-20261022-564104/adapter.mjs
+761d718195509b64699569296af8ebd583f9d7d9e134201dd36b2946cbb51082  benchmark/construction/tasks/icdar-2025-ColiE_Task2/construction-timeline-components-20261022-564104/audit.py
 a2ae107d2a1b3cf376b1d91813174bff8b7841ecfac80515701f1237e9cc52ad  benchmark/construction/tasks/icdar-2025-ColiE_Task2/construction-timeline-components-20261022-564104/audit/grouping-audit.json
 589d7d83b09ce4b2bb0354817ebdffe7295a0df7747e50ff3b7ff49bd63434f3  benchmark/construction/tasks/icdar-2025-ColiE_Task2/construction-timeline-components-20261022-564104/audit/normalized-duplicate-groups.json
 37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570  benchmark/construction/tasks/icdar-2025-ColiE_Task2/construction-timeline-components-20261022-564104/audit/training-header-candidates.json
-761d718195509b64699569296af8ebd583f9d7d9e134201dd36b2946cbb51082  benchmark/construction/tasks/icdar-2025-ColiE_Task2/construction-timeline-components-20261022-564104/audit.py
 b727eadf0ef2cbf6a8264410c1a3b185506aae721e490715b85871b6d0076534  benchmark/construction/tasks/icdar-2025-ColiE_Task2/construction-timeline-components-20261022-564104/candidate-bank.json
 5c961fc570a9a805bfe16eec495f26b463d59194debb1d077532bea3e1bfe164  benchmark/construction/tasks/icdar-2025-ColiE_Task2/construction-timeline-components-20261022-564104/case-card.json
 129310fc82e701eac4188069d290b79e967be849c7a33bdeeac217b6de94f066  benchmark/construction/tasks/icdar-2025-ColiE_Task2/construction-timeline-components-20261022-564104/common.py
@@ -2257,6 +2257,7 @@ ca3475e3a056f4717956ab2ddee3c8479a6457d20a894b209125ab65f318b65d  benchmark/cons
 b45d42e3ab36c52467d541ec30150110fbaa9a9832d96702928f843cf8d569d7  benchmark/construction/tasks/icdar-2025-ColiE_Task2/construction-timeline-components-20261022-564104/preservation-before.json
 5bd9d8a0cc1e46a81e92123470b3ee1e52f8536f203a6803d73a6c6a54f506a1  benchmark/construction/tasks/icdar-2025-ColiE_Task2/construction-timeline-components-20261022-564104/preserve.py
 557315254305d265a91a2481dbad16233b0caab5910be218173909a3fd4858a5  benchmark/construction/tasks/icdar-2025-ColiE_Task2/construction-timeline-components-20261022-564104/run_four_models.mjs
+6d722467e571d6956707d35c64e1db6bfd39a411a54d9c1f643cedeb3bdfda3c  benchmark/construction/tasks/icdar-2025-ColiE_Task2/construction-timeline-components-20261022-564104/sources.lock.json
 93c5aee3faf114e6414413abfe072ff95b9a2e2880f0d674a6f2f6ef10c22cc8  benchmark/construction/tasks/icdar-2025-ColiE_Task2/construction-timeline-components-20261022-564104/sources/00-task.json
 c19cfa63f32f0356a72b713272a3016201c3821fc94e374dde77a2f8e15c7626  benchmark/construction/tasks/icdar-2025-ColiE_Task2/construction-timeline-components-20261022-564104/sources/01-564104.json
 e191876d7adc7202096109891cbc40f7e8ed5f6d88f804d5c93de5edbc005885  benchmark/construction/tasks/icdar-2025-ColiE_Task2/construction-timeline-components-20261022-564104/sources/02-competition.json
@@ -2278,7 +2279,6 @@ c08429c884afeb7b89a48fcc6f4ccf6c4be4c2a69361329f6654d93be8fdb03a  benchmark/cons
 e1e83baea9e4e6b12a125f416d7f4255df05a9f6e6b3c4de206788aa1dd8cb22  benchmark/construction/tasks/icdar-2025-ColiE_Task2/construction-timeline-components-20261022-564104/sources/19-05_icdar-2025-ColiE_Task2.json
 f35572bc26643e3093fbde5407de9f03babfbcb9561a5bfe4c44ae04009828ac  benchmark/construction/tasks/icdar-2025-ColiE_Task2/construction-timeline-components-20261022-564104/sources/24-BUILD.json
 9d57599466d5655dc3ebdfb68bd15c64e5ccc40bdbaed16acc9273bb7e35987e  benchmark/construction/tasks/icdar-2025-ColiE_Task2/construction-timeline-components-20261022-564104/sources/25-case-card.json
-6d722467e571d6956707d35c64e1db6bfd39a411a54d9c1f643cedeb3bdfda3c  benchmark/construction/tasks/icdar-2025-ColiE_Task2/construction-timeline-components-20261022-564104/sources.lock.json
 83f86cce5e32c4d0e37948f57923dfed240de9a6d1f8483ee1e23f823ff368d9  benchmark/construction/tasks/icdar-2025-ColiE_Task2/construction-timeline-components-20261022-564104/verify.py
 c276390dffaf884bce9d9269d629fa8b103ab591fff9e0d18523ff0200b1788f  benchmark/construction/tasks/llm-agentic-legal-information-retrieval/decision-8625f7f5837fb93c1dad/PILOT_READINESS.json
 3dd95de60baef93ab26a7a1350170cee35ac905ff125463f7d574628f71c012f  benchmark/construction/tasks/llm-agentic-legal-information-retrieval/decision-8625f7f5837fb93c1dad/PREPARATION.md
@@ -2352,6 +2352,7 @@ e4f5035e07136f3b3c62223a8c434e5b3b7752891d412c8150a29351625a6ab2  benchmark/cons
 e06884ff3fe03c9652c218baad23a62710cd55e1ccc818d4b8e4dfa05030bf6d  benchmark/construction/tasks/machine-learning-for-business-with-r-and-rstudio/public-source-rmse-vs-rmsle/prepare.py
 2edc002f9b829fa13b388348fd8b67c7325b5fa4c81b4d17a7bb35536b70747d  benchmark/construction/tasks/machine-learning-for-business-with-r-and-rstudio/public-source-rmse-vs-rmsle/raw.lock.json
 c4e77ae82f1ac8b8a81d61351d580432c07760798595d0f34d488c4b5cd57022  benchmark/construction/tasks/machine-learning-for-business-with-r-and-rstudio/public-source-rmse-vs-rmsle/requirements-baselines.txt
+b24d25a7e844703550442d8bb806979683cdf7868c0739d15b4669d83a2aa39e  benchmark/construction/tasks/machine-learning-for-business-with-r-and-rstudio/public-source-rmse-vs-rmsle/sources.lock.json
 a60f7a2d84a0f3358b8409c090a40789108fc4b2d14696f9208d1fc228d35572  benchmark/construction/tasks/machine-learning-for-business-with-r-and-rstudio/public-source-rmse-vs-rmsle/sources/acquisition.json
 168ae9d3684eed720d49818bfc92b1f4b2117532fe129165ac97623a9655371d  benchmark/construction/tasks/machine-learning-for-business-with-r-and-rstudio/public-source-rmse-vs-rmsle/sources/metadata.json
 9867ffa1a702651179b2099c66c320527f9aafb9059c132af7feb1e8473d106c  benchmark/construction/tasks/machine-learning-for-business-with-r-and-rstudio/public-source-rmse-vs-rmsle/sources/public-source-review.json
@@ -2359,20 +2360,19 @@ f96744d0f8862d44e393071e27df25dd39c5c236c8dcd44f9c384a0538a14f97  benchmark/cons
 c9ca0c20c6ca2e327f09c3d2c8ee221d8ab6ecce9615a5e8cbfd707fe5a07898  benchmark/construction/tasks/machine-learning-for-business-with-r-and-rstudio/public-source-rmse-vs-rmsle/sources/review.json
 9fe086c0bf0f87cfc0346537c0584953588f9b853c75b3bd6bd34a5d6562e5cf  benchmark/construction/tasks/machine-learning-for-business-with-r-and-rstudio/public-source-rmse-vs-rmsle/sources/skill.md
 e346f6b5ddb38193f5dc9a3ec3eaddbced090ae817d28e1839081405c71759e0  benchmark/construction/tasks/machine-learning-for-business-with-r-and-rstudio/public-source-rmse-vs-rmsle/sources/task.json
-b24d25a7e844703550442d8bb806979683cdf7868c0739d15b4669d83a2aa39e  benchmark/construction/tasks/machine-learning-for-business-with-r-and-rstudio/public-source-rmse-vs-rmsle/sources.lock.json
 303b61596751936db13e25a09087ceca01d20d3e28b323020ae5a317ae052c1e  benchmark/construction/tasks/machine-learning-for-business-with-r-and-rstudio/public-source-rmse-vs-rmsle/supplemental-sources.lock.json
 452624f5f3fd0fad91f7986861de773f0d4c955b1dd9a7dd3fe40462fb3007a1  benchmark/construction/tasks/machine-learning-for-business-with-r-and-rstudio/public-source-rmse-vs-rmsle/verification/precheck-build/private/grade_A.py
 30eca137fb61574d175941a63009a473a269cfd6f8fbc8a84c38735d16f03ea8  benchmark/construction/tasks/machine-learning-for-business-with-r-and-rstudio/public-source-rmse-vs-rmsle/verification/precheck-build/private/grade_B.py
 411d9bc17aa6d52707fd5cadbaaedbb2c2840273f002ef4d5ce468db8bfeea93  benchmark/construction/tasks/machine-learning-for-business-with-r-and-rstudio/public-source-rmse-vs-rmsle/verification/precheck-build/private/grader.py
 1f7f092356db4c05ba4dd734ce70cbe82680447a23cee7df8c475902ae76c655  benchmark/construction/tasks/machine-learning-for-business-with-r-and-rstudio/public-source-rmse-vs-rmsle/verification/precheck-build/run.mjs
-452624f5f3fd0fad91f7986861de773f0d4c955b1dd9a7dd3fe40462fb3007a1  benchmark/construction/tasks/machine-learning-for-business-with-r-and-rstudio/public-source-rmse-vs-rmsle/verification/reproduction/private/grade_A.py
-30eca137fb61574d175941a63009a473a269cfd6f8fbc8a84c38735d16f03ea8  benchmark/construction/tasks/machine-learning-for-business-with-r-and-rstudio/public-source-rmse-vs-rmsle/verification/reproduction/private/grade_B.py
-411d9bc17aa6d52707fd5cadbaaedbb2c2840273f002ef4d5ce468db8bfeea93  benchmark/construction/tasks/machine-learning-for-business-with-r-and-rstudio/public-source-rmse-vs-rmsle/verification/reproduction/private/grader.py
-1f7f092356db4c05ba4dd734ce70cbe82680447a23cee7df8c475902ae76c655  benchmark/construction/tasks/machine-learning-for-business-with-r-and-rstudio/public-source-rmse-vs-rmsle/verification/reproduction/run.mjs
 452624f5f3fd0fad91f7986861de773f0d4c955b1dd9a7dd3fe40462fb3007a1  benchmark/construction/tasks/machine-learning-for-business-with-r-and-rstudio/public-source-rmse-vs-rmsle/verification/reproduction-final/private/grade_A.py
 30eca137fb61574d175941a63009a473a269cfd6f8fbc8a84c38735d16f03ea8  benchmark/construction/tasks/machine-learning-for-business-with-r-and-rstudio/public-source-rmse-vs-rmsle/verification/reproduction-final/private/grade_B.py
 411d9bc17aa6d52707fd5cadbaaedbb2c2840273f002ef4d5ce468db8bfeea93  benchmark/construction/tasks/machine-learning-for-business-with-r-and-rstudio/public-source-rmse-vs-rmsle/verification/reproduction-final/private/grader.py
 1f7f092356db4c05ba4dd734ce70cbe82680447a23cee7df8c475902ae76c655  benchmark/construction/tasks/machine-learning-for-business-with-r-and-rstudio/public-source-rmse-vs-rmsle/verification/reproduction-final/run.mjs
+452624f5f3fd0fad91f7986861de773f0d4c955b1dd9a7dd3fe40462fb3007a1  benchmark/construction/tasks/machine-learning-for-business-with-r-and-rstudio/public-source-rmse-vs-rmsle/verification/reproduction/private/grade_A.py
+30eca137fb61574d175941a63009a473a269cfd6f8fbc8a84c38735d16f03ea8  benchmark/construction/tasks/machine-learning-for-business-with-r-and-rstudio/public-source-rmse-vs-rmsle/verification/reproduction/private/grade_B.py
+411d9bc17aa6d52707fd5cadbaaedbb2c2840273f002ef4d5ce468db8bfeea93  benchmark/construction/tasks/machine-learning-for-business-with-r-and-rstudio/public-source-rmse-vs-rmsle/verification/reproduction/private/grader.py
+1f7f092356db4c05ba4dd734ce70cbe82680447a23cee7df8c475902ae76c655  benchmark/construction/tasks/machine-learning-for-business-with-r-and-rstudio/public-source-rmse-vs-rmsle/verification/reproduction/run.mjs
 845d4e78645077f34e146c7e924cd6a7ad4a9e84e342a92893d831dbae1ae18f  benchmark/construction/tasks/machine-learning-for-business-with-r-and-rstudio/public-source-rmse-vs-rmsle/verify.py
 83700dd2a28ff938642ffd662c689dcf6da44ebf12c2320956789e4057005950  benchmark/construction/tasks/ml-gen-x-bioreasoning-challenge-track-c/decision-4d708c1a0044e413d98d/PREPARATION.md
 4e5fae2adef080a8f78f6cf328fb10acbd4f670afd412a98d288eab8c307f14d  benchmark/construction/tasks/ml-gen-x-bioreasoning-challenge-track-c/decision-4d708c1a0044e413d98d/README.md
@@ -2513,6 +2513,7 @@ b9567b6cc80ed71df671addf7c53c2f3d3081d3de72f2c088133ef9073d4560e  benchmark/cons
 c8b5c118cfaf54661b001d94a5b2fe2a43d480103812932517b811df4b55df37  benchmark/construction/tasks/predict-arbitrage/decision-f13051b9ab9a1c2ab7f9/prepare.py
 e253c4afae8c44c8bb4135e17f0497e9dbfda3fd266d643bc6db1e26c89bdeb6  benchmark/construction/tasks/predict-arbitrage/decision-f13051b9ab9a1c2ab7f9/raw.lock.json
 40923f3cb04c9b2d5a4aed93b90ad06b2cd7bc52b6d314d7a17e295e88bc5b13  benchmark/construction/tasks/predict-arbitrage/decision-f13051b9ab9a1c2ab7f9/requirements-baselines.txt
+e52eec22777c834c1b439e93a2eed52e1bf0e971caa1213d6ee53edb77c1c4f9  benchmark/construction/tasks/predict-arbitrage/decision-f13051b9ab9a1c2ab7f9/sources.lock.json
 b5615431c64ab0f6d69bcd92ad5bf5c7c082cbf52d261e809e49440a9a9e88cb  benchmark/construction/tasks/predict-arbitrage/decision-f13051b9ab9a1c2ab7f9/sources/active-groups.json
 c52505738b2e5d0039ba6d7b6b1b7a108b9a9446eb15b80abdcbc70a15b276f3  benchmark/construction/tasks/predict-arbitrage/decision-f13051b9ab9a1c2ab7f9/sources/assessment.json
 d3e4c0a6ea6c7a202315b8e32891d128a3e054b94b2af36425172d18e7da0c85  benchmark/construction/tasks/predict-arbitrage/decision-f13051b9ab9a1c2ab7f9/sources/evidence.json
@@ -2526,7 +2527,6 @@ f96744d0f8862d44e393071e27df25dd39c5c236c8dcd44f9c384a0538a14f97  benchmark/cons
 a29616ecc67a06f0a520abf4de21f6b6481fd088c226f0c724ce41bdd1c183af  benchmark/construction/tasks/predict-arbitrage/decision-f13051b9ab9a1c2ab7f9/sources/task.json
 ce221d1ef9a6a71174825ab0a0eb8d91cf2d62b705858e6a68752e30fb8b894f  benchmark/construction/tasks/predict-arbitrage/decision-f13051b9ab9a1c2ab7f9/sources/thread.json
 01b67bb55dfc945109c87c276f503aa55bddbe6e7478847ed5ab899ec1094db5  benchmark/construction/tasks/predict-arbitrage/decision-f13051b9ab9a1c2ab7f9/sources/web-recovery.json
-e52eec22777c834c1b439e93a2eed52e1bf0e971caa1213d6ee53edb77c1c4f9  benchmark/construction/tasks/predict-arbitrage/decision-f13051b9ab9a1c2ab7f9/sources.lock.json
 a83dcbae13da83606dcfc8972d588af1ca294b367f2cb39627e062c3283d4f1d  benchmark/construction/tasks/predict-arbitrage/decision-f13051b9ab9a1c2ab7f9/verification/audit_consequences.py
 1141421f467185418133d48e8e49864cbdcbc8716a7f057eecfd1daf364571ac  benchmark/construction/tasks/predict-arbitrage/decision-f13051b9ab9a1c2ab7f9/verify.py
 a66df03c14a742b4c849ddd580217a3b8495c431148c95cc37fd601b0551dec9  benchmark/construction/tasks/predict-potential-spammers-on-fiverr/decision-ecb691f1bd1396d8b1cb/README.md
@@ -2556,6 +2556,7 @@ dc1d176559d2e588b5a90bf434c4c20f19123c7c6c8cdcb9a41eb82c96d06d6d  benchmark/cons
 fa478ece288ebc27db053597a86a20ebc64c9a15293220334f89d1b9f49d5aa4  benchmark/construction/tasks/predict-potential-spammers-on-fiverr/decision-ecb691f1bd1396d8b1cb/prepare.py
 d9120979438ddf662dce99bbe3a03195cc82b3814e901e30a7751f1fef3ae11e  benchmark/construction/tasks/predict-potential-spammers-on-fiverr/decision-ecb691f1bd1396d8b1cb/raw.lock.json
 40923f3cb04c9b2d5a4aed93b90ad06b2cd7bc52b6d314d7a17e295e88bc5b13  benchmark/construction/tasks/predict-potential-spammers-on-fiverr/decision-ecb691f1bd1396d8b1cb/requirements-baselines.txt
+c1ad1981492ecd562a4f822b1ac74c2efa5feb19d1fafe1cbd6bf910a06ebb95  benchmark/construction/tasks/predict-potential-spammers-on-fiverr/decision-ecb691f1bd1396d8b1cb/sources.lock.json
 503b9f9c2dee3f95316db47bdce288f3b6906c8d3d38b37536b5ecec72ceeab4  benchmark/construction/tasks/predict-potential-spammers-on-fiverr/decision-ecb691f1bd1396d8b1cb/sources/active-groups.json
 b6c2f851a21515bf960e1e451c75ebafcdebd867866d352021c0ce4e4e255683  benchmark/construction/tasks/predict-potential-spammers-on-fiverr/decision-ecb691f1bd1396d8b1cb/sources/assessment.json
 21cbb7e9c761948703ee05d2d1054cb30657cb74663f7c1144812d11b8a638c1  benchmark/construction/tasks/predict-potential-spammers-on-fiverr/decision-ecb691f1bd1396d8b1cb/sources/evidence.json
@@ -2580,7 +2581,6 @@ d4c5c43bf02e8dced47aba72f32f25fafbbb7027cedf244b3fc60c5e30be4fda  benchmark/cons
 395c4d1c023307cd35c86b82488aab55179ec08ac7409f4823f89e6c6bb18306  benchmark/construction/tasks/predict-potential-spammers-on-fiverr/decision-ecb691f1bd1396d8b1cb/sources/stage2-input.json
 33ddc5b7c2d96f2d679b42563a4b820fec8e28f7745903b0b05a6d45aee0231d  benchmark/construction/tasks/predict-potential-spammers-on-fiverr/decision-ecb691f1bd1396d8b1cb/sources/stage2.json
 0c430d2519407d48158cd09a8237926a3c27a300e43ba3d263223fe619405991  benchmark/construction/tasks/predict-potential-spammers-on-fiverr/decision-ecb691f1bd1396d8b1cb/sources/web-recovery.json
-c1ad1981492ecd562a4f822b1ac74c2efa5feb19d1fafe1cbd6bf910a06ebb95  benchmark/construction/tasks/predict-potential-spammers-on-fiverr/decision-ecb691f1bd1396d8b1cb/sources.lock.json
 1e471005cb1252a30869919fc79e621ef62767b7ee1912795c53482ab1ed7c69  benchmark/construction/tasks/predict-potential-spammers-on-fiverr/decision-ecb691f1bd1396d8b1cb/verification/audit_consequences.py
 37d43299d14906a1cffc62cafa37a0512ba56969a383a4e0dbcd0f66b8a2f504  benchmark/construction/tasks/predict-potential-spammers-on-fiverr/decision-ecb691f1bd1396d8b1cb/verification/root-qc-20261102T190539Z/rebuild/private/grade_A.py
 365c757fc37c050a84fc735a22a9a1e503506c4c35bf6067f435608206e45b29  benchmark/construction/tasks/predict-potential-spammers-on-fiverr/decision-ecb691f1bd1396d8b1cb/verification/root-qc-20261102T190539Z/rebuild/private/grade_B.py
@@ -2731,6 +2731,7 @@ fd95e6cf0bb90c19cbf5abb25e5d7aa02a171fd45e36571e9a22e06496596ac3  benchmark/cons
 5c97be2c9c944943bcce165e8b39e01b4ef232b5f12c5fca657503849270459b  benchmark/construction/tasks/prediction-interval-competition-ii-house-price/decision-cfe370d7e692b823cc23/prepare.py
 40923f3cb04c9b2d5a4aed93b90ad06b2cd7bc52b6d314d7a17e295e88bc5b13  benchmark/construction/tasks/prediction-interval-competition-ii-house-price/decision-cfe370d7e692b823cc23/requirements.txt
 fc1c6a1e081c0e4291bbf09f1c66febeafa86cde737fa7773750fa332abf6027  benchmark/construction/tasks/prediction-interval-competition-ii-house-price/decision-cfe370d7e692b823cc23/source-verification.json
+c1e70f38f32559419a7abae79d41dc06b8e2a4ce132d30cf9fa7db4980fae0b9  benchmark/construction/tasks/prediction-interval-competition-ii-house-price/decision-cfe370d7e692b823cc23/sources.json
 30cebe915de2090ae494b356d96b7258c2ac155db347d10666179b2a2a4ba1bc  benchmark/construction/tasks/prediction-interval-competition-ii-house-price/decision-cfe370d7e692b823cc23/sources/decision_groups.json
 6ed5eb5fad89d5d79ac2d2f0177eafd934a7a67da17d77a00f28b66f3f24b86a  benchmark/construction/tasks/prediction-interval-competition-ii-house-price/decision-cfe370d7e692b823cc23/sources/evidence.json
 b6d5a1130670c56417f0afc2aab5ce3433ddef54f31f702886da62619978776f  benchmark/construction/tasks/prediction-interval-competition-ii-house-price/decision-cfe370d7e692b823cc23/sources/groups.json
@@ -2744,7 +2745,6 @@ d17450d20977e061803e17c05cdae7163fdc08c13648bd10eb41ff17f357bc4e  benchmark/cons
 6ed5eb5fad89d5d79ac2d2f0177eafd934a7a67da17d77a00f28b66f3f24b86a  benchmark/construction/tasks/prediction-interval-competition-ii-house-price/decision-cfe370d7e692b823cc23/sources/stage3-input.json
 bb75574ef89b2212970cb29ca06ee3634edb68ba2870a815f65b1975bde31dbc  benchmark/construction/tasks/prediction-interval-competition-ii-house-price/decision-cfe370d7e692b823cc23/sources/stage3-output.json
 9877221f676f5fdb17e7342ecadecf46a04667ae7e7b1eb1aa0b1095eef1b0e6  benchmark/construction/tasks/prediction-interval-competition-ii-house-price/decision-cfe370d7e692b823cc23/sources/stage3-state.json
-c1e70f38f32559419a7abae79d41dc06b8e2a4ce132d30cf9fa7db4980fae0b9  benchmark/construction/tasks/prediction-interval-competition-ii-house-price/decision-cfe370d7e692b823cc23/sources.json
 92d48c9e1063d45642a160d5e70ecbc8cfa8fa8c57dfa4cbf03035cb1817d803  benchmark/construction/tasks/prediction-interval-competition-ii-house-price/decision-cfe370d7e692b823cc23/verification/independent_qc_20261018.py
 2c22ce45cab2f98a92ab4557240534badf29efa22d27a6dbbef53e5778fd01d9  benchmark/construction/tasks/prediction-interval-competition-ii-house-price/decision-cfe370d7e692b823cc23/verify.py
 7b92d72f6d42e9d9e5b46cc4f4e9060472f766dc0bafe286e595ac72e0186f8c  benchmark/construction/tasks/teco-psda-exercisesheet1-employment/research-macro-f1-accuracy/ACTIVE_PACKAGE.json
@@ -2807,6 +2807,7 @@ e2658dbd77c3615a5bce54cd5c8475533cc736b0fb67ee317031e901663ebf3e  benchmark/cons
 9e205da74ebf020267b592a71c58d9c513c7719381a0805a5b01566fc9e3d530  benchmark/construction/tasks/widsdatathon2025/decision-64861831f0b474a4cd4b/requirements.txt
 34e0dd87a623c0abc173a7c0a5f055574cc36751a5235f629f0e23ad72de9f25  benchmark/construction/tasks/widsdatathon2025/decision-64861831f0b474a4cd4b/runner-repair.json
 d18bfe0530b8e398d7858527ee4313131c19ff83848dedf0ce7a30fab8c88ad3  benchmark/construction/tasks/widsdatathon2025/decision-64861831f0b474a4cd4b/source-verification.json
+f1e06ebae4db9a686ea0b00b051353ab4a6c888193658264b90d183a017b879a  benchmark/construction/tasks/widsdatathon2025/decision-64861831f0b474a4cd4b/sources.json
 95f8b9cfc42721d9a087c339de4180fd7b38f8cfa357a49ff272a03e8d0d7a5b  benchmark/construction/tasks/widsdatathon2025/decision-64861831f0b474a4cd4b/sources/decision_groups.json
 9ca5e3800b256660397a6788944d3a1a5551ffc2e2c6944f640c200e2ddfece7  benchmark/construction/tasks/widsdatathon2025/decision-64861831f0b474a4cd4b/sources/evidence.json
 2424b906f0a0ff26f4b025a2a59b7c99cd087de8fca45597b705eed09cdf59ec  benchmark/construction/tasks/widsdatathon2025/decision-64861831f0b474a4cd4b/sources/initial-construction/adapter.mjs
@@ -2825,7 +2826,6 @@ f4f244d8000bf0d295d56e7e939e370a0101dad4d99fda676488e7ba544fa683  benchmark/cons
 9ca5e3800b256660397a6788944d3a1a5551ffc2e2c6944f640c200e2ddfece7  benchmark/construction/tasks/widsdatathon2025/decision-64861831f0b474a4cd4b/sources/stage3-input.json
 43f43d74495cf976cb03a3bfa7f7d668d4ac7df880c1e6bf6c051577ac089745  benchmark/construction/tasks/widsdatathon2025/decision-64861831f0b474a4cd4b/sources/stage3-output.json
 d2062666643efcc4b4ca224f77d523bc7df0bac9369b0200e63956e6e6e12527  benchmark/construction/tasks/widsdatathon2025/decision-64861831f0b474a4cd4b/sources/stage3-state.json
-f1e06ebae4db9a686ea0b00b051353ab4a6c888193658264b90d183a017b879a  benchmark/construction/tasks/widsdatathon2025/decision-64861831f0b474a4cd4b/sources.json
 b63a321dc332c7f897ef36b90a334840532f5b4d5a3eaf6fbbc7fbb6b24a5801  benchmark/construction/tasks/widsdatathon2025/decision-64861831f0b474a4cd4b/verification/qc-20261018-before/finalize.py
 685b1272791187389f1db2765bb6ea9a4d516b19244f420c4eb9658b5ea72970  benchmark/construction/tasks/widsdatathon2025/decision-64861831f0b474a4cd4b/verify.py
 29d6fab05eaa040141373e3cad2f81dfc3671602b974790b076fb4ef54d0f961  benchmark/construction/tasks/widsdatathon2025/decision-fba72f551270ea6611b5/MISSING_ASSETS.md
@@ -2861,6 +2861,7 @@ b050a18b0957cdc4490f4db7c8291c30ff19bb287273ed9d73b8ad1d0bb491fb  benchmark/cons
 24559b1172d6a944123ebd6ddab3063c8302a314d079d4439e17e87223dc4cd1  benchmark/construction/tasks/widsdatathon2025/decision-fba72f551270ea6611b5/prepare.py
 40923f3cb04c9b2d5a4aed93b90ad06b2cd7bc52b6d314d7a17e295e88bc5b13  benchmark/construction/tasks/widsdatathon2025/decision-fba72f551270ea6611b5/requirements.txt
 18c85ef1efd72fae8c3885fd6d9b8aee14f40d39f5b863f4889ca04903d011bd  benchmark/construction/tasks/widsdatathon2025/decision-fba72f551270ea6611b5/source-verification.json
+3a787edb2df39fbd0db227c2886a971f5ab9bd9935829e4d7532e8b1029e2625  benchmark/construction/tasks/widsdatathon2025/decision-fba72f551270ea6611b5/sources.json
 baf41ee67666dc38affc83d91efa207bcc7322ba2dcb3c7ea58094b5076fb83b  benchmark/construction/tasks/widsdatathon2025/decision-fba72f551270ea6611b5/sources/data-use-rules.txt
 95f8b9cfc42721d9a087c339de4180fd7b38f8cfa357a49ff272a03e8d0d7a5b  benchmark/construction/tasks/widsdatathon2025/decision-fba72f551270ea6611b5/sources/decision_groups.json
 084c1b88e1a689a67b09b4ca48f90edca661f683018318515658e013362df28e  benchmark/construction/tasks/widsdatathon2025/decision-fba72f551270ea6611b5/sources/evidence.json
@@ -2878,7 +2879,6 @@ f4f244d8000bf0d295d56e7e939e370a0101dad4d99fda676488e7ba544fa683  benchmark/cons
 084c1b88e1a689a67b09b4ca48f90edca661f683018318515658e013362df28e  benchmark/construction/tasks/widsdatathon2025/decision-fba72f551270ea6611b5/sources/stage3-input.json
 efea3a84f81a4b2a9bef1848ce9a09996d6902d7795dd60af406ca8ea6076ba4  benchmark/construction/tasks/widsdatathon2025/decision-fba72f551270ea6611b5/sources/stage3-output.json
 983946b64fed423a1545b0c7d0d07e5028a00b6f2b37a0a61db5e6482712bbfe  benchmark/construction/tasks/widsdatathon2025/decision-fba72f551270ea6611b5/sources/stage3-state.json
-3a787edb2df39fbd0db227c2886a971f5ab9bd9935829e4d7532e8b1029e2625  benchmark/construction/tasks/widsdatathon2025/decision-fba72f551270ea6611b5/sources.json
 d348663734949645273b85bf4c15eb77732eab133293b2d7db54658a77e3822a  benchmark/construction/tasks/widsdatathon2025/decision-fba72f551270ea6611b5/verification/qc-20261018-before/finalize.py
 ab782a38aa38b917c974a593c1819fbf5e967863f2c51b469913ec49f315666d  benchmark/construction/tasks/widsdatathon2025/decision-fba72f551270ea6611b5/verify.py
 a3a4af3d8ba9a64a1abad0d1f21fa75f4a726ce1d2874d1c3d1f0755762221d2  benchmark/construction/tasks/wine-quality-good-vs-bad-team/decision-eeecc0ae82dee181b58c/README.md
@@ -2908,6 +2908,7 @@ bc452e9e3d1ea1536c81b7be1e62b1efdbee5dae66c890620d01eae845490462  benchmark/cons
 a922a0cd01357264c0f3331a3da9f6566d54fda3914d0169b9830fb61f286c36  benchmark/construction/tasks/wine-quality-good-vs-bad-team/decision-eeecc0ae82dee181b58c/prepare.py
 bb00500fc07ba443b258d4d1462940f92f57b23054fdc4bd383a6f466e2b5744  benchmark/construction/tasks/wine-quality-good-vs-bad-team/decision-eeecc0ae82dee181b58c/raw.lock.json
 40923f3cb04c9b2d5a4aed93b90ad06b2cd7bc52b6d314d7a17e295e88bc5b13  benchmark/construction/tasks/wine-quality-good-vs-bad-team/decision-eeecc0ae82dee181b58c/requirements-baselines.txt
+122970d5c3353be9c759838e13f2c6c54e3f0eaadcacf98f6a826d264140f7cb  benchmark/construction/tasks/wine-quality-good-vs-bad-team/decision-eeecc0ae82dee181b58c/sources.lock.json
 b5615431c64ab0f6d69bcd92ad5bf5c7c082cbf52d261e809e49440a9a9e88cb  benchmark/construction/tasks/wine-quality-good-vs-bad-team/decision-eeecc0ae82dee181b58c/sources/active-groups.json
 f5a7840ff7ab874ee6481e4d735ba7241c8eaec846ca51b4d26879ba8940c650  benchmark/construction/tasks/wine-quality-good-vs-bad-team/decision-eeecc0ae82dee181b58c/sources/assessment.json
 f1a7de5e89bd0e94cf1d8381c8932df3e24b7db363ff72b12affa3942ded2acc  benchmark/construction/tasks/wine-quality-good-vs-bad-team/decision-eeecc0ae82dee181b58c/sources/evidence.json
@@ -2922,7 +2923,6 @@ a7b87f37151b7d8470bd89477b3337541786e522c83f10e831ab156296ab0087  benchmark/cons
 a549700a79a45211cbdefb9d6045bdc07f49403cbb5747041cc612853cfac9d5  benchmark/construction/tasks/wine-quality-good-vs-bad-team/decision-eeecc0ae82dee181b58c/sources/stage2-input.json
 255866ca8c1dc4f66bdcdb3eab5c1b104de4e73b34a85680ef8732c533086a54  benchmark/construction/tasks/wine-quality-good-vs-bad-team/decision-eeecc0ae82dee181b58c/sources/stage2.json
 2d5b581430a98b85752ee369dfca25f4ce358a396e1826c13a725569d0a588b5  benchmark/construction/tasks/wine-quality-good-vs-bad-team/decision-eeecc0ae82dee181b58c/sources/web-recovery.json
-122970d5c3353be9c759838e13f2c6c54e3f0eaadcacf98f6a826d264140f7cb  benchmark/construction/tasks/wine-quality-good-vs-bad-team/decision-eeecc0ae82dee181b58c/sources.lock.json
 8c6acf65d61ab400006dafa60a506e2e5718fc8aaa68c642b5b9153a58ec6beb  benchmark/construction/tasks/wine-quality-good-vs-bad-team/decision-eeecc0ae82dee181b58c/verification/audit_consequences.py
 37d43299d14906a1cffc62cafa37a0512ba56969a383a4e0dbcd0f66b8a2f504  benchmark/construction/tasks/wine-quality-good-vs-bad-team/decision-eeecc0ae82dee181b58c/verification/root-qc-20261102T201850Z/rebuild/private/grade_A.py
 365c757fc37c050a84fc735a22a9a1e503506c4c35bf6067f435608206e45b29  benchmark/construction/tasks/wine-quality-good-vs-bad-team/decision-eeecc0ae82dee181b58c/verification/root-qc-20261102T201850Z/rebuild/private/grade_B.py
@@ -2988,7 +2988,7 @@ d275884acb05f713a71bb32f470429ca377bce8036ab5a8af84c0a05e9a85f3e  benchmark/runn
 2ff67b14c6ec577cdcb0f51a7ef3fb568d5532019eb28c5861cb2b937f941dd7  benchmark/runner/interactive_runner/proxy/server.mjs
 c7e0a709c6e95294a93a2408961fc1c43039e53d82cae95e5e166507eba86d25  benchmark/runner/interactive_runner/recording.mjs
 3c5ef9711f324b337048f3210d50edcb18cf5ab904311779bf8fe564aabab031  benchmark/runner/interactive_runner/run_plan.mjs
-6f40bf48cc234dd1bdd453312ac7fe6ed44664e4c5fce0511dace6abf6808193  benchmark/runner/interactive_runner/runner.mjs
+22981c06cf9cc628ac4a329112525eb679ecd5cc533b01af370e5d90cc951c41  benchmark/runner/interactive_runner/runner.mjs
 3baf890ba79a416399ec3cd807a0c342e4d901379b815a100e4a678c5b74dfea  benchmark/runner/interactive_runner/smoke_checks.mjs
 19c9656572f88a3243e5133bed50ec2bf6a4d9805da98c7de82caf3d5e35884a  benchmark/runner/interactive_runner/tabular_validation.mjs
 28ff4185744fb233b3f2a2a9ab8334ade731e97c148a30877df132875dbe9b4f  benchmark/runner/interactive_runner/test/agent_image.test.mjs
@@ -2999,7 +2999,7 @@ a0d95d1538e9fca9590cc5f70babf23049d22550e3fb32da38b6776615ed15af  benchmark/runn
 9eef314575ec97faa5dd177547625cb466e6cd0d6f9254195f095ee630299193  benchmark/runner/interactive_runner/test/egress_proxy.integration.test.mjs
 d190a9d68ca1b2f46e6d441d75e6dafb54aed0cc410c859d3d0af1a007c0656d  benchmark/runner/interactive_runner/test/egress_proxy.test.mjs
 186ae311570bb452284afc002b706bed152aa681868284476e2f3fc897ff0c95  benchmark/runner/interactive_runner/test/execution.test.mjs
-f1cf95fb4cd29cd3d2dce37f1af8e97d3545ab70d030fc781bf7e9049097ac6e  benchmark/runner/interactive_runner/test/explicit_clarification.test.mjs
+afa9a6ce047fbedb2e31de76af73a2ff9d49f7215b4355d2148eaa5fd2ad2785  benchmark/runner/interactive_runner/test/instruction_conditions.test.mjs
 9d7f55092b23e00f6c22d4d0173d2a35b6234498c3ba17f344ae9ad444b74bb2  benchmark/runner/interactive_runner/test/isolation.integration.test.mjs
 4d4916bf0de52afc5a260d8af561627335c097768d3cc13402e755055272c322  benchmark/runner/interactive_runner/test/isolation.test.mjs
 6783109c89614fad65d59c7ecbb438bf66bd1ab59129cadcc077c2c926842099  benchmark/runner/interactive_runner/test/live_preflight.test.mjs
@@ -3007,14 +3007,16 @@ f1cf95fb4cd29cd3d2dce37f1af8e97d3545ab70d030fc781bf7e9049097ac6e  benchmark/runn
 c638df6be95344891667404acae1c872a92f7c92060b92581219d77ecfbb4df7  benchmark/runner/interactive_runner/test/permission_policy.test.mjs
 b8a2ab5bb2038274e2f2876353afa07309671b29a54c36a4a736ca3a356873eb  benchmark/runner/interactive_runner/test/recording.test.mjs
 65a802cfb97c83833efef98e1f0ad3964c0a2891140d486b0f4d33c9387d803f  benchmark/runner/interactive_runner/test/run_plan.test.mjs
-483814d361e0b65fd3916f837ac722562cb06b35fd09a796faa51b3eb74266f5  benchmark/runner/interactive_runner/test/runner.test.mjs
+fdf82646e60baa8ac07e1f556ba436ada49994e8db8df53e452018340e1bdd4f  benchmark/runner/interactive_runner/test/runner.test.mjs
 aa990f38fa87187f4e53c01203e0df1b47184c32ba920529055fb1b3cdd0b3a2  benchmark/runner/interactive_runner/test/smoke_checks.test.mjs
 5d0a66b5160c15362f9cb0523cdc3cdecb3bccd44d9e588bf8952d5e99dd74cb  benchmark/runner/interactive_runner/test/tabular_validation.test.mjs
 6635f24e3d73a730fa36d59e9a1da11df82af12c52be967b1dd366dc9df32734  benchmark/runner/native_question_answerer/answerer.mjs
 53d285386e1ccdfcd1d7ffd01e22bb1a4e1191af5695a640cecee4a790d131f1  benchmark/runner/native_question_answerer/test/answerer.test.mjs
-c9bff06e279f04647a229814cc2038813891e0d798576901a97db4ca746beb6b  benchmark/runner/package.json
+33fffde7efdfe7f79fa1c36e3fdb07cb61e4382231d3e4867245b91d433dbdf0  benchmark/runner/package.json
 b2cf40cfde63ffcd654d233d12aebeb06ea2092d1cbd22aa25c34efacfcfd804  benchmark/runner/requirements-dev.txt
 9a7c67539e729f138e21f1f6516af6782c2ff3e36d0b1b105188ee39b114c339  benchmark/runner/requirements.txt
+f4b939fbafc9883a93cfdff06daded9f611e219e393bc5485502b2e57bf4808f  cases.jsonl
+307ccd221cd0139fa4498271180b557d807b1e5488d3c4a7e2360fcb97b97fe4  cases.tsv
 f95e5465e82a6079c08c76c17f78b141406b109f28bc336c0e427486e81ed6a6  cases/001/README.md
 f3e0e6fa5f9fdfbfaa861bb4fa300154df6fc2bba8c27f53f3edeb0226781189  cases/001/prompts/ambiguous.md
 e5655fc96102531adb2a81515580632e28a1fb07d353b236f9b223fe8ee979cd  cases/001/prompts/full_A.md
@@ -3215,15 +3217,13 @@ c6aec048514c6827c35902f106b636f26747b4faa097d070caadfe206ec5f828  cases/049/prom
 61c7d0503f9f1d5d89df706e973084d132253a0712f51ffccf3a4e84275c6f71  cases/050/prompts/ambiguous.md
 bcfebcd6c571ada494bf5c66aabce209a6acac8d1fde7d9ec8a662a549f0ecce  cases/050/prompts/full_A.md
 6ec797fc65e7eb1194949fa9ea55383238e5f9d329fe6cc657157c1e4324ad3a  cases/050/prompts/full_B.md
-f4b939fbafc9883a93cfdff06daded9f611e219e393bc5485502b2e57bf4808f  cases.jsonl
-307ccd221cd0139fa4498271180b557d807b1e5488d3c4a7e2360fcb97b97fe4  cases.tsv
 13f37e7f5ecaf718769402320f962f9502838e360b622594bf125d796d3b556f  construction_source_additions.json
 8d81c9e42c038fab19a540d119d761fe43ec99f7124d315bd40f8f6ab52e4733  data_access.json
 268379ec9e2c728db278579a1c4987b7059f74eb936a247e4dd8136004309ea2  layout_change_report.json
 bdc10e4b035a9e211b45b315dfe9438b841f55a16c25c342d3c37ae7a3f8ce6b  layout_mapping_audit.json
 7d73eb376444dad75fd134e898e49d2102945ced2c27d193f7c81808acaa060e  omitted_source_files.jsonl
 c04974d2f0400488d8287ee5598f5a1c0db94ca1a4586c88321f385a31b10cb7  preparation_dependencies.json
-af414fb305e690e60409ad5d7e6a4c9b33a36b7e8a100a442bd9ab6c9c6aed7c  release.py
+7ff2ee9bb00d30e3e0e3f9277e983ad889f5dce5e7eef995a35a276d60013cf9  release.py
 f6d5fdbf12c802674ad0386eef11e819d6e59c5113af53beb507c89746cbf115  release_checks.json
-fc401a7ca242f2c8c11a8773b3df82ba64b098dd5e79cf987ab198877d6dd189  release_manifest.jsonl
-394c57184df311e9a8cc712a9a90c97450ff48f0ee39df7235d10a00e1d64773  validation_report.json
+70a040666960c4f57345c174106480e1a1c3e09a9ab6a01d8ec52b256e8ca694  release_manifest.jsonl
+14b5b281fbd638246098af71c9f78793febd939569480c26bb0a3462df6b944e  validation_report.json

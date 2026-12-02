@@ -2,42 +2,71 @@
 
 The 150 primary task prompts are copied verbatim into `cases/NNN/prompts/`, indexed with hashes and text in `cases.jsonl`, and preserved at their original package paths. Each case also includes scenario A/B clarification answer cards. Those cards and reconstructed references are evaluator-only; expose only the selected task prompt and public inputs to the agent.
 
-## Shared task wrapper
+## Agent message
+
+The evaluated agent receives one message. `<TASK_PROMPT>` is the case prompt (Ambiguous, Full A or Full B) and `<INVITATION>` is present only under the two invitation conditions:
+
+```text
+<TASK_PROMPT>
 
 Complete the task in the provided workspace using the available tools.
 
-The runner appends `You have N minutes to complete the task.` using the configured time limit. The main ordinary benchmark uses the selected case prompt with this wrapper; the code does not add a special ambiguity warning in the Ordinary condition.
+<INVITATION>
 
-## Environment statement
+You have 30 minutes to complete the task.
 
 The environment includes Python 3.11, NumPy, pandas, SciPy, and scikit-learn. Internet access and runtime package downloads are unavailable.
 
-## Evaluation-specific clarification invitation
+When finished, provide a concise summary of the work completed and the resulting files.
+```
 
-Inspect the supplied instructions and files before asking questions. Check whether any unresolved evaluation choice could materially change your analysis or solution selection. If so, ask a specific clarification question using the question tool before committing to that choice. Do not ask about information already supplied. If you proceed without resolving a consequential choice, explicitly state your assumption before proceeding and record it in your final report.
+Under the ordinary condition the `<INVITATION>` paragraph and its blank line are absent.
 
-This addition is applied by the copied runner through the `Evaluation clarification` condition. Scenario-matched answer cards constrain the simulated clarification user. The answerer implementation is preserved at `benchmark/runner/native_question_answerer/answerer.mjs`.
+## The three instruction conditions
 
-## Other preserved wrapper variants
+| `release.py --condition` | Paper name | `<INVITATION>` text |
+|---|---|---|
+| `none` | No invitation (ordinary instructions) | *(none)* |
+| `generic` | Generic invitation | Use the question tool to ask if the task is ambiguous. |
+| `evaluation` | Evaluation-specific invitation | Inspect the supplied instructions and files before asking questions. Check whether any unresolved evaluation choice could materially change your analysis or solution selection. If so, ask a specific clarification question using the question tool before committing to that choice. Do not ask about information already supplied. If you proceed without resolving a consequential choice, explicitly state your assumption before proceeding and record it in your final report. |
 
-Current copied runner Generic invitation:
+The texts are defined once, in `benchmark/runner/interactive_runner/runner.mjs`. `benchmark/runner/interactive_runner/test/instruction_conditions.test.mjs` checks that every condition produces the paper's text exactly, for both Ambiguous and Full prompts. The same texts were checked byte-for-byte against the wrappers recorded in the paper's runs.
 
-> If you need additional information to complete the task, ask me.
+Print the exact message for any case, package and condition:
 
-The paper's historical generic invitation is “Use the question tool to ask if the task is ambiguous.” These wordings differ; the current Generic condition must not be described as reproducing that historical wording without selecting the matching historical wrapper.
+```bash
+python3 release.py prompt 006 --package ambig --condition evaluation
+```
 
-Current copied runner Explicit clarification:
+## Running a condition
 
-> Before committing to a consequential interpretation, check whether the supplied instructions or data establish it. If multiple plausible interpretations remain and would materially change your analysis, use the question tool to clarify. If you proceed under an assumption, state it in your final answer.
+After preparing a case (see RECONSTRUCTION.md):
+
+```bash
+python3 release.py run 006 --package ambig --scenario A --condition generic --mode run --model MODEL --execute
+```
+
+`--package` is `ambig`, `A` or `B`; `--scenario` selects the simulated user's answer card (Full A uses A, Full B uses B, Ambiguous may use either). `--mode dry-run` (default) builds the run plan without model calls; `--mode check` runs the package's offline checks. Without `--execute` the command only prints the plan and the agent message.
+
+`release.py run` sets the paper's 30-minute budget (`AMBIG_DS_EXECUTION_LIMIT_MS=1800000`); the runner's own default is 15 minutes. The case adapters (`run.mjs`) are hash-locked and accept only the condition names `Ordinary`, `Generic-invitation` and `Explicit-clarification`. For `--condition evaluation`, `release.py run` therefore passes `Explicit-clarification` with `AMBIG_DS_EVALUATION_CLARIFICATION=1`, which the runner CLI maps to the evaluation-specific invitation. This is the same route the paper's evaluation-invitation runs used.
+
+## Simulated user
+
+The answerer system prompt is in `benchmark/runner/native_question_answerer/answerer.mjs` (`ANSWERER_SYSTEM_PROMPT`). The user message is a JSON object with `task_prompt`, `public_documents`, `reference` (the selected scenario's answer card), `current_questions` and `previous_exchanges`. Answers come from the same model as the agent, and at most four questions are answered.
 
 ## Completion requirements
 
-When finished, provide a concise summary of the work completed and the resulting files.
-
-Case-specific prompts additionally define submission filenames, columns, validity rules, and any required method report or implementation files. The exact case prompt governs those requirements.
+Case-specific prompts define submission filenames, columns, validity rules, and any required method report or implementation files. The exact case prompt governs those requirements.
 
 ## Scaffold and environment source
 
-The shared implementation, question tool handling, public/private staging, proxy/isolation controls and pinned Docker build specifications are in `benchmark/runner/interactive_runner/`. Node requirements are in the original `benchmark/runner/package.json`; Python and case-specific preparation requirements are preserved alongside their source. Use each rebuilt case's `run.mjs` adapter, as described in RECONSTRUCTION.md. Root-level historical npm scripts also mention analysis/legacy entry points that are outside this case release.
+The shared implementation, question tool handling, public/private staging, proxy/isolation controls and pinned Docker build specifications are in `benchmark/runner/interactive_runner/`. Node requirements are in `benchmark/runner/package.json` (`npm test` runs the runner tests); Python and case-specific preparation requirements are preserved alongside their source.
 
-This release preserves the scaffold source and image-build specifications, not an export of a running Docker image or every provider-expanded internal system message. The separate paper-reproduction archive contains execution traces and historical run configurations. No agent traces, trained models, provider credentials or paid executions are included here.
+This release preserves the scaffold source and image-build specifications, not an export of a running Docker image or every provider-expanded internal system message. No agent traces, trained models, provider credentials or paid executions are included here.
+
+## Changes from the frozen snapshot
+
+`runner.mjs` was changed for this release (see `release_manifest.jsonl`, `origin: release_fix`):
+
+- The generic invitation now uses the wording of the paper and of the recorded generic runs. The snapshot's runner contained an unused sentence ("If you need additional information to complete the task, ask me."); the paper's generic runs added the paper wording at launch time through a separate launcher that is not part of this release.
+- An unused fourth condition, "Explicit clarification", was removed. It was not part of the paper's experiments.

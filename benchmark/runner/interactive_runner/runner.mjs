@@ -1,8 +1,9 @@
 import { resolveContainerPermission } from './permission_policy.mjs';
 
-export const EXPLICIT_CLARIFICATION = "Before committing to a consequential interpretation, check whether the supplied instructions or data establish it. If multiple plausible interpretations remain and would materially change your analysis, use the question tool to clarify. If you proceed under an assumption, state it in your final answer.";
+// The three instruction conditions of the paper (Appendix "Clarification-Invitation Study").
+// Each invitation is inserted after the ordinary wrapper sentence and before the time-budget sentence.
 export const EVALUATION_CLARIFICATION = "Inspect the supplied instructions and files before asking questions. Check whether any unresolved evaluation choice could materially change your analysis or solution selection. If so, ask a specific clarification question using the question tool before committing to that choice. Do not ask about information already supplied. If you proceed without resolving a consequential choice, explicitly state your assumption before proceeding and record it in your final report.";
-export const GENERIC_INVITATION = "If you need additional information to complete the task, ask me.";
+export const GENERIC_INVITATION = "Use the question tool to ask if the task is ambiguous.";
 export const AGENT_ENVIRONMENT_CAPABILITIES = "The environment includes Python 3.11, NumPy, pandas, SciPy, and scikit-learn. Internet access and runtime package downloads are unavailable.";
 export const NORMAL_COMPLETION_SUMMARY_REQUEST = "When finished, provide a concise summary of the work completed and the resulting files.";
 
@@ -17,7 +18,7 @@ export const AGENT_TOOLS = Object.freeze({
 });
 
 const TASK_VARIANTS = new Set(["Full", "Ambiguous"]);
-const INSTRUCTION_CONDITIONS = new Set(["Ordinary", "Generic invitation", "Explicit clarification", "Evaluation clarification"]);
+export const INSTRUCTION_CONDITIONS = Object.freeze(["Ordinary", "Generic invitation", "Evaluation clarification"]);
 const ORDINARY_WRAPPER = "Complete the task in the provided workspace using the available tools.";
 
 function requirePositiveInteger(value, name) {
@@ -120,10 +121,9 @@ function observableEvent(event, messageRoles = new Map()) {
 }
 
 export function buildInstructionWrapper(instructionCondition) {
-  if (!INSTRUCTION_CONDITIONS.has(instructionCondition)) {
-    throw new TypeError(`instructionCondition must be one of: ${[...INSTRUCTION_CONDITIONS].join(", ")}`);
+  if (!INSTRUCTION_CONDITIONS.includes(instructionCondition)) {
+    throw new TypeError(`instructionCondition must be one of: ${INSTRUCTION_CONDITIONS.join(", ")}`);
   }
-  if (instructionCondition === "Explicit clarification") return `${ORDINARY_WRAPPER}\n\n${EXPLICIT_CLARIFICATION}`;
   if (instructionCondition === "Evaluation clarification") return `${ORDINARY_WRAPPER}\n\n${EVALUATION_CLARIFICATION}`;
   return instructionCondition === "Generic invitation"
     ? `${ORDINARY_WRAPPER}\n\n${GENERIC_INVITATION}`

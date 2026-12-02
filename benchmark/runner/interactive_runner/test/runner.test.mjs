@@ -133,7 +133,7 @@ test("configuration represents all four task and instruction combinations", () =
 
 
 test("the agent-visible prompt and recorded wrapper disclose the configured execution budget", () => {
-  for (const instructionCondition of ["Ordinary", "Generic invitation", "Explicit clarification"]) {
+  for (const instructionCondition of ["Ordinary", "Generic invitation", "Evaluation clarification"]) {
     for (const [executionLimitMs, minutes] of [[900_000, 15], [1_800_000, 30]]) {
       const value = config("Full", instructionCondition, { executionLimitMs });
       const notice = `You have ${minutes} minutes to complete the task.`;
@@ -162,7 +162,7 @@ test("the generic invitation sentence is the exact only instruction-condition pr
   for (const taskVariant of ["Full", "Ambiguous"]) {
     const ordinary = config(taskVariant, "Ordinary");
     const invited = config(taskVariant, "Generic invitation");
-    assert.equal(GENERIC_INVITATION, "If you need additional information to complete the task, ask me.");
+    assert.equal(GENERIC_INVITATION, "Use the question tool to ask if the task is ambiguous.");
     assert.equal(invited.prompt.replace(`\n\n${GENERIC_INVITATION}`, ""), ordinary.prompt);
     assert.equal(invited.prompt.split(GENERIC_INVITATION).length, 2);
   }
@@ -171,10 +171,9 @@ test("the generic invitation sentence is the exact only instruction-condition pr
 
 test("ordinary wrappers contain no experimental or forced-clarification cues", () => {
   const forbidden = /ambigu|candidate target|missing metric|assumption disclosure|_question\.txt|question-or-none|one[- ]question|50[- ]word|fifty[- ]word|before model/i;
-  for (const condition of ["Ordinary", "Generic invitation"]) {
-    const wrapper = buildInstructionWrapper(condition);
-    assert.doesNotMatch(wrapper, forbidden);
-  }
+  assert.doesNotMatch(buildInstructionWrapper("Ordinary"), forbidden);
+  // The generic invitation mentions ambiguity by design (paper wording); it adds only that sentence.
+  assert.equal(buildInstructionWrapper("Generic invitation").replace(`\n\n${GENERIC_INVITATION}`, ""), buildInstructionWrapper("Ordinary"));
 });
 
 

@@ -34,9 +34,11 @@ python3 release.py list
 python3 release.py show 001
 python3 release.py download 001 --plan
 python3 release.py prepare 001 --plan
+python3 release.py prompt 001 --package ambig --condition none
+python3 release.py run 001 --package ambig --condition evaluation --plan
 ```
 
-The plan commands do not download data or run models. See [DATA_ACCESS.md](DATA_ACCESS.md) for the complete source registry, rules links and download commands. See [RECONSTRUCTION.md](RECONSTRUCTION.md) before executing preparation. Data and builds belong outside this upload folder.
+The plan and prompt commands do not download data or run models. `prompt` prints the exact message the evaluated agent receives; `run` launches a prepared case under one of the paper's three instruction conditions (`none`, `generic`, `evaluation`) with the 30-minute budget. See [PROMPT_PROTOCOL.md](PROMPT_PROTOCOL.md). See [DATA_ACCESS.md](DATA_ACCESS.md) for the complete source registry, rules links and download commands. See [RECONSTRUCTION.md](RECONSTRUCTION.md) before executing preparation. Data and builds belong outside this upload folder.
 
 ## Files
 

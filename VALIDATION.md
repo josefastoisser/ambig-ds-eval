@@ -1,18 +1,19 @@
 # Code-only release validation
 
-Validated offline on 2026-11-09T17:00:08.300229+00:00.
+Validated offline on 2026-12-02T19:41:57.917647+00:00.
 
 | Check | Result |
 |---|---|
 | Retained logical cases / source competitions | 50 / 42 |
 | Primary prompt identity and SHA256 | 150 / 150 match the retained package prompts |
 | Retained package revisions with core grader/adapter/cards | 52 / 52 |
-| Copied-source file hashes and sizes | 3002 / 3002 match their manifest |
+| Copied-source file hashes and sizes | 3002 / 3002 match their manifest (4 runner files are marked `origin: release_fix`; see PROMPT_PROTOCOL.md) |
 | Included construction materials matching original locks | 797 / 797 |
 | Python syntax | 722 executable source files parse; two captured browser excerpts recorded separately |
 | JavaScript syntax | 214 / 214 pass Node syntax checks |
 | JSON syntax | 1505 / 1505 parse at the validation snapshot |
-| Download/preparation offline plans | 100 / 100 pass, covering every case |
+| Download/preparation/run offline plans | 150 / 150 pass, covering every case |
+| Instruction conditions | Runner tests check that the three conditions produce the paper text exactly; wrappers match those recorded in the paper runs |
 | Data destination guard | Rejects downloads inside the release folder |
 | Forbidden data file formats / external symlinks / credential literals | No findings in the checked release files |
 | Hugging Face card parsing | DatasetCard parser accepts the local metadata and cases.jsonl split configuration |
@@ -31,4 +32,4 @@ Most files were copied from the verified 50-case snapshot; missing FLARES case-l
 
 ## Descriptive layout verification
 
-The public tree contains no version-labelled filenames/directories and no research-question directory labels. All 3,002 copied source files retain their prior hashes; all 150 primary prompts and 52 package cores pass. The 100 offline download/preparation plans also pass. `layout_mapping_audit.json` verifies a one-to-one restoration map, runner-root discovery for all 52 adapters, and working links in the newly authored documentation. This is read-only mapping verification; an actual full restoration and data rebuild were not executed for this rename.
+The public tree contains no version-labelled filenames/directories and no research-question directory labels. All 3,002 copied source files match their manifest hashes; four runner files were deliberately changed for the paper-matched instruction conditions and keep their frozen snapshot hash as `source_manifest_sha256`; all 150 primary prompts and 52 package cores pass. The 150 offline download/preparation/run plans also pass. `layout_mapping_audit.json` verifies a one-to-one restoration map, runner-root discovery for all 52 adapters, and working links in the newly authored documentation. This is read-only mapping verification; an actual full restoration and data rebuild were not executed for this rename.

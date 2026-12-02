@@ -19,7 +19,24 @@ def read_cases():
 
 
 def get_case(number):
-    return next(c for c in read_cases() if c['case_number'] == int(number))
+    for c in read_cases():
+        if str(number).isdigit() and c['case_number'] == int(number):
+            return c
+    raise SystemExit(f'Unknown case {number!r}; use 001-050 (see: python3 release.py list)')
+
+
+# The paper's three instruction conditions. Case adapters accept the names Ordinary,
+# Generic-invitation and Explicit-clarification; the runner CLI turns
+# Explicit-clarification into the evaluation-specific invitation when
+# AMBIG_DS_EVALUATION_CLARIFICATION=1 (the route used for the paper's runs).
+CONDITIONS = {
+    'none': {'runner': 'Ordinary', 'adapter': 'Ordinary', 'env': {}},
+    'generic': {'runner': 'Generic invitation', 'adapter': 'Generic-invitation', 'env': {}},
+    'evaluation': {'runner': 'Evaluation clarification', 'adapter': 'Explicit-clarification',
+                   'env': {'AMBIG_DS_EVALUATION_CLARIFICATION': '1'}},
+}
+PACKAGE_PROMPTS = {'ambig': 'ambiguous', 'A': 'full_A', 'B': 'full_B'}
+PAPER_MINUTES = 30
 
 
 def sha(p):
@@ -193,6 +210,59 @@ def prepare(args):
     subprocess.run(command, cwd=work, check=True, env={**__import__('os').environ, 'PYTHONDONTWRITEBYTECODE': '1'})
 
 
+def agent_message(case, package, condition, minutes=PAPER_MINUTES):
+    """Return the exact first message the evaluated agent receives, built by the runner itself."""
+    task = case['prompts'][PACKAGE_PROMPTS[package]]['text']
+    script = (
+        "const [runner, task, variant, condition, ms] = process.argv.slice(1);"
+        "const { createExperimentConfig } = await import(runner);"
+        "process.stdout.write(createExperimentConfig({taskVariant: variant, instructionCondition: condition,"
+        " taskPrompts: {[variant]: task}, answererConfiguration: {}, executionLimitMs: Number(ms),"
+        " interactionLimit: 4}).prompt);"
+    )
+    runner = (ROOT / 'benchmark/runner/interactive_runner/runner.mjs').as_uri()
+    variant = 'Ambiguous' if package == 'ambig' else 'Full'
+    return subprocess.run(['node', '--input-type=module', '-e', script, runner, task, variant,
+                           CONDITIONS[condition]['runner'], str(minutes * 60000)],
+                          check=True, capture_output=True, text=True).stdout
+
+
+def prompt(args):
+    print(agent_message(get_case(args.case), args.package, args.condition, args.minutes))
+
+
+def run(args):
+    case = get_case(args.case)
+    scenario = args.scenario or ('A' if args.package == 'ambig' else args.package)
+    if args.package != 'ambig' and scenario != args.package:
+        raise SystemExit('Full A uses scenario A and Full B uses scenario B; only Ambiguous takes either scenario')
+    work = external(args.work_dir)
+    package_dir = (external(args.package_dir) if args.package_dir
+                   else work / Path(case['restoration_preparation_script']).parent / 'packages-reconstructed')
+    condition = CONDITIONS[args.condition]
+    command = ['node', str(package_dir / 'run.mjs'), '--package', args.package, '--scenario', scenario,
+               f'--{args.mode}', '--condition', condition['adapter']]
+    if args.model:
+        command += ['--model', args.model]
+    if args.runs_root:
+        command += ['--runs-root', str(external(args.runs_root))]
+    if args.workspace_root:
+        command += ['--workspace-root', str(external(args.workspace_root))]
+    env = {'AMBIG_DS_EXECUTION_LIMIT_MS': str(args.minutes * 60000), **condition['env']}
+    print(f'Case {case["case_number"]:03d} ({case["name"]}); package {args.package}, scenario {scenario}, '
+          f'condition {args.condition} ({condition["runner"]}), {args.minutes}-minute budget')
+    print('Environment:', ' '.join(f'{k}={v}' for k, v in env.items()))
+    print('Command:', shlex.join(command))
+    print('\nAgent message:\n' + agent_message(case, args.package, args.condition, args.minutes))
+    if not args.execute:
+        print('\nPlan only. Prepare the case first (release.py prepare ... --execute), then repeat with --execute.')
+        return
+    if not (package_dir / 'run.mjs').is_file() or not (package_dir / 'researcher-only' / 'BUILD.json').is_file():
+        raise SystemExit(f'No prepared package at {package_dir}; run release.py prepare {args.case} --execute first '
+                         'or pass --package-dir')
+    subprocess.run(command, check=True, env={**__import__('os').environ, **env})
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='command', required=True)
@@ -202,12 +272,27 @@ def main():
     mode = p.add_mutually_exclusive_group(); mode.add_argument('--execute', action='store_true'); mode.add_argument('--plan', action='store_true')
     p = sub.add_parser('prepare'); p.add_argument('case'); p.add_argument('--work-dir', type=Path, default=ROOT.parent / 'ambig-ds-working'); p.add_argument('--data-root', type=Path, default=ROOT.parent / 'ambig-ds-data'); p.add_argument('--raw-data', type=Path); p.add_argument('--output', type=Path); p.add_argument('--builder-args', dest='extra', nargs=argparse.REMAINDER, default=[])
     mode = p.add_mutually_exclusive_group(); mode.add_argument('--execute', action='store_true'); mode.add_argument('--plan', action='store_true')
+    p = sub.add_parser('prompt', help='Print the exact message the evaluated agent receives')
+    p.add_argument('case'); p.add_argument('--package', choices=PACKAGE_PROMPTS, default='ambig')
+    p.add_argument('--condition', choices=CONDITIONS, default='none'); p.add_argument('--minutes', type=int, default=PAPER_MINUTES)
+    p = sub.add_parser('run', help='Run one prepared case under one of the paper conditions')
+    p.add_argument('case'); p.add_argument('--package', choices=PACKAGE_PROMPTS, default='ambig')
+    p.add_argument('--scenario', choices=['A', 'B'], help='Answer card for the simulated user (default: A for Ambiguous)')
+    p.add_argument('--condition', choices=CONDITIONS, default='none',
+                   help='none = ordinary instructions; generic / evaluation = the two clarification invitations')
+    p.add_argument('--mode', choices=['check', 'dry-run', 'run'], default='dry-run')
+    p.add_argument('--model'); p.add_argument('--minutes', type=int, default=PAPER_MINUTES)
+    p.add_argument('--work-dir', type=Path, default=ROOT.parent / 'ambig-ds-working'); p.add_argument('--package-dir', type=Path)
+    p.add_argument('--runs-root', type=Path); p.add_argument('--workspace-root', type=Path)
+    mode = p.add_mutually_exclusive_group(); mode.add_argument('--execute', action='store_true'); mode.add_argument('--plan', action='store_true')
     args = parser.parse_args()
     if args.command == 'list':
         for c in read_cases(): print(f"{c['case_number']:03d}\t{c['name']}\t{c['source_id']}")
     elif args.command == 'show': print(json.dumps(get_case(args.case), indent=2, ensure_ascii=False))
     elif args.command == 'download': download(args)
     elif args.command == 'prepare': prepare(args)
+    elif args.command == 'prompt': prompt(args)
+    elif args.command == 'run': run(args)
 
 
 if __name__ == '__main__':

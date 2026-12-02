@@ -26,12 +26,14 @@ The original research builders sometimes require **more than the raw competition
 
 ## After preparation
 
-The fresh package contains public inputs and private grading references. Its original `run.mjs` supports offline package checks and model runs as documented in the copied runner contract. Use the package output directory printed by the preparation helper as `PACKAGE_ROOT`. The compatibility working tree uses the original internal paths; it differs from the descriptive public layout. For example:
+The fresh package contains public inputs and private grading references. Run it through the release helper, which selects one of the paper's three instruction conditions and sets the 30-minute budget:
 
 ```bash
-node "$PACKAGE_ROOT/run.mjs" --check
-node "$PACKAGE_ROOT/run.mjs" --package ambig --scenario A --dry-run
+python3 release.py run 001 --package ambig --scenario A --condition none --mode check --execute --work-dir /path/to/ambig-ds-working
+python3 release.py run 001 --package ambig --scenario A --condition evaluation --mode run --model MODEL --execute --work-dir /path/to/ambig-ds-working
 ```
+
+The helper calls the package's original `run.mjs`; pass `--package-dir` if the package was written somewhere other than the default `packages-reconstructed` output. Calling `run.mjs` directly uses the runner's 15-minute default and cannot select the evaluation-specific invitation by name; see [PROMPT_PROTOCOL.md](PROMPT_PROTOCOL.md).
 
 Use the fresh package's own grader CLI for local scoring. Inspect `private/grade_A.py`, `private/grade_B.py`, and `private/grader.py`; argument contracts vary across cases. Keep grading references and clarification cards outside the evaluated agent's workspace.
 
