@@ -162,6 +162,15 @@ class PrepareAndDoctor(unittest.TestCase):
         self.assertIn('needs manual step', output)
 
 
+class Urls(unittest.TestCase):
+    def test_non_ascii_file_names_are_encoded(self):
+        import urllib.parse
+        url = 'https://raw.githubusercontent.com/x/y/abc/Guía_Confiabilidad.pdf'
+        encoded = urllib.parse.quote(url, safe="/:?=&%@+,;~!$'()*")
+        encoded.encode('ascii')
+        self.assertIn('Gu%C3%ADa', encoded)
+
+
 class Metadata(unittest.TestCase):
     def test_every_source_is_reachable_by_a_case(self):
         sources = release.data_access()

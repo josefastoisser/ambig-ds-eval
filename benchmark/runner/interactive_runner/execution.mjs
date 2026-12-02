@@ -245,7 +245,8 @@ export function createTaskOperations({
   agentImage,
   proxyImage = process.env.AMBIG_DS_PROXY_IMAGE,
   plan = DEFAULT_RUNTIME_CONFIG,
-  modelConfiguration = { baseURL: configuredBaseURL(), model: plan.agentModel.modelID },
+  // The gateway is required only for model runs (checked when a run starts); offline checks never need it.
+  modelConfiguration = { baseURL: process.env.OPENAI_BASE_URL ?? "", model: plan.agentModel.modelID },
   settings = plan.settings,
   evaluatorPython,
 }) {

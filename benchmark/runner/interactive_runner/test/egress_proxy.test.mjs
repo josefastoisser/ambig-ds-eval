@@ -342,5 +342,6 @@ test("the model gateway comes only from OPENAI_BASE_URL and must be an https DNS
     assert.throws(() => gatewayFromBaseURL(bad), /OPENAI_BASE_URL must be an https URL/, bad);
   }
   assert.throws(() => configuredBaseURL({}), /OPENAI_BASE_URL is required/);
+  assert.equal(typeof (await import("../execution.mjs")).createTaskOperations, "function");
   assert.equal(configuredBaseURL({ OPENAI_BASE_URL: "https://gateway.example.test/v1" }), "https://gateway.example.test/v1");
 });

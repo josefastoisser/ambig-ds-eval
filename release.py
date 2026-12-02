@@ -11,6 +11,7 @@ import shutil
 import subprocess
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 import zipfile
 from importlib import metadata
@@ -169,7 +170,7 @@ def fetch_http(url, target):
     target.parent.mkdir(parents=True, exist_ok=True)
     temporary = target.with_name(target.name + '.download')
     try:
-        request = urllib.request.Request(url, headers={'User-Agent': 'ambig-ds-release/1.0'})
+        request = urllib.request.Request(urllib.parse.quote(url, safe="/:?=&%@+,;~!$'()*"), headers={'User-Agent': 'ambig-ds-release/1.0'})
         with urllib.request.urlopen(request, timeout=120) as response, temporary.open('xb') as out:
             shutil.copyfileobj(response, out)
         temporary.replace(target)
@@ -216,7 +217,7 @@ def acquire(selected, data_root, execute, extract, force=False):
                 else:
                     try:
                         fetch_http(value, target)
-                    except (urllib.error.URLError, OSError, TimeoutError) as error:
+                    except (urllib.error.URLError, OSError, TimeoutError, ValueError) as error:
                         failure = (f'Could not download {value} ({error}). '
                                    f'Download it by hand from {manual_url} and save it as {target}.')
                         break
