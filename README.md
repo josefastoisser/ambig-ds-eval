@@ -10,7 +10,7 @@ Code and prompts for Ambig-DS, a benchmark of 50 tasks from 42 Kaggle competitio
 |---|---|
 | `cases/NNN/` | Per case: the three prompts and a README with its source and commands |
 | `documents/` | All documentation: data access, reconstruction, prompt protocol, validation, licences, per-case status, task-preparation skill |
-| `cases.jsonl` | Catalogue of the 50 cases (prompt text, hashes, package paths) |
+| `cases.jsonl` | Catalogue of the 50 cases (prompt text, package paths) |
 | `benchmark/construction/` | Task builders, A/B graders, simulated-user answer cards, source provenance; [TASK_PREPARATION_SKILL.md](documents/TASK_PREPARATION_SKILL.md) is the skill and launch prompt that built the packages |
 | `benchmark/runner/` | Agent runner (OpenCode in Docker) and the simulated user |
 | `release.py` | One entry point: doctor, reconstruct (fetch, prepare, verify), prompt, run |
@@ -29,7 +29,7 @@ python3 release.py reconstruct 006             # download + build + verify the c
 python3 release.py run 006 --package ambig --condition evaluation --mode run --model MODEL --execute
 ```
 
-`reconstruct` accepts one case, a list (`006,036`) or `all`. Data and builds go to `../ambig-ds-data` and `../ambig-ds-working` (change with `--data-root` and `--work-dir`). The one step it cannot do for you is accepting each Kaggle competition's rules; if a download is refused it prints the link and stops. `verify` then reports whether the rebuilt package matches the release (identical prompts, and identical data hashes wherever the release records them).
+`reconstruct` accepts one case, a list (`006,036`) or `all`. Data and builds go to `../ambig-ds-data` and `../ambig-ds-working` (change with `--data-root` and `--work-dir`). The one step it cannot do for you is accepting each Kaggle competition's rules; if a download is refused it prints the link and stops. `verify` then reports whether the rebuilt package matches the release (identical prompts, and the row counts the release records).
 
 Other commands: `list`, `prompt` (exact agent message), `fetch` / `prepare` / `verify` (the three steps separately), and `--plan` on `fetch`, `prepare` and `run` to preview. `--package` is `ambig`, `A` or `B`; `--condition` is `none`, `generic` or `evaluation`, the paper's three instruction settings, with the paper's 30-minute budget. Details: [DATA_ACCESS.md](documents/DATA_ACCESS.md), [RECONSTRUCTION.md](documents/RECONSTRUCTION.md), [PROMPT_PROTOCOL.md](documents/PROMPT_PROTOCOL.md).
 
@@ -40,7 +40,7 @@ Other commands: `list`, `prompt` (exact agent message), `fetch` / `prepare` / `v
 - **Cases 035-043** use public replacements for closed course sources, so their data differ from the original competitions.
 - The screening pipeline and the task-preparation skill are included ([screening/](benchmark/construction/screening/README.md), [TASK_PREPARATION_SKILL.md](documents/TASK_PREPARATION_SKILL.md)), but their saved intermediate results are not, apart from what the case builders need. The scoring and statistics code and the behavioral-audit prompts behind the paper's tables are not part of this release.
 - Source access depends on your account and the host; a rules page is not an access guarantee.
-- **Recorded paths are provenance only.** Some preserved source files and records contain absolute file paths from the authors' working machine. To keep the release anonymous, the home-directory prefix was replaced by `/home/user`, and the file hashes recorded in locks, build records and manifests were updated to match (see `release_manifest.jsonl`, `origin: release_fix`). Nothing reads those paths at run time.
+- **Recorded paths are provenance only.** Some preserved records contain absolute paths from the authors' working machine; the home-directory prefix was replaced by `/home/user`. Nothing reads these paths at run time.
 
 ## Licenses and terms
 

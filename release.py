@@ -2,7 +2,7 @@
 """Inspect, acquire inputs and prepare a working copy without altering this release."""
 from pathlib import Path
 import argparse
-import hashlib
+import filecmp
 import json
 import os
 import re
@@ -45,14 +45,6 @@ PACKAGE_PROMPTS = {'ambig': 'ambiguous', 'A': 'full_A', 'B': 'full_B'}
 MINUTES = 30
 
 
-def sha(p):
-    h = hashlib.sha256()
-    with p.open('rb') as f:
-        for b in iter(lambda: f.read(8 * 1024 * 1024), b''):
-            h.update(b)
-    return h.hexdigest()
-
-
 def external(p):
     p = p.expanduser().resolve()
     if p == ROOT or p.is_relative_to(ROOT):
@@ -61,35 +53,31 @@ def external(p):
 
 
 def restore_sources(work):
-    """Restore the hash-locked source layout in a separate working directory.
+    """Copy the released files into their original folder layout in a separate working directory.
 
-    Public filenames are descriptive. Existing scientific code and captured
-    source documents retain their original bytes and internal path conventions.
+    Public filenames are descriptive; the builders still expect the original internal paths, which
+    layout.jsonl maps back. Nothing is hashed: an existing working file must simply match byte for byte.
     """
     work = external(work)
     marker = work / '.ambig-ds-code-release-working-copy.json'
-    identity = {'release': ROOT.name,
-                'source_manifest_sha256': json.loads((ROOT / 'release_checks.json').read_text())['source_manifest_sha256'],
-                'layout': 'descriptive-public-layout'}
+    identity = {'release': ROOT.name, 'layout': 'descriptive-public-layout'}
     if work.exists() and any(work.iterdir()):
         if not marker.is_file() or json.loads(marker.read_text()) != identity:
             raise ValueError('Use a fresh empty working directory or a working copy created by this helper; existing research trees are never changed')
-    manifest = [json.loads(line) for line in (ROOT / 'release_manifest.jsonl').open()]
-    for item in manifest:
-        source = ROOT / item['path']
-        target = work / item['restoration_path']
+    layout = [json.loads(line) for line in (ROOT / 'layout.jsonl').open()]
+    for item in layout:
+        source = ROOT / item['public']
+        target = work / item['restoration']
         if not target.resolve().is_relative_to(work):
             raise ValueError('Restoration target escapes the working directory')
-        if sha(source) != item['sha256']:
-            raise ValueError('Released source differs from the manifest: ' + item['path'])
         if target.exists():
-            if sha(target) != item['sha256']:
+            if not filecmp.cmp(source, target, shallow=False):
                 raise ValueError('Existing working source was changed: ' + str(target))
         else:
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(source, target)
     marker.write_text(json.dumps(identity, indent=2) + '\n')
-    return manifest
+    return layout
 
 
 def source_downloads(source, data_root):
@@ -237,16 +225,6 @@ def acquire(selected, data_root, execute, extract, force=False):
                     extract_archives(target if kind == 'command' else target.parent)
                 except (zipfile.BadZipFile, ValueError) as error:
                     failure = f'Could not extract the downloaded archive: {error}'
-                    break
-        if execute and not failure:
-            for expected in source.get('expected_files', []):
-                p = folder / expected.get('download_relative_path', Path(expected['path']).name)
-                if not p.exists():
-                    print('Expected file missing; extract/select the documented archive member:', p, file=sys.stderr)
-                    continue
-                if p.stat().st_size != expected['bytes'] or sha(p) != expected['sha256']:
-                    failure = ('Downloaded source version differs from the retained build: ' + str(p)
-                               + '. This is a version mismatch to investigate, not a reason to substitute data.')
                     break
         if not execute:
             results[source_id] = ('planned', '')
@@ -465,28 +443,14 @@ def doctor(args):
         sys.exit(1)
 
 
-COMPARED_MAPS = ('publicFiles', 'privateFiles', 'conditionFiles')
-
-
-def flatten(mapping, prefix=''):
-    out = {}
-    for key, value in mapping.items():
-        if isinstance(value, dict) and 'sha256' not in value:
-            out.update(flatten(value, prefix + key + '/'))
-        else:
-            out[prefix + key] = value['sha256'] if isinstance(value, dict) else value
-    return out
-
-
 def verify_package(case, package_dir, run_check=True, evaluator_python=None):
     """Compare a rebuilt package with the release. Returns (verdict, lines)."""
-    lines, bad, compared = [], 0, 0
     if not (package_dir / 'researcher-only' / 'BUILD.json').is_file():
         return 'MISSING', [f'No prepared package at {package_dir}. Run: python3 release.py prepare {case["case_number"]:03d} --execute']
+    lines, bad, compared = [], 0, 0
     for package, key in PACKAGE_PROMPTS.items():
         rebuilt = package_dir / package / 'prompt.md'
-        expected = case['prompts'][key]['sha256']
-        if not rebuilt.is_file() or sha(rebuilt) != expected:
+        if not rebuilt.is_file() or rebuilt.read_text(encoding='utf-8') != case['prompts'][key]['text']:
             bad += 1
             lines.append(f'prompt {key}: DIFFERS from the released prompt')
         else:
@@ -497,15 +461,6 @@ def verify_package(case, package_dir, run_check=True, evaluator_python=None):
     rebuilt_build = json.loads((package_dir / 'researcher-only' / 'BUILD.json').read_text())
     same = differ = 0
     differing = []
-    for name in COMPARED_MAPS:
-        if name in released and name in rebuilt_build:
-            a, b = flatten(released[name]), flatten(rebuilt_build[name])
-            for file in sorted(set(a) | set(b)):
-                if a.get(file) == b.get(file):
-                    same += 1
-                else:
-                    differ += 1
-                    differing.append(f'{name}/{file}')
     for count in ('n_train', 'n_test', 'n_public_fit', 'n_public_validation'):
         if count in released and count in rebuilt_build:
             if released[count] == rebuilt_build[count]:
@@ -514,12 +469,10 @@ def verify_package(case, package_dir, run_check=True, evaluator_python=None):
                 differ += 1
                 differing.append(f'{count}: released {released[count]}, rebuilt {rebuilt_build[count]}')
     if same or differ:
-        lines.append(f'data and condition files: {same} identical, {differ} different (hashes recorded in the release)')
-        lines += [f'  differs: {item}' for item in differing[:8]]
-        if len(differing) > 8:
-            lines.append(f'  ... and {len(differing) - 8} more')
+        lines.append(f'row counts: {same} identical, {differ} different')
+        lines += [f'  differs: {item}' for item in differing]
     else:
-        lines.append('data and condition files: the release records no hashes to compare for this case')
+        lines.append('row counts: the release records none for this case')
     if differ or bad:
         mismatched = library_mismatches()
         if mismatched:
@@ -551,8 +504,8 @@ def verify(args):
     print(f'Case {case["case_number"]:03d} ({case["name"]}): {package_dir}')
     for line in lines:
         print(' ', line)
-    meaning = {'FAITHFUL': 'the rebuilt package matches the release wherever the release records hashes',
-               'PARTIAL': 'prompts match, but the release has no data hashes for this case, so the data cannot be compared',
+    meaning = {'FAITHFUL': 'the rebuilt prompts and recorded row counts match the release and the offline check passes',
+               'PARTIAL': 'the prompts match, but the release records no row counts for this case',
                'DIFFERS': 'the rebuilt package differs from the release; see the lines above',
                'MISSING': 'nothing to verify yet'}
     print(f'\nResult: {verdict}: {meaning[verdict]}.')

@@ -1,6 +1,6 @@
 # Prompt and execution protocol
 
-The 150 primary task prompts are copied verbatim into `cases/NNN/prompts/`, indexed with hashes and text in `cases.jsonl`, and preserved at their original package paths. Each case also includes scenario A/B clarification answer cards. Those cards and reconstructed references are evaluator-only; expose only the selected task prompt and public inputs to the agent.
+The 150 primary task prompts are copied verbatim into `cases/NNN/prompts/`, indexed with their text in `cases.jsonl`, and preserved at their original package paths. Each case also includes scenario A/B clarification answer cards. Those cards and reconstructed references are evaluator-only; expose only the selected task prompt and public inputs to the agent.
 
 ## Agent message
 
@@ -48,7 +48,7 @@ python3 release.py run 006 --package ambig --scenario A --condition generic --mo
 
 `--package` is `ambig`, `A` or `B`; `--scenario` selects the simulated user's answer card (Full A uses A, Full B uses B, Ambiguous may use either). `--mode dry-run` (default) builds the run plan without model calls; `--mode check` runs the package's offline checks. Without `--execute` the command only prints the plan and the agent message.
 
-The runner's default execution budget is 30 minutes, which is the budget stated in the agent message. The case adapters (`run.mjs`) are hash-locked and accept only the condition names `Ordinary`, `Generic-invitation` and `Explicit-clarification`. For `--condition evaluation`, `release.py run` therefore passes `Explicit-clarification` with `AMBIG_DS_EVALUATION_CLARIFICATION=1`, which the runner CLI maps to the evaluation-specific invitation.
+The runner's default execution budget is 30 minutes, which is the budget stated in the agent message. The case launchers (`run.mjs`) accept only the condition names `Ordinary`, `Generic-invitation` and `Explicit-clarification`. For `--condition evaluation`, `release.py run` therefore passes `Explicit-clarification` with `AMBIG_DS_EVALUATION_CLARIFICATION=1`, which the runner CLI maps to the evaluation-specific invitation.
 
 ## Simulated user
 
@@ -70,7 +70,7 @@ This release preserves the scaffold source and image-build specifications, not a
 
 ## Changes from the frozen snapshot
 
-`runner.mjs` was changed for this release (see `release_manifest.jsonl`, `origin: release_fix`):
+`runner.mjs` was changed for this release:
 
 - The generic invitation now uses the wording of the paper and of the recorded generic runs. The snapshot's runner contained an unused sentence ("If you need additional information to complete the task, ask me."); the paper's generic runs added the paper wording at launch time through a separate launcher that is not part of this release.
 - An unused fourth condition, "Explicit clarification", was removed. It was not part of the paper's experiments.

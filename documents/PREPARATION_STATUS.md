@@ -2,7 +2,7 @@
 
 All 50 primary prompt sets, A/B grading entry points, clarification cards and preparation source files are included. Data is deliberately absent. This table describes **additional locked construction materials beyond the ordinary external dataset inputs**; it does not claim that the other builders were executed or that all upstream data sources remain accessible.
 
-The 13 cases below have missing locked historical materials in a fresh code-only checkout. Each exact path and expected hash is listed in `preparation_dependencies.json`; the unmodified builders retain their checks. Data-bearing intermediate files were intentionally omitted. Some must be regenerated from permitted downloads using the included research code, rather than downloaded directly as original competition files.
+The 13 cases below have missing locked historical materials in a fresh code-only checkout. Each exact path is listed in `preparation_dependencies.json`; the unmodified builders retain their checks. Data-bearing intermediate files were intentionally omitted. Some must be regenerated from permitted downloads using the included research code, rather than downloaded directly as original competition files.
 
 | Case | Name | Missing locked material files |
 |---|---|---|

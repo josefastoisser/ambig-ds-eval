@@ -44,7 +44,7 @@ Review individual file sizes before downloading a full competition. Several orig
 | `multi-view-pig-posture-recognition` | 025 | `kaggle competitions download multi-view-pig-posture-recognition -p DATA/multi-view-pig-posture-recognition` | [Accept rules](https://www.kaggle.com/competitions/multi-view-pig-posture-recognition/rules) |
 | `financial-performance-prediction` | 026 | `kaggle competitions download financial-performance-prediction -p DATA/financial-performance-prediction` | [Accept rules](https://www.kaggle.com/competitions/financial-performance-prediction/rules) |
 | `icdar-2025-ColiE_Task2` | 027 | `kaggle competitions download icdar-2025-ColiE_Task2 -p DATA/icdar-2025-ColiE_Task2` | [Accept rules](https://www.kaggle.com/competitions/icdar-2025-ColiE_Task2/rules) |
-| `copy-of-flares-identification` | 028 | [Pinned organizer repositories](https://github.com/rsepulveda911112/Flares-dataset) · use `python3 release.py download 028 --plan` | Review each pinned repository and original source terms; receipt URLs/hashes are in `data_access.json` |
+| `copy-of-flares-identification` | 028 | [Pinned organizer repositories](https://github.com/rsepulveda911112/Flares-dataset) · use `python3 release.py download 028 --plan` | Review each pinned repository and original source terms; receipt URLs are in `data_access.json` |
 | `car-price-prediction-x` | 029 | `kaggle competitions download car-price-prediction-x -p DATA/car-price-prediction-x` | [Accept rules](https://www.kaggle.com/competitions/car-price-prediction-x/rules) |
 | `alt-score-data-science-competition` | 030 | `kaggle competitions download alt-score-data-science-competition -p DATA/alt-score-data-science-competition` | [Accept rules](https://www.kaggle.com/competitions/alt-score-data-science-competition/rules) |
 | `education-leaving-uncertain-future` | 031 | `kaggle competitions download education-leaving-uncertain-future -p DATA/education-leaving-uncertain-future` | [Accept rules](https://www.kaggle.com/competitions/education-leaving-uncertain-future/rules) |
@@ -71,6 +71,6 @@ Review individual file sizes before downloading a full competition. Several orig
 
 Cases 035–043 use the actual public originals described in `data_access.json`, rather than assuming access to their closed classroom releases. For example, Quora uses **both** GLUE QQP train and validation Parquet files; case 043 uses Playground S3E7, not a private classroom file. These are source-version adaptations. The retained prompt files define the local A/B rules; older proposal notes are not authoritative for A/B orientation.
 
-The helper records and checks expected source hashes where the frozen dependency manifest contains them. A hash mismatch is a version mismatch to investigate, not permission to silently substitute new rows or labels. Network access, current account eligibility and upstream availability were not tested by this release assembly.
+The helper does not check downloads against recorded checksums. If a different version of a source matters for your comparison, compare the files yourself; never substitute new rows or labels silently. Network access, current account eligibility and upstream availability were not tested by this release assembly.
 
 No rule acceptance or data download is performed when running a plan command.

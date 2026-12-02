@@ -103,20 +103,19 @@ class Verification(unittest.TestCase):
         self.assertEqual(verdict, 'DIFFERS')
         self.assertTrue(any('full_A' in line for line in lines))
 
-    def test_changed_hash_is_detected(self):
+    def test_changed_row_count_is_detected(self):
         path = self.package / 'researcher-only' / 'BUILD.json'
         build = json.loads(path.read_text())
-        target = next(iter(build['publicFiles']))
-        build['publicFiles'][target]['sha256'] = '0' * 64
+        build['n_test'] = build['n_test'] + 1
         path.write_text(json.dumps(build))
         verdict, lines = release.verify_package(self.case, self.package, run_check=False)
         self.assertEqual(verdict, 'DIFFERS')
-        self.assertTrue(any(target in line for line in lines))
+        self.assertTrue(any('n_test' in line for line in lines))
 
     def test_difference_mentions_library_versions_when_they_differ(self):
         path = self.package / 'researcher-only' / 'BUILD.json'
         build = json.loads(path.read_text())
-        build['publicFiles'][next(iter(build['publicFiles']))]['sha256'] = '0' * 64
+        build['n_test'] = build['n_test'] + 1
         path.write_text(json.dumps(build))
         with mock.patch.object(release, 'library_mismatches', return_value=['numpy 1.0 (builders: 2.5.3)']):
             verdict, lines = release.verify_package(self.case, self.package, run_check=False)
