@@ -1,12 +1,12 @@
 {
-  "validated_utc": "2026-12-02T20:30:28.151148+00:00",
+  "validated_utc": "2026-12-02T20:43:12.171392+00:00",
   "counts": {
-    "source_copy_hashes": 2963,
+    "source_copy_hashes": 2799,
     "primary_prompts": 150,
     "package_revisions": 50,
-    "python_syntax": 714,
+    "python_syntax": 717,
     "javascript_syntax": 212,
-    "json_syntax": 1496,
+    "json_syntax": 1332,
     "release_helper_tests": 18
   },
   "cases": 50,

@@ -14,6 +14,7 @@ import {
   loadPrivateModelConfiguration,
   removeEgressResources,
   runEgressProbe,
+  gatewayFromBaseURL,
 } from "./egress_proxy.mjs";
 import {
   assertFreshIsolationProbe,
@@ -227,6 +228,13 @@ export function createOpenCodeConfiguration(plan = DEFAULT_RUNTIME_CONFIG) {
   });
 }
 
+// The model gateway is never defaulted: set OPENAI_BASE_URL (https://<your-gateway>/v1).
+export function configuredBaseURL(environment = process.env) {
+  const value = environment.OPENAI_BASE_URL;
+  if (typeof value !== "string" || value.trim() === "") throw new Error("OPENAI_BASE_URL is required: set it to your model gateway, https://<host>/v1");
+  return value;
+}
+
 export function createTaskOperations({
   repositoryRoot,
   packageRoot,
@@ -237,7 +245,7 @@ export function createTaskOperations({
   agentImage,
   proxyImage = process.env.AMBIG_DS_PROXY_IMAGE,
   plan = DEFAULT_RUNTIME_CONFIG,
-  modelConfiguration = { baseURL: "https://api.marketplace.novo-genai.com/v1", model: plan.agentModel.modelID },
+  modelConfiguration = { baseURL: configuredBaseURL(), model: plan.agentModel.modelID },
   settings = plan.settings,
   evaluatorPython,
 }) {
@@ -492,7 +500,7 @@ export function createTaskOperations({
         agentContainer: `${prefix}-agent`, controllerContainer: `${prefix}-controller`,
       };
       resources.egressPolicy = createEgressPolicy({
-        proxyImage, agentImage, upstreamHost: "api.marketplace.novo-genai.com", upstreamPort: 443,
+        proxyImage, agentImage, upstreamHost: gatewayFromBaseURL(modelConfiguration.baseURL).host, upstreamPort: 443,
         internalNetwork: resources.internalNetwork, externalNetwork: resources.externalNetwork,
         proxyContainer: resources.proxyContainer, credentialEnvironmentKey: "OPENAI_API_KEY",
         allowedRoutes: [{ method: "POST", path: "/v1/chat/completions" }],

@@ -87,6 +87,8 @@ def main():
             failures.append({'check': 'data_payload_extension', 'path': str(rel)})
         if path.name.lower() in {'kaggle.json', 'auth.json', 'credentials.json', '.env'}:
             failures.append({'check': 'credential_file', 'path': str(rel)})
+        if path.name not in ('validate.py', 'test_release.py') and b'novo-genai' in path.read_bytes():
+            failures.append({'check': 'hardcoded_gateway_host', 'path': str(rel)})
         if path.name != 'validate.py' and high_confidence_tokens.search(path.read_bytes()):
             failures.append({'check': 'possible_credential_literal', 'path': str(rel)})
         if path.suffix == '.json':

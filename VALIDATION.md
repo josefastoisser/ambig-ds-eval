@@ -7,7 +7,7 @@ Validated offline on 2026-12-02T19:41:57.917647+00:00.
 | Retained logical cases / source competitions | 50 / 42 |
 | Primary prompt identity and SHA256 | 150 / 150 match the retained package prompts |
 | Packages with core grader/adapter/cards | 50 / 50 |
-| Copied-source file hashes and sizes | 2963 / 2963 match their manifest (4 runner files are marked `origin: release_fix`; see PROMPT_PROTOCOL.md) |
+| Copied-source file hashes and sizes | 2799 / 2799 match their manifest (4 runner files are marked `origin: release_fix`; see PROMPT_PROTOCOL.md) |
 | Included construction materials matching original locks | 797 / 797 |
 | Python syntax | 710 executable source files parse; two captured browser excerpts recorded separately |
 | JavaScript syntax | 212 / 212 pass Node syntax checks |
@@ -33,4 +33,4 @@ Most files were copied from the verified 50-case snapshot; missing FLARES case-l
 
 ## Descriptive layout verification
 
-The public tree contains no version-labelled filenames/directories and no research-question directory labels. All 2,963 copied source files match their manifest hashes; four runner files were deliberately changed for the paper-matched instruction conditions and keep their frozen snapshot hash as `source_manifest_sha256`; all 150 primary prompts and 50 package cores pass. The 200 offline download/fetch/preparation/run plans also pass. `layout_mapping_audit.json` verifies a one-to-one restoration map, runner-root discovery for all 50 adapters, and working links in the newly authored documentation. This is read-only mapping verification; an actual full restoration and data rebuild were not executed for this rename.
+The public tree contains no version-labelled filenames/directories and no research-question directory labels. All 2,799 copied source files match their manifest hashes; four runner files were deliberately changed for the paper-matched instruction conditions and keep their frozen snapshot hash as `source_manifest_sha256`; all 150 primary prompts and 50 package cores pass. The 200 offline download/fetch/preparation/run plans also pass. `layout_mapping_audit.json` verifies a one-to-one restoration map, runner-root discovery for all 50 adapters, and working links in the newly authored documentation. This is read-only mapping verification; an actual full restoration and data rebuild were not executed for this rename.

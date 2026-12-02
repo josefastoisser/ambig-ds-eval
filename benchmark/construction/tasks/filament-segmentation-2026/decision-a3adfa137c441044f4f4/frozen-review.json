@@ -55,7 +55,7 @@
   },
   "screening_files": {
     "decision_groups.json": "26de260f509ca57fc2539eb59023fc373115d6a06e8715c6541213565e5f79d7",
-    "manifest.json": "11dfe04f52a58f12824a6ac9316515d6e27735790522ee67cbc3a54d3d419d66",
+    "manifest.json": "bb309df02f5d606565b7e97e230d03e5b9142518de37f4ce4a3f31fbf3b454e4",
     "preparation_queues/prepare.json": "62ca86809668c1667852262e8a35f62359e34f7f59a50a6c873f9f7467ca4d72",
     "preparation_queues/summary.json": "689ce0a515c7b9f07150aa2bf5ebd3f582f97e5ac728932a447fdd57e4bdcbb5",
     "stage1/threads/filament-segmentation-2026/728062/input.json": "7667a7efad1ed85ba1b57993d91574588196b286caabff296ef95a90d170f17c",

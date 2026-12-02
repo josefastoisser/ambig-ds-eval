@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { validateTabularPackage, validateTabularSubmission } from '../tabular_validation.mjs';
-import { createTaskOperations } from '../execution.mjs';
+import { createTaskOperations, DEFAULT_RUNTIME_CONFIG } from '../execution.mjs';
 
 async function fixture(t) {
   const root = await mkdtemp(path.join(tmpdir(), 'ambig-tabular-'));
@@ -41,7 +41,7 @@ test('custom tasks fail closed when preparation, evaluator or grading hooks are 
   const prepared = await fixture(t);
   const operations = createTaskOperations({ repositoryRoot: prepared.root,
     privateRunsRoot: path.join(prepared.root, 'runs'), workspaceRoot: path.join(prepared.root, 'workspaces'),
-    evaluatorPython: 'python3' });
+    evaluatorPython: 'python3', modelConfiguration: { baseURL: 'https://gateway.example.test/v1', model: DEFAULT_RUNTIME_CONFIG.agentModel.modelID } });
   const cell = { track: 'Custom', taskID: 'new-task' };
   await assert.rejects(operations.preparePackage({ cell }), /must provide preparePackage/);
   assert.throws(() => operations.preflightEvaluator({ cells: [cell] }), /must provide preflightEvaluator/);

@@ -52,7 +52,11 @@ The runner's default execution budget is 30 minutes, which is the budget stated 
 
 ## Simulated user
 
-The answerer system prompt is in `benchmark/runner/native_question_answerer/answerer.mjs` (`ANSWERER_SYSTEM_PROMPT`). The user message is a JSON object with `task_prompt`, `public_documents`, `reference` (the selected scenario's answer card), `current_questions` and `previous_exchanges`. Answers come from the same model as the agent, and at most four questions are answered.
+The answerer system prompt is in `benchmark/runner/native_question_answerer/answerer.mjs` (`ANSWERER_SYSTEM_PROMPT`). The user message is a JSON object with `task_prompt`, `public_documents`, `reference` (the selected scenario's answer card), `current_questions` and `previous_exchanges`. Answers come from the same model as the agent, and at most four questions are answered. No temperature or token limit is sent: the gateway's own defaults apply, and the audit record says `sampling: "gateway defaults"`.
+
+## Model gateway and Docker
+
+The runner is not tied to any provider. Set `OPENAI_BASE_URL` (required; an `https://<host>/v1` OpenAI-compatible endpoint with a DNS name, no IP address), `OPENAI_API_KEY` and `OPENAI_MODEL_NAME`, either in the environment or in an env file named by `AMBIG_DS_MODEL_ENV_FILE`. The agent container can reach only that host, through an audited proxy, and never sees the key. The agent image builds for both `linux/amd64` and `linux/arm64` (BuildKit selects the matching pinned binaries); set `AMBIG_DS_AGENT_IMAGE` and `AMBIG_DS_PROXY_IMAGE` to the digest-pinned images you build.
 
 ## Completion requirements
 

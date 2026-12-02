@@ -78,9 +78,9 @@ Download the files by hand from the source's data page into `<data-root>/<source
 | 018 | Proteomics numeric credit | 1 |
 | 022 | BioReasoning Track C | 3 |
 | 023 | China real-estate demand | 1 |
-| 026 | Financial | 36 |
+| 026 | Financial | 2 |
 | 027 | ICDAR | 1 |
-| 029 | Car-price | 25 |
+| 029 | Car-price | 2 |
 | 030 | AltScore | 3 |
 | 032 | Eye Tracking | 1 |
-| 034 | Metafood | 5 |
+| 034 | Metafood | 1 |

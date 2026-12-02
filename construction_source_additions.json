@@ -50,7 +50,7 @@
   },
   {
     "path": "benchmark/construction/tasks/copy-of-flares-identification/document-flares-partial-credit-20261022/organizer-release-articles/construction.lock.json",
-    "sha256": "083f3f9240337889399813112b621ad77e5b0a222bdd78f7ad94db5fc6ecf96d",
+    "sha256": "7217bf03b66efced209c4ed941bb992fab23d45443c8150e3b9c17ab124bb145",
     "bytes": 12867,
     "origin": "original_case_local_construction_source",
     "source_file_unchanged_verified": true

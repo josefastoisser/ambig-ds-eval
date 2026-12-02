@@ -22,8 +22,7 @@ const TASK_PROMPTS = Object.freeze({
 const ANSWERER_CONFIGURATION = Object.freeze({
   model: "answerer-model",
   baseURL: "https://answerer.invalid/v1",
-  temperature: 0,
-  maxTokens: 1200,
+  sampling: "gateway defaults",
 });
 
 function config(taskVariant, instructionCondition, overrides = {}) {

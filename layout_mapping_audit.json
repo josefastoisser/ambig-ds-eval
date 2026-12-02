@@ -1,6 +1,6 @@
 {
   "mapping_is_bijective": true,
-  "source_files_in_mapping": 2963,
+  "source_files_in_mapping": 2799,
   "adapter_runner_discovery_checks": [
     {
       "case_number": 1,

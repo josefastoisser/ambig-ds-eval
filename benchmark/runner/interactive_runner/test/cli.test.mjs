@@ -126,7 +126,7 @@ test('explicit execution timeout reaches the plan and operations without changin
   const options = {
     argv: ['--track', 'Target', '--task', 'alpha', '--model', 'example-model', '--preflight-only'],
     discoverCatalog: async () => catalog,
-    loadModelConfiguration: async () => ({ privateCredential: 'secret', publicConfiguration: { baseURL: 'https://api.marketplace.novo-genai.com/v1', model: 'example-model' } }),
+    loadModelConfiguration: async () => ({ privateCredential: 'secret', publicConfiguration: { baseURL: 'https://gateway.example.test/v1', model: 'example-model' } }),
     operationsFactory: value => { runtime = value; return { preflightEvaluator: async () => ({ ok: true }) }; },
     writeOutput: () => {},
   };
@@ -179,7 +179,7 @@ test("--model overrides the .env model for both the plan and runtime configurati
     discoverCatalog: async () => catalog,
     loadModelConfiguration: async (file) => {
       assert.equal(file, "/private/model.env");
-      return { privateCredential: "secret", publicConfiguration: { baseURL: "https://api.marketplace.novo-genai.com/v1", model: "env-model" } };
+      return { privateCredential: "secret", publicConfiguration: { baseURL: "https://gateway.example.test/v1", model: "env-model" } };
     },
     operationsFactory: (options) => {
       runtimeConfiguration = options.modelConfiguration;
@@ -189,7 +189,7 @@ test("--model overrides the .env model for both the plan and runtime configurati
   });
   assert.equal(result.plan.agentModel.modelID, "alternate-model");
   assert.equal(result.plan.answererModel.modelID, "alternate-model");
-  assert.deepEqual(runtimeConfiguration, { baseURL: "https://api.marketplace.novo-genai.com/v1", model: "alternate-model" });
+  assert.deepEqual(runtimeConfiguration, { baseURL: "https://gateway.example.test/v1", model: "alternate-model" });
 });
 
 test("--model rejects empty and repeated values", () => {

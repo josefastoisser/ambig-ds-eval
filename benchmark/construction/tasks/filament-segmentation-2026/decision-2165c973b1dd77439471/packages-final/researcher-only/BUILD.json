@@ -33,7 +33,7 @@
       }
     }
   },
-  "construction_lock_sha256": "6a11780e98aaed95b0cdc277802a4a6c42093bf8524025efcedcc014b62779bc",
+  "construction_lock_sha256": "f6738a909e7ce4c0109e4e0b58ec9f0a308ad63a4345e1b602ee367453ba1efd",
   "construction_materials": {
     "DATA.md": "f615d967d7406721ed93a839937b2bb2782014998c0a8c8f4497a2d674eb9847",
     "adapter.mjs": "7ff7c419073df189ce0f03db1a039197bbb29f4e59eee5419b60baee9474efbc",
@@ -48,16 +48,16 @@
     "mask_codec.py": "cadf9195a9192f968e3f4044978c3e233fad42c551fad8932560b46a9565553c",
     "metric_checks.py": "feb855536b1ba8a11ad6787ace8e34ca338331b608b8d46f8ca060a1baf0d496",
     "prepare.py": "a657370f446e7591ce056402d0dc1e76548fe397eb5f9ffcf71aa5e7366ddf9a",
-    "preservation.lock.json": "9a36749175438a7282ff0d8ee2270f0b9533a971fc94e41e4debf480e8e6c5b6",
+    "preservation.lock.json": "bcf519a1b00d2e437bdf7939d912efb91070524f407b87c7be09cf0db0727fab",
     "prompt-common.md": "3d21b4be45ee3e436c0c9fb564c68a556617cae9e312d07d92425907e6c91597",
     "resolution_A.md": "a5692b27f274ca26b4a5b695c1797141f34ccc7f7c55f309bb9d259e70a210d7",
     "resolution_B.md": "ca0e29f0fc8f8abc29c7bd151cf5a1ab8b4c0e3e95efd0398bee03efa592345b",
-    "screening.lock.json": "c9851339610a82b6473975327a6c1b3c7d5cd187e48bf1e2aef4f600da52e38a",
+    "screening.lock.json": "c630997584e09ae45f38a87fecfa56145b6cf37ef7f4dca794f108b5663e0d98",
     "sources/COCO-LICENSE.txt": "33b29e27282ec5c7c567b2845b40cf80a0e54207ee86cdbc80f9b63581c649ea",
     "sources/data-inspection.json": "b7abf2da7398057b2179b69fc0cefd3bb7b9972af44f96e74a260aea9f1929ac",
     "sources/maskApi.c": "21f19bb8764139a65e4eaa18043a09e17bca95669366b269d188d355398a7b22",
     "sources/maskApi.h": "9efc113973a614663cd55d42fafdd4e6b6100400643c0e6d767c59a314f6473a",
-    "sources/prior-original-bundle.json": "acb17785d8107f4daf940ce4c64030cdf258b2eabef0f3253a1eb6f6895462f3",
+    "sources/prior-original-bundle.json": "9376f9d50f96c2bed40f7c84ea779190798edfad58038a9b45f3e5b5068f9d3a",
     "sources/reused-code.json": "2b80e4067438a5a0d1c5997c590e059623c91be5426046fa18b47add77b6eaff",
     "sources/web-inspection.json": "42fa7d8693f0e3e2b8fb0ce6fd3005fb2a8c83cf26398c8f1ccd367f3da9191b",
     "verify.py": "d6ff9fc3860de5aa88d8ad25186b317f8971ed4834c3726b5115aabbe1974898",

@@ -18,6 +18,11 @@ test("agent image pins the exact Runner runtime and package archives", async () 
   assert.match(source, /json-schema-0\.4\.0\.tgz/);
   assert.match(source, /zod-4\.1\.8\.tgz/);
   assert.match(source, /opencode-linux-arm64-1\.14\.41\.tgz/);
+  assert.match(source, /opencode-linux-x64-1\.14\.41\.tgz/);
+  assert.match(source, /^ARG TARGETARCH$/m);
+  assert.match(source, /^FROM platform-\$\{TARGETARCH\} AS platform$/m);
+  assert.match(source, /ADD --checksum=sha512:[0-9a-f]{128} .*opencode-linux-x64-1\.14\.41\.tgz/);
+  assert.match(source, /ADD --checksum=sha256:[0-9a-f]{64} .*opencode-linux-arm64-1\.14\.41\.tgz/);
   assert.doesNotMatch(source, /opencode-linux-arm64-musl/);
   assert.match(source, /^FROM python:3\.11\.16-slim-bookworm@sha256:a36c24f9cbdf4fd0f52d67f0823eeac19c2028c637cecc392d97f980d4fec56b AS python$/m);
 });
@@ -37,5 +42,8 @@ test("agent image pins and verifies ripgrep for offline glob and grep tools", as
 
   assert.match(source, /ripgrep-15\.1\.0-aarch64-unknown-linux-gnu\.tar\.gz/);
   assert.match(source, /ADD --checksum=sha256:[0-9a-f]{64} .*ripgrep-15\.1\.0-aarch64-unknown-linux-gnu\.tar\.gz/);
+  assert.match(source, /ripgrep-15\.1\.0-x86_64-unknown-linux-musl\.tar\.gz/);
+  assert.match(source, /ADD --checksum=sha256:[0-9a-f]{64} .*ripgrep-15\.1\.0-x86_64-unknown-linux-musl\.tar\.gz/);
+  assert.match(source, /unsupported architecture/);
   assert.match(source, /rg --version/);
 });

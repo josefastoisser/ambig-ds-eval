@@ -47,8 +47,6 @@ function makeAnswerer(reply, inspect) {
     model: "answerer-model-v1",
     baseURL: "https://gateway.example/v1/",
     apiKey: "super-secret",
-    temperature: 0,
-    maxTokens: 500,
     transport: fakeTransport(reply, inspect),
   });
 }
@@ -218,6 +216,9 @@ test("records exact request and response audit data without credentials", async 
   const result = await answerer.answer(context());
 
   assert.equal(result.audit.configuration.model, "answerer-model-v1");
+  assert.equal(result.audit.configuration.sampling, "gateway defaults");
+  assert.equal("temperature" in result.audit.configuration || "maxTokens" in result.audit.configuration, false);
+  assert.equal("temperature" in result.audit.request.body || "max_tokens" in result.audit.request.body, false);
   assert.equal(result.audit.request.url, "https://gateway.example/v1/chat/completions");
   assert.equal(result.audit.request.method, "POST");
   assert.equal(result.audit.request.body.model, "answerer-model-v1");

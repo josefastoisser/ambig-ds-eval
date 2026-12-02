@@ -167,7 +167,7 @@ test("answerer sidecar policy rejects mutable images and external network or cre
 test("answerer sidecar protocol transfers only supplied context and returns native answers", async () => {
   const calls = [];
   const answerer = {
-    configuration: { model: "model", baseURL: "http://proxy:8080/v1", temperature: 0, maxTokens: 1200 },
+    configuration: { model: "model", baseURL: "http://proxy:8080/v1", sampling: "gateway defaults" },
     async answer(context) {
       calls.push(context);
       return { answers: [["val_1"]], audit: { request: { body: "safe" }, response: { status: 200 } } };

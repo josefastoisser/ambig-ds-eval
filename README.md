@@ -29,7 +29,7 @@ Code and prompts for Ambig-DS, a benchmark of 50 tasks from 42 Kaggle competitio
 |---|---|
 | `cases/NNN/` | Per case: the three prompts and a README with its source and commands |
 | `cases.jsonl`, `cases.tsv` | Catalogue of the 50 cases (prompt text, hashes, package paths) |
-| `benchmark/construction/` | Task builders, A/B graders, simulated-user answer cards, source provenance |
+| `benchmark/construction/` | Task builders, A/B graders, simulated-user answer cards, source provenance; [TASK_PREPARATION_SKILL.md](benchmark/construction/TASK_PREPARATION_SKILL.md) is the skill and launch prompt that built the packages |
 | `benchmark/runner/` | Agent runner (OpenCode in Docker) and the simulated user |
 | `release.py` | One entry point: doctor, reconstruct (fetch, prepare, verify), prompt, run |
 | [MANUAL_STEPS.md](MANUAL_STEPS.md) | The few steps that cannot be automated (Kaggle rules, manual downloads) |
@@ -56,7 +56,7 @@ Other commands: `list`, `prompt` (exact agent message), `fetch` / `prepare` / `v
 - **Rebuilding is not one command and has not been verified end to end.** [CASES.md](CASES.md) lists, per case, what is needed.
 - **13 cases** need locked intermediate files that are not distributed ([PREPARATION_STATUS.md](PREPARATION_STATUS.md)).
 - **Cases 035-043** use public replacements for closed course sources, so their data differ from the original competitions.
-- The scoring and statistics code, the audit prompts, and the screening code behind the paper's tables are not part of this release.
+- The screening pipeline and the task-preparation skill are included ([screening/](benchmark/construction/screening/README.md), [TASK_PREPARATION_SKILL.md](benchmark/construction/TASK_PREPARATION_SKILL.md)), but their saved intermediate results are not, apart from what the case builders need. The scoring and statistics code and the behavioral-audit prompts behind the paper's tables are not part of this release.
 - Source access depends on your account and the host; a rules page is not an access guarantee.
 
 ## Licenses and terms

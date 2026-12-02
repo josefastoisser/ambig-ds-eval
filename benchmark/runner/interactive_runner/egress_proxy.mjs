@@ -5,7 +5,6 @@ import path from "node:path";
 
 const DIGEST_PIN = /@sha256:[0-9a-f]{64}$/;
 const NAME = /^[a-zA-Z0-9][a-zA-Z0-9_.-]+$/;
-const APPROVED_HOST = "api.marketplace.novo-genai.com";
 const DEFAULT_MAX_AGE_MS = 5 * 60 * 1000;
 
 function stable(value) {
@@ -33,6 +32,18 @@ function requireName(value, label) {
   return value;
 }
 
+// The model gateway is whatever the user configures in OPENAI_BASE_URL: https, a DNS name (no IP
+// literal), port 443 and path /v1. Nothing about a particular provider is built into the runner.
+export function gatewayFromBaseURL(baseURL) {
+  let parsed;
+  try { parsed = new URL(baseURL); } catch { throw new Error("OPENAI_BASE_URL must be an https URL ending in /v1, for example https://gateway.example.com/v1"); }
+  const ipLiteral = /^(?:\d{1,3}\.){3}\d{1,3}$/.test(parsed.hostname) || parsed.hostname.includes(":") || parsed.hostname.startsWith("[");
+  if (parsed.protocol !== "https:" || ipLiteral || (parsed.port && parsed.port !== "443") || parsed.pathname !== "/v1" || parsed.search || parsed.hash || parsed.username || parsed.password) {
+    throw new Error("OPENAI_BASE_URL must be an https URL ending in /v1 (a DNS name, port 443, no credentials, query or fragment)");
+  }
+  return Object.freeze({ host: parsed.hostname, baseURL: `https://${parsed.hostname}/v1` });
+}
+
 export function createEgressPolicy({
   proxyImage,
   agentImage,
@@ -46,7 +57,7 @@ export function createEgressPolicy({
 }) {
   if (!DIGEST_PIN.test(proxyImage ?? "") || !DIGEST_PIN.test(agentImage ?? "")) throw new TypeError("proxy and agent images must be digest-pinned");
   if (/^(?:\d{1,3}\.){3}\d{1,3}$/.test(upstreamHost) || upstreamHost?.includes(":")) throw new TypeError("upstream host must not be an IP literal");
-  if (upstreamHost !== APPROVED_HOST) throw new TypeError(`approved upstream is exactly ${APPROVED_HOST}`);
+  if (typeof upstreamHost !== "string" || !/^[a-z0-9]([a-z0-9.-]*[a-z0-9])?$/i.test(upstreamHost) || !upstreamHost.includes(".")) throw new TypeError("upstream host must be a DNS name");
   if (upstreamPort !== 443) throw new TypeError("upstream port must be 443");
   if (!Array.isArray(allowedRoutes) || allowedRoutes.length === 0) throw new TypeError("allowedRoutes must not be empty");
   const routes = allowedRoutes.map((route) => {
@@ -213,13 +224,10 @@ export async function loadPrivateModelConfiguration(envFile) {
   for (const key of ["OPENAI_API_KEY", "OPENAI_BASE_URL", "OPENAI_MODEL_NAME"]) {
     if (typeof values[key] !== "string" || values[key] === "") throw new Error(`${key} is missing from private model configuration`);
   }
-  const parsed = new URL(values.OPENAI_BASE_URL);
-  if (parsed.protocol !== "https:" || parsed.hostname !== APPROVED_HOST || (parsed.port && parsed.port !== "443") || parsed.pathname !== "/v1" || parsed.search || parsed.hash) {
-    throw new Error(`OPENAI_BASE_URL must be exactly https://${APPROVED_HOST}/v1`);
-  }
+  const gateway = gatewayFromBaseURL(values.OPENAI_BASE_URL);
   return Object.freeze({
     privateCredential: values.OPENAI_API_KEY,
-    publicConfiguration: Object.freeze({ baseURL: `https://${APPROVED_HOST}/v1`, model: values.OPENAI_MODEL_NAME }),
+    publicConfiguration: Object.freeze({ baseURL: gateway.baseURL, model: values.OPENAI_MODEL_NAME }),
   });
 }
 

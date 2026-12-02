@@ -1,6 +1,3 @@
-const DEFAULT_TEMPERATURE = 0;
-const DEFAULT_MAX_TOKENS = 1200;
-
 export const ANSWERER_SYSTEM_PROMPT = `You answer native OpenCode clarification questions for a data-science task.
 
 Follow these rules, in priority order:
@@ -84,18 +81,15 @@ export function createNativeQuestionAnswerer({
   model,
   baseURL,
   apiKey,
-  temperature = DEFAULT_TEMPERATURE,
-  maxTokens = DEFAULT_MAX_TOKENS,
   transport = globalThis.fetch,
 }) {
   requireNonEmptyString(model, "model");
   const normalizedBaseURL = normalizeBaseURL(baseURL);
   requireNonEmptyString(apiKey, "apiKey");
   if (typeof transport !== "function") throw new TypeError("transport must be a function");
-  if (!Number.isFinite(temperature)) throw new TypeError("temperature must be finite");
-  if (!Number.isInteger(maxTokens) || maxTokens <= 0) throw new TypeError("maxTokens must be a positive integer");
 
-  const configuration = Object.freeze({ model, baseURL: normalizedBaseURL, temperature, maxTokens });
+  // No sampling parameters are sent: the gateway's own defaults apply (this is the protocol of the paper).
+  const configuration = Object.freeze({ model, baseURL: normalizedBaseURL, sampling: "gateway defaults" });
 
   return Object.freeze({
     configuration,

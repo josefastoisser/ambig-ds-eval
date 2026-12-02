@@ -44,7 +44,7 @@ test("actual internal-network process reaches only the approved proxy route and 
   const policy = createEgressPolicy({
     proxyImage,
     agentImage: AGENT_IMAGE,
-    upstreamHost: "api.marketplace.novo-genai.com",
+    upstreamHost: "gateway.example.test",
     upstreamPort: 443,
     internalNetwork: `ambig-internal-${suffix}`,
     externalNetwork: `ambig-external-${suffix}`,

@@ -10,7 +10,7 @@
     {
       "kind": "screening",
       "path": "manifest.json",
-      "sha256": "11dfe04f52a58f12824a6ac9316515d6e27735790522ee67cbc3a54d3d419d66",
+      "sha256": "bb309df02f5d606565b7e97e230d03e5b9142518de37f4ce4a3f31fbf3b454e4",
       "snapshot": "sources/screening/manifest.json"
     },
     {

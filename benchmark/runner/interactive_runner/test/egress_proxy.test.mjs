@@ -30,7 +30,7 @@ function policy(overrides = {}) {
   return createEgressPolicy({
     proxyImage: "ambig-egress-proxy@sha256:" + "b".repeat(64),
     agentImage: IMAGE,
-    upstreamHost: "api.marketplace.novo-genai.com",
+    upstreamHost: "gateway.example.test",
     upstreamPort: 443,
     internalNetwork: "ambig-internal-attempt-123",
     externalNetwork: "ambig-external-attempt-123",
@@ -54,10 +54,10 @@ function fakeResponse() {
 
 test("egress policy is digest-pinned, fixed to the approved TLS host, and rejects unsafe policy", () => {
   const value = policy();
-  assert.equal(value.upstream.origin, "https://api.marketplace.novo-genai.com:443");
+  assert.equal(value.upstream.origin, "https://gateway.example.test:443");
   assert.throws(() => policy({ proxyImage: "ambig-egress-proxy:latest" }), /digest-pinned/i);
   assert.throws(() => policy({ upstreamHost: "1.1.1.1" }), /IP literal/i);
-  assert.throws(() => policy({ upstreamHost: "example.com" }), /approved upstream/i);
+  assert.throws(() => policy({ upstreamHost: "not a host name" }), /upstream host must be a DNS name/i);
   assert.throws(() => policy({ upstreamPort: 80 }), /443/);
   assert.throws(() => policy({ allowedRoutes: [{ method: "GET", path: "/v1/models" }] }), /POST/);
   assert.throws(() => policy({ allowedRoutes: [{ method: "POST", path: "https://example.com/v1/chat/completions" }] }), /absolute path/i);
@@ -83,7 +83,7 @@ test("topology gives the agent only an internal network and gives only the proxy
 test("proxy rejects host, absolute-form target, path, and method misuse before transport", async () => {
   let transports = 0;
   const handler = createProxyHandler({
-    upstreamHost: "api.marketplace.novo-genai.com",
+    upstreamHost: "gateway.example.test",
     upstreamPort: 443,
     listenHost: "ambig-proxy-attempt-123",
     credential: "not-a-real-secret",
@@ -91,8 +91,8 @@ test("proxy rejects host, absolute-form target, path, and method misuse before t
     transport: async () => { transports += 1; throw new Error("must not run"); },
   });
   for (const request of [
-    { method: "CONNECT", url: "api.marketplace.novo-genai.com:443", headers: { host: "ambig-proxy-attempt-123:8080" } },
-    { method: "POST", url: "https://api.marketplace.novo-genai.com/v1/chat/completions", headers: { host: "ambig-proxy-attempt-123:8080" } },
+    { method: "CONNECT", url: "gateway.example.test:443", headers: { host: "ambig-proxy-attempt-123:8080" } },
+    { method: "POST", url: "https://gateway.example.test/v1/chat/completions", headers: { host: "ambig-proxy-attempt-123:8080" } },
     { method: "POST", url: "/v1/chat/completions", headers: { host: "example.com" } },
     { method: "POST", url: "/v1/other", headers: { host: "ambig-proxy-attempt-123:8080" } },
     { method: "GET", url: "/v1/chat/completions", headers: { host: "ambig-proxy-attempt-123:8080" } },
@@ -108,7 +108,7 @@ test("proxy rejects host, absolute-form target, path, and method misuse before t
 test("proxy strips caller credentials and injects its private credential only into approved upstream request", async () => {
   let observed;
   const handler = createProxyHandler({
-    upstreamHost: "api.marketplace.novo-genai.com",
+    upstreamHost: "gateway.example.test",
     upstreamPort: 443,
     listenHost: "ambig-proxy-attempt-123",
     credential: "proxy-private-value",
@@ -126,9 +126,9 @@ test("proxy strips caller credentials and injects its private credential only in
 
   assert.equal(response.statusCode, 200);
   assert.equal(response.headers["x-ambig-proxy-result"], "upstream-response");
-  assert.equal(observed.hostname, "api.marketplace.novo-genai.com");
+  assert.equal(observed.hostname, "gateway.example.test");
   assert.equal(observed.port, 443);
-  assert.equal(observed.servername, "api.marketplace.novo-genai.com");
+  assert.equal(observed.servername, "gateway.example.test");
   assert.equal(observed.address, "203.0.113.10");
   assert.equal(observed.headers.authorization, "Bearer proxy-private-value");
   assert.equal(observed.headers.connection, undefined);
@@ -137,7 +137,7 @@ test("proxy strips caller credentials and injects its private credential only in
 test("proxy rejects DNS answers in private, loopback, link-local, multicast, and unspecified ranges", async () => {
   for (const address of ["127.0.0.1", "10.0.0.1", "172.16.0.1", "192.168.1.1", "169.254.1.1", "0.0.0.0", "::1", "fc00::1", "fe80::1"]) {
     const handler = createProxyHandler({
-      upstreamHost: "api.marketplace.novo-genai.com",
+      upstreamHost: "gateway.example.test",
       upstreamPort: 443,
       listenHost: "ambig-proxy-attempt-123",
       credential: "proxy-private-value",
@@ -157,7 +157,7 @@ test("egress probe is bound to endpoint and policy and stale or mismatched repor
   await mkdir(path.join(root, "private"));
   const value = policy();
   const fingerprint = { sha256: "fingerprint" };
-  const binding = egressBinding({ policy: value, fingerprint, verifiedEndpoint: "https://api.marketplace.novo-genai.com:443" });
+  const binding = egressBinding({ policy: value, fingerprint, verifiedEndpoint: "https://gateway.example.test:443" });
   const reportPath = await writeEgressProbeReport({
     privateDirectory: path.join(root, "private"),
     report: { ok: true, checkedAt: "2026-10-01T10:00:00.000Z", binding, checks: [{ name: "direct public IP blocked", ok: true }] },
@@ -314,22 +314,33 @@ test("outer model configuration is loaded privately and exposes only a redacted 
   const secret = "unit-test-sensitive-value";
   await writeFile(envFile, [
     `OPENAI_API_KEY=${secret}`,
-    "OPENAI_BASE_URL=https://api.marketplace.novo-genai.com/v1",
+    "OPENAI_BASE_URL=https://gateway.example.test/v1",
     "OPENAI_MODEL_NAME=test-model",
   ].join("\n"), { mode: 0o600 });
 
   const config = await loadPrivateModelConfiguration(envFile);
   assert.equal(config.privateCredential, secret);
   assert.deepEqual(config.publicConfiguration, {
-    baseURL: "https://api.marketplace.novo-genai.com/v1",
+    baseURL: "https://gateway.example.test/v1",
     model: "test-model",
   });
   assert.equal(JSON.stringify(config.publicConfiguration).includes(secret), false);
   assert.equal(JSON.stringify(redactInvocation(config)).includes(secret), false);
   await writeFile(envFile, [
     `OPENAI_API_KEY=${secret}`,
-    "OPENAI_BASE_URL=https://api.marketplace.novo-genai.com/other",
+    "OPENAI_BASE_URL=https://gateway.example.test/other",
     "OPENAI_MODEL_NAME=test-model",
   ].join("\n"), { mode: 0o600 });
-  await assert.rejects(loadPrivateModelConfiguration(envFile), /must be exactly.*\/v1/i);
+  await assert.rejects(loadPrivateModelConfiguration(envFile), /ending in \/v1/i);
+});
+
+test("the model gateway comes only from OPENAI_BASE_URL and must be an https DNS name ending in /v1", async () => {
+  const { gatewayFromBaseURL } = await import("../egress_proxy.mjs");
+  const { configuredBaseURL } = await import("../execution.mjs");
+  assert.deepEqual({ ...gatewayFromBaseURL("https://gateway.example.test/v1") }, { host: "gateway.example.test", baseURL: "https://gateway.example.test/v1" });
+  for (const bad of ["http://gateway.example.test/v1", "https://203.0.113.7/v1", "https://gateway.example.test/other", "https://gateway.example.test:8443/v1", "https://user:pw@gateway.example.test/v1", "not a url"]) {
+    assert.throws(() => gatewayFromBaseURL(bad), /OPENAI_BASE_URL must be an https URL/, bad);
+  }
+  assert.throws(() => configuredBaseURL({}), /OPENAI_BASE_URL is required/);
+  assert.equal(configuredBaseURL({ OPENAI_BASE_URL: "https://gateway.example.test/v1" }), "https://gateway.example.test/v1");
 });

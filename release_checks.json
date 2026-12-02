@@ -256,8 +256,8 @@
       "core_files_present": true
     }
   ],
-  "copied_files": 2963,
-  "copied_bytes": 66288352,
+  "copied_files": 2799,
+  "copied_bytes": 58455362,
   "omitted_files": 28070,
   "omitted_bytes": 33208104283,
   "observation_metadata_rejected": [
@@ -302,5 +302,5 @@
   "data_downloaded_during_assembly": false,
   "uploaded": false,
   "additional_original_construction_files": 22,
-  "removed_in_release_fix": "package revisions removed after the 2026-11-09 assembly: an earlier Metafood build (the 30-minute build is kept) and a byte-identical FLAME temporary copy"
+  "removed_in_release_fix": "package revisions removed after the 2026-11-09 assembly: an earlier Metafood build (the 30-minute build is kept) and a byte-identical FLAME temporary copy; saved screening model output for competitions that did not become retained cases (the pipeline scripts and prompts are included instead)"
 }

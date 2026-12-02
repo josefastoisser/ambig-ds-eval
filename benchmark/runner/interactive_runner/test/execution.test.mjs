@@ -17,6 +17,9 @@ import {
   executeTaskRuns,
 } from "../execution.mjs";
 
+// The model gateway is never defaulted by the runner; tests supply a reserved example host.
+process.env.OPENAI_BASE_URL = "https://gateway.example.test/v1";
+
 async function cleanupFixture(t) {
   const root = await mkdtemp(path.join(tmpdir(), "ambig-input-cleanup-"));
   t.after(() => rm(root, { recursive: true, force: true }));
@@ -307,7 +310,7 @@ test("Runner derives an immutable run plan using one validated public model for 
   assert.equal(typeof executionEngine.createLegacySmokePlan, "function");
 
   const plan = executionEngine.createLegacySmokePlan({
-    baseURL: "https://api.marketplace.novo-genai.com/v1",
+    baseURL: "https://gateway.example.test/v1",
     model: "env-selected-model",
   });
 
@@ -325,7 +328,7 @@ test("Runner derives an immutable run plan using one validated public model for 
 test("Runner matrix identity and OpenCode configuration include the run plan model", () => {
   const selectedModel = "env-selected-model";
   const plan = executionEngine.createLegacySmokePlan({
-    baseURL: "https://api.marketplace.novo-genai.com/v1",
+    baseURL: "https://gateway.example.test/v1",
     model: selectedModel,
   });
 
@@ -353,7 +356,7 @@ test("Runner enables LiteLLM tool-history compatibility for its custom gateway",
 
 test("Runner operations fail closed when public preflight configuration disagrees with the run plan", () => {
   const plan = executionEngine.createLegacySmokePlan({
-    baseURL: "https://api.marketplace.novo-genai.com/v1",
+    baseURL: "https://gateway.example.test/v1",
     model: "plan-model",
   });
 
@@ -362,7 +365,7 @@ test("Runner operations fail closed when public preflight configuration disagree
     privateRunsRoot: "/private",
     workspaceRoot: "/work",
     plan,
-    modelConfiguration: { baseURL: "https://api.marketplace.novo-genai.com/v1", model: "different-model" },
+    modelConfiguration: { baseURL: "https://gateway.example.test/v1", model: "different-model" },
     evaluatorPython: process.execPath,
   }), /model configuration.*run plan/i);
 });
@@ -380,7 +383,7 @@ test("Runner runLegacySmokeExample propagates the env-selected model through its
     },
     loadModelConfiguration: async () => ({
       privateCredential: "private-test-value",
-      publicConfiguration: { baseURL: "https://api.marketplace.novo-genai.com/v1", model: selectedModel },
+      publicConfiguration: { baseURL: "https://gateway.example.test/v1", model: selectedModel },
     }),
     operationsFactory: (options) => { factoryOptions = options; return {}; },
     executeRuns: async ({ cells }) => { executedCells = cells; return { status: "completed", cells: [] }; },
@@ -863,7 +866,7 @@ test("Runner concrete factory supplies the complete executable operation contrac
     workspaceRoot: "/work",
     agentImage: `agent@sha256:${"a".repeat(64)}`,
     proxyImage: `proxy@sha256:${"b".repeat(64)}`,
-    modelConfiguration: { baseURL: "https://api.marketplace.novo-genai.com/v1", model: "openai_gpt6_sol" },
+    modelConfiguration: { baseURL: "https://gateway.example.test/v1", model: "openai_gpt6_sol" },
     evaluatorPython: process.execPath,
   });
   for (const name of [
@@ -895,7 +898,7 @@ test("Runner requires and forwards an explicit digest-pinned executable agent im
     environment: { AMBIG_DS_AGENT_IMAGE: agentImage, AMBIG_DS_EVALUATOR_PYTHON: "/configured/evaluator/python" },
     loadModelConfiguration: async () => ({
       privateCredential: "private-test-value",
-      publicConfiguration: { baseURL: "https://api.marketplace.novo-genai.com/v1", model: "openai_gpt6_sol" },
+      publicConfiguration: { baseURL: "https://gateway.example.test/v1", model: "openai_gpt6_sol" },
     }),
     operationsFactory: (options) => {
       receivedAgentImage = options.agentImage;
