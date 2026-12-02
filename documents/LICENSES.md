@@ -4,7 +4,7 @@ This repository has three kinds of content, each with its own terms.
 
 ## 1. Code: MIT
 
-The code is released under the MIT licence in [LICENSE](LICENSE). This covers `release.py`, the task builders and graders written for this benchmark, the screening pipeline (`benchmark/construction/screening/*.py`), the runner (`benchmark/runner/`), and the tests and helper scripts (`_release_tools/`). The runner's own notice is preserved at `benchmark/runner/LICENSE`.
+The code is released under the MIT licence in [LICENSE](../LICENSE). This covers `release.py`, the task builders and graders written for this benchmark, the screening pipeline (`benchmark/construction/screening/*.py`), the runner (`benchmark/runner/`), and the tests and helper scripts (`_release_tools/`). The runner's own notice is preserved at `benchmark/runner/LICENSE`.
 
 ## 2. Prompts, answer cards, case descriptions and documentation: CC BY 4.0
 

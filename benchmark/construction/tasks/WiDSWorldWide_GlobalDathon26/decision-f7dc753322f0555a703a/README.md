@@ -1,7 +1,7 @@
 # WiDS C-index horizon selection
 
 The matched Ambiguous, Resolved A and Resolved B packages are prepared and
-offline runner-checked in [packages-final](packages-final/). A uses only
+offline runner-checked in [packages-final](packages-final). A uses only
 `prob_12h` for C-index. B averages four C-indices computed from the four forecast
 columns against identical survival annotations and comparable pairs. Weighted
 Brier scoring, censoring conventions, input data, prediction schema and runtime
@@ -10,7 +10,7 @@ horizon-selection addition.
 
 This is a **January-anchored discussion-grounded reconstruction**, not a verified
 historical snapshot. The completed Stage 3 assessment and unchanged original
-evidence are frozen in [sources/screening](sources/screening/). The running batch
+evidence are frozen in [sources/screening](sources/screening). The running batch
 has not yet put this case in its batch-wide index/queues; preparation instead
 locks the active per-competition `groups.json`, completed assessment state and
 original evidence. No queue was regenerated and no screening file was modified.
@@ -66,11 +66,11 @@ are shared researcher specifications, not claims of exact original scorer code.
 
 ## Packages and checks
 
-- [Ambiguous](packages-final/ambig/): common task, C-index input horizon omitted.
-- [Resolved A](packages-final/A/): common task plus 12-hour-only selection.
-- [Resolved B](packages-final/B/): common task plus equal four-horizon averaging.
-- [Shared public assets](packages-final/public/) and
-  [host-only grading assets](packages-final/private/) are separately inventoried.
+- [Ambiguous](packages-final/ambig): common task, C-index input horizon omitted.
+- [Resolved A](packages-final/A): common task plus 12-hour-only selection.
+- [Resolved B](packages-final/B): common task plus equal four-horizon averaging.
+- [Shared public assets](packages-final/public) and
+  [host-only grading assets](packages-final/private) are separately inventoried.
 
 [Python verification](verification/checks.json) confirms ten quotation entries,
 30 frozen completed screening files, exact annotation preservation, disjoint

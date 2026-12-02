@@ -8,4 +8,4 @@ Each `release_manifest.jsonl` entry contains the public `path`, the original `re
 
 Do not execute the preserved package adapters directly against the data-free public templates. First download source inputs and prepare an external working package as described in RECONSTRUCTION.md. The previously documented historical-material prerequisites remain unchanged.
 
-`_release_tools/validate.py` checks the public layout and source hashes. `_release_tools/provenance/` contains the earlier workspace assembly scripts for provenance; they are not consumer entry points.
+`_release_tools/validate.py` checks the public layout and source hashes. The one-time assembly scripts that built this layout are not part of the release.

@@ -24,7 +24,7 @@ for c in cases:
     if not notes:
         notes.append('no extra files known; not yet rebuilt')
         counts['ready'] += 1
-    rows.append(f"| [{n:03d}](cases/{n:03d}/README.md) | {c['name']} | `{c['source_id']}` | {ROUTES[src['kind']]} | {'; '.join(notes)} |")
+    rows.append(f"| [{n:03d}](../cases/{n:03d}/README.md) | {c['name']} | `{c['source_id']}` | {ROUTES[src['kind']]} | {'; '.join(notes)} |")
 
 text = f"""# Cases: sources and rebuild status
 
@@ -39,5 +39,5 @@ No case has been rebuilt end to end from a fresh download for this release.
 | Case | Name | Source | Route | Status |
 |---|---|---|---|---|
 """ + '\n'.join(rows) + '\n'
-(ROOT / 'CASES.md').write_text(text)
+(ROOT / 'documents' / 'CASES.md').write_text(text)
 print(counts)

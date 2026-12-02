@@ -6,19 +6,19 @@ The 13 cases below have missing locked historical materials in a fresh code-only
 
 | Case | Name | Missing locked material files |
 |---|---|---|
-| [007](cases/007/README.md) | Cyrillic | 1 |
-| [008](cases/008/README.md) | Solar merge/separate | 1 |
-| [009](cases/009/README.md) | Solar union/majority | 1 |
-| [016](cases/016/README.md) | AnimalCLEF aggregation | 1 |
-| [018](cases/018/README.md) | Proteomics numeric credit | 1 |
-| [022](cases/022/README.md) | BioReasoning Track C | 3 |
-| [023](cases/023/README.md) | China real-estate demand | 1 |
-| [026](cases/026/README.md) | Financial | 2 |
-| [027](cases/027/README.md) | ICDAR | 1 |
-| [029](cases/029/README.md) | Car-price | 2 |
-| [030](cases/030/README.md) | AltScore | 3 |
-| [032](cases/032/README.md) | Eye Tracking | 1 |
-| [034](cases/034/README.md) | Metafood | 1 |
+| [007](../cases/007/README.md) | Cyrillic | 1 |
+| [008](../cases/008/README.md) | Solar merge/separate | 1 |
+| [009](../cases/009/README.md) | Solar union/majority | 1 |
+| [016](../cases/016/README.md) | AnimalCLEF aggregation | 1 |
+| [018](../cases/018/README.md) | Proteomics numeric credit | 1 |
+| [022](../cases/022/README.md) | BioReasoning Track C | 3 |
+| [023](../cases/023/README.md) | China real-estate demand | 1 |
+| [026](../cases/026/README.md) | Financial | 2 |
+| [027](../cases/027/README.md) | ICDAR | 1 |
+| [029](../cases/029/README.md) | Car-price | 2 |
+| [030](../cases/030/README.md) | AltScore | 3 |
+| [032](../cases/032/README.md) | Eye Tracking | 1 |
+| [034](../cases/034/README.md) | Metafood | 1 |
 
 ## Exact missing material paths
 

@@ -289,7 +289,7 @@ def fetch(args):
     """Download and extract every source the selected cases need (idempotent)."""
     results = acquire(selected_sources(args.case), external(args.data_root), not args.plan, True, args.force)
     if args.plan:
-        print('\nPlan only. Drop --plan to download. Rules acceptance (Kaggle) is the one step that cannot be automated; see MANUAL_STEPS.md.')
+        print('\nPlan only. Drop --plan to download. Rules acceptance (Kaggle) is the one step that cannot be automated; see documents/MANUAL_STEPS.md.')
     elif not print_acquisition_summary(results):
         sys.exit(2)
 
@@ -324,7 +324,7 @@ def prepare(args):
     print('Preparation:', shlex.join(command))
     missing = missing_materials(case['case_number'])
     if missing:
-        print(f'\nWARNING: this builder also needs {len(missing)} locked file(s) that are not distributed (see PREPARATION_STATUS.md):')
+        print(f'\nWARNING: this builder also needs {len(missing)} locked file(s) that are not distributed (see documents/PREPARATION_STATUS.md):')
         for item in missing[:5]:
             print('  -', item['path'].split('/', 4)[-1])
         if len(missing) > 5:
@@ -452,10 +452,10 @@ def doctor(args):
             rules = source.get('rules_url') or source.get('source_url')
             add('ok', f'Case {n:03d}', f'{case["name"]}: source {case["source_id"]} ({source["kind"]}); terms/rules: {rules}')
             if case['source_version_change']:
-                add('warn', f'Case {n:03d}', 'uses a public replacement for a closed source; see DATA_ACCESS.md')
+                add('warn', f'Case {n:03d}', 'uses a public replacement for a closed source; see documents/DATA_ACCESS.md')
             missing = missing_materials(n)
             if missing:
-                add('fail', f'Case {n:03d}', f'needs {len(missing)} locked file(s) that are not distributed (PREPARATION_STATUS.md)')
+                add('fail', f'Case {n:03d}', f'needs {len(missing)} locked file(s) that are not distributed (documents/PREPARATION_STATUS.md)')
     marks = {'ok': '[ ok ]', 'warn': '[warn]', 'fail': '[FAIL]'}
     for status, name, detail in checks:
         print(f'{marks[status]} {name}: {detail}')

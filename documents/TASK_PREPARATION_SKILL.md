@@ -1,6 +1,6 @@
 # Task-preparation skill
 
-The coding agent that built the Ambiguous, Full A and Full B packages (Step 2 of the paper's dataset construction) was started with the launch prompt below and followed the skill below. Both are the original files, also reproduced in the paper's prompt appendix (prompt 4). Paths such as `Ambig-DS-v3/RQ1/...` are the original working layout; the public layout maps to them as described in [../../SOURCE_LAYOUT.md](../../SOURCE_LAYOUT.md). The agent's output is what is released: per-case builders, graders, answer cards and source evidence under [tasks/](tasks/). Copies of the skill kept next to some cases (`sources/skill.md`) are working copies of earlier revisions.
+The coding agent that built the Ambiguous, Full A and Full B packages (Step 2 of the paper's dataset construction) was started with the launch prompt below and followed the skill below. Both are the original files, also reproduced in the paper's prompt appendix (prompt 4). Paths such as `Ambig-DS-v3/RQ1/...` are the original working layout; the public layout maps to them as described in [../../SOURCE_LAYOUT.md](SOURCE_LAYOUT.md). The agent's output is what is released: per-case builders, graders, answer cards and source evidence under [tasks/](../benchmark/construction/tasks). Copies of the skill kept next to some cases (`sources/skill.md`) are working copies of earlier revisions.
 
 ## Launch prompt
 

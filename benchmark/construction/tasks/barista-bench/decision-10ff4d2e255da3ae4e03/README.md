@@ -1,8 +1,8 @@
 # BaristaBench: string-value capitalization
 
 The matched packages are prepared and offline runner-checked:
-[Ambiguous](packages-final/ambig/), [Resolved A](packages-final/A/) and
-[Resolved B](packages-final/B/). A lowercases predicted and reference item names,
+[Ambiguous](packages-final/ambig), [Resolved A](packages-final/A) and
+[Resolved B](packages-final/B). A lowercases predicted and reference item names,
 non-null sizes and modifiers; B compares those values literally. Stored labels,
 JSON validity, quantities, exact decimal prices, ordering conventions and
 accuracy coverage are identical.
@@ -23,7 +23,7 @@ Historical task versions and edits are unknown. This is a discussion-grounded
 local reconstruction, not a historical replay or official scorer reproduction.
 The final verification bonus is excluded from prediction accuracy.
 
-The canonical build is [packages-final](packages-final/). Public assets are
+The canonical build is [packages-final](packages-final). Public assets are
 shared once; private labels, graders, answerer cards and research evidence are
 excluded from agent workspaces. Original orders and expected_json cell strings
 are copied unchanged. Official 3,500-row test annotations are unverified;

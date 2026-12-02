@@ -11,7 +11,7 @@ The code and prompts that produced the candidate decision groups: collecting com
 | Stages 1-3 runner | [screen_kaggle_v2.py](screen_kaggle_v2.py) | Runs the three stages with the prompts above, validates every model answer against its source quotations, and resumes safely. |
 | Shortlist queue | [select_preparation_queue.py](select_preparation_queue.py) | Builds the preparation queue from finished stage-3 results. |
 
-The prompts are also reproduced in the paper's prompt appendix (prompts 1-3). The agent that turned approved groups into task packages (Step 2) is described in [../TASK_PREPARATION_SKILL.md](../TASK_PREPARATION_SKILL.md).
+The prompts are also reproduced in the paper's prompt appendix (prompts 1-3). The agent that turned approved groups into task packages (Step 2) is described in [../TASK_PREPARATION_SKILL.md](../../../documents/TASK_PREPARATION_SKILL.md).
 
 ## Running it
 

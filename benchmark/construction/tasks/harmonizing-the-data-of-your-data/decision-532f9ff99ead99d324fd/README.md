@@ -2,11 +2,11 @@
 
 One matched case is prepared under `decision-532f9ff99ead99d324fd`, merging
 supporting evidence from `decision-7bd8550610459e847815`. No second case folder
-was created. The canonical build is [packages-final](packages-final/):
+was created. The canonical build is [packages-final](packages-final):
 
-- [Ambiguous](packages-final/ambig/) leaves the accession matching requirement unspecified.
-- [Resolved A](packages-final/A/) accepts matching names without a matching AC.
-- [Resolved B](packages-final/B/) additionally requires exact AC for a reference with a well-formed accession.
+- [Ambiguous](packages-final/ambig) leaves the accession matching requirement unspecified.
+- [Resolved A](packages-final/A) accepts matching names without a matching AC.
+- [Resolved B](packages-final/B) additionally requires exact AC for a reference with a well-formed accession.
 
 Publications, raw annotations, split, output contract, name harmonization,
 reference coverage mask, aggregation and runtime budget are fixed across all
@@ -21,7 +21,7 @@ historical omission. The agent-facing task deliberately omits the inspected
 scorer and explicit acceptance replies. It represents only automatic scoring;
 final expert review, adaptive April thresholds and adjudicated ranks are outside
 scope. The original assessments and bundles remain intact in
-[sources/screening](sources/screening/). [Merged evidence](sources/merged-evidence.json)
+[sources/screening](sources/screening). [Merged evidence](sources/merged-evidence.json)
 deduplicates shared source IDs while retaining both groups and their chronology.
 
 The March 11 and March 26 replies describe NT sufficiency, but the recovered

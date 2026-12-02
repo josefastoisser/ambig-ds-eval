@@ -14,7 +14,7 @@ Task ID: `aeroclub-recsys-2025/decision-59503b87fad6790b4ab4`. Source: `aeroclub
 
 ## Obtain the data
 
-See [DATA_ACCESS.md](../../DATA_ACCESS.md), source `aeroclub-recsys-2025`. Original competition rules: https://www.kaggle.com/competitions/aeroclub-recsys-2025/rules . Access depends on the source host and your account; a rules page is not an access guarantee.
+See [DATA_ACCESS.md](../../documents/DATA_ACCESS.md), source `aeroclub-recsys-2025`. Original competition rules: https://www.kaggle.com/competitions/aeroclub-recsys-2025/rules . Access depends on the source host and your account; a rules page is not an access guarantee.
 
 No observations, labels, images, prepared public datasets or private reference answers are included. The original deterministic builder is [`prepare.py`](../../benchmark/construction/tasks/aeroclub-recsys-2025/decision-59503b87fad6790b4ab4/prepare.py). Its supported options are `--raw-data, --output, --cache, --reader-python, --seed`.
 
@@ -24,6 +24,6 @@ From the release root, inspect the exact command without executing it:
 python3 release.py prepare 013 --plan
 ```
 
-The retained code is copied without edits. Some builders require additional frozen source/evaluator metadata, extracted archive layouts or source-repository files. [RECONSTRUCTION.md](../../RECONSTRUCTION.md) explains the preflight and missing-input manifest; it does not claim a new end-to-end rebuild was performed for this release.
+The retained code is copied without edits. Some builders require additional frozen source/evaluator metadata, extracted archive layouts or source-repository files. [RECONSTRUCTION.md](../../documents/RECONSTRUCTION.md) explains the preflight and missing-input manifest; it does not claim a new end-to-end rebuild was performed for this release.
 
 Historical source READMEs/checks retain their original dates and statuses; the authoritative release membership is the 50 entries in `cases.jsonl`.

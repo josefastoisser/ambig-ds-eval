@@ -1,6 +1,6 @@
 # Aeroclub: which flight-search sessions count?
 
-**Canonical package:** [`packages-final/`](packages-final/). Prepared and checked in all four native package/scenario contexts. Ready for an exploratory agent pilot. **Limited consequence diagnostic; not a demonstrated two-way performance trade-off.** Current machine-readable status is [`READINESS.json`](READINESS.json); the frozen case card records the earlier construction decision, not final readiness.
+**Canonical package:** [`packages-final/`](packages-final). Prepared and checked in all four native package/scenario contexts. Ready for an exploratory agent pilot. **Limited consequence diagnostic; not a demonstrated two-way performance trade-off.** Current machine-readable status is [`READINESS.json`](READINESS.json); the frozen case card records the earlier construction decision, not final readiness.
 
 ## Task and evaluation choice
 

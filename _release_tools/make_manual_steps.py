@@ -65,5 +65,5 @@ Download the files by hand from the source's data page into `<data-root>/<source
 | Case | Name | Missing files |
 |---|---|---|
 """ + '\n'.join(blocked_rows) + '\n'
-(ROOT / 'MANUAL_STEPS.md').write_text(text)
+(ROOT / 'documents' / 'MANUAL_STEPS.md').write_text(text)
 print(len(rules_rows), 'rules rows;', len(public_rows), 'public rows;', len(blocked), 'blocked cases')
