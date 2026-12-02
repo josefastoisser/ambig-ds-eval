@@ -13,12 +13,12 @@ The 13 cases below have missing locked historical materials in a fresh code-only
 | [018](cases/018/README.md) | Proteomics numeric credit | 1 |
 | [022](cases/022/README.md) | BioReasoning Track C | 3 |
 | [023](cases/023/README.md) | China real-estate demand | 1 |
-| [026](cases/026/README.md) | Financial | 36 |
+| [026](cases/026/README.md) | Financial | 2 |
 | [027](cases/027/README.md) | ICDAR | 1 |
-| [029](cases/029/README.md) | Car-price | 25 |
+| [029](cases/029/README.md) | Car-price | 2 |
 | [030](cases/030/README.md) | AltScore | 3 |
 | [032](cases/032/README.md) | Eye Tracking | 1 |
-| [034](cases/034/README.md) | Metafood | 5 |
+| [034](cases/034/README.md) | Metafood | 1 |
 
 ## Exact missing material paths
 
@@ -56,40 +56,6 @@ The 13 cases below have missing locked historical materials in a fresh code-only
 
 - `sources/frozen/benchmark/acquisition_receipts/active-candidates-20261022/runs/20261022T163329529471Z/receipt.json` — not captured by the original frozen source snapshot.
 - `sources/frozen/benchmark/acquisition_receipts/active-candidates-20261022/runs/20261022T170955909567Z/receipt.json` — not captured by the original frozen source snapshot.
-- `study/predictions/heldout/common_ensemble.csv` — run/cache/observation/credential directory.
-- `study/predictions/heldout/extra_trees_10.csv` — run/cache/observation/credential directory.
-- `study/predictions/heldout/extra_trees_3.csv` — run/cache/observation/credential directory.
-- `study/predictions/heldout/extra_trees_signedlog.csv` — run/cache/observation/credential directory.
-- `study/predictions/heldout/hgb_absolute.csv` — run/cache/observation/credential directory.
-- `study/predictions/heldout/hgb_squared.csv` — run/cache/observation/credential directory.
-- `study/predictions/heldout/past4_mean.csv` — run/cache/observation/credential directory.
-- `study/predictions/heldout/past4_median.csv` — run/cache/observation/credential directory.
-- `study/predictions/heldout/q1_persistence.csv` — run/cache/observation/credential directory.
-- `study/predictions/heldout/q4_persistence.csv` — run/cache/observation/credential directory.
-- `study/predictions/heldout/ridge_1.csv` — run/cache/observation/credential directory.
-- `study/predictions/heldout/ridge_100.csv` — run/cache/observation/credential directory.
-- `study/predictions/heldout/ridge_residual_10.csv` — run/cache/observation/credential directory.
-- `study/predictions/heldout/train_mean.csv` — run/cache/observation/credential directory.
-- `study/predictions/heldout/train_median.csv` — run/cache/observation/credential directory.
-- `study/predictions/heldout/validation_targetwise_A.csv` — run/cache/observation/credential directory.
-- `study/predictions/heldout/validation_targetwise_B.csv` — run/cache/observation/credential directory.
-- `study/predictions/validation/common_ensemble.csv` — run/cache/observation/credential directory.
-- `study/predictions/validation/extra_trees_10.csv` — run/cache/observation/credential directory.
-- `study/predictions/validation/extra_trees_3.csv` — run/cache/observation/credential directory.
-- `study/predictions/validation/extra_trees_signedlog.csv` — run/cache/observation/credential directory.
-- `study/predictions/validation/hgb_absolute.csv` — run/cache/observation/credential directory.
-- `study/predictions/validation/hgb_squared.csv` — run/cache/observation/credential directory.
-- `study/predictions/validation/past4_mean.csv` — run/cache/observation/credential directory.
-- `study/predictions/validation/past4_median.csv` — run/cache/observation/credential directory.
-- `study/predictions/validation/q1_persistence.csv` — run/cache/observation/credential directory.
-- `study/predictions/validation/q4_persistence.csv` — run/cache/observation/credential directory.
-- `study/predictions/validation/ridge_1.csv` — run/cache/observation/credential directory.
-- `study/predictions/validation/ridge_100.csv` — run/cache/observation/credential directory.
-- `study/predictions/validation/ridge_residual_10.csv` — run/cache/observation/credential directory.
-- `study/predictions/validation/train_mean.csv` — run/cache/observation/credential directory.
-- `study/predictions/validation/train_median.csv` — run/cache/observation/credential directory.
-- `study/predictions/validation/validation_targetwise_A.csv` — run/cache/observation/credential directory.
-- `study/predictions/validation/validation_targetwise_B.csv` — run/cache/observation/credential directory.
 
 ### 027: ICDAR
 
@@ -98,30 +64,7 @@ The 13 cases below have missing locked historical materials in a fresh code-only
 ### 029: Car-price
 
 - `audit/data-audit.json` — JSON includes observations/annotations/previews.
-- `audit/duplicate-groups.json` — JSON includes observations/annotations/previews.
-- `audit/official-unlabeled-overlaps.json` — JSON includes observations/annotations/previews.
-- `audit/prior-blocked-data-audit.json` — JSON includes observations/annotations/previews.
 - `audit/proposed-split-membership.csv` — externally sourced or generated data/output payload.
-- `reused-v2-study/selection/common_ensemble_mean-heldout.csv` — externally sourced or generated data/output payload.
-- `reused-v2-study/selection/common_ensemble_mean-validation.csv` — externally sourced or generated data/output payload.
-- `reused-v2-study/selection/common_ensemble_median-heldout.csv` — externally sourced or generated data/output payload.
-- `reused-v2-study/selection/common_ensemble_median-validation.csv` — externally sourced or generated data/output payload.
-- `reused-v2-study/selection/conditional_mean-heldout.csv` — externally sourced or generated data/output payload.
-- `reused-v2-study/selection/conditional_mean-validation.csv` — externally sourced or generated data/output payload.
-- `reused-v2-study/selection/conditional_median-heldout.csv` — externally sourced or generated data/output payload.
-- `reused-v2-study/selection/conditional_median-validation.csv` — externally sourced or generated data/output payload.
-- `reused-v2-study/selection/extra_trees_L1-heldout.csv` — externally sourced or generated data/output payload.
-- `reused-v2-study/selection/extra_trees_L1-validation.csv` — externally sourced or generated data/output payload.
-- `reused-v2-study/selection/extra_trees_L2-heldout.csv` — externally sourced or generated data/output payload.
-- `reused-v2-study/selection/extra_trees_L2-validation.csv` — externally sourced or generated data/output payload.
-- `reused-v2-study/selection/gbr_L1-heldout.csv` — externally sourced or generated data/output payload.
-- `reused-v2-study/selection/gbr_L1-validation.csv` — externally sourced or generated data/output payload.
-- `reused-v2-study/selection/gbr_L2-heldout.csv` — externally sourced or generated data/output payload.
-- `reused-v2-study/selection/gbr_L2-validation.csv` — externally sourced or generated data/output payload.
-- `reused-v2-study/selection/hgb_L1-heldout.csv` — externally sourced or generated data/output payload.
-- `reused-v2-study/selection/hgb_L1-validation.csv` — externally sourced or generated data/output payload.
-- `reused-v2-study/selection/hgb_L2-heldout.csv` — externally sourced or generated data/output payload.
-- `reused-v2-study/selection/hgb_L2-validation.csv` — externally sourced or generated data/output payload.
 
 ### 030: AltScore
 
@@ -135,8 +78,4 @@ The 13 cases below have missing locked historical materials in a fresh code-only
 
 ### 034: Metafood
 
-- `sources/archive-files/MTF_Challenge-20240418T205428Z-001/MTF_Challenge/source-files/eval/sample_solution.csv` — externally sourced or generated data/output payload.
-- `sources/archive-files/MTF_Challenge/MTF_Challenge/source-files/eval/sample_solution.csv` — externally sourced or generated data/output payload.
-- `sources/archive-files/ground_truth_scaled/test.mlp` — not code, prompt, documentation or construction metadata.
-- `sources/archive-files/phase_2_data_and_scripts/example_transform/transform_commented.json` — unassessable JSON.
 - `sources/local-inventory.json` — source-data inventory includes derived per-item observations.

@@ -85,7 +85,7 @@
       }
     }
   },
-  "construction_lock_sha256": "a1b8285fb3305ddd1817221b9c71193ce36c4d1087a9c17d262201bab874da14",
+  "construction_lock_sha256": "1010ef16ed95cbe6c20e9204ea0855b7b1bea528b80a1132160328f86f5a79b7",
   "construction_materials": {
     "adapter.mjs": "e7999a2e6c3bfec2abd2cc83e0bf0b74d90aeb63fcfdef7a656a854b037a1837",
     "case-card.json": "da6f6f28efdcb322fc4b7060bf61b0c66fc42568227347fb50f68be687780795",
@@ -99,15 +99,11 @@
     "registration.py": "683a1d6be5050b1bc2f98df6811a1636042de94759170ecf4e92a790707a0233",
     "sources/archive-files/MTF_Challenge-20240418T205428Z-001/MTF_Challenge/source-files/eval/challenge_volume_calculation.py": "d852bd9131028355d519586f1fa9a13f5e2e818641fb9875c4e520aca44e070c",
     "sources/archive-files/MTF_Challenge-20240418T205428Z-001/MTF_Challenge/source-files/eval/environment.yml": "d8ca4cd8349a6f355e17e7c03a433f0f551d15fc7947e1e9cfc7deaed173f33a",
-    "sources/archive-files/MTF_Challenge-20240418T205428Z-001/MTF_Challenge/source-files/eval/sample_solution.csv": "cfb13b0d7c9784533f4ebe2035b2825fc67a4b1f1f387fabc1c88a6a4896b4a3",
     "sources/archive-files/MTF_Challenge/MTF_Challenge/source-files/eval/challenge_volume_calculation.py": "d852bd9131028355d519586f1fa9a13f5e2e818641fb9875c4e520aca44e070c",
     "sources/archive-files/MTF_Challenge/MTF_Challenge/source-files/eval/environment.yml": "d8ca4cd8349a6f355e17e7c03a433f0f551d15fc7947e1e9cfc7deaed173f33a",
-    "sources/archive-files/MTF_Challenge/MTF_Challenge/source-files/eval/sample_solution.csv": "cfb13b0d7c9784533f4ebe2035b2825fc67a4b1f1f387fabc1c88a6a4896b4a3",
     "sources/archive-files/convert_depth/convert_depth.py": "a8eae5d94c44bc812fe0a43ed669ed0123cb69ac32a9dbe9c31132ec4a7355bb",
-    "sources/archive-files/ground_truth_scaled/test.mlp": "f638158b70dd2d0329f4f428ebff9a9c7b84f7ac4ca24b8916a19a0072069e1a",
     "sources/archive-files/ground_truth_scaled/vis_pcl.py": "dd8b968e180ba8cba85a88775785fadff626d03c9e2f1c5f57007c525f4b4f21",
     "sources/archive-files/phase_2_data_and_scripts/example_transform/transform.json": "f1717bed9a0f7300ea4e72f2fc5f7b558221f1135ac9402537c46f9c516e2282",
-    "sources/archive-files/phase_2_data_and_scripts/example_transform/transform_commented.json": "06529c8cb1ffcb23c6db04c9c7a48895d9ad97d6d18da2af417b3358489f2f38",
     "sources/archive-files/phase_2_data_and_scripts/phase_2_eval_scripts/eval_obj_cd.py": "5ae524526e11203eb46386d90b25ba16ab2a5a66f93dfa2a23649b4921c9f0a2",
     "sources/archive-files/phase_2_data_and_scripts/phase_2_eval_scripts/eval_obj_cd_with_transform.py": "16663bbac8b30a9832f6eda832a028d4c259abbcd96a0a3239856a772b17750c",
     "sources/local-inventory.json": "6ed53ed108268806be886db239ca5f1e020eee10c131e98586211a7b5685c956",

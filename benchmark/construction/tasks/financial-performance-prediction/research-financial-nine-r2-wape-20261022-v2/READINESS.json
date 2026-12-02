@@ -1,5 +1,5 @@
 {
-  "BUILD_sha256": "f9d08b8230b05da27922625c07193514f8d27e183cd2d787d16a0c68223435fb",
+  "BUILD_sha256": "beb3bb5d2501ed773ff982a8b6102d5b480186114cdafe623e0eed76e80fa841",
   "B_numeric_ready": true,
   "B_rule": "authorized mean-target WAPE research revision, not historical MAPE",
   "additional_fixed_bank_Decimal_checks": 68,
@@ -9,7 +9,7 @@
   "competition_id": "financial-performance-prediction",
   "consequence_path": "study/consequences.json",
   "consequence_validated": false,
-  "construction_lock_sha256": "68f88bf5d32e62ab6aea01b84a97d4a38541cc64bae27415bab649a801799c58",
+  "construction_lock_sha256": "ffdf21cb886295e65327a9c33a2a94d7445798993056f5933dbe00413fcaf883",
   "deterministic_rebuild_files": 29,
   "execution_limit_ms": 1800000,
   "external_model_calls": 0,

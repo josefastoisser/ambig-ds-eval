@@ -35,15 +35,15 @@ No case has been rebuilt end to end from a fresh download for this release.
 | [023](cases/023/README.md) | China real-estate demand | `china-real-estate-demand-prediction` | Kaggle competition | 1 locked intermediate file(s) not included |
 | [024](cases/024/README.md) | Legal information retrieval | `llm-agentic-legal-information-retrieval` | Kaggle competition | no extra files known; not yet rebuilt |
 | [025](cases/025/README.md) | Pig posture | `multi-view-pig-posture-recognition` | Kaggle competition | no extra files known; not yet rebuilt |
-| [026](cases/026/README.md) | Financial | `financial-performance-prediction` | Kaggle competition | 36 locked intermediate file(s) not included |
+| [026](cases/026/README.md) | Financial | `financial-performance-prediction` | Kaggle competition | 2 locked intermediate file(s) not included |
 | [027](cases/027/README.md) | ICDAR | `icdar-2025-ColiE_Task2` | Kaggle competition | 1 locked intermediate file(s) not included |
 | [028](cases/028/README.md) | Flares | `copy-of-flares-identification` | Pinned organizer repositories | no extra files known; not yet rebuilt |
-| [029](cases/029/README.md) | Car-price | `car-price-prediction-x` | Kaggle competition | 25 locked intermediate file(s) not included |
+| [029](cases/029/README.md) | Car-price | `car-price-prediction-x` | Kaggle competition | 2 locked intermediate file(s) not included |
 | [030](cases/030/README.md) | AltScore | `alt-score-data-science-competition` | Kaggle competition | 3 locked intermediate file(s) not included |
 | [031](cases/031/README.md) | Education | `education-leaving-uncertain-future` | Kaggle competition | no extra files known; not yet rebuilt |
 | [032](cases/032/README.md) | Eye Tracking | `event-based-eye-tracking-ais2024` | Kaggle competition | 1 locked intermediate file(s) not included |
 | [033](cases/033/README.md) | FLAME | `2024-flame-ai-challenge` | Kaggle competition | no extra files known; not yet rebuilt |
-| [034](cases/034/README.md) | Metafood | `cvpr-metafood-3d-food-reconstruction-challenge` | Kaggle competition | 5 locked intermediate file(s) not included |
+| [034](cases/034/README.md) | Metafood | `cvpr-metafood-3d-food-reconstruction-challenge` | Kaggle competition | 1 locked intermediate file(s) not included |
 | [035](cases/035/README.md) | California housing | `california-housing` | Public download | public replacement for the original source |
 | [036](cases/036/README.md) | ETTh1 temperature | `ett-temperature` | Public download | public replacement for the original source |
 | [037](cases/037/README.md) | Online shoppers | `online-shoppers` | Public download | public replacement for the original source |
