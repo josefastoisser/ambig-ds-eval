@@ -4,8 +4,6 @@ language:
 license: other
 license_name: component-specific-notices
 license_link: LICENSES.md
-task_categories:
-- other
 tags:
 - benchmark
 - agents
@@ -19,70 +17,52 @@ configs:
     path: cases.jsonl
 ---
 
-# Ambig-DS: 50-case code and prompt release
+# Ambig-DS: How Coding Agents Handle Incomplete Evaluation Specifications
 
-This repository contains the 50 retained evaluation-ambiguity cases from 42 source competitions: **150 primary prompts** (Ambiguous, Full A, Full B), local A/B graders, clarification answer cards, deterministic preparation source, adapter code, source/schema metadata and the shared evaluation runner. The 52 retained package revisions preserve the FLAME and Metafood revision history.
+Code and prompts for Ambig-DS, a benchmark of 50 tasks from 42 Kaggle competitions. Each task has an **Ambiguous** prompt that leaves one evaluation choice open and two resolved prompts, **Full A** and **Full B**, that fix it in opposite ways. Every task comes with a grader for each rule.
 
-**Competition datasets are not distributed here.** Download the applicable source files yourself after accepting the source's rules/terms. Public-original replacement data for cases 035–043 are also excluded. There are no prepared train/validation/test tables, private answer tables, images, arrays, data archives, model weights, prediction files or experiment traces in this release.
+**This repository contains no competition data.** You download the source data yourself after accepting each source's rules, and rebuild the tasks locally.
 
-**Reconstruction status:** all 50 task definitions and graders are present. The unmodified builders for 14 cases also require historical intermediate materials beyond fresh source downloads; see [PREPARATION_STATUS.md](PREPARATION_STATUS.md). This is an uploadable code-only export, not a verified one-command data rebuild.
+## What is here
 
-## Start here
+| | |
+|---|---|
+| `cases/NNN/` | Per case: the three prompts and a README with its source and commands |
+| `cases.jsonl`, `cases.tsv` | Catalogue of the 50 cases (prompt text, hashes, package paths) |
+| `benchmark/construction/` | Task builders, A/B graders, simulated-user answer cards, source provenance |
+| `benchmark/runner/` | Agent runner (OpenCode in Docker) and the simulated user |
+| `release.py` | One entry point: list cases, download, prepare, print prompts, run |
+| [CASES.md](CASES.md) | Per-case source and rebuild status |
+| [PROMPT_PROTOCOL.md](PROMPT_PROTOCOL.md) | Exact agent message and the three instruction conditions |
+
+## Quick start
+
+Requirements: Python 3.9+, Node 24, Docker, and the [Kaggle CLI](https://github.com/Kaggle/kaggle-cli) for Kaggle sources.
 
 ```bash
-python3 release.py list
-python3 release.py show 001
-python3 release.py download 001 --plan
-python3 release.py prepare 001 --plan
-python3 release.py prompt 001 --package ambig --condition none
-python3 release.py run 001 --package ambig --condition evaluation --plan
+python3 release.py list                                   # the 50 cases
+python3 release.py prompt 006 --condition evaluation      # exact message the agent receives
+python3 release.py download 006 --plan                    # show the download command and rules link
 ```
 
-The plan and prompt commands do not download data or run models. `prompt` prints the exact message the evaluated agent receives; `run` launches a prepared case under one of the paper's three instruction conditions (`none`, `generic`, `evaluation`) with the 30-minute budget. See [PROMPT_PROTOCOL.md](PROMPT_PROTOCOL.md). See [DATA_ACCESS.md](DATA_ACCESS.md) for the complete source registry, rules links and download commands. See [RECONSTRUCTION.md](RECONSTRUCTION.md) before executing preparation. Data and builds belong outside this upload folder.
+To run a case, accept the source's rules, then (all paths outside this folder):
 
-## Files
-
-| Path | Contents |
-|---|---|
-| `cases.jsonl`, `cases.tsv` | 50-case catalogue with exact prompt text, hashes, package paths and source mapping. |
-| `cases/001/` … `cases/050/` | Per-case entry point and three convenient prompt copies. |
-| `benchmark/construction/tasks/` | Copied original preparation, grading, prompts and construction/source metadata at descriptive release paths; original working paths are recorded for restoration. |
-| `benchmark/runner/` | Shared runner, question-answering scaffold, package contract, dependencies and source notices. |
-| `PROMPT_PROTOCOL.md` | Shared scaffold, clarification instructions and reporting requirements. |
-| `data_access.json` | Machine-readable acquisition routes; nine source-version substitutions are explicitly marked. |
-| `release.py` | Inspect cases, plan/download source inputs, and prepare an external working copy. |
-| `release_manifest.jsonl` | Hash/size provenance for copied source files. |
-| `omitted_source_files.jsonl` | Paths, hashes and reasons for excluded source-snapshot files. |
-| `preparation_dependencies.json` | Historical locked inputs that must be obtained or regenerated before the unmodified builders can run. |
-| `release_checks.json`, `VALIDATION.md` | Assembly and code-only validation results and their limits. |
-
-## Repository layout
-
-```text
-cases/                              50 case entry points and their prompts
-benchmark/construction/tasks/       Task builders, grader code and package templates
-benchmark/construction/screening/   Saved screening and construction evidence
-benchmark/construction/source_metadata/  Source documents and metadata
-benchmark/runner/                   Agent runner and clarification scaffold
-benchmark/acquisition_receipts/     Data-free source acquisition receipts
+```bash
+python3 release.py download 006 --execute --extract --data-root ../ambig-ds-data
+python3 release.py prepare 006 --execute --work-dir ../ambig-ds-working --data-root ../ambig-ds-data
+python3 release.py run 006 --package ambig --condition evaluation --mode run --model MODEL --execute --work-dir ../ambig-ds-working
 ```
 
-The research-question labels have been replaced with descriptive folder names. Public paths carry no internal dataset-version label. Scientific source files and captured documents retain their audited bytes; historical names can therefore still occur inside source text and provenance. The preparation helper restores the original paths **only in a separate working directory** using `release_manifest.jsonl`, so hash-locked scripts do not need to be rewritten. See [SOURCE_LAYOUT.md](SOURCE_LAYOUT.md).
+`--package` is `ambig`, `A` or `B`. `--condition` is `none`, `generic` or `evaluation`, the paper's three instruction settings. Runs use the paper's 30-minute budget. Without `--execute`, every command only prints its plan. Details: [DATA_ACCESS.md](DATA_ACCESS.md), [RECONSTRUCTION.md](RECONSTRUCTION.md), [PROMPT_PROTOCOL.md](PROMPT_PROTOCOL.md).
 
-## Conditions and scoring
+## Known limits
 
-Each case isolates a local evaluation choice. Ambiguous omits that choice; Full A and Full B specify the corresponding rule. These are documented local reconstructions and interventions; the A label is not a general claim of official organizer authority. Consult the copied case cards and exact prompts for the definitions.
+- **Rebuilding is not one command and has not been verified end to end.** [CASES.md](CASES.md) lists, per case, what is needed.
+- **14 cases** need locked intermediate files that are not distributed ([PREPARATION_STATUS.md](PREPARATION_STATUS.md)).
+- **Cases 035-043** use public replacements for closed course sources, so their data differ from the original competitions.
+- The scoring and statistics code, the audit prompts, and the screening code behind the paper's tables are not part of this release.
+- Source access depends on your account and the host; a rules page is not an access guarantee.
 
-The private answer cards are for the simulated clarification user. They and all reconstructed held-out references must remain unavailable to the evaluated agent. Score submissions with the matched case/package grader. Counts and error/aggregation conventions differ by case.
+## Licenses and terms
 
-## Acquisition and reconstruction limits
-
-Rules acceptance does not guarantee access: hosts may impose invitation, timing or other restrictions. Cases035–043 use the disclosed public routes rather than silently replacing an inaccessible classroom file. Original frozen preparation scripts can additionally require historical source reviews or derived audit artifacts; these dependencies are explicitly recorded. The code-only assembly is not a claim that all 50 data builds were freshly rerun or that every upstream endpoint is currently accessible.
-
-## Provenance
-
-Most source files were copied without editing their bytes from the verified retained 50-case snapshot (source manifest SHA256 `fbf2b93685d00f7e9abab3f9437e45a2fb08da4c5e1a3ec91037e04a6beab4ca`). A small set of missing case-local construction files and data-free acquisition receipts was additionally copied from the original working tree, preserving bytes and recording source hashes in `release_manifest.jsonl`. Original source GitHub pin: `be81909334cc2afd2c0bde9cdf4f0deaa439c7b7`. Copied historical documents retain their original dates/statuses and may mention retired experimental requirements. Membership is fixed by this release's 50 catalogue entries.
-
-Only a separate release directory was created; original research files were not modified. No data downloads, rules acceptance, paid model calls or uploads were performed by the assembly.
-
-See [LICENSES.md](LICENSES.md) for the scope of preserved notices and upstream terms. Documentation format follows [Hugging Face dataset cards](https://huggingface.co/docs/hub/datasets-cards); download syntax is linked to the [official Kaggle CLI documentation](https://github.com/Kaggle/kaggle-cli/blob/main/docs/competitions.md).
+See [LICENSES.md](LICENSES.md). This release grants no rights to any competition dataset; each source's own terms apply.

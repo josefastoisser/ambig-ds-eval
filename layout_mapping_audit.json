@@ -1,6 +1,6 @@
 {
   "mapping_is_bijective": true,
-  "source_files_in_mapping": 3002,
+  "source_files_in_mapping": 2963,
   "adapter_runner_discovery_checks": [
     {
       "case_number": 1,
@@ -165,16 +165,6 @@
     {
       "case_number": 33,
       "public_adapter": "benchmark/construction/tasks/2024-flame-ai-challenge/decision-e75eff49c67e40ed65d3/packages-final/run.mjs",
-      "original_runner_root_located": true
-    },
-    {
-      "case_number": 33,
-      "public_adapter": "benchmark/construction/tasks/2024-flame-ai-challenge/decision-e75eff49c67e40ed65d3/temporary/offline-tmpdir-repair-20261022T104659Z/packages-final/run.mjs",
-      "original_runner_root_located": true
-    },
-    {
-      "case_number": 34,
-      "public_adapter": "benchmark/construction/tasks/cvpr-metafood-3d-food-reconstruction-challenge/decision-4096bca8c7bd8895dde9/packages-ready-20261022-v2/run.mjs",
       "original_runner_root_located": true
     },
     {

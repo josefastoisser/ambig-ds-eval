@@ -2,7 +2,7 @@
   "built_utc": "2026-11-09T16:34:48.473481+00:00",
   "cases": 50,
   "competitions": 42,
-  "package_revisions": 52,
+  "package_revisions": 50,
   "friendly_prompt_files": 150,
   "package_core_file_checks": [
     {
@@ -171,16 +171,6 @@
       "core_files_present": true
     },
     {
-      "case_number": 33,
-      "package_root": "benchmark/construction/tasks/2024-flame-ai-challenge/decision-e75eff49c67e40ed65d3/temporary/offline-tmpdir-repair-20261022T104659Z/packages-final",
-      "core_files_present": true
-    },
-    {
-      "case_number": 34,
-      "package_root": "benchmark/construction/tasks/cvpr-metafood-3d-food-reconstruction-challenge/decision-4096bca8c7bd8895dde9/packages-ready-20261022-v2",
-      "core_files_present": true
-    },
-    {
       "case_number": 34,
       "package_root": "benchmark/construction/tasks/cvpr-metafood-3d-food-reconstruction-challenge/decision-4096bca8c7bd8895dde9/packages-ready-20261026-30min",
       "core_files_present": true
@@ -266,10 +256,10 @@
       "core_files_present": true
     }
   ],
-  "copied_files": 3002,
-  "copied_bytes": 66520901,
-  "omitted_files": 28170,
-  "omitted_bytes": 35320382991,
+  "copied_files": 2963,
+  "copied_bytes": 66288352,
+  "omitted_files": 28070,
+  "omitted_bytes": 33208104283,
   "observation_metadata_rejected": [
     "benchmark/construction/tasks/2023-mlmathematical-foundation-of-sia/public-source-mae-vs-mse/STATUS.json",
     "benchmark/construction/tasks/2023-mlmathematical-foundation-of-sia/public-source-mae-vs-mse/repair-qc/READY.json",
@@ -311,5 +301,6 @@
   "original_files_modified": false,
   "data_downloaded_during_assembly": false,
   "uploaded": false,
-  "additional_original_construction_files": 22
+  "additional_original_construction_files": 22,
+  "removed_in_release_fix": "package revisions removed after the 2026-11-09 assembly: Metafood packages-ready-20261022-v2 (15-minute build; the 30-minute build is kept) and the byte-identical FLAME temporary offline-tmpdir-repair copy"
 }

@@ -1,12 +1,12 @@
 {
-  "validated_utc": "2026-12-02T19:41:57.917647+00:00",
+  "validated_utc": "2026-12-02T19:51:14.484181+00:00",
   "counts": {
-    "source_copy_hashes": 3002,
+    "source_copy_hashes": 2963,
     "primary_prompts": 150,
-    "package_revisions": 52,
-    "python_syntax": 724,
-    "javascript_syntax": 214,
-    "json_syntax": 1506
+    "package_revisions": 50,
+    "python_syntax": 712,
+    "javascript_syntax": 212,
+    "json_syntax": 1496
   },
   "cases": 50,
   "competitions": 42,

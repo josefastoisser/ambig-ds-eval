@@ -39,4 +39,4 @@ Use the fresh package's own grader CLI for local scoring. Inspect `private/grade
 
 ## Evaluated revisions
 
-There are 50 logical cases and 52 retained package revisions, including FLAME and Metafood history. `cases.jsonl` records every retained root. The convenient `cases/NNN/prompts/` copies use that case's primary audited package. Package-local prompt files preserve alternate revisions.
+There are 50 cases, each with exactly one package. Case 034 (Metafood) is the 30-minute build (`packages-ready-20261026-30min`). The paper's first repetition of Metafood ran on an earlier build that differed only in its execution budget (15 minutes); that build is not part of this release. `cases.jsonl` records each case's package root.
