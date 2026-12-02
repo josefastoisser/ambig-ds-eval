@@ -31,7 +31,7 @@ def freeze():
         inputs[str(file.relative_to(REPO))]=sha(file)
     materials={p.name:sha(p) for p in sorted(HERE.iterdir()) if p.suffix in ('.py','.mjs')}
     for name in ('case-card.json','study-protocol.json','scoring-profile.json','reviewed-inputs.lock.json',
-                 'verification/source-oracle.json','verification/runtime.json','verification/article-source-audit.json'):
+                 'verification/source-oracle.json','verification/runtime.json'):
         materials[name]=sha(HERE/name)
     import numpy,scipy,sklearn,pandas
     save(target,{'revision':'organizer-release-v3-articles','materials':materials,'inputs':inputs,

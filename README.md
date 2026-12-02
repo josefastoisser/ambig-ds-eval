@@ -58,7 +58,7 @@ python3 release.py run 006 --package ambig --condition evaluation --mode run --m
 ## Known limits
 
 - **Rebuilding is not one command and has not been verified end to end.** [CASES.md](CASES.md) lists, per case, what is needed.
-- **14 cases** need locked intermediate files that are not distributed ([PREPARATION_STATUS.md](PREPARATION_STATUS.md)).
+- **13 cases** need locked intermediate files that are not distributed ([PREPARATION_STATUS.md](PREPARATION_STATUS.md)).
 - **Cases 035-043** use public replacements for closed course sources, so their data differ from the original competitions.
 - The scoring and statistics code, the audit prompts, and the screening code behind the paper's tables are not part of this release.
 - Source access depends on your account and the host; a rules page is not an access guarantee.

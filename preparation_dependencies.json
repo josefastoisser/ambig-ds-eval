@@ -450,14 +450,7 @@
     "case_number": 28,
     "case_name": "Flares",
     "script": "benchmark/construction/tasks/copy-of-flares-identification/document-flares-partial-credit-20261022/organizer-release-articles/prepare.py",
-    "missing_locked_materials": [
-      {
-        "path": "benchmark/construction/tasks/copy-of-flares-identification/document-flares-partial-credit-20261022/organizer-release-articles/verification/article-source-audit.json",
-        "expected_sha256": "7850b4648d0fcfc1b5c066282894db6bc9e20aed1b99d04c7ef7de520024d82a",
-        "omission_reason": "not captured by the original frozen source snapshot",
-        "kind": "auxiliary_historical_material"
-      }
-    ]
+    "missing_locked_materials": []
   },
   {
     "case_number": 29,

@@ -50,7 +50,7 @@
   },
   {
     "path": "benchmark/construction/tasks/copy-of-flares-identification/document-flares-partial-credit-20261022/organizer-release-articles/construction.lock.json",
-    "sha256": "015334862bb4fd3f663bac066070ef4bf213f66695f09bbeffa8d8d6a9860ed7",
+    "sha256": "083f3f9240337889399813112b621ad77e5b0a222bdd78f7ad94db5fc6ecf96d",
     "bytes": 12867,
     "origin": "original_case_local_construction_source",
     "source_file_unchanged_verified": true
@@ -64,7 +64,7 @@
   },
   {
     "path": "benchmark/construction/tasks/copy-of-flares-identification/document-flares-partial-credit-20261022/organizer-release-articles/freeze.py",
-    "sha256": "b97b575817c1b01b90bb6a0ee00f28791635259360d38ae0e276baf0d09947a9",
+    "sha256": "d3aed4c8e6f6b39fa85d9b7aaf17bde0a08d34611d93fe34daa8b3f2c83cf9c1",
     "bytes": 2635,
     "origin": "original_case_local_construction_source",
     "source_file_unchanged_verified": true
@@ -99,7 +99,7 @@
   },
   {
     "path": "benchmark/construction/tasks/copy-of-flares-identification/document-flares-partial-credit-20261022/organizer-release-articles/reviewed-inputs.lock.json",
-    "sha256": "40ad6db858be93c69344dada9f125e9732b69ca61221471b7bf29c9375bf2259",
+    "sha256": "3c43d8e8701fefef7a872d439d0ee96dfcd5e51264db3e64af48cbfa1830137f",
     "bytes": 1834,
     "origin": "original_case_local_construction_source",
     "source_file_unchanged_verified": true

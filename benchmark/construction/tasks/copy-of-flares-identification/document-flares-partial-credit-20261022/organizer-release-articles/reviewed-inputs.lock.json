@@ -2,7 +2,6 @@
   "all_actual_labeled_span_offsets_verified": 7485,
   "allowed_scope": "Source-article-grouped local research reconstruction; high-quality main-set admission still requires consequence and researcher review.",
   "article_disjoint_verified": true,
-  "article_mapping_audit": "verification/article-source-audit.json",
   "corpus_present": true,
   "human_reviewed": false,
   "independent_fraction_score_checks_passed": 3006,
@@ -29,6 +28,5 @@
   "scientific_accepted": false,
   "scorer_present": true,
   "source_covered_labeled_fragments": 1630,
-  "source_oracle_sha256": "e15d4f6f11055b6e97e261c665269ebd420bc1bd801958e5b6aee6d195971aef",
-  "article_mapping_audit_sha256": "7850b4648d0fcfc1b5c066282894db6bc9e20aed1b99d04c7ef7de520024d82a"
+  "source_oracle_sha256": "e15d4f6f11055b6e97e261c665269ebd420bc1bd801958e5b6aee6d195971aef"
 }

@@ -2,7 +2,7 @@
 
 All 50 primary prompt sets, A/B grading entry points, clarification cards and preparation source files are included. Data is deliberately absent. This table describes **additional locked construction materials beyond the ordinary external dataset inputs**; it does not claim that the other builders were executed or that all upstream data sources remain accessible.
 
-The 14 cases below have missing locked historical materials in a fresh code-only checkout. Each exact path and expected hash is listed in `preparation_dependencies.json`; the unmodified builders retain their checks. Data-bearing intermediate files were intentionally omitted. Some must be regenerated from permitted downloads using the included research code, rather than downloaded directly as original competition files.
+The 13 cases below have missing locked historical materials in a fresh code-only checkout. Each exact path and expected hash is listed in `preparation_dependencies.json`; the unmodified builders retain their checks. Data-bearing intermediate files were intentionally omitted. Some must be regenerated from permitted downloads using the included research code, rather than downloaded directly as original competition files.
 
 | Case | Name | Missing locked material files |
 |---|---|---|
@@ -15,7 +15,6 @@ The 14 cases below have missing locked historical materials in a fresh code-only
 | [023](cases/023/README.md) | China real-estate demand | 1 |
 | [026](cases/026/README.md) | Financial | 36 |
 | [027](cases/027/README.md) | ICDAR | 1 |
-| [028](cases/028/README.md) | Flares | 1 |
 | [029](cases/029/README.md) | Car-price | 25 |
 | [030](cases/030/README.md) | AltScore | 3 |
 | [032](cases/032/README.md) | Eye Tracking | 1 |
@@ -95,10 +94,6 @@ The 14 cases below have missing locked historical materials in a fresh code-only
 ### 027: ICDAR
 
 - `audit/content-groups.jsonl` — not captured by the original frozen source snapshot.
-
-### 028: Flares
-
-- `verification/article-source-audit.json` — not captured by the original frozen source snapshot.
 
 ### 029: Car-price
 

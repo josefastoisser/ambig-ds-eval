@@ -26,7 +26,7 @@ Two files named `sources/torchmetrics-functional-dice-v1.8.2.browser.py` are his
 
 ## Limits
 
-This validates the **code/prompt export**, not end-to-end execution on reconstructed data. No downloads, source-rule acceptance, preparation runs, container builds, model calls or uploads were performed. The 14 cases listed in [PREPARATION_STATUS.md](PREPARATION_STATUS.md) additionally require historical locked intermediate material. Other source/screening/raw-input gates also remain in the original builders. Source hashes do not establish present-day access permission or current host availability.
+This validates the **code/prompt export**, not end-to-end execution on reconstructed data. No downloads, source-rule acceptance, preparation runs, container builds, model calls or uploads were performed. The 13 cases listed in [PREPARATION_STATUS.md](PREPARATION_STATUS.md) additionally require historical locked intermediate material. Other source/screening/raw-input gates also remain in the original builders. Source hashes do not establish present-day access permission or current host availability.
 
 Most files were copied from the verified 50-case snapshot; missing FLARES case-local construction code and non-observational receipts/gate records were additionally copied from the original working tree, with hashes recorded. Existing research files and inventories were not modified; release files are independent copies with no links back to research data.
 
