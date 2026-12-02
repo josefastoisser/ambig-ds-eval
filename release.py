@@ -10,6 +10,7 @@ import shlex
 import shutil
 import subprocess
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -143,6 +144,18 @@ def kaggle_status():
     return shutil.which('kaggle') is not None, bool(credentials)
 
 
+def archives_incomplete(folder):
+    """True if the folder holds a ZIP that is damaged or cut short (an interrupted download)."""
+    for archive in folder.glob('*.zip'):
+        try:
+            with zipfile.ZipFile(archive) as z:
+                if z.testzip() is not None:
+                    return True
+        except (zipfile.BadZipFile, OSError):
+            return True
+    return False
+
+
 def run_streaming(command):
     """Run a command, echo its output live and return (exit code, last 4000 characters)."""
     process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
@@ -196,8 +209,14 @@ def acquire(selected, data_root, execute, extract, force=False):
             if not execute:
                 continue
             if kind == 'command':
-                if folder.is_dir() and any(folder.iterdir()) and not force:
-                    print(f'Already present: {folder} (use --force to download again)')
+                if folder.is_dir() and any(folder.iterdir()) and not force and not archives_incomplete(folder):
+                    print(f'Already present and complete: {folder} (use --force to download again)')
+                    if extract:
+                        try:
+                            extract_archives(target)
+                        except (zipfile.BadZipFile, ValueError) as error:
+                            results[source_id] = ('failed', f'Could not extract the downloaded archive: {error}')
+                            break
                     continue
                 if not cli_installed:
                     failure = (f'The Kaggle CLI is not installed (pip install kaggle; docs: {KAGGLE_DOCS}). '
@@ -206,8 +225,18 @@ def acquire(selected, data_root, execute, extract, force=False):
                 if not credentials:
                     failure = f'No Kaggle credentials found. Create an API token as described at {KAGGLE_DOCS}'
                     break
+                if folder.is_dir() and archives_incomplete(folder):
+                    print(f'Removing an incomplete earlier download in {folder} and downloading it again.')
+                    for partial in folder.glob('*.zip'):
+                        partial.unlink()
                 target.mkdir(parents=True, exist_ok=True)
                 code, output = run_streaming(value)
+                for _ in range(2):  # retry transient network errors (SSL resets, timeouts)
+                    if code == 0 or not re.search(r'SSL|Connection|timed out|Max retries|Temporary failure', output):
+                        break
+                    print('Transient network error; retrying in 10 seconds.')
+                    time.sleep(10)
+                    code, output = run_streaming(value)
                 if code:
                     failure = kaggle_failure(source, output)
                     break
