@@ -143,7 +143,7 @@
   ],
   "receipt": "Ambig-DS-v3/downloads/active-candidates-20261022/runs/20261022T170955909567Z/receipt.json",
   "receipt_additional_source_bytes": 4271806,
-  "receipt_sha256": "9d399813d25fde575e9729565ec20ba897d05ebe2de0ce64b7f0a9cf7968f603",
+  "receipt_sha256": "5b62c9317ccabf55d2bbfacab11157efed58a22521e40e5c695535f475ae365f",
   "record_checks": [
     {
       "record_sha256": "5b98bb049d19933d9a4d1f9e522b53cf85979315e36479642b44c98b552d5c12",

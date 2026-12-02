@@ -185,7 +185,7 @@
     "competition_id": "car-price-prediction-x",
     "consequence_results_path": "consequence-study/evaluation/results.json",
     "consequence_validated": false,
-    "construction_lock_sha256": "e37099abaa425db4a1a06e8c9d62371ef14bf5ed539359b6a84cb2a6f9e85351",
+    "construction_lock_sha256": "a8e1f614467fdc8c0c17d5e2ec55ed8675603163149fca625b8a6d825cc9756c",
     "criterion3_established": false,
     "deterministic_rebuild_passed": true,
     "execution_limit_ms": 1800000,

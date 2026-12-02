@@ -22,33 +22,33 @@
   "verification_execution": [
     {
       "command": [
-        "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/.venv/bin/python",
-        "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/widsdatathon2025/decision-64861831f0b474a4cd4b/verify.py",
+        "/home/user/Documents/repos/naturalistic_ambiguity_dataset/.venv/bin/python",
+        "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/widsdatathon2025/decision-64861831f0b474a4cd4b/verify.py",
         "--root",
-        "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/widsdatathon2025/decision-64861831f0b474a4cd4b/packages-final"
+        "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/widsdatathon2025/decision-64861831f0b474a4cd4b/packages-final"
       ],
       "exit_code": 0,
       "seconds": 3.6487317920546047,
-      "log": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/widsdatathon2025/decision-64861831f0b474a4cd4b/verification/qc-20261018/1.log"
+      "log": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/widsdatathon2025/decision-64861831f0b474a4cd4b/verification/qc-20261018/1.log"
     },
     {
       "command": [
         "node",
-        "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/widsdatathon2025/decision-64861831f0b474a4cd4b/packages-final/run.mjs",
+        "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/widsdatathon2025/decision-64861831f0b474a4cd4b/packages-final/run.mjs",
         "--check"
       ],
       "exit_code": 0,
       "seconds": 7.604519958025776,
-      "log": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/widsdatathon2025/decision-64861831f0b474a4cd4b/verification/qc-20261018/2.log"
+      "log": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/widsdatathon2025/decision-64861831f0b474a4cd4b/verification/qc-20261018/2.log"
     },
     {
       "command": [
-        "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/.venv/bin/python",
-        "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/widsdatathon2025/decision-64861831f0b474a4cd4b/finalize.py"
+        "/home/user/Documents/repos/naturalistic_ambiguity_dataset/.venv/bin/python",
+        "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/widsdatathon2025/decision-64861831f0b474a4cd4b/finalize.py"
       ],
       "exit_code": 0,
       "seconds": 3.1430837090010755,
-      "log": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/widsdatathon2025/decision-64861831f0b474a4cd4b/verification/qc-20261018/3.log"
+      "log": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/widsdatathon2025/decision-64861831f0b474a4cd4b/verification/qc-20261018/3.log"
     }
   ],
   "corrections": [

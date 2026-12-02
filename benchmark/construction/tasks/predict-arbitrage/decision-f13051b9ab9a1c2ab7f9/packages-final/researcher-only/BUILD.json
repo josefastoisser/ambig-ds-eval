@@ -41,7 +41,7 @@
     "grader.py": "05de88faeb3da2b03f236ef25fef20d2e0f676f6b517f9c7db8dac21758d4527",
     "prepare.py": "c8b5c118cfaf54661b001d94a5b2fe2a43d480103812932517b811df4b55df37",
     "raw.lock.json": "e253c4afae8c44c8bb4135e17f0497e9dbfda3fd266d643bc6db1e26c89bdeb6",
-    "sources.lock.json": "e52eec22777c834c1b439e93a2eed52e1bf0e971caa1213d6ee53edb77c1c4f9",
+    "sources.lock.json": "36e8bd6f317d894e1be44cadf2c42e2c47de727380f7d36bfc34d5887a481b6c",
     "sources/web-recovery.json": "01b67bb55dfc945109c87c276f503aa55bddbe6e7478847ed5ab899ec1094db5",
     "verify.py": "1141421f467185418133d48e8e49864cbdcbc8716a7f057eecfd1daf364571ac"
   },
@@ -106,7 +106,7 @@
     "baseline-plan.json": "b09ebf24d76b4359186722d35e989cc50a1f35dac3155c42174061b6b7ad4be7",
     "case-card.json": "60d0bbdff8d04b9d30d0d9be92fadf4a19c34f87212ef0494c29de68fa024b5a",
     "data-audit.json": "609edd9e322fcce7d3aefcf2ced234b454c7ef84dd67877682b01d4ba8629bbb",
-    "sources.json": "e52eec22777c834c1b439e93a2eed52e1bf0e971caa1213d6ee53edb77c1c4f9",
+    "sources.json": "36e8bd6f317d894e1be44cadf2c42e2c47de727380f7d36bfc34d5887a481b6c",
     "splits.json": "500be236cf53a82609f28fa8cfede03be6e784e5893d5d6df6d2cbbaac1bfec1"
   },
   "seed": 2026

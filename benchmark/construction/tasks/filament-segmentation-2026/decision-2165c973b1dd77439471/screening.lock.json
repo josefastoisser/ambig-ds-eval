@@ -10,19 +10,19 @@
     {
       "kind": "screening",
       "path": "manifest.json",
-      "sha256": "bb309df02f5d606565b7e97e230d03e5b9142518de37f4ce4a3f31fbf3b454e4",
+      "sha256": "e8c6fa78fc093176df94bb2da3de3054f5ec02dbb8a9cfac3458abd235339d08",
       "snapshot": "sources/screening/manifest.json"
     },
     {
       "kind": "screening",
       "path": "preparation_queues/specify.json",
-      "sha256": "41d738deffee20d35201b09430a9cbc88a00a40bbd47fed21cee79488ef5f853",
+      "sha256": "03156809f53a078dad5e3b523ef260058dae59882a98de5e42539eedb01aa402",
       "snapshot": "sources/screening/preparation_queues/specify.json"
     },
     {
       "kind": "screening",
       "path": "preparation_queues/summary.json",
-      "sha256": "689ce0a515c7b9f07150aa2bf5ebd3f582f97e5ac728932a447fdd57e4bdcbb5",
+      "sha256": "5e7f8db3137093aba90557e3e08bee218bda584211dcc7de06a07cf55335927b",
       "snapshot": "sources/screening/preparation_queues/summary.json"
     },
     {

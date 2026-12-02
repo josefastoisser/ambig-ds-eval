@@ -68,7 +68,7 @@
     "snapshot": "sources/01-active_preparation_queue.json"
   },
   "Ambig-DS-v3/RQ1/reports/next-2024-crossover-20261022/agent_prompts/01_flares.txt": {
-    "sha256": "275c5b5007d38c894a9039961d714c8df92a099544b87dc0155fe681faf3c826",
+    "sha256": "b77383306f5bceb8da733a050f68270c23b6724e058cade9eee243141417a101",
     "snapshot": "sources/00-01_flares.txt"
   },
   "Ambig-DS-v3/RQ1/reports/next-2024-crossover-20261022/cards/01_copy-of-flares-identification.json": {
@@ -76,7 +76,7 @@
     "snapshot": "sources/02-01_copy-of-flares-identification.json"
   },
   "Ambig-DS-v3/RQ1/reports/ten-crossover-plan-20261022/TEN_CASE_QUEUE.json": {
-    "sha256": "c04dc6b32a8c415f4ab453831b9620e838240e83f9ad09fc3aae71df9b807cd1",
+    "sha256": "11ba927e7a2eba12a118dfb0d9f1fddb977ac8b388cab9860d10d685092d31d8",
     "snapshot": "sources/06-TEN_CASE_QUEUE.json"
   },
   "Ambig-DS-v3/RQ1/reports/ten-crossover-plan-20261022/shard_ranked_second/findings.json": {
@@ -88,23 +88,23 @@
     "snapshot": "sources/09-TASK_PACKAGE_CONTRACT.md"
   },
   "Ambig-DS-v3/downloads/active-candidates-20261022/runs/20261022T162946479288Z/receipt.json": {
-    "sha256": "d5acdeb49377e4d011dcc564a7119393feabf352a27e16896c6f32c94cc6b7df",
+    "sha256": "aa53235edbf50fc70fed4f9d21f404059f7784cf113a21e885e6008ad6cc4827",
     "snapshot": "sources/10-receipt.json"
   },
   "Ambig-DS-v3/downloads/active-candidates-20261022/runs/20261022T163329529471Z/completed-files-verification.json": {
-    "sha256": "4256e93c8dbd81f474ca8d079e7e64e4bc54012cdca8094a121e6ca211cc3060",
+    "sha256": "226d85aef2d17db3f8bbe72880cd2fca209a6b213ff0f355044553159266a67b",
     "snapshot": "sources/12-completed-files-verification.json"
   },
   "Ambig-DS-v3/downloads/active-candidates-20261022/runs/20261022T163329529471Z/receipt.json": {
-    "sha256": "2d46bab15842173d157e71de44694a696c2406645c62f8c66cc3669e92508985",
+    "sha256": "742ee76016928d3705b614369e0d20b16f7af2385234fe837093bfc454ee4d9d",
     "snapshot": "sources/11-receipt.json"
   },
   "Ambig-DS-v3/downloads/active-candidates-20261022/runs/20261022T170955909567Z/final-verification.json": {
-    "sha256": "4cce1e3c46baf9b84bd8af09ad75c806dd9637e1037888f77450c03ec54e85d6",
+    "sha256": "3b7e0451204e9a8e3050abef5deadc7c294bf81cac1a8a98dadadade0d816688",
     "snapshot": "sources/14-final-verification.json"
   },
   "Ambig-DS-v3/downloads/active-candidates-20261022/runs/20261022T170955909567Z/receipt.json": {
-    "sha256": "9d399813d25fde575e9729565ec20ba897d05ebe2de0ce64b7f0a9cf7968f603",
+    "sha256": "5b62c9317ccabf55d2bbfacab11157efed58a22521e40e5c695535f475ae365f",
     "snapshot": "sources/13-receipt.json"
   }
 }

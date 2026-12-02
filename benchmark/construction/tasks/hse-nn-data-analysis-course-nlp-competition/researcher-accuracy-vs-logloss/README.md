@@ -34,8 +34,8 @@ There are 537,135 normalized question nodes, 200,336 components, and a largest c
 `packages-final/` is the canonical matched build: one public tree, Ambiguous/A/B prompts, manifests, private labels, separate grader entry points, answerer cards, researcher split audit/membership and native RQ2 adapter. Private assets, source debate and alternate prompts are excluded from agent workspaces. Grading always saves both structured rule results plus artifact hash and scenario in the native private sidecar.
 
 ```bash
-case_dir=/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/hse-nn-data-analysis-course-nlp-competition/researcher-accuracy-vs-logloss
-v3=/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3
+case_dir=/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/hse-nn-data-analysis-course-nlp-competition/researcher-accuracy-vs-logloss
+v3=/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3
 "$v3/.venv-ts-preparation/bin/python" "$case_dir/prepare.py" --output "$case_dir/fresh-build" --seed 2026
 node "$case_dir/packages-final/run.mjs" --check
 node "$case_dir/packages-final/run.mjs" --package ambig --scenario A --dry-run

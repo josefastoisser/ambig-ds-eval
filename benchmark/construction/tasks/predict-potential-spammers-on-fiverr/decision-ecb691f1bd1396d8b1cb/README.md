@@ -124,12 +124,12 @@ Evidence records:
 From any working directory:
 
 ```bash
-case_dir=/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/predict-potential-spammers-on-fiverr/decision-ecb691f1bd1396d8b1cb
+case_dir=/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/predict-potential-spammers-on-fiverr/decision-ecb691f1bd1396d8b1cb
 
 # Use fresh output/report paths; existing builds and experiments are refused.
 python3 "$case_dir/prepare.py" --group-id decision-ecb691f1bd1396d8b1cb --seed 2026 \
-  --screening-run /Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/screening-2022-2023-sol-next-2577-20261102T102718Z \
-  --raw-data /Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/data/downloads-2022-2023/predict-potential-spammers-on-fiverr/predict-potential-spammers-on-fiverr.zip \
+  --screening-run /home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/screening-2022-2023-sol-next-2577-20261102T102718Z \
+  --raw-data /home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/data/downloads-2022-2023/predict-potential-spammers-on-fiverr/predict-potential-spammers-on-fiverr.zip \
   --output "$case_dir/verification-temporary/rebuild-manual"
 python3 "$case_dir/verify.py" --reproduce --report "$case_dir/verification/recheck-manual.json"
 node "$case_dir/packages-final/run.mjs" --check

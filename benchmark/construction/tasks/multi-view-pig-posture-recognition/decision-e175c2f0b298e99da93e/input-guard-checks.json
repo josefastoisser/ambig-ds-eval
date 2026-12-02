@@ -18,7 +18,7 @@
     },
     "changed-evidence": {
       "rejected": true,
-      "error": "ValueError: Frozen evidence changed: /Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/multi-view-pig-posture-recognition/decision-e175c2f0b298e99da93e/verification-temporary/guards-i18v8i_v/screening/stage2/competitions/multi-view-pig-posture-recognition/evidence/decision-e175c2f0b298e99da93e.json"
+      "error": "ValueError: Frozen evidence changed: /home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/multi-view-pig-posture-recognition/decision-e175c2f0b298e99da93e/verification-temporary/guards-i18v8i_v/screening/stage2/competitions/multi-view-pig-posture-recognition/evidence/decision-e175c2f0b298e99da93e.json"
     },
     "changed-construction": {
       "rejected": true,

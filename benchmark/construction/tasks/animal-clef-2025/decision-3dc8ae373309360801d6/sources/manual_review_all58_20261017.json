@@ -1,7 +1,7 @@
 {
   "audit_date": "2026-10-17",
   "scope": "All 58 saved Stage 3 assessments in final-catchup, their assembled source evidence, and selected primary-source checks. Preparation recommendation only; no task data downloaded, packages prepared, or model experiments run.",
-  "batch": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2025-new-after-first-748-20261017T094245Z-final-catchup",
+  "batch": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2025-new-after-first-748-20261017T094245Z-final-catchup",
   "stage3_count": 58,
   "competition_count": 18,
   "coverage_validation": "All 58 existing assessment IDs represented exactly once; no extra or missing group IDs.",

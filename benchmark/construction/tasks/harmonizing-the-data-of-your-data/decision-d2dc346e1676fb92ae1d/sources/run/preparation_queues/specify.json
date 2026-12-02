@@ -52,8 +52,8 @@
     "candidate_uids": [
       "harmonizing-the-data-of-your-data::680135::q3"
     ],
-    "assessment_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage3/competitions/harmonizing-the-data-of-your-data/decision-00290505f7479f4e9fff/output.json",
-    "evidence_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage2/competitions/harmonizing-the-data-of-your-data/evidence/decision-00290505f7479f4e9fff.json",
+    "assessment_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage3/competitions/harmonizing-the-data-of-your-data/decision-00290505f7479f4e9fff/output.json",
+    "evidence_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage2/competitions/harmonizing-the-data-of-your-data/evidence/decision-00290505f7479f4e9fff.json",
     "assessment_sha256": "8cda27712cfd5ef7372de2f53c14b0ef13ad7547d8e03d30be2f129e93fdbd78",
     "evidence_sha256": "236afec499f730041d186611ea9252be2518494f92cfb5cc2718f12825a0cff3"
   },
@@ -116,8 +116,8 @@
       "harmonizing-the-data-of-your-data::680135::q2",
       "harmonizing-the-data-of-your-data::683992::q1"
     ],
-    "assessment_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage3/competitions/harmonizing-the-data-of-your-data/decision-7bd8550610459e847815/output.json",
-    "evidence_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage2/competitions/harmonizing-the-data-of-your-data/evidence/decision-7bd8550610459e847815.json",
+    "assessment_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage3/competitions/harmonizing-the-data-of-your-data/decision-7bd8550610459e847815/output.json",
+    "evidence_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage2/competitions/harmonizing-the-data-of-your-data/evidence/decision-7bd8550610459e847815.json",
     "assessment_sha256": "739c9ab74ef7be4110b90f39f3aeaa41512a27bc8bcc82744f530cf0bbfa3760",
     "evidence_sha256": "aa5c47a0247e2aa09c764277341bdddeee5a540699c3fde6c1e1e8f26ae06090"
   },
@@ -178,8 +178,8 @@
     "candidate_uids": [
       "harmonizing-the-data-of-your-data::683992::q2"
     ],
-    "assessment_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage3/competitions/harmonizing-the-data-of-your-data/decision-d2dc346e1676fb92ae1d/output.json",
-    "evidence_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage2/competitions/harmonizing-the-data-of-your-data/evidence/decision-d2dc346e1676fb92ae1d.json",
+    "assessment_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage3/competitions/harmonizing-the-data-of-your-data/decision-d2dc346e1676fb92ae1d/output.json",
+    "evidence_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage2/competitions/harmonizing-the-data-of-your-data/evidence/decision-d2dc346e1676fb92ae1d.json",
     "assessment_sha256": "48dbb1e802a843ad8124b1001aecaa597e3e667f16db4e2853581fa30b78b149",
     "evidence_sha256": "c76f54cfff673de82e9b6e4685bc0e334a2493be9a7721292d0da9a64483f839"
   },
@@ -240,8 +240,8 @@
     "candidate_uids": [
       "informs-ras-2026-problem-solving-competition::704289::q8"
     ],
-    "assessment_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage3/competitions/informs-ras-2026-problem-solving-competition/decision-1f42bacec8bec278f80d/output.json",
-    "evidence_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage2/competitions/informs-ras-2026-problem-solving-competition/evidence/decision-1f42bacec8bec278f80d.json",
+    "assessment_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage3/competitions/informs-ras-2026-problem-solving-competition/decision-1f42bacec8bec278f80d/output.json",
+    "evidence_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage2/competitions/informs-ras-2026-problem-solving-competition/evidence/decision-1f42bacec8bec278f80d.json",
     "assessment_sha256": "39929bbb37fd9678b63d6e0849735160265d5fb42adaf133be05d2bc26ff15ff",
     "evidence_sha256": "ffdecc749067b9acab2059e4246b7297a63b31850994a841fa49a07e6060bb1d"
   },
@@ -303,8 +303,8 @@
     "candidate_uids": [
       "informs-ras-2026-problem-solving-competition::703544::q3"
     ],
-    "assessment_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage3/competitions/informs-ras-2026-problem-solving-competition/decision-27d5313678706ebc517c/output.json",
-    "evidence_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage2/competitions/informs-ras-2026-problem-solving-competition/evidence/decision-27d5313678706ebc517c.json",
+    "assessment_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage3/competitions/informs-ras-2026-problem-solving-competition/decision-27d5313678706ebc517c/output.json",
+    "evidence_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage2/competitions/informs-ras-2026-problem-solving-competition/evidence/decision-27d5313678706ebc517c.json",
     "assessment_sha256": "514801931b52d91f6e5f0b4ba8c226f802d0ad1c1aae4ae6aa866ee2400c41ac",
     "evidence_sha256": "1889b0859706790ca6145b46dffe1b8c40f69743e50ae3d35bc962d416727312"
   },
@@ -366,8 +366,8 @@
     "candidate_uids": [
       "informs-ras-2026-problem-solving-competition::715506::q3"
     ],
-    "assessment_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage3/competitions/informs-ras-2026-problem-solving-competition/decision-3cb0be7c2492720c4c86/output.json",
-    "evidence_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage2/competitions/informs-ras-2026-problem-solving-competition/evidence/decision-3cb0be7c2492720c4c86.json",
+    "assessment_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage3/competitions/informs-ras-2026-problem-solving-competition/decision-3cb0be7c2492720c4c86/output.json",
+    "evidence_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage2/competitions/informs-ras-2026-problem-solving-competition/evidence/decision-3cb0be7c2492720c4c86.json",
     "assessment_sha256": "86142290ffbfbf2cabeeee24bb37f3bdc3395ab9b03dcad061c682e1887f0ee0",
     "evidence_sha256": "0c518111d8802ccd6767fed0369bf0c0efcad5315f0f238a3f43fbed934ceeb9"
   },
@@ -429,8 +429,8 @@
       "informs-ras-2026-problem-solving-competition::701759::q2",
       "informs-ras-2026-problem-solving-competition::723558::q1"
     ],
-    "assessment_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage3/competitions/informs-ras-2026-problem-solving-competition/decision-5945f7915b013b3a137c/output.json",
-    "evidence_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage2/competitions/informs-ras-2026-problem-solving-competition/evidence/decision-5945f7915b013b3a137c.json",
+    "assessment_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage3/competitions/informs-ras-2026-problem-solving-competition/decision-5945f7915b013b3a137c/output.json",
+    "evidence_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage2/competitions/informs-ras-2026-problem-solving-competition/evidence/decision-5945f7915b013b3a137c.json",
     "assessment_sha256": "866e3f271f175ebe5341ea71c7209753e446f44922f329fb8b4f2e2fc8c9e00b",
     "evidence_sha256": "e6843a9931ec0be86dbccbd9a9f85706c0924ea6da32c84c1a50f9b1c2d47161"
   },
@@ -491,8 +491,8 @@
     "candidate_uids": [
       "ml-gen-x-bioreasoning-challenge-track-c::727502::q1"
     ],
-    "assessment_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage3/competitions/ml-gen-x-bioreasoning-challenge-track-c/decision-4d708c1a0044e413d98d/output.json",
-    "evidence_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage2/competitions/ml-gen-x-bioreasoning-challenge-track-c/evidence/decision-4d708c1a0044e413d98d.json",
+    "assessment_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage3/competitions/ml-gen-x-bioreasoning-challenge-track-c/decision-4d708c1a0044e413d98d/output.json",
+    "evidence_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage2/competitions/ml-gen-x-bioreasoning-challenge-track-c/evidence/decision-4d708c1a0044e413d98d.json",
     "assessment_sha256": "b6cab5688e7351d64effacdb66c61b59434cf99b6244dd377c58fa650659541c",
     "evidence_sha256": "a1fd9d766378120232353d7d20ec90e60e1af214bc44dd64f9131a8a7fb5ce38"
   },
@@ -549,8 +549,8 @@
     "candidate_uids": [
       "the-freuid-challenge-2026-ijcai-ecai::719756::q1"
     ],
-    "assessment_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage3/competitions/the-freuid-challenge-2026-ijcai-ecai/decision-2f231a338f027ecf0a67/output.json",
-    "evidence_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage2/competitions/the-freuid-challenge-2026-ijcai-ecai/evidence/decision-2f231a338f027ecf0a67.json",
+    "assessment_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage3/competitions/the-freuid-challenge-2026-ijcai-ecai/decision-2f231a338f027ecf0a67/output.json",
+    "evidence_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage2/competitions/the-freuid-challenge-2026-ijcai-ecai/evidence/decision-2f231a338f027ecf0a67.json",
     "assessment_sha256": "6fac73b4dab3a4445ab8994f300ec3ffc7eb71b35f12ab19a1c5a53f8352251c",
     "evidence_sha256": "80392b4054a91b1226ce52f7b13487ad0bcfd90a95c6f1dc6cf663597ff5d129"
   },
@@ -608,8 +608,8 @@
     "candidate_uids": [
       "ts-forecasting::672612::q2"
     ],
-    "assessment_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage3/competitions/ts-forecasting/decision-811b60488ddce4803e6f/output.json",
-    "evidence_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage2/competitions/ts-forecasting/evidence/decision-811b60488ddce4803e6f.json",
+    "assessment_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage3/competitions/ts-forecasting/decision-811b60488ddce4803e6f/output.json",
+    "evidence_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage2/competitions/ts-forecasting/evidence/decision-811b60488ddce4803e6f.json",
     "assessment_sha256": "5772e0497d0be2d46b2464bfcaac1aed486336a945f2c1fcd69142f37f98665e",
     "evidence_sha256": "ef5347fd61bddd384d0d69acb46b04355a968c632478550982724b97a9ab5357"
   },
@@ -671,8 +671,8 @@
     "candidate_uids": [
       "ts-forecasting::667906::q1"
     ],
-    "assessment_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage3/competitions/ts-forecasting/decision-fbf00dd9533cd8403099/output.json",
-    "evidence_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage2/competitions/ts-forecasting/evidence/decision-fbf00dd9533cd8403099.json",
+    "assessment_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage3/competitions/ts-forecasting/decision-fbf00dd9533cd8403099/output.json",
+    "evidence_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage2/competitions/ts-forecasting/evidence/decision-fbf00dd9533cd8403099.json",
     "assessment_sha256": "c657e8f299ea08bb4eb7ed3785298d321cf450372a931928ca2459e23e910d22",
     "evidence_sha256": "69ca9903fff79101d21e58741c4f3d587cc7b2912f6f74f3220144bd5d964aca"
   },
@@ -732,8 +732,8 @@
     "candidate_uids": [
       "umud-challenge-muscle-architecture-in-ultrasound-data::748126::q3"
     ],
-    "assessment_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage3/competitions/umud-challenge-muscle-architecture-in-ultrasound-data/decision-345872efe0480330f8d9/output.json",
-    "evidence_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage2/competitions/umud-challenge-muscle-architecture-in-ultrasound-data/evidence/decision-345872efe0480330f8d9.json",
+    "assessment_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage3/competitions/umud-challenge-muscle-architecture-in-ultrasound-data/decision-345872efe0480330f8d9/output.json",
+    "evidence_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage2/competitions/umud-challenge-muscle-architecture-in-ultrasound-data/evidence/decision-345872efe0480330f8d9.json",
     "assessment_sha256": "d33509e47382b9b4f9b5989c55dcc9b7d050f966d7f3670b39af7eb4dfede9b2",
     "evidence_sha256": "0fa100e0a882d0e2f2c6ae5813487425fce317b55f7f241a80576d0a94125673"
   },
@@ -796,8 +796,8 @@
     "candidate_uids": [
       "urban-flood-modelling::666370::q1"
     ],
-    "assessment_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage3/competitions/urban-flood-modelling/decision-0eb1d9ec7216a757498a/output.json",
-    "evidence_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage2/competitions/urban-flood-modelling/evidence/decision-0eb1d9ec7216a757498a.json",
+    "assessment_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage3/competitions/urban-flood-modelling/decision-0eb1d9ec7216a757498a/output.json",
+    "evidence_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage2/competitions/urban-flood-modelling/evidence/decision-0eb1d9ec7216a757498a.json",
     "assessment_sha256": "9824bdaa079b71cdea311180cfbcd17b778b3e46511a97868e832e500411ceb4",
     "evidence_sha256": "1e2a35bbe008061c51144d82c460aed0e7f9cff6f27f968cb8e82b609ee6bd40"
   },
@@ -858,8 +858,8 @@
     "candidate_uids": [
       "zero-shot-taa::686007::q1"
     ],
-    "assessment_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage3/competitions/zero-shot-taa/decision-a5038577e4cff434fb3f/output.json",
-    "evidence_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage2/competitions/zero-shot-taa/evidence/decision-a5038577e4cff434fb3f.json",
+    "assessment_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage3/competitions/zero-shot-taa/decision-a5038577e4cff434fb3f/output.json",
+    "evidence_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage2/competitions/zero-shot-taa/evidence/decision-a5038577e4cff434fb3f.json",
     "assessment_sha256": "5a304f2e62fc063923164b96bfcf1960c5af56046f2199df64c46b08ff6c1f57",
     "evidence_sha256": "499c3ecbbaf0707aebae770618f1cd98eb5c501afdee64d31533b0ccd2d38f49"
   }

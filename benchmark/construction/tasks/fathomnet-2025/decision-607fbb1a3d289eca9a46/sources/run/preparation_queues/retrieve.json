@@ -55,8 +55,8 @@
     "candidate_uids": [
       "fathomnet-2025::580144::q2"
     ],
-    "assessment_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2025-recovered-639-sol-20261018T100311Z/stage3/competitions/fathomnet-2025/decision-607fbb1a3d289eca9a46/output.json",
-    "evidence_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2025-recovered-639-sol-20261018T100311Z/stage2/competitions/fathomnet-2025/evidence/decision-607fbb1a3d289eca9a46.json",
+    "assessment_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2025-recovered-639-sol-20261018T100311Z/stage3/competitions/fathomnet-2025/decision-607fbb1a3d289eca9a46/output.json",
+    "evidence_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2025-recovered-639-sol-20261018T100311Z/stage2/competitions/fathomnet-2025/evidence/decision-607fbb1a3d289eca9a46.json",
     "assessment_sha256": "16cfbf1a2b9e1394a1ff1ae967463f54d51d9d0c6354911484be311a8e668531",
     "evidence_sha256": "842d58ebe2722dfa9040970d2b56a231b978f6bc4e2eb1eb88af3bd53f086525"
   },
@@ -113,8 +113,8 @@
     "candidate_uids": [
       "gen-challenge-u-me-workshop-iccv-25::588920::q1"
     ],
-    "assessment_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2025-recovered-639-sol-20261018T100311Z/stage3/competitions/gen-challenge-u-me-workshop-iccv-25/decision-5db8f16ce8784e14ce74/output.json",
-    "evidence_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2025-recovered-639-sol-20261018T100311Z/stage2/competitions/gen-challenge-u-me-workshop-iccv-25/evidence/decision-5db8f16ce8784e14ce74.json",
+    "assessment_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2025-recovered-639-sol-20261018T100311Z/stage3/competitions/gen-challenge-u-me-workshop-iccv-25/decision-5db8f16ce8784e14ce74/output.json",
+    "evidence_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2025-recovered-639-sol-20261018T100311Z/stage2/competitions/gen-challenge-u-me-workshop-iccv-25/evidence/decision-5db8f16ce8784e14ce74.json",
     "assessment_sha256": "33f79d85a157a0f02c694a27d2968568ed74c6be7decc7c8ffbf79156e5c18e3",
     "evidence_sha256": "03cc060a8dfeaec4c72e86b0ae7770ddd6265988c322b212dee8ff6e97bbeadf"
   },
@@ -172,8 +172,8 @@
     "candidate_uids": [
       "whisper-2025-isa-seg-phase-1::591583::q1"
     ],
-    "assessment_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2025-recovered-639-sol-20261018T100311Z/stage3/competitions/whisper-2025-isa-seg-phase-1/decision-a314f901005a20588490/output.json",
-    "evidence_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2025-recovered-639-sol-20261018T100311Z/stage2/competitions/whisper-2025-isa-seg-phase-1/evidence/decision-a314f901005a20588490.json",
+    "assessment_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2025-recovered-639-sol-20261018T100311Z/stage3/competitions/whisper-2025-isa-seg-phase-1/decision-a314f901005a20588490/output.json",
+    "evidence_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2025-recovered-639-sol-20261018T100311Z/stage2/competitions/whisper-2025-isa-seg-phase-1/evidence/decision-a314f901005a20588490.json",
     "assessment_sha256": "851ce64c54d88393cd147a023b6e037eef84c4b7eb4c23eed2c7e1a124e22319",
     "evidence_sha256": "4a5384a9af2581bf972e45411ef2b57bb45d6928cb003a9e06399e91455c1ee1"
   }

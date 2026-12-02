@@ -27,17 +27,17 @@
   "source_assets": {
     "mobility_data.parquet": {
       "bytes": 3049987068,
-      "path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/downloads/active-candidates-20261022/payloads/alt-score-data-science-competition/kaggle/d61bce89e005e5c10e28617ad58fd451b8fba0df1d256659f8b8a5bccf9937e1/mobility_data.parquet",
+      "path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/downloads/active-candidates-20261022/payloads/alt-score-data-science-competition/kaggle/d61bce89e005e5c10e28617ad58fd451b8fba0df1d256659f8b8a5bccf9937e1/mobility_data.parquet",
       "sha256": "5d84b04ed597599c019591ed4fa96d43afa64c43aa3e6c43707b009da55e5ac4"
     },
     "test.csv": {
       "bytes": 8709,
-      "path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/downloads/active-candidates-20261022/payloads/alt-score-data-science-competition/kaggle/782d79f00279263becae3871b52c5004eca3c22fd3099df654916c032854a946/test.csv",
+      "path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/downloads/active-candidates-20261022/payloads/alt-score-data-science-competition/kaggle/782d79f00279263becae3871b52c5004eca3c22fd3099df654916c032854a946/test.csv",
       "sha256": "92c4b4bc114eb0db7a73f1a041ba69129f976a0cac272935a5f624f8a2d1fc70"
     },
     "train.csv": {
       "bytes": 17484,
-      "path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/downloads/active-candidates-20261022/payloads/alt-score-data-science-competition/kaggle/aab7bcdfffe602f48d56c3de3bdaadd44b2fb204c1d7ebd100468b7fd06149d5/train.csv",
+      "path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/downloads/active-candidates-20261022/payloads/alt-score-data-science-competition/kaggle/aab7bcdfffe602f48d56c3de3bdaadd44b2fb204c1d7ebd100468b7fd06149d5/train.csv",
       "sha256": "3cbb821a5a2b13b00e7c6270da73e6562746c8085328cde1e6f97cfe370595dc"
     }
   }

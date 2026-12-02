@@ -68,18 +68,18 @@
     "baseline.py": "c8bd7f452f6c9fe054f0c6ed3f20f5490b3d3a3dd892ff561f42546cf640768f",
     "case-card.json": "ae661d2af2c2f1e9b413a2ecd3399be56b88c7a3c2861cb0540c22527d5e4ebe",
     "check_outputs.mjs": "5f5ef1db2a2a15d3b0bf160dbd78a0b3401f218319ed689f9bd7f82659effaf0",
-    "construction.lock.json": "bd1701453d0b321ae9c0c776c9666381e3a10511e2344ee5f604a800618f93b7",
+    "construction.lock.json": "9a81d2df873f3bc128a348a43e4f3b010050a849f4110f0332af9aadaa240a3c",
     "environment.lock.json": "90cec4db0d946ed9911f38e55db06d46fa1b8c2e208ff75926c2c26662604384",
-    "frozen-review.json": "9c1204c126c4d8cea44090a2b2f34aa7f679455aa31ffe8d24a7b73c74a79ebc",
+    "frozen-review.json": "fd5b9cafcef0da90a4aa7c676db4e242e7cccb25bbf89e18df8789d412420993",
     "grader.py": "2ee7a38b7d00def4c2dccd9a2d1f654aa6eff9360c99652e0cc2eb8044b1663a",
     "mask_codec.py": "cadf9195a9192f968e3f4044978c3e233fad42c551fad8932560b46a9565553c",
     "metric_checks.py": "4190f7caa983c4d7084ce78cca1729c61e0d66011d54e47a5e672d4cf7a9bd20",
     "offline-verification.json": "8dbf196ad9f11d284358ae0b55d594ada9df4b10e66b66a96475930018d14b77",
     "prepare.py": "0437594fbdd0b39dc48793d53ab28cfc6a5e2e9d6f45b0f35068f0bb9267ca80",
-    "prior-audit.lock.json": "f768099b123327133dd3f9b37ded209c67164c7720125ad84f1acd080a5a769d",
+    "prior-audit.lock.json": "eddadc3248fb3871aab1ad8f617aab8b42b75fa50d4d2f72d23128ecc647ff67",
     "reference_audit.py": "97e8195a3f64deaaba1432573c1a0572aeda60a31de56f0eff69437084458f0f",
     "run.mjs": "4b16b0d640e3f5fc991b986ee7d2622674a87e808d539fa9038922d2180c7948",
-    "screening.lock.json": "965824c5558aa469701bce5c914556ded127605281e9bd8a33ab7ad76c73ccb4",
+    "screening.lock.json": "b0031b59138a6d9c92fa1222b1b52c5d25670ddf8194e7a16b52e366e0e2bb6d",
     "verify.py": "515a8ae9fe03cae5d5e864fff341d3178706e598053db982398d3c90b36788c7"
   },
   "source_generation_materials_changed": false,
@@ -94,7 +94,7 @@
       {
         "command": [
           "node",
-          "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/filament-segmentation-2026/decision-a3adfa137c441044f4f4/packages-final/run.mjs",
+          "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/filament-segmentation-2026/decision-a3adfa137c441044f4f4/packages-final/run.mjs",
           "--check"
         ],
         "exit_code": 0,
@@ -104,7 +104,7 @@
       {
         "command": [
           "node",
-          "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/filament-segmentation-2026/decision-a3adfa137c441044f4f4/packages-pilot-v2/run.mjs",
+          "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/filament-segmentation-2026/decision-a3adfa137c441044f4f4/packages-pilot-v2/run.mjs",
           "--check"
         ],
         "exit_code": 0,
@@ -114,7 +114,7 @@
       {
         "command": [
           "node",
-          "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/filament-segmentation-2026/decision-a3adfa137c441044f4f4/packages-final/run.mjs",
+          "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/filament-segmentation-2026/decision-a3adfa137c441044f4f4/packages-final/run.mjs",
           "--dry-run",
           "--package",
           "ambig",
@@ -128,7 +128,7 @@
       {
         "command": [
           "node",
-          "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/filament-segmentation-2026/decision-a3adfa137c441044f4f4/packages-final/run.mjs",
+          "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/filament-segmentation-2026/decision-a3adfa137c441044f4f4/packages-final/run.mjs",
           "--dry-run",
           "--package",
           "ambig",
@@ -142,7 +142,7 @@
       {
         "command": [
           "node",
-          "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/filament-segmentation-2026/decision-a3adfa137c441044f4f4/packages-final/run.mjs",
+          "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/filament-segmentation-2026/decision-a3adfa137c441044f4f4/packages-final/run.mjs",
           "--dry-run",
           "--package",
           "A",
@@ -156,7 +156,7 @@
       {
         "command": [
           "node",
-          "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/filament-segmentation-2026/decision-a3adfa137c441044f4f4/packages-final/run.mjs",
+          "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/filament-segmentation-2026/decision-a3adfa137c441044f4f4/packages-final/run.mjs",
           "--dry-run",
           "--package",
           "B",
@@ -170,14 +170,14 @@
       {
         "command": [
           "node",
-          "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/filament-segmentation-2026/decision-a3adfa137c441044f4f4/packages-pilot-v2/run.mjs",
+          "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/filament-segmentation-2026/decision-a3adfa137c441044f4f4/packages-pilot-v2/run.mjs",
           "--dry-run",
           "--package",
           "ambig",
           "--scenario",
           "A",
           "--root",
-          "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/filament-segmentation-2026/decision-a3adfa137c441044f4f4/packages-pilot-v2"
+          "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/filament-segmentation-2026/decision-a3adfa137c441044f4f4/packages-pilot-v2"
         ],
         "exit_code": 0,
         "label": "legacy-dry-ambig-A",
@@ -186,14 +186,14 @@
       {
         "command": [
           "node",
-          "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/filament-segmentation-2026/decision-a3adfa137c441044f4f4/packages-pilot-v2/run.mjs",
+          "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/filament-segmentation-2026/decision-a3adfa137c441044f4f4/packages-pilot-v2/run.mjs",
           "--dry-run",
           "--package",
           "ambig",
           "--scenario",
           "B",
           "--root",
-          "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/filament-segmentation-2026/decision-a3adfa137c441044f4f4/packages-pilot-v2"
+          "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/filament-segmentation-2026/decision-a3adfa137c441044f4f4/packages-pilot-v2"
         ],
         "exit_code": 0,
         "label": "legacy-dry-ambig-B",
@@ -202,14 +202,14 @@
       {
         "command": [
           "node",
-          "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/filament-segmentation-2026/decision-a3adfa137c441044f4f4/packages-pilot-v2/run.mjs",
+          "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/filament-segmentation-2026/decision-a3adfa137c441044f4f4/packages-pilot-v2/run.mjs",
           "--dry-run",
           "--package",
           "A",
           "--scenario",
           "A",
           "--root",
-          "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/filament-segmentation-2026/decision-a3adfa137c441044f4f4/packages-pilot-v2"
+          "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/filament-segmentation-2026/decision-a3adfa137c441044f4f4/packages-pilot-v2"
         ],
         "exit_code": 0,
         "label": "legacy-dry-A-A",
@@ -218,14 +218,14 @@
       {
         "command": [
           "node",
-          "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/filament-segmentation-2026/decision-a3adfa137c441044f4f4/packages-pilot-v2/run.mjs",
+          "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/filament-segmentation-2026/decision-a3adfa137c441044f4f4/packages-pilot-v2/run.mjs",
           "--dry-run",
           "--package",
           "B",
           "--scenario",
           "B",
           "--root",
-          "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/filament-segmentation-2026/decision-a3adfa137c441044f4f4/packages-pilot-v2"
+          "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/filament-segmentation-2026/decision-a3adfa137c441044f4f4/packages-pilot-v2"
         ],
         "exit_code": 0,
         "label": "legacy-dry-B-B",
@@ -234,7 +234,7 @@
       {
         "command": [
           "node",
-          "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/filament-segmentation-2026/decision-a3adfa137c441044f4f4/packages-old/run.mjs",
+          "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/filament-segmentation-2026/decision-a3adfa137c441044f4f4/packages-old/run.mjs",
           "--dry-run",
           "--package",
           "ambig",
@@ -248,7 +248,7 @@
       {
         "command": [
           "node",
-          "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/filament-segmentation-2026/decision-a3adfa137c441044f4f4/packages-old/run.mjs",
+          "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/filament-segmentation-2026/decision-a3adfa137c441044f4f4/packages-old/run.mjs",
           "--dry-run",
           "--package",
           "ambig",
@@ -262,7 +262,7 @@
       {
         "command": [
           "node",
-          "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/filament-segmentation-2026/decision-a3adfa137c441044f4f4/packages-old/run.mjs",
+          "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/filament-segmentation-2026/decision-a3adfa137c441044f4f4/packages-old/run.mjs",
           "--dry-run",
           "--package",
           "A",
@@ -276,7 +276,7 @@
       {
         "command": [
           "node",
-          "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/filament-segmentation-2026/decision-a3adfa137c441044f4f4/packages-old/run.mjs",
+          "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/filament-segmentation-2026/decision-a3adfa137c441044f4f4/packages-old/run.mjs",
           "--dry-run",
           "--package",
           "B",

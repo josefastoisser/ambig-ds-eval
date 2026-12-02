@@ -81,11 +81,11 @@ Important verification records:
 From any working directory:
 
 ```bash
-case_dir=/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/predict-arbitrage/decision-f13051b9ab9a1c2ab7f9
+case_dir=/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/predict-arbitrage/decision-f13051b9ab9a1c2ab7f9
 
 # Fresh rebuild only: existing outputs are refused.
 python3 "$case_dir/prepare.py" --group-id decision-f13051b9ab9a1c2ab7f9 --seed 2026 \
-  --raw-data /Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/data/downloads-2022-2023/predict-arbitrage/predict-arbitrage.zip \
+  --raw-data /home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/data/downloads-2022-2023/predict-arbitrage/predict-arbitrage.zip \
   --output "$case_dir/verification-temporary/rebuild-manual"
 
 # Report filenames must also be fresh.

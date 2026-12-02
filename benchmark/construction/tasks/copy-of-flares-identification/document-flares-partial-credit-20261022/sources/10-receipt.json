@@ -2,7 +2,7 @@
   "schema": "active-seven-acquisition-v1",
   "created_utc": "2026-10-22T16:29:46.481763+00:00",
   "mode": "acquire",
-  "queue_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/reports/next-2024-crossover-20261022/active_preparation_queue.json",
+  "queue_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/reports/next-2024-crossover-20261022/active_preparation_queue.json",
   "queue_sha256": "c08429c884afeb7b89a48fcc6f4ccf6c4be4c2a69361329f6654d93be8fdb03a",
   "helper_sha256": "771f935a34271af990e2b46667a4469d57990726a1af3eaf6b9354fd840eafe9",
   "limit_bytes_per_competition": 10000000000,
@@ -65,12 +65,12 @@
       "failures": [],
       "local_asset_verification": [
         {
-          "path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/downloads/icdar-2025-ColiE_Task2/icdar-2025-ColiE_Task2.zip",
+          "path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/downloads/icdar-2025-ColiE_Task2/icdar-2025-ColiE_Task2.zip",
           "downloaded_bytes": 731117011,
           "sha256": "3800c99a16308411ee1d93208134a80defdf174aa7bfeaced8af8077b116587f",
           "integrity_checked": true,
           "zip_crc_verified": true,
-          "receipt": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/downloads/direct-retry-20261021T101118Z/results.json",
+          "receipt": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/downloads/direct-retry-20261021T101118Z/results.json",
           "proof": "card_complete_labeled_inputs_plus_authentic_archive_receipt"
         }
       ],
@@ -123,7 +123,7 @@
           "route": "huggingface",
           "source_name": ".gitattributes",
           "status": "failed_partial_removed",
-          "slot": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/downloads/active-candidates-20261022/payloads/ViTextVQA-evaluation/huggingface/804d85e7372a2d47aa8830209e61787412ee9c05dd5a4c35eb329c2d110aa987",
+          "slot": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/downloads/active-candidates-20261022/payloads/ViTextVQA-evaluation/huggingface/804d85e7372a2d47aa8830209e61787412ee9c05dd5a4c35eb329c2d110aa987",
           "error_type": "HTTPError",
           "http_status": 401,
           "os_errno": null,
@@ -140,8 +140,8 @@
           "route": "huggingface",
           "source_name": "README.md",
           "status": "downloaded_verified",
-          "slot": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/downloads/active-candidates-20261022/payloads/ViTextVQA-evaluation/huggingface/9d5ccacec6e22b20ff19b535d1346b40a0fa62fb2f12b29ceb6298a560f0a2c5",
-          "path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/downloads/active-candidates-20261022/payloads/ViTextVQA-evaluation/huggingface/9d5ccacec6e22b20ff19b535d1346b40a0fa62fb2f12b29ceb6298a560f0a2c5/README.md",
+          "slot": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/downloads/active-candidates-20261022/payloads/ViTextVQA-evaluation/huggingface/9d5ccacec6e22b20ff19b535d1346b40a0fa62fb2f12b29ceb6298a560f0a2c5",
+          "path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/downloads/active-candidates-20261022/payloads/ViTextVQA-evaluation/huggingface/9d5ccacec6e22b20ff19b535d1346b40a0fa62fb2f12b29ceb6298a560f0a2c5/README.md",
           "downloaded_bytes": 4418,
           "sha256": "bbc506222506a2eb2ee631059493da0e643d45ff1609ab3b3f0ed408d55c63f8",
           "integrity_checked": true
@@ -157,7 +157,7 @@
           "route": "huggingface",
           "source_name": "ViTextVQA_dev.json",
           "status": "failed_partial_removed",
-          "slot": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/downloads/active-candidates-20261022/payloads/ViTextVQA-evaluation/huggingface/249d132aee5e15989f253f9a2b9b5d3b18a5551fca4de544cd9e6c56baad39b3",
+          "slot": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/downloads/active-candidates-20261022/payloads/ViTextVQA-evaluation/huggingface/249d132aee5e15989f253f9a2b9b5d3b18a5551fca4de544cd9e6c56baad39b3",
           "error_type": "HTTPError",
           "http_status": 401,
           "os_errno": null,
@@ -174,7 +174,7 @@
           "route": "huggingface",
           "source_name": "ViTextVQA_images.zip",
           "status": "failed_partial_removed",
-          "slot": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/downloads/active-candidates-20261022/payloads/ViTextVQA-evaluation/huggingface/e7b80af33cefc86b34e77e35cb691fe6d119764ca9c9bbbc4c563c6a4d299901",
+          "slot": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/downloads/active-candidates-20261022/payloads/ViTextVQA-evaluation/huggingface/e7b80af33cefc86b34e77e35cb691fe6d119764ca9c9bbbc4c563c6a4d299901",
           "error_type": "HTTPError",
           "http_status": 401,
           "os_errno": null,
@@ -191,7 +191,7 @@
           "route": "huggingface",
           "source_name": "ViTextVQA_test.json",
           "status": "failed_partial_removed",
-          "slot": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/downloads/active-candidates-20261022/payloads/ViTextVQA-evaluation/huggingface/ccf278fb687053327a7c5230c5bd6f1dcb4a0bde5be8d080d6e8ae7ea06fc3ad",
+          "slot": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/downloads/active-candidates-20261022/payloads/ViTextVQA-evaluation/huggingface/ccf278fb687053327a7c5230c5bd6f1dcb4a0bde5be8d080d6e8ae7ea06fc3ad",
           "error_type": "HTTPError",
           "http_status": 401,
           "os_errno": null,
@@ -208,7 +208,7 @@
           "route": "huggingface",
           "source_name": "ViTextVQA_test_gt.json",
           "status": "failed_partial_removed",
-          "slot": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/downloads/active-candidates-20261022/payloads/ViTextVQA-evaluation/huggingface/582c0db747a4f5ca6a2f68ca5bc0794ca21a14cd0b52249e440050f97adfb8a8",
+          "slot": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/downloads/active-candidates-20261022/payloads/ViTextVQA-evaluation/huggingface/582c0db747a4f5ca6a2f68ca5bc0794ca21a14cd0b52249e440050f97adfb8a8",
           "error_type": "ReadTimeout",
           "os_errno": null,
           "partial_files_removed": true
@@ -224,7 +224,7 @@
           "route": "huggingface",
           "source_name": "ViTextVQA_train.json",
           "status": "failed_partial_removed",
-          "slot": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/downloads/active-candidates-20261022/payloads/ViTextVQA-evaluation/huggingface/d4faff3e1b8c93e316a915bfdc9000048d5f8a0e8103ae78b621696be9d2e108",
+          "slot": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/downloads/active-candidates-20261022/payloads/ViTextVQA-evaluation/huggingface/d4faff3e1b8c93e316a915bfdc9000048d5f8a0e8103ae78b621696be9d2e108",
           "error_type": "HTTPError",
           "http_status": 401,
           "os_errno": null,
@@ -241,7 +241,7 @@
           "route": "huggingface",
           "source_name": "examples.PNG",
           "status": "failed_partial_removed",
-          "slot": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/downloads/active-candidates-20261022/payloads/ViTextVQA-evaluation/huggingface/385257d53c5bedff5700427a698da576d353a258e7c99a33ca7758106e8c5dcb",
+          "slot": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/downloads/active-candidates-20261022/payloads/ViTextVQA-evaluation/huggingface/385257d53c5bedff5700427a698da576d353a258e7c99a33ca7758106e8c5dcb",
           "error_type": "ReadTimeout",
           "os_errno": null,
           "partial_files_removed": true
@@ -422,6 +422,6 @@
     }
   ],
   "finished_utc": "2026-10-22T16:32:04.143159+00:00",
-  "transfer_guard_receipt": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/downloads/active-candidates-20261022/transfer-guards-20261022T162946Z.json",
+  "transfer_guard_receipt": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/downloads/active-candidates-20261022/transfer-guards-20261022T162946Z.json",
   "partial_download_cleanup_requested": true
 }

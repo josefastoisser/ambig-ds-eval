@@ -4,7 +4,7 @@
   "competition_id": "alt-score-data-science-competition",
   "construction_id": "research-altscore-rmse-mae-20261022-v2",
   "canonical_build": "packages-ready-20261022-v2",
-  "build_sha256": "47aad63d84dbc16875005e2d4fac78d8319a4f17c0d3da9c00392cb234450566",
+  "build_sha256": "10c7bfab6465bca44b1ae959d64a998813914ffa03d78f8be881c7783ef4f58a",
   "ready": true,
   "ready_scope": "Private local exploratory source-index task, checked offline; ready for native runner invocation when external Docker/model environment is available.",
   "prepared": true,
@@ -120,8 +120,8 @@
       "response": "Not retried; only existing workspace environments used."
     }
   ],
-  "source_lock_sha256": "4ee134297ac61da8da5d3348411e2e865a77c694e321637c014d6e679b32d645",
-  "construction_lock_sha256": "63c4645810a0ab89753214b9d728d85f068847161ee829ea944279f8ed8f427a",
+  "source_lock_sha256": "fe00187da0c15db2d6ce87c7fe941e5e50c3717ac9b5c520b6829d76bcc564b6",
+  "construction_lock_sha256": "a0ff492d4b8d9e011392318b6174507f697e48d9772c13fb677809d380c8abf6",
   "model_source_sha256": "b2e4c1669953b5c0869fed79a299cd53a01dc863d40957c94a64b798173d0d38",
   "strict_H3_bit_hierarchy_only": true,
   "model_bank_cannot_claim_full_mobility_conditioned_competence": true,

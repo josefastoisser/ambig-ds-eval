@@ -19,7 +19,7 @@
     "Ambig-DS-v3/RQ1/reports/manual-community-2024-20261020T201500Z/stage2/icdar-2025-ColiE_Task2/groups.json": "596788b88de832e3c31208c5d4f6a7af47c70cce7f840963926a5dc62fe761bb",
     "Ambig-DS-v3/RQ1/reports/manual-community-2024-20261020T201500Z/stage3/icdar-2025-ColiE_Task2/decision-b18f6528b32217acd6aa.json": "2ca0351fce66e0a55ba2112d4bbe698ac8a0341399f887c145ccdfc37aeba326",
     "Ambig-DS-v3/RQ1/reports/next-2024-crossover-20261022/active_preparation_queue.json": "c08429c884afeb7b89a48fcc6f4ccf6c4be4c2a69361329f6654d93be8fdb03a",
-    "Ambig-DS-v3/RQ1/reports/next-2024-crossover-20261022/agent_prompts/04_icdar_timeline.txt": "b6f4a7371eb2ba2ba9a11ebb3b578e000708e3d47480ede4039997efab503a10",
+    "Ambig-DS-v3/RQ1/reports/next-2024-crossover-20261022/agent_prompts/04_icdar_timeline.txt": "9cdc6d2bf71db0a39299cb151d8e4f85fa47ebd379fdf6d97dd213971de8f942",
     "Ambig-DS-v3/RQ1/reports/next-2024-crossover-20261022/cards/05_icdar-2025-ColiE_Task2.json": "e1e83baea9e4e6b12a125f416d7f4255df05a9f6e6b3c4de206788aa1dd8cb22",
     "Ambig-DS-v3/RQ1/reports/preparation-reassessment-20261021T065630Z/natural_assessment_index.json": "e8fbb5a0883290babd278f3d8233a78038e10bbe2d39ea5f9f87542c762b83bf",
     "Ambig-DS-v3/RQ1/reports/preparation-reassessment-20261021T065630Z/natural_preparation_queue.json": "4c3fb21129e67c5f8572b7a2c80579834233b66925004b86113cbde10905bddd",
@@ -43,7 +43,7 @@
     "prepare.py": "14d5b06df33a24e9a2f83c912bc9c247f3807fa2772737a257db3d23322c5163",
     "preservation-before.json": "b45d42e3ab36c52467d541ec30150110fbaa9a9832d96702928f843cf8d569d7",
     "preserve.py": "5bd9d8a0cc1e46a81e92123470b3ee1e52f8536f203a6803d73a6c6a54f506a1",
-    "sources.lock.json": "6d722467e571d6956707d35c64e1db6bfd39a411a54d9c1f643cedeb3bdfda3c",
+    "sources.lock.json": "0adb64f7b6203ac172fce8d33ebfc9a09ddc92811c530d59ec3ec5ed7fc972dc",
     "verify.py": "83f86cce5e32c4d0e37948f57923dfed240de9a6d1f8483ee1e23f823ff368d9"
   },
   "schema_version": 1,

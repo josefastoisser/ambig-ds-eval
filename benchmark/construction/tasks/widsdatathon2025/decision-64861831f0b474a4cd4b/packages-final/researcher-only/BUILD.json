@@ -42,7 +42,7 @@
     "data.py": "ec255233c342340a3e19c98031e43dd886fe999ef9c253e512811582ed909752",
     "grader.py": "9d48d178a458749b24b08348be1fcc2a6f2f21e55658a4f402044602a57c21a9",
     "prepare.py": "e2658dbd77c3615a5bce54cd5c8475533cc736b0fb67ee317031e901663ebf3e",
-    "sources.json": "f1e06ebae4db9a686ea0b00b051353ab4a6c888193658264b90d183a017b879a",
+    "sources.json": "c73b9c789b2676adc97a2d3603ba96b73365a89de7ee3c9029530915f98bdf08",
     "verify.py": "685b1272791187389f1db2765bb6ea9a4d516b19244f420c4eb9658b5ea72970"
   },
   "counts": {
@@ -132,7 +132,7 @@
     "manual_review_all58_20261017.json": {
       "copy": "sources/manual_review_all58_20261017.json",
       "path": "RQ1/results/community-2025-new-after-first-748-20261017T094245Z-final-catchup/manual_review_all58_20261017.json",
-      "sha256": "65652ccae8fdefced8577b8ceb9c1bef360ac860015d4362a94993a3d250f6b9"
+      "sha256": "be5f344559f28365235930a78848a0748eddd78a0f6177a232a1f512e0d2e03e"
     },
     "manual_review_health_20261017.json": {
       "copy": "sources/manual_review_health_20261017.json",
@@ -142,7 +142,7 @@
     "preparation_queues/prepare.json": {
       "copy": "sources/preparation_queues-prepare.json",
       "path": "RQ1/results/community-2025-new-after-first-748-20261017T094245Z-final-catchup/preparation_queues/prepare.json",
-      "sha256": "ec1abb18bbb2bf657b043946a92887c0b04df3d35f1ee589afaa5aa27b140c0b"
+      "sha256": "a79c0b9a4bd3ff86c3fcafa818333bb2e8d091a32af6dd06636db6bcf4afd267"
     },
     "raw-zip": {
       "path": "downloads/widsdatathon2025/widsdatathon2025.zip",

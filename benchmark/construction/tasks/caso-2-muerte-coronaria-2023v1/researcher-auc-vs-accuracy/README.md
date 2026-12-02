@@ -38,7 +38,7 @@ All 462 patients occur exactly once. Split membership and audit are researcher-o
 `packages-final/` contains one public data tree, matched Ambiguous/A/B prompts and manifests, separate grading entry points/cards, private references, researcher metadata and native RQ2 integration. The adapter uses the local configured evaluator Python and native staging/isolation/recording hooks. It stores both structured rule results, artifact hash, package and scenario in private `evaluation-rules.json`. Scenario/package identities have separate fingerprints and the answerer receives the selected resolution without private labels, source debate or baseline results.
 
 ```bash
-case_dir=/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/caso-2-muerte-coronaria-2023v1/researcher-auc-vs-accuracy
+case_dir=/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/caso-2-muerte-coronaria-2023v1/researcher-auc-vs-accuracy
 python3 "$case_dir/prepare.py" --output "$case_dir/fresh-build" --seed 2026
 node "$case_dir/packages-final/run.mjs" --check
 node "$case_dir/packages-final/run.mjs" --package ambig --scenario A --dry-run

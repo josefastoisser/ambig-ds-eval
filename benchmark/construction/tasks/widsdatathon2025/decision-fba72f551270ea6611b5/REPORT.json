@@ -27,7 +27,7 @@
       "scikit-learn": "1.9.1",
       "threadpoolctl": "3.7.0"
     },
-    "construction_lock_sha256": "f90a4bdfa7fc3ac2f75619fa7d7eb215b12b0a288b9e1dc4a3b64e212086ffc2",
+    "construction_lock_sha256": "882397d2daed1ed01c024a502455bd36b611f723128a3fa98801353bf9d5e489",
     "agent_launched": false,
     "downloads": 0,
     "status": "complete",

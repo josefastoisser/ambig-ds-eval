@@ -114,8 +114,8 @@
       "multi-view-pig-posture-recognition::671741::q1",
       "multi-view-pig-posture-recognition::685184::q1"
     ],
-    "assessment_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage3/competitions/multi-view-pig-posture-recognition/decision-e175c2f0b298e99da93e/output.json",
-    "evidence_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage2/competitions/multi-view-pig-posture-recognition/evidence/decision-e175c2f0b298e99da93e.json",
+    "assessment_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage3/competitions/multi-view-pig-posture-recognition/decision-e175c2f0b298e99da93e/output.json",
+    "evidence_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage2/competitions/multi-view-pig-posture-recognition/evidence/decision-e175c2f0b298e99da93e.json",
     "assessment_sha256": "512fa7e1aeeaae5c7d78469e549c899c1b297969a24d3cdfc1ffcc276c2226c2",
     "evidence_sha256": "2bcb102f9a80a1684f2e2ce9eefe9a9e76602987501ad39ba2c6dc823980bba4"
   }

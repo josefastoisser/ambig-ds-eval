@@ -7,4 +7,4 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from solar_review import main
 
 if __name__ == "__main__":
-    sys.exit(main(Path(__file__).resolve().parent, '9c1204c126c4d8cea44090a2b2f34aa7f679455aa31ffe8d24a7b73c74a79ebc'))
+    sys.exit(main(Path(__file__).resolve().parent, 'fd5b9cafcef0da90a4aa7c676db4e242e7cccb25bbf89e18df8789d412420993'))

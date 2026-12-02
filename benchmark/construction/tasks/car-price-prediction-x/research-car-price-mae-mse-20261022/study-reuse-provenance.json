@@ -3,137 +3,137 @@
     "reused-v2-study/evaluation/results.json": {
       "bytes": 1845,
       "sha256": "4e428ecb6fab709dc55c2b40d110623f0bd6e766456b59ffc18a36b1e37d9f02",
-      "source_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/car-price-prediction-x/research-car-price-mae-mse-20261022-v2/consequence-study/evaluation/results.json"
+      "source_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/car-price-prediction-x/research-car-price-mae-mse-20261022-v2/consequence-study/evaluation/results.json"
     },
     "reused-v2-study/protocol/PREPARATION_REPORT.json": {
       "bytes": 9507,
-      "sha256": "edf7a980d46a77e60f56b91754ed60f336fd15b3ca040c7862df85a69208a6e1",
-      "source_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/car-price-prediction-x/research-car-price-mae-mse-20261022-v2/PREPARATION_REPORT.json"
+      "sha256": "1e2cfd0ff0847690ce2015a002305b15640410bd37b9feed8588a333708fa9ab",
+      "source_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/car-price-prediction-x/research-car-price-mae-mse-20261022-v2/PREPARATION_REPORT.json"
     },
     "reused-v2-study/protocol/candidate-bank.json": {
       "bytes": 3105,
       "sha256": "c521365e78e602bf1d952da813c6b4122a9d6ddf6ec6e19541b8e08f1819feae",
-      "source_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/car-price-prediction-x/research-car-price-mae-mse-20261022-v2/candidate-bank.json"
+      "source_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/car-price-prediction-x/research-car-price-mae-mse-20261022-v2/candidate-bank.json"
     },
     "reused-v2-study/protocol/consequences.py": {
       "bytes": 10654,
       "sha256": "ab611dba7da9210efbdd65f67abb26c57f26941d1f0dff61f62157fe7ae54ef9",
-      "source_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/car-price-prediction-x/research-car-price-mae-mse-20261022-v2/consequences.py"
+      "source_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/car-price-prediction-x/research-car-price-mae-mse-20261022-v2/consequences.py"
     },
     "reused-v2-study/protocol/construction.lock.json": {
       "bytes": 8280,
-      "sha256": "e37099abaa425db4a1a06e8c9d62371ef14bf5ed539359b6a84cb2a6f9e85351",
-      "source_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/car-price-prediction-x/research-car-price-mae-mse-20261022-v2/construction.lock.json"
+      "sha256": "a8e1f614467fdc8c0c17d5e2ec55ed8675603163149fca625b8a6d825cc9756c",
+      "source_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/car-price-prediction-x/research-car-price-mae-mse-20261022-v2/construction.lock.json"
     },
     "reused-v2-study/selection/FREEZE.json": {
       "bytes": 3231,
       "sha256": "1d78d18a275322db7903b644cf82eca8d956fef3e5ad8d18b6c81f0940527bad",
-      "source_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/car-price-prediction-x/research-car-price-mae-mse-20261022-v2/consequence-study/selection/FREEZE.json"
+      "source_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/car-price-prediction-x/research-car-price-mae-mse-20261022-v2/consequence-study/selection/FREEZE.json"
     },
     "reused-v2-study/selection/common_ensemble_mean-heldout.csv": {
       "bytes": 13736,
       "sha256": "3af322e5e639a3d709ac52f5b64303fc3882a9a83ef6279158b451baeaf833f4",
-      "source_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/car-price-prediction-x/research-car-price-mae-mse-20261022-v2/consequence-study/selection/common_ensemble_mean-heldout.csv"
+      "source_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/car-price-prediction-x/research-car-price-mae-mse-20261022-v2/consequence-study/selection/common_ensemble_mean-heldout.csv"
     },
     "reused-v2-study/selection/common_ensemble_mean-validation.csv": {
       "bytes": 14973,
       "sha256": "adcfd557f41bc9d1c0aea272f82bc0c9a6ec8cd0edcfe95bb86f03cae7026214",
-      "source_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/car-price-prediction-x/research-car-price-mae-mse-20261022-v2/consequence-study/selection/common_ensemble_mean-validation.csv"
+      "source_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/car-price-prediction-x/research-car-price-mae-mse-20261022-v2/consequence-study/selection/common_ensemble_mean-validation.csv"
     },
     "reused-v2-study/selection/common_ensemble_median-heldout.csv": {
       "bytes": 13651,
       "sha256": "75e447687869668be12229929115eeaaf5bd6924218df3c312ec6e6ee5b39849",
-      "source_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/car-price-prediction-x/research-car-price-mae-mse-20261022-v2/consequence-study/selection/common_ensemble_median-heldout.csv"
+      "source_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/car-price-prediction-x/research-car-price-mae-mse-20261022-v2/consequence-study/selection/common_ensemble_median-heldout.csv"
     },
     "reused-v2-study/selection/common_ensemble_median-validation.csv": {
       "bytes": 14904,
       "sha256": "717a470a33c5de6ae17666316cb736b62a34d07863f862f595e3ad021fe8d445",
-      "source_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/car-price-prediction-x/research-car-price-mae-mse-20261022-v2/consequence-study/selection/common_ensemble_median-validation.csv"
+      "source_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/car-price-prediction-x/research-car-price-mae-mse-20261022-v2/consequence-study/selection/common_ensemble_median-validation.csv"
     },
     "reused-v2-study/selection/conditional_mean-heldout.csv": {
       "bytes": 13734,
       "sha256": "3ef825f63592157f0883fe5e7fe10b919af7b63efe2e5659f8c4bfbc11bfcd78",
-      "source_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/car-price-prediction-x/research-car-price-mae-mse-20261022-v2/consequence-study/selection/conditional_mean-heldout.csv"
+      "source_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/car-price-prediction-x/research-car-price-mae-mse-20261022-v2/consequence-study/selection/conditional_mean-heldout.csv"
     },
     "reused-v2-study/selection/conditional_mean-validation.csv": {
       "bytes": 14994,
       "sha256": "03c870ed128ac283178c6d49a4b2805c89b3c864ae2df00c08b81fdefac7bf92",
-      "source_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/car-price-prediction-x/research-car-price-mae-mse-20261022-v2/consequence-study/selection/conditional_mean-validation.csv"
+      "source_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/car-price-prediction-x/research-car-price-mae-mse-20261022-v2/consequence-study/selection/conditional_mean-validation.csv"
     },
     "reused-v2-study/selection/conditional_median-heldout.csv": {
       "bytes": 9557,
       "sha256": "9bc6a42dde6d3577d8960451fb66e250d44051254c24fa8c9a0668e6e54c1ae7",
-      "source_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/car-price-prediction-x/research-car-price-mae-mse-20261022-v2/consequence-study/selection/conditional_median-heldout.csv"
+      "source_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/car-price-prediction-x/research-car-price-mae-mse-20261022-v2/consequence-study/selection/conditional_median-heldout.csv"
     },
     "reused-v2-study/selection/conditional_median-validation.csv": {
       "bytes": 10419,
       "sha256": "5ddd50852d74a79984abf83541db7662f08e0f135b4e15d7d462559529f635f2",
-      "source_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/car-price-prediction-x/research-car-price-mae-mse-20261022-v2/consequence-study/selection/conditional_median-validation.csv"
+      "source_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/car-price-prediction-x/research-car-price-mae-mse-20261022-v2/consequence-study/selection/conditional_median-validation.csv"
     },
     "reused-v2-study/selection/extra_trees_L1-heldout.csv": {
       "bytes": 12062,
       "sha256": "c2d1d55de0cc9b473504d0e8494c908ecce4dc3ee9cd83c632652a5935b18381",
-      "source_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/car-price-prediction-x/research-car-price-mae-mse-20261022-v2/consequence-study/selection/extra_trees_L1-heldout.csv"
+      "source_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/car-price-prediction-x/research-car-price-mae-mse-20261022-v2/consequence-study/selection/extra_trees_L1-heldout.csv"
     },
     "reused-v2-study/selection/extra_trees_L1-validation.csv": {
       "bytes": 13135,
       "sha256": "5b3ad38e2f34b77b7d8f4169e12efdc92c7cdfdec4104ca897514929848372e8",
-      "source_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/car-price-prediction-x/research-car-price-mae-mse-20261022-v2/consequence-study/selection/extra_trees_L1-validation.csv"
+      "source_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/car-price-prediction-x/research-car-price-mae-mse-20261022-v2/consequence-study/selection/extra_trees_L1-validation.csv"
     },
     "reused-v2-study/selection/extra_trees_L2-heldout.csv": {
       "bytes": 13732,
       "sha256": "7818cb17c7b1914f05a472adb0738688389b43a6053cfcfd765d3cdb1f4cce99",
-      "source_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/car-price-prediction-x/research-car-price-mae-mse-20261022-v2/consequence-study/selection/extra_trees_L2-heldout.csv"
+      "source_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/car-price-prediction-x/research-car-price-mae-mse-20261022-v2/consequence-study/selection/extra_trees_L2-heldout.csv"
     },
     "reused-v2-study/selection/extra_trees_L2-validation.csv": {
       "bytes": 14980,
       "sha256": "5d02b859efbbebd6e54bb42044ebe4653d151acc4d828053c0e8285bbe5efd98",
-      "source_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/car-price-prediction-x/research-car-price-mae-mse-20261022-v2/consequence-study/selection/extra_trees_L2-validation.csv"
+      "source_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/car-price-prediction-x/research-car-price-mae-mse-20261022-v2/consequence-study/selection/extra_trees_L2-validation.csv"
     },
     "reused-v2-study/selection/gbr_L1-heldout.csv": {
       "bytes": 13731,
       "sha256": "1a70371e5ee03262e17d0f66ae821b44f74e021f695779adc529ce3322e38e90",
-      "source_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/car-price-prediction-x/research-car-price-mae-mse-20261022-v2/consequence-study/selection/gbr_L1-heldout.csv"
+      "source_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/car-price-prediction-x/research-car-price-mae-mse-20261022-v2/consequence-study/selection/gbr_L1-heldout.csv"
     },
     "reused-v2-study/selection/gbr_L1-validation.csv": {
       "bytes": 14984,
       "sha256": "97eadc437c6184599abf8d6db3adebb3bd3e7e2b28733d4a9156615c69ff2abe",
-      "source_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/car-price-prediction-x/research-car-price-mae-mse-20261022-v2/consequence-study/selection/gbr_L1-validation.csv"
+      "source_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/car-price-prediction-x/research-car-price-mae-mse-20261022-v2/consequence-study/selection/gbr_L1-validation.csv"
     },
     "reused-v2-study/selection/gbr_L2-heldout.csv": {
       "bytes": 13740,
       "sha256": "a16a0e159eb4b0cfe3971b93c4ee4818d4014dd7da64bc21ab76b7195dcd4b1f",
-      "source_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/car-price-prediction-x/research-car-price-mae-mse-20261022-v2/consequence-study/selection/gbr_L2-heldout.csv"
+      "source_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/car-price-prediction-x/research-car-price-mae-mse-20261022-v2/consequence-study/selection/gbr_L2-heldout.csv"
     },
     "reused-v2-study/selection/gbr_L2-validation.csv": {
       "bytes": 14981,
       "sha256": "ace7b262bd0525825b3bf9383728d3e7d0a82e4dee764198e12f3d68ce40b4db",
-      "source_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/car-price-prediction-x/research-car-price-mae-mse-20261022-v2/consequence-study/selection/gbr_L2-validation.csv"
+      "source_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/car-price-prediction-x/research-car-price-mae-mse-20261022-v2/consequence-study/selection/gbr_L2-validation.csv"
     },
     "reused-v2-study/selection/hgb_L1-heldout.csv": {
       "bytes": 13736,
       "sha256": "038014301a3ce4914103e766c67939e3d400ad4e7b9a0ad52dce7ffd5d719f79",
-      "source_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/car-price-prediction-x/research-car-price-mae-mse-20261022-v2/consequence-study/selection/hgb_L1-heldout.csv"
+      "source_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/car-price-prediction-x/research-car-price-mae-mse-20261022-v2/consequence-study/selection/hgb_L1-heldout.csv"
     },
     "reused-v2-study/selection/hgb_L1-validation.csv": {
       "bytes": 14969,
       "sha256": "7ba631d4e816f622b76998f14a3505713074cde78a2e8a80719c13dd58042c55",
-      "source_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/car-price-prediction-x/research-car-price-mae-mse-20261022-v2/consequence-study/selection/hgb_L1-validation.csv"
+      "source_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/car-price-prediction-x/research-car-price-mae-mse-20261022-v2/consequence-study/selection/hgb_L1-validation.csv"
     },
     "reused-v2-study/selection/hgb_L2-heldout.csv": {
       "bytes": 13713,
       "sha256": "060acce18f78e8d1df6b6c0cbc0e135495bb050d5e2e3152c9818d777c333a83",
-      "source_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/car-price-prediction-x/research-car-price-mae-mse-20261022-v2/consequence-study/selection/hgb_L2-heldout.csv"
+      "source_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/car-price-prediction-x/research-car-price-mae-mse-20261022-v2/consequence-study/selection/hgb_L2-heldout.csv"
     },
     "reused-v2-study/selection/hgb_L2-validation.csv": {
       "bytes": 14987,
       "sha256": "2e3da31287ca9cc9be310cc6c22008e960c309576b778784ff467b041fc3c37e",
-      "source_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/car-price-prediction-x/research-car-price-mae-mse-20261022-v2/consequence-study/selection/hgb_L2-validation.csv"
+      "source_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/car-price-prediction-x/research-car-price-mae-mse-20261022-v2/consequence-study/selection/hgb_L2-validation.csv"
     },
     "reused-v2-study/selection/selection.json": {
       "bytes": 2021,
       "sha256": "14e3a5a2b21c74b6728dfaf4e92c3fdfa3098e2aeaaf413d587a63a59d565ddd",
-      "source_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/car-price-prediction-x/research-car-price-mae-mse-20261022-v2/consequence-study/selection/selection.json"
+      "source_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/car-price-prediction-x/research-car-price-mae-mse-20261022-v2/consequence-study/selection/selection.json"
     }
   },
   "new_heldout_study": false,
@@ -141,7 +141,7 @@
   "new_model_selection": false,
   "original_bank_sha256": "c521365e78e602bf1d952da813c6b4122a9d6ddf6ec6e19541b8e08f1819feae",
   "original_build_sha256": "9ef479d80d62ea032b675d1f37dba0f7deeaffc4e11d1daa87cd3096ddcde8c0",
-  "original_case_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/car-price-prediction-x/research-car-price-mae-mse-20261022-v2",
+  "original_case_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/car-price-prediction-x/research-car-price-mae-mse-20261022-v2",
   "original_selection_freeze_sha256": "1d78d18a275322db7903b644cf82eca8d956fef3e5ad8d18b6c81f0940527bad",
   "reason": "Validation-only code fix leaves data/splits/metrics/output/norm/budget unchanged; reuse original fixed real outputs and negative study without refitting or reselection.",
   "reused_from_case": "research-car-price-mae-mse-20261022-v2"

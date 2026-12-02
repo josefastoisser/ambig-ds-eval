@@ -140,7 +140,8 @@ def main():
               'external_data_boundary_enforced': result.returncode != 0,
               'network_requests': 0, 'model_calls': 0, 'data_builds_performed': 0,
               'verification_scope': 'source hashes, prompt identity, package core, syntax, excluded payload formats, credential literal scan and offline helper plans'}
-    (ROOT / 'validation_report.json').write_text(json.dumps(report, indent=2) + '\n')
+    if '--write-report' in sys.argv[1:]:
+        (ROOT / 'validation_report.json').write_text(json.dumps(report, indent=2) + '\n')
     print(json.dumps({'counts': dict(counts), 'failures': failures, 'plans': len(plans)}, indent=2))
     return bool(failures)
 

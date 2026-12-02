@@ -41,7 +41,7 @@
     "grader.py": "a427c2bd0e33505cca35c42cde0860a8ba4d4743f9f3d57fe106b981d9cab41b",
     "prepare.py": "fa478ece288ebc27db053597a86a20ebc64c9a15293220334f89d1b9f49d5aa4",
     "raw.lock.json": "d9120979438ddf662dce99bbe3a03195cc82b3814e901e30a7751f1fef3ae11e",
-    "sources.lock.json": "c1ad1981492ecd562a4f822b1ac74c2efa5feb19d1fafe1cbd6bf910a06ebb95",
+    "sources.lock.json": "1fa847f4e5f8de0e9d368e1f10320319d3e10b6694d09955a09f4c208ab1bcb9",
     "sources/web-recovery.json": "0c430d2519407d48158cd09a8237926a3c27a300e43ba3d263223fe619405991",
     "verify.py": "1982ae9abfedb9ef16f2731e01a04ef8f340b27bfd10eca190a39d88c87b531e"
   },

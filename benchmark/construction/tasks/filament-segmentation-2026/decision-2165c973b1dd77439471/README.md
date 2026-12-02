@@ -234,9 +234,9 @@ From any working directory, using the inspected local environment or another
 existing interpreter with those preparation libraries:
 
 ```bash
-V3=/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3
+V3=/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3
 CASE="$V3/RQ1/dataset/filament-segmentation-2026/decision-2165c973b1dd77439471"
-PREP_PYTHON=/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/.venv/bin/python
+PREP_PYTHON=/home/user/Documents/repos/naturalistic_ambiguity_dataset/.venv/bin/python
 "$PREP_PYTHON" "$CASE/prepare.py" --screening-run "$V3/RQ1/results/solar-screening" --group-id decision-2165c973b1dd77439471 --raw-data "$V3/downloads/filament-segmentation-2026/" --output "$CASE/temporary-builds/new-build" --seed 2026
 "$PREP_PYTHON" "$CASE/verify.py" --output "$CASE/verification/new-checks.json"
 node "$CASE/packages-final/run.mjs" --check

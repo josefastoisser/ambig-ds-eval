@@ -44,7 +44,7 @@ wording remains unverified. No live agent/container run was performed.
 From any working directory, use this case's absolute path:
 
 ```sh
-CASE=/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/llm-agentic-legal-information-retrieval/decision-8625f7f5837fb93c1dad
+CASE=/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/llm-agentic-legal-information-retrieval/decision-8625f7f5837fb93c1dad
 python3 "$CASE/prepare.py" --output "$CASE/verification-temporary/new-build"
 python3 "$CASE/verify.py"
 node "$CASE/packages-final/run.mjs" --check

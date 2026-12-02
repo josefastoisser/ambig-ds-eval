@@ -129,7 +129,7 @@ library; the adapter uses the local RQ2 harness and evaluator selection. Build
 destinations and Python verification reports must be fresh.
 
 ```sh
-CASE=/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/harmonizing-the-data-of-your-data/decision-532f9ff99ead99d324fd
+CASE=/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/harmonizing-the-data-of-your-data/decision-532f9ff99ead99d324fd
 PYTHONDONTWRITEBYTECODE=1 python3 "$CASE/prepare.py" --seed 2026 --output "$CASE/temporary-builds/manual-rebuild-01"
 PYTHONDONTWRITEBYTECODE=1 python3 "$CASE/verify.py" --output "$CASE/verification/recheck-01.json"
 node "$CASE/packages-final/run.mjs" --check

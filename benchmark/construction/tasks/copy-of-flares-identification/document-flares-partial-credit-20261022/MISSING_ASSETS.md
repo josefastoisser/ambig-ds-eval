@@ -13,7 +13,7 @@ Required before a runnable task:
 
 The official `5w1h_subtask_1_test.json` / organizer `5w1h_subtarea_1_test.json` is reported **unlabeled**. It cannot replace labeled training or private evaluation references. It may help a later release comparison if already available, but a local heldout task should draw unchanged labels from a verified authentic training pool. Do not fabricate official test labels or silently use a final-evaluation cohort.
 
-Use already authorized, source-bound files if provided locally. Retain original bytes and version information; record case-local evidence copies/hashes. Repository inventory found no scorer or authentic training JSON. `/Users/ofsr/Downloads` was not inventoried because automatic approval review rejected that outside-workspace listing; no indirect workaround was used.
+Use already authorized, source-bound files if provided locally. Retain original bytes and version information; record case-local evidence copies/hashes. Repository inventory found no scorer or authentic training JSON. `/home/user/Downloads` was not inventoried because automatic approval review rejected that outside-workspace listing; no indirect workaround was used.
 
 `reviewed-inputs.required.template.json` describes a **future review**, not a remote filename that is presumed to exist. Its canonical corpus bridge and source-record bindings would be reviewed derivatives mapping exact original ID/text/spans to authentic parent articles. They must be derived from an actual release after inspecting its real schema, with no reference repair, and independently checked against raw bytes. They cannot be hand-filled from invented data. Public-only documentation must omit hidden evaluation sources/labels; preserve original full evidence privately.
 

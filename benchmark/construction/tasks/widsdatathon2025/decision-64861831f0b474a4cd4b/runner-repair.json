@@ -2,7 +2,7 @@
   "reason": "Runner adapter compared JSON object insertion order rather than mapping equality. Correct adapter only; preserve original build and frozen study; no retuning after heldout measurement.",
   "initial_build": "packages-old/pre-runner-fix",
   "original_build_sha256": "c7d201eeac1f981979d84b478f248cbcd534a5f6efc60f592d86cc05c932d2b6",
-  "original_lock_sha256": "0d7950a774e93a76dc591937a3e2709eeabe287f3346a78a7071c8333b32b17b",
+  "original_lock_sha256": "d8babadcd8e228378d5f1dc5cd8bb3a7c60e535354be7a27c208aecdc8ae8a96",
   "study": "consequence-study",
   "study_unchanged": true,
   "data_or_grader_changes": false,

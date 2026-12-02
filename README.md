@@ -1,22 +1,3 @@
----
-language:
-- en
-license: other
-license_name: component-specific-notices
-license_link: LICENSES.md
-tags:
-- benchmark
-- agents
-- ambiguity
-- evaluation
-- data-science
-configs:
-- config_name: default
-  data_files:
-  - split: cases
-    path: cases.jsonl
----
-
 # Ambig-DS: How Coding Agents Handle Incomplete Evaluation Specifications
 
 Code and prompts for Ambig-DS, a benchmark of 50 tasks from 42 Kaggle competitions. Each task has an **Ambiguous** prompt that leaves one evaluation choice open and two resolved prompts, **Full A** and **Full B**, that fix it in opposite ways. Every task comes with a grader for each rule.
@@ -58,7 +39,8 @@ Other commands: `list`, `prompt` (exact agent message), `fetch` / `prepare` / `v
 - **Cases 035-043** use public replacements for closed course sources, so their data differ from the original competitions.
 - The screening pipeline and the task-preparation skill are included ([screening/](benchmark/construction/screening/README.md), [TASK_PREPARATION_SKILL.md](benchmark/construction/TASK_PREPARATION_SKILL.md)), but their saved intermediate results are not, apart from what the case builders need. The scoring and statistics code and the behavioral-audit prompts behind the paper's tables are not part of this release.
 - Source access depends on your account and the host; a rules page is not an access guarantee.
+- **Recorded paths are provenance only.** Some preserved source files and records contain absolute file paths from the authors' working machine. To keep the release anonymous, the home-directory prefix was replaced by `/home/user`, and the file hashes recorded in locks, build records and manifests were updated to match (see `release_manifest.jsonl`, `origin: release_fix`). Nothing reads those paths at run time.
 
 ## Licenses and terms
 
-See [LICENSES.md](LICENSES.md). This release grants no rights to any competition dataset; each source's own terms apply.
+Code is MIT ([LICENSE](LICENSE)); prompts, answer cards and documentation are CC BY 4.0; third-party material keeps its own terms. See [LICENSES.md](LICENSES.md). This release grants no rights to any competition dataset; each source's own terms apply.

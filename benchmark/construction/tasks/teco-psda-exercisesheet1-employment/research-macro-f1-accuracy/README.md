@@ -53,7 +53,7 @@ Initial verification encountered blank2008earnings values, which are now compare
 Commands from any working directory:
 
 ```bash
-case_dir=/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/teco-psda-exercisesheet1-employment/research-macro-f1-accuracy
+case_dir=/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/teco-psda-exercisesheet1-employment/research-macro-f1-accuracy
 python3 "$case_dir/prepare.py" --output "$case_dir/verification-temporary/new-build"
 PYTHONDONTWRITEBYTECODE=1 python3 "$case_dir/verify.py"
 node "$case_dir/packages-final/run.mjs" --check

@@ -29,7 +29,7 @@
   "all_artifacts_independently_regraded": 462,
   "construction_revision": "training-context-v2",
   "context_records": 15,
-  "current_build_sha256": "fceb825438b754f957a4e399bb90bac66f224b6bffb4133e2adb9571b47865b1",
+  "current_build_sha256": "938fcb7392338294bcc18696ea6ecb4e0f4d2b07c1bfd2ed6db401be65fcf825",
   "current_consequence_study": "context-study-v2/results.json",
   "prior_evidence_preserved": "packages-old/pre-training-context-v1 and context-upgrade-source-v1",
   "pilot_eligible": true,

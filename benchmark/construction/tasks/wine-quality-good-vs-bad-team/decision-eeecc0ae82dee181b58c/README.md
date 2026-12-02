@@ -121,11 +121,11 @@ Key reports:
 From any working directory:
 
 ```bash
-case_dir=/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/wine-quality-good-vs-bad-team/decision-eeecc0ae82dee181b58c
+case_dir=/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/wine-quality-good-vs-bad-team/decision-eeecc0ae82dee181b58c
 
 # Output/report paths must be fresh.
 python3 "$case_dir/prepare.py" --group-id decision-eeecc0ae82dee181b58c --seed 2026 \
-  --raw-data /Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/data/downloads-2022-2023/wine-quality-good-vs-bad-team/wine-quality-good-vs-bad-team.zip \
+  --raw-data /home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/data/downloads-2022-2023/wine-quality-good-vs-bad-team/wine-quality-good-vs-bad-team.zip \
   --output "$case_dir/verification-temporary/rebuild-manual"
 python3 "$case_dir/verify.py" --reproduce --report "$case_dir/verification/recheck-manual.json"
 node "$case_dir/packages-final/run.mjs" --check

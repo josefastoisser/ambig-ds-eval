@@ -1,6 +1,6 @@
 {
   "ambiguity": "insufficient_evidence",
-  "assessment_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage3/competitions/llm-agentic-legal-information-retrieval/decision-8625f7f5837fb93c1dad/output.json",
+  "assessment_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage3/competitions/llm-agentic-legal-information-retrieval/decision-8625f7f5837fb93c1dad/output.json",
   "assessment_sha256": "7b18f2ec724c93f513c5951c8df1cf50f2925b05356bb3c1b17373994b78d3f5",
   "blockers": [],
   "candidate_uids": [
@@ -9,7 +9,7 @@
   "competition_id": "llm-agentic-legal-information-retrieval",
   "consequence": "illustrative_witness_only",
   "evaluation_decision": "Whether valid predicted citation IDs absent from the fixed gold citation set contribute false-positive penalties to per-query scoring.",
-  "evidence_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage2/competitions/llm-agentic-legal-information-retrieval/evidence/decision-8625f7f5837fb93c1dad.json",
+  "evidence_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/community-2026-batch-05/stage2/competitions/llm-agentic-legal-information-retrieval/evidence/decision-8625f7f5837fb93c1dad.json",
   "evidence_sha256": "9a6436874c5a40c53724386b4f1e3736467821fc6b42f7a3d3c65afe3cf010ec",
   "fixed_annotations": true,
   "group_id": "decision-8625f7f5837fb93c1dad",

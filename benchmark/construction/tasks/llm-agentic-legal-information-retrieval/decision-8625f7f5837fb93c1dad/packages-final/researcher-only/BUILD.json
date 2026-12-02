@@ -53,8 +53,8 @@
     "sources/evaluate_submission.py": "dd774e8b20b228a0864c4b8d353acddc922a130298553423286ad816b4c4f604",
     "sources/evidence.json": "0f0989997ddc3c531521707a0f213df3ebfbd3b198b258c8a010185ef689ee87",
     "sources/groups.json": "1487d9f84600234d282720b1c19c9f810917008dc271bf996e9e5185bd89198f",
-    "sources/queue-row.json": "58b8354f11bd6cc78b976e0020ddee0d765b09cfc9eeddcff116740c09fa84df",
-    "sources/sources.json": "de3dd9b560ab143d1e40f3dd021913e4c6331ed666dec059edae8cce1de28c56",
+    "sources/queue-row.json": "42d1c5dbcdb370c73e526ce7b7fcc10dc7af5fe71baa71eabed1fd84e456caf0",
+    "sources/sources.json": "815e6f05a7ed53102b16fad636c8eea5c0bb75b4edf64db45ecf0b2716522e57",
     "sources/stage1.json": "a354b9bb2ce6d78db3b1ded56a199c4fb5689f79b5c30572dc9b9b7eae4f49c4",
     "verify.py": "716953c525020d201257f16a49205e321c5b53cf519ebbb150162bd87daf4e06",
     "verify_guards.py": "cfe147fc0f2b000dd2ea5dd3b3ec8cad3862dacd64d44777ddb20abab39bbe0d"
@@ -201,7 +201,7 @@
     },
     "sources.json": {
       "bytes": 10581,
-      "sha256": "de3dd9b560ab143d1e40f3dd021913e4c6331ed666dec059edae8cce1de28c56"
+      "sha256": "815e6f05a7ed53102b16fad636c8eea5c0bb75b4edf64db45ecf0b2716522e57"
     },
     "split.json": {
       "bytes": 127359,
@@ -256,7 +256,7 @@
     },
     "preparation_queues/prepare.json": {
       "bytes": 168434,
-      "sha256": "bccbd94abe001439768560843354b3b33b9a615c238772a6bd8d1a895a0a63ab"
+      "sha256": "d1df5f36516be90c280ade394ad875750cf3a0cdf06fdd113f84e181dce6ea61"
     },
     "stage1/threads/llm-agentic-legal-information-retrieval/670127/output.json": {
       "bytes": 7291,

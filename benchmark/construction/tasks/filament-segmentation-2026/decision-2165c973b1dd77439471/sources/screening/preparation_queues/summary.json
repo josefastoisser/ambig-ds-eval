@@ -1,6 +1,6 @@
 {
   "created_at": "2026-10-09T08:49:48.965363+00:00",
-  "input": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/solar-v2-live",
+  "input": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/solar-v2-live",
   "source_revision": "e62f6b71f3a7bc2936a40e75fddc0defe8044e49249d6f929a55fdc5abfc514b",
   "decision_groups_sha256": "a3966cafae0e6ed046a17d0fe7e002f96b464dd5ec06be9cf6f7838c8f1447e3",
   "policy": {

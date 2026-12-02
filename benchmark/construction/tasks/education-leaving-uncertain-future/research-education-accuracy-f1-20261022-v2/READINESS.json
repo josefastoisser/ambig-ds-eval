@@ -1,5 +1,5 @@
 {
-  "BUILD_sha256": "8c25745feb91d7cffb3d136722832c5be70235c62cbe91b754ce12d87363a170",
+  "BUILD_sha256": "7d26b4ec18238e59040cb66807c646e2946201c41df82dfb3d6eca23227da1fa",
   "competition_id": "education-leaving-uncertain-future",
   "conditions": [
     "ambig/A",
@@ -8,8 +8,8 @@
     "B/B"
   ],
   "consequence_validated": false,
-  "construction_lock_sha256": "75e1fdbac559af8eec5b29eed26e935c613d499cf062fb6538efbe414d8a335c",
-  "construction_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/education-leaving-uncertain-future/research-education-accuracy-f1-20261022-v2",
+  "construction_lock_sha256": "198d299b108a982b611c554585b50443bb6c3366c0c568b7c71ed109f926a164",
+  "construction_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/education-leaving-uncertain-future/research-education-accuracy-f1-20261022-v2",
   "cpu_limit": 2,
   "executionLimitMs": 1800000,
   "group_id": "research-education-accuracy-f1-20261022-v2",
@@ -27,9 +27,9 @@
   },
   "local_model_study": {
     "candidate_count": 256,
-    "common_winner_diagnostic": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/education-leaving-uncertain-future/research-education-accuracy-f1-20261022-v2/verification/common-winner-diagnostic.json",
+    "common_winner_diagnostic": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/education-leaving-uncertain-future/research-education-accuracy-f1-20261022-v2/verification/common-winner-diagnostic.json",
     "fit_wall_seconds": 5.753634749999037,
-    "heldout_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/education-leaving-uncertain-future/research-education-accuracy-f1-20261022-v2/consequence-study-v1/heldout-results.json",
+    "heldout_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/education-leaving-uncertain-future/research-education-accuracy-f1-20261022-v2/consequence-study-v1/heldout-results.json",
     "model_failures": {},
     "numerical_two_way_gate_passed": false,
     "own_rule_point_gains": {
@@ -38,7 +38,7 @@
     },
     "peak_RSS_bytes": 167804928,
     "post_exposure_common_candidates_weakly_dominating_selected_targets": 10,
-    "selection_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/education-leaving-uncertain-future/research-education-accuracy-f1-20261022-v2/consequence-study-v1/SELECTION-FROZEN-BEFORE-HELDOUT.json",
+    "selection_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/education-leaving-uncertain-future/research-education-accuracy-f1-20261022-v2/consequence-study-v1/SELECTION-FROZEN-BEFORE-HELDOUT.json",
     "simultaneous_interval_B": [
       0.0,
       0.35714285714285715
@@ -53,13 +53,13 @@
   "offline_checks": {
     "byte_identical_files": 25,
     "independent_fraction_checks": 512,
-    "independent_numeric_and_byte_rebuild": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/education-leaving-uncertain-future/research-education-accuracy-f1-20261022-v2/verification/numeric-rebuild-m3_zct3c/reports/verification.json",
+    "independent_numeric_and_byte_rebuild": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/education-leaving-uncertain-future/research-education-accuracy-f1-20261022-v2/verification/numeric-rebuild-m3_zct3c/reports/verification.json",
     "invalid_artifacts_per_rule": 19,
-    "native_dry_runs": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/education-leaving-uncertain-future/research-education-accuracy-f1-20261022-v2/verification/native-dry-runs.json",
-    "native_four_context_check": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/education-leaving-uncertain-future/research-education-accuracy-f1-20261022-v2/verification/staging-vUiYxR/adapter-check.json",
+    "native_dry_runs": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/education-leaving-uncertain-future/research-education-accuracy-f1-20261022-v2/verification/native-dry-runs.json",
+    "native_four_context_check": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/education-leaving-uncertain-future/research-education-accuracy-f1-20261022-v2/verification/staging-vUiYxR/adapter-check.json",
     "old_construction_unchanged": true
   },
-  "package_root": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/education-leaving-uncertain-future/research-education-accuracy-f1-20261022-v2/packages-final",
+  "package_root": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/education-leaving-uncertain-future/research-education-accuracy-f1-20261022-v2/packages-final",
   "prepared": true,
   "ready": true,
   "runnable": true,

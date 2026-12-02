@@ -67,11 +67,11 @@
     },
     "quality-control-20261022T175247Z/offline-verification/changed-snapshot/sources/acquisition_status.json": {
       "bytes": 4525,
-      "sha256": "634f51e634746542cef7a0babb73c05feaf6deafad901a3e9660030377cc282c"
+      "sha256": "3a32cb63d3a2d6254c5a6250af2649e29c17ab2af991db3409c3f4c5d4383bd4"
     },
     "quality-control-20261022T175247Z/offline-verification/changed-snapshot/sources/brief.txt": {
       "bytes": 3865,
-      "sha256": "b83e58a57409bf7daff216f25ed8df8eaf71cf3ab726a104f41a665cbee68872"
+      "sha256": "a886c18277bcd31df673c37b14ec4e2b0288cc3d72ffa48e11c95024ff997a2d"
     },
     "quality-control-20261022T175247Z/offline-verification/changed-snapshot/sources/card.json": {
       "bytes": 12941,
@@ -79,7 +79,7 @@
     },
     "quality-control-20261022T175247Z/offline-verification/changed-snapshot/sources/initial_receipt.json": {
       "bytes": 21702,
-      "sha256": "2d46bab15842173d157e71de44694a696c2406645c62f8c66cc3669e92508985"
+      "sha256": "742ee76016928d3705b614369e0d20b16f7af2385234fe837093bfc454ee4d9d"
     },
     "quality-control-20261022T175247Z/offline-verification/changed-snapshot/sources/lock.json": {
       "bytes": 4023,
@@ -95,7 +95,7 @@
     },
     "quality-control-20261022T175247Z/offline-verification/changed-snapshot/sources/reuse_receipt.json": {
       "bytes": 33551,
-      "sha256": "9d399813d25fde575e9729565ec20ba897d05ebe2de0ce64b7f0a9cf7968f603"
+      "sha256": "5b62c9317ccabf55d2bbfacab11157efed58a22521e40e5c695535f475ae365f"
     },
     "quality-control-20261022T175247Z/offline-verification/changed-snapshot/sources/runner_contract.md": {
       "bytes": 4193,
@@ -143,11 +143,11 @@
     },
     "sources/acquisition_status.json": {
       "bytes": 4525,
-      "sha256": "634f51e634746542cef7a0babb73c05feaf6deafad901a3e9660030377cc282c"
+      "sha256": "3a32cb63d3a2d6254c5a6250af2649e29c17ab2af991db3409c3f4c5d4383bd4"
     },
     "sources/brief.txt": {
       "bytes": 3865,
-      "sha256": "b83e58a57409bf7daff216f25ed8df8eaf71cf3ab726a104f41a665cbee68872"
+      "sha256": "a886c18277bcd31df673c37b14ec4e2b0288cc3d72ffa48e11c95024ff997a2d"
     },
     "sources/card.json": {
       "bytes": 12941,
@@ -155,7 +155,7 @@
     },
     "sources/initial_receipt.json": {
       "bytes": 21702,
-      "sha256": "2d46bab15842173d157e71de44694a696c2406645c62f8c66cc3669e92508985"
+      "sha256": "742ee76016928d3705b614369e0d20b16f7af2385234fe837093bfc454ee4d9d"
     },
     "sources/lock.json": {
       "bytes": 4023,
@@ -171,7 +171,7 @@
     },
     "sources/reuse_receipt.json": {
       "bytes": 33551,
-      "sha256": "9d399813d25fde575e9729565ec20ba897d05ebe2de0ce64b7f0a9cf7968f603"
+      "sha256": "5b62c9317ccabf55d2bbfacab11157efed58a22521e40e5c695535f475ae365f"
     },
     "sources/runner_contract.md": {
       "bytes": 4193,
@@ -187,11 +187,11 @@
     },
     "verification-temporary/checked/changed-snapshot/sources/acquisition_status.json": {
       "bytes": 4525,
-      "sha256": "634f51e634746542cef7a0babb73c05feaf6deafad901a3e9660030377cc282c"
+      "sha256": "3a32cb63d3a2d6254c5a6250af2649e29c17ab2af991db3409c3f4c5d4383bd4"
     },
     "verification-temporary/checked/changed-snapshot/sources/brief.txt": {
       "bytes": 3865,
-      "sha256": "b83e58a57409bf7daff216f25ed8df8eaf71cf3ab726a104f41a665cbee68872"
+      "sha256": "a886c18277bcd31df673c37b14ec4e2b0288cc3d72ffa48e11c95024ff997a2d"
     },
     "verification-temporary/checked/changed-snapshot/sources/card.json": {
       "bytes": 12941,
@@ -199,7 +199,7 @@
     },
     "verification-temporary/checked/changed-snapshot/sources/initial_receipt.json": {
       "bytes": 21702,
-      "sha256": "2d46bab15842173d157e71de44694a696c2406645c62f8c66cc3669e92508985"
+      "sha256": "742ee76016928d3705b614369e0d20b16f7af2385234fe837093bfc454ee4d9d"
     },
     "verification-temporary/checked/changed-snapshot/sources/lock.json": {
       "bytes": 4023,
@@ -215,7 +215,7 @@
     },
     "verification-temporary/checked/changed-snapshot/sources/reuse_receipt.json": {
       "bytes": 33551,
-      "sha256": "9d399813d25fde575e9729565ec20ba897d05ebe2de0ce64b7f0a9cf7968f603"
+      "sha256": "5b62c9317ccabf55d2bbfacab11157efed58a22521e40e5c695535f475ae365f"
     },
     "verification-temporary/checked/changed-snapshot/sources/runner_contract.md": {
       "bytes": 4193,

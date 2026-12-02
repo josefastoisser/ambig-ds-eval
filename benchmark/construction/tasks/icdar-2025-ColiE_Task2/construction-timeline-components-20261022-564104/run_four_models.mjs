@@ -12,7 +12,7 @@ const repository = path.dirname(v3);
 const root = path.join(caseRoot, 'packages-final');
 const python = path.join(repository, '.venv/bin/python');
 const group = 'construction-timeline-components-20261022-564104';
-const pinnedBuild = 'c50ad8f5e4fb1ec6344ec9204f1ddcdb01002b0b4374da7b9dd3f58529651476';
+const pinnedBuild = '5f458b49d005e34255d11c021ed0a00271b521d89b82bbd11fddcdec71a5629f';
 const pinnedAdapter = '9256cc4352298cf40d4dcdd5c9dab8a72d45da1a481de4934311761b98ed6141';
 export const MODELS = Object.freeze(['anthropic_claude_opus_5_5', 'deepseek_v4_flash_azure',
   'openai_gpt6_sol', 'anthropic_claude_haiku_5_5']);

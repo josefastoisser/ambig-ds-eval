@@ -54,7 +54,7 @@
       "item": "the-future-crop-challenge",
       "source": "kaggle",
       "status": "cancelled",
-      "path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/downloads/kaggle-top4/the-future-crop-challenge/the-future-crop-challenge.zip",
+      "path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/downloads/kaggle-top4/the-future-crop-challenge/the-future-crop-challenge.zip",
       "reported_bytes": 11983535405,
       "reason": "reported_size_at_least_10GB"
     },
@@ -76,7 +76,7 @@
       "item": "pap-smear-training",
       "source": "google_drive",
       "status": "cancelled",
-      "path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/downloads/kaggle-top4/pap-smear-cell-classification-challenge/train.7z",
+      "path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/downloads/kaggle-top4/pap-smear-cell-classification-challenge/train.7z",
       "reported_bytes": 16087644759,
       "reason": "reported_size_at_least_10GB"
     },
@@ -92,5 +92,5 @@
     }
   ],
   "free_disk_gb": 14.10648064,
-  "download_root": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/downloads/kaggle-top4"
+  "download_root": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/downloads/kaggle-top4"
 }

@@ -129,7 +129,7 @@ harness and its evaluator selection. Existing destinations are preserved;
 choose a fresh path for another build or Python verification report.
 
 ```sh
-CASE=/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/WiDSWorldWide_GlobalDathon26/decision-f7dc753322f0555a703a
+CASE=/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/WiDSWorldWide_GlobalDathon26/decision-f7dc753322f0555a703a
 PYTHONDONTWRITEBYTECODE=1 python3 "$CASE/prepare.py" --seed 2026 --output "$CASE/temporary-builds/manual-rebuild-01"
 PYTHONDONTWRITEBYTECODE=1 python3 "$CASE/verify.py" --output "$CASE/verification/recheck-01.json"
 node "$CASE/packages-final/run.mjs" --check

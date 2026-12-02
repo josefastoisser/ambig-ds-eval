@@ -46,8 +46,8 @@
     "candidate_uids": [
       "filament-segmentation-2026::729487::q2"
     ],
-    "assessment_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/solar-v2-live/stage3/competitions/filament-segmentation-2026/decision-2165c973b1dd77439471/output.json",
-    "evidence_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/solar-v2-live/stage2/competitions/filament-segmentation-2026/evidence/decision-2165c973b1dd77439471.json",
+    "assessment_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/solar-v2-live/stage3/competitions/filament-segmentation-2026/decision-2165c973b1dd77439471/output.json",
+    "evidence_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/solar-v2-live/stage2/competitions/filament-segmentation-2026/evidence/decision-2165c973b1dd77439471.json",
     "assessment_sha256": "69cf6c915f69b3de94360f2090370f48e824f571f3037cb14dd6e454cdc7396b",
     "evidence_sha256": "77e611652ac1739e5baa1996dacd795b1a5c9e8fc9c68b1ac7b288dff55bfe0b"
   },
@@ -95,8 +95,8 @@
     "candidate_uids": [
       "filament-segmentation-2026::727186::q4"
     ],
-    "assessment_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/solar-v2-live/stage3/competitions/filament-segmentation-2026/decision-c8ec0e7b43c1d6918e71/output.json",
-    "evidence_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/solar-v2-live/stage2/competitions/filament-segmentation-2026/evidence/decision-c8ec0e7b43c1d6918e71.json",
+    "assessment_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/solar-v2-live/stage3/competitions/filament-segmentation-2026/decision-c8ec0e7b43c1d6918e71/output.json",
+    "evidence_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/solar-v2-live/stage2/competitions/filament-segmentation-2026/evidence/decision-c8ec0e7b43c1d6918e71.json",
     "assessment_sha256": "b53902f2dbb3d05f30bc66686c2d342bf8856fefc7e863ab13ca671b59f1d718",
     "evidence_sha256": "acacb790b173fdf75de41ab286e803b29c1be8267c33688607bc6e4712b46c38"
   }

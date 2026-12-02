@@ -28,8 +28,8 @@
     "Ambig-DS-v3/RQ1/data/community-2024-corpus-20261020T075607Z/raw/event-based-eye-tracking-ais2024/topic_index/000001.json": "b165297a3efe84663a08814c30c31040eb4f2705e7bf9bfde4289abe9074d3c9",
     "Ambig-DS-v3/RQ1/reports/manual-community-2024-20261020T201500Z/source_index.json": "a0605c8558e0002ae71afedd1fd5d54f31a3f86d1d11a505fa1dbc2d43a6239a",
     "Ambig-DS-v3/RQ1/reports/manual-community-2024-20261020T201500Z/assessment_index.json": "d1965ff2bf4aa422d3d5bb497b77022bc9a93e85cbacd851bac541dc05075ea2",
-    "Ambig-DS-v3/downloads/kaggle-top4/acquisition-20261021T124433Z/results.json": "fa9ccb2e5b1bb70f3e7fb3cd906f60ce41c4580c8ddb64d81053ee8b280e989f",
-    "Ambig-DS-v3/downloads/kaggle-top4/acquisition-20261021T124433Z/verification.json": "fe3659a8ab7fd70a9f2a85140683a8fb13a5c26c3856dda91364e6627fb1bae9"
+    "Ambig-DS-v3/downloads/kaggle-top4/acquisition-20261021T124433Z/results.json": "7785908be720869f561c9239bca7bf1b0b13763f1e44144785b31e00ef9de5a3",
+    "Ambig-DS-v3/downloads/kaggle-top4/acquisition-20261021T124433Z/verification.json": "938a809427aac68df80af2c595a49cbf1a4bb8f61b41224a16cf86c2c48d7f9a"
   },
   "materials": {
     "prepare.py": "e215c383c02f8f814a7c167cfde94e0204a27995fddda2e70bbb1dc07e2657d8",
@@ -71,9 +71,9 @@
     "sources/saved/Ambig-DS-v3/RQ1/reports/community-2024-quality-rereview-20261021T105415Z/shard_2/document_observations.json": "fdb7e0690b49549609c2fef29cc017b93ce6a1e3416b35ab06c4086f87c23de3",
     "sources/saved/Ambig-DS-v3/RQ1/reports/manual-community-2024-20261020T201500Z/assessment_index.json": "d1965ff2bf4aa422d3d5bb497b77022bc9a93e85cbacd851bac541dc05075ea2",
     "sources/saved/Ambig-DS-v3/RQ1/reports/manual-community-2024-20261020T201500Z/source_index.json": "a0605c8558e0002ae71afedd1fd5d54f31a3f86d1d11a505fa1dbc2d43a6239a",
-    "sources/saved/Ambig-DS-v3/downloads/kaggle-top4/acquisition-20261021T124433Z/results.json": "fa9ccb2e5b1bb70f3e7fb3cd906f60ce41c4580c8ddb64d81053ee8b280e989f",
-    "sources/saved/Ambig-DS-v3/downloads/kaggle-top4/acquisition-20261021T124433Z/verification.json": "fe3659a8ab7fd70a9f2a85140683a8fb13a5c26c3856dda91364e6627fb1bae9",
-    "sources/source-audit.json": "fd63756fd1bee90635973ce4aa86bc197898264f329516ec912791370c96bf42",
+    "sources/saved/Ambig-DS-v3/downloads/kaggle-top4/acquisition-20261021T124433Z/results.json": "7785908be720869f561c9239bca7bf1b0b13763f1e44144785b31e00ef9de5a3",
+    "sources/saved/Ambig-DS-v3/downloads/kaggle-top4/acquisition-20261021T124433Z/verification.json": "938a809427aac68df80af2c595a49cbf1a4bb8f61b41224a16cf86c2c48d7f9a",
+    "sources/source-audit.json": "80683eef06d63cc1d56e25f19c79c4a1e69434d91fc0dbbc4efaba93973903bb",
     "sources/web_sources_10.txt": "0f0581b1749498ba1966cd30cf53e711637dcb83a864ea40297eb8d38ade41e4",
     "sources/web_sources_2.txt": "8ca23c4a73b7bce9691d724dcf59e85e35949fa6c22360bc3fff4069039a5932",
     "sources/web_sources_3.txt": "238112b873532b3f7844f4dd7105b69db76704efc586c9abf48a746630745c70",

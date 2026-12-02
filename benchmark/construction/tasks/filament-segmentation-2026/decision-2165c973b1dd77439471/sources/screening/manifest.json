@@ -9,7 +9,7 @@
         "model": "openai_gpt61_sol",
         "base_url": "REDACTED",
         "json_mode": true,
-        "input_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/data/community-2026-pilot-screenable-five",
+        "input_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/data/community-2026-pilot-screenable-five",
         "source_manifest_sha256": "12aa8834ec7fe711e620437cdb54e04398b414d6d1c49ce05448befff3b4500f",
         "competition_ids": [
           "filament-segmentation-2026"
@@ -32,7 +32,7 @@
         "model": "openai_gpt61_sol",
         "base_url": "REDACTED",
         "json_mode": true,
-        "input_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/data/community-2026-pilot-screenable-five",
+        "input_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/data/community-2026-pilot-screenable-five",
         "source_manifest_sha256": "12aa8834ec7fe711e620437cdb54e04398b414d6d1c49ce05448befff3b4500f",
         "competition_ids": [
           "filament-segmentation-2026"
@@ -54,7 +54,7 @@
     "model": "openai_gpt61_sol",
     "base_url": "REDACTED",
     "json_mode": true,
-    "input_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/data/community-2026-pilot-screenable-five",
+    "input_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/data/community-2026-pilot-screenable-five",
     "source_manifest_sha256": "12aa8834ec7fe711e620437cdb54e04398b414d6d1c49ce05448befff3b4500f",
     "competition_ids": [
       "filament-segmentation-2026"

@@ -217,13 +217,13 @@
     "missing_locked_materials": [
       {
         "path": "benchmark/construction/tasks/financial-performance-prediction/research-financial-nine-r2-wape-20261022-v2/sources/frozen/benchmark/acquisition_receipts/active-candidates-20261022/runs/20261022T163329529471Z/receipt.json",
-        "expected_sha256": "2d46bab15842173d157e71de44694a696c2406645c62f8c66cc3669e92508985",
+        "expected_sha256": "742ee76016928d3705b614369e0d20b16f7af2385234fe837093bfc454ee4d9d",
         "omission_reason": "not captured by the original frozen source snapshot",
         "kind": "auxiliary_historical_material"
       },
       {
         "path": "benchmark/construction/tasks/financial-performance-prediction/research-financial-nine-r2-wape-20261022-v2/sources/frozen/benchmark/acquisition_receipts/active-candidates-20261022/runs/20261022T170955909567Z/receipt.json",
-        "expected_sha256": "9d399813d25fde575e9729565ec20ba897d05ebe2de0ce64b7f0a9cf7968f603",
+        "expected_sha256": "5b62c9317ccabf55d2bbfacab11157efed58a22521e40e5c695535f475ae365f",
         "omission_reason": "not captured by the original frozen source snapshot",
         "kind": "auxiliary_historical_material"
       }

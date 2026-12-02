@@ -34,7 +34,7 @@
       }
     }
   },
-  "construction_lock_sha256": "af57a6c207ad917b7637f04778f7217fe19b062f75e4cc793bafef79e9a3d639",
+  "construction_lock_sha256": "a32e477b837a35b0bb052f6a1bd7005c258010a1946221a5c04431a2fd9d02d2",
   "construction_materials": {
     "adapter.mjs": "9256cc4352298cf40d4dcdd5c9dab8a72d45da1a481de4934311761b98ed6141",
     "audit.py": "761d718195509b64699569296af8ebd583f9d7d9e134201dd36b2946cbb51082",
@@ -50,7 +50,7 @@
     "prepare.py": "14d5b06df33a24e9a2f83c912bc9c247f3807fa2772737a257db3d23322c5163",
     "preservation-before.json": "b45d42e3ab36c52467d541ec30150110fbaa9a9832d96702928f843cf8d569d7",
     "preserve.py": "5bd9d8a0cc1e46a81e92123470b3ee1e52f8536f203a6803d73a6c6a54f506a1",
-    "sources.lock.json": "6d722467e571d6956707d35c64e1db6bfd39a411a54d9c1f643cedeb3bdfda3c",
+    "sources.lock.json": "0adb64f7b6203ac172fce8d33ebfc9a09ddc92811c530d59ec3ec5ed7fc972dc",
     "verify.py": "83f86cce5e32c4d0e37948f57923dfed240de9a6d1f8483ee1e23f823ff368d9"
   },
   "evaluation_cohort_unchanged": true,

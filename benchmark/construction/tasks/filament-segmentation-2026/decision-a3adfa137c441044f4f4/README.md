@@ -264,9 +264,9 @@ Set the absolute paths, using any existing environment with the listed preparati
 libraries (the example points to the inspected workspace environment):
 
 ```bash
-V3=/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3
+V3=/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3
 CASE="$V3/RQ1/dataset/filament-segmentation-2026/decision-a3adfa137c441044f4f4"
-PREP_PYTHON=/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/.venv/bin/python
+PREP_PYTHON=/home/user/Documents/repos/naturalistic_ambiguity_dataset/.venv/bin/python
 "$PREP_PYTHON" "$CASE/prepare.py" --screening-run "$V3/RQ1/results/solar-screening" --group-id decision-a3adfa137c441044f4f4 --raw-data "$V3/downloads/filament-segmentation-2026/" --output "$CASE/temporary-builds/new-build" --seed 2026
 "$PREP_PYTHON" "$CASE/verify.py" --output "$CASE/verification/new-checks.json"
 node "$CASE/packages-final/run.mjs" --check

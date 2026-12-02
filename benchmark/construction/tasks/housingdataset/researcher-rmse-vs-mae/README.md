@@ -24,7 +24,7 @@ The geographic construction is fixed before baseline evaluation: train latitude 
 Run from any directory (replace the case path as needed):
 
 ```bash
-case_dir=/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/housingdataset/researcher-rmse-vs-mae
+case_dir=/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/housingdataset/researcher-rmse-vs-mae
 python3 "$case_dir/prepare.py" --output "$case_dir/fresh-build" --seed 2026
 node "$case_dir/packages-final/run.mjs" --check
 node "$case_dir/packages-final/run.mjs" --package ambig --scenario A --dry-run

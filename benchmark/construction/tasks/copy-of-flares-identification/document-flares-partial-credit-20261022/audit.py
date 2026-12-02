@@ -41,7 +41,7 @@ def compute():
   'organizer_scorer':{'url':'https://github.com/rsepulveda911112/Flares-dataset/blob/main/evaluation_metric_template_kaggle_subtask_1.py','actual_source_available':False,'hash':None,'commit':None,'prior_report_only':'Exact then greedy same-type overlap; half-credit and pooled micro; inclusive endpoint contact, eval parser and undefined-empty risks reported, not independently checked here'},
   'article_grouping':{'parent_article_ids_available':False,'example_row_ID_is_article_identity':False,'canonical_split_created':False,'required':'Authentic parent-article/fragment mapping and duplicate audit before fixed article-disjoint split'},
   'rights':{'repository_Apache_2_reported_in_prior_review':True,'license_bytes_locally_verified':False,'newspaper_text_scope_verified':False},
-  'search_scope':{'filename_inventory':'Repository-wide filenames and selected V3 payload/source families; no scorer/train JSON located','content_search':'Scoped reports searched; broad content scan stopped without claiming exhaustive content coverage','outside_workspace_search':'Automatic approval review rejected listing /Users/ofsr/Downloads; not searched'},
+  'search_scope':{'filename_inventory':'Repository-wide filenames and selected V3 payload/source families; no scorer/train JSON located','content_search':'Scoped reports searched; broad content scan stopped without claiming exhaustive content coverage','outside_workspace_search':'Automatic approval review rejected listing /home/user/Downloads; not searched'},
   'downloaded_here':False,'gate':scientific_gate(),'prepared':False,'models_fit':0,'cohort_substitution':False,'synthetic_training_created':False}
 
 

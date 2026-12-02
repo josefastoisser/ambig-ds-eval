@@ -33,7 +33,7 @@
       }
     }
   },
-  "construction_lock_sha256": "afaa1fff6aa6fe18fbcc1b5d8df09f160c52626e04a91117689c776049c0c296",
+  "construction_lock_sha256": "6bca8241ea5a777cf31877be1fdccb345d7dbf49f6a15a00ebf739233c6d5db9",
   "construction_materials": {
     "PREPARATION.md": "654c6ecf2bd5f679e33797be4d01b4a6007a1184263553d0c7a34f3e5eefafea",
     "adapter.mjs": "6153a6b7f56daa1d81035c512908ee1c984af4fccc12e46d3f5cd4521934ad5c",

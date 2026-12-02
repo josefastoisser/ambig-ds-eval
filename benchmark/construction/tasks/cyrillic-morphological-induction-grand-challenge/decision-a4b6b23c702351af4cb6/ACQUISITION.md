@@ -24,7 +24,7 @@ If a public file is later missing or an updated public release must be inspected
 ```bash
 kaggle competitions download cyrillic-morphological-induction-grand-challenge \
   --file train.csv \
-  --path /Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/downloads/cyrillic-morphological-induction-grand-challenge-retrieval-new
+  --path /home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/downloads/cyrillic-morphological-induction-grand-challenge-retrieval-new
 ```
 
 Repeat with the advertised filename only if needed. Do not use `--force` against the current folder, and do not use `--unzip`, which the current CLI documents as deleting the downloaded archive.
@@ -36,7 +36,7 @@ The linked community repository is `https://github.com/hamidhosen42/Cyrillic-Mor
 ```bash
 git clone --filter=blob:none --no-checkout \
   https://github.com/hamidhosen42/Cyrillic-Morphological-Induction-Grand-Challenge-2026.git \
-  /Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/cyrillic-morphological-induction-grand-challenge/decision-a4b6b23c702351af4cb6/verification-temporary/community-source-new
+  /home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/cyrillic-morphological-induction-grand-challenge/decision-a4b6b23c702351af4cb6/verification-temporary/community-source-new
 ```
 
 Availability was not established; this may fail. A participant's metric implementation would provide reconstruction evidence, not automatically an official scoring rule or historical proof. The current pilot freezes the identity frequency function before measurement: strictly positive finite supplied values, per-row weighting, normalized by total row weight, with no transform, cap, inversion or within-lemma division. More evaluated forms give a lemma more total weight. All inspected values are positive and finite. Rows, annotations and shared component conventions are identical under both rules. Historical authority, the original evaluator and private test labels remain unavailable; human review and final inclusion are pending.

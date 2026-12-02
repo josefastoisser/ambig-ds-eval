@@ -19,7 +19,7 @@ Validated offline on 2026-12-02T19:41:57.917647+00:00.
 | Forbidden data file formats / external symlinks / credential literals | No findings in the checked release files |
 | Hugging Face card parsing | DatasetCard parser accepts the local metadata and cases.jsonl split configuration |
 
-`validation_report.json` retains the detailed structural checks. `_release_tools/validate.py` reruns them without network requests, model calls or data preparation. `release_manifest.jsonl` records copied-source hashes. `SHA256SUMS` covers the upload's files, excluding itself.
+`validation_report.json` retains the detailed structural checks. `python3 _release_tools/validate.py` reruns them (add `--write-report` to refresh `validation_report.json`; by default it changes no files) without network requests, model calls or data preparation. `release_manifest.jsonl` records copied-source hashes. `SHA256SUMS` covers the upload's files, excluding itself.
 
 Competition observations, prepared public tables, private held-out answers, images, arrays, archive payloads, model weights, exported predictions and agent execution traces are excluded. JSON review also excluded observation-bearing previews, target/feature records and source transformation matrices. Data-free split identifiers, source-document evidence, rules, schemas, hashes and aggregate construction metadata can remain. New catalogue/manifests are metadata, despite their .jsonl/.tsv suffixes.
 

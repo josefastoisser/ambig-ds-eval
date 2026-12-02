@@ -27,14 +27,14 @@
     "path": "source-list.json",
     "selection_sha256": "18e8a3902b277973767ac802cfa112a8cce173a775346c497938a4cdf78dd192",
     "competition_count": 9030,
-    "source_index": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/data/community-2026-competition-index",
+    "source_index": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/data/community-2026-competition-index",
     "fresh_discovery": false
   },
   "listing_scope": "frozen_2022_2023_subset_of_cached_community_index",
   "collection_sha256": "c44aeb36da290a4f94b609d28f98e7e8fc918dbce949826413f522491b9f74e0",
   "competitions_collected": 2000,
   "threads_collected": 428,
-  "snapshot_source": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/data/community-2022-2023-corpus-20261031T150602Z",
+  "snapshot_source": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/data/community-2022-2023-corpus-20261031T150602Z",
   "snapshot_created_at": "2026-11-01T16:22:03.690971+00:00",
   "snapshot_selection": "First 4000 completed error-free inventories with usable pages and complete discussions; balanced into disjoint 2000-competition batches",
   "source_inventory_sha256": "77a8c5d1bdc1fedfca632013a70dceb61740153fb389d231b125520845e42b6d"

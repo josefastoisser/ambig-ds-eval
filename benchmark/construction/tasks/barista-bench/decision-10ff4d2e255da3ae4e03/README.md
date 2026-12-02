@@ -101,7 +101,7 @@ library, with the frozen interpreter/Unicode requirement. The adapter uses the
 local RQ2 harness. Build destinations and Python verification reports must be fresh.
 
 ```sh
-CASE=/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/barista-bench/decision-10ff4d2e255da3ae4e03
+CASE=/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/dataset/barista-bench/decision-10ff4d2e255da3ae4e03
 PYTHONDONTWRITEBYTECODE=1 python3 "$CASE/prepare.py" --seed 2026 --output "$CASE/temporary-builds/manual-rebuild-01"
 PYTHONDONTWRITEBYTECODE=1 python3 "$CASE/verify.py" --output "$CASE/verification/recheck-01.json"
 node "$CASE/packages-final/run.mjs" --check

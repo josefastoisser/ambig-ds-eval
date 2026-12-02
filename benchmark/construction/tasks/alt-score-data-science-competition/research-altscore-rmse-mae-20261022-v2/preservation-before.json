@@ -775,11 +775,11 @@
     },
     "verification/temporary-guards-w58jom_3/isolated-implementation/sources/frozen/Ambig-DS-v3/downloads/active-candidates-20261022/runs/20261022T170955909567Z/receipt.json": {
       "bytes": 33551,
-      "sha256": "9d399813d25fde575e9729565ec20ba897d05ebe2de0ce64b7f0a9cf7968f603"
+      "sha256": "5b62c9317ccabf55d2bbfacab11157efed58a22521e40e5c695535f475ae365f"
     },
     "verification/temporary-guards-w58jom_3/isolated-implementation/sources/frozen/Ambig-DS-v3/downloads/active-candidates-20261022/runs/20261022T163329529471Z/receipt.json": {
       "bytes": 21702,
-      "sha256": "2d46bab15842173d157e71de44694a696c2406645c62f8c66cc3669e92508985"
+      "sha256": "742ee76016928d3705b614369e0d20b16f7af2385234fe837093bfc454ee4d9d"
     },
     "verification/temporary-guards-w58jom_3/tamper-0/ambig/prompt.md": {
       "bytes": 1349,
@@ -1239,11 +1239,11 @@
     },
     "sources/frozen/Ambig-DS-v3/downloads/active-candidates-20261022/runs/20261022T170955909567Z/receipt.json": {
       "bytes": 33551,
-      "sha256": "9d399813d25fde575e9729565ec20ba897d05ebe2de0ce64b7f0a9cf7968f603"
+      "sha256": "5b62c9317ccabf55d2bbfacab11157efed58a22521e40e5c695535f475ae365f"
     },
     "sources/frozen/Ambig-DS-v3/downloads/active-candidates-20261022/runs/20261022T163329529471Z/receipt.json": {
       "bytes": 21702,
-      "sha256": "2d46bab15842173d157e71de44694a696c2406645c62f8c66cc3669e92508985"
+      "sha256": "742ee76016928d3705b614369e0d20b16f7af2385234fe837093bfc454ee4d9d"
     }
   },
   "time": 1792692797.738883

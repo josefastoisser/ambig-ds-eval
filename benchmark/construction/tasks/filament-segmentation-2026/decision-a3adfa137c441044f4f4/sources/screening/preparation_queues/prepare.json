@@ -43,8 +43,8 @@
     "candidate_uids": [
       "filament-segmentation-2026::727186::q3"
     ],
-    "assessment_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/solar-v2-live/stage3/competitions/filament-segmentation-2026/decision-0d4672ccde67e8109e73/output.json",
-    "evidence_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/solar-v2-live/stage2/competitions/filament-segmentation-2026/evidence/decision-0d4672ccde67e8109e73.json",
+    "assessment_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/solar-v2-live/stage3/competitions/filament-segmentation-2026/decision-0d4672ccde67e8109e73/output.json",
+    "evidence_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/solar-v2-live/stage2/competitions/filament-segmentation-2026/evidence/decision-0d4672ccde67e8109e73.json",
     "assessment_sha256": "2f03b87d2bf2a40964416a0f3282d91c7219108d473bf1b0d082d2ff1c0025ba",
     "evidence_sha256": "1dac8838663a82e3b95249f4ed9d4ca9dda50c183048e3abd5f97a1da88d7d91"
   },
@@ -94,8 +94,8 @@
       "filament-segmentation-2026::728474::q1",
       "filament-segmentation-2026::729429::q2"
     ],
-    "assessment_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/solar-v2-live/stage3/competitions/filament-segmentation-2026/decision-24b8563bd7e45c5be1a3/output.json",
-    "evidence_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/solar-v2-live/stage2/competitions/filament-segmentation-2026/evidence/decision-24b8563bd7e45c5be1a3.json",
+    "assessment_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/solar-v2-live/stage3/competitions/filament-segmentation-2026/decision-24b8563bd7e45c5be1a3/output.json",
+    "evidence_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/solar-v2-live/stage2/competitions/filament-segmentation-2026/evidence/decision-24b8563bd7e45c5be1a3.json",
     "assessment_sha256": "7ebdfa959a2a83ebc0991d75604c3964ab4171790c8beebeb66c19c0253167b1",
     "evidence_sha256": "97005653227b23b92d78c3001d83bdc5f6d1e87b0dc337685ab9ee33eff6fcd1"
   },
@@ -140,8 +140,8 @@
     "candidate_uids": [
       "filament-segmentation-2026::729487::q1"
     ],
-    "assessment_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/solar-v2-live/stage3/competitions/filament-segmentation-2026/decision-a3adfa137c441044f4f4/output.json",
-    "evidence_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/solar-v2-live/stage2/competitions/filament-segmentation-2026/evidence/decision-a3adfa137c441044f4f4.json",
+    "assessment_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/solar-v2-live/stage3/competitions/filament-segmentation-2026/decision-a3adfa137c441044f4f4/output.json",
+    "evidence_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/solar-v2-live/stage2/competitions/filament-segmentation-2026/evidence/decision-a3adfa137c441044f4f4.json",
     "assessment_sha256": "780a815cb54c568c2b42ab9b96181a9a8aed2b39bff232f3ad7001e56583c534",
     "evidence_sha256": "9df2b894a8c6b72d6c883a57b2263e9d2ad0bd41c79626a2fef8bccbc190fd5a"
   },
@@ -190,8 +190,8 @@
       "filament-segmentation-2026::728474::q2",
       "filament-segmentation-2026::729809::q1"
     ],
-    "assessment_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/solar-v2-live/stage3/competitions/filament-segmentation-2026/decision-b055c1dac09c8b09c255/output.json",
-    "evidence_path": "/Users/ofsr/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/solar-v2-live/stage2/competitions/filament-segmentation-2026/evidence/decision-b055c1dac09c8b09c255.json",
+    "assessment_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/solar-v2-live/stage3/competitions/filament-segmentation-2026/decision-b055c1dac09c8b09c255/output.json",
+    "evidence_path": "/home/user/Documents/repos/naturalistic_ambiguity_dataset/Ambig-DS-v3/RQ1/results/solar-v2-live/stage2/competitions/filament-segmentation-2026/evidence/decision-b055c1dac09c8b09c255.json",
     "assessment_sha256": "7e5cf67b7ec5e9eedf6884b9e8b971c21c282cfecdf682f3468116fc3031017b",
     "evidence_sha256": "c63360c5591fbafd0d897ebccb62b041b638c1e7ec5916a55581e905e15d6cbe"
   }
