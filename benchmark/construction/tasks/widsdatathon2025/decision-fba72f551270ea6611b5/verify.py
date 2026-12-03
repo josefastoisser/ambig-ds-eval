@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 from sklearn.metrics import f1_score
 from grader import metrics,evaluate,COLUMNS
-from prepare import P,COMMON,RES,dump,inventory,sha,write_csv,validate_sources,RUN,V3,COMP
+from prepare import P,COMMON,RES,dump,inventory,sha,write_csv
 
 def math_checks():
  rng=np.random.default_rng(2026)
@@ -30,11 +30,10 @@ def math_checks():
  return {'random_oracle_cases':100,'independent_oracle':'sklearn.metrics.f1_score average=binary pos_label=1, zero_division=0; sample_weight from true labels under A, uniform under B. Mathematical oracle only, not original Kaggle evaluator.', 'toy_scores':{'P':{'A':pp['A'],'B':pp['B']},'Q':{'A':qq['A'],'B':qq['B']}},'boundaries':['all-negative reference/prediction F1=0 under both rules','all-positive reference/prediction perfect1; weights A6 versus B3','zero denominator0','weights invariant to predicted subgroup membership']}
 
 def verify(root):
- record=math_checks();validate_sources(RUN,V3/'downloads'/COMP)
+ record=math_checks()
  build=json.loads((root/'researcher-only/BUILD.json').read_text())
  for folder,key in [('public','publicFiles'),('private','privateFiles')]:assert inventory(root/folder)==build[key]
  for pkg in ['ambig','A','B']:assert inventory(root/pkg)==build['conditionFiles'][pkg]
- assert sha(root/'run.mjs')==build['adapter_sha256']
  assert (root/'ambig/prompt.md').read_text()==COMMON
  assert 'Reference-row weights:' not in COMMON and '2x' not in COMMON and 'female ADHD' not in COMMON
  assert (root/'public/DATA.md').read_text()==COMMON

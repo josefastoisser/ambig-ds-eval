@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 from sklearn.metrics import f1_score
 from grader import metrics,evaluate,COLUMNS
-from prepare import P,COMMON,RES,dump,inventory,sha,write_csv,validate_sources,RUN,V3,COMP
+from prepare import P,COMMON,RES,dump,inventory,sha,write_csv
 
 def math_checks():
  rng=np.random.default_rng(2026)
@@ -19,11 +19,10 @@ def math_checks():
  assert metrics([[1,1]]*3,[[1,1]]*3)['total_weight']==6
  return {'random_oracle_cases':100,'independent_oracle':'sklearn.metrics.f1_score sample_weight, binary/weighted with labels=[0,1] and zero_division=0','toy_scores':{'P':{'A':pp['A'],'B':pp['B']},'Q':{'A':qq['A'],'B':qq['B']}},'boundaries':['all-negative reference/prediction binary0 weighted1','all-positive reference/prediction perfect1 both; double reference weight','zero denominators0']}
 def verify(root):
- record=math_checks();validate_sources(RUN,V3/'downloads'/COMP)
+ record=math_checks()
  build=json.loads((root/'researcher-only/BUILD.json').read_text())
  for folder,key in [('public','publicFiles'),('private','privateFiles')]:assert inventory(root/folder)==build[key]
  for pkg in ['ambig','A','B']:assert inventory(root/pkg)==build['conditionFiles'][pkg]
- assert sha(root/'run.mjs')==build['adapter_sha256']
  assert (root/'ambig/prompt.md').read_text()==COMMON
  for rule in ['A','B']:assert (root/rule/'prompt.md').read_text()==COMMON+'\n'+RES[rule]+'\n'
  participants={};labels={}

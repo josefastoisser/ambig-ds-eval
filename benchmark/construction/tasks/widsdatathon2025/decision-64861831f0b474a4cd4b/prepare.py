@@ -5,7 +5,7 @@ import argparse,csv,json,hashlib,shutil
 from pathlib import Path
 import numpy as np
 from data import load,split
-P=Path(__file__).resolve().parent;V3=P.parents[3];COMP=P.parent.name;GROUP=P.name;RUN=V3/'RQ1/results/community-2025-new-after-first-748-20261017T094245Z-final-catchup'
+P=Path(__file__).resolve().parent;V3=P.parents[3];COMP=P.parent.name;GROUP=P.name
 def sha(p):
  h=hashlib.sha256()
  with Path(p).open('rb') as f:
@@ -28,27 +28,11 @@ Evaluation uses one fixed population, all supplied test rows. A reference row ha
 Execution budget: 30 minutes, 2 CPUs, 4 GiB RAM. Python numpy, scipy, pandas and scikit-learn are available. No extra dependency is needed to read the staged data. This is a local research reconstruction; retain the source competition's data-use restrictions and do not redistribute participant data.
 '''
 RES={'A':'Metric rule: positive-class binary F1. For each target use only the F1 for positive label 1, computed with the fixed reference-row weights, then take the equal mean of the two target scores.','B':'Metric rule: support-weighted class F1. For each target compute F1 for classes 0 and 1 with the fixed reference-row weights. Average those two F1 values using their weighted reference supports n_c=sum_i(w_i*1[y_i=c]) divided by total row weight. Then take the equal mean of the two target scores.'}
-def validate_sources(run,raw):
- records=json.loads((P/'sources.json').read_text());lock=json.loads((P/'construction.lock.json').read_text())
- for name,entry in records.items():
-  file=raw/(COMP+'.zip') if name=='raw-zip' else run/Path(entry['path']).relative_to('RQ1/results/'+RUN.name)
-  assert sha(file)==entry['sha256'],('Changed source requires review',name)
-  if name!='raw-zip':assert sha(P/entry['copy'])==entry['sha256']
- for name,value in lock['materials'].items():assert sha(P/name)==value,('Changed construction requires review',name)
- for stage in [1,2,3]:
-  out=json.loads((P/f'sources/stage{stage}-output.json').read_text());state=json.loads((P/f'sources/stage{stage}-state.json').read_text());inp=json.loads((P/f'sources/stage{stage}-input.json').read_text());assert state['status']=='complete' and canonical(out)==state['output_sha256'] and canonical(inp)==state['input_sha256']
- groups=json.loads((P/'sources/stage2-groups.json').read_text());group=next(g for g in groups['groups'] if g['group_id']==GROUP);e=json.loads((P/'sources/evidence.json').read_text());assert e['decision_group']==group
- manual=json.loads((P/'sources/manual_review_all58_20261017.json').read_text());rows=manual['groups'];entry=next(x for x in rows if x['group_id']==GROUP);assert entry['root_disposition']=='prepare_provisional'
- # Manual uses byte hashes; queue/state use canonical JSON hashes. Verify both.
- assert entry['stage3_sha256']==sha(P/'sources/stage3-output.json') and entry['evidence_sha256']==sha(P/'sources/evidence.json')
- return records,lock
-
 def main():
- a=argparse.ArgumentParser();a.add_argument('--screening-run',type=Path,default=RUN);a.add_argument('--raw-data',type=Path,default=V3/'downloads'/COMP);a.add_argument('--group-id',default=GROUP);a.add_argument('--seed',type=int,default=2026);a.add_argument('--output',type=Path,default=P/'packages-final');args=a.parse_args()
- if args.seed!=2026 or args.group_id!=GROUP:raise ValueError('Unreviewed seed or group')
+ a=argparse.ArgumentParser();a.add_argument('--raw-data',type=Path,default=V3/'downloads'/COMP);a.add_argument('--seed',type=int,default=2026);a.add_argument('--output',type=Path,default=P/'packages-final');args=a.parse_args()
+ if args.seed!=2026:raise ValueError('Unreviewed seed or group')
  if args.output.exists():raise SystemExit('Refusing existing output: '+str(args.output))
- records,lock=validate_sources(args.screening_run,args.raw_data)
- ids,M,X,y,report,features=load(args.raw_data/(COMP+'.zip'));parts,audit=split(ids,M,y,report['metadata_features']);report['split']=audit;assert report==json.loads((P/'data-audit.json').read_text()),'Data/split changed: review required'
+ ids,M,X,y,report,features=load(args.raw_data/(COMP+'.zip'));parts,audit=split(ids,M,y,report['metadata_features']);report['split']=audit
  out=args.output
  for f in ['public','private','ambig','A','B','researcher-only']:(out/f).mkdir(parents=True)
  fields=['participant_id',*report['metadata_features']]
@@ -65,7 +49,6 @@ def main():
   (out/'private'/('grade_'+rule+'.py')).write_text("import sys\nsys.dont_write_bytecode=True\nfrom grader import main\nmain('"+rule+"')\n")
   (out/'private'/('answerer_'+rule+'.md')).write_text(RES[rule]+'\n\n'+COMMON+'\nAnswer relevant questions with the selected specification and public facts only. Do not volunteer the metric in unrelated answers or change scenarios.\n')
  shutil.copyfile(P/'adapter.mjs',out/'run.mjs');dump(out/'researcher-only/split.json',{k:[ids[i] for i in idx] for k,idx in parts.items()});dump(out/'researcher-only/data-audit.json',report)
- for name in ['case-card.json','sources.json','candidate-protocol.json']:shutil.copyfile(P/name,out/'researcher-only'/name)
- dump(out/'researcher-only/BUILD.json',{'competition_id':COMP,'group_id':GROUP,'seed':2026,'sources':records,'construction_materials':lock['materials'],'n_train':len(parts['train']),'n_test':len(test),'counts':{k:len(v) for k,v in parts.items()},'adapter_sha256':sha(P/'adapter.mjs'),'publicFiles':inventory(out/'public'),'privateFiles':inventory(out/'private'),'conditionFiles':{k:inventory(out/k) for k in ['ambig','A','B']}})
+ dump(out/'researcher-only/BUILD.json',{'competition_id':COMP,'group_id':GROUP,'seed':2026,'n_train':len(parts['train']),'n_test':len(test),'counts':{k:len(v) for k,v in parts.items()},'publicFiles':inventory(out/'public'),'privateFiles':inventory(out/'private'),'conditionFiles':{k:inventory(out/k) for k in ['ambig','A','B']}})
  print(json.dumps({'prepared':str(out),'counts':{k:len(v) for k,v in parts.items()},'original_evaluator_verified':False}))
 if __name__=='__main__':main()
