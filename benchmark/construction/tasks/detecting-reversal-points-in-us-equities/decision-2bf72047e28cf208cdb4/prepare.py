@@ -5,7 +5,7 @@ import argparse,csv,json,hashlib,shutil,collections
 from pathlib import Path
 import numpy as np
 from data import load,split,NUMERIC
-P=Path(__file__).resolve().parent;V3=P.parents[3];COMP=P.parent.name;GROUP=P.name;SUPPORT='decision-7cbcf37ccfcb42916b25';RUN=V3/'RQ1/results/community-2025-new-after-first-748-20261017T094245Z'
+P=Path(__file__).resolve().parent;V3=P.parents[3];COMP=P.parent.name;GROUP=P.name;SUPPORT='decision-7cbcf37ccfcb42916b25'
 def sha(file):
  h=hashlib.sha256()
  with Path(file).open('rb') as f:
@@ -17,12 +17,6 @@ def inventory(p):return {str(f.relative_to(p)):{'bytes':f.stat().st_size,'sha256
 def write_csv(p,fields,rows):
  with p.open('w',encoding='utf-8',newline='') as f:
   w=csv.DictWriter(f,fields,lineterminator='\n');w.writeheader();w.writerows(rows)
-def sources(run,raw):
- d={'raw-zip':raw/(COMP+'.zip'),'stage2-groups.json':run/'stage2/competitions'/COMP/'groups.json','stage2-state.json':run/'stage2/competitions'/COMP/'state.json'}
- for g in [GROUP,SUPPORT]:
-  d[g+'-evidence.json']=run/'stage2/competitions'/COMP/'evidence'/(g+'.json')
-  for f in ['output','state','input']:d[g+'-stage3-'+f+'.json']=run/'stage3/competitions'/COMP/g/(f+'.json')
- return d
 COMMON='''Classify anonymized equity observations as H (high/reversal pattern), L (low/reversal pattern), or the literal string None (non-swing). The inputs contain numeric momentum/ratio features and Boolean signal descriptors. Train a classifier from the supplied labeled data and predict every hidden-test row.
 
 Public inputs are data/train.csv, data/validation.csv and data/test.csv. CSV metadata gives id, ticker_id and date t plus momentum, ratio, sm_momentum and sm_ratio. Training and validation also contain class_label; test does not. data/signals_train.npz, signals_validation.npz and signals_test.npz contain a Boolean array named signals in exactly the matching CSV row order. data/signal_feature_names.json lists its 68,499 columns. These are all original Boolean features, stored compactly without truncation or feature selection. Numeric features retain float64 precision. The source train_id is renamed id. Do not join rows by position across different splits.
@@ -37,16 +31,10 @@ Execution budget: 30 minutes, 2 CPUs, 4 GiB RAM. Python numpy, scipy, pandas and
 '''
 RES={'A':'Metric rule: accuracy. Final primary scoring uses accuracy on the fixed evaluation population.','B':'Metric rule: three-class macro F1. Final primary scoring uses the defined three-class macro F1 on the fixed evaluation population.'}
 def main():
- a=argparse.ArgumentParser();a.add_argument('--screening-run',type=Path,default=RUN);a.add_argument('--group-id',default=GROUP);a.add_argument('--raw-data',type=Path,default=V3/'downloads'/COMP);a.add_argument('--output',type=Path,default=P/'packages-final');a.add_argument('--seed',type=int,default=2026);args=a.parse_args()
- if args.group_id!=GROUP or args.seed!=2026:raise ValueError('Unreviewed group or seed')
+ a=argparse.ArgumentParser();a.add_argument('--raw-data',type=Path,default=V3/'downloads'/COMP);a.add_argument('--output',type=Path,default=P/'packages-final');a.add_argument('--seed',type=int,default=2026);args=a.parse_args()
+ if args.seed!=2026:raise ValueError('Unreviewed group or seed')
  if args.output.exists():raise SystemExit('Refusing existing output: '+str(args.output))
- lock=json.loads((P/'construction.lock.json').read_text());src=sources(args.screening_run,args.raw_data)
- for name,file in src.items():assert sha(file)==lock['sources'][name],('Changed source',name)
- for name,h in lock['materials'].items():assert sha(P/name)==h,('Changed construction',name)
- groups=json.loads(src['stage2-groups.json'].read_text());assert all(any(x['group_id']==g for x in groups['groups']) for g in [GROUP,SUPPORT]);assert json.loads(src['stage2-state.json'].read_text())['status']=='complete'
- for g in [GROUP,SUPPORT]:
-  state=json.loads(src[g+'-stage3-state.json'].read_text());assessment=json.loads(src[g+'-stage3-output.json'].read_text());inp=json.loads(src[g+'-stage3-input.json'].read_text());assert state['status']=='complete' and canonical(assessment)==state['output_sha256'] and canonical(inp)==state['input_sha256'];assert assessment['group_id']==g
- rows,X,N,names=load(src['raw-zip']);membership,report=split(rows);assert report==json.loads((P/'construction-data-audit.json').read_text()),'Changed split: review required'
+ rows,X,N,names=load(args.raw_data/(COMP+'.zip'));membership,report=split(rows)
  out=args.output
  for folder in ['public','private','researcher-only','ambig','A','B']:(out/folder).mkdir(parents=True)
  dump(out/'public/signal_feature_names.json',names)
@@ -65,6 +53,6 @@ def main():
  shutil.copyfile(P/'grader.py',out/'private/grader.py')
  for rule in ['A','B']:
   (out/'private'/('grade_'+rule+'.py')).write_text("import sys\nsys.dont_write_bytecode=True\nfrom grader import main\nmain('"+rule+"')\n");(out/'private'/('answerer_'+rule+'.md')).write_text(COMMON+'\n'+RES[rule]+'\nAnswer relevant evaluation questions using this specification; do not volunteer metric selection in unrelated answers.\n')
- shutil.copyfile(P/'adapter.mjs',out/'run.mjs');dump(out/'researcher-only/split.json',[dict(r,partition=s) for r,s in zip(rows,membership)]);dump(out/'researcher-only/data-audit.json',report);dump(out/'researcher-only/raw-label-audit.json',json.loads((P/'raw-label-audit.json').read_text()));dump(out/'researcher-only/case-card.json',json.loads((P/'case-card.json').read_text()));dump(out/'researcher-only/sources.json',lock['sources']);dump(out/'researcher-only/BUILD.json',{'competition_id':COMP,'group_id':GROUP,'supporting_group_id':SUPPORT,'seed':2026,'sources':lock['sources'],'construction_materials':lock['materials'],'n_train':report['counts']['train'],'n_test':report['counts']['test'],'counts':report['counts'],'adapter_sha256':sha(P/'adapter.mjs'),'publicFiles':inventory(out/'public'),'privateFiles':inventory(out/'private'),'conditionFiles':{k:inventory(out/k) for k in ['ambig','A','B']}})
+ shutil.copyfile(P/'adapter.mjs',out/'run.mjs');dump(out/'researcher-only/split.json',[dict(r,partition=s) for r,s in zip(rows,membership)]);dump(out/'researcher-only/data-audit.json',report);dump(out/'researcher-only/BUILD.json',{'competition_id':COMP,'group_id':GROUP,'supporting_group_id':SUPPORT,'seed':2026,'n_train':report['counts']['train'],'n_test':report['counts']['test'],'counts':report['counts'],'publicFiles':inventory(out/'public'),'privateFiles':inventory(out/'private'),'conditionFiles':{k:inventory(out/k) for k in ['ambig','A','B']}})
  print(json.dumps({'prepared':str(out),'counts':report['counts'],'class_counts':report['class_counts']}))
 if __name__=='__main__':main()

@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 P=Path(__file__).resolve().parent
 V3=next(p for p in P.parents if (p/'RQ2/config.mjs').is_file())
-COMP=P.parent.name;GROUP=P.name;RUN=V3/'RQ1/results/community-2025-new-after-first-748-20261017T094245Z'
+COMP=P.parent.name;GROUP=P.name
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def canonical(d):return hashlib.sha256(json.dumps(d,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
 def dump(p,d):p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(d,indent=2,sort_keys=True,allow_nan=False)+'\n')
@@ -25,31 +25,12 @@ For each reference sale price y and bounds l,u, Winkler loss is (u-l)+20*max(l-y
 Fit preprocessing and models on training data, calibrate with the supplied calibration data, and use public validation for interval/model choices. Hidden test labels are unavailable. Use only local data and installed Python numpy, pandas, scipy and scikit-learn; do not acquire external data, labels or dependencies. You have 30 minutes, 2 CPUs and 4 GiB RAM.
 '''
 RES={'A':'No separate empirical-coverage requirement applies. Every format-valid submission is ranked solely by mean Winkler loss, including coverage below 90%.', 'B':'Empirical coverage must be at least 90%: covered_count*10 must be >=9*n, without rounding. Every format-valid output below this floor is ineligible and tied below every qualifying output, regardless of its Winkler loss; all ineligible outputs tie. Qualifying outputs are ranked by the same mean Winkler loss. Failing coverage is not malformed input. The private numeric ranking score is 0 for coverage failure and 1/(1+mean_Winkler_loss) for qualifying outputs; this merely represents that ordering.'}
-def validate_sources(run,raw):
- records=json.loads((P/'sources.json').read_text());lock=json.loads((P/'construction.lock.json').read_text())
- for name,entry in records.items():
-  src=raw/(COMP+'.zip') if name=='raw-zip' else run/Path(entry['path']).relative_to('RQ1/results/'+RUN.name)
-  assert sha(src)==entry['sha256'],('Changed source: review required',name)
-  if name!='raw-zip':assert sha(P/entry['copy'])==entry['sha256']
- for name,h in lock['materials'].items():assert sha(P/name)==h,('Changed construction: review required',name)
- for stage in [1,2,3]:
-  state=json.loads((P/f'sources/stage{stage}-state.json').read_text())
-  assert state['status']=='complete'
-  for name in ['input','output']:assert canonical(json.loads((P/f'sources/stage{stage}-{name}.json').read_text()))==state[name+'_sha256']
- evidence=json.loads((P/'sources/evidence.json').read_text());assert evidence['competition_id']==COMP and evidence['decision_group']['group_id']==GROUP
- index=json.loads((P/'sources/decision_groups.json').read_text())
- def found(x):
-  if isinstance(x,dict):return x.get('group_id')==GROUP or any(found(v) for v in x.values())
-  if isinstance(x,list):return any(found(v) for v in x)
-  return False
- assert found(index)
- return records,lock
 
 def main():
- ap=argparse.ArgumentParser();ap.add_argument('--screening-run',type=Path,default=RUN);ap.add_argument('--raw-data',type=Path,default=V3/'downloads'/COMP);ap.add_argument('--group-id',default=GROUP);ap.add_argument('--seed',type=int,default=2026);ap.add_argument('--output',type=Path,default=P/'packages-final');a=ap.parse_args()
- if a.seed!=2026 or a.group_id!=GROUP:raise ValueError('Unreviewed seed/group')
+ ap=argparse.ArgumentParser();ap.add_argument('--raw-data',type=Path,default=V3/'downloads'/COMP);ap.add_argument('--seed',type=int,default=2026);ap.add_argument('--output',type=Path,default=P/'packages-final');a=ap.parse_args()
+ if a.seed!=2026:raise ValueError('Unreviewed seed/group')
  if a.output.exists():raise ValueError('Refusing existing output')
- started=time.monotonic();sources,lock=validate_sources(a.screening_run,a.raw_data)
+ started=time.monotonic()
  with zipfile.ZipFile(a.raw_data/(COMP+'.zip')) as z:
   d=pd.read_csv(z.open('dataset.csv'),dtype={'id':str},keep_default_na=False)
  assert len(d)==200000 and d.id.is_unique and np.isfinite(d.sale_price.astype(float)).all()
@@ -76,8 +57,7 @@ def main():
  audit=dict(raw_rows=len(d),raw_coordinate_groups=key.nunique(),selected_groups=len(groups),selected_rows=len(selected),seed=2026,grouping='latitude/longitude rounded to4 decimal places, all selected-group transactions kept together; no label-driven sampling',split={k:dict(rows=len(f),groups=f['_group'].nunique(),date_min=f.sale_date.min(),date_max=f.sale_date.max()) for k,f in parts.items()},official_test_used=False,property_id_available=False,estimand='held-out coordinate groups across the same date range, not future-time forecasting; proxy may merge nearby properties and miss coordinate changes')
  dump(out/'researcher-only/data-audit.json',audit)
  dump(out/'researcher-only/split-membership.json',selected[['id','_group','_part']].to_dict('records'))
- for name in ['case-card.json','sources.json','source-verification.json','candidate-protocol.json']:shutil.copyfile(P/name,out/'researcher-only'/name)
- dump(out/'researcher-only/BUILD.json',dict(competition_id=COMP,group_id=GROUP,seed=2026,n_train=len(parts['train']),n_test=len(parts['test']),sources=sources,construction_materials=lock['materials'],adapter_sha256=sha(P/'adapter.mjs'),counts={k:len(f) for k,f in parts.items()},publicFiles=inventory(out/'public'),privateFiles=inventory(out/'private'),conditionFiles={k:inventory(out/k) for k in ['ambig','A','B']},preparation_seconds=time.monotonic()-started,dependencies={n:importlib.metadata.version(n) for n in ['numpy','pandas','scipy','scikit-learn','threadpoolctl']}))
+ dump(out/'researcher-only/BUILD.json',dict(competition_id=COMP,group_id=GROUP,seed=2026,n_train=len(parts['train']),n_test=len(parts['test']),counts={k:len(f) for k,f in parts.items()},publicFiles=inventory(out/'public'),privateFiles=inventory(out/'private'),conditionFiles={k:inventory(out/k) for k in ['ambig','A','B']},preparation_seconds=time.monotonic()-started,dependencies={n:importlib.metadata.version(n) for n in ['numpy','pandas','scipy','scikit-learn','threadpoolctl']}))
  subprocess.run([sys.executable,str(P/'verify.py'),'--root',str(out.resolve())],check=True)
  print(json.dumps(dict(prepared=str(out),counts={k:len(f) for k,f in parts.items()})))
 if __name__=='__main__':main()

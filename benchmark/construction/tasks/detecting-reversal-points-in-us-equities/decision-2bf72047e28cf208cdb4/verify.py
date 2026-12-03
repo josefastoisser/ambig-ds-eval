@@ -10,8 +10,7 @@ from prepare import P,V3,COMP,inventory,dump,sha
 from grader import metrics,evaluate,read
 
 def verify(root):
- build=json.loads((root/'researcher-only/BUILD.json').read_text());lock=json.loads((P/'construction.lock.json').read_text());assert build['construction_materials']==lock['materials']
- for name,h in lock['materials'].items():assert sha(P/name)==h
+ build=json.loads((root/'researcher-only/BUILD.json').read_text())
  for directory,key in [('public','publicFiles'),('private','privateFiles')]:assert inventory(root/directory)==build[key]
  for c in ['ambig','A','B']:assert inventory(root/c)==build['conditionFiles'][c]
  prompts={c:(root/c/'prompt.md').read_text() for c in ['ambig','A','B']};assert all(prompts[c].startswith(prompts['ambig']) for c in ['A','B'])

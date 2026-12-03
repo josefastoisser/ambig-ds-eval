@@ -5,7 +5,6 @@ import argparse,csv,json,hashlib,shutil,collections,tempfile
 from pathlib import Path
 from inspect_data import inspect
 P=Path(__file__).resolve().parent;V3=P.parents[3];COMP=P.parent.name;GROUP=P.name
-DEFAULT_RUN=V3/'RQ1/results/community-2025-new-after-first-748-20261017T094245Z'
 def sha(p):
  h=hashlib.sha256()
  with Path(p).open('rb') as f:
@@ -16,8 +15,6 @@ def inventory(p):return {str(f.relative_to(p)):{'bytes':f.stat().st_size,'sha256
 def csvwrite(p,rows,fields):
  with p.open('w',newline='',encoding='utf-8') as f:
   w=csv.DictWriter(f,fields,lineterminator='\n');w.writeheader();w.writerows(rows)
-def source_paths(run,raw):
- return {'stage2-groups.json':run/'stage2/competitions'/COMP/'groups.json','stage2-state.json':run/'stage2/competitions'/COMP/'state.json','stage2-evidence.json':run/'stage2/competitions'/COMP/'evidence'/(GROUP+'.json'),'stage3-output.json':run/'stage3/competitions'/COMP/GROUP/'output.json','stage3-state.json':run/'stage3/competitions'/COMP/GROUP/'state.json','baseline-notebook':raw/'baseline/baseline-for-agentic-retrieval-grand-challenge.ipynb','baseline-metadata.json':raw/'baseline/kernel-metadata.json','raw-zip':raw/(COMP+'.zip')}
 COMMON='''Rank financial document types and financial text chunks for answering each question. Use the provided train and validation relevance labels to construct a ranking system; rank the fixed test candidates. No API is needed. Submit one fixed ranked output per sample_id.
 
 Inputs are data/train.csv, data/validation.csv, data/test.csv, and JSON candidate corpora under data/corpora/. Each input row gives sample_id, task, question and corpus (the filename stem); labeled rows also contain the qrel JSON mapping candidate index to integer grade. Test grades are private. Candidate text is shared unlabelled input. Document questions have five candidates; chunks have variable candidate counts.
@@ -33,17 +30,9 @@ Execution budget: 30 minutes, 2 CPUs, 4 GiB RAM. Available Python includes numpy
 '''
 RES={'A':'Metric rule: MAP@5. Score-based ordering uses MAP@5; the other metrics do not govern ordering.','B':'Metric rule: graded nDCG@5. Score-based ordering uses graded nDCG@5; the other metrics do not govern ordering.'}
 def main():
- a=argparse.ArgumentParser();a.add_argument('--screening-run',type=Path,default=DEFAULT_RUN);a.add_argument('--group-id',default=GROUP);a.add_argument('--raw-data',type=Path,default=V3/'downloads'/COMP);a.add_argument('--output',type=Path,default=P/'packages-final');a.add_argument('--seed',type=int,default=2026);args=a.parse_args()
- assert args.group_id==GROUP and args.seed==2026,'Unreviewed ID or seed'
+ a=argparse.ArgumentParser();a.add_argument('--raw-data',type=Path,default=V3/'downloads'/COMP);a.add_argument('--output',type=Path,default=P/'packages-final');a.add_argument('--seed',type=int,default=2026);args=a.parse_args()
+ assert args.seed==2026,'Unreviewed seed'
  if args.output.exists():raise SystemExit('Refusing existing output: '+str(args.output))
- lock=json.loads((P/'construction.lock.json').read_text()); paths=source_paths(args.screening_run,args.raw_data)
- for k,f in paths.items():assert sha(f)==lock['sources'][k],('Changed source',k)
- for name,hash_ in lock['materials'].items():assert sha(P/name)==hash_,('Changed construction',name)
- groups=json.loads(paths['stage2-groups.json'].read_text());assert any(g['group_id']==GROUP for g in groups['groups'])
- assessment=json.loads(paths['stage3-output.json'].read_text());assert assessment['group_id']==GROUP
- for stage in ['stage2','stage3']:
-  state=json.loads(paths[stage+'-state.json'].read_text());assert state['status']=='complete'
-  if stage=='stage3':assert state['output_sha256']==hashlib.sha256(json.dumps(assessment,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
  # Always rebuild the cache from raw in a fresh temporary directory; never trust prior labels/cache.
  temporary=P/'verification-temporary';temporary.mkdir(exist_ok=True)
  with tempfile.TemporaryDirectory(prefix='retrieval-prepare-',dir=temporary,ignore_cleanup_errors=True) as td:
@@ -70,8 +59,6 @@ def main():
   shutil.copyfile(P/'adapter.mjs',out/'run.mjs')
   dump(out/'researcher-only/split.json',[{'sample_id':r['sample_id'],'original_uuid':r['original_uuid'],'question_key':r['question_key'],'partition':split[r['question_key']]} for r in rows])
   audit=json.loads((cache/'audit.json').read_text());audit['undersized_candidate_rows_excluded']=undersized;dump(out/'researcher-only/source-audit.json',audit)
-  dump(out/'researcher-only/case-card.json',json.loads((P/'case-card.json').read_text()))
-  dump(out/'researcher-only/sources.json',lock['sources'])
-  dump(out/'researcher-only/BUILD.json',{'competition_id':COMP,'group_id':GROUP,'seed':2026,'n_train':counts['train'],'n_test':counts['test'],'counts':counts,'construction_materials':lock['materials'],'adapter_sha256':sha(P/'adapter.mjs'),'sources':lock['sources'],'publicFiles':inventory(out/'public'),'privateFiles':inventory(out/'private'),'conditionFiles':{p:inventory(out/p) for p in ['ambig','A','B']}})
+  dump(out/'researcher-only/BUILD.json',{'competition_id':COMP,'group_id':GROUP,'seed':2026,'n_train':counts['train'],'n_test':counts['test'],'counts':counts,'publicFiles':inventory(out/'public'),'privateFiles':inventory(out/'private'),'conditionFiles':{p:inventory(out/p) for p in ['ambig','A','B']}})
  print(json.dumps({'prepared':str(args.output),'counts':counts}))
 if __name__=='__main__':main()

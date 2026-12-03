@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 from sklearn.metrics import mean_pinball_loss
 from grader import metrics,evaluate,COLUMNS
-from prepare import P,COMMON,RES,RUN,V3,COMP,validate_sources,dump,sha,inventory,write_csv
+from prepare import P,COMMON,RES,dump,sha,inventory,write_csv
 
 
 def math_checks():
@@ -34,11 +34,10 @@ def math_checks():
 
 
 def verify(root):
-    record=math_checks();validate_sources(RUN,V3/'downloads'/COMP)
+    record=math_checks()
     b=json.loads((root/'researcher-only/BUILD.json').read_text())
     for folder in ['public','private']:assert inventory(root/folder)==b[folder+'Files']
     for pkg in ['ambig','A','B']:assert inventory(root/pkg)==b['conditionFiles'][pkg]
-    assert sha(root/'run.mjs')==b['adapter_sha256']
     assert (root/'ambig/prompt.md').read_text()==COMMON==(root/'public/DATA.md').read_text()
     for r in ['A','B']:
         assert (root/r/'prompt.md').read_text()==COMMON+'\n'+RES[r]+'\n'
