@@ -302,6 +302,8 @@ def acquire(selected, data_root, execute, extract, force=False):
                 except (zipfile.BadZipFile, ValueError) as error:
                     failure = f'Could not extract the downloaded archive: {error}'
                     break
+        if not execute and source.get('extra_fetch'):
+            print('Then fetch extra inputs:', shlex.join([sys.executable, source['extra_fetch'], str(folder)]))
         if execute and not failure and source.get('extra_fetch'):
             print('Fetching extra inputs:', source['extra_fetch'])
             env = {**os.environ, 'PATH': os.path.dirname(sys.executable) + os.pathsep + os.environ.get('PATH', '')}
