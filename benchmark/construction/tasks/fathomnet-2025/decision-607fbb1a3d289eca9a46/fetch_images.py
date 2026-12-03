@@ -20,13 +20,15 @@ HERE = Path(__file__).resolve().parent
 NOTEBOOK = 'lauravchrobak/taxonomic-hierarchical-distance'
 
 
-def fetch(url, target):
+def fetch(url, target, size):
     temporary = target.with_name(target.name + '.download')
     request = urllib.request.Request(url, headers={'User-Agent': 'ambig-ds-release/1.0'})
     for attempt in range(5):
         try:
             with urllib.request.urlopen(request, timeout=300) as response, temporary.open('wb') as out:
                 shutil.copyfileobj(response, out)
+            if temporary.stat().st_size != size:  # a dropped connection can end a transfer early without an error
+                raise OSError(f'incomplete download ({temporary.stat().st_size} of {size} bytes)')
             temporary.replace(target)
             return
         except OSError as error:
@@ -43,12 +45,13 @@ def main():
     wanted = json.loads((HERE / 'preparation-inputs/images.json').read_text())
     folder = data / 'train-imagery/images'
     folder.mkdir(parents=True, exist_ok=True)
-    missing = [r for r in wanted if not (folder / Path(r['path']).name).is_file()]
+    missing = [r for r in wanted if not (folder / Path(r['path']).name).is_file()
+               or (folder / Path(r['path']).name).stat().st_size != r['bytes']]
     print(f'FathomNet images: {len(wanted) - len(missing)} of {len(wanted)} present, downloading {len(missing)}', flush=True)
     def one(record):
         name = Path(record['path']).name
         image = images[int(Path(name).stem)]
-        fetch(image.get('coco_url') or image['flickr_url'], folder / name)
+        fetch(image.get('coco_url') or image['flickr_url'], folder / name, record['bytes'])
     with ThreadPoolExecutor(max_workers=6) as pool:  # per-request latency, not bandwidth, limits this host
         for k, _ in enumerate(pool.map(one, missing), 1):
             if k % 50 == 0:

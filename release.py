@@ -209,6 +209,9 @@ def fetch_http(url, target):
         request = urllib.request.Request(urllib.parse.quote(url, safe="/:?=&%@+,;~!$'()*"), headers={'User-Agent': 'ambig-ds-release/1.0'})
         with urllib.request.urlopen(request, timeout=120) as response, temporary.open('xb') as out:
             shutil.copyfileobj(response, out)
+            expected = response.headers.get('Content-Length') if hasattr(response, 'headers') else None
+        if expected and expected.isdigit() and temporary.stat().st_size != int(expected):
+            raise ValueError(f'incomplete download ({temporary.stat().st_size} of {expected} bytes)')
         with temporary.open('rb') as f:
             head = f.read(512).lstrip().lower()
         if target.suffix.lower() not in ('.html', '.htm') and head.startswith((b'<!doctype html', b'<html')):
