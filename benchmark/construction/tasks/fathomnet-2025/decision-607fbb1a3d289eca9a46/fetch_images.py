@@ -8,6 +8,7 @@
 Usage: python3 fetch_images.py <data folder of fathomnet-2025>. Existing files are kept; safe to repeat.
 """
 import json
+from concurrent.futures import ThreadPoolExecutor
 import shutil
 import subprocess
 import sys
@@ -44,12 +45,14 @@ def main():
     folder.mkdir(parents=True, exist_ok=True)
     missing = [r for r in wanted if not (folder / Path(r['path']).name).is_file()]
     print(f'FathomNet images: {len(wanted) - len(missing)} of {len(wanted)} present, downloading {len(missing)}', flush=True)
-    for k, record in enumerate(missing, 1):
+    def one(record):
         name = Path(record['path']).name
         image = images[int(Path(name).stem)]
         fetch(image.get('coco_url') or image['flickr_url'], folder / name)
-        if k % 50 == 0:
-            print(f'  {k} of {len(missing)}', flush=True)
+    with ThreadPoolExecutor(max_workers=6) as pool:  # per-request latency, not bandwidth, limits this host
+        for k, _ in enumerate(pool.map(one, missing), 1):
+            if k % 50 == 0:
+                print(f'  {k} of {len(missing)}', flush=True)
     notebook = data / 'evaluator-source/taxonomic-hierarchical-distance.ipynb'
     if not notebook.is_file():
         notebook.parent.mkdir(parents=True, exist_ok=True)
