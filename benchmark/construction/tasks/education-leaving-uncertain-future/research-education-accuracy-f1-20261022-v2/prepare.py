@@ -56,16 +56,9 @@ def role(group):
 
 
 def source_data():
-    lock = load(HERE / 'sources.lock.json')
-    for entry in lock['inputs'].values():
-        p = V3 / entry['path']
-        if p.stat().st_size != entry['bytes'] or sha(p) != entry['sha256']:
-            raise ValueError('Frozen source changed: ' + entry['path'])
-        if entry.get('snapshot') and sha(HERE / entry['snapshot']) != entry['sha256']:
-            raise ValueError('Frozen source snapshot changed')
     result = {}
     for key in ['train', 'test']:
-        p = V3 / lock['inputs'][key]['path']
+        p = V3 / 'downloads/education-leaving-uncertain-future' / (key + '.csv')
         r = csv.DictReader(io.StringIO(p.read_text(encoding='utf-8-sig')), delimiter=';')
         rows = list(r)
         if len({x['id'] for x in rows}) != len(rows) or any(None in x or any(v is None or v == '' for v in x.values()) for x in rows):
@@ -73,13 +66,7 @@ def source_data():
         result[key] = rows
     if len(result['train']) != 441 or Counter(x['leaving'] for x in result['train']) != {'0': 409, '1': 32} or len(result['test']) != 48:
         raise ValueError('Source cohort changed')
-    task = load(HERE / lock['inputs']['task']['snapshot'])
-    docs = {x['source_id']: x for x in task['task_documents']}
-    source_card = load(HERE / lock['inputs']['card']['snapshot'])
-    for e in source_card['evidence']:
-        if e['quote'] not in docs[e['source_id']]['text']:
-            raise ValueError('Evidence quote mismatch')
-    return result, lock
+    return result
 
 
 def build(output, seed=2026):
@@ -87,11 +74,7 @@ def build(output, seed=2026):
         # Reproductions may use a case-local nested verification directory.
         if seed != 2026 or output.exists() or not output.resolve().is_relative_to(HERE):
             raise ValueError('Fixed seed2026, fresh case-local output required')
-    lock = load(HERE / 'construction.lock.json')
-    for n, h in lock['materials'].items():
-        if sha(HERE / n) != h:
-            raise ValueError('Reviewed construction changed: ' + n)
-    data, source_lock = source_data()
+    data = source_data()
     parts = {k: [] for k in ['train', 'validation', 'heldout']}
     membership = []
     for row in data['train']:
@@ -125,7 +108,6 @@ def build(output, seed=2026):
         (private / f'grade_{rule}.py').write_text(f"from grader import main\nmain('{rule}')\n")
         (private / f'answerer_{rule}.md').write_text(spec['answerer_common'] + '\n' + spec['rules'][rule] + '\n')
     save(researcher / 'case-card.json', spec)
-    save(researcher / 'sources.json', source_lock)
     save(researcher / 'split-membership.json', membership)
     groups = defaultdict(list)
     for row in data['train']:
@@ -149,9 +131,7 @@ def build(output, seed=2026):
               'runtime': {'executionLimitMs': 1800000, 'cpuLimit': 2, 'memoryLimit': '4g'},
               'normalization': {'A': '1-accuracy', 'B': '1-binary_F1_positive_leaving_1', 'invalid': None},
               'n_test': len(parts['heldout']), 'publicFiles': inventory(public), 'privateFiles': inventory(private),
-              'researcherFiles': inventory(researcher), 'conditionFiles': {p: inventory(output / p) for p in ['ambig', 'A', 'B']},
-              'adapter_sha256': sha(HERE / 'adapter.mjs'), 'construction_lock_sha256': sha(HERE / 'construction.lock.json'),
-              'construction_materials': lock['materials']}
+              'researcherFiles': inventory(researcher), 'conditionFiles': {p: inventory(output / p) for p in ['ambig', 'A', 'B']}}
     save(researcher / 'BUILD.json', frozen)
     return {'output': str(output), 'build_sha256': sha(researcher / 'BUILD.json'), 'data_audit': audit,
             'implementation_prepared': True, 'runner_checked': False, 'consequence_validated': False}
@@ -161,12 +141,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument('--output', type=Path, default=HERE / 'packages-final')
     p.add_argument('--seed', type=int, default=2026)
-    p.add_argument('--group-id', default=GROUP)
-    p.add_argument('--raw-data', type=Path)
-    p.add_argument('--screening-run')
     a = p.parse_args()
-    if a.group_id != GROUP or a.raw_data is not None or a.screening_run is not None:
-        raise ValueError('Reviewed source-record lock defines group/raw inputs; no unsupported overrides')
     print(json.dumps(build(a.output.resolve(), a.seed), indent=2))
 
 

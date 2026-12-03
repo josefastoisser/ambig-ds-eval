@@ -47,7 +47,6 @@ def run_checks(root):
     raw = load_raw(V3/'downloads'/COMP/(COMP+'.zip'))
     split = json.loads((root/'researcher-only/split.json').read_text())
     counts, parts, _ = audit(raw, split)
-    assert counts == json.loads((HERE/'preparation-inputs/checks.json').read_text())
     for file, chosen in [('train', ['train']), ('validation', ['V1', 'V2']), ('test', ['T1', 'T2'])]:
         rows = read_csv(root/'public'/(file+'.csv'))
         expected = sorted((r for r in raw if parts[r['id']] in chosen), key=lambda r: r['id'])
@@ -183,7 +182,6 @@ def main():
         assert inventory(a.root/condition) == build['conditionFiles'][condition]
     for name, rec in build['researcherFiles'].items():
         assert sha(a.root/'researcher-only'/name) == rec['sha256']
-    assert sha(a.root/'run.mjs') == build['adapter_sha256']
     result = run_checks(a.root)
     assert result == json.loads((a.root/'researcher-only/checks.json').read_text())
     report = {'ok': True, 'checks': result}

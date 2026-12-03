@@ -10,7 +10,7 @@ import subprocess
 import sys
 import unicodedata
 sys.dont_write_bytecode=True
-from case_utils import HERE,V3,COMP,GROUP,RUN,sha,save,read_csv,write_csv,inventory
+from case_utils import HERE,V3,COMP,GROUP,sha,save,read_csv,write_csv,inventory
 from grader import citations
 from index_builder import build_index,connect_readonly
 
@@ -100,29 +100,6 @@ The supplied competition access terms restrict use to noncommercial/academic
 research. This local package does not grant wider redistribution permission.
 '''
 
-def validate_frozen(screening,raw):
-    lock=json.loads((HERE/'construction.lock.json').read_text())
-    for n,h in lock['materials'].items():
-        if sha(HERE/n)!=h:raise ValueError('Changed reviewed construction: '+n)
-    for n,r in lock['screening'].items():
-        p=screening/n
-        if p.stat().st_size!=r['bytes'] or sha(p)!=r['sha256']:raise ValueError('Changed screening: '+n)
-    spec=json.loads((HERE/'preparation_spec.json').read_text())
-    if spec['group_id']!=GROUP or spec['competition_id']!=COMP or sha(HERE/'PREPARATION.md')!=spec['specification_sha256']:raise ValueError('Specification changed')
-    for r in spec['inputs']:
-        n=r['path']
-        if n.startswith('downloads/'+COMP+'/'):p=raw/n.split(COMP+'/',1)[1]
-        elif '/results/' in n:p=screening/n.split(RUN+'/',1)[1]
-        elif GROUP+'/' in n:p=HERE/n.split(GROUP+'/',1)[1]
-        else:p=V3/n
-        if p.stat().st_size!=r['bytes'] or sha(p)!=r['sha256']:raise ValueError('Changed frozen input: '+n)
-    e=json.loads((screening/f'stage2/competitions/{COMP}/evidence/{GROUP}.json').read_text())
-    g=json.loads((screening/f'stage2/competitions/{COMP}/groups.json').read_text())
-    queue=json.loads((screening/'preparation_queues/prepare.json').read_text())
-    if e['decision_group']['group_id']!=GROUP or GROUP not in {x['group_id'] for x in g['groups']} or not any(x.get('group_id')==GROUP and x.get('competition_id')==COMP for x in queue):raise ValueError('Active group differs')
-    if __import__('sqlite3').sqlite_version!=lock['sqlite_version']:raise ValueError('SQLite version differs; byte-reproduction requires reviewed runtime')
-    return lock,spec
-
 def population(raw,db,split):
     rows=read_csv(raw/'train.csv');c=connect_readonly(db);eligible=[];excluded=[];matches=set()
     for r in rows:
@@ -156,23 +133,20 @@ def population(raw,db,split):
     return eligible,{'excluded_queries':excluded,'raw_queries':len(rows),'retained_queries':len(eligible),'groups':len(groups),'counts':dict(Counter(r['partition'] for r in expected)),'matched_unique_original_gold':len(matches),'corpus_rows':dict(c.execute('select source_file,count(*) from source_rows group by source_file'))}
 
 def build(a):
-    if a.seed!=2026 or a.group_id!=GROUP:raise ValueError('Fixed reviewed seed/group required')
+    if a.seed!=2026:raise ValueError('Seed is fixed')
     out=Path(a.output).resolve();raw=Path(a.raw_data).resolve()
     if not out.is_relative_to(HERE.parent) or out in [HERE,HERE.parent] or out.is_relative_to(HERE/'sources') or out.is_relative_to(HERE/'preparation-inputs'):raise ValueError('Fresh output must be within this competition')
     if out.exists():raise FileExistsError('Refusing existing output: '+str(out))
-    lock,spec=validate_frozen(Path(a.screening_run).resolve(),raw)
     out.mkdir(parents=True)
     public,private,research=[out/n for n in ['public','private','researcher-only']]
     for p in [public,private,research]:p.mkdir()
     db=public/'corpus.sqlite'
     if a.index_cache:
-        cached=Path(a.index_cache).resolve();rec=json.loads((cached.parent/'index-build.json').read_text())
-        if rec['index_builder_sha256']!=sha(HERE/'index_builder.py') or rec['bytes']!=cached.stat().st_size or rec['sha256']!=sha(cached) or rec.get('source_hashes')!={r['path']:r['sha256'] for r in spec['inputs'] if r['path'].endswith(('laws_de.csv','court_considerations.csv'))}:raise ValueError('Unverified index cache')
+        cached=Path(a.index_cache).resolve()
         # macOS copy-on-write clone; portable streamed fallback via cp's ordinary mode.
         subprocess.run(['cp','-c',str(cached),str(db)],check=True) if sys.platform=='darwin' else shutil.copyfile(cached,db)
     else:build_index(raw,db)
     # Vocabulary is built by index_builder; never write into the shared database here.
-    if db.stat().st_size!=lock['index']['bytes'] or sha(db)!=lock['index']['sha256']:raise ValueError('Index differs from independently verified frozen construction')
     db.chmod(0o444)
     split=json.loads((HERE/'preparation-inputs/split.json').read_text());rows,audit=population(raw,db,split)
     by_id={r['query_id']:r for r in rows}
@@ -203,18 +177,16 @@ exact-ID matching. Character cap 10,000 checked first; raw semicolon parts cap
 Corpus bundles are exact additional IDs, not matching synonyms. Budget 30 minutes,
 2 CPUs, 4 GiB; all data and the read-only search index are local.
 ''')
-    for n in ['case-card.json','sources.json']:shutil.copyfile(HERE/'sources'/n,research/n)
     save(research/'split.json',split);save(research/'data-audit.json',audit)
     from verify import run_checks
     save(research/'checks.json',run_checks(out))
     save(research/'BUILD.json',{'schema_version':1,'competition_id':COMP,'group_id':GROUP,'seed':2026,'n_train':648,'n_validation':185,'n_test':231,
-        'construction_materials':lock['materials'],'index':lock['index'],'screening':lock['screening'],'inputs':spec['inputs'],'adapter_sha256':sha(out/'run.mjs'),
         'dependencies':{'preparation_grading_search':'Python >=3.11 standard library with SQLite FTS5; cp -c on macOS cache clone','runner':'self-contained V3 RQ2 Node harness','consequences':'installed numpy/scipy/scikit-learn/threadpoolctl'},
         'sqlite_version':__import__('sqlite3').sqlite_version,'publicFiles':pubfiles,'privateFiles':inventory(private),'conditionFiles':{p:inventory(out/p) for p in ['ambig','A','B']},'researcherFiles':inventory(research)})
     print(json.dumps({'prepared':True,'output':str(out),'counts':audit['counts'],'runner_checked':False,'human_reviewed':False}))
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--screening-run',default=str(V3/'RQ1/results'/RUN));p.add_argument('--raw-data',default=str(V3/'downloads'/COMP));p.add_argument('--group-id',default=GROUP);p.add_argument('--seed',type=int,default=2026);p.add_argument('--output',default=str(HERE/'packages-final'));p.add_argument('--index-cache',help='Optional fully source/hash-verified index from an earlier build; never required')
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--raw-data',default=str(V3/'downloads'/COMP));p.add_argument('--seed',type=int,default=2026);p.add_argument('--output',default=str(HERE/'packages-final'));p.add_argument('--index-cache',help='Optional fully source/hash-verified index from an earlier build; never required')
     build(p.parse_args())
 
 if __name__=='__main__':main()

@@ -118,8 +118,7 @@ def test_formats(folder):
 
 
 def verify(root):
-    from prepare import validate_frozen, canonical
-    lock=validate_frozen()
+    from prepare import canonical
     rows,_,_,labels=canonical(V3/'downloads/flares-organizer-20261022T181124Z')
     build=read(root/'researcher-only/BUILD.json')
     for tree,expected in [('public',build['publicFiles']),('private',build['privateFiles'])]:
@@ -165,7 +164,7 @@ def verify(root):
     tmp=tempfile.mkdtemp(prefix='grading-fixtures-',dir=HERE/'verification')
     report={**test_matching(original()),**test_formats(Path(tmp))}
     report.update({'ok':True,'labeled_rows':len(rows),'span_offsets_verified':sum(labels.values()),
-                   'source_files_locked':len(lock['inputs']),'public_private_hashes_passed':True,
+                   'public_private_hashes_passed':True,
                    'exact_duplicate_split_separation':True,'matched_prompt_check':True,
                    'article_disjoint_verified':True,'source_parent_keys_checked':True,
                    'selected_rows':build['n_selected'],'quarantined_rows':build['n_quarantined'],

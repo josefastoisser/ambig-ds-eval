@@ -3,7 +3,7 @@ from pathlib import Path
 sys.dont_write_bytecode=True
 from grader import grade
 from prepare import C,dump,write,inventory
-p=C/'packages-run-ready-20261103-v3';q=p/'researcher-only'
+p=__import__('pathlib').Path(__import__('sys').argv[1]).resolve() if len(__import__('sys').argv)>1 else C/'packages-run-ready-20261103-v3';q=p/'researcher-only'
 y=list(csv.DictReader((p/'private/test_answer.csv').open()));tr=list(csv.DictReader((p/'public/train.csv').open()));te=list(csv.DictReader((p/'public/test.csv').open()))
 assert max(r['date'] for r in tr)<min(r['date'] for r in te)
 assert all('OT' not in r for r in te)

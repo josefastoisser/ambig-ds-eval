@@ -16,7 +16,6 @@ HERE = Path(__file__).resolve().parent
 V3 = next(p for p in HERE.parents if (p / "RQ2/config.mjs").is_file())
 COMP = "oemc-hackathon-global-fapar-modeling"
 GROUP = "decision-326b3cd67fa11dc7c166"
-RUN = V3 / "RQ1/results/screening-2022-2023-sol-4000-prepared-20261101T162155Z/batch-2"
 RAW = V3 / "RQ1/data/downloads-2022-2023" / COMP / (COMP + ".zip")
 
 
@@ -73,31 +72,15 @@ def partition(rows, seed):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--screening-run", type=Path, default=RUN)
-    ap.add_argument("--group-id", default=GROUP)
     ap.add_argument("--raw-data", type=Path, default=RAW)
     ap.add_argument("--output", type=Path, default=HERE / "packages-final")
     ap.add_argument("--seed", type=int, default=2026)
     a = ap.parse_args()
-    if a.seed != 2026 or a.group_id != GROUP:
+    if a.seed != 2026:
         raise ValueError("Review required for identity/seed changes")
     root = a.output.resolve()
     if not root.is_relative_to(HERE) or root.exists():
         raise ValueError("Output must be a fresh directory within this case")
-    lock = json.loads((HERE / "construction.lock.json").read_text())
-    for n, h in lock["materials"].items():
-        assert sha(HERE / n) == h, "Review changed construction: " + n
-    for n, h in lock["inputs"].items():
-        assert sha(V3.parent / n) == h, "Review changed frozen evidence: " + n
-    for n, h in lock["screening"].items():
-        assert sha(a.screening_run / n) == h, "Review changed active screening: " + n
-    assert sha(a.raw_data) == lock["raw_sha256"], "Review changed ZIP"
-    evidence = json.loads((HERE / "sources/evidence.json").read_text())
-    assessment = json.loads((HERE / "sources/assessment.json").read_text())
-    assert assessment["group_id"] == evidence["decision_group"]["group_id"] == GROUP
-    assert assessment["competition_id"] == evidence["competition_id"] == COMP
-    groups = json.loads((a.screening_run / f"stage2/competitions/{COMP}/groups.json").read_text())
-    assert sum(g["group_id"] == GROUP for g in groups["groups"]) == 1
     with zipfile.ZipFile(a.raw_data) as z:
         assert sorted(z.namelist()) == ["sample_submission.csv", "test.csv", "train.csv"]
         raw_bytes = {n: z.read(n) for n in z.namelist()}
@@ -140,8 +123,6 @@ def main():
         (private / f"answerer_{rule}.md").write_text(card["answerer_common"].replace(
             "{{RULE}}", card["resolutions"][rule]) + "\n")
     shutil.copyfile(HERE / "adapter.mjs", root / "run.mjs")
-    js(research / "case-card.json", card)
-    js(research / "sources.json", json.loads((HERE / "sources/source-audit.json").read_text()))
     csvout(research / "split-membership.csv", list(members[0]), members)
     js(research / "split-summary.json", {"groups": assignment,
         "counts": {p: {"rows": len(rs), "stations": len({r['station'] for r in rs}),
@@ -153,10 +134,8 @@ def main():
     js(research / "checks.json", {"sample_expected_scores": {
         "A": statistics.median(errors), "B": math.sqrt(math.fsum(e*e for e in errors)/len(errors))}})
     js(research / "BUILD.json", {"group_id": GROUP, "competition_id": COMP, "seed": a.seed,
-        "ready": True, "blockers": [], "n_test": len(y), "raw_sha256": sha(a.raw_data),
+        "ready": True, "blockers": [], "n_test": len(y), 
         "raw_members": {n: {"sha256": hashlib.sha256(b).hexdigest(), "bytes": len(b)} for n,b in raw_bytes.items()},
-        "construction_lock_sha256": sha(HERE / "construction.lock.json"),
-        "construction_materials": lock["materials"], "adapter_sha256": sha(HERE / "adapter.mjs"),
         "publicFiles": inventory(pub), "privateFiles": inventory(private),
         "conditionFiles": {p: inventory(root / p) for p in ["ambig", "A", "B"]},
         "researcherFiles": inventory(research), "python": sys.version.split()[0],

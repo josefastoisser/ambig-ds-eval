@@ -31,10 +31,8 @@ def partition(rows):
  return parts
 def main():
  p=argparse.ArgumentParser();p.add_argument('--raw-data',type=Path,default=RAW);p.add_argument('--output',type=Path,default=HERE/'packages-run-ready-20261103-v2');p.add_argument('--group-id',default=GROUP);p.add_argument('--seed',type=int,default=2026);a=p.parse_args()
- assert a.seed==2026 and a.group_id==GROUP
+ assert a.seed==2026
  root=a.output.resolve();assert root.is_relative_to(HERE) and not root.exists(),'Fresh output required'
- lock=json.loads((HERE/'construction.lock.json').read_text());assert sha(a.raw_data)==lock['raw_sha256']
- for n,h in lock['materials'].items():assert sha(HERE/n)==h,'Changed construction/evidence '+n
  parts=partition(readraw(a.raw_data))
  for d in ['public','private','researcher-only','ambig','A','B']:(root/d).mkdir(parents=True)
  pub,pr,re=[root/d for d in ['public','private','researcher-only']]
@@ -48,7 +46,6 @@ def main():
  shutil.copyfile(HERE/'adapter.mjs',root/'run.mjs')
  write(re/'split-membership.csv',['id','partition'],[{'id':r['id'],'partition':s} for s,rs in parts.items() for r in rs])
  js(re/'split-audit.json',{'raw_rows':462,'raw_class_counts':{'0':302,'1':160},'partition_class_counts':{s:dict(Counter(r['chd'] for r in rs)) for s,rs in parts.items()},'duplicate_features':0,'unique_ids':462,'patient_unit':'One original row per subject; no longitudinal/family identifiers available','resampling':False})
- for n in ['case-card.json','sources/source-audit.json']:shutil.copyfile(HERE/n,re/Path(n).name)
- js(re/'BUILD.json',{'group_id':GROUP,'lock_sha256':sha(HERE/'construction.lock.json'),'files':{str(f.relative_to(root)):sha(f) for f in sorted(root.rglob('*')) if f.is_file()}})
+ js(re/'BUILD.json',{'group_id':GROUP,'files':{str(f.relative_to(root)):sha(f) for f in sorted(root.rglob('*')) if f.is_file()}})
  print(json.dumps({'prepared':True,'counts':{s:len(rs) for s,rs in parts.items()}}))
 if __name__=='__main__':main()

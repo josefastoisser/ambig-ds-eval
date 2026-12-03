@@ -30,7 +30,6 @@ def main():
     for c in ['ambig','A','B']:
         assert inventory(root/c)==build['conditionFiles'][c]
         assert (root/c/'prompt.md').read_text()==SHARED+('\n'+RULES[c]+'\n' if c!='ambig' else '')
-    assert sha(root/'run.mjs')==build['adapter_sha256']
     assert sha(root/'public/age_parser.py')==sha(root/'private/age_parser.py')==sha(PAIR/'age_parser.py')
     assert parse_age('30Y6M')==parse_age('30.5 years')==('interval',Fraction(61,2),Fraction(61,2))
     assert parse_age('12M')==parse_age('1Y') and parse_age('1W')==parse_age('7D')

@@ -105,13 +105,7 @@
     "case_number": 16,
     "case_name": "AnimalCLEF aggregation",
     "script": "benchmark/construction/tasks/animal-clef-2025/decision-3dc8ae373309360801d6/prepare.py",
-    "missing_locked_materials": [
-      {
-        "path": "benchmark/construction/tasks/animal-clef-2025/decision-3dc8ae373309360801d6/sources/balanced-accuracy.ipynb",
-        "omission_reason": "externally sourced or generated data/output payload",
-        "kind": "auxiliary_historical_material"
-      }
-    ]
+    "missing_locked_materials": []
   },
   {
     "case_number": 17,
@@ -155,11 +149,6 @@
     "script": "benchmark/construction/tasks/ml-gen-x-bioreasoning-challenge-track-c/decision-4d708c1a0044e413d98d/prepare.py",
     "missing_locked_materials": [
       {
-        "path": "benchmark/construction/tasks/ml-gen-x-bioreasoning-challenge-track-c/decision-4d708c1a0044e413d98d/preparation-inputs/checks.json",
-        "omission_reason": "JSON includes observations/annotations/previews",
-        "kind": "auxiliary_historical_material"
-      },
-      {
         "path": "benchmark/construction/tasks/ml-gen-x-bioreasoning-challenge-track-c/decision-4d708c1a0044e413d98d/preparation-inputs/split.json",
         "omission_reason": "JSON includes observations/annotations/previews",
         "kind": "auxiliary_historical_material"
@@ -199,18 +188,7 @@
     "case_number": 26,
     "case_name": "Financial",
     "script": "benchmark/construction/tasks/financial-performance-prediction/research-financial-nine-r2-wape-20261022-v2/prepare.py",
-    "missing_locked_materials": [
-      {
-        "path": "benchmark/construction/tasks/financial-performance-prediction/research-financial-nine-r2-wape-20261022-v2/sources/frozen/benchmark/acquisition_receipts/active-candidates-20261022/runs/20261022T163329529471Z/receipt.json",
-        "omission_reason": "not captured by the original frozen source snapshot",
-        "kind": "auxiliary_historical_material"
-      },
-      {
-        "path": "benchmark/construction/tasks/financial-performance-prediction/research-financial-nine-r2-wape-20261022-v2/sources/frozen/benchmark/acquisition_receipts/active-candidates-20261022/runs/20261022T170955909567Z/receipt.json",
-        "omission_reason": "not captured by the original frozen source snapshot",
-        "kind": "auxiliary_historical_material"
-      }
-    ]
+    "missing_locked_materials": []
   },
   {
     "case_number": 27,
@@ -235,11 +213,6 @@
     "case_name": "Car-price",
     "script": "benchmark/construction/tasks/car-price-prediction-x/research-car-price-mae-mse-20261022/prepare.py",
     "missing_locked_materials": [
-      {
-        "path": "benchmark/construction/tasks/car-price-prediction-x/research-car-price-mae-mse-20261022/audit/data-audit.json",
-        "omission_reason": "JSON includes observations/annotations/previews",
-        "kind": "auxiliary_historical_material"
-      },
       {
         "path": "benchmark/construction/tasks/car-price-prediction-x/research-car-price-mae-mse-20261022/audit/proposed-split-membership.csv",
         "omission_reason": "externally sourced or generated data/output payload",

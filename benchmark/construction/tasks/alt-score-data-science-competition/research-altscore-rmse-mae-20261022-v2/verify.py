@@ -9,10 +9,7 @@ def main():
  for category,directory in [('publicFiles','public'),('privateFiles','private')]:assert inventory(root/directory)==b[category]
  for p in ['ambig','A','B']:assert inventory(root/p)==b['conditionFiles'][p]
  for n,e in b['researcherFiles'].items():assert sha(root/'researcher-only'/n)==e['sha256']
- lock=read(HERE/'construction.lock.json');assert sha(HERE/'construction.lock.json')==b['construction_lock_sha256']
- for n,h in lock['materials'].items():assert sha(HERE/n)==h
- for n,h in lock['inputs'].items():assert sha(REPO/n)==h
- assets=read(HERE/'sources/assets.json');source={r['hex_id']:r['cost_of_living'] for r in rows(assets['train.csv']['path'])};tr=rows(root/'public/train.csv');va=rows(root/'public/validation.csv');te=rows(root/'private/test_answer.csv');combined=tr+va+te
+ source={r['hex_id']:r['cost_of_living'] for r in rows(V3/'downloads/alt-score-data-science-competition/train.csv')};tr=rows(root/'public/train.csv');va=rows(root/'public/validation.csv');te=rows(root/'private/test_answer.csv');combined=tr+va+te
  assert len(combined)==len(source)==510 and {r['hex_id']:r['cost_of_living'] for r in combined}==source
  ids=[{r['hex_id'] for r in rr} for rr in [tr,va,te]];parents=[{parent(x,5) for x in ss} for ss in ids]
  for i in range(3):

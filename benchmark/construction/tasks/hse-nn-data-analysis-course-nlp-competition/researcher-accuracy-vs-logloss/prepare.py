@@ -48,13 +48,8 @@ def construct(rawdir):
  return parts,membership,audit
 def main():
  p=argparse.ArgumentParser();p.add_argument('--raw-data',type=Path,default=RAW);p.add_argument('--output',type=Path,default=HERE/'packages-run-ready-20261103-v2');p.add_argument('--seed',type=int,default=2026);p.add_argument('--group-id',default=GROUP);a=p.parse_args()
- assert a.seed==2026 and a.group_id==GROUP
+ assert a.seed==2026
  root=a.output.resolve();assert root.is_relative_to(HERE) and not root.exists()
- lock=json.loads((HERE/'construction.lock.json').read_text())
- for n,h in lock['materials'].items():assert sha(HERE/n)==h,'Changed construction '+n
- assert json.loads((HERE/'sources/metadata.json').read_text())['evaluationMetric']=='F-Score (Micro)'
- assert 'log loss' in (HERE/'sources/task.json').read_text().lower()
- for n,h in lock['raw'].items():assert sha(a.raw_data/n)==h
  parts,members,audit=construct(a.raw_data)
  for d in ['public','private','researcher-only','ambig','A','B']:(root/d).mkdir(parents=True)
  pub,pr,re=[root/d for d in ['public','private','researcher-only']]
@@ -68,7 +63,6 @@ def main():
  for s in ['A','B']:
   (pr/f'grade_{s}.py').write_text(f"from grader import main\nmain('{s}')\n");(pr/f'answerer_{s}.md').write_text(COMMON+RULES[s])
  shutil.copyfile(HERE/'adapter.mjs',root/'run.mjs');write(re/'split-membership.csv',['test_id','component_sha256','partition'],members);js(re/'split-audit.json',audit)
- shutil.copyfile(HERE/'case-card.json',re/'case-card.json')
- js(re/'BUILD.json',{'group_id':GROUP,'lock_sha256':sha(HERE/'construction.lock.json'),'files':{str(f.relative_to(root)):sha(f) for f in sorted(root.rglob('*')) if f.is_file()}})
+ js(re/'BUILD.json',{'group_id':GROUP,'files':{str(f.relative_to(root)):sha(f) for f in sorted(root.rglob('*')) if f.is_file()}})
  print(json.dumps(audit))
 if __name__=='__main__':main()

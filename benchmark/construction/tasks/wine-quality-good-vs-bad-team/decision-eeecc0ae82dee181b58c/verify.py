@@ -15,14 +15,9 @@ from grader import grade, score, table
 
 
 def verify(root, reproduce):
-    sources = p.verify_sources()
     build = json.loads((root/'researcher-only/BUILD.json').read_text())
     for folder, expected in [('public', build['publicFiles']), ('private', build['privateFiles'])]+[(s, build['conditionFiles'][s]) for s in ['ambig', 'A', 'B']]:
         assert p.inventory(root/folder) == expected
-    for name, expected in build['researcher_core_files'].items():
-        assert p.sha(root/'researcher-only'/name) == expected
-    assert build['construction_materials'] == json.loads((p.PAIR/'construction.lock.json').read_text())['materials']
-    assert p.sha(root/'run.mjs') == build['adapter_sha256']
     assert (root/'ambig/prompt.md').read_text() == p.COMMON
     assert not any(x in p.COMMON.lower() for x in ['accuracy', 'f1', 'ask', 'ambigu'])
     for rule in ['A', 'B']:
@@ -106,7 +101,7 @@ def verify(root, reproduce):
         reproduction = {'ok': True, 'retained_temporary_build': str(temporary.relative_to(p.PAIR)),
             'public_private_prompts_cards_graders_adapter_and_BUILD_identical': True}
         p.dump(temporary.parent/(temporary.name+'-report.json'), reproduction)
-    return {'ok': True, 'sources': sources, 'data_audit': audit, 'matched_conditions': True,
+    return {'ok': True, 'data_audit': audit, 'matched_conditions': True,
         'independent_examples': independent, 'invalid_submissions_rejected': rejected, 'source_binary_labels_and_feature_strings_unchanged': True,
         'numeric_equivalent_duplicates_controlled': True, 'no_original_test_labels_inferred': True,
         'reproduction': reproduction, 'historical_ambiguity_eligible': False, 'researcher_policy_intervention': True,

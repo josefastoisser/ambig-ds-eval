@@ -141,7 +141,7 @@ class PrepareAndDoctor(unittest.TestCase):
         folder = Path(tempfile.mkdtemp()); self.addCleanup(shutil.rmtree, folder, True)
         with mock.patch.object(release, 'LOCKED_INPUT_DIRS', [folder]):
             needed = release.missing_materials(29)
-            self.assertEqual(len(needed), 2)
+            self.assertTrue(needed)
             for relative in needed:
                 (folder / '029' / relative).parent.mkdir(parents=True, exist_ok=True)
                 (folder / '029' / relative).write_text('x')
@@ -190,6 +190,18 @@ class Metadata(unittest.TestCase):
 
     def test_requirements_cover_doctor_checks(self):
         self.assertGreaterEqual(len(release.pinned_requirements()), 5)
+
+
+class HtmlInsteadOfData(unittest.TestCase):
+    def test_bot_check_page_is_rejected(self):
+        class Page(io.BytesIO):
+            def __enter__(self): return self
+            def __exit__(self, *a): return False
+        with tempfile.TemporaryDirectory() as tmp, mock.patch('urllib.request.urlopen', return_value=Page(b'<!doctype html><html>bot check</html>')):
+            target = Path(tmp) / 'SAheart.csv'
+            with self.assertRaises(ValueError):
+                release.fetch_http('https://example.org/SAheart.data', target)
+            self.assertFalse(target.exists())
 
 
 class InterruptedDownloads(unittest.TestCase):

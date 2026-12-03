@@ -3,10 +3,10 @@ from pathlib import Path
 sys.dont_write_bytecode=True
 from grader import grade
 from prepare import C,V,dump,write,inventory,sha
-p=C/'packages-run-ready-20261103-v2';q=p/'researcher-only'
+p=Path(__import__('os').environ['AMBIG_DS_PACKAGE']).resolve() if __import__('os').environ.get('AMBIG_DS_PACKAGE') else C/'packages-run-ready-20261103-v2';q=p/'researcher-only'
 y=list(csv.DictReader((p/'private/test_answer.csv').open()));tr=list(csv.DictReader((p/'public/train.csv').open()));te=list(csv.DictReader((p/'public/test.csv').open()))
 assert len(tr)==1168 and len(te)==292 and not ({r['Id'] for r in tr}&{r['Id'] for r in te});assert all('SalePrice' not in r for r in te)
-raw=V/json.loads((C/'raw.lock.json').read_text())['path'];original={r['Id']:r['SalePrice'] for r in csv.DictReader(raw.open())}
+raw=V/'RQ1/data/public-originals-20261103/ames-housing/train.csv';original={r['Id']:r['SalePrice'] for r in csv.DictReader(raw.open())}
 assert all(r['SalePrice']==original[r['Id']] for r in tr+y)
 write(q/'perfect.csv',['Id','SalePrice'],[[r['Id'],r['SalePrice']] for r in y])
 for rule in ['A','B']:assert grade(q/'perfect.csv',q/'perfect.csv',rule)['rawScore']==0

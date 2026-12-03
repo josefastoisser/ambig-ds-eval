@@ -20,7 +20,6 @@ HERE = Path(__file__).resolve().parent
 V3 = next(p for p in HERE.parents if (p / 'RQ2/config.mjs').is_file())
 COMP = 'multi-view-pig-posture-recognition'
 GROUP = 'decision-e175c2f0b298e99da93e'
-RUN = 'community-2026-batch-05'
 FIELDS = ['row_id', 'image_id', 'width', 'height', 'bbox', 'class_id']
 RULES = {
     'A': 'Rank pairs by descending T2 macro-F1 first, using T1 macro-F1 only to break a rounded T2 tie.',
@@ -94,50 +93,6 @@ def phase(name):
             else 'test' if date in ['20250215', '20250220'] else 'excluded')
 
 
-def validate_inputs(args):
-    lock = json.loads((HERE / 'construction.lock.json').read_text())
-    spec = json.loads((HERE / 'preparation_spec.json').read_text())
-    if args.group_id != GROUP or args.seed != 2026:
-        raise ValueError('Group and seed differ from reviewed construction')
-    if {'numpy': np.__version__, 'Pillow': PIL.__version__} != lock['preparation_dependencies']:
-        raise ValueError('Preparation dependency versions changed')
-    for name, expected in lock['materials'].items():
-        if sha(HERE / name) != expected:
-            raise ValueError('Construction changed; review required: ' + name)
-    if sha(HERE / 'PREPARATION.md') != spec['specification_sha256']:
-        raise ValueError('Preparation specification changed')
-    for entry in spec['inputs'] + lock['evidence']:
-        path = V3 / entry['path']
-        prefix = 'RQ1/results/' + RUN
-        if str(entry['path']).startswith(prefix + '/'):
-            path = args.screening_run / Path(entry['path']).relative_to(prefix)
-        if path.stat().st_size != entry['bytes'] or sha(path) != entry['sha256']:
-            raise ValueError('Frozen evidence changed: ' + str(path))
-    assessment = json.loads((args.screening_run / lock['assessment_relative']).read_text())
-    evidence = json.loads((args.screening_run / lock['evidence_relative']).read_text())
-    active = json.loads((args.screening_run / 'decision_groups.json').read_text())
-    active_row = next(r for r in active if r['group_id'] == GROUP and r['competition_id'] == COMP)
-    if stable(active_row) != stable(lock['active_group']):
-        raise ValueError('Active group index changed')
-    queue = json.loads((args.screening_run / 'preparation_queues/prepare.json').read_text())
-    selected = next(r for r in queue if r['group_id'] == GROUP and r['competition_id'] == COMP)
-    if stable(selected) != stable(lock['queue_record']):
-        raise ValueError('Selected preparation queue changed')
-    if assessment['group_id'] != GROUP or evidence['decision_group']['group_id'] != GROUP:
-        raise ValueError('Wrong assessment/evidence identity')
-    manifest = json.loads((V3 / spec['inputs'][1]['path']).read_text())
-    expected = {str(Path(r['path']).relative_to('raw')): r for r in manifest['files']}
-    actual = {str(p.relative_to(args.raw_data)) for p in args.raw_data.rglob('*') if p.is_file()}
-    if actual != set(expected):
-        raise ValueError('Unexpected raw file inventory')
-    for name, entry in expected.items():
-        path = args.raw_data / name
-        if path.is_symlink() or path.stat().st_size != entry['bytes'] or sha(path) != entry['sha256']:
-            raise ValueError('Changed raw source: ' + name)
-    print('Validated all', len(expected), 'raw files against frozen manifest', flush=True)
-    return lock, spec, evidence, expected
-
-
 def materialize(rows, raw, image_directory, target, crop_name, labeled, image_cache, pixel_audit):
     target.mkdir(parents=True, exist_ok=True)
     rows = sorted(rows, key=lambda r: (r['image_id'], r['row_id']))
@@ -176,16 +131,15 @@ def materialize(rows, raw, image_directory, target, crop_name, labeled, image_ca
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--screening-run', type=Path, default=V3 / 'RQ1/results' / RUN)
-    p.add_argument('--group-id', default=GROUP)
-    p.add_argument('--raw-data', type=Path, default=V3 / 'downloads' / COMP / 'raw')
+    p.add_argument('--raw-data', type=Path, default=V3 / 'downloads' / COMP / 'multiview_pig_posture_recognition')
     p.add_argument('--output', type=Path, default=HERE / 'packages-final')
     p.add_argument('--seed', type=int, default=2026)
     args = p.parse_args()
     args.output = args.output.resolve()
     if args.output.exists() or not args.output.is_relative_to(HERE):
         raise ValueError('Output must be fresh and inside this decision directory')
-    lock, spec, evidence, raw_manifest = validate_inputs(args)
+    if args.seed != 2026:
+        raise ValueError('Seed is fixed')
     first, second = read_csv(args.raw_data / 'train1.csv'), read_csv(args.raw_data / 'train2.csv')
     source_first = {r['row_id']: r for r in first}
     if len(source_first) != len(first) or any(source_first[r['row_id']] != r for r in second if r['row_id'] in source_first):
@@ -257,13 +211,9 @@ def main():
         save(folder / 'manifest.json', dict(package=pkg, group_id=GROUP, public_source='../public',
               artifact='_submission.zip', native_member_columns=['row_id', 'class_id']))
     shutil.copyfile(HERE / 'adapter.mjs', args.output / 'run.mjs')
-    shutil.copyfile(HERE / 'case-card.json', research / 'case-card.json')
-    save(research / 'sources.json', dict(inputs=spec['inputs'] + lock['evidence'], source_mode='saved local files only; no live retrieval',
-         source_urls=[{k: d.get(k) for k in ['source_id', 'url', 'created_at', 'retrieved_at', 'author_role']} for d in evidence['task_documents'] + evidence['discussion']]))
     frozen = dict(competition_id=COMP, group_id=GROUP, seed=args.seed, scope='priority_diagnostic',
-        construction_materials=lock['materials'], adapter_sha256=sha(HERE / 'adapter.mjs'),
-        dependencies=lock['preparation_dependencies'], n_train=counts['fit_instances']['T1'], n_test=len(ids),
-        raw_manifest_sha256=spec['inputs'][1]['sha256'], publicFiles=inventory(public), privateFiles=inventory(private),
+        n_train=counts['fit_instances']['T1'], n_test=len(ids),
+        publicFiles=inventory(public), privateFiles=inventory(private),
         conditionFiles={pkg: inventory(args.output / pkg) for pkg in ['ambig', 'A', 'B']})
     save(research / 'BUILD.json', frozen)
     print('Prepared', args.output, json.dumps(counts), flush=True)

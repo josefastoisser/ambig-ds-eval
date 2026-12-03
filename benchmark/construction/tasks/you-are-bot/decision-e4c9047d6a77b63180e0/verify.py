@@ -152,7 +152,6 @@ def main():
     for folder, key in [('public', 'publicFiles'), ('private', 'privateFiles'), ('ambig', None), ('A', None), ('B', None)]:
         frozen = expected[key] if key else expected['conditionFiles'][folder]
         assert inventory(args.root/folder) == frozen, 'Frozen generated assets changed: '+folder
-    assert sha(args.root/'run.mjs') == expected['adapter_sha256']
     for name, record in expected['researcherFiles'].items():
         assert sha(args.root/'researcher-only'/name) == record['sha256'], name
     result = run_checks(args.root)

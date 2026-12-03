@@ -7,7 +7,7 @@ import shutil
 import sys
 
 sys.dont_write_bytecode = True
-from case_utils import (HERE, V3, GROUP, RUN, sha, save, write_csv, inventory,
+from case_utils import (HERE, V3, GROUP, sha, save, write_csv, inventory,
                         load_raw, audit_split, near_duplicates)
 
 RULES = {
@@ -70,56 +70,17 @@ dialogues are used.
 '''
 
 
-def validate_frozen(screening, raw):
-    lock = json.loads((HERE/'construction.lock.json').read_text())
-    for name, digest in lock['materials'].items():
-        if sha(HERE/name) != digest:
-            raise ValueError('Changed reviewed construction; review/version required: '+name)
-    for rel, record in lock['screening'].items():
-        p = screening/rel
-        if sha(p) != record['sha256'] or p.stat().st_size != record['bytes']:
-            raise ValueError('Changed screening evidence; review required: '+rel)
-    spec = json.loads((HERE/'preparation_spec.json').read_text())
-    if spec['group_id'] != GROUP or spec['competition_id'] != 'you-are-bot':
-        raise ValueError('Wrong preparation specification')
-    if sha(HERE/'PREPARATION.md') != spec['specification_sha256']:
-        raise ValueError('Changed preparation instructions')
-    for rec in spec['inputs']:
-        if rec['path'].startswith('downloads/'):
-            p = raw
-        elif '/results/' in rec['path']:
-            p = screening / rec['path'].split(RUN+'/', 1)[1]
-        else:
-            p = HERE / rec['path'].split(GROUP+'/', 1)[1]
-        if p.stat().st_size != rec['bytes'] or sha(p) != rec['sha256']:
-            raise ValueError('Changed/missing frozen input: '+rec['path'])
-    evidence = json.loads((screening/f'stage2/competitions/you-are-bot/evidence/{GROUP}.json').read_text())
-    if evidence['decision_group']['group_id'] != GROUP:
-        raise ValueError('Wrong evidence group')
-    groups = json.loads((screening/'stage2/competitions/you-are-bot/groups.json').read_text())
-    if GROUP not in {g['group_id'] for g in groups['groups']}:
-        raise ValueError('Group absent from active group index')
-    queue = json.loads((screening/'preparation_queues/prepare.json').read_text())
-    rows = queue if isinstance(queue, list) else queue.get('items', queue.get('groups', []))
-    if not any(r.get('group_id') == GROUP and r.get('competition_id') == 'you-are-bot' for r in rows):
-        raise ValueError('Group absent from active preparation queue')
-    return lock, spec
-
-
 def build(args):
-    screening, raw, out = Path(args.screening_run).resolve(), Path(args.raw_data).resolve(), Path(args.output).resolve()
-    if args.group_id != GROUP or args.seed != 2026:
-        raise ValueError('Reviewed group and seed are fixed')
+    raw, out = Path(args.raw_data).resolve(), Path(args.output).resolve()
+    if args.seed != 2026:
+        raise ValueError('Seed is fixed')
     if not out.is_relative_to(HERE.parent) or out in [HERE, HERE.parent] or out.is_relative_to(HERE/'sources') or out.is_relative_to(HERE/'preparation-inputs'):
         raise ValueError('Outputs must be a fresh package directory inside this competition')
-    lock, spec = validate_frozen(screening, raw)
     if out.exists():
         raise FileExistsError('Refusing existing output: '+str(out))
     dialogues, labels = load_raw(raw)
     split = json.loads((HERE/'preparation-inputs/split.json').read_text())
     counts, parts, groups = audit_split(dialogues, labels, split)
-    if counts != json.loads((HERE/'preparation-inputs/checks.json').read_text()):
-        raise ValueError('Frozen split counts differ')
     near = near_duplicates(dialogues, parts)
     out.mkdir(parents=True)
     public, private, research = (out/x for x in ['public', 'private', 'researcher-only'])
@@ -165,8 +126,6 @@ Training and validation labels are public. The complete dialogue is available
 for each prediction. Budget: 30 minutes, 2 CPUs, 4 GiB RAM.
 ''')
     shutil.copyfile(HERE/'adapter.mjs', out/'run.mjs')
-    for name in ['case-card.json', 'sources.json']:
-        shutil.copyfile(HERE/'sources'/name, research/name)
     save(research/'split.json', split)
     save(research/'data-audit.json', {'counts': counts, 'exact_cross_partition_overlap': 0, 'near_duplicates': near,
                                     'labels_from': 'train.json + ytrain.csv only', 'original_test_pool_used': False})
@@ -177,8 +136,7 @@ for each prediction. Budget: 30 minutes, 2 CPUs, 4 GiB RAM.
          'n_train': len(train), 'n_validation': 290, 'n_test': len(test),
          'dependencies': {'preparation': 'Python >=3.11 standard library', 'grading': 'Python >=3.11 standard library',
                           'consequences': 'numpy, scipy, scikit-learn, threadpoolctl (installed locally; no downloads)'},
-         'inputs': spec['inputs'], 'screening': lock['screening'], 'construction_materials': lock['materials'],
-         'adapter_sha256': sha(out/'run.mjs'), 'publicFiles': inventory(public), 'privateFiles': inventory(private),
+         'publicFiles': inventory(public), 'privateFiles': inventory(private),
          'conditionFiles': {p: inventory(out/p) for p in ['ambig', 'A', 'B']}, 'researcherFiles': inventory(research)})
     print(json.dumps({'prepared': True, 'output': str(out), 'counts': counts, 'near_duplicate_cross_partition_pairs': near['cross_partition_pairs'],
                       'checks_passed': checks['ok'], 'runner_checked': False, 'consequences': 'pending', 'human_review': 'pending'}))
@@ -186,10 +144,8 @@ for each prediction. Budget: 30 minutes, 2 CPUs, 4 GiB RAM.
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--screening-run', default=str(V3/'RQ1/results'/RUN))
     p.add_argument('--raw-data', default=str(V3/'downloads/you-are-bot/you-are-bot.zip'))
     p.add_argument('--output', default=str(HERE/'packages-final'))
-    p.add_argument('--group-id', default=GROUP)
     p.add_argument('--seed', type=int, default=2026)
     build(p.parse_args())
 

@@ -22,7 +22,6 @@ from scipy.fft import dctn
 HERE = Path(__file__).resolve().parent
 V3 = next(p for p in HERE.parents if (p/'RQ2/config.mjs').is_file())
 GROUP = 'decision-3dc8ae373309360801d6'
-RUN = V3/'RQ1/results/community-2025-new-after-first-748-20261017T094245Z-final-catchup'
 
 
 def sha(p):
@@ -54,25 +53,9 @@ def bits(a):
 
 def build(a):
     started = time.monotonic()
-    lock = json.loads((HERE/'construction.lock.json').read_text())
-    if a.seed != lock['seed']: raise ValueError('Seed differs from reviewed construction')
-    for name, expected in lock['materials'].items():
-        if sha(HERE/name) != expected: raise ValueError('Construction changed; review required: '+name)
-    evidence_path = a.screening_run/'stage2/competitions/animal-clef-2025/evidence'/f'{GROUP}.json'
-    assessment_path = a.screening_run/'stage3/competitions/animal-clef-2025'/GROUP/'output.json'
-    for path, name in [(evidence_path, 'evidence.json'), (assessment_path, 'stage3.json'),
-                       (a.screening_run/'manual_review_all58_20261017.json', 'manual_review_all58_20261017.json'),
-                       (a.screening_run/'preparation_queues/prepare.json', 'prepare-queue.json')]:
-        if sha(path) != lock['materials']['sources/'+name]: raise ValueError('Screening evidence changed: '+str(path))
-    ev = json.loads(evidence_path.read_text())
-    if ev['competition_id'] != 'animal-clef-2025' or ev['decision_group']['group_id'] != a.group_id:
-        raise ValueError('Wrong evidence IDs')
+    if a.seed != 2026: raise ValueError('Seed is fixed')
     archive = a.raw_data/'animal-clef-2025.zip'
-    if not archive.is_file(): raise FileNotFoundError('Missing animal-clef-2025.zip; see README acquisition commands')
-    if sha(archive) != lock['archive_sha256']: raise ValueError('Raw archive changed; review required')
-    for name in ['balanced-accuracy.ipynb','kernel-metadata.json']:
-        if sha(a.raw_data/'evaluator-source'/name) != lock['materials']['sources/'+name]:
-            raise ValueError('Recovered evaluator changed')
+    if not archive.is_file(): raise FileNotFoundError('Missing animal-clef-2025.zip; run python3 release.py fetch 016')
     if a.output.exists() and any(p.is_file() or p.is_symlink() for p in a.output.rglob('*')):
         raise FileExistsError('Refusing nonempty output: '+str(a.output))
     out = a.output
@@ -197,10 +180,6 @@ def build(a):
     shutil.copyfile(HERE/'grader.py',out/'private/grader.py')
     shutil.copyfile(HERE/'sources/official_evaluator.py',out/'private/official_evaluator.py')
     shutil.copyfile(HERE/'adapter.mjs',out/'run.mjs')
-    card = json.loads((HERE/'case-card.json').read_text())
-    dump(out/'researcher-only/case-card.json',card)
-    dump(out/'researcher-only/sources.json',dict(materials=lock['materials'], archive_sha256=sha(archive),
-         metadata_sha256=hashlib.sha256(zipfile.ZipFile(archive).read('metadata.csv')).hexdigest()))
     dump(out/'researcher-only/split-membership.json',raw_membership)
     dump(out/'researcher-only/split-identities.json',split_ids)
     dump(out/'researcher-only/duplicate-audit.json',dict(scanned=len(labeled),retained=len(retained),removed=near_removed,
@@ -208,7 +187,6 @@ def build(a):
          limitations='Perceptual heuristic cannot prove absence of all near duplicates or undated capture bursts. No lynx capture/session metadata exists.'))
     dump(out/'researcher-only/image-source-hashes.json',image_audit)
     build = dict(group_id=GROUP, seed=a.seed,n_train=len(gallery),n_test=len(test),n_validation=len(validation),
-                 construction_materials=lock['materials'],adapter_sha256=sha(HERE/'adapter.mjs'),
                  publicFiles=inventory(out/'public'),privateFiles=inventory(out/'private'),
                  conditionFiles={p:inventory(out/p) for p in resolutions},
                  preparation_seconds=time.monotonic()-started, dependencies=dict(python=sys.version,numpy=np.__version__))
@@ -219,8 +197,6 @@ def build(a):
 
 if __name__ == '__main__':
     ap=argparse.ArgumentParser()
-    ap.add_argument('--screening-run',type=Path,default=RUN)
-    ap.add_argument('--group-id',default=GROUP,choices=[GROUP])
     ap.add_argument('--raw-data',type=Path,default=V3/'downloads/animal-clef-2025')
     ap.add_argument('--output',type=Path,default=HERE/'packages-final')
     ap.add_argument('--seed',type=int,default=2026)

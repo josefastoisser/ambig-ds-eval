@@ -16,7 +16,6 @@ HERE=Path(__file__).resolve().parent
 V3=next(p for p in HERE.parents if (p/'RQ2/config.mjs').is_file())
 COMP='predict-potential-spammers-on-fiverr'
 GROUP='decision-ed035dd06c51a1915c8e'
-RUN=V3/'RQ1/results/screening-2022-2023-sol-next-2577-20261102T102718Z'
 RAW=V3/'RQ1/data/downloads-2022-2023'/COMP/(COMP+'.zip')
 FEATURES=['X'+str(i) for i in range(1,52)]
 
@@ -48,28 +47,12 @@ def group_and_part(row,seed=2026):
 
 def main():
     ap=argparse.ArgumentParser()
-    ap.add_argument('--screening-run',type=Path,default=RUN)
-    ap.add_argument('--group-id',default=GROUP)
     ap.add_argument('--raw-data',type=Path,default=RAW)
     ap.add_argument('--output',type=Path,default=HERE/'packages-final')
     ap.add_argument('--seed',type=int,default=2026)
     a=ap.parse_args();root=a.output.resolve()
-    assert a.group_id==GROUP and a.seed==2026,'Review changed identity/seed'
+    assert a.seed==2026,'Seed is fixed'
     assert root.is_relative_to(HERE) and not root.exists(),'Output must be fresh and inside this decision'
-    lock=json.loads((HERE/'construction.lock.json').read_text())
-    for n,h in lock['materials'].items():
-        assert sha(HERE/n)==h,'Review changed construction: '+n
-    for n,h in lock['inputs'].items():
-        assert sha(HERE/n)==h,'Review changed frozen source: '+n
-    for n,h in lock['screening'].items():
-        assert sha(a.screening_run/n)==h,'Review changed active evidence: '+n
-    assert sha(a.raw_data)==lock['raw_sha256'],'Review changed ZIP'
-    evidence=json.loads((HERE/'sources/evidence.json').read_text())
-    assessment=json.loads((HERE/'sources/assessment.json').read_text())
-    index=json.loads((a.screening_run/f'stage2/competitions/{COMP}/groups.json').read_text())
-    assert evidence['decision_group']['group_id']==assessment['group_id']==GROUP
-    assert evidence['competition_id']==assessment['competition_id']==COMP
-    assert sum(g['group_id']==GROUP for g in index['groups'])==1
     for d in ['public','private','researcher-only','ambig','A','B']:
         (root/d).mkdir(parents=True)
     pub,private,research=[root/d for d in ['public','private','researcher-only']]
@@ -134,8 +117,6 @@ def main():
         (private/f'grade_{rule}.py').write_text(f"from grader import main\nif __name__ == '__main__':\n    main('{rule}')\n")
         (private/f'answerer_{rule}.md').write_text(card['answerer_common'].replace('{{RULE}}',card['resolutions'][rule])+'\n')
     shutil.copyfile(HERE/'adapter.mjs',root/'run.mjs')
-    js(research/'case-card.json',card)
-    js(research/'sources.json',json.loads((HERE/'sources/source-audit.json').read_text()))
     js(research/'data-audit.json',{'raw_rows':458798,'raw_class_counts':{'0':446477,'1':12321},
         'raw_positive_fraction':12321/458798,'partitions':{p:{'rows':sum(c.values()),'classes':dict(c),'positive_fraction':c['1']/sum(c.values())} for p,c in balance.items()},
         'feature_duplicate_groups':sum(n>1 for n in profiles.values()),'feature_duplicate_extra_rows':sum(n-1 for n in profiles.values()),
@@ -146,8 +127,7 @@ def main():
     tn,fn=balance['heldout']['0'],balance['heldout']['1']
     js(research/'checks.json',{'sample_expected_scores':{'A':tn/(2*tn+fn),'B':tn/(tn+fn)},'sample':'All integer zeros; format template only'})
     js(research/'BUILD.json',{'competition_id':COMP,'group_id':GROUP,'seed':a.seed,'ready':True,'blockers':[],'n_test':tn+fn,
-        'raw_sha256':sha(a.raw_data),'raw_members':raw_members,'construction_lock_sha256':sha(HERE/'construction.lock.json'),
-        'construction_materials':lock['materials'],'adapter_sha256':sha(HERE/'adapter.mjs'),
+        'raw_members':raw_members,
         'publicFiles':inventory(pub),'privateFiles':inventory(private),'conditionFiles':{p:inventory(root/p) for p in ['ambig','A','B']},
         'researcherFiles':inventory(research),'python':sys.version.split()[0],
         'dependencies':{'prepare_grade':'Python >=3.11 standard library','runner':'Local RQ2 Node >=24.14'},

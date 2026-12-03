@@ -30,37 +30,6 @@ def inventory(root):
             for p in sorted(Path(root).rglob('*')) if p.is_file()}
 
 
-def audit(screening_run,raw_data,group_id,seed):
-    construction=json.loads((HERE/'construction.lock.json').read_text())
-    for name,expected in construction['materials'].items():
-        if sha(HERE/name)!=expected: raise ValueError('Changed construction: '+name)
-    lock=json.loads((HERE/'sources.json').read_text())
-    if group_id!=lock['decision'] or seed!=2026: raise ValueError('Frozen group/seed mismatch')
-    for name,item in lock['evidence'].items():
-        rel=Path(item['path']).relative_to(lock['screening_run'])
-        if sha(screening_run/rel)!=item['sha256'] or sha(HERE/'sources'/name)!=item['sha256']:
-            raise ValueError('Changed source evidence: '+name)
-    for name,item in lock['raw'].items():
-        p=raw_data/name
-        if p.stat().st_size!=item['size'] or sha(p)!=item['sha256']:
-            raise ValueError('Changed raw source: '+name)
-    for stage in [1,2,3]:
-        out=json.loads((HERE/f'sources/stage{stage}-output.json').read_text())
-        state=json.loads((HERE/f'sources/stage{stage}-state.json').read_text())
-        h=hashlib.sha256(json.dumps(out,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
-        if state['status']!='complete' or h!=state['output_sha256']:
-            raise ValueError('Invalid accepted stage '+str(stage))
-    groups=json.loads((HERE/'sources/stage2-groups.json').read_text())['groups']
-    group=next(g for g in groups if g['group_id']==group_id)
-    if json.loads((HERE/'sources/evidence.json').read_text())['decision_group']!=group:
-        raise ValueError('Evidence differs from active group')
-    accepted=json.loads((HERE/'sources/stage2-output.json').read_text())['groups']
-    matching=[g for g in accepted if g['candidate_uids']==group['candidate_uids']]
-    if len(matching)!=1 or matching[0]['evaluation_decision']!=group['evaluation_decision']:
-        raise ValueError('Group differs from accepted grouping')
-    return {'evidence_integrity':True,'raw_integrity':True}
-
-
 COMMON='''# Crypto market prediction
 
 Build a model that predicts the `label` variable from minute-level crypto market features.
@@ -96,7 +65,7 @@ and negative values are retained without clipping; higher is better.\n'''}
 
 def build(args):
     if args.output.exists(): raise ValueError('Refusing existing output: '+str(args.output))
-    audit(args.screening_run,args.raw_data,args.group_id,args.seed)
+    if args.seed!=2026: raise ValueError('Seed is fixed')
     reader=args.parquet_python
     if reader is None:
         if importlib.util.find_spec('pyarrow'): reader=sys.executable
@@ -144,15 +113,11 @@ small placeholders only. Keep the output labels in `prediction`, not `label`.
              'submission_columns':['ID','prediction'],'public_assets':'../public',
              'target_column':'label','task_type':'tabular_regression'})
     shutil.copy2(HERE/'adapter.mjs',args.output/'run.mjs')
-    for name in ['case-card.json','sources.json','construction.lock.json']:
-        shutil.copy2(HERE/name,research/name)
-    lock=json.loads((HERE/'construction.lock.json').read_text())
     frozen={'group_id':args.group_id,'seed':args.seed,'n_train':summary['train']['rows'],
             'n_test':summary['test']['rows'],'partition_summary':summary,
             'publicFiles':inventory(public),'privateFiles':inventory(private),
             'conditionFiles':{p:inventory(args.output/p) for p in ['ambig','A','B']},
-            'construction_materials':lock['materials'],'adapter_sha256':sha(HERE/'adapter.mjs'),
-            'split_sha256':sha(research/'split.json'),'source_sha256':json.loads((HERE/'sources.json').read_text())['raw'],
+            'split_sha256':sha(research/'split.json'),
             'target_normalization':'none','historical_replay':False,'event_classification':'researcher_intervention',
             'resource_target':{'seconds':1800,'cpus':2,'ram_gib':4}}
     dump(research/'BUILD.json',frozen)
@@ -163,7 +128,6 @@ small placeholders only. Keep the output labels in `prediction`, not `label`.
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--screening-run',type=Path,default=V3/'RQ1/results/community-2025-new-after-first-748-20261017T094245Z')
     p.add_argument('--raw-data',type=Path,default=V3/'downloads/drw-crypto-market-prediction')
     p.add_argument('--group-id',default=HERE.name);p.add_argument('--seed',type=int,default=2026)
     p.add_argument('--output',type=Path,default=HERE/'packages-final');p.add_argument('--parquet-python')

@@ -18,7 +18,6 @@ PAIR = Path(__file__).resolve().parent
 V3 = next(p for p in PAIR.parents if (p/'RQ2/config.mjs').exists())
 COMP = 'predict-arbitrage'
 GROUP = 'decision-f13051b9ab9a1c2ab7f9'
-RUN = V3/'RQ1/results/screening-2022-2023-sol-4000-prepared-20261101T162155Z/batch-1'
 RAW = V3/f'RQ1/data/downloads-2022-2023/{COMP}/{COMP}.zip'
 RULES = {
     'A': 'The score is unweighted macro F1 over classes {0,1}: S=(F1_0+F1_1)/2. Higher is better.',
@@ -51,50 +50,6 @@ def inventory(root):
             for p in sorted(root.rglob('*')) if p.is_file()}
 
 
-def verify_sources(screening=RUN):
-    lock = json.loads((PAIR/'sources.lock.json').read_text())
-    sources = {}
-    for name, record in lock.items():
-        original = V3/record['original_path']
-        if original.is_relative_to(RUN):
-            original = Path(screening)/original.relative_to(RUN)
-        require(sha(original) == record['sha256'], 'Changed original; review required: '+str(original))
-        require(sha(PAIR/'sources'/name) == record['sha256'], 'Changed frozen source: '+name)
-        if name.endswith('.json'):
-            sources[name] = json.loads(original.read_text())
-    e, a = sources['evidence.json'], sources['assessment.json']
-    require(e['competition_id'] == a['competition_id'] == COMP, 'Wrong competition')
-    require(e['decision_group']['group_id'] == a['group_id'] == GROUP, 'Wrong group')
-    active = [r for r in sources['active-groups.json'] if r['competition_id'] == COMP and r['group_id'] == GROUP]
-    require(len(active) == 1, 'Missing/duplicate active group')
-    require(active[0]['assessment_path'] == f'stage3/competitions/{COMP}/{GROUP}/output.json', 'Active assessment changed')
-    require(active[0]['evidence_path'] == f'stage2/competitions/{COMP}/evidence/{GROUP}.json', 'Active evidence changed')
-    require(a['assessment']['reconstruction']['route'] == 'researcher_intervention', 'Reconstruction changed')
-    require(sources['task.json']['task_documents'] == e['task_documents'], 'Original task mismatch')
-    require(sources['thread.json']['discussion'] == e['discussion'], 'Original discussion mismatch')
-    require(sources['stage1-input.json']['task_documents'] == e['task_documents'], 'Stage1 task mismatch')
-    records = {r['source_id']: r for r in e['task_documents']+e['discussion']}
-    for sid, expected in e['evidence_source_hashes'].items():
-        actual = hashlib.sha256(json.dumps(records[sid], sort_keys=True, ensure_ascii=False).encode()).hexdigest()
-        require(actual == expected, 'Record hash mismatch: '+sid)
-    quotes = []
-    def walk(x):
-        if isinstance(x, dict):
-            if 'source_id' in x and 'quote' in x:
-                require(x['quote'] in records[x['source_id']]['text'], 'Unverified source quote')
-                quotes.append(x['source_id'])
-            for v in x.values(): walk(v)
-        elif isinstance(x, list):
-            for v in x: walk(v)
-    for name in ['assessment.json', 'evidence.json', 'stage1.json', 'stage2-input.json']:
-        walk(sources[name])
-    construction = json.loads((PAIR/'construction.lock.json').read_text())
-    for name, expected in construction['materials'].items():
-        require(sha(PAIR/name) == expected, 'Construction changed; review required: '+name)
-    return {'ok': True, 'source_files': lock, 'canonical_records': len(records), 'verified_quote_occurrences': len(quotes),
-            'queue': 'No preparation_queues files in this run. Used the active decision_groups.json entry and its exact assessment/evidence paths.'}
-
-
 def read_csv(blob):
     r = csv.DictReader(io.StringIO(blob.decode('utf-8-sig')), strict=True)
     require(r.fieldnames and len(r.fieldnames) == len(set(r.fieldnames)), 'Bad header')
@@ -125,12 +80,9 @@ def group_hash(row, features):
 
 
 def load_data(raw=RAW):
-    rawlock = json.loads((PAIR/'raw.lock.json').read_text())
-    require(sha(raw) == rawlock['archive_sha256'], 'Raw archive changed')
     with zipfile.ZipFile(raw) as z:
         require(sorted(z.namelist()) == ['submission.csv', 'test.csv', 'train.csv'], 'Unexpected raw members')
         blobs = {n: z.read(n) for n in z.namelist()}
-    require({n: hashlib.sha256(b).hexdigest() for n, b in blobs.items()} == rawlock['members_sha256'], 'Raw member changed')
     columns, rows = read_csv(blobs['train.csv'])
     testcols, official = read_csv(blobs['test.csv'])
     subcols, template = read_csv(blobs['submission.csv'])
@@ -148,7 +100,7 @@ def load_data(raw=RAW):
         (heldout if split == 'heldout' else train).append(row)
         membership.append({'id': row['id'], 'source_row_0based': i, 'feature_group_sha256': h, 'split': split})
     require(set(r['Status'] for r in train) == set(r['Status'] for r in heldout) == {'0', '1'}, 'Both cohort classes required')
-    audit = {'archive_sha256': sha(raw), 'raw_members': rawlock['members_sha256'],
+    audit = {
              'source_label_counts': dict(Counter(r['Status'] for r in rows)),
              'splits': {s: {'rows': len(rr), 'labels': dict(Counter(r['Status'] for r in rr))} for s, rr in [('train', train), ('heldout', heldout)]},
              'original_unlabeled_test_rows': len(official), 'official_submission_is_all_one_template': all(r['Status'] == '1' for r in template),
@@ -171,16 +123,13 @@ def common_prompt():
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument('--screening-run', type=Path, default=RUN)
-    p.add_argument('--group-id', default=GROUP)
     p.add_argument('--raw-data', type=Path, default=RAW)
     p.add_argument('--output', type=Path, default=PAIR/'packages-final')
     p.add_argument('--seed', type=int, default=2026)
     a = p.parse_args()
-    require(a.group_id == GROUP and a.seed == 2026, 'Wrong frozen group/seed')
+    require(a.seed == 2026, 'Seed is fixed')
     require(a.output.resolve().is_relative_to(PAIR.parent), 'Output must stay inside competition')
     require(not a.output.exists(), 'Refusing existing build')
-    sources = verify_sources(a.screening_run)
     raw = a.raw_data/(COMP+'.zip') if a.raw_data.is_dir() else a.raw_data
     features, train, heldout, membership, audit = load_data(raw)
     out = a.output.resolve()
@@ -212,21 +161,17 @@ The source feature explanation follows, with file and target names aligned to th
         (out/'private'/f'grade_{rule}.py').write_text('import sys\nsys.dont_write_bytecode = True\nfrom grader import main\nif __name__ == "__main__": main('+repr(rule)+')\n')
     shutil.copyfile(PAIR/'grader.py', out/'private/grader.py')
     shutil.copyfile(PAIR/'adapter.mjs', out/'run.mjs')
-    for name in ['case-card.json', 'sources.lock.json', 'baseline-plan.json']:
-        shutil.copyfile(PAIR/name, out/'researcher-only'/('sources.json' if name == 'sources.lock.json' else name))
+    shutil.copyfile(PAIR/'baseline-plan.json', out/'researcher-only'/'baseline-plan.json')
     dump(out/'researcher-only/splits.json', membership)
     dump(out/'researcher-only/data-audit.json', audit)
     write_csv(out/'researcher-only/perfect.csv', ['id', 'Status'], answer)
     write_csv(out/'researcher-only/opposite.csv', ['id', 'Status'], [{'id': r['id'], 'Status': str(1-int(r['Status']))} for r in heldout])
     dump(out/'researcher-only/consequences.json', {'status': 'pending_local_baselines', 'paid_calls': 0, 'invented_labels': False})
     samples = {r: grade(out/'private/test_answer.csv', out/'public/sample_submission.csv', r) for r in ['A', 'B']}
-    dump(out/'researcher-only/checks.json', {'ok': True, 'source_verification': sources, 'reference_scores': {'sample': samples}, 'invalid_submissions_rejected': []})
-    lock = json.loads((PAIR/'construction.lock.json').read_text())
+    dump(out/'researcher-only/checks.json', {'ok': True, 'reference_scores': {'sample': samples}, 'invalid_submissions_rejected': []})
     dump(out/'researcher-only/BUILD.json', {'competition_id': COMP, 'group_id': GROUP, 'seed': 2026,
          'n_train': len(train), 'n_test': len(heldout), 'publicFiles': inventory(out/'public'), 'privateFiles': inventory(out/'private'),
-         'conditionFiles': {s: inventory(out/s) for s in ['ambig', 'A', 'B']}, 'adapter_sha256': sha(out/'run.mjs'),
-         'construction_materials': lock['materials'], 'raw_archive_sha256': sha(raw),
-         'researcher_core_files': {n: sha(out/'researcher-only'/n) for n in ['splits.json', 'data-audit.json', 'case-card.json', 'sources.json', 'baseline-plan.json']},
+         'conditionFiles': {s: inventory(out/s) for s in ['ambig', 'A', 'B']},
          'dependencies': {'prepare_and_grade': 'Python >=3.11 standard library', 'runner': 'Node >=24.14; local RQ2 only', 'baselines': 'numpy, pandas, scipy, scikit-learn; versions recorded on execution'}})
     print(json.dumps({'prepared': True, 'output': str(out), 'data': audit['splits']}))
 

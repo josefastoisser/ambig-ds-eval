@@ -4,7 +4,7 @@ from pathlib import Path
 from sklearn.metrics import roc_auc_score,accuracy_score
 from prepare import HERE,RAW,FEATURES,readraw,sha,js,write
 from grader import table,score
-P=HERE/'packages-run-ready-20261103-v2';OUT=HERE/'verification-ready-20261103-v2';OUT.mkdir(exist_ok=True)
+P=__import__('pathlib').Path(__import__('sys').argv[1]).resolve() if len(__import__('sys').argv)>1 else HERE/'packages-run-ready-20261103-v2';OUT=HERE/'verification-ready-20261103-v2';OUT.mkdir(exist_ok=True)
 def read(p):
  with p.open(newline='') as f:return list(csv.DictReader(f))
 def main():

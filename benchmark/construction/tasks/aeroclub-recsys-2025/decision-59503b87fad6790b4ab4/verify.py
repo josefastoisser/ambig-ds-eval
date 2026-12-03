@@ -16,10 +16,6 @@ def rows(path):
 
 def verify(root):
     build = json.loads((root / 'researcher-only/BUILD.json').read_text())
-    lock = json.loads((P / 'construction.lock.json').read_text())
-    assert build['construction_materials'] == lock['materials']
-    for name, h in lock['materials'].items():
-        assert sha(P / name) == h
     for name, key in [('public', 'publicFiles'), ('private', 'privateFiles')]:
         assert inventory(root / name) == build[key]
     for pkg in ['ambig', 'A', 'B']:

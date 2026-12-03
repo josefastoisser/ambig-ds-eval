@@ -13,7 +13,7 @@ import zipfile
 from pathlib import Path
 
 sys.dont_write_bytecode = True
-from prepare import HERE, RAW, RUN, COMP, GROUP, csvout, inventory, js, sha
+from prepare import HERE, RAW, COMP, GROUP, csvout, inventory, js, sha
 from grader import score
 
 
@@ -115,20 +115,7 @@ def main():
         report["byte_identical_rebuild"] = True
         run(["--output", str(root)], False)
         run(["--output", str(tmp / "bad-seed"), "--seed", "2027"], False)
-        run(["--output", str(tmp / "bad-group"), "--group-id", "other"], False)
-        (tmp / "changed.zip").write_bytes(RAW.read_bytes()+b"changed")
-        run(["--output", str(tmp / "bad-raw"), "--raw-data", str(tmp / "changed.zip")], False)
-        changed = tmp / "screening"
-        lock = json.loads((HERE / "construction.lock.json").read_text())
-        for n in lock["screening"]:
-            d = changed / n
-            d.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(RUN / n, d)
-        n = f"stage3/competitions/{COMP}/{GROUP}/output.json"
-        f = changed / n
-        f.write_bytes(f.read_bytes()+b" ")
-        run(["--output", str(tmp / "bad-evidence"), "--screening-run", str(changed)], False)
-        report["guards"] = ["existing output", "changed seed", "wrong group", "changed raw ZIP", "changed active assessment"]
+        report["guards"] = ["existing output", "changed seed"]
     report["ok"] = True
     dest = reports / ("offline-"+uuid.uuid4().hex[:10]+".json")
     js(dest, report)

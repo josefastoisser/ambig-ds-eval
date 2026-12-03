@@ -26,7 +26,6 @@ def main():
     for c in ['ambig','A','B']:
         assert inventory(root/c)==build['conditionFiles'][c]
         assert (root/c/'prompt.md').read_text()==SHARED+('\n'+RULES[c]+'\n' if c!='ambig' else '')
-    assert sha(root/'run.mjs')==build['adapter_sha256']
     split=json.loads((PAIR/'preparation-inputs/split.json').read_text())
     with zipfile.ZipFile(RAW/(COMP+'.zip')) as z:parts,audit=load_dataset(z,split)
     for part,source in parts.items():

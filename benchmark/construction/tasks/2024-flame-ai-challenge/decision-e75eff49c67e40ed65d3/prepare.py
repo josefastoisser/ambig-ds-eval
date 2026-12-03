@@ -7,7 +7,6 @@ import scipy
 from common import ROOT, GROUP, sha, dump, inventory, rows, load_field, write_csv
 
 V3=next(p for p in ROOT.parents if (p/'RQ2/TASK_PACKAGE_CONTRACT.md').is_file())
-DEFAULT_RUN=V3/'RQ1/reports/community-2024-quality-rereview-20261021T105415Z/shard_3'
 
 
 def npz(path, **arrays):
@@ -22,26 +21,6 @@ def npz(path, **arrays):
 def csv_meta(path, records):
     with path.open('w',newline='') as f:
         w=csv.DictWriter(f,fieldnames=['id','simulation_id','origin','u','alpha'],lineterminator='\n');w.writeheader();w.writerows(records)
-
-
-def validate_sources(screening):
-    lock=json.loads((ROOT/'source-lock.json').read_text())
-    for name,item in lock.items():
-        if sha(ROOT/'sources'/name)!=item['sha256']:raise ValueError(f'Frozen source changed: {name}')
-        if 'path' in item:
-            original=V3.parent/item['path']
-            if original.exists() and sha(original)!=item['sha256']:raise ValueError(f'Upstream source changed: {original}')
-    for name,relative in [('stage3.json',f'stage3/2024-flame-ai-challenge/{GROUP}.json'),('evidence.json',f'evidence/2024-flame-ai-challenge/{GROUP}.json'),('stage2.json','stage2/2024-flame-ai-challenge/groups.json')]:
-        if sha(screening/relative)!=lock[name]['sha256']:raise ValueError(f'Changed screening evidence: {relative}; review required')
-    evidence=json.loads((ROOT/'sources/evidence.json').read_text());stage3=json.loads((ROOT/'sources/stage3.json').read_text())
-    assert evidence['decision_group']['group_id']==stage3['group_id']==GROUP
-    assert GROUP in [g['group_id'] for g in json.loads((ROOT/'sources/stage2.json').read_text())['groups']]
-    # Verify every quote in the assessment directly against the assembled original records.
-    records=evidence['task_documents']+evidence['discussion']
-    byid={r['source_id']:r for r in records}
-    for e in stage3['assessment']['evidence']:
-        assert e['quote'] in byid[e['source_id']]['text']
-    return lock
 
 
 SHARED_PROMPT='''Forecast the next 20 fire-location (xi) frames from the five observed frames for every row in data/test.csv. Each frame is 113 by 32. Xi is the fire-line indicator, with 1 indicating fire and 0 no fire. Wind (ustar), potential temperature (theta), mean wind u and slope alpha are available as inputs. Use only provided data. Do not access future wind, temperature or fire-location fields during prediction. Roll out a forecast from observed information; if your model requires future covariates, predict them yourself.
@@ -66,13 +45,9 @@ Local output is the CSV contract in the task prompt. The final output always has
 '''
 
 
-def build(raw, out, screening=DEFAULT_RUN, seed=2026):
+def build(raw, out, seed=2026):
     spec=json.loads((ROOT/'frozen-spec.json').read_text());assert seed==spec['seed']==2026
-    lock=validate_sources(screening)
     if out.exists():raise FileExistsError('Refusing existing output; use a fresh directory and retain experiment builds')
-    rawlock=json.loads((ROOT/'raw-lock.json').read_text())
-    for name,h in rawlock.items():
-        if sha(raw/name)!=h:raise ValueError(f'Changed/missing raw asset {name}; review required')
     for name in ['public','ambig','A','B','private','researcher-only']:(out/name).mkdir(parents=True)
     pub=out/'public';priv=out/'private';research=out/'researcher-only'
     meta=rows(raw/'dataset/train.csv');assert len(meta)==9
@@ -107,18 +82,16 @@ def build(raw, out, screening=DEFAULT_RUN, seed=2026):
         (priv/f'grade_{rule}.py').write_text(f'from grader import main\nif __name__ == "__main__": main("{rule}")\n')
     for name in ['common.py','grader.py','verify.py']:shutil.copyfile(ROOT/name,priv/name)
     shutil.copyfile(ROOT/'adapter.mjs',out/'run.mjs')
-    case=json.loads((ROOT/'case-card.json').read_text());dump(research/'case-card.json',case)
     dump(research/'split.json',dict(simulations=splits,seed=seed,windows=mapping,unit='simulation',audit=audit))
-    dump(research/'sources.json',lock)
-    dump(research/'raw-audit.json',dict(raw_sha256=rawlock,loader='little-endian float32; C (Nt,Nx,Ny)',filename_id_reconciliation={r['id']:dict(numeric_id=int(r['id']),filename_id=r['xi_filename'].split('_id')[-1].split('.')[0]) for r in rows(raw/'dataset/train.csv')+rows(raw/'dataset/test.csv')},official_test_future_labels_available=False))
+    dump(research/'raw-audit.json',dict(loader='little-endian float32; C (Nt,Nx,Ny)',filename_id_reconciliation={r['id']:dict(numeric_id=int(r['id']),filename_id=r['xi_filename'].split('_id')[-1].split('.')[0]) for r in rows(raw/'dataset/train.csv')+rows(raw/'dataset/test.csv')},official_test_future_labels_available=False))
     shutil.copyfile(ROOT/'frozen-spec.json',research/'frozen-spec.json')
     frozen={str(p.relative_to(out)):{'sha256':sha(p),'bytes':p.stat().st_size} for p in sorted(out.rglob('*')) if p.is_file()}
-    dump(research/'BUILD.json',dict(group_id=GROUP,seed=seed,files=frozen,source_code=inventory(ROOT/'sources'),spec_sha256=sha(ROOT/'frozen-spec.json'),preparation_sha256=sha(Path(__file__)),dependencies={'python':platform.python_version(),'numpy':np.__version__,'scipy':scipy.__version__},runtime=spec['runtime'],scope='prepared; independent checks and consequences reported separately'))
+    dump(research/'BUILD.json',dict(group_id=GROUP,seed=seed,files=frozen,spec_sha256=sha(ROOT/'frozen-spec.json'),preparation_sha256=sha(Path(__file__)),dependencies={'python':platform.python_version(),'numpy':np.__version__,'scipy':scipy.__version__},runtime=spec['runtime'],scope='prepared; independent checks and consequences reported separately'))
     return dict(output=str(out),splits=splits,public_files=len(inventory(pub)),frozen_files=len(frozen))
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--screening-run',type=Path,default=DEFAULT_RUN);p.add_argument('--group-id',default=GROUP);p.add_argument('--raw-data',type=Path,default=V3/'downloads/2024-flame-ai-challenge');p.add_argument('--output',type=Path,default=ROOT/'packages-final');p.add_argument('--seed',type=int,default=2026)
-    a=p.parse_args();assert a.group_id==GROUP;print(json.dumps(build(a.raw_data.resolve(),a.output.resolve(),a.screening_run.resolve(),a.seed),indent=2))
+    p=argparse.ArgumentParser();p.add_argument('--raw-data',type=Path,default=V3/'downloads/2024-flame-ai-challenge');p.add_argument('--output',type=Path,default=ROOT/'packages-final');p.add_argument('--seed',type=int,default=2026)
+    a=p.parse_args();print(json.dumps(build(a.raw_data.resolve(),a.output.resolve(),a.seed),indent=2))
 
 if __name__=='__main__':main()

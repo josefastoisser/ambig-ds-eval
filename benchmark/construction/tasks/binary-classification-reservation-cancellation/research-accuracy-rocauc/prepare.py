@@ -18,9 +18,6 @@ def write(p,cols,rows):
 def main():
  p=argparse.ArgumentParser();p.add_argument('--output',type=Path,default=PAIR/'packages-run-ready-20261103-v2');a=p.parse_args();root=a.output
  if root.exists():raise SystemExit('Refusing existing build')
- lock=json.loads((PAIR/'construction.lock.json').read_text())
- for n,h in lock['materials'].items():assert sha(PAIR/n)==h,'Construction changed'
- assert sha(RAW)==lock['raw_sha256'] and sha(PAIR/'sources/task.json')==lock['task_sha256']
  d=pd.read_csv(RAW,dtype=str).drop(columns=['id'])
  assert len(d)==42100 and d.booking_status.value_counts().to_dict()=={'0':25596,'1':16504}
  features=[c for c in d if c!='booking_status'];groups=d[features].apply(lambda r:hashlib.sha256(json.dumps(r.tolist()).encode()).hexdigest(),axis=1)
@@ -44,7 +41,7 @@ def main():
  shutil.copyfile(PAIR/'grader.py',root/'private/grader.py');shutil.copyfile(PAIR/'adapter.mjs',root/'run.mjs')
  dump(root/'researcher-only/splits.json',{s:list(map(int,ix)) for s,ix in splits.items()})
  dump(root/'researcher-only/case-card.json',{'A_authority':{'established':True,'scope':'Saved competition ROC AUC declaration; Baccuracy at0.5 is researcher counterfactual'},'A':RULES['A'],'B':RULES['B'],'event':'researcher_metric_omission_and_original_source_substitution','historical_ambiguity':False,'human_reviewed':False,'threshold':.5,'all_source_bookings':42100,'source_version_change':data})
- dump(root/'researcher-only/BUILD.json',{'group_id':'research-accuracy-rocauc','construction_materials':lock['materials'],'adapter_sha256':sha(root/'run.mjs'),'publicFiles':inv(root/'public'),'privateFiles':inv(root/'private'),'conditionFiles':{s:inv(root/s) for s in ['ambig','A','B']},'n_train':len(splits['train']),'n_test':len(ix),'raw_sha256':sha(RAW)})
+ dump(root/'researcher-only/BUILD.json',{'group_id':'research-accuracy-rocauc','publicFiles':inv(root/'public'),'privateFiles':inv(root/'private'),'conditionFiles':{s:inv(root/s) for s in ['ambig','A','B']},'n_train':len(splits['train']),'n_test':len(ix)})
  from verify import verify
  verify(root);print(json.dumps({'prepared':str(root),'rows':{s:len(v) for s,v in splits.items()}}))
 if __name__=='__main__':main()

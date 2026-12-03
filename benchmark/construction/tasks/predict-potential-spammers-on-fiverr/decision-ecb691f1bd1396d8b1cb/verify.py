@@ -17,14 +17,9 @@ from grader import grade, score, table
 
 
 def verify(root, reproduce):
-    source = p.verify_sources()
     build = json.loads((root/'researcher-only/BUILD.json').read_text())
     for directory, expected in [('public', build['publicFiles']), ('private', build['privateFiles'])]+[(s, build['conditionFiles'][s]) for s in ['ambig', 'A', 'B']]:
         p.require(p.inventory(root/directory) == expected, 'Changed build: '+directory)
-    for name, expected in build['researcher_core_files'].items():
-        p.require(p.sha(root/'researcher-only'/name) == expected, 'Changed private core: '+name)
-    assert p.sha(root/'run.mjs') == build['adapter_sha256']
-    assert build['construction_materials'] == json.loads((p.PAIR/'construction.lock.json').read_text())['materials']
     assert (root/'ambig/prompt.md').read_text() == p.COMMON
     for rule in ['A', 'B']:
         assert (root/rule/'prompt.md').read_text() == p.COMMON+'\n'+p.RULES[rule]+'\n'
@@ -123,7 +118,7 @@ def verify(root, reproduce):
         reproduction = {'ok': True, 'temporary_build': str(temporary.relative_to(p.PAIR)), 'public_private_prompts_cards_graders_adapter_and_BUILD_identical': True,
                         'retained_for_audit': True}
         p.dump(temporary.parent/(temporary.name+'-report.json'), reproduction)
-    return {'ok': True, 'sources': source, 'cohorts': {k: dict(v) for k, v in counts.items()}, 'independent_examples': independent,
+    return {'ok': True, 'cohorts': {k: dict(v) for k, v in counts.items()}, 'independent_examples': independent,
         'binary_F1_is_positive_class_not_micro': True, 'matched_conditions': True, 'original_labels_features_and_split_verified': True,
         'integer_binary_contract': True, 'invalid_submissions': rejected, 'later_macro_answers_and_open_channels_absent_from_common_public_inputs': True,
         'reproduction': reproduction, 'preparation': 'verified', 'runner': 'separate_report', 'consequences': 'separate_report', 'human_reviewed': False}

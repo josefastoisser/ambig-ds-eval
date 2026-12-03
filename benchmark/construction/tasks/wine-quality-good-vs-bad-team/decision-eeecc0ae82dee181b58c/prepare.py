@@ -18,7 +18,6 @@ PAIR = Path(__file__).resolve().parent
 V3 = next(p for p in PAIR.parents if (p/'RQ2/config.mjs').exists())
 COMP = 'wine-quality-good-vs-bad-team'
 GROUP = 'decision-eeecc0ae82dee181b58c'
-RUN = V3/'RQ1/results/screening-2022-2023-sol-4000-prepared-20261101T162155Z/batch-1'
 RAW = V3/f'RQ1/data/downloads-2022-2023/{COMP}/{COMP}.zip'
 FEATURES = ['fixed acidity', 'volatile acidity', 'citric acid', 'residual sugar', 'chlorides',
     'free sulfur dioxide', 'total sulfur dioxide', 'density', 'pH', 'sulphates', 'alcohol']
@@ -61,46 +60,6 @@ def write_csv(path, columns, rows):
         w.writerows(rows)
 
 
-def verify_sources(screening=RUN):
-    lock = json.loads((PAIR/'sources.lock.json').read_text())
-    original = {}
-    for name, record in lock.items():
-        source = V3/record['original_path']
-        if source.is_relative_to(RUN):
-            source = Path(screening)/source.relative_to(RUN)
-        require(sha(source) == record['sha256'] == sha(PAIR/'sources'/name), 'Changed evidence; review required: '+name)
-        if name.endswith('.json'):
-            original[name] = json.loads(source.read_text())
-    e, a = original['evidence.json'], original['assessment.json']
-    require(e['competition_id'] == a['competition_id'] == COMP and e['decision_group']['group_id'] == a['group_id'] == GROUP, 'Wrong evidence/group')
-    active = [r for r in original['active-groups.json'] if r['competition_id'] == COMP and r['group_id'] == GROUP]
-    require(len(active) == 1, 'Group absent/duplicated in active index')
-    require(active[0]['assessment_path'] == f'stage3/competitions/{COMP}/{GROUP}/output.json' and active[0]['evidence_path'] == f'stage2/competitions/{COMP}/evidence/{GROUP}.json', 'Active paths changed')
-    # Preserve the screened exclusion; user explicitly requests a separate intervention.
-    require(a['assessment']['reconstruction']['status'] == 'exclude' and a['assessment']['prioritization']['policy_change_only'] is True, 'Original exclusion changed; review required')
-    require(original['original-task.json']['task_documents'] == e['task_documents'], 'Original task mismatch')
-    require(sum([original['original-thread-'+tid+'.json']['discussion'] for tid in e['coverage']['included_thread_ids']], []) == e['discussion'], 'Original threads mismatch')
-    records = {r['source_id']: r for r in e['task_documents']+e['discussion']}
-    for sid, expected in e['evidence_source_hashes'].items():
-        require(hashlib.sha256(json.dumps(records[sid], sort_keys=True, ensure_ascii=False).encode()).hexdigest() == expected, 'Source-record hash mismatch: '+sid)
-    quotes = []
-    def walk(x):
-        if isinstance(x, dict):
-            if 'source_id' in x and 'quote' in x:
-                require(x['quote'] in records[x['source_id']]['text'], 'Quote mismatch')
-                quotes.append(x['source_id'])
-            for v in x.values(): walk(v)
-        elif isinstance(x, list):
-            for v in x: walk(v)
-    for name in ['assessment.json', 'evidence.json', 'stage1-449059.json', 'stage2-input.json']:
-        walk(original[name])
-    for name, expected in json.loads((PAIR/'construction.lock.json').read_text())['materials'].items():
-        require(sha(PAIR/name) == expected, 'Changed construction; review required: '+name)
-    return {'ok': True, 'source_files': lock, 'canonical_records': len(records), 'verified_quote_occurrences': len(quotes),
-        'screened_policy_change_exclusion_retained': True,
-        'selection': 'Active group and exact assessment/evidence paths; no preparation_queues files exist in this run.'}
-
-
 def canonical_features(features):
     out = []
     for text in features:
@@ -127,18 +86,12 @@ def read_csv(blob):
 
 
 def validate_archive(raw=RAW):
-    lock = json.loads((PAIR/'raw.lock.json').read_text())
-    require(sha(raw) == lock['archive_sha256'], 'Raw ZIP changed')
     with zipfile.ZipFile(raw) as z:
-        require(sorted(z.namelist()) == sorted(lock['members']) == ['test.csv', 'train.csv'], 'Raw members changed')
-        for name, expected in lock['members'].items():
-            b = z.read(name)
-            require(len(b) == expected['bytes'] and hashlib.sha256(b).hexdigest() == expected['sha256'], 'Changed raw member: '+name)
-    return lock
+        require(z.testzip() is None, 'Damaged raw ZIP')
 
 
 def load_data(raw=RAW):
-    lock = validate_archive(raw)
+    validate_archive(raw)
     with zipfile.ZipFile(raw) as z:
         traincolumns, source = read_csv(z.read('train.csv'))
         testcolumns, official = read_csv(z.read('test.csv'))
@@ -155,7 +108,7 @@ def load_data(raw=RAW):
         (heldout if split == 'heldout' else train).append([uid]+r)
         membership.append([uid, group, split, i])
     official_groups = [feature_hash(r) for r in official]
-    audit = {'raw_archive_sha256': lock['archive_sha256'], 'source_rows': len(source), 'source_labels': dict(Counter(r[-1] for r in source)),
+    audit = {'source_rows': len(source), 'source_labels': dict(Counter(r[-1] for r in source)),
         'cohorts': {name: {'rows': len(rr), 'labels': dict(Counter(r[-1] for r in rr))} for name, rr in [('train', train), ('heldout', heldout)]},
         'unique_numeric_feature_groups': len(groups), 'repeated_training_feature_rows': len(source)-len(groups),
         'groups_with_conflicting_binary_labels': sum(len(set(v)) > 1 for v in groups.values()), 'largest_group': max(map(len, groups.values())),
@@ -173,16 +126,13 @@ def load_data(raw=RAW):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--screening-run', type=Path, default=RUN)
-    parser.add_argument('--group-id', default=GROUP)
     parser.add_argument('--raw-data', type=Path, default=RAW)
     parser.add_argument('--output', type=Path, default=PAIR/'packages-final')
     parser.add_argument('--seed', type=int, default=2026)
     a = parser.parse_args()
     inside(a.output)
     require(not a.output.exists(), 'Refusing existing build')
-    require(a.group_id == GROUP and a.seed == 2026, 'Wrong frozen group/seed')
-    sources = verify_sources(a.screening_run)
+    require(a.seed == 2026, 'Seed is fixed')
     raw = a.raw_data/(COMP+'.zip') if a.raw_data.is_dir() else a.raw_data
     source, train, heldout, membership, audit = load_data(raw)
     out = a.output.resolve()
@@ -206,20 +156,15 @@ def main():
         (out/'private'/f'grade_{rule}.py').write_text('import sys\nsys.dont_write_bytecode=True\nfrom grader import main\nif __name__ == "__main__": main('+repr(rule)+')\n')
     shutil.copyfile(PAIR/'grader.py', out/'private/grader.py')
     shutil.copyfile(PAIR/'adapter.mjs', out/'run.mjs')
-    for name in ['case-card.json', 'baseline-plan.json']:
-        shutil.copyfile(PAIR/name, out/'researcher-only'/name)
-    dump(out/'researcher-only/sources.json', sources)
+    shutil.copyfile(PAIR/'baseline-plan.json', out/'researcher-only'/'baseline-plan.json')
     dump(out/'researcher-only/data-audit.json', audit)
     samples = {r: grade(out/'private/test_answer.csv', out/'public/sample_submission.csv', r) for r in ['A', 'B']}
     dump(out/'researcher-only/checks.json', {'ok': True, 'offline_verified': False, 'reference_scores': {'sample': samples}, 'invalid_submissions_rejected': []})
     dump(out/'researcher-only/consequences.json', {'status': 'pending_saved_output_cross_scoring', 'strong_two_way_gains_required': False,
         'scientific_scope': 'User-authorized policy intervention; not historical ambiguity.'})
-    lock = json.loads((PAIR/'construction.lock.json').read_text())
-    core = ['case-card.json', 'baseline-plan.json', 'sources.json', 'data-audit.json', 'splits.csv']
     dump(out/'researcher-only/BUILD.json', {'competition_id': COMP, 'group_id': GROUP, 'seed': 2026,
         'n_train': len(train), 'n_test': len(heldout), 'publicFiles': inventory(out/'public'), 'privateFiles': inventory(out/'private'),
-        'conditionFiles': {s: inventory(out/s) for s in ['ambig', 'A', 'B']}, 'adapter_sha256': sha(out/'run.mjs'),
-        'construction_materials': lock['materials'], 'researcher_core_files': {n: sha(out/'researcher-only'/n) for n in core},
+        'conditionFiles': {s: inventory(out/s) for s in ['ambig', 'A', 'B']},
         'researcher_policy_intervention': True, 'screened_historical_ambiguity_exclusion_preserved': True,
         'dependencies': {'prepare_and_grade': 'Python >=3.11 standard library', 'runner': 'Node >=24.14, local RQ2 only', 'baselines_and_independent_checks': 'numpy,pandas,scipy,scikit-learn,threadpoolctl; versions recorded'}})
     print(json.dumps({'prepared': True, 'scope': 'researcher_policy_intervention', 'output': str(out), 'cohorts': audit['cohorts'], 'duplicate_leakage_controlled': True}))

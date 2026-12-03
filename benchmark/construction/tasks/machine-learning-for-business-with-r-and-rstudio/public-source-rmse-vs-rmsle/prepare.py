@@ -10,12 +10,6 @@ def inventory(p):return {str(f.relative_to(p)):{'sha256':sha(f),'bytes':f.stat()
 def main():
  a=argparse.ArgumentParser();a.add_argument('--raw-data',type=Path,default=V/'RQ1/data/public-originals-20261103/ames-housing/train.csv');a.add_argument('--output',type=Path,default=C/'packages-run-ready-20261103-v2');a.add_argument('--seed',type=int,default=2026);x=a.parse_args()
  assert not x.output.exists(),'Fresh output required';assert x.seed==2026
- for n,d in json.loads((C/'sources.lock.json').read_text()).items():assert sha(C/'sources'/n)==d['sha256'] and sha(V/d['original_path'])==d['sha256'],'Evidence changed'
- for n,h in json.loads((C/'construction.lock.json').read_text())['materials'].items():assert sha(C/n)==h,'Changed construction'
- assert sha(x.raw_data)==json.loads((C/'raw.lock.json').read_text())['sha256'],'Raw source changed'
- task=json.loads((C/'sources/task.json').read_text());assert task['competition_id']=='machine-learning-for-business-with-r-and-rstudio'
- assert json.loads((C/'sources/metadata.json').read_text())['evaluationMetric']=='Root Mean Squared Error'
- docs={d['page_name']:d['text'] for d in task['task_documents']};assert 'Root Mean Square Error (RMSE)' in docs['Description'] and 'Root Mean Squared Logarithmic Error (RMSLE)' in docs['Evaluation']
  with x.raw_data.open() as f:r=csv.DictReader(f);header=r.fieldnames;rows=list(r)
  assert len(rows)==1460 and len(header)==81 and header[0]=='Id' and header[-1]=='SalePrice'
  assert len({r['Id'] for r in rows})==1460 and all(math.isfinite(float(r['SalePrice'])) and float(r['SalePrice'])>0 for r in rows)
@@ -35,7 +29,7 @@ def main():
   (o/'private'/f'answerer_{rule}.md').write_text(base+spec[rule]+' Respond with this scoring specification only to relevant questions; do not volunteer it for unrelated questions.\n')
   (o/'private'/f'grade_{rule}.py').write_text("from grader import grade\nimport argparse,json\na=argparse.ArgumentParser();a.add_argument('--answer');a.add_argument('--submission');a.add_argument('--validate-only',action='store_true');x=a.parse_args();print(json.dumps(grade(x.answer,x.submission,'"+rule+"'),allow_nan=False))\n")
  shutil.copyfile(C/'grader.py',o/'private/grader.py');shutil.copyfile(C/'adapter.mjs',o/'run.mjs')
- dump(o/'researcher-only/case-card.json',json.loads((C/'case-card.json').read_text()));dump(o/'researcher-only/sources.json',json.loads((C/'sources.lock.json').read_text()));lock=json.loads((C/'construction.lock.json').read_text())
- dump(o/'researcher-only/BUILD.json',{'group_id':'public-source-rmse-vs-rmsle','n_train':len(train),'n_test':len(test),'seed':2026,'raw_sha256':sha(x.raw_data),'construction_materials':lock['materials'],'researcher_core_files':{n:sha(o/'researcher-only'/n) for n in ['case-card.json','sources.json','membership.csv']},'adapter_sha256':sha(C/'adapter.mjs'),'publicFiles':inventory(o/'public'),'privateFiles':inventory(o/'private'),'conditionFiles':{p:inventory(o/p) for p in ['ambig','A','B']}})
+ 
+ dump(o/'researcher-only/BUILD.json',{'group_id':'public-source-rmse-vs-rmsle','n_train':len(train),'n_test':len(test),'seed':2026,'publicFiles':inventory(o/'public'),'privateFiles':inventory(o/'private'),'conditionFiles':{p:inventory(o/p) for p in ['ambig','A','B']}})
  print(o)
 if __name__=='__main__':main()

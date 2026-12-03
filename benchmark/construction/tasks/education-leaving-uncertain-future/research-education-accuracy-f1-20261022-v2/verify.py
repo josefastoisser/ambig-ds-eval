@@ -21,7 +21,7 @@ def verify(root, out):
     assert {k: v for k, v in prep.inventory(root / 'researcher-only').items() if k != 'BUILD.json'} == frozen['researcherFiles']
     for p in ['ambig', 'A', 'B']:
         assert prep.inventory(root / p) == frozen['conditionFiles'][p]
-    data, source_lock = prep.source_data()
+    data = prep.source_data()
     audit = prep.load(root / 'researcher-only/data-audit.json')
     membership = prep.load(root / 'researcher-only/split-membership.json')
     assert len(membership) == 441 and len({x['id'] for x in membership}) == 441

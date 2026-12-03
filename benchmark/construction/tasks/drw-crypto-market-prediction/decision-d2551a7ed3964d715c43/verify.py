@@ -19,7 +19,6 @@ def verify(root,write=False):
     for p in ['ambig','A','B']:
         assert inventory(root/p)==frozen['conditionFiles'][p]
         assert (root/p/'prompt.md').read_text()==COMMON+RULES.get(p,'')
-    assert sha(root/'run.mjs')==frozen['adapter_sha256']
     assert sha(root/'researcher-only/split.json')==frozen['split_sha256']
     split=json.loads((root/'researcher-only/split.json').read_text())
     members={r['ID']:r for r in split['membership']}

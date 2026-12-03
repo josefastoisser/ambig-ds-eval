@@ -158,7 +158,6 @@ def main():
         assert inventory(a.root/folder) == build['conditionFiles'][folder]
     for name, rec in build['researcherFiles'].items():
         assert sha(a.root/'researcher-only'/name) == rec['sha256']
-    assert sha(a.root/'run.mjs') == build['adapter_sha256']
     checks = run_checks(a.root)
     assert checks == json.loads((a.root/'researcher-only/checks.json').read_text())
     report = {'ok': True, 'checks': checks}

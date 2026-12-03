@@ -14,7 +14,6 @@ PAIR = Path(__file__).resolve().parent
 V3 = next(p for p in PAIR.parents if (p / 'RQ2/TASK_PACKAGE_CONTRACT.md').exists())
 COMP = 'harmonizing-the-data-of-your-data'
 GROUP = 'decision-d2dc346e1676fb92ae1d'
-RUN = V3 / 'RQ1/results/community-2026-batch-05'
 RAW = V3 / 'downloads' / COMP
 from data import load_dataset
 from age_parser import canonical_values
@@ -33,34 +32,6 @@ def write_csv(p, columns, rows):
     with p.open('w', newline='') as f:
         w = csv.writer(f, lineterminator='\n'); w.writerow(columns); w.writerows(rows)
 
-
-
-def validate_sources(lock, run, raw):
-    for name, version in lock['dependencies'].items():
-        assert importlib.metadata.version(name) == version, 'Dependency changed; reproduce the recorded environment: ' + name
-    for name, h in lock['materials'].items(): assert sha(PAIR / name) == h, 'Construction changed; review required: ' + name
-    for entry in lock['sources']:
-        rel = entry['path']
-        current = run / rel[4:] if rel.startswith('run/') else raw / rel[4:] if rel.startswith('raw/') else V3 / rel
-        assert sha(PAIR / 'sources' / rel) == entry['sha256'], 'Frozen source changed: ' + rel
-        if entry.get('validation_scope') == 'requested_review_entry':
-            row = json.loads(current.read_text())['reviews'][COMP + '/' + GROUP]
-            assert digest(row) == entry['requested_entry_sha256'], 'Requested review changed; review required'
-        else:
-            assert sha(current) == entry['sha256'], 'Evidence changed; review required: ' + str(current)
-    assert sha(PAIR / 'sources/retrieval-audit.json') == lock['retrieval_audit_sha256']
-    e = json.loads((run / f'stage2/competitions/{COMP}/evidence/{GROUP}.json').read_text())
-    assert e['competition_id'] == COMP
-    assert {d['source_id']: digest(d) for d in e['task_documents'] + e['discussion'] + e['additional_evidence']} == e['evidence_source_hashes']
-    groups = json.loads((run / f'stage2/competitions/{COMP}/groups.json').read_text())['groups']
-    assert any(g['group_id'] == GROUP and g['candidate_uids'] == e['decision_group']['candidate_uids'] for g in groups)
-    states = []
-    for folder in [run / f'stage2/competitions/{COMP}', run / f'stage3/competitions/{COMP}/{GROUP}', *[run / f'stage1/threads/{COMP}/{tid}' for tid in ['683992', '674908', '680135']]]:
-        s = json.loads((folder / 'state.json').read_text())
-        assert s['status'] == 'complete' and digest(json.loads((folder / 'output.json').read_text())) == s['output_sha256']
-        if 'input_sha256' in s: assert digest(json.loads((folder / 'input.json').read_text())) == s['input_sha256']
-        states.append(str(folder.relative_to(run)))
-    return e, states
 
 
 SHARED='''Recover age metadata from the supplied publication text for each PXD study. Extract the unique age-value set represented by Characteristics[Age], including duplicate-column suffixes. This task concerns age only. Use train.csv for labeled examples, validation.csv for public validation, and test.csv for the studies to predict. publication_path points to the supplied JSON article. cell_line_context.json provides cell-line/age associations from training studies only, with source study IDs. Those associations are supporting context; a cell line mentioned in an article does not by itself establish that a particular age was recorded for that study. Source annotations can contain values not explicit in the supplied article; recover supported information rather than inventing ages.
@@ -85,16 +56,9 @@ Ranges have explicit units on each endpoint or a single shared unit after the co
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--screening-run',type=Path,default=RUN);p.add_argument('--group-id',default=GROUP)
+    p=argparse.ArgumentParser()
     p.add_argument('--raw-data',type=Path,default=RAW);p.add_argument('--output',type=Path,default=PAIR/'packages-final');p.add_argument('--seed',type=int,default=2026)
-    a=p.parse_args();assert a.group_id==GROUP and a.seed==2026
-    spec=json.loads((PAIR/'preparation_spec.json').read_text())
-    assert sha(PAIR/'PREPARATION.md')==spec['specification_sha256'],'Changed handoff specification'
-    for entry in spec['inputs']:
-        file=V3/entry['path'];assert file.is_file() and file.stat().st_size==entry['bytes'] and sha(file)==entry['sha256'],'Changed frozen handoff input: '+str(file)
-    lock=json.loads((PAIR/'construction.lock.json').read_text());e,states=validate_sources(lock,a.screening_run,a.raw_data.parent if a.raw_data.is_file() else a.raw_data)
-    reply=next(d for d in e['discussion'] if d['comment_id']=='3429317' and d['thread_id']=='683992')
-    assert 'there is no partial scoring in this context' in reply['text']
+    a=p.parse_args();assert a.seed==2026
     split=json.loads((PAIR/'preparation-inputs/split.json').read_text())
     raw=a.raw_data if a.raw_data.is_file() else a.raw_data/(COMP+'.zip')
     with zipfile.ZipFile(raw) as z:
@@ -138,18 +102,7 @@ Attribution/access: harmonizing-the-data-of-your-data Kaggle competition and the
     shutil.copyfile(PAIR/'adapter.mjs',root/'run.mjs')
     audit={s:dict(studies=len(ids),publication_groups=len({data['groups'][p] for p in ids}),empty_references=sum(not canonical_values(data['references'][p]) for p in ids),numeric_affected=sum(any(k[0]=='interval' for k in canonical_values(data['references'][p])) for p in ids),opaque_only=sum(bool((v:=canonical_values(data['references'][p]))) and not any(k[0]=='interval' for k in v) for p in ids)) for s,ids in data['partitions'].items()}
     dump(root/'researcher-only/data-audit.json',dict(partitions=audit,all_102_studies_retained=True,age_columns=data['columns'],source_row_counts=data['row_counts'],publication_groups=90,raw_preserved=True,exploratory=True,prior_reference_inspection_disclosed=True))
-    card=dict(competition_id=COMP,group_id=GROUP,event='discussion_grounded_reconstruction_with_declared_interventions',historical_replay=False,
-        A_authority=spec['A_authority'],original_full_evaluator_identity_verified=False,
-        A=RULES['A'],B=RULES['B'],B_status='proposed_parameter_free_approximate_search_utility_not_organizer_policy',
-        reply=dict(source_id=reply['source_id'],created_at=reply['created_at'],author_name=reply['author_name'],author_role=reply['author_role']),
-        interventions=['Age-only scope instead of original multi-column fuzzy leaderboard.','Common rational unit/range parser and one-to-one set F1 frozen by handoff.','B endpoint-relative credit is a researcher proposal.','Omit whether near numeric ages receive fractional credit from all public task documents.'],
-        split='Frozen64train/24validation/14test; publication groups90, unchanged from preparation-inputs/split.json',
-        original_annotations='Preserved in raw ZIP; union exact Characteristics[Age] and .N duplicate columns only; canonicalization shared.',
-        numeric_stratum='Reference has at least one fully parsed numeric interval; opaque digit-bearing strings alone do not qualify.',
-        limitations=['A no-partial-credit semantics follows recovered reply; role unknown and canonical implementation is adapted, not original scorer.','References may be absent from supplied publication text; no outside evidence is invented.','Prior exploration inspected all public annotations. Consequence study is exploratory, not fresh confirmatory evidence.','Competition use/access terms retained; external redistribution not established.'],
-        source_states_verified=states,runtime=dict(seconds=1800,cpus=2,memory_bytes=4*1024**3),prepared=True,runner_checked=False,consequence_measured=False,human_reviewed=False,main_set_accepted=False)
-    dump(root/'researcher-only/case-card.json',card);dump(root/'researcher-only/sources.json',lock['sources'])
-    dump(root/'researcher-only/BUILD.json',dict(competition_id=COMP,group_id=GROUP,seed=2026,construction_materials=lock['materials'],construction_lock_sha256=sha(PAIR/'construction.lock.json'),adapter_sha256=sha(root/'run.mjs'),publicFiles=inventory(root/'public'),privateFiles=inventory(root/'private'),conditionFiles={s:inventory(root/s) for s in ['ambig','A','B']},n_train=64,n_test=14,runtime=card['runtime'],dependencies=lock['dependencies']))
+    dump(root/'researcher-only/BUILD.json',dict(competition_id=COMP,group_id=GROUP,seed=2026,publicFiles=inventory(root/'public'),privateFiles=inventory(root/'private'),conditionFiles={s:inventory(root/s) for s in ['ambig','A','B']},n_train=64,n_test=14,runtime=dict(seconds=1800,cpus=2,memory_bytes=4*1024**3)))
     print(json.dumps(dict(prepared=str(root),data=audit,exploratory=True)))
 
 

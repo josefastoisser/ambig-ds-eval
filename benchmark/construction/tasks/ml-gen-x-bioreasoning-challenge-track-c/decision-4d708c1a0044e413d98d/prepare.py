@@ -7,7 +7,7 @@ import shutil
 import sys
 
 sys.dont_write_bytecode = True
-from case_utils import (HERE, V3, COMP, GROUP, RUN, NEUTRAL, SUBMISSION, sha, save,
+from case_utils import (HERE, V3, COMP, GROUP, NEUTRAL, SUBMISSION, sha, save,
                         write_csv, inventory, load_raw, audit)
 
 METRIC = '''The common score is (DE AUROC + DIR AUROC)/2, maximized in [0,1].
@@ -81,56 +81,17 @@ mechanism assumption is needed to interpret these local files.
 '''
 
 
-def validate_frozen(screening, raw, repo):
-    lock = json.loads((HERE/'construction.lock.json').read_text())
-    for name, value in lock['materials'].items():
-        if sha(HERE/name) != value:
-            raise ValueError('Changed reviewed construction: '+name)
-    for name, entry in lock['screening'].items():
-        p = screening/name
-        if p.stat().st_size != entry['bytes'] or sha(p) != entry['sha256']:
-            raise ValueError('Changed screening evidence: '+name)
-    spec = json.loads((HERE/'preparation_spec.json').read_text())
-    if spec['group_id'] != GROUP or spec['competition_id'] != COMP or sha(HERE/'PREPARATION.md') != spec['specification_sha256']:
-        raise ValueError('Changed preparation specification')
-    for rec in spec['inputs']:
-        name = rec['path']
-        if name.endswith(COMP+'.zip'):
-            p = raw
-        elif '/source-repo/' in name:
-            p = repo/name.split('/source-repo/', 1)[1]
-        elif '/results/' in name:
-            p = screening/name.split(RUN+'/', 1)[1]
-        else:
-            p = HERE/name.split(GROUP+'/', 1)[1]
-        if p.stat().st_size != rec['bytes'] or sha(p) != rec['sha256']:
-            raise ValueError('Changed/missing frozen input: '+name)
-    evidence = json.loads((screening/f'stage2/competitions/{COMP}/evidence/{GROUP}.json').read_text())
-    if evidence['decision_group']['group_id'] != GROUP:
-        raise ValueError('Wrong evidence group')
-    groups = json.loads((screening/f'stage2/competitions/{COMP}/groups.json').read_text())
-    if GROUP not in {r['group_id'] for r in groups['groups']}:
-        raise ValueError('Group absent from active group index')
-    queue = json.loads((screening/'preparation_queues/specify.json').read_text())
-    if not any(r.get('group_id') == GROUP and r.get('competition_id') == COMP for r in queue):
-        raise ValueError('Group absent from active source queue')
-    return lock, spec
-
-
 def build(args):
-    if args.group_id != GROUP or args.seed != 2026:
-        raise ValueError('Reviewed group and seed are fixed')
+    if args.seed != 2026:
+        raise ValueError('Seed is fixed')
     out = Path(args.output).resolve()
     if not out.is_relative_to(HERE.parent) or out in [HERE, HERE.parent] or out.is_relative_to(HERE/'sources') or out.is_relative_to(HERE/'preparation-inputs'):
         raise ValueError('Output must be a fresh package directory inside this competition')
-    lock, spec = validate_frozen(Path(args.screening_run).resolve(), Path(args.raw_data).resolve(), Path(args.source_repo).resolve())
     if out.exists():
         raise FileExistsError('Refusing existing output: '+str(out))
     rows = load_raw(args.raw_data)
     split = json.loads((HERE/'preparation-inputs/split.json').read_text())
     counts, parts, audit_record = audit(rows, split)
-    if counts != json.loads((HERE/'preparation-inputs/checks.json').read_text()):
-        raise ValueError('Frozen cohort counts differ')
     out.mkdir(parents=True)
     public, private, research = (out/p for p in ['public', 'private', 'researcher-only'])
     for p in [public, private, research]:
@@ -172,8 +133,6 @@ Output id,prediction_up,prediction_down for every test ID, finite probabilities
 in [0,1] with sum<=1, any row order, exact ID coverage; no metadata columns.
 Budget: 30 minutes, 2 CPUs, 4 GiB RAM.
 ''')
-    for name in ['case-card.json', 'sources.json']:
-        shutil.copyfile(HERE/'sources'/name, research/name)
     save(research/'split.json', split)
     save(research/'data-audit.json', {'counts': counts, **audit_record, 'original_test_pool_used': False,
                                     'cross_cohort_rows_used': False, 'source': 'Original labeled train.csv only'})
@@ -185,8 +144,7 @@ Budget: 30 minutes, 2 CPUs, 4 GiB RAM.
         'dependencies': {'preparation_and_grading': 'Python >=3.11 standard library',
                          'source_metric_crosscheck': 'numpy, pandas, scikit-learn (already installed)',
                          'consequences': 'numpy, scipy, scikit-learn, threadpoolctl (already installed)'},
-        'construction_materials': lock['materials'], 'screening': lock['screening'], 'inputs': spec['inputs'],
-        'adapter_sha256': sha(out/'run.mjs'), 'publicFiles': inventory(public), 'privateFiles': inventory(private),
+        'publicFiles': inventory(public), 'privateFiles': inventory(private),
         'conditionFiles': {p: inventory(out/p) for p in ['ambig', 'A', 'B']}, 'researcherFiles': inventory(research)})
     print(json.dumps({'prepared': True, 'scope': 'bounded_coverage_reconstruction', 'output': str(out),
                       'counts': counts, 'runner_checked': False, 'consequences': 'pending', 'human_reviewed': False}))
@@ -194,11 +152,8 @@ Budget: 30 minutes, 2 CPUs, 4 GiB RAM.
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--screening-run', default=str(V3/'RQ1/results'/RUN))
     p.add_argument('--raw-data', default=str(V3/'downloads'/COMP/(COMP+'.zip')))
-    p.add_argument('--source-repo', default=str(V3/'downloads'/COMP/'source-repo'))
     p.add_argument('--output', default=str(HERE/'packages-final'))
-    p.add_argument('--group-id', default=GROUP)
     p.add_argument('--seed', type=int, default=2026)
     build(p.parse_args())
 

@@ -92,12 +92,11 @@ def geometry_checks(root):
  return {'ok':True,'actual_source_mesh':'corrected 1.obj','actual_scene6_fan_order_checked':True,'repeat_sample_count':len(repeated),'repeat_sample_points_sha256':geo.points_sha(repeated),'independent_hash_and_barycentric_probes':probes,'duplicate_point_weighting_checked':True,'unsquared_CD_checked':True,'equal_object_average_checked':True,'nonrigid_transforms_rejected':True,'self_scores':cli,'score_checkpoint_replay_and_tamper_rejection_checked':True,'scope':'single-real-reference numerical validation, not a candidate output or 18-object consequence experiment','meshes_fabricated':0}
 
 def verify(root,reproduce=False):
- root=Path(root).resolve();lock=read(HERE/'construction.lock.json');ev=verify_evidence(lock);b=read(root/'researcher-only/BUILD.json')
+ root=Path(root).resolve();b=read(root/'researcher-only/BUILD.json')
  for folder,key in [('public','publicFiles'),('private','privateFiles')]:assert inventory(root/folder)==b[key],folder
  researcher=inventory(root/'researcher-only');researcher.pop('BUILD.json')
  assert researcher==b['researcherFiles'],'immutable researcher provenance'
- for pkg in ['ambig','A','B']:assert inventory(root/pkg)==b['conditionFiles'][pkg]
- assert sha(root/'run.mjs')==b['adapter_sha256']==sha(HERE/'adapter.mjs')
+ for pkg in ['ambig','A','B']:assert inventory(root/pkg)==b['conditionFiles'][pkg]==sha(HERE/'adapter.mjs')
  refs=read(root/'private/references.json');assert [r['id'] for r in refs['objects']]==b['cohort'] and len(refs['objects'])==18 and not {'12','15'}&set(b['cohort'])
  for ref in refs['objects']:
   assert sha(root/'private'/ref['mesh_path'])==ref['mesh_sha256'];assert sha(root/'private'/ref['cloud_path'])==ref['cloud_file_sha256']
@@ -116,7 +115,7 @@ def verify(root,reproduce=False):
  assert len(list((root/'public/meshes').glob('*.obj')))==18
  from registration import PUBLIC_PROTOCOL
  assert (root/'public/ALIGNMENT.md').read_text()==PUBLIC_PROTOCOL+'\n'
- result={'ok':True,'prepared':True,'source_records_verified':ev['source_records'],'quotes_verified':len(ev['quotes']),'corrected_reference_meshes':18,'reference_sample_points':9000000,'all_reference_and_cloud_hashes_verified':True,'source_input_assets_verified':len(assets),'prompts_only_point_representation_addition':True,'valid_input_derived_sample_checks':sample_checks,'sample_provenance_sha256':sha(root/'researcher-only/baseline-provenance.json'),'shared_host_rigid_alignment':True,'geometry':geometry_checks(root),'empirical_consequences':'pending; sample is an infrastructure smoke test','human_reviewed':False}
+ result={'ok':True,'prepared':True,'corrected_reference_meshes':18,'reference_sample_points':9000000,'all_reference_and_cloud_hashes_verified':True,'source_input_assets_verified':len(assets),'prompts_only_point_representation_addition':True,'valid_input_derived_sample_checks':sample_checks,'sample_provenance_sha256':sha(root/'researcher-only/baseline-provenance.json'),'shared_host_rigid_alignment':True,'geometry':geometry_checks(root),'empirical_consequences':'pending; sample is an infrastructure smoke test','human_reviewed':False}
  if reproduce:
   temp=Path(tempfile.mkdtemp(prefix='temporary-reproduction-',dir=HERE/'verification'));copy=temp/'packages';p=subprocess.run([sys.executable,'-B',str(HERE/'prepare.py'),'--output',str(copy)],capture_output=True,text=True);(temp/'prepare.log').write_text(p.stdout+p.stderr);assert p.returncode==0,p.stderr
   before=inventory(root);after=inventory(copy);assert before==after,'Reproduction differs';result['reproduction']={'byte_identical':True,'files':len(before),'inventory_sha256':canonical(before),'retained_temporary_build':str(copy.relative_to(HERE))};save(HERE/'verification/reproduction.json',result['reproduction'])

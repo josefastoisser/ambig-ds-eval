@@ -4,10 +4,10 @@ sys.dont_write_bytecode=True
 from grader import grade
 from prepare import C,V,dump,write,inventory,split,groupid
 from units import features,unit
-p=C/'packages-run-ready-20261103-v2';q=p/'researcher-only'
+p=Path(__import__('os').environ['AMBIG_DS_PACKAGE']).resolve() if __import__('os').environ.get('AMBIG_DS_PACKAGE') else C/'packages-run-ready-20261103-v2';q=p/'researcher-only'
 y=list(csv.DictReader((p/'private/test_answer.csv').open()));tr=list(csv.DictReader((p/'public/train.csv').open()));te=list(csv.DictReader((p/'public/test.csv').open()))
 assert len(tr)==4882 and len(te)==1137 and not ({r['Id'] for r in tr}&{r['Id'] for r in te});assert all('Price' not in r for r in te)
-raw=V/json.loads((C/'raw.lock.json').read_text())['path'];original={r['']:r for r in csv.DictReader(raw.open())}
+raw=V/'RQ1/data/public-originals-20261103/used-car-prices/train-data.csv';original={r['']:r for r in csv.DictReader(raw.open())}
 assert all(r['Price']==original[r['Id']]['Price'] for r in tr+y)
 members=list(csv.DictReader((q/'membership.csv').open()));bygroup={}
 for r in members:bygroup.setdefault(r['group'],set()).add(r['split'])

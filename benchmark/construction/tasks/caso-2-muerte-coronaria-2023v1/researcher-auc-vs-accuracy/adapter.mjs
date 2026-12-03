@@ -15,9 +15,7 @@ function grade(root,file,rule){const r=spawnSync(evaluatorPython(),[path.join(ro
 async function prepared(root,pkg,scenario){
  if(!['ambig','A','B'].includes(pkg)||!['A','B'].includes(scenario)||(pkg!=='ambig'&&pkg!==scenario))throw Error('Invalid scenario');
  const build=JSON.parse(await readFile(path.join(root,'researcher-only/BUILD.json')));
- const pair=path.dirname(root),lock=await readFile(path.join(pair,'construction.lock.json'));
- if(hash(lock)!==build.lock_sha256)throw Error('Changed lock');
- for(const [n,h]of Object.entries(JSON.parse(lock).materials))if(hash(await readFile(path.join(pair,n)))!==h)throw Error('Changed construction');
+ const pair=path.dirname(root);
  for(const [n,h]of Object.entries(build.files))if(hash(await readFile(path.join(root,n)))!==h)throw Error('Changed package '+n);
  return {taskRoot:root,packageRoot:path.join(root,'public'),publicSource:path.join(root,'public'),taskPrompt:await readFile(path.join(root,pkg,'prompt.md'),'utf8'),scenarioCard:await readFile(path.join(root,'private',`answerer_${scenario}.md`),'utf8'),manifest:{id_column:'id',submission_columns:['id','Predicted'],publicDataDocumentation:await readFile(path.join(root,'public/DATA.md'),'utf8')},privatePaths:[path.join(root,'private'),path.join(root,'researcher-only')],excludedPrompts:['ambig','A','B'].filter(k=>k!==pkg).map(k=>path.join(root,k,'prompt.md')),build};
 }

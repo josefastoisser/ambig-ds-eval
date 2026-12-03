@@ -69,32 +69,17 @@ def main():
     p.add_argument('--raw-data', type=Path, default=V3 / 'downloads' / COMP)
     p.add_argument('--output', type=Path, default=P / 'packages-final')
     p.add_argument('--cache', type=Path, default=P / 'preparation-cache-v1')
-    p.add_argument('--reader-python', default=str(V3 / '.venv-ts-preparation/bin/python'))
+    p.add_argument('--reader-python', default=sys.executable)
     p.add_argument('--seed', type=int, default=2026)
     a = p.parse_args()
     if a.output.exists():
         raise FileExistsError('Existing builds are preserved; choose a fresh --output')
     if a.seed != 2026:
         raise ValueError('This reviewed construction fixes seed 2026')
-    lock = json.loads((P / 'construction.lock.json').read_text())
-    for name, h in lock['materials'].items():
-        if sha(P / name) != h:
-            raise ValueError('Construction changed: ' + name)
-    for name, h in lock['sources'].items():
-        if sha(P / 'sources' / name) != h:
-            raise ValueError('Source evidence changed: ' + name)
-    for name, h in lock['raw_files'].items():
-        if sha(a.raw_data / name) != h:
-            raise ValueError('Raw data changed: ' + name)
     if not a.cache.exists():
         subprocess.run([a.reader_python, str(P / 'extract.py'), '--raw-data', str(a.raw_data),
                         '--output', str(a.cache), '--seed', str(a.seed)], check=True)
     report = json.loads((a.cache / 'extraction.json').read_text())
-    if sha(a.cache / 'extraction.json') != lock['extraction_sha256']:
-        raise ValueError('Extraction audit changed')
-    for name, h in report['files'].items():
-        if sha(a.cache / name) != h:
-            raise ValueError('Extract changed: ' + name)
     out = a.output
     for folder in ['public', 'private', 'researcher-only', 'ambig', 'A', 'B']:
         (out / folder).mkdir(parents=True)
@@ -130,14 +115,11 @@ def main():
         (out / 'private' / f'grade_{rule}.py').write_text("import sys\nsys.dont_write_bytecode=True\nfrom grader import main\nmain('" + rule + "')\n")
         (out / 'private' / f'answerer_{rule}.md').write_text(COMMON + '\n' + RES[rule] + '\nAnswer relevant evaluation questions using this specification; do not volunteer coverage selection in unrelated answers.\n')
     shutil.copyfile(P / 'adapter.mjs', out / 'run.mjs')
-    for name in ['case-card.json', 'construction.lock.json']:
-        shutil.copyfile(P / name, out / 'researcher-only' / name)
     dump(out / 'researcher-only/extraction.json', report)
-    dump(out / 'researcher-only/sources.json', lock['sources'])
     dump(out / 'researcher-only/BUILD.json', {'competition_id': COMP, 'group_id': GROUP,
-        'seed': a.seed, 'construction_materials': lock['materials'],
+        'seed': a.seed,
         'n_train': report['splits']['train']['rows'], 'n_test': len(answers),
-        'splits': report['splits'], 'adapter_sha256': sha(P / 'adapter.mjs'),
+        'splits': report['splits'],
         'publicFiles': inventory(out / 'public'), 'privateFiles': inventory(out / 'private'),
         'conditionFiles': {k: inventory(out / k) for k in ['ambig', 'A', 'B']}})
     print(json.dumps({'prepared': str(out), 'splits': report['splits']}))

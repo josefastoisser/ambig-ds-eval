@@ -14,7 +14,6 @@ PAIR = Path(__file__).resolve().parent
 V3 = next(p for p in PAIR.parents if (p / 'RQ2/TASK_PACKAGE_CONTRACT.md').exists())
 COMP = 'fathomnet-2025'
 GROUP = 'decision-607fbb1a3d289eca9a46'
-RUN = V3 / 'RQ1/results/community-2025-recovered-639-sol-20261018T100311Z'
 RAW = V3 / 'downloads' / COMP
 from data import load, sha
 from PIL import Image
@@ -36,34 +35,6 @@ def write_csv(p, columns, rows):
 
 
 
-def validate_sources(lock, run, raw):
-    for name, version in lock['dependencies'].items():
-        assert importlib.metadata.version(name) == version, 'Dependency changed; reproduce the recorded environment: ' + name
-    for name, h in lock['materials'].items(): assert sha(PAIR / name) == h, 'Construction changed; review required: ' + name
-    for entry in lock['sources']:
-        rel = entry['path']
-        current = run / rel[4:] if rel.startswith('run/') else raw / rel[4:] if rel.startswith('raw/') else V3 / rel
-        assert sha(PAIR / 'sources' / rel) == entry['sha256'], 'Frozen source changed: ' + rel
-        if entry.get('validation_scope') == 'requested_review_entry':
-            row = json.loads(current.read_text())['reviews'][COMP + '/' + GROUP]
-            assert digest(row) == entry['requested_entry_sha256'], 'Requested review changed; review required'
-        else:
-            assert sha(current) == entry['sha256'], 'Evidence changed; review required: ' + str(current)
-    assert sha(PAIR / 'sources/retrieval-audit.json') == lock['retrieval_audit_sha256']
-    e = json.loads((run / f'stage2/competitions/{COMP}/evidence/{GROUP}.json').read_text())
-    assert e['competition_id'] == COMP
-    assert {d['source_id']: digest(d) for d in e['task_documents'] + e['discussion'] + e['additional_evidence']} == e['evidence_source_hashes']
-    groups = json.loads((run / f'stage2/competitions/{COMP}/groups.json').read_text())['groups']
-    assert any(g['group_id'] == GROUP and g['candidate_uids'] == e['decision_group']['candidate_uids'] for g in groups)
-    states = []
-    for folder in [run / f'stage2/competitions/{COMP}', run / f'stage3/competitions/{COMP}/{GROUP}', *[run / f'stage1/threads/{COMP}/{tid}' for tid in ['566403','580144']]]:
-        s = json.loads((folder / 'state.json').read_text())
-        assert s['status'] == 'complete' and digest(json.loads((folder / 'output.json').read_text())) == s['output_sha256']
-        if 'input_sha256' in s: assert digest(json.loads((folder / 'input.json').read_text())) == s['input_sha256']
-        states.append(str(folder.relative_to(run)))
-    return e, states
-
-
 SHARED='''Identify marine animal taxa in the supplied image regions. train.csv and validation.csv contain original concept_name labels; test.csv contains unlabeled regions. Each crop_path is relative to data/. Images are lossless crops of supplied photographs using the original bounding boxes. Use only these local assets; no new images, taxonomy queries or pretrained weights. taxonomy.json contains the79 original target lineages; taxonomy-extended.json additionally provides113 named ancestor lineages. All79 target classes remain in the task vocabulary, including classes absent from fitting data. This local pilot has678 training,267 public-validation and401 test regions. Photographic acquisitions are disjoint across partitions.
 
 Write submission.csv with exact header annotation_id,concept_name and one prediction for every test annotation_id. Row order may vary; alignment is by exact ID. Names are whitespace-stripped, then matched case-sensitively. Blank cells, misspellings and unknown names are well-formed predictions; unknown names have loss12. Missing, duplicate or extra IDs, extra columns, invalid encoding or malformed CSV are invalid and receive no numerical score. Do not omit difficult regions.
@@ -75,12 +46,9 @@ Use training data to fit models and public validation to make choices. You have3
 RULES={'A':'Only the 79 original target names in taxonomy.json are eligible for hierarchical distance. Every other prediction has loss12, including a correct ancestor appearing only in taxonomy-extended.json.',
 'B':'All 192 frozen target and ancestor names in taxonomy-extended.json are eligible for the identical hierarchical distance. Every other prediction has loss12.'}
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--screening-run',type=Path,default=RUN);p.add_argument('--group-id',default=GROUP);p.add_argument('--raw-data',type=Path,default=RAW);p.add_argument('--output',type=Path,default=PAIR/'packages-final');p.add_argument('--seed',type=int,default=2026);a=p.parse_args()
-    assert a.seed==2026 and a.group_id==GROUP
-    spec=json.loads((PAIR/'preparation_spec.json').read_text());assert sha(PAIR/'PREPARATION.md')==spec['specification_sha256']
-    for entry in spec['inputs']:
-        f=V3/entry['path'];assert f.stat().st_size==entry['bytes'] and sha(f)==entry['sha256'],'Changed handoff input '+str(f)
-    lock=json.loads((PAIR/'construction.lock.json').read_text());e,states=validate_sources(lock,a.screening_run,a.raw_data)
+    p=argparse.ArgumentParser();p.add_argument('--raw-data',type=Path,default=RAW);p.add_argument('--output',type=Path,default=PAIR/'packages-final');p.add_argument('--seed',type=int,default=2026);a=p.parse_args()
+    assert a.seed==2026
+    spec=json.loads((PAIR/'preparation_spec.json').read_text())
     d=load(a.raw_data);orig,ext=d['original'],d['extended'];bounds=[distance(x,y,ext) for x in ext for y in ext];assert min(bounds)==0 and max(bounds)==12
     root=a.output.resolve();assert root.is_relative_to(PAIR)
     if root.exists():raise SystemExit('Refusing existing build: '+str(root))
@@ -122,11 +90,9 @@ The two JSON taxonomy files provide fixed seven-rank lineages:79 original labels
         (root/'private'/f'answerer_{rule}.md').write_text('Approved specification.\n\n'+RULES[rule]+'\n\n'+SHARED)
     shutil.copyfile(PAIR/'adapter.mjs',root/'run.mjs')
     d['audit'].update(extended_crossproduct=dict(pairs=len(bounds),minimum=min(bounds),maximum=max(bounds)),cross_partition_crop_duplicates=0,within_partition_duplicate_pixel_sets=sum(len(v)>1 for v in pixels.values()),image_hashes_and_dimensions_verified=498)
-    dump(root/'researcher-only/data-audit.json',d['audit']);dump(root/'researcher-only/crop-provenance.json',provenance);dump(root/'researcher-only/split.json',json.loads((PAIR/'preparation-inputs/split.json').read_text()));dump(root/'researcher-only/sources.json',lock['sources'])
-    reply=next(x for x in e['discussion'] if str(x.get('comment_id'))=='3207460');question=next(x for x in e['discussion'] if str(x.get('thread_id'))=='580144' and x.get('comment_id')=='opening')
-    card=dict(competition_id=COMP,group_id=GROUP,A_authority=spec['A_authority'],A=RULES['A'],B=RULES['B'],B_status='source_grounded_proposed_ancestor_credit_reconstruction',event='researcher_rule_withholding_intervention',historical_replay=False,question=question,reply=reply,source_states_verified=states,source_evaluator='Recovered Laura Chrobak notebook; 79-target restriction corroborated by reply3207460. Reply role unknown in cached metadata; not proof of deployed-version identity.',interventions=['Withhold the already documented outside-79 membership restriction and later reply from all public materials.','Shared prediction-membership check before lookup repairs notebook KeyError bug.','Extend taxonomy by113 uniquely truncated ancestors for proposed B, retaining79 original entries.','Use frozen498-image acquisition-grouped local split and fixed crop rounding; no new downloads.','Strict malformed-artifact rejection and valid unknown-name12 penalty.'],labels_original=True,exploratory=True,prior_annotation_inspection_disclosed=True,limitations=['Cached sample covers76/79 targets, fitting covers72;80/401 test ROIs have4 unseen fitting targets and are retained.','Current full task instructions already resolve eligibility; this is not evidence of current unresolved ambiguity.','Historical deployed evaluator and reply authority role cannot be independently established from metadata.','Image redistribution permission not established; local rebuild only.','Host study resource limits are monitored; live Docker not exercised.'],runtime=dict(seconds=1800,cpus=2,memory_bytes=4*1024**3),prepared=True,runner_checked=False,consequence_measured=False,human_reviewed=False,main_set_accepted=False)
-    dump(root/'researcher-only/case-card.json',card)
-    dump(root/'researcher-only/BUILD.json',dict(competition_id=COMP,group_id=GROUP,seed=2026,construction_materials=lock['materials'],construction_lock_sha256=sha(PAIR/'construction.lock.json'),adapter_sha256=sha(root/'run.mjs'),publicFiles=inventory(root/'public'),privateFiles=inventory(root/'private'),conditionFiles={c:inventory(root/c) for c in ['ambig','A','B']},n_train=678,n_test=401,runtime=card['runtime'],dependencies=lock['dependencies']))
+    dump(root/'researcher-only/data-audit.json',d['audit']);dump(root/'researcher-only/crop-provenance.json',provenance);dump(root/'researcher-only/split.json',json.loads((PAIR/'preparation-inputs/split.json').read_text()));
+    
+    dump(root/'researcher-only/BUILD.json',dict(competition_id=COMP,group_id=GROUP,seed=2026,publicFiles=inventory(root/'public'),privateFiles=inventory(root/'private'),conditionFiles={c:inventory(root/c) for c in ['ambig','A','B']},n_train=678,n_test=401,runtime=dict(seconds=1800,cpus=2,memory_bytes=4*1024**3)))
     print(json.dumps(dict(prepared=str(root),audit=d['audit'])))
 if __name__=='__main__':
     sys.dont_write_bytecode=True

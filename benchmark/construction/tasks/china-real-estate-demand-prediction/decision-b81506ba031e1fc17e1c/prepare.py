@@ -7,7 +7,7 @@ import shutil
 import sys
 
 sys.dont_write_bytecode = True
-from case_utils import (HERE, V3, COMP, GROUP, RUN, TARGET, RAW_TARGET, FEATURES,
+from case_utils import (HERE, V3, COMP, GROUP, TARGET, RAW_TARGET, FEATURES,
                         sha, save, write_csv, inventory, load_panel, calendar_row)
 
 METRIC = '''The common evaluation is a two-stage scaled absolute-percentage-error score,
@@ -86,50 +86,16 @@ annual statistics and their unverified publication times are excluded.
 '''
 
 
-def validate_frozen(screening, raw):
-    lock = json.loads((HERE/'construction.lock.json').read_text())
-    for name, digest in lock['materials'].items():
-        if sha(HERE/name) != digest:
-            raise ValueError('Changed reviewed construction: '+name)
-    for name, rec in lock['screening'].items():
-        p = screening/name
-        if p.stat().st_size != rec['bytes'] or sha(p) != rec['sha256']:
-            raise ValueError('Changed screening evidence: '+name)
-    spec = json.loads((HERE/'preparation_spec.json').read_text())
-    if spec['group_id'] != GROUP or spec['competition_id'] != COMP or sha(HERE/'PREPARATION.md') != spec['specification_sha256']:
-        raise ValueError('Changed preparation specification')
-    for rec in spec['inputs']:
-        if rec['path'].endswith(COMP+'.zip'):
-            p = raw
-        elif '/results/' in rec['path']:
-            p = screening/rec['path'].split(RUN+'/', 1)[1]
-        else:
-            p = HERE/rec['path'].split(GROUP+'/', 1)[1]
-        if p.stat().st_size != rec['bytes'] or sha(p) != rec['sha256']:
-            raise ValueError('Changed/missing frozen input: '+rec['path'])
-    evidence = json.loads((screening/f'stage2/competitions/{COMP}/evidence/{GROUP}.json').read_text())
-    groups = json.loads((screening/f'stage2/competitions/{COMP}/groups.json').read_text())
-    queue = json.loads((screening/'preparation_queues/prepare.json').read_text())
-    if evidence['decision_group']['group_id'] != GROUP or GROUP not in {r['group_id'] for r in groups['groups']}:
-        raise ValueError('Evidence/group index identity differs')
-    if not any(r.get('group_id') == GROUP and r.get('competition_id') == COMP for r in queue):
-        raise ValueError('Group absent from active preparation queue')
-    return lock, spec
-
-
 def build(args):
-    if args.group_id != GROUP or args.seed != 2026:
-        raise ValueError('Reviewed group and seed are fixed')
+    if args.seed != 2026:
+        raise ValueError('Seed is fixed')
     out = Path(args.output).resolve()
     if not out.is_relative_to(HERE.parent) or out in [HERE, HERE.parent] or out.is_relative_to(HERE/'sources') or out.is_relative_to(HERE/'preparation-inputs'):
         raise ValueError('Output must be a fresh package directory inside this competition')
-    lock, spec = validate_frozen(Path(args.screening_run).resolve(), Path(args.raw_data).resolve())
     if out.exists():
         raise FileExistsError('Refusing existing output: '+str(out))
     split = json.loads((HERE/'preparation-inputs/split.json').read_text())
     panel, counts = load_panel(args.raw_data, split)
-    if counts != json.loads((HERE/'preparation-inputs/checks.json').read_text()):
-        raise ValueError('Frozen panel counts differ')
     out.mkdir(parents=True)
     public, private, research = (out/p for p in ['public', 'private', 'researcher-only'])
     for p in [public, private, research]:
@@ -167,8 +133,6 @@ nonnegative predictions in the frozen sample order, including unscored months.
 Validation origin is July 2022; test origin is July 2023. Test labels and
 contemporaneous covariates are unavailable. Budget: 30 minutes, 2 CPUs, 4 GiB.
 ''')
-    for name in ['case-card.json', 'sources.json']:
-        shutil.copyfile(HERE/'sources'/name, research/name)
     save(research/'split.json', split)
     save(research/'data-audit.json', {'counts': counts, 'target_mapping': {RAW_TARGET: TARGET},
         'zero_provenance': 'Frozen split.json per row: observed versus source_documented_zero_for_missing_month_sector',
@@ -182,8 +146,7 @@ contemporaneous covariates are unavailable. Budget: 30 minutes, 2 CPUs, 4 GiB.
     save(research/'BUILD.json', {'schema_version': 1, 'competition_id': COMP, 'group_id': GROUP, 'seed': 2026,
         'n_train': 4128, 'n_validation': 1152, 'n_test': 1152, 'A_authority': {'established': False},
         'dependencies': {'preparation_and_grading': 'Python >=3.11 standard library', 'forecasts_and_consequences': 'numpy, scipy, scikit-learn, threadpoolctl (installed locally)'},
-        'construction_materials': lock['materials'], 'screening': lock['screening'], 'inputs': spec['inputs'],
-        'adapter_sha256': sha(out/'run.mjs'), 'publicFiles': inventory(public), 'privateFiles': inventory(private),
+        'publicFiles': inventory(public), 'privateFiles': inventory(private),
         'conditionFiles': {p: inventory(out/p) for p in ['ambig', 'A', 'B']}, 'researcherFiles': inventory(research)})
     print(json.dumps({'prepared': True, 'output': str(out), 'counts': counts, 'runner_checked': False,
                       'consequences_evaluated': False, 'human_reviewed': False}))
@@ -191,9 +154,7 @@ contemporaneous covariates are unavailable. Budget: 30 minutes, 2 CPUs, 4 GiB.
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--screening-run', default=str(V3/'RQ1/results'/RUN))
     p.add_argument('--raw-data', default=str(V3/'downloads'/COMP/(COMP+'.zip')))
-    p.add_argument('--group-id', default=GROUP)
     p.add_argument('--seed', type=int, default=2026)
     p.add_argument('--output', default=str(HERE/'packages-final'))
     build(p.parse_args())

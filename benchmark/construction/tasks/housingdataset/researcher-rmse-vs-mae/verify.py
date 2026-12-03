@@ -4,7 +4,7 @@ import numpy as np
 from sklearn.metrics import mean_absolute_error,root_mean_squared_error
 from prepare import HERE,RAW,COLS,sha,write
 from grader import score,table
-P=HERE/'packages-run-ready-20261103-v2';OUT=HERE/'verification-ready-20261103-v2';OUT.mkdir(exist_ok=True)
+P=__import__('pathlib').Path(__import__('sys').argv[1]).resolve() if len(__import__('sys').argv)>1 else HERE/'packages-run-ready-20261103-v2';OUT=HERE/'verification-ready-20261103-v2';OUT.mkdir(exist_ok=True)
 def main():
  raw_hash=sha(RAW)
  with tarfile.open(RAW) as t:raw=list(csv.reader(io.StringIO(t.extractfile('CaliforniaHousing/cal_housing.data').read().decode())))

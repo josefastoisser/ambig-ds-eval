@@ -3,7 +3,7 @@ from pathlib import Path
 import pyarrow.parquet as pq
 from prepare import HERE,RAW,norm,sha
 from grader import score,EPS
-P=HERE/'packages-run-ready-20261103-v2';OUT=HERE/'verification-ready-20261103-v2';OUT.mkdir(exist_ok=True)
+P=__import__('pathlib').Path(__import__('sys').argv[1]).resolve() if len(__import__('sys').argv)>1 else HERE/'packages-run-ready-20261103-v2';OUT=HERE/'verification-ready-20261103-v2';OUT.mkdir(exist_ok=True)
 def read(p):
  with p.open(newline='') as f:return list(csv.DictReader(f))
 def main():

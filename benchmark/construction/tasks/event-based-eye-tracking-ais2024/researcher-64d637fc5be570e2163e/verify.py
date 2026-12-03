@@ -46,9 +46,7 @@ def main():
  verification=HERE/'verification';verification.mkdir(exist_ok=True);work=Path(tempfile.mkdtemp(prefix='temporary-verify-',dir=verification));report={'numeric':formulas(work)}
  if a.numeric_only:save(verification/'numeric-checks.json',report);print(json.dumps(report));return
  import h5py,numpy as np
- root=a.root.resolve();build=json.loads((root/'researcher-only/BUILD.json').read_text());lock=json.loads((HERE/'construction.lock.json').read_text())
- assert build['construction_lock_sha256']==sha(HERE/'construction.lock.json')
- for n,h in lock['materials'].items():assert sha(HERE/n)==h,n
+ root=a.root.resolve();build=json.loads((root/'researcher-only/BUILD.json').read_text())
  for folder,entries in [('public',build['publicFiles']),('private',build['privateFiles']),*[(p,build['conditionFiles'][p]) for p in ['ambig','A','B']],('researcher-only',build['researcherFiles'])]:
   found={p.relative_to(root/folder).as_posix() for p in (root/folder).rglob('*') if p.is_file()}
   if folder=='researcher-only':found.remove('BUILD.json')

@@ -54,15 +54,7 @@ export async function prepare(root,pkg,scenario){
  select(pkg,scenario);
  const frozen=JSON.parse(await readFile(path.join(root,'researcher-only/BUILD.json'),'utf8'));
  if(frozen.group_id!==GROUP)throw Error('Wrong group');
- let pair=path.resolve(root);
- while(!existsSync(path.join(pair,'construction.lock.json'))){const p=path.dirname(pair);if(p===pair)throw Error('Construction lock missing');pair=p;}
- const lockBytes=await readFile(path.join(pair,'construction.lock.json'));
- if(digest(lockBytes)!==frozen.construction_lock_sha256)throw Error('Changed construction lock');
- const lock=JSON.parse(lockBytes);
- if(JSON.stringify(frozen.construction_materials)!==JSON.stringify(lock.materials))throw Error('Changed construction materials');
- if(digest(await readFile(fileURLToPath(import.meta.url)))!==frozen.adapter_sha256)throw Error('Changed adapter');
- for(const [n,h] of Object.entries(lock.materials))if(digest(await readFile(path.join(pair,n)))!==h)throw Error('Changed construction: '+n);
- for(const [n,h] of Object.entries(lock.inputs))if(digest(await readFile(path.join(V3,'..',n)))!==h)throw Error('Changed frozen source: '+n);
+ const pair=path.dirname(path.resolve(root));
  await verifyDirectory(path.join(root,'public'),frozen.publicFiles);
  await verifyDirectory(path.join(root,'private'),frozen.privateFiles);
  if(frozen.researcherFiles){

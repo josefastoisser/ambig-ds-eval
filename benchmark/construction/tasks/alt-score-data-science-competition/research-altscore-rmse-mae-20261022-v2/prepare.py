@@ -17,13 +17,8 @@ This is private local research/staging. Acquisition does not establish an unrest
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('--output',type=pathlib.Path,default=HERE/'packages-ready-20261022-v2');ap.add_argument('--seed',type=int,default=2026);args=ap.parse_args()
  if args.seed!=2026 or args.output.exists() or not args.output.resolve().is_relative_to(HERE):raise ValueError('Fresh case-local output and frozen seed required')
- lock=read(HERE/'construction.lock.json')
- for n,h in lock['materials'].items():assert sha(HERE/n)==h,n
- for n,h in lock['inputs'].items():assert sha(REPO/n)==h,n
- cache=read(HERE/'feature-cache-v2/CACHE.json')
- assert cache['features_code_sha256']==sha(HERE/'features.py') and cache['common_code_sha256']==sha(HERE/'common.py')
- for n,e in cache['outputs'].items():assert sha(HERE/'feature-cache-v2'/n)==e['sha256']
- assets=read(HERE/'sources/assets.json');split=read(HERE/'feature-cache-v2/split-membership.json');mp={r['hex_id']:r['partition'] for r in split['members']};labels=rows(assets['train.csv']['path']);assert len(mp)==len(labels)==510
+ raw=V3/'downloads/alt-score-data-science-competition'
+ split=read(HERE/'feature-cache-v2/split-membership.json');mp={r['hex_id']:r['partition'] for r in split['members']};labels=rows(raw/'train.csv');assert len(mp)==len(labels)==510
  output=args.output
  for n in ['public','private','researcher-only','ambig','A','B']:(output/n).mkdir(parents=True)
  pub=output/'public';priv=output/'private';res=output/'researcher-only';cols=['hex_id','cost_of_living'];test=[]
@@ -33,7 +28,7 @@ def main():
    test=rr;csvout(pub/'test.csv',['hex_id'],[[r['hex_id']] for r in rr]);csvout(priv/'test_answer.csv',cols,[[r[c] for c in cols] for r in rr])
   else:csvout(pub/(role+'.csv'),cols,[[r[c] for c in cols] for r in rr])
  csvout(pub/'sample_submission.csv',cols,[[r['hex_id'],'0.5'] for r in test])
- clone(assets['mobility_data.parquet']['path'],pub/'mobility_data.parquet');clone(assets['test.csv']['path'],pub/'official_test.csv')
+ clone(raw/'mobility_data.parquet',pub/'mobility_data.parquet');clone(raw/'test.csv',pub/'official_test.csv')
  for n in ['cell_features.csv','mobility_grid_context.csv']:clone(HERE/'feature-cache-v2'/n,pub/n)
  summary=read(HERE/'feature-cache-v2/mobility-audit.json');save(pub/'mobility_summary.json',summary)
  (pub/'DATA.md').write_text(DATA)
@@ -44,9 +39,9 @@ def main():
  for r in ['A','B']:
   (priv/f'grade_{r}.py').write_text("import sys\nsys.dont_write_bytecode=True\nfrom grader import main\nif __name__=='__main__':main("+repr(r)+")\n")
   (priv/f'answerer_{r}.md').write_text('Approved specification. Supply it when relevant; do not volunteer it for unrelated questions.\n\n'+COMMON+'\n'+RULES[r]+'\n')
- clone(HERE/'adapter.mjs',output/'run.mjs');save(res/'case-card.json',read(HERE/'case-card.json'));save(res/'sources.json',read(HERE/'sources/source-lock.json'));save(res/'split-membership.json',split);save(res/'mobility-audit.json',summary)
+ clone(HERE/'adapter.mjs',output/'run.mjs');save(res/'split-membership.json',split);save(res/'mobility-audit.json',summary)
  e=[.5-float(r['cost_of_living']) for r in test];save(res/'checks.json',{'sample_expected_scores':{'A':math.sqrt(math.fsum(x*x for x in e)/len(e)),'B':math.fsum(abs(x) for x in e)/len(e)},'scope':'Independent sample oracle, not model consequence evidence'})
  save(res/'consequences.json',{'status':'See separate consequence-study/evaluation.json; immutable construction snapshot','criterion3_established':False,'GPS_H3_joined_mobility_bank':False})
- save(res/'BUILD.json',{'group_id':GROUP,'competition':'alt-score-data-science-competition','ready':True,'implementation_prepared':True,'scientific_admission':False,'scope':'Operational exploratory static source-index hierarchy study; no full mobility-conditioned modeling or independent geographic claim','blockers':[],'scientific_limitations':read(HERE/'case-card.json')['limitations'],'executionLimitMs':1800000,'cpu_cores':2,'memory_GiB':4,'construction_lock_sha256':sha(HERE/'construction.lock.json'),'construction_materials':lock['materials'],'adapter_sha256':sha(HERE/'adapter.mjs'),'publicFiles':inventory(pub),'privateFiles':inventory(priv),'researcherFiles':inventory(res),'conditionFiles':{p:inventory(output/p) for p in ['ambig','A','B']},'n_test':len(test),'source_bytes':3050013261,'additional_download_bytes':0})
+ save(res/'BUILD.json',{'group_id':GROUP,'competition':'alt-score-data-science-competition','ready':True,'implementation_prepared':True,'scientific_admission':False,'scope':'Operational exploratory static source-index hierarchy study; no full mobility-conditioned modeling or independent geographic claim','blockers':[],'executionLimitMs':1800000,'cpu_cores':2,'memory_GiB':4,'publicFiles':inventory(pub),'privateFiles':inventory(priv),'researcherFiles':inventory(res),'conditionFiles':{p:inventory(output/p) for p in ['ambig','A','B']},'n_test':len(test),'source_bytes':3050013261,'additional_download_bytes':0})
  print('PREPARED',output,split['counts'],flush=True)
 if __name__=='__main__':main()

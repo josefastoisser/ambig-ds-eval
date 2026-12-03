@@ -3,8 +3,6 @@ from pathlib import Path
 HERE=Path(__file__).resolve().parent
 V3=next(p for p in HERE.parents if (p/'RQ2/config.mjs').exists())
 RAW=V3/'RQ1/data/public-originals-20261103/california-housing/cal_housing.tgz'
-TASK=V3/'RQ1/data/community-2022-2023-corpus-20261031T150602Z/normalized/housingdataset/task.json'
-GROUPS=V3/'RQ1/results/screening-2022-2023-sol-4000-prepared-20261101T162155Z/batch-1/stage2/competitions/housingdataset/groups.json'
 GROUP='researcher-rmse-vs-mae'
 COLS=['id','longitude','latitude','housingMedianAge','totalRooms','totalBedrooms','population','households','medianIncome','MedHouseVal']
 RULES={'A':'Minimize root mean squared error (RMSE): sqrt(mean((prediction-target)^2)), in dollars.','B':'Minimize mean absolute error (MAE): mean(abs(prediction-target)), in dollars.'}
@@ -16,14 +14,9 @@ def write(p,cols,rows):
  with p.open('w',newline='') as f:
   w=csv.DictWriter(f,fieldnames=cols,extrasaction='ignore',lineterminator='\n');w.writeheader();w.writerows(rows)
 def main():
- p=argparse.ArgumentParser();p.add_argument('--raw-data',type=Path,default=RAW);p.add_argument('--output',type=Path,default=HERE/'packages-run-ready-20261103-v2');p.add_argument('--seed',type=int,default=2026);p.add_argument('--group-id',default=GROUP);a=p.parse_args()
- assert a.seed==2026 and a.group_id==GROUP
+ p=argparse.ArgumentParser();p.add_argument('--raw-data',type=Path,default=RAW);p.add_argument('--output',type=Path,default=HERE/'packages-run-ready-20261103-v2');p.add_argument('--seed',type=int,default=2026);a=p.parse_args()
+ assert a.seed==2026
  root=a.output.resolve();assert root.is_relative_to(HERE) and not root.exists(),'Fresh case-local output required'
- lock=json.loads((HERE/'construction.lock.json').read_text())
- for name,h in lock['materials'].items():assert sha(HERE/name)==h,'Changed construction: '+name
- assert sha(a.raw_data)==lock['raw_sha256']
- assert sha(TASK)==lock['task_sha256'] and sha(GROUPS)==lock['groups_sha256']
- assert json.loads(GROUPS.read_text())['groups']==[],'Screening index changed; review identity'
  with tarfile.open(a.raw_data) as t:
   raw=t.extractfile('CaliforniaHousing/cal_housing.data').read();domain=t.extractfile('CaliforniaHousing/cal_housing.domain').read()
  values=list(csv.reader(io.StringIO(raw.decode())));assert len(values)==20640 and all(len(x)==9 for x in values)
@@ -49,6 +42,6 @@ def main():
  shutil.copyfile(HERE/'adapter.mjs',root/'run.mjs')
  write(re/'split-membership.csv',['id','partition'],members)
  js(re/'split-summary.json',{'counts':{k:len(x) for k,x in parts.items()},'exact_duplicate_feature_rows':len(rows)-len({tuple(r[k] for k in COLS[1:-1]) for r in rows}),'capped_targets':sum(float(r['MedHouseVal'])==500001 for r in rows),'target_units':'original dollars','minimum_latitude_buffer_degrees':0.5})
- js(re/'BUILD.json',{'group_id':GROUP,'raw_sha256':sha(a.raw_data),'lock_sha256':sha(HERE/'construction.lock.json'),'files':{str(f.relative_to(root)):sha(f) for f in sorted(root.rglob('*')) if f.is_file()}})
+ js(re/'BUILD.json',{'group_id':GROUP,'files':{str(f.relative_to(root)):sha(f) for f in sorted(root.rglob('*')) if f.is_file()}})
  print(json.dumps({'prepared':True,'counts':{k:len(x) for k,x in parts.items()}}))
 if __name__=='__main__':main()

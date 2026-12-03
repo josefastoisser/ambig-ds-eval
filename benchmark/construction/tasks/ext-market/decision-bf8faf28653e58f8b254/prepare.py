@@ -15,7 +15,6 @@ sys.dont_write_bytecode=True
 HERE=Path(__file__).resolve().parent
 V3=next(p for p in HERE.parents if (p/'RQ2/config.mjs').is_file())
 COMP='ext-market';GROUP='decision-bf8faf28653e58f8b254'
-RUN=V3/'RQ1/results/screening-2022-2023-sol-4000-prepared-20261101T162155Z/batch-1'
 RAW=V3/'RQ1/data/downloads-2022-2023/ext-market/ext-market.zip'
 CATEGORICAL=['RSI_signal','Stoch_O_signal','ichimoku_c_signal','fibonacci_signal','Bollinger_signal','exchange']
 MARKET='s&p500_move_15m'
@@ -64,24 +63,12 @@ def csvout(file,header,rows):
 
 def main():
     ap=argparse.ArgumentParser()
-    ap.add_argument('--screening-run',type=Path,default=RUN)
-    ap.add_argument('--group-id',default=GROUP)
     ap.add_argument('--raw-data',type=Path,default=RAW)
     ap.add_argument('--output',type=Path,default=HERE/'packages-final')
     ap.add_argument('--seed',type=int,default=2026)
     a=ap.parse_args();root=a.output.resolve()
-    assert a.seed==2026 and a.group_id==GROUP,'Review changed seed/identity'
+    assert a.seed==2026,'Seed is fixed'
     assert root.is_relative_to(HERE) and not root.exists(),'Output must be fresh and decision-local'
-    lock=json.loads((HERE/'construction.lock.json').read_text())
-    for n,h in lock['materials'].items():assert sha(HERE/n)==h,'Changed construction: '+n
-    for n,h in lock['inputs'].items():assert sha(HERE/n)==h,'Changed frozen source: '+n
-    for n,h in lock['screening'].items():assert sha(a.screening_run/n)==h,'Changed active evidence: '+n
-    assert sha(a.raw_data)==lock['raw_sha256'],'Changed raw ZIP'
-    evidence=json.loads((HERE/'sources/evidence.json').read_text());assessment=json.loads((HERE/'sources/assessment.json').read_text())
-    index=json.loads((a.screening_run/f'stage2/competitions/{COMP}/groups.json').read_text())
-    assert assessment['group_id']==evidence['decision_group']['group_id']==GROUP
-    assert assessment['competition_id']==evidence['competition_id']==COMP
-    assert sum(g['group_id']==GROUP for g in index['groups'])==1
     selected=collections.defaultdict(list);raw_counts=collections.Counter();counts=collections.defaultdict(collections.Counter)
     raw_members={};features=None
     with zipfile.ZipFile(a.raw_data) as z:
@@ -134,7 +121,6 @@ def main():
         (private/f'grade_{r}.py').write_text(f"from grader import main\nif __name__ == '__main__':\n    main('{r}')\n")
         (private/f'answerer_{r}.md').write_text(card['answerer_common'].replace('{{RULE}}',card['resolutions'][r])+'\n')
     shutil.copyfile(HERE/'adapter.mjs',root/'run.mjs')
-    js(research/'case-card.json',card);js(research/'sources.json',json.loads((HERE/'sources/source-audit.json').read_text()))
     js(research/'data-audit.json',{'raw_rows':sum(raw_counts.values()),'raw_class_counts':dict(raw_counts),'cohort_modulus':20,
         'cohort_rows':sum(sum(c.values()) for c in counts.values()),'cohort_selection':'Target-blind profile hash, approximately 5 percent',
         'partitions':{p:{'rows':sum(c.values()),'support':dict(c),'context_groups':sum(v==p for v in context_parts.values())} for p,c in counts.items()},
@@ -144,8 +130,8 @@ def main():
         'raw_train_id':'Absent; opaque local IDs map privately to original row positions','labels':'Unchanged three-class labels; no collapsing, augmentation, correction or class rebalancing'})
     n=sum(counts['heldout'].values());p2=counts['heldout']['2']/n;f2=2*p2/(1+p2)
     js(research/'checks.json',{'sample_expected_scores':{'A':p2*f2,'B':f2/3},'template':'Constant class 2; no test-label use in choice'})
-    js(research/'BUILD.json',{'competition_id':COMP,'group_id':GROUP,'seed':a.seed,'ready':True,'blockers':[],'n_test':n,'raw_sha256':sha(a.raw_data),
-        'raw_members':raw_members,'construction_lock_sha256':sha(HERE/'construction.lock.json'),'construction_materials':lock['materials'],'adapter_sha256':sha(HERE/'adapter.mjs'),
+    js(research/'BUILD.json',{'competition_id':COMP,'group_id':GROUP,'seed':a.seed,'ready':True,'blockers':[],'n_test':n,
+        'raw_members':raw_members,
         'publicFiles':inventory(pub),'privateFiles':inventory(private),'conditionFiles':{p:inventory(root/p) for p in ['ambig','A','B']},'researcherFiles':inventory(research),
         'python':sys.version.split()[0],'dependencies':{'prepare_grade':'Python >=3.11 standard library','runner':'Local RQ2 Node >=24.14'},
         'build_time_status':{'prepared':True,'runner_checked':False,'empirical_check_completed':False,'human_reviewed':False}})

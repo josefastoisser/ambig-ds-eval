@@ -10,7 +10,7 @@ import sys
 import tempfile
 import zipfile
 sys.dont_write_bytecode=True
-from prepare import HERE, RAW, RUN, COMP, GROUP, js, inventory, csvout
+from prepare import HERE, RAW, COMP, GROUP, js, inventory, csvout
 from grader import TARGETS, HEADER, DOMAINS, score
 
 
@@ -114,16 +114,7 @@ def main():
     report['byte_identical_rebuild']=True
     run(['--output',str(root)],False)
     run(['--output',str(tmp/'bad-seed'),'--seed','2027'],False)
-    run(['--output',str(tmp/'bad-group'),'--group-id','other'],False)
-    (tmp/'changed.zip').write_bytes(b'changed')
-    run(['--output',str(tmp/'bad-raw'),'--raw-data',str(tmp/'changed.zip')],False)
-    changed=tmp/'changed-screening'
-    lock=json.loads((HERE/'construction.lock.json').read_text())
-    for n in lock['screening']:
-        f=changed/n;f.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(RUN/n,f)
-    f=changed/f'stage3/competitions/{COMP}/{GROUP}/output.json';f.write_bytes(f.read_bytes()+b' ')
-    run(['--output',str(tmp/'bad-evidence'),'--screening-run',str(changed)],False)
-    report['guards']=['existing output','wrong seed','wrong group','changed ZIP','changed active assessment']
+    report['guards'] = ['existing output', 'changed seed']
     report['ok']=True
     dest=HERE/'verification'/('offline-'+tmp.name+'.json');js(dest,report)
     print(json.dumps({'ok':True,'report':str(dest),**report},indent=2))

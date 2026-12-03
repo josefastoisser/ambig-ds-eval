@@ -235,6 +235,10 @@ def fetch_http(url, target):
         request = urllib.request.Request(urllib.parse.quote(url, safe="/:?=&%@+,;~!$'()*"), headers={'User-Agent': 'ambig-ds-release/1.0'})
         with urllib.request.urlopen(request, timeout=120) as response, temporary.open('xb') as out:
             shutil.copyfileobj(response, out)
+        with temporary.open('rb') as f:
+            head = f.read(512).lstrip().lower()
+        if target.suffix.lower() not in ('.html', '.htm') and head.startswith((b'<!doctype html', b'<html')):
+            raise ValueError('the server returned a web page (often a bot check) instead of the file')
         temporary.replace(target)
     finally:
         temporary.unlink(missing_ok=True)

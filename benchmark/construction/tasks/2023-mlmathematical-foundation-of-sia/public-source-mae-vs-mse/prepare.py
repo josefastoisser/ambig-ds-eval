@@ -10,8 +10,6 @@ def inventory(p):return {str(f.relative_to(p)):{'sha256':sha(f),'bytes':f.stat()
 def main():
  a=argparse.ArgumentParser();a.add_argument('--raw-data',type=Path,default=V/'RQ1/data/public-originals-20261103/ett-temperature/ETTh1.csv');a.add_argument('--output',type=Path,default=C/'packages-run-ready-20261103-v3');a.add_argument('--seed',type=int,default=2026);x=a.parse_args()
  assert not x.output.exists(),'Fresh output required';assert x.seed==2026
- for n,d in json.loads((C/'sources.lock.json').read_text()).items():assert sha(C/'sources'/n)==d['sha256'] and sha(V/d['original_path'])==d['sha256'],'Evidence changed'
- assert sha(x.raw_data)==json.loads((C/'raw.lock.json').read_text())['sha256'],'Raw source changed'
  with x.raw_data.open() as f:r=csv.DictReader(f);header=r.fieldnames;rows=list(r)
  assert header==['date','HUFL','HULL','MUFL','MULL','LUFL','LULL','OT'] and len(rows)==17420
  dates=[datetime.datetime.fromisoformat(r['date']) for r in rows];assert all(b-a==datetime.timedelta(hours=1) for a,b in zip(dates,dates[1:]))
@@ -33,8 +31,6 @@ def main():
   (o/'private'/f'answerer_{rule}.md').write_text(base+spec[rule]+' Respond with this scoring specification only to relevant questions. Do not volunteer it for unrelated questions.\n')
   (o/'private'/f'grade_{rule}.py').write_text("from grader import grade\nimport argparse,json\na=argparse.ArgumentParser();a.add_argument('--answer');a.add_argument('--submission');a.add_argument('--validate-only',action='store_true');x=a.parse_args();print(json.dumps(grade(x.answer,x.submission,'"+rule+"'),allow_nan=False))\n")
  shutil.copyfile(C/'grader.py',o/'private/grader.py');shutil.copyfile(C/'adapter.mjs',o/'run.mjs')
- card=json.loads((C/'case-card.json').read_text());dump(o/'researcher-only/case-card.json',card)
- lock=json.loads((C/'construction.lock.json').read_text())
- dump(o/'researcher-only/BUILD.json',{'group_id':'public-source-mae-vs-mse','n_train':len(train),'n_test':len(test),'seed':2026,'raw_sha256':sha(x.raw_data),'construction_materials':lock['materials'],'researcher_core_files':{'case-card.json':sha(o/'researcher-only/case-card.json')},'adapter_sha256':sha(C/'adapter.mjs'),'publicFiles':inventory(o/'public'),'privateFiles':inventory(o/'private'),'conditionFiles':{p:inventory(o/p) for p in ['ambig','A','B']}})
+ dump(o/'researcher-only/BUILD.json',{'group_id':'public-source-mae-vs-mse','n_train':len(train),'n_test':len(test),'seed':2026,'publicFiles':inventory(o/'public'),'privateFiles':inventory(o/'private'),'conditionFiles':{p:inventory(o/p) for p in ['ambig','A','B']}})
  print(o)
 if __name__=='__main__':main()
