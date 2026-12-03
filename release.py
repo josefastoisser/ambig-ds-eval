@@ -226,9 +226,12 @@ def acquire(selected, data_root, execute, extract, force=False):
                     failure = f'No Kaggle credentials found. Create an API token as described at {KAGGLE_DOCS}'
                     break
                 if folder.is_dir() and archives_incomplete(folder):
-                    print(f'Removing an incomplete earlier download in {folder} and downloading it again.')
-                    for partial in folder.glob('*.zip'):
-                        partial.unlink()
+                    if any(folder.glob('*.kaggle-partial')):
+                        print(f'Resuming the interrupted download in {folder}.')
+                    else:
+                        print(f'Removing an incomplete earlier download in {folder} and downloading it again.')
+                        for partial in folder.glob('*.zip'):
+                            partial.unlink()
                 target.mkdir(parents=True, exist_ok=True)
                 code, output = run_streaming(value)
                 for _ in range(2):  # retry transient network errors (SSL resets, timeouts)
