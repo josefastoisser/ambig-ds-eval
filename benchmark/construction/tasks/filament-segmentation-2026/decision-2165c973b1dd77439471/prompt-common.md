@@ -1,9 +1,6 @@
 # Solar filament instance segmentation
 
-Identify solar filaments in the supplied H-alpha grayscale observations. This is
-a discussion-grounded researcher reconstruction of a common PQ task, with pixel
-voting and component construction selected by researchers. It is not a historical
-Dice replay or an official reference-construction answer.
+Identify solar filaments in the supplied H-alpha grayscale observations. 
 
 Read data/train.csv, data/test.csv and data/DATA.md. Original JPEGs and decoded
 uint8 NumPy arrays have 2048 x 2048 pixels. Training annotations retain the original
@@ -23,7 +20,7 @@ geometry with distinct IDs are allowed. Omitted images mean no predictions, and
 the header-only sample is a valid empty-set template. Keep your implementation
 in the workspace.
 
-Both scenarios construct one merged reference per physical image and score it
+The evaluation constructs one merged reference per physical image and score it
 once. For each explicit annotator record, first union all of that record's
 original instance masks into one foreground mask. Each annotator then supplies
 at most one foreground vote per pixel, even where its own instances overlap.
@@ -38,7 +35,7 @@ reference instances from its 4-connected foreground components, without size
 filtering. Order component IDs by their smallest column-major pixel index.
 No cross-annotator filament correspondence or instance-ID alignment is used.
 An empty merged mask has zero instances; the image remains in the evaluation.
-Original annotation files stay unchanged under both scenarios.
+Original annotation files stay unchanged during evaluation.
 
 Use class-agnostic Panoptic Quality: one-to-one matching maximizing summed IoU
 among pairs with IoU strictly greater than 0.5. Sort reference/submission IDs and

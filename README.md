@@ -46,7 +46,6 @@ python3 release.py run 006 --package ambig --condition evaluation --mode run --m
 
 ## Known limits
 
-- Cases 008 and 009 each need one file that is not in this release; see [CASES.md](documents/CASES.md).
 - Cases 035–043 use public replacements for closed course sources, so their data differ from the original competitions.
 - Source access depends on your account and on each host; a rules page is not an access guarantee.
 

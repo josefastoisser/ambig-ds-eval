@@ -31,7 +31,7 @@ def build(args):
   raise ValueError('Integrate and review actual entity/time metadata before freezing splits; no silent proxy fallback')
  membership=[]
  import csv
- with (HERE/'audit/proposed-split-membership.csv').open(newline='') as f:membership=list(csv.DictReader(f))
+ membership=split_membership(tables['train.csv'])
  split={k:[] for k in ('train','validation','heldout')}
  for rec in membership:
   original=tables['train.csv'][int(rec['source_row'])]
@@ -55,7 +55,7 @@ def build(args):
  shutil.copyfile(HERE/'grader.py',out/'private/grader.py');shutil.copyfile(HERE/'adapter.mjs',out/'run.mjs')
  for name in ('train.csv','test.csv','sample_submission.csv'):shutil.copyfile(V3/'downloads'/COMP/name,out/'private'/('original-'+name))
  save(out/'researcher-only'/'research-policy.json',proof)
- shutil.copyfile(HERE/'audit/proposed-split-membership.csv',out/'researcher-only/splits.csv')
+ write_csv(out/'researcher-only/splits.csv',['Id','source_row','feature_group_sha256','proposed_split'],membership)
  differences=[median-Fraction(r['price']) for r in answer];expected={'A':float(sum(map(abs,differences))/len(answer)),'B':float(sum(d*d for d in differences)/len(answer))}
  save(out/'researcher-only/checks.json',{'ok':True,'sample_expected_scores':expected,'scope':'Construction/metric probes; not consequence validation'})
  save(out/'researcher-only/consequences.json',{'status':'reused_v2_negative_study','criterion3_established':False,'new_model_fits':0,'new_heldout_study':False,'original_case':'research-car-price-mae-mse-20261022-v2','provenance_path':'../study-reuse-provenance.json','heldout_gains':{'A':94.59390911073405,'B':-627922.5470733156}})

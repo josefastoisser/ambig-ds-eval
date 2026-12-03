@@ -85,3 +85,29 @@ def provenance_gate():
   raise ValueError('Unsupported provenance upgrade')
  return {'ready':True,'status':'PRIVATE_OPERATIONAL_POLICY_FROZEN',
          'provenance_sha256':sha(HERE/'research-policy.json'),'provenance':policy}
+
+
+def canonical_features(row):
+ from decimal import Decimal
+ import re
+ result=[]
+ for name in FEATURES:
+  value=' '.join(row[name].strip().casefold().split())
+  if name in ('year','motor_volume'):value=str(Decimal(value).normalize())
+  if name=='running':
+   match=re.fullmatch(r'(\d+(?:\.\d+)?)\s+(km|miles)',value)
+   if not match:raise ValueError('Unreviewed mileage format: '+value)
+   amount=Decimal(match[1])*(Decimal('1.609344') if match[2]=='miles' else 1)
+   value=str(amount.normalize())+' km'
+  result.append(value)
+ return result
+
+
+def split_membership(train):
+ """Group rows with identical normalized features; SHA256('2026:'+group) mod 5: 0 heldout, 1 validation, 2-4 train."""
+ members=[]
+ for i,row in enumerate(train):
+  identity=hashlib.sha256(json.dumps(canonical_features(row),ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
+  bucket=int(hashlib.sha256(('2026:'+identity).encode()).hexdigest(),16)%5
+  members.append({'Id':f'source_train_row_{i:06d}','source_row':str(i),'feature_group_sha256':identity,'proposed_split':'heldout' if bucket==0 else 'validation' if bucket==1 else 'train'})
+ return members

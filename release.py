@@ -131,32 +131,6 @@ def data_access():
     return json.loads((ROOT / 'data_access.json').read_text())
 
 
-LOCKED_INPUT_DIRS = [ROOT / 'locked_inputs', ROOT.parent / 'ambig-ds-locked-inputs']
-
-
-def locked_inputs(number):
-    """Each extra locked file a builder needs: (relative path in the case folder, restored path, file found or None).
-
-    A file is looked up as NNN/<relative path> in locked_inputs/ (this release) and then ../ambig-ds-locked-inputs."""
-    case = get_case(number)
-    deps = json.loads((ROOT / 'preparation_dependencies.json').read_text())
-    materials = next(d for d in deps if d['case_number'] == int(number))['missing_locked_materials']
-    case_folder = case['case_folder'] + '/'
-    result = []
-    for item in materials:
-        relative = item['path'][len(case_folder):] if item['path'].startswith(case_folder) else item['path']
-        restored = Path(case['restoration_preparation_script']).parent / relative
-        found = next((d / f'{int(number):03d}' / relative for d in LOCKED_INPUT_DIRS
-                      if (d / f'{int(number):03d}' / relative).is_file()), None)
-        result.append((relative, restored, found))
-    return result
-
-
-def missing_materials(number):
-    """The locked files a builder needs that are not available in any locked-inputs folder."""
-    return [relative for relative, _, found in locked_inputs(number) if found is None]
-
-
 def kaggle_status():
     """Return (cli_installed, credentials_found). Only checks that files/variables exist."""
     home = Path.home()
@@ -396,31 +370,12 @@ def prepare(args):
     print('Package output:', output)
     print('Data location:', data_root / case['source_id'])
     print('Preparation:', shlex.join(command))
-    extra_inputs = locked_inputs(case['case_number'])
-    missing = [relative for relative, _, found in extra_inputs if found is None]
-    if extra_inputs:
-        print(f'Locked inputs: {len(extra_inputs) - len(missing)} of {len(extra_inputs)} found')
-    if missing:
-        print(f'\nWARNING: this builder also needs {len(missing)} locked file(s) that were not found:')
-        for relative in missing[:5]:
-            print('  -', relative)
-        if len(missing) > 5:
-            print(f'  ... and {len(missing) - 5} more')
     if not args.execute:
         return
-    if missing and not args.attempt_anyway:
-        raise SystemExit('Not preparing: required locked inputs are missing. Pass --attempt-anyway to try the builder regardless.')
     data = data_root / case['source_id']
     if not args.raw_data and not (data.is_dir() and any(data.iterdir())):
         raise SystemExit(f'No downloaded data at {data}. Run: python3 release.py fetch {case["case_number"]:03d} --data-root {data_root}')
     restore_sources(work)
-    for _, restored, found in extra_inputs:
-        if found is not None:
-            target = work / restored
-            if target.exists() and not filecmp.cmp(found, target, shallow=False):
-                raise ValueError('Existing working locked input was changed: ' + str(target))
-            target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(found, target)
     if source['kind'] == 'pinned_receipts':
         for acquisition in source['acquisitions']:
             for item in acquisition['files']:
@@ -537,9 +492,6 @@ def doctor(args):
             add('ok', f'Case {n:03d}', f'{case["name"]}: source {case["source_id"]} ({source["kind"]}); terms/rules: {rules}')
             if case['source_version_change']:
                 add('warn', f'Case {n:03d}', 'uses a public replacement for a closed source; see documents/CASES.md')
-            missing = missing_materials(n)
-            if missing:
-                add('fail', f'Case {n:03d}', f'needs {len(missing)} locked file(s) not found in locked_inputs/ or ../ambig-ds-locked-inputs')
     marks = {'ok': '[ ok ]', 'warn': '[warn]', 'fail': '[FAIL]'}
     for status, name, detail in checks:
         print(f'{marks[status]} {name}: {detail}')
@@ -634,7 +586,7 @@ def reconstruct(args):
                 print(f'Already prepared: {package_dir}')
             else:
                 prepare(argparse.Namespace(case=str(number), work_dir=args.work_dir, data_root=args.data_root, raw_data=None,
-                                           output=None, extra=[], execute=True, plan=False, attempt_anyway=args.attempt_anyway))
+                                           output=None, extra=[], execute=True, plan=False))
             verdict, lines = verify_package(case, package_dir, not args.no_check)
             for line in lines:
                 print(' ', line)
@@ -710,10 +662,10 @@ def main():
     sub.add_parser('list')
     p = sub.add_parser('doctor', help='Check this machine and explain what is missing'); p.add_argument('case', nargs='?', help='optional: one or more cases'); p.add_argument('--data-root', type=Path, default=DEFAULT_DATA)
     p = sub.add_parser('fetch', help='Download and extract the sources a case needs (safe to repeat)'); p.add_argument('case', help='001..050, a comma-separated list, or all'); p.add_argument('--data-root', type=Path, default=DEFAULT_DATA); p.add_argument('--force', action='store_true', help='download again even if files exist'); p.add_argument('--plan', action='store_true', help='only print what would be downloaded')
-    p = sub.add_parser('prepare'); p.add_argument('case'); p.add_argument('--work-dir', type=Path, default=DEFAULT_WORK); p.add_argument('--data-root', type=Path, default=DEFAULT_DATA); p.add_argument('--raw-data', type=Path); p.add_argument('--output', type=Path); p.add_argument('--attempt-anyway', action='store_true', help='run the builder even if locked inputs are missing'); p.add_argument('--builder-args', dest='extra', nargs=argparse.REMAINDER, default=[])
+    p = sub.add_parser('prepare'); p.add_argument('case'); p.add_argument('--work-dir', type=Path, default=DEFAULT_WORK); p.add_argument('--data-root', type=Path, default=DEFAULT_DATA); p.add_argument('--raw-data', type=Path); p.add_argument('--output', type=Path); p.add_argument('--builder-args', dest='extra', nargs=argparse.REMAINDER, default=[])
     mode = p.add_mutually_exclusive_group(); mode.add_argument('--execute', action='store_true'); mode.add_argument('--plan', action='store_true')
     p = sub.add_parser('verify', help='Compare a rebuilt package with the release'); p.add_argument('case'); p.add_argument('--work-dir', type=Path, default=DEFAULT_WORK); p.add_argument('--package-dir', type=Path); p.add_argument('--no-check', action='store_true', help='skip the offline run.mjs check')
-    p = sub.add_parser('reconstruct', help='fetch + prepare + verify in one step'); p.add_argument('case', help='001..050, a comma-separated list, or all'); p.add_argument('--work-dir', type=Path, default=DEFAULT_WORK); p.add_argument('--data-root', type=Path, default=DEFAULT_DATA); p.add_argument('--skip-fetch', action='store_true'); p.add_argument('--attempt-anyway', action='store_true'); p.add_argument('--no-check', action='store_true')
+    p = sub.add_parser('reconstruct', help='fetch + prepare + verify in one step'); p.add_argument('case', help='001..050, a comma-separated list, or all'); p.add_argument('--work-dir', type=Path, default=DEFAULT_WORK); p.add_argument('--data-root', type=Path, default=DEFAULT_DATA); p.add_argument('--skip-fetch', action='store_true'); p.add_argument('--no-check', action='store_true')
     p = sub.add_parser('prompt', help='Print the exact message the evaluated agent receives')
     p.add_argument('case'); p.add_argument('--package', choices=PACKAGE_PROMPTS, default='ambig')
     p.add_argument('--condition', choices=CONDITIONS, default='none');

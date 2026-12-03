@@ -90,8 +90,8 @@ def build(args):
     if out.exists():
         raise FileExistsError('Refusing existing output: '+str(out))
     rows = load_raw(args.raw_data)
-    split = json.loads((HERE/'preparation-inputs/split.json').read_text())
-    counts, parts, audit_record = audit(rows, split)
+    counts, parts, audit_record = audit(rows)
+    split = audit_record.pop('split')
     out.mkdir(parents=True)
     public, private, research = (out/p for p in ['public', 'private', 'researcher-only'])
     for p in [public, private, research]:

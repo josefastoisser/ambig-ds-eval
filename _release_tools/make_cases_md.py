@@ -5,8 +5,6 @@ import json
 ROOT = Path(__file__).resolve().parents[1]
 cases = [json.loads(l) for l in (ROOT / 'cases.jsonl').open()]
 access = json.loads((ROOT / 'data_access.json').read_text())
-locked = {d['case_number']: len(d['missing_locked_materials'])
-          for d in json.loads((ROOT / 'preparation_dependencies.json').read_text())}
 ROUTES = {'kaggle_competition': 'Kaggle competition', 'kaggle_dataset': 'Kaggle dataset',
           'http': 'public download', 'pinned_receipts': 'organizer GitHub repositories'}
 
@@ -18,8 +16,6 @@ for c in cases:
     if c['source_version_change']:
         source += ', public replacement for a closed course source'
     status = 'rebuilt and verified' if c['verified_rebuild'] else 'not yet verified (data still downloading)'
-    if locked[n]:
-        status += f'; needs {locked[n]} file not in this release'
     rows.append(f"| {n:03d} | {c['name']} | {source} | {status} |")
 
 verified = sum(c['verified_rebuild'] for c in cases)

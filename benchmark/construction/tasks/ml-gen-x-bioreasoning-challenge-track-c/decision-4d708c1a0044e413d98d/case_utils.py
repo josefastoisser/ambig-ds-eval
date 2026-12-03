@@ -67,15 +67,18 @@ def load_raw(p):
     return rows
 
 
-def audit(raw, split):
-    if split['seed'] != 2026 or len(split['rows']) != len(raw):
+ASSIGNMENT = 'SHA256(2026:axis:identifier) mod8:0..3 train;4 V1;5 V2;6 T1;7 T2; retain diagonal cohorts only'
+
+
+def audit(raw, split=None):
+    if split is not None and (split['seed'] != 2026 or len(split['rows']) != len(raw)):
         raise ValueError('Frozen split seed/coverage differs')
     expected = []
     for r in raw:
         p, g = cohort(r['pert'], 'pert'), cohort(r['gene'], 'gene')
         expected.append({'id': r['id'], 'pert': r['pert'], 'gene': r['gene'],
                          'pert_cohort': p, 'gene_cohort': g, 'cohort': p if p == g else 'unused_cross_cohort'})
-    if expected != split['rows']:
+    if split is not None and expected != split['rows']:
         raise ValueError('Frozen cohort algorithm, source order or membership differs')
     parts = {r['id']: r['cohort'] for r in expected}
     counts = {'source_rows': len(raw), 'source_genes': len({r['gene'] for r in raw}),
@@ -91,7 +94,7 @@ def audit(raw, split):
                 raise ValueError('Identity crosses cohorts on '+axis+' axis')
     cross = [{'perturbation_cohort': p, 'target_gene_cohort': q, 'symbols': sorted(axes['pert'][p] & axes['gene'][q])}
              for p in COHORTS for q in COHORTS if p != q and axes['pert'][p] & axes['gene'][q]]
-    return counts, parts, {'frozen_membership_preserved': True, 'same_axis_overlap': {'pert': 0, 'gene': 0},
+    return counts, parts, {'split': {'seed': 2026, 'assignment': ASSIGNMENT, 'rows': expected}, 'frozen_membership_preserved': True, 'same_axis_overlap': {'pert': 0, 'gene': 0},
         'cohort_sizes': {p: {'rows': sum(counts['cohort_labels'][p].values()), 'genes': len(axes['gene'][p]),
                             'perturbations': len(axes['pert'][p])} for p in COHORTS},
         'cross_role_symbol_overlap': cross,

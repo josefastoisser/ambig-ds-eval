@@ -127,29 +127,10 @@ class Verification(unittest.TestCase):
 
 
 class PrepareAndDoctor(unittest.TestCase):
-    def test_prepare_stops_when_locked_inputs_are_missing(self):
-        work = Path(tempfile.mkdtemp()); self.addCleanup(shutil.rmtree, work, True)
-        args = argparse.Namespace(case='029', work_dir=work, data_root=work / 'data', raw_data=None, output=None,
-                                  extra=[], execute=True, plan=False, attempt_anyway=False)
-        with mock.patch.object(release, 'LOCKED_INPUT_DIRS', [work / 'no-locked-inputs']):
-            result, output = quiet(release.prepare, args)
-        self.assertIsInstance(result, SystemExit)
-        self.assertIn('locked inputs are missing', str(result))
-
-    def test_prepare_finds_locked_inputs_in_a_folder(self):
-        folder = Path(tempfile.mkdtemp()); self.addCleanup(shutil.rmtree, folder, True)
-        with mock.patch.object(release, 'LOCKED_INPUT_DIRS', [folder]):
-            needed = release.missing_materials(29)
-            self.assertTrue(needed)
-            for relative in needed:
-                (folder / '029' / relative).parent.mkdir(parents=True, exist_ok=True)
-                (folder / '029' / relative).write_text('x')
-            self.assertEqual(release.missing_materials(29), [])
-
     def test_prepare_asks_for_fetch_when_data_is_absent(self):
         work = Path(tempfile.mkdtemp()); self.addCleanup(shutil.rmtree, work, True)
         args = argparse.Namespace(case='040', work_dir=work / 'w', data_root=work / 'data', raw_data=None, output=None,
-                                  extra=[], execute=True, plan=False, attempt_anyway=False)
+                                  extra=[], execute=True, plan=False)
         result, _ = quiet(release.prepare, args)
         self.assertIsInstance(result, SystemExit)
         self.assertIn('release.py fetch 040', str(result))
@@ -163,7 +144,7 @@ class PrepareAndDoctor(unittest.TestCase):
     def test_reconstruct_reports_manual_step_and_continues(self):
         work = Path(tempfile.mkdtemp()); self.addCleanup(shutil.rmtree, work, True)
         args = argparse.Namespace(case='006,040', work_dir=work / 'w', data_root=work / 'data', skip_fetch=False,
-                                  attempt_anyway=False, no_check=True)
+                                  no_check=True)
         failing = {'x': ('failed', 'accept the rules')}
         with mock.patch.object(release, 'acquire', return_value=failing):
             result, output = quiet(release.reconstruct, args)

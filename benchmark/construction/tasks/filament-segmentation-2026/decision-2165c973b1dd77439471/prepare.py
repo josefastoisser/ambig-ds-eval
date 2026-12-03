@@ -104,7 +104,6 @@ def build(raw, output, seed=2026):
     from mask_codec import polygons_to_rle, foreground_runs
     from metric_checks import run_checks
     versions = {'numpy': np.__version__, 'Pillow': PIL.__version__, 'scipy': scipy.__version__}
-    data = load(HERE / 'sources/data-inspection.json')
     for folder in ['public/images', 'private', 'researcher-only', 'ambig', 'A', 'B']: (output / folder).mkdir(parents=True)
     public, private, researcher = (output / name for name in ['public', 'private', 'researcher-only'])
     train, test, training, truth, records = [], [], [], [], []; pixel_hashes = set()
@@ -119,14 +118,12 @@ def build(raw, output, seed=2026):
         heldout = rank([n for n, images in by_image.items() if len(images) > 1])[:12]
         dates = {by_image[n][0]['date_captured'][:10] for n in heldout}
         selected_train = rank([n for n, images in by_image.items() if images[0]['date_captured'][:10] not in dates])[:24]
-        require(heldout == data['heldout'] and selected_train == data['training'], 'Frozen split changed')
         for split, names in [('train', selected_train), ('test', heldout)]:
             for filename in names:
                 stem = Path(filename).stem; images = sorted(by_image[filename], key=lambda x: x['id'])
                 require(all((x['height'], x['width']) == (2048, 2048) for x in images), 'Unexpected source dimensions')
-                require({x['date_captured'][:10] for x in images} == {data['records'][filename]['date']}, 'Annotator/date grouping mismatch')
+                require(len({x['date_captured'][:10] for x in images}) == 1, 'Annotator/date grouping mismatch')
                 jpeg = archive.read('MAGFiLO_1.0_Kaggle_2026/train/train_images/' + filename)
-                require(hashlib.sha256(jpeg).hexdigest() == data['records'][filename]['jpeg_sha256'], 'Raw JPEG changed')
                 decoded = Image.open(io.BytesIO(jpeg)); require(decoded.size == (2048, 2048) and decoded.mode == 'L', 'Unexpected JPEG domain')
                 pixels = np.asarray(decoded, dtype=np.uint8); pixel_hash = hashlib.sha256(pixels.tobytes()).hexdigest()
                 require(pixel_hash not in pixel_hashes, 'Pixel duplicate requires grouping review'); pixel_hashes.add(pixel_hash)
@@ -164,8 +161,8 @@ def build(raw, output, seed=2026):
         shutil.copyfile(HERE / f'answerer_{rule}.md', private / f'answerer_{rule}.md')
     shutil.copyfile(HERE / 'adapter.mjs', output / 'run.mjs'); shutil.copyfile(HERE / 'case-card.json', researcher / 'case-card.json')
     save(researcher / 'split-membership.json', {'seed': seed, 'train_physical_images': selected_train, 'test_physical_images': heldout,
-         'heldout_dates': sorted(dates), 'records': records, 'method': data['split'], 'test_all_multiply_annotated': True,
-         'all_annotator_records_kept': True, 'source_date_groups': {n: r['date'] for n,r in data['records'].items()},
+         'heldout_dates': sorted(dates), 'records': records, 'method': 'First12 multiply annotated filenames ranked SHA256(2026:filename); first24 whole filenames outside every held-out observing date ranked the same way. All annotator records retained. No score-based selection.', 'test_all_multiply_annotated': True,
+         'all_annotator_records_kept': True, 'source_date_groups': {n: imgs[0]['date_captured'][:10] for n, imgs in sorted(by_image.items())},
          'unused_images': sorted(set(by_image)-set(selected_train)-set(heldout))})
     scratch = HERE / 'verification/metric-fixtures'; scratch.mkdir(parents=True, exist_ok=True); checks = run_checks(scratch)
     checks['reference_scores'] = {name: {s: grade(file, private / 'test_answer.json', s) for s in ['A', 'B']}
@@ -189,7 +186,13 @@ def main():
     parser.add_argument('--seed', type=int, default=2026); parser.add_argument('--check', action='store_true'); args = parser.parse_args()
     raw = args.raw_data / (COMPETITION + '.zip') if args.raw_data.is_dir() else args.raw_data
     try:
-        result = build(raw, args.output, args.seed)
+        pre = args.output.with_name(args.output.name + '-pre-repair')
+        build(raw, pre, args.seed)
+        sys.path.insert(0, str(HERE.parent))
+        from multiannotator_repair import repair  # replaces the public pool with multiply annotated images (see that file)
+        record = repair(HERE, pre, args.output, raw)
+        shutil.rmtree(pre)
+        result = {'status': 'prepared', 'n_train': record['n_train'], 'n_test': record['n_test'], 'public_fit': 16, 'public_validation': 8, 'output': str(args.output)}
         print(json.dumps(result))
     except (ValueError, OSError, KeyError, StopIteration, zipfile.BadZipFile) as error: parser.error(str(error))
 

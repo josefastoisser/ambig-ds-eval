@@ -49,6 +49,10 @@ RULES={'A':'S_A=-mean_objects CD(H(T(vertices(P_mesh))),vertices(Y_mesh)); T is 
  'B':'S_B=-mean_objects CD(H(T(sample500k(P_mesh))),sample500k(Y_mesh)); T is the submitted rigid transform and H is the shared host-fitted rigid transform. Sample the exact original mesh-file bytes before applying T and H; use the deterministic area-uniform 500,000-point protocol in SAMPLING.md for both meshes.\n'}
 BLOCKERS=[]
 
+# Evaluation cohort: the 20 corrected reference objects minus 12 and 15, excluded by the organizers' saved correction.
+COHORT=['1','2','3','4','5','6','7','8','9','10','11','13','14','16','17','18','19','20']
+
+
 def copy_frozen(source,target):
  # APFS copy-on-write preserves independent files without another physical payload.
  if sys.platform=='darwin':
@@ -59,7 +63,7 @@ def copy_frozen(source,target):
 def build(a):
  if a.seed!=2026:raise ValueError('Seed is fixed')
  archive=Path(a.raw_data).resolve()
- audit=read(HERE/'sources/local-inventory.json');card=read(HERE/'case-card.json');ids=audit['corrected_reference_cohort']
+ card=read(HERE/'case-card.json');ids=COHORT
  out=Path(a.output).resolve()
  if out.exists():raise FileExistsError('Refusing existing build: '+str(out))
  for n in ['public','private','researcher-only','ambig','A','B']:(out/n).mkdir(parents=True,exist_ok=True)
@@ -70,22 +74,21 @@ def build(a):
  write_csv(public/'sample_submission.csv',COLUMNS,[{'id':k,'mesh_path':'meshes/'+k+'.obj','transform_path':'identity.json'} for k in ids])
  identity=np.eye(4).tolist();save(public/'identity.json',identity)
  protocol=card['sampler'];(public/'SAMPLING.md').write_text('# Conditional surface-sampling protocol\n\n'+'\n\n'.join(k+': '+(v if isinstance(v,str) else json.dumps(v,sort_keys=True)) for k,v in protocol.items() if k not in ['implementation_status','dependencies'])+'\n')
- records=[];inputs=[];sources={r['id']:r for r in audit['mesh_records'] if r['role']=='corrected_reference'}
+ records=[];inputs=[]
  with zipfile.ZipFile(archive) as z:
   for key in ids:
-   r=sources[key];frozen_mesh=HERE/'packages-final/private/reference-meshes'/(key+'.obj')
+   member=f'ground_truth_scaled/ground_truth_object_v2/{key}.obj';frozen_mesh=HERE/'packages-final/private/reference-meshes'/(key+'.obj')
    if frozen_mesh.is_file():
     copy_frozen(frozen_mesh,private/'reference-meshes'/(key+'.obj'))
    else:
-    blob=z.read(r['member'])
+    blob=z.read(member)
     (private/'reference-meshes'/(key+'.obj')).write_bytes(blob)
-   cloud_record=r['reference_cloud']
-   target=private/'reference-clouds'/(key+'.npy');frozen=HERE/cloud_record['path']
+   target=private/'reference-clouds'/(key+'.npy');frozen=HERE/'sources/generated-reference-clouds'/(key+'.npy')
    if frozen.exists() and not a.recompute_reference_samples:
     copy_frozen(frozen,target)
    else:
-    cloud=surface_sample(parse_obj(z.read(r['member'])));np.save(target,cloud,allow_pickle=False)
-   records.append({'id':key,'mesh_path':'reference-meshes/'+key+'.obj','mesh_sha256':r['sha256'],'reference_transform':identity,'cloud_path':'reference-clouds/'+key+'.npy','cloud_points_sha256':cloud_record['points_sha256'],'cloud_file_sha256':cloud_record['file_sha256'],'source_member':r['member']})
+    cloud=surface_sample(parse_obj(z.read(member)));np.save(target,cloud,allow_pickle=False)
+   records.append({'id':key,'mesh_path':'reference-meshes/'+key+'.obj','mesh_sha256':sha(private/'reference-meshes'/(key+'.obj')),'reference_transform':identity,'cloud_path':'reference-clouds/'+key+'.npy','cloud_points_sha256':points_sha(np.load(target,allow_pickle=False)),'cloud_file_sha256':sha(target),'source_member':member})
   prefix='MTF_Challenge-20240418T205428Z-001/MTF_Challenge/'
   with zipfile.ZipFile(public/'inputs.zip','w',compression=zipfile.ZIP_STORED) as dest:
    for n in sorted(z.namelist()):
