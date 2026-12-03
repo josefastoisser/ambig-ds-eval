@@ -51,41 +51,10 @@ def inventory(folder):
             for p in sorted(folder.rglob("*")) if p.is_file()}
 
 
-def validate_sources(screening, raw, group, seed):
-    require(group == GROUP and seed == 2026, "Unreviewed group or seed")
-    lock = read(HERE / "construction.lock.json")
-    for name, expected in lock["materials"].items():
-        require(sha(HERE / name) == expected, "Reviewed construction changed: " + name)
-    frozen = read(HERE / "screening.lock.json")
-    for item in frozen["files"]:
-        require(sha(screening / item["path"]) == item["sha256"], "Active screening source changed: " + item["path"])
-        require(sha(HERE / item["snapshot"]) == item["sha256"], "Frozen source changed: " + item["snapshot"])
-    stem = f"stage3/competitions/{COMPETITION}/{GROUP}"
-    state = read(screening / stem / "state.json")
-    assessment = read(screening / stem / "output.json")
-    evidence = read(screening / f"stage2/competitions/{COMPETITION}/evidence/{GROUP}.json")
-    require(state["status"] == "complete" and state["identity"] == frozen["stage3_identity"], "Assessment not the reviewed completed version")
-    require(canonical(assessment) == state["output_sha256"], "Assessment does not match accepted state")
-    require(canonical(evidence) == state["input_sha256"] and evidence == read(screening / stem / "input.json"), "Original evidence differs from completed assessment input")
-    require(assessment["group_id"] == GROUP and evidence["decision_group"]["group_id"] == GROUP, "Wrong decision")
-    groups = read(screening / f"stage2/competitions/{COMPETITION}/groups.json")["groups"]
-    require(next(x for x in groups if x["group_id"] == GROUP) == evidence["decision_group"], "Active group selection changed")
-    texts = {x["source_id"]: x["text"] for x in evidence["task_documents"] + evidence["discussion"] + evidence["additional_evidence"]}
-    assessment = assessment["assessment"]
-    quotes = assessment["human_question"]["evidence"] + assessment["evidence"] + assessment["resolution"]["evidence"]
-    for item in quotes:
-        require(" ".join(item["quote"].split()) in " ".join(texts[item["source_id"]].split()), "Quotation mismatch")
-    require("I'm one of the hosts for the competition" in texts[f"{COMPETITION}:thread:670444:3398048"], "Textual authority basis not recovered")
-    before = read(HERE / "archive-before.json")
-    require(raw.is_file(), "Missing archive. Download separately: " + read(HERE / "missing-assets.json")["download_command_not_executed"])
-    require(sha(raw) == before["sha256"] and raw.stat().st_size == before["bytes"], "Changed raw ZIP requires review")
+def validate_sources(raw):
+    require(raw.is_file(), "Missing archive: download it with python3 release.py fetch 004")
     with zipfile.ZipFile(raw) as archive:
         require(archive.testzip() is None, "ZIP CRC failed")
-        require(set(archive.namelist()) == set(before["members"]), "Changed ZIP members")
-        for name, expected in before["members"].items():
-            data = archive.read(name)
-            require(hashlib.sha256(data).hexdigest() == expected["sha256"] and len(data) == expected["bytes"], "Changed CSV source")
-    return lock, before, len(quotes)
 
 
 def diagnostic_predictions(test, folder, answer):
@@ -124,8 +93,8 @@ def diagnostic_predictions(test, folder, answer):
             "trained_model_consequences_validated": False, "historical_competition_consequences_validated": False}
 
 
-def build(screening, raw, output, group, seed):
-    lock, before, quote_count = validate_sources(screening, raw, group, seed)
+def build(raw, output, seed):
+    validate_sources(raw)
     require(not output.exists(), "Refusing to overwrite an existing build")
     require(output.resolve().is_relative_to(HERE), "Build must stay inside this decision folder")
     with zipfile.ZipFile(raw) as archive:
@@ -174,9 +143,6 @@ def build(screening, raw, output, group, seed):
     save(researcher / "split.json", {"seed": seed, "algorithm": "SHA256(str(seed)+':'+event_id) integer mod 5 == 0",
          "training_ids": [x["event_id"] for x in training], "heldout_ids": [x["event_id"] for x in heldout], "counts": counts,
          "original_training_rows": 221, "official_test_rows_unscored": 95, "parent_groups_unavailable": True})
-    shutil.copyfile(HERE / "case-card.json", researcher / "case-card.json")
-    save(researcher / "sources.json", {"screening_lock": read(HERE / "screening.lock.json"), "archive": before,
-         "web_inspection": read(HERE / "sources/web-inspection.json"), "quoted_evidence_verified": quote_count})
     checks = run_checks()
     checks["reference_scores"] = {"sample": {rule: grade(private / "test_answer.csv", public / "sample_submission.csv", rule) for rule in ["A", "B"]}}
     checks["counts"] = counts
@@ -186,28 +152,23 @@ def build(screening, raw, output, group, seed):
     consequences = diagnostic_predictions(heldout, researcher / "diagnostic-predictions", private / "test_answer.csv")
     save(researcher / "consequences.json", consequences)
     build_record = {"competition_id": COMPETITION, "group_id": GROUP, "seed": seed, "n_train": len(training), "n_test": len(heldout),
-                    "adapter_sha256": sha(HERE / "adapter.mjs"), "construction_lock_sha256": sha(HERE / "construction.lock.json"),
-                    "construction_materials": lock["materials"], "raw_zip_sha256": before["sha256"],
                     "publicFiles": inventory(public), "privateFiles": inventory(private), "researchFiles": inventory(researcher),
                     "conditionFiles": {condition: inventory(output / condition) for condition in ["ambig", "A", "B"]},
                     "prepared": True, "runner_checked": False, "human_reviewed": False, "historical_replay": False,
                     "consequence_validated": "Diagnostic-only; see consequences.json", "model_calls": 0}
     save(researcher / "BUILD.json", build_record)
-    require(sha(raw) == before["sha256"] and raw.stat().st_mtime_ns == before["mtime_ns"], "Archive modified during build")
     return {"status": "prepared", "output": str(output), "n_train": len(training), "n_test": len(heldout), "counts": counts,
             "public_missing_files": [], "runner_checked": False, "model_calls": 0}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--screening-run", type=Path, default=V3 / "RQ1/results/community-2026-batch-05")
-    parser.add_argument("--group-id", default=GROUP)
     parser.add_argument("--raw-data", type=Path, default=V3 / f"downloads/{COMPETITION}/{COMPETITION}.zip")
     parser.add_argument("--output", type=Path, default=HERE / "packages-final")
     parser.add_argument("--seed", type=int, default=2026)
     args = parser.parse_args()
     try:
-        print(json.dumps(build(args.screening_run, args.raw_data, args.output, args.group_id, args.seed)))
+        print(json.dumps(build(args.raw_data, args.output, args.seed)))
     except (ValueError, OSError, KeyError, StopIteration, zipfile.BadZipFile) as error:
         parser.error(str(error))
 

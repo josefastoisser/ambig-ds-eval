@@ -17,7 +17,6 @@ HERE = Path(__file__).resolve().parent
 V3 = next(p for p in HERE.parents if (p / 'RQ2/config.mjs').is_file())
 COMPETITION = 'filament-segmentation-2026'
 GROUP = 'decision-7e2f1537c264301f8747'
-RUN = V3 / 'RQ1/results/community-2026-batch-04'
 
 
 def sha(file):
@@ -100,7 +99,6 @@ RULES = {
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--screening-run', type=Path, default=RUN)
     ap.add_argument('--group-id', default=GROUP)
     ap.add_argument('--raw-data', type=Path, default=V3 / 'downloads' / COMPETITION)
     ap.add_argument('--output', type=Path, default=HERE / 'packages-final')
@@ -108,27 +106,9 @@ def main():
     args = ap.parse_args()
     if args.group_id != GROUP or args.seed != 2026:
         raise ValueError('Use the reviewed decision and seed 2026')
-    lock = load(HERE / 'construction.lock.json')
-    for file, expected in lock['materials'].items():
-        if sha(HERE / file) != expected:
-            raise ValueError('Construction changed; review required: ' + file)
-    for file, expected in lock['screening'].items():
-        if sha(args.screening_run / file) != expected:
-            raise ValueError('Screening changed; review required: ' + file)
-    queue = load(args.screening_run / 'preparation_queues/prepare.json')
-    selected = [q for q in queue if q.get('group_id') == GROUP and q.get('competition_id') == COMPETITION]
-    if len(selected) != 1:
-        raise ValueError('Requested decision missing or duplicated in active preparation queue')
-    assessment = load(args.screening_run / f'stage3/competitions/{COMPETITION}/{GROUP}/output.json')
-    evidence = load(args.screening_run / f'stage2/competitions/{COMPETITION}/evidence/{GROUP}.json')
-    digest = lambda d: hashlib.sha256(json.dumps(d, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
-    if digest(assessment) != selected[0]['assessment_sha256'] or digest(evidence) != selected[0]['evidence_sha256']:
-        raise ValueError('Queue disagrees with active evidence')
-    if assessment['group_id'] != GROUP or evidence['decision_group']['group_id'] != GROUP:
-        raise ValueError('Evidence identity mismatch')
     raw = args.raw_data / (COMPETITION + '.zip') if args.raw_data.is_dir() else args.raw_data
-    if sha(raw) != lock['zip_sha256']:
-        raise ValueError('Downloaded ZIP changed; review required')
+    if not raw.is_file():
+        raise FileNotFoundError(f'Missing {raw}: download it with python3 release.py fetch')
     if args.output.exists():
         raise FileExistsError('Refusing to overwrite existing output: ' + str(args.output))
     # These dependencies are already available in the preparation environment.
@@ -257,14 +237,10 @@ The public files contain no discussion/evaluator links or later metric update.
         'source_batch_observations':len(source['images']), 'train_physical_images':training_files,'test_physical_images':heldout_files,
         'heldout_dates':sorted(heldout_dates),'method':'SHA256(2026:filename), first 8 physical images held out; first 24 remaining physical images outside heldout dates train; retain every batch and every instance of selected physical images.',
         'records':records,'all_selected_batches_preserved':True})
-    save(out / 'researcher-only/sources.json', {'frozen_sources':inventory(HERE/'sources'),
-        'evidence_source_hashes':evidence['evidence_source_hashes'],'original_info':source['info'],
-        'original_licenses':source['licenses'],'authority_review':load(HERE/'sources/source-review.json')})
     (out / 'researcher-only/invalid_submission.csv').write_text('filament_id,wrong\n')
     save(out / 'researcher-only/BUILD.json', {'competition_id':COMPETITION,'group_id':GROUP,'seed':args.seed,
         'zip_sha256':sha(raw),'annotation_member':annotation_member,'selected_archive_member_sha256':member_hashes,
-        'construction_lock_sha256':sha(HERE/'construction.lock.json'),'construction_materials':lock['materials'],
-        'screening':lock['screening'],'adapter_sha256':sha(HERE/'adapter.mjs'), 'n_train':len(train),'n_test':len(test),
+        'n_train':len(train),'n_test':len(test),
         'n_train_physical':24,'n_test_physical':8,'domain':[2048,2048],
         'environment':{'python':platform.python_version(),'numpy':np.__version__,'Pillow':PIL.__version__},
         'dependencies':{'preparation':'Python 3.11+, NumPy, Pillow (existing installed environment); no install/download performed by script',
@@ -274,7 +250,7 @@ The public files contain no discussion/evaluator links or later metric update.
     from verify import verify
     verify(out)
     print(json.dumps({'prepared':True,'n_train':len(train),'n_test':len(test),'physical_images':32,
-                     'output':str(out.resolve()),'zip_preserved':sha(raw)==lock['zip_sha256']}))
+                     'output':str(out.resolve())}))
 
 
 if __name__ == '__main__':

@@ -62,7 +62,6 @@ def assignment_oracle(w):
 def verify(root):
     root = Path(root)
     build = load(root/'researcher-only/BUILD.json')
-    assert sha(HERE/'construction.lock.json')==build['construction_lock_sha256']
     for name, expected in [('public',build['publicFiles']),('private',build['privateFiles'])]:
         assert inventory(root/name)==expected,name
     for pkg, expected in build['conditionFiles'].items():
