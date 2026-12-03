@@ -41,6 +41,11 @@ def main():
             failures.append({'check': 'builder_present', 'case': case['case_number']})
         counts['builders'] += 1
 
+    # every extra fetch script a source names must exist
+    for source_id, source in json.loads((ROOT / 'data_access.json').read_text()).items():
+        if source.get('extra_fetch') and not (ROOT / source['extra_fetch']).is_file():
+            failures.append({'check': 'extra_fetch_missing', 'source': source_id})
+
     # syntax
     captured = []
     for path in ROOT.rglob('*.py'):
