@@ -827,3 +827,4 @@
 {"public": "benchmark/construction/tasks/filament-segmentation-2026/decision-10cd430272ebb855a251/sources/maskApi.h", "restoration": "Ambig-DS-v3/RQ1/dataset/filament-segmentation-2026/decision-10cd430272ebb855a251/sources/maskApi.h"}
 {"public": "benchmark/construction/tasks/filament-segmentation-2026/decision-7e2f1537c264301f8747/sources/maskApi.h", "restoration": "Ambig-DS-v3/RQ1/dataset/filament-segmentation-2026/decision-7e2f1537c264301f8747/sources/maskApi.h"}
 {"public": "benchmark/construction/tasks/filament-segmentation-2026/decision-ea7f0b6368070c3af655/sources/maskApi.h", "restoration": "Ambig-DS-v3/RQ1/dataset/filament-segmentation-2026/decision-ea7f0b6368070c3af655/sources/maskApi.h"}
+{"public": "benchmark/construction/tasks/alt-score-data-science-competition/research-altscore-rmse-mae-20261022-v2/features.py", "restoration": "Ambig-DS-v3/RQ1/dataset/alt-score-data-science-competition/research-altscore-rmse-mae-20261022-v2/features.py"}

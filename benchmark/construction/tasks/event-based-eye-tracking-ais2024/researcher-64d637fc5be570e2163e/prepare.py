@@ -37,7 +37,11 @@ def main():
  output=a.output.resolve();competition=HERE.parent.resolve()
  if not output.is_relative_to(competition):ap.error('Generated work must stay inside this competition directory')
  if output.exists() and any(output.iterdir()):raise ValueError('Refusing to overwrite an existing build; choose a fresh temporary output')
- inv=json.loads((HERE/'local-data-inventory.json').read_text());raw=a.raw_data.resolve()
+ raw=a.raw_data.resolve();inv={'recordings':[]}
+ for split in ['train','test']:
+  for d in sorted((raw/'event_data/event_data'/split).iterdir(),key=lambda d:tuple(map(int,d.name.split('_')))):
+   n=len((d/('label.txt' if split=='train' else 'label_zeros.txt')).read_text().splitlines())
+   inv['recordings'].append({'recording_id':d.name,'subject_group':d.name.split('_')[0],'session_component':d.name.split('_')[1],'official_split':split,'labels_20hz':len(range(0,n,5))})
  card=json.loads((HERE/'case-card.json').read_text());prompts=json.loads((HERE/'prompts.json').read_text())
  for d in ['public/events','public/counts','public/labels100hz','private','researcher-only','ambig','A','B']:(output/d).mkdir(parents=True,exist_ok=True)
  public=output/'public';private=output/'private';research=output/'researcher-only'
@@ -89,7 +93,7 @@ def main():
  save(research/'checks.json',checks);save(research/'split.json',{'subjects':partitions,'recordings':split_records,'tail_event_counts':tails})
  card['readiness']['prepared']=True;save(research/'data-inventory.json',inv)
  save(research/'consequences.json',{'status':'pending','consequence_validated':False,'reason':'No verified strong tracker prediction bank exists locally for the frozen cohort. Modest shared baselines and smoothing are feasibility diagnostics only; see separately dated case verification outputs. No reversal has been manufactured.','proposed_study':card['consequence_policy'],'downstream_motivations':card['downstream_motivations']})
- build={'schema':'eye-priority-v1','group_id':GROUP,'original_group_id':None,'ready':True,'blockers':[],'n_test':len(truth),'seed':2026,'publicFiles':inventory(public),'privateFiles':inventory(private),'conditionFiles':{p:inventory(output/p) for p in ['ambig','A','B']},'researcherFiles':inventory(research),'versions':{'python':platform.python_version(),'numpy':np.__version__,'h5py':h5py.__version__,'hdf5':h5py.version.hdf5_version,'zlib':zlib.ZLIB_RUNTIME_VERSION},'raw_archive_sha256':inv['archive']['sha256'],'runtime_dependencies':'Grading: Python standard library only. Preparation: requirements-prepare.txt. Agent HDF5 loading needs h5py; precomputed count inputs need NumPy only.','no_model_calls':True}
+ build={'schema':'eye-priority-v1','group_id':GROUP,'original_group_id':None,'ready':True,'blockers':[],'n_test':len(truth),'seed':2026,'publicFiles':inventory(public),'privateFiles':inventory(private),'conditionFiles':{p:inventory(output/p) for p in ['ambig','A','B']},'researcherFiles':inventory(research),'versions':{'python':platform.python_version(),'numpy':np.__version__,'h5py':h5py.__version__,'hdf5':h5py.version.hdf5_version,'zlib':zlib.ZLIB_RUNTIME_VERSION},'runtime_dependencies':'Grading: Python standard library only. Preparation: requirements-prepare.txt. Agent HDF5 loading needs h5py; precomputed count inputs need NumPy only.','no_model_calls':True}
  save(research/'BUILD.json',build)
  print(json.dumps({'output':str(output),'prepared':True,'rows':checks['rows'],'sample_expected':sample_scores,'public_bytes':sum(x['bytes'] for x in build['publicFiles'].values()),'versions':build['versions']}))
 if __name__=='__main__':main()

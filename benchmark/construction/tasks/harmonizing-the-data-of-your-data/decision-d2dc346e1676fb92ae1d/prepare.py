@@ -59,11 +59,10 @@ def main():
     p=argparse.ArgumentParser()
     p.add_argument('--raw-data',type=Path,default=RAW);p.add_argument('--output',type=Path,default=PAIR/'packages-final');p.add_argument('--seed',type=int,default=2026)
     a=p.parse_args();assert a.seed==2026
-    split=json.loads((PAIR/'preparation-inputs/split.json').read_text())
     raw=a.raw_data if a.raw_data.is_file() else a.raw_data/(COMP+'.zip')
     with zipfile.ZipFile(raw) as z:
         assert z.testzip() is None
-        data=load_dataset(z,split)
+        data=load_dataset(z);split=data['split']
         root=a.output.resolve()
         if root.exists():raise SystemExit('Refusing existing build: '+str(root))
         assert root.is_relative_to(PAIR),'Keep builds inside this decision'

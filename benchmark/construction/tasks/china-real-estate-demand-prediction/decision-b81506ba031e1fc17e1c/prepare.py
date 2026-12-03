@@ -94,8 +94,9 @@ def build(args):
         raise ValueError('Output must be a fresh package directory inside this competition')
     if out.exists():
         raise FileExistsError('Refusing existing output: '+str(out))
-    split = json.loads((HERE/'preparation-inputs/split.json').read_text())
-    panel, counts = load_panel(args.raw_data, split)
+    panel, counts = load_panel(args.raw_data)
+    split = {'rows': [{k: r[k] for k in ('id', 'month', 'sector', 'partition', 'reference_origin')} for r in panel],
+             'validation_origin': '2022-07', 'test_origin': '2023-07'}
     out.mkdir(parents=True)
     public, private, research = (out/p for p in ['public', 'private', 'researcher-only'])
     for p in [public, private, research]:

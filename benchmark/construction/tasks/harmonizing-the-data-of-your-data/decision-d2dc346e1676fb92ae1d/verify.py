@@ -66,7 +66,7 @@ def main():
                 q=w if n<=m else w.T
                 brute=max(sum(q[i,j] for i,j in enumerate(order)) for order in itertools.permutations(range(q.shape[1]),q.shape[0]))
                 assert abs(expected-brute)<1e-12
-    split=json.loads((PAIR/'preparation-inputs/split.json').read_text())
+    split=json.loads((root/'researcher-only/split.json').read_text())
     with zipfile.ZipFile(RAW/(COMP+'.zip')) as z:
         data=load_dataset(z,split)
         for pxd,member in data['members'].items():assert (root/'public/publications'/f'{pxd}.json').read_bytes()==z.read(member)

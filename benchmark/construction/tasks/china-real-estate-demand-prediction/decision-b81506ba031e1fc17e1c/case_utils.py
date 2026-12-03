@@ -65,7 +65,7 @@ def calendar_row(row):
     return {'id': row['id'], 'month': row['month'], 'sector': row['sector'], 'year': y, 'month_of_year': m}
 
 
-def load_panel(raw, split):
+def load_panel(raw, split=None):
     with zipfile.ZipFile(raw) as z:
         if z.testzip() is not None:
             raise ValueError('Corrupt raw archive')
@@ -96,7 +96,7 @@ def load_panel(raw, split):
         for sector in sectors:
             expected.append({'id': identifier(month, sector), 'month': month, 'sector': sector, 'partition': part,
                  'reference_origin': 'observed' if (month, sector) in amounts else 'source_documented_zero_for_missing_month_sector'})
-    if split != {'rows': expected, 'validation_origin': '2022-07', 'test_origin': '2023-07'}:
+    if split is not None and split != {'rows': expected, 'validation_origin': '2022-07', 'test_origin': '2023-07'}:
         raise ValueError('Changed frozen chronological membership/provenance')
     shifted = [str(int(r['id'][:4])-1)+r['id'][4:] for r in sample]
     if shifted != [r['id'] for r in expected if r['partition'] == 'test']:

@@ -37,9 +37,13 @@ def build(args):
  data=tables(archive);audit=read(HERE/'audit/grouping-audit.json')
  excluded=set(audit['fixed_prior_exclusions']);assert len(excluded)==16
  groups={}
- with (HERE/'audit/content-groups.jsonl').open() as f:
-  for line in f:
-   r=json.loads(line);groups[r['id']]=r
+ training_ids={r['id'] for r in data['train']}-excluded;evaluation_ids={r['id'] for r in data['valid']}
+ with zipfile.ZipFile(archive) as z:  # content-only split: normalized text hash, seed 2026, bucket 0 of 5 -> validation
+  for key in sorted(training_ids|evaluation_ids):
+   blob=z.read('competition_data_task2/texts/'+key)
+   identity=hashlib.sha256(' '.join(blob.decode('utf-8',errors='replace').casefold().split()).encode()).hexdigest()
+   split='evaluation_exposed' if key in evaluation_ids else ('validation' if int(hashlib.sha256(('2026:'+identity).encode()).hexdigest(),16)%5==0 else 'train')
+   groups[key]={'id':key,'source_split':'valid' if key in evaluation_ids else 'train','local_split':split,'byte_sha256':hashlib.sha256(blob).hexdigest(),'normalized_content_sha256':identity,'bytes':len(blob)}
  training=[r for r in data['train'] if r['id'] not in excluded];reference=data['valid']
  train=[r for r in training if groups[r['id']]['local_split']=='train']
  valid=[r for r in training if groups[r['id']]['local_split']=='validation']

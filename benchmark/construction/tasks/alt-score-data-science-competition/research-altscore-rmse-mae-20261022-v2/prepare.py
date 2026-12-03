@@ -18,6 +18,8 @@ def main():
  ap=argparse.ArgumentParser();ap.add_argument('--output',type=pathlib.Path,default=HERE/'packages-ready-20261022-v2');ap.add_argument('--seed',type=int,default=2026);args=ap.parse_args()
  if args.seed!=2026 or args.output.exists() or not args.output.resolve().is_relative_to(HERE):raise ValueError('Fresh case-local output and frozen seed required')
  raw=V3/'downloads/alt-score-data-science-competition'
+ if not all((HERE/'feature-cache-v2'/n).is_file() for n in ['cell_features.csv','mobility_grid_context.csv','split-membership.json']):
+  subprocess.run([sys.executable,str(HERE/'features.py')],check=True)  # deterministic: H3 features, res5-parent split, full mobility grid summary
  split=read(HERE/'feature-cache-v2/split-membership.json');mp={r['hex_id']:r['partition'] for r in split['members']};labels=rows(raw/'train.csv');assert len(mp)==len(labels)==510
  output=args.output
  for n in ['public','private','researcher-only','ambig','A','B']:(output/n).mkdir(parents=True)
