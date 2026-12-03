@@ -94,14 +94,14 @@ def main():
 
     # command plans for every case
     for number in [f'{n:03d}' for n in range(1, 51)]:
-        for verb in ['download', 'fetch', 'prepare', 'run']:
+        for verb in ['fetch', 'prepare', 'run']:
             extra = ['--condition', 'evaluation'] if verb == 'run' else []
             result = subprocess.run([sys.executable, '-B', str(ROOT / 'release.py'), verb, number, '--plan', *extra],
                                     capture_output=True, text=True, timeout=60)
             counts['plans'] += 1
             if result.returncode:
                 failures.append({'check': 'plan_command', 'case': number, 'command': verb, 'error': result.stderr[:500]})
-    result = subprocess.run([sys.executable, '-B', str(ROOT / 'release.py'), 'download', '001', '--plan', '--data-root', str(ROOT / 'data')],
+    result = subprocess.run([sys.executable, '-B', str(ROOT / 'release.py'), 'fetch', '001', '--plan', '--data-root', str(ROOT / 'data')],
                             capture_output=True, text=True, timeout=60)
     if result.returncode == 0 or 'outside the upload folder' not in result.stderr:
         failures.append({'check': 'external_data_boundary'})

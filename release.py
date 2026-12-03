@@ -359,19 +359,11 @@ def print_acquisition_summary(results):
     return not failed
 
 
-def download(args):
-    results = acquire(selected_sources(args.case), external(args.data_root), args.execute, args.extract)
-    if not args.execute:
-        print('\nPlan only. Accept any applicable rules yourself, configure the official CLI, then repeat with --execute. --extract retains ZIPs and extracts their members.')
-    elif not print_acquisition_summary(results):
-        sys.exit(2)
-
-
 def fetch(args):
     """Download and extract every source the selected cases need (idempotent)."""
     results = acquire(selected_sources(args.case), external(args.data_root), not args.plan, True, args.force)
     if args.plan:
-        print('\nPlan only. Drop --plan to download. Rules acceptance (Kaggle) is the one step that cannot be automated; see documents/MANUAL_STEPS.md.')
+        print('\nPlan only. Drop --plan to download. Rules acceptance (Kaggle) is the one step that cannot be automated; its link is printed when Kaggle refuses.')
     elif not print_acquisition_summary(results):
         sys.exit(2)
 
@@ -409,7 +401,7 @@ def prepare(args):
     if extra_inputs:
         print(f'Locked inputs: {len(extra_inputs) - len(missing)} of {len(extra_inputs)} found')
     if missing:
-        print(f'\nWARNING: this builder also needs {len(missing)} locked file(s) that were not found (see documents/PREPARATION_STATUS.md):')
+        print(f'\nWARNING: this builder also needs {len(missing)} locked file(s) that were not found:')
         for relative in missing[:5]:
             print('  -', relative)
         if len(missing) > 5:
@@ -544,10 +536,10 @@ def doctor(args):
             rules = source.get('rules_url') or source.get('source_url')
             add('ok', f'Case {n:03d}', f'{case["name"]}: source {case["source_id"]} ({source["kind"]}); terms/rules: {rules}')
             if case['source_version_change']:
-                add('warn', f'Case {n:03d}', 'uses a public replacement for a closed source; see documents/DATA_ACCESS.md')
+                add('warn', f'Case {n:03d}', 'uses a public replacement for a closed source; see documents/CASES.md')
             missing = missing_materials(n)
             if missing:
-                add('fail', f'Case {n:03d}', f'needs {len(missing)} locked file(s) not found in locked_inputs/ or ../ambig-ds-locked-inputs (documents/PREPARATION_STATUS.md)')
+                add('fail', f'Case {n:03d}', f'needs {len(missing)} locked file(s) not found in locked_inputs/ or ../ambig-ds-locked-inputs')
     marks = {'ok': '[ ok ]', 'warn': '[warn]', 'fail': '[FAIL]'}
     for status, name, detail in checks:
         print(f'{marks[status]} {name}: {detail}')
@@ -716,9 +708,6 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='command', required=True)
     sub.add_parser('list')
-    p = sub.add_parser('show'); p.add_argument('case')
-    p = sub.add_parser('download', help='Plan or run source downloads (see also: fetch)'); p.add_argument('case', help='001..050, a comma-separated list, or all'); p.add_argument('--data-root', type=Path, default=DEFAULT_DATA); p.add_argument('--extract', action='store_true')
-    mode = p.add_mutually_exclusive_group(); mode.add_argument('--execute', action='store_true'); mode.add_argument('--plan', action='store_true')
     p = sub.add_parser('doctor', help='Check this machine and explain what is missing'); p.add_argument('case', nargs='?', help='optional: one or more cases'); p.add_argument('--data-root', type=Path, default=DEFAULT_DATA)
     p = sub.add_parser('fetch', help='Download and extract the sources a case needs (safe to repeat)'); p.add_argument('case', help='001..050, a comma-separated list, or all'); p.add_argument('--data-root', type=Path, default=DEFAULT_DATA); p.add_argument('--force', action='store_true', help='download again even if files exist'); p.add_argument('--plan', action='store_true', help='only print what would be downloaded')
     p = sub.add_parser('prepare'); p.add_argument('case'); p.add_argument('--work-dir', type=Path, default=DEFAULT_WORK); p.add_argument('--data-root', type=Path, default=DEFAULT_DATA); p.add_argument('--raw-data', type=Path); p.add_argument('--output', type=Path); p.add_argument('--attempt-anyway', action='store_true', help='run the builder even if locked inputs are missing'); p.add_argument('--builder-args', dest='extra', nargs=argparse.REMAINDER, default=[])
@@ -741,8 +730,6 @@ def main():
     args = parser.parse_args()
     if args.command == 'list':
         for c in read_cases(): print(f"{c['case_number']:03d}\t{c['name']}\t{c['source_id']}")
-    elif args.command == 'show': print(json.dumps(get_case(args.case), indent=2, ensure_ascii=False))
-    elif args.command == 'download': download(args)
     elif args.command == 'doctor': doctor(args)
     elif args.command == 'fetch': fetch(args)
     elif args.command == 'verify': verify(args)

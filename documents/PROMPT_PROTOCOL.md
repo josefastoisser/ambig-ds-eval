@@ -40,7 +40,7 @@ python3 release.py prompt 006 --package ambig --condition evaluation
 
 ## Running a condition
 
-After preparing a case (see RECONSTRUCTION.md):
+After building a case with `python3 release.py reconstruct NNN`:
 
 ```bash
 python3 release.py run 006 --package ambig --scenario A --condition generic --mode run --model MODEL --execute
