@@ -3,7 +3,7 @@
 Each case's prompts are in `cases/NNN/prompts/`.
 
 "Rebuilt and verified" means: `release.py reconstruct` downloaded the source, built the task, the three
-prompts and the row counts match the paper's, and the offline grading check passed. 49 of 50 cases.
+prompts and the row counts match the paper's, and the offline grading check passed. 50 of 50 cases.
 
 | Case | Name | Data source | Status |
 |---|---|---|---|
@@ -19,7 +19,7 @@ prompts and the row counts match the paper's, and the offline grading check pass
 | 010 | US equities | [`detecting-reversal-points-in-us-equities`](https://www.kaggle.com/competitions/detecting-reversal-points-in-us-equities/rules) (Kaggle competition) | rebuilt and verified |
 | 011 | DRW crypto | [`drw-crypto-market-prediction`](https://www.kaggle.com/competitions/drw-crypto-market-prediction/rules) (Kaggle competition) | rebuilt and verified |
 | 012 | ICAIF retrieval | [`acm-icaif-25-ai-agentic-retrieval-grand-challenge`](https://www.kaggle.com/competitions/acm-icaif-25-ai-agentic-retrieval-grand-challenge/rules) (Kaggle competition) | rebuilt and verified |
-| 013 | Aeroclub | [`aeroclub-recsys-2025`](https://www.kaggle.com/competitions/aeroclub-recsys-2025/rules) (Kaggle competition) | not yet verified (data still downloading) |
+| 013 | Aeroclub | [`aeroclub-recsys-2025`](https://www.kaggle.com/competitions/aeroclub-recsys-2025/rules) (Kaggle competition) | rebuilt and verified |
 | 014 | House-price intervals | [`prediction-interval-competition-ii-house-price`](https://www.kaggle.com/competitions/prediction-interval-competition-ii-house-price/rules) (Kaggle competition) | rebuilt and verified |
 | 015 | WiDS 2025 row weighting | [`widsdatathon2025`](https://www.kaggle.com/competitions/widsdatathon2025/rules) (Kaggle competition) | rebuilt and verified |
 | 016 | AnimalCLEF aggregation | [`animal-clef-2025`](https://www.kaggle.com/competitions/animal-clef-2025/rules) (Kaggle competition) | rebuilt and verified |

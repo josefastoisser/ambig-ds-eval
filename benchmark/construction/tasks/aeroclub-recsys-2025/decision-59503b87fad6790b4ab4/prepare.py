@@ -101,8 +101,7 @@ def main():
             sw.writerow([row['Id'], key, ranks[key]])
     dump(out / 'private/test_answer.json', {'rows': answers})
     (out / 'public/DATA.md').write_text(COMMON)
-    evidence = json.loads((P / 'sources/stage2-evidence.json').read_text())
-    data_doc = next(d['text'] for d in evidence['task_documents'] if d.get('page_name') == 'data-description')
+    data_doc = (P / 'data-description.md').read_text()  # the competition's own data description page
     # Only factual column descriptions, without original evaluation instructions.
     features = data_doc.split('## Column Descriptions', 1)[1].split('### Target Variable', 1)[0]
     (out / 'public/FEATURES.md').write_text('# Feature descriptions\n' + features)

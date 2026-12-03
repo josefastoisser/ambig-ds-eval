@@ -1,9 +1,0 @@
-{
-  "package": "ambig",
-  "group_id": "decision-59503b87fad6790b4ab4",
-  "submission_columns": [
-    "Id",
-    "ranker_id",
-    "selected"
-  ]
-}
