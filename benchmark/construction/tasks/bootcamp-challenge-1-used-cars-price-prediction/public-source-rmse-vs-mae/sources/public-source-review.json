@@ -1,8 +1,0 @@
-{
-  "date": "2026-11-03",
-  "provider_url": "https://www.kaggle.com/datasets/avikasliwal/used-cars-price-prediction",
-  "course_evaluation_url": "https://www.kaggle.com/competitions/bootcamp-challenge-1-used-cars-price-prediction/overview/evaluation",
-  "metric_reference_url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.mean_absolute_error.html",
-  "inspection": "Provider page had no readable lines; course fetch inaccessible. Official scikit-learn MAE docs were readable. Course/schema/INR lakh evidence uses preserved original task and review. Existing acquisition log records validated 662723-byte train-data.csv.",
-  "release_route": "Local rebuild from cached source; no public redistribution clearance or current rules acceptance inferred."
-}

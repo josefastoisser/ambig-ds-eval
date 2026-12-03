@@ -1,9 +1,0 @@
-{
-  "ok": true,
-  "cross_split_exact_crop_overlap": {
-    "fit/validation": 0,
-    "fit/test": 0,
-    "validation/test": 0
-  },
-  "includes_all_T1_crops_in_T2_fitting_set": true
-}

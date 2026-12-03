@@ -1,9 +1,0 @@
-{
-  "group_id": "decision-3dc8ae373309360801d6",
-  "package": "B",
-  "public": "../public",
-  "submission_columns": [
-    "image_id",
-    "identity"
-  ]
-}

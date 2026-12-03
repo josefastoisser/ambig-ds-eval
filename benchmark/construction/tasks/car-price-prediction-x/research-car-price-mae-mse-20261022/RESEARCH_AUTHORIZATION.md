@@ -1,3 +1,0 @@
-Private local research construction,2026-10-22
-
-The current task explicitly authorizes local building/staging and CPU baselines. This new version replaces the old construction's named-currency and exact-price-event prerequisites with a disclosed raw-source-unit policy. Original CSV labels/features and original source evidence are unchanged. User operational authorization does not create or waive third-party data rights. Unknown currency, price-event semantics, vehicle/time identity and release rights remain unknown. This is an exploratory private pilot, not dataset admission or an historical reconstruction claim.

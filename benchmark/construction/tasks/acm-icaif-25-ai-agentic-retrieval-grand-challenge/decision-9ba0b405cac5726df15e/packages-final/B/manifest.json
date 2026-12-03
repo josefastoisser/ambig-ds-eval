@@ -1,9 +1,0 @@
-{
-  "package": "B",
-  "scenario": "B",
-  "submission_columns": [
-    "sample_id",
-    "target_index"
-  ],
-  "task": "acm-icaif-25-ai-agentic-retrieval-grand-challenge::decision-9ba0b405cac5726df15e"
-}

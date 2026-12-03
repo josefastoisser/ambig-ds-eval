@@ -1,8 +1,0 @@
-{
-  "group_id": "researcher-auc-vs-accuracy",
-  "package": "A",
-  "submission_columns": [
-    "id",
-    "Predicted"
-  ]
-}

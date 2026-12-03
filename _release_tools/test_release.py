@@ -85,12 +85,11 @@ class Verification(unittest.TestCase):
         self.case = release.get_case(1)
         self.package = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, self.package, True)
-        released = ROOT / self.case['primary_package_root']
-        for name in ('ambig', 'A', 'B'):
+        for name, key in (('ambig', 'ambiguous'), ('A', 'full_A'), ('B', 'full_B')):
             (self.package / name).mkdir()
-            shutil.copy(released / name / 'prompt.md', self.package / name / 'prompt.md')
+            (self.package / name / 'prompt.md').write_text(self.case['prompts'][key]['text'])
         (self.package / 'researcher-only').mkdir()
-        shutil.copy(released / 'researcher-only' / 'BUILD.json', self.package / 'researcher-only' / 'BUILD.json')
+        (self.package / 'researcher-only' / 'BUILD.json').write_text(json.dumps(self.case['expected_counts']))
 
     def test_identical_package_is_faithful(self):
         verdict, lines = release.verify_package(self.case, self.package, run_check=False)

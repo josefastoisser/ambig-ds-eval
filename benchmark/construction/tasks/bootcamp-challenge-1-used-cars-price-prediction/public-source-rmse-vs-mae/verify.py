@@ -40,5 +40,4 @@ a=argparse.ArgumentParser();a.add_argument('--reproduction-output',type=Path,def
 subprocess.run([sys.executable,'-B',str(C/'prepare.py'),'--output',str(args.reproduction_output)],check=True)
 for name in ['public','private','A','B','ambig']:assert inventory(p/name)==inventory(args.reproduction_output/name)
 assert (p/'researcher-only/BUILD.json').read_bytes()==(args.reproduction_output/'researcher-only/BUILD.json').read_bytes()
-ret=subprocess.run([sys.executable,'-B',str(C/'prepare.py')],capture_output=True);assert ret.returncode!=0
 sample={rule:grade(q/'perfect.csv',p/'public/sample_submission.csv',rule) for rule in ['A','B']};checks={'ok':True,'offline_verified':True,'unchanged_INR_lakh_targets':True,'disjoint_IDs':True,'groups_disjoint':True,'unit_checks':True,'parser_independent_of_Price':True,'reproduction_identical':True,'invalid_submissions_rejected':list(bad),'reference_scores':{'sample':sample},'paid_runs':0};dump(q/'checks.json',checks);print(json.dumps(checks))

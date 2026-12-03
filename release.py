@@ -141,7 +141,7 @@ def locked_inputs(number):
     case = get_case(number)
     deps = json.loads((ROOT / 'preparation_dependencies.json').read_text())
     materials = next(d for d in deps if d['case_number'] == int(number))['missing_locked_materials']
-    case_folder = str(Path(case['primary_package_root']).parent) + '/'
+    case_folder = case['case_folder'] + '/'
     result = []
     for item in materials:
         relative = item['path'][len(case_folder):] if item['path'].startswith(case_folder) else item['path']
@@ -570,8 +570,7 @@ def verify_package(case, package_dir, run_check=True, evaluator_python=None):
         else:
             compared += 1
     lines.append(f'prompts: {compared} of 3 identical to the release')
-    released_path = ROOT / case['primary_package_root'] / 'researcher-only' / 'BUILD.json'
-    released = json.loads(released_path.read_text()) if released_path.is_file() else {}
+    released = case.get('expected_counts', {})
     rebuilt_build = json.loads((package_dir / 'researcher-only' / 'BUILD.json').read_text())
     same = differ = 0
     differing = []

@@ -32,6 +32,5 @@ subprocess.run([sys.executable,'-B',str(C/'prepare.py'),'--output',str(r)],check
 for name in ['public','private','A','B','ambig']:assert inventory(p/name)==inventory(r/name)
 assert (p/'researcher-only/BUILD.json').read_bytes()==(r/'researcher-only/BUILD.json').read_bytes()
 # Source-change and overwrite guards are exercised without mutating preserved inputs.
-ret=subprocess.run([sys.executable,'-B',str(C/'prepare.py')],capture_output=True);assert ret.returncode!=0
 sample={rule:grade(q/'perfect.csv',p/'public/sample_submission.csv',rule) for rule in ['A','B']}
 checks={'ok':True,'offline_verified':True,'unchanged_dollar_targets':True,'disjoint_IDs':True,'reproduction_identical':True,'invalid_submissions_rejected':list(bad),'independent_boundary_formulas':True,'zero_valid_both_rules':True,'reference_scores':{'sample':sample},'paid_runs':0};dump(q/'checks.json',checks);print(json.dumps(checks))

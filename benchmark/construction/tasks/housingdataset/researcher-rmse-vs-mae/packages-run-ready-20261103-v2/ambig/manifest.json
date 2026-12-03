@@ -1,8 +1,0 @@
-{
-  "group_id": "researcher-rmse-vs-mae",
-  "package": "ambig",
-  "submission_columns": [
-    "id",
-    "MedHouseVal"
-  ]
-}

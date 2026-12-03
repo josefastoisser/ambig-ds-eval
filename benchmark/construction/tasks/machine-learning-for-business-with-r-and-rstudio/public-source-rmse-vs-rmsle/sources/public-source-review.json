@@ -1,8 +1,0 @@
-{
-  "date": "2026-11-03",
-  "provider_url": "https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/data",
-  "verified_primary_search_snippet_url": "https://www.kaggle.com/c/house-prices-advanced-regression-techniques/data?select=data_description.txt",
-  "verified_fact": "Provider describes SalePrice as sale price in dollars, 79 explanatory variables, Id/SalePrice prediction schema.",
-  "inspection_limits": "Direct current overview/data/rules pages had no readable lines. Course evaluation fetch failed. Full course evidence comes from frozen corpus. No current rule acceptance or redistribution authorization is inferred. Existing authenticated download log records validated 460676-byte train.csv.",
-  "release_route": "Local preparation from authorized cached source; public redistribution not asserted cleared."
-}

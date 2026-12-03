@@ -1,1 +1,0 @@
-Local fixed holdout from the original 1460-row Ames training table; not a recovery of the course subset or hidden Kaggle labels. SalePrice is in original dollars and is unchanged. Missing-feature markers are retained. Test SalePrice is withheld. Use no external data.

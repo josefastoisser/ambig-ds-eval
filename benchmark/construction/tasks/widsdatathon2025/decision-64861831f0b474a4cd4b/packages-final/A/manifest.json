@@ -1,9 +1,0 @@
-{
-  "group_id": "decision-64861831f0b474a4cd4b",
-  "package": "A",
-  "submission_columns": [
-    "participant_id",
-    "ADHD_Outcome",
-    "Sex_F"
-  ]
-}

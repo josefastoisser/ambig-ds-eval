@@ -1,7 +1,0 @@
-{
-  "package": "ambig",
-  "submission_columns": [
-    "id",
-    "booking_status"
-  ]
-}

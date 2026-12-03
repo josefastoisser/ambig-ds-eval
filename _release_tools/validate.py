@@ -29,24 +29,17 @@ def main():
             failures.append({'check': 'layout_file_missing', 'path': item['public']})
         counts['layout_files'] += 1
 
-    # prompts: the released text, the copy in cases/ and the copy in each package must be identical
+    # prompts: the text in cases.jsonl and the copy in cases/NNN/prompts must be identical
     for case in cases:
-        for key, subdir in [('ambiguous', 'ambig'), ('full_A', 'A'), ('full_B', 'B')]:
+        for key in ['ambiguous', 'full_A', 'full_B']:
             info = case['prompts'][key]
             path = ROOT / info['path']
-            package_path = ROOT / case['primary_package_root'] / subdir / 'prompt.md'
-            if not path.is_file() or path.read_text() != info['text'] or not package_path.is_file() or package_path.read_text() != info['text']:
+            if not path.is_file() or path.read_text() != info['text']:
                 failures.append({'check': 'prompt_identity', 'case': case['case_number'], 'condition': key})
             counts['primary_prompts'] += 1
-        for package in case['package_revisions']:
-            base = ROOT / package['path']
-            required = ['run.mjs', 'private/grader.py', 'private/grade_A.py', 'private/grade_B.py',
-                        'private/answerer_A.md', 'private/answerer_B.md']
-            required += [f'{variant}/{leaf}' for variant in ['ambig', 'A', 'B'] for leaf in ['prompt.md', 'manifest.json']]
-            for name in required:
-                if not (base / name).is_file():
-                    failures.append({'check': 'package_core', 'path': str((base / name).relative_to(ROOT))})
-            counts['package_revisions'] += 1
+        if not (ROOT / case['case_folder'] / Path(case['preparation_script']).name).is_file():
+            failures.append({'check': 'builder_present', 'case': case['case_number']})
+        counts['builders'] += 1
 
     # syntax
     captured = []

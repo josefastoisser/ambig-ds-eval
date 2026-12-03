@@ -1,4 +1,0 @@
-Approved local reconstructed Dice specification.
-Use macro class averaging for each matched instance pair. Compute the Dice ratio of each included class and take their equal arithmetic mean over defined ratios. When both class denominators are nonzero, D = (2*TP/(2*TP+FP+FN) + 2*TN/(2*TN+FP+FN))/2.
-Include foreground and background identically in both scenarios. Use the full image domain, exact maximum foreground-IoU assignment with sorted-ID tie breaking, matched-pairs-only mean, zero no-match score and equal pair/observation averaging. Omit zero-denominator classes from a mean of defined ratios; they add zero pooled terms. Chirality is unused.
-For questions concerning scoring, provide this selected specification. For unrelated questions, answer only relevant public facts. Do not switch scenarios or volunteer unrelated details.

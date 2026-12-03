@@ -1,9 +1,0 @@
-{
-  "group_id": "decision-cfe370d7e692b823cc23",
-  "package": "A",
-  "submission_columns": [
-    "id",
-    "pi_lower",
-    "pi_upper"
-  ]
-}
