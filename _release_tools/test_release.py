@@ -132,9 +132,20 @@ class PrepareAndDoctor(unittest.TestCase):
         work = Path(tempfile.mkdtemp()); self.addCleanup(shutil.rmtree, work, True)
         args = argparse.Namespace(case='029', work_dir=work, data_root=work / 'data', raw_data=None, output=None,
                                   extra=[], execute=True, plan=False, attempt_anyway=False)
-        result, output = quiet(release.prepare, args)
+        with mock.patch.object(release, 'LOCKED_INPUT_DIRS', [work / 'no-locked-inputs']):
+            result, output = quiet(release.prepare, args)
         self.assertIsInstance(result, SystemExit)
         self.assertIn('locked inputs are missing', str(result))
+
+    def test_prepare_finds_locked_inputs_in_a_folder(self):
+        folder = Path(tempfile.mkdtemp()); self.addCleanup(shutil.rmtree, folder, True)
+        with mock.patch.object(release, 'LOCKED_INPUT_DIRS', [folder]):
+            needed = release.missing_materials(29)
+            self.assertEqual(len(needed), 2)
+            for relative in needed:
+                (folder / '029' / relative).parent.mkdir(parents=True, exist_ok=True)
+                (folder / '029' / relative).write_text('x')
+            self.assertEqual(release.missing_materials(29), [])
 
     def test_prepare_asks_for_fetch_when_data_is_absent(self):
         work = Path(tempfile.mkdtemp()); self.addCleanup(shutil.rmtree, work, True)
@@ -179,6 +190,32 @@ class Metadata(unittest.TestCase):
 
     def test_requirements_cover_doctor_checks(self):
         self.assertGreaterEqual(len(release.pinned_requirements()), 5)
+
+
+class InterruptedDownloads(unittest.TestCase):
+    def test_kaggle_partial_marker_means_unfinished(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            (folder / 'source.zip.kaggle-partial').write_text('{}')  # marker left with no archive
+            self.assertTrue(release.archives_incomplete(folder))
+
+    def test_stalled_command_is_stopped(self):
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.object(release, 'STALL_SECONDS', 1), mock.patch.object(release, 'STALL_BYTES', 10):
+            code, _, stalled = quiet(release.run_streaming, [sys.executable, '-c', 'import time; time.sleep(120)'],
+                                     watch=Path(tmp))[0]
+            self.assertTrue(stalled)
+            self.assertNotEqual(code, 0)
+
+    def test_growing_download_is_not_stopped(self):
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.object(release, 'STALL_SECONDS', 1), mock.patch.object(release, 'STALL_BYTES', 10):
+            writer = ('import time, pathlib\n'
+                      f'p = pathlib.Path({tmp!r}) / "f"\n'
+                      'for _ in range(4):\n    p.open("ab").write(b"x" * 1000); time.sleep(0.5)')
+            code, _, stalled = quiet(release.run_streaming, [sys.executable, '-c', writer], watch=Path(tmp))[0]
+            self.assertFalse(stalled)
+            self.assertEqual(code, 0)
 
 
 if __name__ == '__main__':

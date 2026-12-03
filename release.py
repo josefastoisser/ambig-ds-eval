@@ -6,6 +6,7 @@ import filecmp
 import json
 import os
 import re
+import select
 import shlex
 import shutil
 import subprocess
@@ -130,9 +131,30 @@ def data_access():
     return json.loads((ROOT / 'data_access.json').read_text())
 
 
-def missing_materials(number):
+LOCKED_INPUT_DIRS = [ROOT / 'locked_inputs', ROOT.parent / 'ambig-ds-locked-inputs']
+
+
+def locked_inputs(number):
+    """Each extra locked file a builder needs: (relative path in the case folder, restored path, file found or None).
+
+    A file is looked up as NNN/<relative path> in locked_inputs/ (this release) and then ../ambig-ds-locked-inputs."""
+    case = get_case(number)
     deps = json.loads((ROOT / 'preparation_dependencies.json').read_text())
-    return next(d for d in deps if d['case_number'] == int(number))['missing_locked_materials']
+    materials = next(d for d in deps if d['case_number'] == int(number))['missing_locked_materials']
+    case_folder = str(Path(case['primary_package_root']).parent) + '/'
+    result = []
+    for item in materials:
+        relative = item['path'][len(case_folder):] if item['path'].startswith(case_folder) else item['path']
+        restored = Path(case['restoration_preparation_script']).parent / relative
+        found = next((d / f'{int(number):03d}' / relative for d in LOCKED_INPUT_DIRS
+                      if (d / f'{int(number):03d}' / relative).is_file()), None)
+        result.append((relative, restored, found))
+    return result
+
+
+def missing_materials(number):
+    """The locked files a builder needs that are not available in any locked-inputs folder."""
+    return [relative for relative, _, found in locked_inputs(number) if found is None]
 
 
 def kaggle_status():
@@ -145,7 +167,9 @@ def kaggle_status():
 
 
 def archives_incomplete(folder):
-    """True if the folder holds a ZIP that is damaged or cut short (an interrupted download)."""
+    """True if the folder holds an unfinished Kaggle download or a ZIP that is damaged or cut short."""
+    if any(folder.glob('*.kaggle-partial')):  # the Kaggle CLI removes this marker when a download completes
+        return True
     for archive in folder.glob('*.zip'):
         try:
             with zipfile.ZipFile(archive) as z:
@@ -156,17 +180,42 @@ def archives_incomplete(folder):
     return False
 
 
-def run_streaming(command):
-    """Run a command, echo its output live and return (exit code, last 4000 characters)."""
+STALL_SECONDS = 300          # a download that grows less than STALL_BYTES in this time is restarted
+STALL_BYTES = 20_000_000
+
+
+def folder_bytes(folder):
+    return sum(p.stat().st_size for p in folder.rglob('*') if p.is_file()) if folder.is_dir() else 0
+
+
+def run_streaming(command, watch=None):
+    """Run a command, echo its output live and return (exit code, last 4000 characters, stalled).
+
+    With watch set, the command is stopped if that folder stops growing (a stalled transfer)."""
     process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     tail = b''
+    stalled = False
+    last_size, last_time = folder_bytes(watch), time.monotonic()
     while True:
-        chunk = os.read(process.stdout.fileno(), 4096)
-        if not chunk:
-            break
-        sys.stdout.write(chunk.decode('utf-8', 'replace')); sys.stdout.flush()
-        tail = (tail + chunk)[-4000:]
-    return process.wait(), tail.decode('utf-8', 'replace')
+        ready, _, _ = select.select([process.stdout], [], [], 5)
+        if ready:
+            chunk = os.read(process.stdout.fileno(), 4096)
+            if not chunk:
+                break
+            sys.stdout.write(chunk.decode('utf-8', 'replace')); sys.stdout.flush()
+            tail = (tail + chunk)[-4000:]
+        if watch is not None and time.monotonic() - last_time >= STALL_SECONDS:
+            size = folder_bytes(watch)
+            if size - last_size < STALL_BYTES:
+                process.terminate()
+                try:
+                    process.wait(timeout=30)
+                except subprocess.TimeoutExpired:
+                    process.kill()
+                stalled = True
+                break
+            last_size, last_time = size, time.monotonic()
+    return process.wait(), tail.decode('utf-8', 'replace'), stalled
 
 
 def kaggle_failure(source, output):
@@ -233,13 +282,21 @@ def acquire(selected, data_root, execute, extract, force=False):
                         for partial in folder.glob('*.zip'):
                             partial.unlink()
                 target.mkdir(parents=True, exist_ok=True)
-                code, output = run_streaming(value)
-                for _ in range(2):  # retry transient network errors (SSL resets, timeouts)
-                    if code == 0 or not re.search(r'SSL|Connection|timed out|Max retries|Temporary failure', output):
+                code, output, stalled = run_streaming(value, watch=folder)
+                errors = stalls = 0
+                while code:  # retry transient network errors and stalled transfers; Kaggle resumes partial files
+                    if stalled and stalls < 20:
+                        stalls += 1
+                        print(f'\nDownload stalled; restarting it (resumes where it stopped; restart {stalls} of 20).')
+                    elif not stalled and errors < 2 and re.search(r'SSL|Connection|timed out|Max retries|Temporary failure', output):
+                        errors += 1
+                        print('Transient network error; retrying in 10 seconds.')
+                    else:
                         break
-                    print('Transient network error; retrying in 10 seconds.')
                     time.sleep(10)
-                    code, output = run_streaming(value)
+                    code, output, stalled = run_streaming(value, watch=folder)
+                if stalled:
+                    output += '\nThe download kept stalling.'
                 if code:
                     failure = kaggle_failure(source, output)
                     break
@@ -333,11 +390,14 @@ def prepare(args):
     print('Package output:', output)
     print('Data location:', data_root / case['source_id'])
     print('Preparation:', shlex.join(command))
-    missing = missing_materials(case['case_number'])
+    extra_inputs = locked_inputs(case['case_number'])
+    missing = [relative for relative, _, found in extra_inputs if found is None]
+    if extra_inputs:
+        print(f'Locked inputs: {len(extra_inputs) - len(missing)} of {len(extra_inputs)} found')
     if missing:
-        print(f'\nWARNING: this builder also needs {len(missing)} locked file(s) that are not distributed (see documents/PREPARATION_STATUS.md):')
-        for item in missing[:5]:
-            print('  -', item['path'].split('/', 4)[-1])
+        print(f'\nWARNING: this builder also needs {len(missing)} locked file(s) that were not found (see documents/PREPARATION_STATUS.md):')
+        for relative in missing[:5]:
+            print('  -', relative)
         if len(missing) > 5:
             print(f'  ... and {len(missing) - 5} more')
     if not args.execute:
@@ -348,6 +408,13 @@ def prepare(args):
     if not args.raw_data and not (data.is_dir() and any(data.iterdir())):
         raise SystemExit(f'No downloaded data at {data}. Run: python3 release.py fetch {case["case_number"]:03d} --data-root {data_root}')
     restore_sources(work)
+    for _, restored, found in extra_inputs:
+        if found is not None:
+            target = work / restored
+            if target.exists() and not filecmp.cmp(found, target, shallow=False):
+                raise ValueError('Existing working locked input was changed: ' + str(target))
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(found, target)
     if source['kind'] == 'pinned_receipts':
         for acquisition in source['acquisitions']:
             for item in acquisition['files']:
@@ -466,7 +533,7 @@ def doctor(args):
                 add('warn', f'Case {n:03d}', 'uses a public replacement for a closed source; see documents/DATA_ACCESS.md')
             missing = missing_materials(n)
             if missing:
-                add('fail', f'Case {n:03d}', f'needs {len(missing)} locked file(s) that are not distributed (documents/PREPARATION_STATUS.md)')
+                add('fail', f'Case {n:03d}', f'needs {len(missing)} locked file(s) not found in locked_inputs/ or ../ambig-ds-locked-inputs (documents/PREPARATION_STATUS.md)')
     marks = {'ok': '[ ok ]', 'warn': '[warn]', 'fail': '[FAIL]'}
     for status, name, detail in checks:
         print(f'{marks[status]} {name}: {detail}')

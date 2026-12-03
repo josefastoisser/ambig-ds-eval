@@ -36,7 +36,7 @@ Other commands: `list`, `prompt` (exact agent message), `fetch` / `prepare` / `v
 ## Known limits
 
 - **Rebuilding is not one command and has not been verified end to end.** [CASES.md](documents/CASES.md) lists, per case, what is needed.
-- **13 cases** need locked intermediate files that are not distributed ([PREPARATION_STATUS.md](documents/PREPARATION_STATUS.md)).
+- **13 cases** need locked intermediate files that are not distributed ([PREPARATION_STATUS.md](documents/PREPARATION_STATUS.md)). If you have them, place each as `NNN/<path in the case folder>` in `../ambig-ds-locked-inputs`; `prepare` restores them from there.
 - **Cases 035-043** use public replacements for closed course sources, so their data differ from the original competitions.
 - The screening pipeline and the task-preparation skill are included ([screening/](benchmark/construction/screening/README.md), [TASK_PREPARATION_SKILL.md](documents/TASK_PREPARATION_SKILL.md)), but their saved intermediate results are not, apart from what the case builders need. The scoring and statistics code and the behavioral-audit prompts behind the paper's tables are not part of this release.
 - Source access depends on your account and the host; a rules page is not an access guarantee.
