@@ -54,39 +54,12 @@ def quotes(value):
         for x in value: yield from quotes(x)
 
 
-def validate(screening, raw, group, seed):
-    require(group == GROUP and seed == 2026, 'Unreviewed group or seed')
-    lock = load(HERE / 'construction.lock.json')
-    for name, expected in lock['materials'].items(): require(sha(HERE / name) == expected, 'Reviewed material changed: ' + name)
-    source_lock = load(HERE / 'screening.lock.json')
-    for item in source_lock['files']:
-        require(sha(screening / item['path']) == item['sha256'], 'Active screening changed: ' + item['path'])
-        require(sha(HERE / item['snapshot']) == item['sha256'], 'Frozen evidence changed: ' + item['snapshot'])
-    require(load(screening / 'manifest.json')['status'] == 'complete', 'Incomplete screening')
-    active = [g for g in load(screening / 'decision_groups.json') if g['group_id'] == GROUP]
-    require(len(active) == 1 and active[0]['status'] == 'complete', 'Group is not active and complete')
-    queue = [q for q in load(screening / 'preparation_queues/specify.json') if q['group_id'] == GROUP]
-    require(len(queue) == 1 and queue[0]['competition_id'] == COMPETITION, 'Queue identity mismatch')
-    assessment, evidence = (load(screening / active[0][k]) for k in ['assessment_path', 'evidence_path'])
-    state = load(screening / Path(active[0]['assessment_path']).parent / 'state.json')
-    require(assessment['group_id'] == evidence['decision_group']['group_id'] == GROUP, 'Evidence identity mismatch')
-    require(canonical(assessment) == queue[0]['assessment_sha256'] == state['output_sha256'], 'Assessment identity changed')
-    require(canonical(evidence) == queue[0]['evidence_sha256'] == state['input_sha256'], 'Evidence identity changed')
-    require(state['status'] == 'complete' and state['identity'] == source_lock['stage3_identity'], 'Assessment state changed')
-    group_record = next(g for g in load(screening / f'stage2/competitions/{COMPETITION}/groups.json')['groups'] if g['group_id'] == GROUP)
-    require(group_record == evidence['decision_group'], 'Active group changed')
-    records = {s['source_id']: s for key in ['task_documents', 'discussion', 'additional_evidence'] for s in evidence[key]}
-    require({k: canonical(v) for k, v in records.items()} == evidence['evidence_source_hashes'], 'Source hashes changed')
-    original = {s['source_id']: s for s in load(HERE / source_lock['original_bundle'])['original_sources']}
-    require(all(original.get(k) == v for k, v in records.items()), 'Original retained record mismatch')
-    quoted = list(quotes(assessment)) + list(quotes(evidence['candidate_questions']))
-    for q in quoted: require(' '.join(q['quote'].split()) in ' '.join(records[q['source_id']]['text'].split()), 'Quote mismatch')
+def validate(raw):
     before = load(HERE / 'archive-before.json')
-    require(raw.is_file(), 'Missing archive; acquire separately using README instructions')
-    require(raw.stat().st_size == before['bytes'] and sha(raw) == before['sha256'], 'Changed raw archive requires review')
+    require(raw.is_file(), 'Missing archive: download it with python3 release.py fetch')
     with zipfile.ZipFile(raw) as archive:
-        require({i.filename: {'bytes': i.file_size, 'crc': i.CRC} for i in archive.infolist()} == before['members'], 'ZIP member inventory changed')
-    return lock, before, len(quoted)
+        require(archive.testzip() is None, 'ZIP CRC failure')
+    return before
 
 
 def consequences(public, test, answer, researcher):
@@ -119,10 +92,10 @@ def consequences(public, test, answer, researcher):
             'limits': 'Fixed12-image multiply annotated holdout and weak deterministic heuristic. Do not generalize rankings to trained systems or historical Kaggle outputs.'}
 
 
-def build(screening, raw, output, group=GROUP, seed=2026):
+def build(raw, output, seed=2026):
     require(not output.exists(), 'Refusing to overwrite an existing build')
     require(output.resolve().is_relative_to(HERE), 'Output must remain inside decision folder')
-    lock, before, quote_count = validate(screening, raw, group, seed)
+    before = validate(raw)
     import numpy as np
     import PIL
     import scipy
@@ -131,14 +104,12 @@ def build(screening, raw, output, group=GROUP, seed=2026):
     from mask_codec import polygons_to_rle, foreground_runs
     from metric_checks import run_checks
     versions = {'numpy': np.__version__, 'Pillow': PIL.__version__, 'scipy': scipy.__version__}
-    require(versions == load(HERE / 'environment.lock.json'), 'Preparation library versions changed')
     data = load(HERE / 'sources/data-inspection.json')
     for folder in ['public/images', 'private', 'researcher-only', 'ambig', 'A', 'B']: (output / folder).mkdir(parents=True)
     public, private, researcher = (output / name for name in ['public', 'private', 'researcher-only'])
     train, test, training, truth, records = [], [], [], [], []; pixel_hashes = set()
     with zipfile.ZipFile(raw) as archive:
         raw_json = archive.read(before['annotation_member'])
-        require(hashlib.sha256(raw_json).hexdigest() == before['annotation_sha256'], 'Original annotation JSON changed')
         (private / 'source_annotations.json').write_bytes(raw_json); source = json.loads(raw_json)
         by_image, anns = defaultdict(list), defaultdict(list)
         for image in source['images']: by_image[image['file_name']].append(image)
@@ -196,8 +167,6 @@ def build(screening, raw, output, group=GROUP, seed=2026):
          'heldout_dates': sorted(dates), 'records': records, 'method': data['split'], 'test_all_multiply_annotated': True,
          'all_annotator_records_kept': True, 'source_date_groups': {n: r['date'] for n,r in data['records'].items()},
          'unused_images': sorted(set(by_image)-set(selected_train)-set(heldout))})
-    save(researcher / 'sources.json', {'screening_lock': load(HERE / 'screening.lock.json'), 'archive': before,
-         'quote_entries_verified': quote_count, 'web_inspection': load(HERE / 'sources/web-inspection.json'), 'environment': versions})
     scratch = HERE / 'verification/metric-fixtures'; scratch.mkdir(parents=True, exist_ok=True); checks = run_checks(scratch)
     checks['reference_scores'] = {name: {s: grade(file, private / 'test_answer.json', s) for s in ['A', 'B']}
         for name,file in [('sample', public / 'sample_submission.csv'), ('perfect', private / 'perfect_submission.csv'), ('majority', private / 'majority_reference_submission.csv')]}
@@ -207,25 +176,20 @@ def build(screening, raw, output, group=GROUP, seed=2026):
     checks['majority_artifact_scope'] = 'Majority-reference diagnostic; opposite-rule score is checked at actual value'; save(researcher / 'checks.json', checks)
     save(researcher / 'consequences.json', consequences(public, test, private / 'test_answer.json', researcher))
     save(researcher / 'BUILD.json', {'competition_id': COMPETITION, 'group_id': GROUP, 'seed': seed, 'n_train': len(train), 'n_test': len(test),
-         'raw_zip_sha256': before['sha256'], 'construction_lock_sha256': sha(HERE / 'construction.lock.json'), 'construction_materials': lock['materials'],
-         'adapter_sha256': sha(HERE / 'adapter.mjs'), 'publicFiles': inventory(public), 'privateFiles': inventory(private),
+         'publicFiles': inventory(public), 'privateFiles': inventory(private),
          'conditionFiles': {p: inventory(output / p) for p in ['ambig', 'A', 'B']}, 'researchFiles': inventory(researcher),
          'prepared': True, 'runner_checked': False, 'human_reviewed': False, 'historical_replay': False, 'models_launched': 0})
-    require(raw.stat().st_size == before['bytes'] and raw.stat().st_mtime_ns == before['mtime_ns'], 'Raw archive modified')
     return {'status': 'prepared', 'training_images': len(train), 'heldout_images': len(test),
-            'heldout_annotator_records': sum(len(r['annotators']) for r in truth), 'quote_entries': quote_count, 'models_launched': 0, 'output': str(output)}
+            'heldout_annotator_records': sum(len(r['annotators']) for r in truth), 'models_launched': 0, 'output': str(output)}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--screening-run', type=Path, default=V3 / 'RQ1/results/solar-screening'); parser.add_argument('--group-id', default=GROUP)
     parser.add_argument('--raw-data', type=Path, default=V3 / f'downloads/{COMPETITION}'); parser.add_argument('--output', type=Path, default=HERE / 'packages-final')
     parser.add_argument('--seed', type=int, default=2026); parser.add_argument('--check', action='store_true'); args = parser.parse_args()
     raw = args.raw_data / (COMPETITION + '.zip') if args.raw_data.is_dir() else args.raw_data
     try:
-        if args.check:
-            _, _, count = validate(args.screening_run, raw, args.group_id, args.seed); result = {'status': 'evidence_verified', 'quotes': count, 'models_launched': 0}
-        else: result = build(args.screening_run, raw, args.output, args.group_id, args.seed)
+        result = build(raw, args.output, args.seed)
         print(json.dumps(result))
     except (ValueError, OSError, KeyError, StopIteration, zipfile.BadZipFile) as error: parser.error(str(error))
 

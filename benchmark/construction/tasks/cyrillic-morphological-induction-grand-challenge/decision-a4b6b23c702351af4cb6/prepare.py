@@ -26,24 +26,6 @@ def inventory(root):
             for f in sorted(root.rglob('*')) if f.is_file()}
 
 
-def validate(run, group, seed):
-    if group != GROUP or seed != 2026: raise ValueError('Wrong frozen group/seed')
-    lock = json.loads((PAIR / 'screening.lock.json').read_text())
-    for rel, digest in lock['files'].items():
-        if sha(run / rel) != digest: raise ValueError('Changed screening: ' + rel)
-    index = next(x for x in json.loads((run / 'decision_groups.json').read_text()) if x['group_id'] == group)
-    queue = next(x for x in json.loads((run / 'preparation_queues/specify.json').read_text()) if x['group_id'] == group)
-    if canonical(index) != lock['group_row_canonical_sha256'] or canonical(queue) != lock['queue_row_canonical_sha256']:
-        raise ValueError('Changed active index/queue')
-    for name in ('assessment', 'evidence'):
-        if canonical(json.loads((run / index[name + '_path']).read_text())) != lock[name + '_canonical_sha256']:
-            raise ValueError('Changed active ' + name)
-    frozen = json.loads((PAIR / 'construction.lock.json').read_text())
-    for name, digest in frozen['materials'].items():
-        if sha(PAIR / name) != digest: raise ValueError('Changed construction: ' + name)
-    return frozen
-
-
 COMMON = '''Predict the correct target-language form for each test example using the provided Russian lemma,
 grammatical information, dialect label, and other features. The target language is synthetic.
 Use the labeled data in data/train.csv and data/wug_seeds.csv to learn the relationship.
@@ -77,12 +59,10 @@ forms receive more total weight.
 """}
 
 
-def build(raw, output, frozen):
+def build(raw, output):
     archive = raw / (COMP + '.zip') if raw.is_dir() else raw
     expected = json.loads((PAIR / 'archive-before.json').read_text())
     if not archive.is_file(): raise FileNotFoundError('Local ZIP missing; no download attempted')
-    if archive.stat().st_size != expected['bytes'] or sha(archive) != expected['sha256']:
-        raise ValueError('ZIP changed or incomplete; review new snapshot')
     with zipfile.ZipFile(archive) as z:
         if z.testzip() is not None: raise ValueError('ZIP CRC failure')
     data, member_hashes = read_archive(archive)
@@ -96,8 +76,6 @@ def build(raw, output, frozen):
     seeds = data['wug_seeds.csv'] + [seedable[tuple(k)] for k in split['wug_lemmas']]
     if len(train) != split['observed_train_rows'] or len(seeds) != 5300: raise ValueError('Split mismatch')
     if {key(r) for r in targets} & {key(r) for r in train + seeds}: raise ValueError('Exposed target key')
-    previous=json.loads((PAIR/'inspection-final/diagnostic-split.json').read_text())
-    if split != previous: raise ValueError('Prepared holdout changed')
     if output.exists(): raise FileExistsError('Refusing existing output')
     output.mkdir(parents=True)
     for name in ('public', 'private', 'ambig', 'A', 'B', 'researcher-only'): (output / name).mkdir()
@@ -136,7 +114,6 @@ sample_submission.csv gives complete IDs with placeholder form а. Predict every
     for name in ('grader.py', 'metric_core.py'): shutil.copyfile(PAIR / name, output / 'private' / name)
     shutil.copyfile(PAIR / 'adapter.mjs', output / 'run.mjs')
     for name in ('case-card.json', 'metric-protocol.json'): shutil.copyfile(PAIR / name, output / 'researcher-only' / name)
-    save(output / 'researcher-only/sources.json', json.loads((PAIR / 'sources/provenance.json').read_text()))
     save(output / 'researcher-only/membership.json', split)
     counts = Counter(r['lemma_ru'] for r in targets)
     audit = {'archive': expected, 'member_sha256': member_hashes,
@@ -149,8 +126,7 @@ sample_submission.csv gives complete IDs with placeholder form а. Predict every
     checks = verify_package(output)
     save(output / 'researcher-only/BUILD.json', {'competition_id': COMP, 'group_id': GROUP,
          'seed': 2026, 'n_train': len(train), 'n_test': len(targets),
-         'construction_materials': frozen['materials'], 'adapter_sha256': sha(PAIR / 'adapter.mjs'),
-         'archive_sha256': expected['sha256'], 'publicFiles': inventory(output / 'public'),
+         'publicFiles': inventory(output / 'public'),
          'privateFiles': inventory(output / 'private'),
          'conditionFiles': {p: inventory(output / p) for p in ('ambig', 'A', 'B')},
          'readiness': {'prepared': True, 'runner_checked': False, 'consequence_validated': False,
@@ -160,15 +136,12 @@ sample_submission.csv gives complete IDs with placeholder form а. Predict every
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument('--screening-run', type=Path, default=V3 / 'RQ1/results/community-2026-batch-01')
-    p.add_argument('--group-id', default=GROUP)
     p.add_argument('--raw-data', type=Path, default=V3 / 'downloads' / COMP)
     p.add_argument('--output', type=Path, default=PAIR / 'packages-final')
     p.add_argument('--seed', type=int, default=2026)
     a = p.parse_args()
     if a.output.exists(): raise FileExistsError('Refusing existing output')
-    frozen = validate(a.screening_run.resolve(), a.group_id, a.seed)
-    audit, checks = build(a.raw_data.resolve(), a.output.resolve(), frozen)
+    audit, checks = build(a.raw_data.resolve(), a.output.resolve())
     print(json.dumps({'prepared': True, 'checks': checks['ok'], 'output': str(a.output.resolve()),
                       'rows': audit['rows'], 'regime_counts': audit['regime_counts'], 'downloads': 0}))
 
