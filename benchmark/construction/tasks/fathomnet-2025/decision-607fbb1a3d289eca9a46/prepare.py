@@ -74,7 +74,7 @@ def main():
     dump(root/'private/seen_targets.json',sorted({r['concept_name'] for r in d['parts']['train']}))
     for name in ['taxonomy.json','taxonomy-extended.json']:
         for folder in ['public','private']:shutil.copyfile(PAIR/'preparation-inputs'/name,root/folder/name)
-    shutil.copyfile(a.raw_data/'raw/dataset_train.json',root/'private/original-dataset_train.json')
+    shutil.copyfile(a.raw_data/'dataset_train.json',root/'private/original-dataset_train.json')
     (root/'public/DATA.md').write_text('''FathomNet2025 local cached-image pilot. Images supplied by Monterey Bay Aquarium Research Institute (MBARI); annotations from FathomNet and the MBARI Video Lab, including Linda Kuhnz. Competition attribution: Laura Chrobak and Kevin Barnard, FathomNet2025. Source metadata identifies the FathomNet license at http://fathomnet.org/fathomnet/#/license and https://database.fathomnet.org. Original attribution/access terms continue to apply. This is a local rebuild recipe; permission to redistribute the image collection has not been established.
 
 498 frozen images yield1346 ROIs: train678,validation267,test401. All regions from each image/acquisition remain together. The sample is a bounded available-image pilot rather than a representative sample of the full competition. Retain the complete79-class target vocabulary; some targets may be absent from fitting data. train.csv and validation.csv contain annotation_id,image_id,crop_path,concept_name. test.csv contains the same first three columns and no labels. IDs are join keys, not predictive features. Use crop pixels for inference. All crops are RGB PNG, with left/top floored and right/bottom ceiled then clipped to source bounds. Original annotations and source photographs remain unmodified.

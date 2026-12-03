@@ -12,7 +12,7 @@ def sha(p):
         for b in iter(lambda:f.read(1024*1024),b''):h.update(b)
     return h.hexdigest()
 def load(raw,check_images=True):
-    coco=json.loads((raw/'raw/dataset_train.json').read_text());images={i['id']:i for i in coco['images']};cats={c['id']:c['name'] for c in coco['categories']}
+    coco=json.loads((raw/'dataset_train.json').read_text());images={i['id']:i for i in coco['images']};cats={c['id']:c['name'] for c in coco['categories']}
     receipts=json.loads((PAIR/'preparation-inputs/images.json').read_text());split=json.loads((PAIR/'preparation-inputs/split.json').read_text());ids={int(Path(r['path']).stem) for r in receipts}
     assert len(ids)==len(receipts)==498
     parent={i:i for i in ids};seen={}

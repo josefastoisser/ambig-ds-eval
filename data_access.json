@@ -160,7 +160,8 @@
     "cases": [
       20
     ],
-    "restoration_destination": "Ambig-DS-v3/downloads/fathomnet-2025"
+    "restoration_destination": "Ambig-DS-v3/downloads/fathomnet-2025",
+    "extra_fetch": "benchmark/construction/tasks/fathomnet-2025/decision-607fbb1a3d289eca9a46/fetch_images.py"
   },
   "you-are-bot": {
     "kind": "kaggle_competition",
@@ -290,8 +291,8 @@
             "url": "https://raw.githubusercontent.com/rsepulveda911112/Flares-dataset/06975548b24042e8a9b5b10a2a238ba3fc44a417/5w1h_subtask_2_trial.json"
           },
           {
-            "path": "Guía_Confiabilidad_SocialFairness.pdf",
-            "url": "https://raw.githubusercontent.com/rsepulveda911112/Flares-dataset/06975548b24042e8a9b5b10a2a238ba3fc44a417/Guía_Confiabilidad_SocialFairness.pdf"
+            "path": "Gui\u0301a_Confiabilidad_SocialFairness.pdf",
+            "url": "https://raw.githubusercontent.com/rsepulveda911112/Flares-dataset/06975548b24042e8a9b5b10a2a238ba3fc44a417/Gui\u0301a_Confiabilidad_SocialFairness.pdf"
           },
           {
             "path": "LICENSE",
@@ -409,9 +410,9 @@
         "restoration_path": "Ambig-DS-v3/downloads/flares-organizer-20261022T181124Z/5w1h_subtask_2_trial.json"
       },
       {
-        "path": "benchmark/acquisition_receipts/flares-organizer-20261022T181124Z/Guía_Confiabilidad_SocialFairness.pdf",
-        "download_relative_path": "flares-organizer-20261022T181124Z/Guía_Confiabilidad_SocialFairness.pdf",
-        "restoration_path": "Ambig-DS-v3/downloads/flares-organizer-20261022T181124Z/Guía_Confiabilidad_SocialFairness.pdf"
+        "path": "benchmark/acquisition_receipts/flares-organizer-20261022T181124Z/Gui\u0301a_Confiabilidad_SocialFairness.pdf",
+        "download_relative_path": "flares-organizer-20261022T181124Z/Gui\u0301a_Confiabilidad_SocialFairness.pdf",
+        "restoration_path": "Ambig-DS-v3/downloads/flares-organizer-20261022T181124Z/Gui\u0301a_Confiabilidad_SocialFairness.pdf"
       },
       {
         "path": "benchmark/acquisition_receipts/flares-organizer-20261022T181124Z/LICENSE",

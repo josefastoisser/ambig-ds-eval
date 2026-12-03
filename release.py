@@ -287,9 +287,14 @@ def acquire(selected, data_root, execute, extract, force=False):
                             partial.unlink()
                 target.mkdir(parents=True, exist_ok=True)
                 code, output, stalled = run_streaming(value, watch=folder)
-                errors = stalls = 0
+                errors = stalls = restarts = 0
                 while code:  # retry transient network errors and stalled transfers; Kaggle resumes partial files
-                    if stalled and stalls < 20:
+                    if 'does not match expected size' in output and restarts < 2:
+                        restarts += 1  # a resumed file came out the wrong size: discard it and download again
+                        print('\nDownloaded size is wrong; deleting the partial file and downloading again.')
+                        for partial in list(folder.glob('*.zip')) + list(folder.glob('*.kaggle-partial')):
+                            partial.unlink()
+                    elif stalled and stalls < 20:
                         stalls += 1
                         print(f'\nDownload stalled; restarting it (resumes where it stopped; restart {stalls} of 20).')
                     elif not stalled and errors < 2 and re.search(r'SSL|Connection|timed out|Max retries|Temporary failure', output):
@@ -320,6 +325,11 @@ def acquire(selected, data_root, execute, extract, force=False):
                 except (zipfile.BadZipFile, ValueError) as error:
                     failure = f'Could not extract the downloaded archive: {error}'
                     break
+        if execute and not failure and source.get('extra_fetch'):
+            print('Fetching extra inputs:', source['extra_fetch'])
+            env = {**os.environ, 'PATH': os.path.dirname(sys.executable) + os.pathsep + os.environ.get('PATH', '')}
+            if subprocess.run([sys.executable, str(ROOT / source['extra_fetch']), str(folder)], env=env).returncode:
+                failure = f'Could not fetch the extra inputs ({source["extra_fetch"]}); see the output above and run fetch again.'
         if not execute:
             results[source_id] = ('planned', '')
         elif failure:
