@@ -47,6 +47,7 @@ python3 release.py run 006 --package ambig --condition evaluation --mode run --m
 ## Known limits
 
 - Cases 035–043 use public replacements for closed course sources, so their data differ from the original competitions.
+- Rebuilt tasks match the paper's packages file for file, with two exceptions that do not change data, labels or grading: case 024's search index (`corpus.sqlite`) is laid out differently by other SQLite versions (the paper used 3.49.1), and case 034's example submission meshes depend on the system JPEG decoder.
 - Source access depends on your account and on each host; a rules page is not an access guarantee.
 
 ## Licences
