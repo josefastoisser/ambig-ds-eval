@@ -14,37 +14,34 @@ CAPTURED_EXCERPT = 'torchmetrics-functional-dice-v1.8.2.browser.py'  # browser-c
 
 
 def main():
-    cases = [json.loads(line) for line in (ROOT / 'cases.jsonl').open()]
-    layout = [json.loads(line) for line in (ROOT / 'layout.jsonl').open()]
+    sys.path.insert(0, str(ROOT))
+    import release
+    cases, sources = release.read_cases(), release.data_access()
     failures, counts = [], Counter()
-    assert len(cases) == 50 and len({c['case_id'] for c in cases}) == 50
-    assert len({c['competition_id'] for c in cases}) == 42
+    assert len(cases) == 50 and len(sources) == 42
 
-    # layout: every released file exists and maps to a unique original path
-    restorations = [item['restoration'] for item in layout]
-    if len(set(restorations)) != len(restorations):
-        failures.append({'check': 'layout_not_one_to_one'})
-    for item in layout:
-        if not (ROOT / item['public']).is_file():
-            failures.append({'check': 'layout_file_missing', 'path': item['public']})
-        counts['layout_files'] += 1
-
-    # prompts: the text in cases.jsonl and the copy in cases/NNN/prompts must be identical
+    # every case has its three prompts and its builder; every source is used and named correctly
     for case in cases:
         for key in ['ambiguous', 'full_A', 'full_B']:
-            info = case['prompts'][key]
-            path = ROOT / info['path']
-            if not path.is_file() or path.read_text() != info['text']:
-                failures.append({'check': 'prompt_identity', 'case': case['case_number'], 'condition': key})
+            if not case['prompts'][key]['text'].strip():
+                failures.append({'check': 'prompt_present', 'case': case['case_number'], 'condition': key})
             counts['primary_prompts'] += 1
-        if not (ROOT / case['case_folder'] / Path(case['preparation_script']).name).is_file():
+        if not (ROOT / case['builder']).is_file():
             failures.append({'check': 'builder_present', 'case': case['case_number']})
+        if case['source'] not in sources:
+            failures.append({'check': 'unknown_source', 'case': case['case_number']})
         counts['builders'] += 1
-
-    # every extra fetch script a source names must exist
-    for source_id, source in json.loads((ROOT / 'data_access.json').read_text()).items():
+    for source_id, source in sources.items():
+        if not source['cases']:
+            failures.append({'check': 'unused_source', 'source': source_id})
         if source.get('extra_fetch') and not (ROOT / source['extra_fetch']).is_file():
             failures.append({'check': 'extra_fetch_missing', 'source': source_id})
+
+    # every released file under benchmark/ maps to a unique place in the builders' layout
+    files = [p.relative_to(ROOT).as_posix() for p in (ROOT / 'benchmark').rglob('*') if p.is_file() and not release.SKIP & set(p.parts)]
+    if len({release.restored_path(f) for f in files}) != len(files):
+        failures.append({'check': 'layout_not_one_to_one'})
+    counts['layout_files'] = len(files)
 
     # syntax
     captured = []

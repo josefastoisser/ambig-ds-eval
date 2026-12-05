@@ -165,7 +165,7 @@ class Urls(unittest.TestCase):
 class Metadata(unittest.TestCase):
     def test_every_source_is_reachable_by_a_case(self):
         sources = release.data_access()
-        used = {c['source_id'] for c in release.read_cases()}
+        used = {c['source'] for c in release.read_cases()}
         self.assertEqual(used, set(sources))
 
     def test_requirements_cover_doctor_checks(self):

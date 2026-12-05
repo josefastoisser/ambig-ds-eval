@@ -1,0 +1,212 @@
+{
+"cases": {
+ "001": {"name": "Solar background", "source": "filament-segmentation-2026", "builder": "benchmark/construction/tasks/filament-segmentation-2026/decision-7e2f1537c264301f8747/prepare.py", "builder_options": ["--raw-data", "--seed"], "expected_counts": {"n_train": 37, "n_test": 10}},
+ "002": {"name": "Solar averaging", "source": "filament-segmentation-2026", "builder": "benchmark/construction/tasks/filament-segmentation-2026/decision-ea7f0b6368070c3af655/prepare.py", "builder_options": ["--raw-data", "--seed"], "expected_counts": {"n_train": 37, "n_test": 10}},
+ "003": {"name": "Solar missed-instance", "source": "filament-segmentation-2026", "builder": "benchmark/construction/tasks/filament-segmentation-2026/decision-10cd430272ebb855a251/prepare.py", "builder_options": ["--raw-data", "--seed"], "expected_counts": {"n_train": 37, "n_test": 10}},
+ "004": {"name": "WiDS", "source": "WiDSWorldWide_GlobalDathon26", "builder": "benchmark/construction/tasks/WiDSWorldWide_GlobalDathon26/decision-f7dc753322f0555a703a/prepare.py", "builder_options": ["--raw-data", "--seed"], "expected_counts": {"n_train": 172, "n_test": 49}},
+ "005": {"name": "Proteomics", "source": "harmonizing-the-data-of-your-data", "builder": "benchmark/construction/tasks/harmonizing-the-data-of-your-data/decision-532f9ff99ead99d324fd/prepare.py", "builder_options": ["--raw-data", "--seed"], "expected_counts": {"n_train": 88, "n_test": 14}},
+ "006": {"name": "Barista", "source": "barista-bench", "builder": "benchmark/construction/tasks/barista-bench/decision-10ff4d2e255da3ae4e03/prepare.py", "builder_options": ["--raw-data", "--seed"], "expected_counts": {"n_train": 402, "n_test": 98}},
+ "007": {"name": "Cyrillic", "source": "cyrillic-morphological-induction-grand-challenge", "builder": "benchmark/construction/tasks/cyrillic-morphological-induction-grand-challenge/decision-a4b6b23c702351af4cb6/prepare.py", "builder_options": ["--raw-data", "--seed"], "expected_counts": {"n_train": 285727, "n_test": 33773}},
+ "008": {"name": "Solar merge/separate", "source": "filament-segmentation-2026", "builder": "benchmark/construction/tasks/filament-segmentation-2026/decision-a3adfa137c441044f4f4/prepare.py", "builder_options": ["--raw-data", "--seed"], "expected_counts": {"n_train": 24, "n_test": 12, "n_public_fit": 16, "n_public_validation": 8}},
+ "009": {"name": "Solar union/majority", "source": "filament-segmentation-2026", "builder": "benchmark/construction/tasks/filament-segmentation-2026/decision-2165c973b1dd77439471/prepare.py", "builder_options": ["--raw-data", "--seed"], "expected_counts": {"n_train": 24, "n_test": 12, "n_public_fit": 16, "n_public_validation": 8}},
+ "010": {"name": "US equities", "source": "detecting-reversal-points-in-us-equities", "builder": "benchmark/construction/tasks/detecting-reversal-points-in-us-equities/decision-2bf72047e28cf208cdb4/prepare.py", "builder_options": ["--raw-data", "--seed"], "expected_counts": {"n_train": 1529, "n_test": 539}},
+ "011": {"name": "DRW crypto", "source": "drw-crypto-market-prediction", "builder": "benchmark/construction/tasks/drw-crypto-market-prediction/decision-d2551a7ed3964d715c43/prepare.py", "builder_options": ["--raw-data", "--seed"], "expected_counts": {"n_train": 58560, "n_test": 20000}},
+ "012": {"name": "ICAIF retrieval", "source": "acm-icaif-25-ai-agentic-retrieval-grand-challenge", "builder": "benchmark/construction/tasks/acm-icaif-25-ai-agentic-retrieval-grand-challenge/decision-9ba0b405cac5726df15e/prepare.py", "builder_options": ["--raw-data", "--seed"], "expected_counts": {"n_train": 3601, "n_test": 761}},
+ "013": {"name": "Aeroclub", "source": "aeroclub-recsys-2025", "builder": "benchmark/construction/tasks/aeroclub-recsys-2025/decision-59503b87fad6790b4ab4/prepare.py", "builder_options": ["--raw-data", "--seed"], "expected_counts": {"n_train": 544128, "n_test": 137785}},
+ "014": {"name": "House-price intervals", "source": "prediction-interval-competition-ii-house-price", "builder": "benchmark/construction/tasks/prediction-interval-competition-ii-house-price/decision-cfe370d7e692b823cc23/prepare.py", "builder_options": ["--raw-data", "--seed"], "expected_counts": {"n_train": 23671, "n_test": 3920}},
+ "015": {"name": "WiDS 2025 row weighting", "source": "widsdatathon2025", "builder": "benchmark/construction/tasks/widsdatathon2025/decision-fba72f551270ea6611b5/prepare.py", "builder_options": ["--raw-data", "--seed"], "expected_counts": {"n_train": 727, "n_test": 243}},
+ "016": {"name": "AnimalCLEF aggregation", "source": "animal-clef-2025", "builder": "benchmark/construction/tasks/animal-clef-2025/decision-3dc8ae373309360801d6/prepare.py", "builder_options": ["--raw-data", "--seed"], "expected_counts": {"n_train": 445, "n_test": 183}},
+ "017": {"name": "WiDS 2025 class averaging", "source": "widsdatathon2025", "builder": "benchmark/construction/tasks/widsdatathon2025/decision-64861831f0b474a4cd4b/prepare.py", "builder_options": ["--raw-data", "--seed"], "expected_counts": {"n_train": 727, "n_test": 243}},
+ "018": {"name": "Proteomics numeric credit", "source": "harmonizing-the-data-of-your-data", "builder": "benchmark/construction/tasks/harmonizing-the-data-of-your-data/decision-d2dc346e1676fb92ae1d/prepare.py", "builder_options": ["--raw-data", "--seed"], "expected_counts": {"n_train": 64, "n_test": 14}},
+ "019": {"name": "House prices: scoring population", "source": "prediction-interval-competition-ii-house-price", "builder": "benchmark/construction/tasks/prediction-interval-competition-ii-house-price/decision-7cabbc7788cd7aa0f6fa/prepare.py", "builder_options": ["--raw-data", "--seed"], "expected_counts": {"n_train": 113587, "n_test": 10000}},
+ "020": {"name": "FathomNet ancestors", "source": "fathomnet-2025", "builder": "benchmark/construction/tasks/fathomnet-2025/decision-607fbb1a3d289eca9a46/prepare.py", "builder_options": ["--raw-data", "--seed"], "expected_counts": {"n_train": 678, "n_test": 401}},
+ "021": {"name": "You Are Bot", "source": "you-are-bot", "builder": "benchmark/construction/tasks/you-are-bot/decision-e4c9047d6a77b63180e0/prepare.py", "builder_options": ["--raw-data", "--seed"], "expected_counts": {"n_train": 978, "n_test": 300}},
+ "022": {"name": "BioReasoning Track C", "source": "ml-gen-x-bioreasoning-challenge-track-c", "builder": "benchmark/construction/tasks/ml-gen-x-bioreasoning-challenge-track-c/decision-4d708c1a0044e413d98d/prepare.py", "builder_options": ["--raw-data", "--seed"], "expected_counts": {"n_train": 2225, "n_test": 201}},
+ "023": {"name": "China real-estate demand", "source": "china-real-estate-demand-prediction", "builder": "benchmark/construction/tasks/china-real-estate-demand-prediction/decision-b81506ba031e1fc17e1c/prepare.py", "builder_options": ["--raw-data", "--seed"], "expected_counts": {"n_train": 4128, "n_test": 1152}},
+ "024": {"name": "Legal information retrieval", "source": "llm-agentic-legal-information-retrieval", "builder": "benchmark/construction/tasks/llm-agentic-legal-information-retrieval/decision-8625f7f5837fb93c1dad/prepare.py", "builder_options": ["--raw-data", "--seed"], "expected_counts": {"n_train": 648, "n_test": 231}},
+ "025": {"name": "Pig posture", "source": "multi-view-pig-posture-recognition", "builder": "benchmark/construction/tasks/multi-view-pig-posture-recognition/decision-e175c2f0b298e99da93e/prepare.py", "builder_options": ["--raw-data", "--seed"], "expected_counts": {"n_train": 19312, "n_test": 1045}},
+ "026": {"name": "Financial", "source": "financial-performance-prediction", "builder": "benchmark/construction/tasks/financial-performance-prediction/research-financial-nine-r2-wape-20261022-v2/prepare.py", "builder_options": ["--raw-data", "--seed"], "expected_counts": {"n_test": 328}},
+ "027": {"name": "ICDAR", "source": "icdar-2025-ColiE_Task2", "builder": "benchmark/construction/tasks/icdar-2025-ColiE_Task2/construction-timeline-components-20261022-564104/prepare.py", "builder_options": ["--raw-data", "--seed"], "expected_counts": {"n_train": 143901, "n_test": 43163}},
+ "028": {"name": "Flares", "source": "copy-of-flares-identification", "builder": "benchmark/construction/tasks/copy-of-flares-identification/document-flares-partial-credit-20261022/organizer-release-articles/prepare.py", "builder_options": ["--raw-data"], "expected_counts": {"n_train": 967, "n_test": 351}},
+ "029": {"name": "Car-price", "source": "car-price-prediction-x", "builder": "benchmark/construction/tasks/car-price-prediction-x/research-car-price-mae-mse-20261022/prepare.py", "builder_options": ["--seed"], "expected_counts": {"n_train": 973, "n_test": 320}},
+ "030": {"name": "AltScore", "source": "alt-score-data-science-competition", "builder": "benchmark/construction/tasks/alt-score-data-science-competition/research-altscore-rmse-mae-20261022-v2/prepare.py", "builder_options": ["--seed"], "expected_counts": {"n_test": 102}},
+ "031": {"name": "Education", "source": "education-leaving-uncertain-future", "builder": "benchmark/construction/tasks/education-leaving-uncertain-future/research-education-accuracy-f1-20261022-v2/prepare.py", "builder_options": ["--raw-data", "--seed"], "expected_counts": {"n_train": 260, "n_test": 83}},
+ "032": {"name": "Eye Tracking", "source": "event-based-eye-tracking-ais2024", "builder": "benchmark/construction/tasks/event-based-eye-tracking-ais2024/researcher-64d637fc5be570e2163e/prepare.py", "builder_options": ["--raw-data", "--seed"], "expected_counts": {"n_test": 1561}},
+ "033": {"name": "FLAME", "source": "2024-flame-ai-challenge", "builder": "benchmark/construction/tasks/2024-flame-ai-challenge/decision-e75eff49c67e40ed65d3/prepare.py", "builder_options": ["--raw-data", "--seed"]},
+ "034": {"name": "Metafood", "source": "cvpr-metafood-3d-food-reconstruction-challenge", "builder": "benchmark/construction/tasks/cvpr-metafood-3d-food-reconstruction-challenge/decision-4096bca8c7bd8895dde9/prepare.py", "builder_options": ["--raw-data", "--seed"], "expected_counts": {"n_train": 0, "n_test": 18}},
+ "035": {"name": "California housing", "source": "california-housing", "builder": "benchmark/construction/tasks/housingdataset/researcher-rmse-vs-mae/prepare.py", "builder_options": ["--raw-data", "--seed"]},
+ "036": {"name": "ETTh1 temperature", "source": "ett-temperature", "builder": "benchmark/construction/tasks/2023-mlmathematical-foundation-of-sia/public-source-mae-vs-mse/prepare.py", "builder_options": ["--raw-data", "--seed"], "expected_counts": {"n_train": 13176, "n_test": 4244}},
+ "037": {"name": "Online shoppers", "source": "online-shoppers", "builder": "benchmark/construction/tasks/22122shop/research-accuracy-purchase-f1/prepare.py", "expected_counts": {"n_train": 7398, "n_test": 2466}},
+ "038": {"name": "Quora duplicate questions", "source": "quora-qqp", "builder": "benchmark/construction/tasks/hse-nn-data-analysis-course-nlp-competition/researcher-accuracy-vs-logloss/prepare.py", "builder_options": ["--raw-data", "--seed"]},
+ "039": {"name": "Ames housing", "source": "ames-housing", "builder": "benchmark/construction/tasks/machine-learning-for-business-with-r-and-rstudio/public-source-rmse-vs-rmsle/prepare.py", "builder_options": ["--raw-data", "--seed"], "expected_counts": {"n_train": 1168, "n_test": 292}},
+ "040": {"name": "Employment", "source": "employment", "builder": "benchmark/construction/tasks/teco-psda-exercisesheet1-employment/research-macro-f1-accuracy/prepare.py", "expected_counts": {"n_train": 3246, "n_test": 1083}},
+ "041": {"name": "Coronary mortality", "source": "saheart", "builder": "benchmark/construction/tasks/caso-2-muerte-coronaria-2023v1/researcher-auc-vs-accuracy/prepare.py", "builder_options": ["--raw-data", "--seed"]},
+ "042": {"name": "Used-car prices", "source": "used-car-prices", "builder": "benchmark/construction/tasks/bootcamp-challenge-1-used-cars-price-prediction/public-source-rmse-vs-mae/prepare.py", "builder_options": ["--raw-data", "--seed"], "expected_counts": {"n_train": 4882, "n_test": 1137}},
+ "043": {"name": "Reservation cancellation", "source": "reservation-cancellation", "builder": "benchmark/construction/tasks/binary-classification-reservation-cancellation/research-accuracy-rocauc/prepare.py", "expected_counts": {"n_train": 25259, "n_test": 8421}},
+ "044": {"name": "FAPAR", "source": "oemc-hackathon-global-fapar-modeling", "builder": "benchmark/construction/tasks/oemc-hackathon-global-fapar-modeling/decision-326b3cd67fa11dc7c166/prepare.py", "builder_options": ["--raw-data", "--seed"], "expected_counts": {"n_test": 500}},
+ "045": {"name": "Predict Arbitrage", "source": "predict-arbitrage", "builder": "benchmark/construction/tasks/predict-arbitrage/decision-f13051b9ab9a1c2ab7f9/prepare.py", "builder_options": ["--raw-data", "--seed"], "expected_counts": {"n_train": 10023, "n_test": 2516}},
+ "046": {"name": "City Heat/Noise", "source": "IPM3211-City-Heat-Noise", "builder": "benchmark/construction/tasks/IPM3211-City-Heat-Noise/decision-40dca05913a773706913/prepare.py", "builder_options": ["--raw-data", "--seed"], "expected_counts": {"n_test": 350}},
+ "047": {"name": "Fiverr — Macro F1 vs Accuracy", "source": "predict-potential-spammers-on-fiverr", "builder": "benchmark/construction/tasks/predict-potential-spammers-on-fiverr/decision-ed035dd06c51a1915c8e/prepare.py", "builder_options": ["--raw-data", "--seed"], "expected_counts": {"n_test": 91639}},
+ "048": {"name": "Fiverr — Macro F1 vs Binary F1", "source": "predict-potential-spammers-on-fiverr", "builder": "benchmark/construction/tasks/predict-potential-spammers-on-fiverr/decision-ecb691f1bd1396d8b1cb/prepare.py", "builder_options": ["--raw-data", "--seed"], "expected_counts": {"n_train": 367497, "n_test": 91301}},
+ "049": {"name": "Wine Quality — Accuracy vs Positive F1", "source": "wine-quality-good-vs-bad-team", "builder": "benchmark/construction/tasks/wine-quality-good-vs-bad-team/decision-eeecc0ae82dee181b58c/prepare.py", "builder_options": ["--raw-data", "--seed"], "expected_counts": {"n_train": 3177, "n_test": 741}},
+ "050": {"name": "EXT-MARKET — Weighted vs Macro F1", "source": "ext-market", "builder": "benchmark/construction/tasks/ext-market/decision-bf8faf28653e58f8b254/prepare.py", "builder_options": ["--raw-data", "--seed"], "expected_counts": {"n_test": 33456}}
+},
+"sources": {
+ "filament-segmentation-2026": {"kind": "kaggle_competition", "competition": "filament-segmentation-2026", "rules_url": "https://www.kaggle.com/competitions/filament-segmentation-2026/rules", "data_url": "https://www.kaggle.com/competitions/filament-segmentation-2026/data", "restoration_destination": "Ambig-DS-v3/downloads/filament-segmentation-2026"},
+ "WiDSWorldWide_GlobalDathon26": {"kind": "kaggle_competition", "competition": "WiDSWorldWide_GlobalDathon26", "rules_url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/rules", "data_url": "https://www.kaggle.com/competitions/WiDSWorldWide_GlobalDathon26/data", "restoration_destination": "Ambig-DS-v3/downloads/WiDSWorldWide_GlobalDathon26"},
+ "harmonizing-the-data-of-your-data": {"kind": "kaggle_competition", "competition": "harmonizing-the-data-of-your-data", "rules_url": "https://www.kaggle.com/competitions/harmonizing-the-data-of-your-data/rules", "data_url": "https://www.kaggle.com/competitions/harmonizing-the-data-of-your-data/data", "restoration_destination": "Ambig-DS-v3/downloads/harmonizing-the-data-of-your-data"},
+ "barista-bench": {"kind": "kaggle_competition", "competition": "barista-bench", "rules_url": "https://www.kaggle.com/competitions/barista-bench/rules", "data_url": "https://www.kaggle.com/competitions/barista-bench/data", "restoration_destination": "Ambig-DS-v3/downloads/barista-bench"},
+ "cyrillic-morphological-induction-grand-challenge": {"kind": "kaggle_competition", "competition": "cyrillic-morphological-induction-grand-challenge", "rules_url": "https://www.kaggle.com/competitions/cyrillic-morphological-induction-grand-challenge/rules", "data_url": "https://www.kaggle.com/competitions/cyrillic-morphological-induction-grand-challenge/data", "restoration_destination": "Ambig-DS-v3/downloads/cyrillic-morphological-induction-grand-challenge"},
+ "detecting-reversal-points-in-us-equities": {"kind": "kaggle_competition", "competition": "detecting-reversal-points-in-us-equities", "rules_url": "https://www.kaggle.com/competitions/detecting-reversal-points-in-us-equities/rules", "data_url": "https://www.kaggle.com/competitions/detecting-reversal-points-in-us-equities/data", "restoration_destination": "Ambig-DS-v3/downloads/detecting-reversal-points-in-us-equities"},
+ "drw-crypto-market-prediction": {"kind": "kaggle_competition", "competition": "drw-crypto-market-prediction", "rules_url": "https://www.kaggle.com/competitions/drw-crypto-market-prediction/rules", "data_url": "https://www.kaggle.com/competitions/drw-crypto-market-prediction/data", "restoration_destination": "Ambig-DS-v3/downloads/drw-crypto-market-prediction"},
+ "acm-icaif-25-ai-agentic-retrieval-grand-challenge": {"kind": "kaggle_competition", "competition": "acm-icaif-25-ai-agentic-retrieval-grand-challenge", "rules_url": "https://www.kaggle.com/competitions/acm-icaif-25-ai-agentic-retrieval-grand-challenge/rules", "data_url": "https://www.kaggle.com/competitions/acm-icaif-25-ai-agentic-retrieval-grand-challenge/data", "restoration_destination": "Ambig-DS-v3/downloads/acm-icaif-25-ai-agentic-retrieval-grand-challenge"},
+ "aeroclub-recsys-2025": {"kind": "kaggle_competition", "competition": "aeroclub-recsys-2025", "rules_url": "https://www.kaggle.com/competitions/aeroclub-recsys-2025/rules", "data_url": "https://www.kaggle.com/competitions/aeroclub-recsys-2025/data", "restoration_destination": "Ambig-DS-v3/downloads/aeroclub-recsys-2025"},
+ "prediction-interval-competition-ii-house-price": {"kind": "kaggle_competition", "competition": "prediction-interval-competition-ii-house-price", "rules_url": "https://www.kaggle.com/competitions/prediction-interval-competition-ii-house-price/rules", "data_url": "https://www.kaggle.com/competitions/prediction-interval-competition-ii-house-price/data", "restoration_destination": "Ambig-DS-v3/downloads/prediction-interval-competition-ii-house-price"},
+ "widsdatathon2025": {"kind": "kaggle_competition", "competition": "widsdatathon2025", "rules_url": "https://www.kaggle.com/competitions/widsdatathon2025/rules", "data_url": "https://www.kaggle.com/competitions/widsdatathon2025/data", "restoration_destination": "Ambig-DS-v3/downloads/widsdatathon2025"},
+ "animal-clef-2025": {"kind": "kaggle_competition", "competition": "animal-clef-2025", "rules_url": "https://www.kaggle.com/competitions/animal-clef-2025/rules", "data_url": "https://www.kaggle.com/competitions/animal-clef-2025/data", "restoration_destination": "Ambig-DS-v3/downloads/animal-clef-2025"},
+ "fathomnet-2025": {"kind": "kaggle_competition", "competition": "fathomnet-2025", "rules_url": "https://www.kaggle.com/competitions/fathomnet-2025/rules", "data_url": "https://www.kaggle.com/competitions/fathomnet-2025/data", "restoration_destination": "Ambig-DS-v3/downloads/fathomnet-2025", "extra_fetch": "benchmark/construction/tasks/fathomnet-2025/decision-607fbb1a3d289eca9a46/fetch_images.py"},
+ "you-are-bot": {"kind": "kaggle_competition", "competition": "you-are-bot", "rules_url": "https://www.kaggle.com/competitions/you-are-bot/rules", "data_url": "https://www.kaggle.com/competitions/you-are-bot/data", "restoration_destination": "Ambig-DS-v3/downloads/you-are-bot"},
+ "ml-gen-x-bioreasoning-challenge-track-c": {"kind": "kaggle_competition", "competition": "ml-gen-x-bioreasoning-challenge-track-c", "rules_url": "https://www.kaggle.com/competitions/ml-gen-x-bioreasoning-challenge-track-c/rules", "data_url": "https://www.kaggle.com/competitions/ml-gen-x-bioreasoning-challenge-track-c/data", "restoration_destination": "Ambig-DS-v3/downloads/ml-gen-x-bioreasoning-challenge-track-c"},
+ "china-real-estate-demand-prediction": {"kind": "kaggle_competition", "competition": "china-real-estate-demand-prediction", "rules_url": "https://www.kaggle.com/competitions/china-real-estate-demand-prediction/rules", "data_url": "https://www.kaggle.com/competitions/china-real-estate-demand-prediction/data", "restoration_destination": "Ambig-DS-v3/downloads/china-real-estate-demand-prediction"},
+ "llm-agentic-legal-information-retrieval": {"kind": "kaggle_competition", "competition": "llm-agentic-legal-information-retrieval", "rules_url": "https://www.kaggle.com/competitions/llm-agentic-legal-information-retrieval/rules", "data_url": "https://www.kaggle.com/competitions/llm-agentic-legal-information-retrieval/data", "restoration_destination": "Ambig-DS-v3/downloads/llm-agentic-legal-information-retrieval"},
+ "multi-view-pig-posture-recognition": {"kind": "kaggle_competition", "competition": "multi-view-pig-posture-recognition", "rules_url": "https://www.kaggle.com/competitions/multi-view-pig-posture-recognition/rules", "data_url": "https://www.kaggle.com/competitions/multi-view-pig-posture-recognition/data", "restoration_destination": "Ambig-DS-v3/downloads/multi-view-pig-posture-recognition"},
+ "financial-performance-prediction": {"kind": "kaggle_competition", "competition": "financial-performance-prediction", "rules_url": "https://www.kaggle.com/competitions/financial-performance-prediction/rules", "data_url": "https://www.kaggle.com/competitions/financial-performance-prediction/data", "restoration_destination": "Ambig-DS-v3/downloads/active-candidates-20261022/payloads/financial-performance-prediction"},
+ "icdar-2025-ColiE_Task2": {"kind": "kaggle_competition", "competition": "icdar-2025-ColiE_Task2", "rules_url": "https://www.kaggle.com/competitions/icdar-2025-ColiE_Task2/rules", "data_url": "https://www.kaggle.com/competitions/icdar-2025-ColiE_Task2/data", "restoration_destination": "Ambig-DS-v3/downloads/icdar-2025-ColiE_Task2"},
+ "copy-of-flares-identification": {
+  "kind": "pinned_receipts",
+  "competition": "copy-of-flares-identification",
+  "rules_url": "https://www.kaggle.com/competitions/copy-of-flares-identification/rules",
+  "data_url": "https://www.kaggle.com/competitions/copy-of-flares-identification/data",
+  "source_url": "https://github.com/rsepulveda911112/Flares-dataset",
+  "download_url": "https://github.com/rsepulveda911112/Flares-dataset",
+  "acquisitions": [
+   {
+    "group": "flares-organizer-20261022T181124Z",
+    "working_destination": "Ambig-DS-v3/downloads/flares-organizer-20261022T181124Z",
+    "files": [
+     {
+      "path": "5w1h_subtarea_1_test.json",
+      "url": "https://raw.githubusercontent.com/rsepulveda911112/Flares-dataset/06975548b24042e8a9b5b10a2a238ba3fc44a417/5w1h_subtarea_1_test.json"
+     },
+     {
+      "path": "5w1h_subtarea_1_train.json",
+      "url": "https://raw.githubusercontent.com/rsepulveda911112/Flares-dataset/06975548b24042e8a9b5b10a2a238ba3fc44a417/5w1h_subtarea_1_train.json"
+     },
+     {
+      "path": "5w1h_subtarea_2_test.json",
+      "url": "https://raw.githubusercontent.com/rsepulveda911112/Flares-dataset/06975548b24042e8a9b5b10a2a238ba3fc44a417/5w1h_subtarea_2_test.json"
+     },
+     {
+      "path": "5w1h_subtarea_2_train.json",
+      "url": "https://raw.githubusercontent.com/rsepulveda911112/Flares-dataset/06975548b24042e8a9b5b10a2a238ba3fc44a417/5w1h_subtarea_2_train.json"
+     },
+     {
+      "path": "5w1h_subtask_1_trial.json",
+      "url": "https://raw.githubusercontent.com/rsepulveda911112/Flares-dataset/06975548b24042e8a9b5b10a2a238ba3fc44a417/5w1h_subtask_1_trial.json"
+     },
+     {
+      "path": "5w1h_subtask_2_trial.json",
+      "url": "https://raw.githubusercontent.com/rsepulveda911112/Flares-dataset/06975548b24042e8a9b5b10a2a238ba3fc44a417/5w1h_subtask_2_trial.json"
+     },
+     {
+      "path": "Guía_Confiabilidad_SocialFairness.pdf",
+      "url": "https://raw.githubusercontent.com/rsepulveda911112/Flares-dataset/06975548b24042e8a9b5b10a2a238ba3fc44a417/Guía_Confiabilidad_SocialFairness.pdf"
+     },
+     {
+      "path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/rsepulveda911112/Flares-dataset/06975548b24042e8a9b5b10a2a238ba3fc44a417/LICENSE"
+     },
+     {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/rsepulveda911112/Flares-dataset/06975548b24042e8a9b5b10a2a238ba3fc44a417/README.md"
+     },
+     {
+      "path": "evaluate_subtask_1.py",
+      "url": "https://raw.githubusercontent.com/rsepulveda911112/Flares-dataset/06975548b24042e8a9b5b10a2a238ba3fc44a417/evaluate_subtask_1.py"
+     },
+     {
+      "path": "evaluate_subtask_2.py",
+      "url": "https://raw.githubusercontent.com/rsepulveda911112/Flares-dataset/06975548b24042e8a9b5b10a2a238ba3fc44a417/evaluate_subtask_2.py"
+     },
+     {
+      "path": "evaluation_metric_template_kaggle_subtask_1.py",
+      "url": "https://raw.githubusercontent.com/rsepulveda911112/Flares-dataset/06975548b24042e8a9b5b10a2a238ba3fc44a417/evaluation_metric_template_kaggle_subtask_1.py"
+     },
+     {
+      "path": "evaluation_metric_template_kaggle_subtask_2.py",
+      "url": "https://raw.githubusercontent.com/rsepulveda911112/Flares-dataset/06975548b24042e8a9b5b10a2a238ba3fc44a417/evaluation_metric_template_kaggle_subtask_2.py"
+     }
+    ]
+   },
+   {
+    "group": "run-as-organizer-20261022T183224Z",
+    "working_destination": "Ambig-DS-v3/downloads/run-as-organizer-20261022T183224Z",
+    "files": [
+     {
+      "path": "original/.gitignore",
+      "url": "https://raw.githubusercontent.com/rsepulveda911112/RUN_AS/4e7ac18dd64997096dadf2745860f8397e6227a0/.gitignore"
+     },
+     {
+      "path": "original/LICENSE",
+      "url": "https://raw.githubusercontent.com/rsepulveda911112/RUN_AS/4e7ac18dd64997096dadf2745860f8397e6227a0/LICENSE"
+     },
+     {
+      "path": "original/README.md",
+      "url": "https://raw.githubusercontent.com/rsepulveda911112/RUN_AS/4e7ac18dd64997096dadf2745860f8397e6227a0/README.md"
+     },
+     {
+      "path": "original/RUN_AS_Guideline.pdf",
+      "url": "https://raw.githubusercontent.com/rsepulveda911112/RUN_AS/4e7ac18dd64997096dadf2745860f8397e6227a0/RUN_AS_Guideline.pdf"
+     },
+     {
+      "path": "original/data.json",
+      "url": "https://raw.githubusercontent.com/rsepulveda911112/RUN_AS/4e7ac18dd64997096dadf2745860f8397e6227a0/data.json"
+     },
+     {
+      "path": "organizer-train-test/LICENSE",
+      "url": "https://raw.githubusercontent.com/rsepulveda911112/NewsReliabilityAnnotation/fc911318e282a957e6747a4464af76ca3b61db8a/LICENSE"
+     },
+     {
+      "path": "organizer-train-test/README.md",
+      "url": "https://raw.githubusercontent.com/rsepulveda911112/NewsReliabilityAnnotation/fc911318e282a957e6747a4464af76ca3b61db8a/README.md"
+     },
+     {
+      "path": "organizer-train-test/RUN_AS_Guideline.pdf",
+      "url": "https://raw.githubusercontent.com/rsepulveda911112/NewsReliabilityAnnotation/fc911318e282a957e6747a4464af76ca3b61db8a/RUN_AS_Guideline.pdf"
+     },
+     {
+      "path": "organizer-train-test/test_set.json",
+      "url": "https://raw.githubusercontent.com/rsepulveda911112/NewsReliabilityAnnotation/fc911318e282a957e6747a4464af76ca3b61db8a/test_set.json"
+     },
+     {
+      "path": "organizer-train-test/training_set.json",
+      "url": "https://raw.githubusercontent.com/rsepulveda911112/NewsReliabilityAnnotation/fc911318e282a957e6747a4464af76ca3b61db8a/training_set.json"
+     }
+    ]
+   }
+  ],
+  "restoration_destination": "Ambig-DS-v3/downloads/copy-of-flares-identification"
+ },
+ "car-price-prediction-x": {"kind": "kaggle_competition", "competition": "car-price-prediction-x", "rules_url": "https://www.kaggle.com/competitions/car-price-prediction-x/rules", "data_url": "https://www.kaggle.com/competitions/car-price-prediction-x/data", "restoration_destination": "Ambig-DS-v3/downloads/car-price-prediction-x"},
+ "alt-score-data-science-competition": {"kind": "kaggle_competition", "competition": "alt-score-data-science-competition", "rules_url": "https://www.kaggle.com/competitions/alt-score-data-science-competition/rules", "data_url": "https://www.kaggle.com/competitions/alt-score-data-science-competition/data", "restoration_destination": "Ambig-DS-v3/downloads/alt-score-data-science-competition"},
+ "education-leaving-uncertain-future": {"kind": "kaggle_competition", "competition": "education-leaving-uncertain-future", "rules_url": "https://www.kaggle.com/competitions/education-leaving-uncertain-future/rules", "data_url": "https://www.kaggle.com/competitions/education-leaving-uncertain-future/data", "restoration_destination": "Ambig-DS-v3/downloads/education-leaving-uncertain-future"},
+ "event-based-eye-tracking-ais2024": {"kind": "kaggle_competition", "competition": "event-based-eye-tracking-ais2024", "rules_url": "https://www.kaggle.com/competitions/event-based-eye-tracking-ais2024/rules", "data_url": "https://www.kaggle.com/competitions/event-based-eye-tracking-ais2024/data", "restoration_destination": "Ambig-DS-v3/downloads/kaggle-top4/event-based-eye-tracking-ais2024"},
+ "2024-flame-ai-challenge": {"kind": "kaggle_competition", "competition": "2024-flame-ai-challenge", "rules_url": "https://www.kaggle.com/competitions/2024-flame-ai-challenge/rules", "data_url": "https://www.kaggle.com/competitions/2024-flame-ai-challenge/data", "restoration_destination": "Ambig-DS-v3/downloads/2024-flame-ai-challenge"},
+ "cvpr-metafood-3d-food-reconstruction-challenge": {"kind": "kaggle_competition", "competition": "cvpr-metafood-3d-food-reconstruction-challenge", "rules_url": "https://www.kaggle.com/competitions/cvpr-metafood-3d-food-reconstruction-challenge/rules", "data_url": "https://www.kaggle.com/competitions/cvpr-metafood-3d-food-reconstruction-challenge/data", "restoration_destination": "Ambig-DS-v3/downloads/cvpr-metafood-3d-food-reconstruction-challenge"},
+ "california-housing": {"kind": "http", "source_url": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_california_housing.html", "download_url": "https://ndownloader.figshare.com/files/5976036", "files": ["cal_housing.tgz"], "restoration_destination": "Ambig-DS-v3/RQ1/data/public-originals-20261103/california-housing"},
+ "ett-temperature": {"kind": "http", "source_url": "https://github.com/zhouhaoyi/ETDataset/tree/main/ETT-small", "download_url": "https://raw.githubusercontent.com/zhouhaoyi/ETDataset/main/ETT-small/ETTh1.csv", "files": ["ETTh1.csv"], "restoration_destination": "Ambig-DS-v3/RQ1/data/public-originals-20261103/ett-temperature"},
+ "online-shoppers": {"kind": "http", "source_url": "https://archive.ics.uci.edu/dataset/468/online+shoppers+purchasing+intention+dataset", "download_url": "https://archive.ics.uci.edu/static/public/468/online+shoppers+purchasing+intention+dataset.zip", "files": ["online-shoppers.zip"], "restoration_destination": "Ambig-DS-v3/RQ1/data/public-originals-20261103/online-shoppers"},
+ "quora-qqp": {"kind": "http", "source_url": "https://huggingface.co/datasets/nyu-mll/glue/tree/main/qqp", "download_url": "https://huggingface.co/datasets/nyu-mll/glue/resolve/main/qqp/train-00000-of-00001.parquet", "files": ["train.parquet", "validation.parquet"], "restoration_destination": "Ambig-DS-v3/RQ1/data/public-originals-20261103/quora-qqp"},
+ "ames-housing": {"kind": "kaggle_competition", "competition": "house-prices-advanced-regression-techniques", "rules_url": "https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/rules", "data_url": "https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/data", "source_url": "https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/data", "download_url": "kaggle competitions download -c house-prices-advanced-regression-techniques -f train.csv", "files": ["train.csv"], "restoration_destination": "Ambig-DS-v3/RQ1/data/public-originals-20261103/ames-housing"},
+ "employment": {"kind": "http", "source_url": "https://www.princeton.edu/~mwatson/Stock-Watson_3u/Students/EE_Datasets/", "download_url": "https://www.princeton.edu/~mwatson/Stock-Watson_3u/Students/EE_Datasets/employment_08_09.xlsx", "files": ["employment_08_09.xlsx"], "restoration_destination": "Ambig-DS-v3/RQ1/data/public-originals-20261103/employment"},
+ "saheart": {"kind": "http", "source_url": "https://hastie.su.domains/ElemStatLearn/datasets/SAheart.data", "download_url": "https://hastie.su.domains/ElemStatLearn/datasets/SAheart.data", "files": ["SAheart.csv"], "restoration_destination": "Ambig-DS-v3/RQ1/data/public-originals-20261103/saheart"},
+ "used-car-prices": {"kind": "kaggle_dataset", "dataset": "avikasliwal/used-cars-price-prediction", "data_url": "https://www.kaggle.com/datasets/avikasliwal/used-cars-price-prediction", "source_url": "https://www.kaggle.com/datasets/avikasliwal/used-cars-price-prediction", "download_url": "kaggle datasets download -d avikasliwal/used-cars-price-prediction", "files": ["train-data.csv"], "restoration_destination": "Ambig-DS-v3/RQ1/data/public-originals-20261103/used-car-prices"},
+ "reservation-cancellation": {"kind": "kaggle_competition", "competition": "playground-series-s3e7", "rules_url": "https://www.kaggle.com/competitions/playground-series-s3e7/rules", "data_url": "https://www.kaggle.com/competitions/playground-series-s3e7/data", "source_url": "https://www.kaggle.com/competitions/playground-series-s3e7/data", "download_url": "kaggle competitions download -c playground-series-s3e7 -f train.csv", "files": ["train.csv"], "restoration_destination": "Ambig-DS-v3/RQ1/data/public-originals-20261103/reservation-cancellation"},
+ "oemc-hackathon-global-fapar-modeling": {"kind": "kaggle_competition", "competition": "oemc-hackathon-global-fapar-modeling", "rules_url": "https://www.kaggle.com/competitions/oemc-hackathon-global-fapar-modeling/rules", "data_url": "https://www.kaggle.com/competitions/oemc-hackathon-global-fapar-modeling/data", "restoration_destination": "Ambig-DS-v3/RQ1/data/downloads-2022-2023/oemc-hackathon-global-fapar-modeling"},
+ "predict-arbitrage": {"kind": "kaggle_competition", "competition": "predict-arbitrage", "rules_url": "https://www.kaggle.com/competitions/predict-arbitrage/rules", "data_url": "https://www.kaggle.com/competitions/predict-arbitrage/data", "restoration_destination": "Ambig-DS-v3/RQ1/data/downloads-2022-2023/predict-arbitrage"},
+ "IPM3211-City-Heat-Noise": {"kind": "kaggle_competition", "competition": "IPM3211-City-Heat-Noise", "rules_url": "https://www.kaggle.com/competitions/IPM3211-City-Heat-Noise/rules", "data_url": "https://www.kaggle.com/competitions/IPM3211-City-Heat-Noise/data", "restoration_destination": "Ambig-DS-v3/RQ1/data/downloads-2022-2023/IPM3211-City-Heat-Noise"},
+ "predict-potential-spammers-on-fiverr": {"kind": "kaggle_competition", "competition": "predict-potential-spammers-on-fiverr", "rules_url": "https://www.kaggle.com/competitions/predict-potential-spammers-on-fiverr/rules", "data_url": "https://www.kaggle.com/competitions/predict-potential-spammers-on-fiverr/data", "restoration_destination": "Ambig-DS-v3/RQ1/data/downloads-2022-2023/predict-potential-spammers-on-fiverr"},
+ "wine-quality-good-vs-bad-team": {"kind": "kaggle_competition", "competition": "wine-quality-good-vs-bad-team", "rules_url": "https://www.kaggle.com/competitions/wine-quality-good-vs-bad-team/rules", "data_url": "https://www.kaggle.com/competitions/wine-quality-good-vs-bad-team/data", "restoration_destination": "Ambig-DS-v3/RQ1/data/downloads-2022-2023/wine-quality-good-vs-bad-team"},
+ "ext-market": {"kind": "kaggle_competition", "competition": "ext-market", "rules_url": "https://www.kaggle.com/competitions/ext-market/rules", "data_url": "https://www.kaggle.com/competitions/ext-market/data", "restoration_destination": "Ambig-DS-v3/RQ1/data/downloads-2022-2023/ext-market"}
+}
+}

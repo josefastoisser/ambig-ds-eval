@@ -3,6 +3,7 @@
 from pathlib import Path
 import argparse
 import filecmp
+import functools
 import json
 import os
 import re
@@ -23,8 +24,21 @@ DEFAULT_DATA = ROOT.parent / 'ambig-ds-data'
 DEFAULT_WORK = ROOT.parent / 'ambig-ds-working'
 
 
+def _metadata():
+    return json.loads((ROOT / 'cases.json').read_text())
+
+
+@functools.lru_cache(maxsize=None)
 def read_cases():
-    return [json.loads(l) for l in (ROOT / 'cases.jsonl').read_text().splitlines() if l.strip()]
+    """The 50 cases. Prompts are read from cases/NNN/prompts/."""
+    cases = []
+    for number, case in _metadata()['cases'].items():
+        prompts = {key: {'path': f'cases/{number}/prompts/{key}.md',
+                         'text': (ROOT / 'cases' / number / 'prompts' / f'{key}.md').read_text(encoding='utf-8')}
+                   for key in ('ambiguous', 'full_A', 'full_B')}
+        cases.append({**case, 'case_number': int(number), 'source_id': case['source'], 'prompts': prompts,
+                      'restoration_preparation_script': restored_path(case['builder'])})
+    return tuple(cases)
 
 
 def get_case(number):
@@ -55,11 +69,32 @@ def external(p):
     return p
 
 
+# The builders expect the folder names of the research tree they were written in. These rules map the
+# public folders back to those names (longest prefix first).
+RESTORE = [
+    ('benchmark/construction/tasks/car-price-prediction-x/research-car-price-mae-mse-20261022/',
+     'Ambig-DS-v3/RQ1/dataset/car-price-prediction-x/research-car-price-mae-mse-20261022-v3/'),
+    ('benchmark/construction/tasks/copy-of-flares-identification/document-flares-partial-credit-20261022/organizer-release-articles/',
+     'Ambig-DS-v3/RQ1/dataset/copy-of-flares-identification/document-flares-partial-credit-20261022/organizer-release-v3-articles/'),
+    ('benchmark/construction/tasks/', 'Ambig-DS-v3/RQ1/dataset/'),
+    ('benchmark/runner/', 'Ambig-DS-v3/RQ2/'),
+    ('benchmark/acquisition_receipts/', 'Ambig-DS-v3/downloads/'),
+]
+SKIP = {'__pycache__', 'node_modules', '.DS_Store'}
+
+
+def restored_path(public):
+    for prefix, original in RESTORE:
+        if public.startswith(prefix):
+            return original + public[len(prefix):]
+    raise ValueError('No restoration rule for ' + public)
+
+
 def restore_sources(work):
     """Copy the released files into their original folder layout in a separate working directory.
 
     Public filenames are descriptive; the builders still expect the original internal paths, which
-    layout.jsonl maps back. Nothing is hashed: an existing working file must simply match byte for byte.
+    RESTORE maps back. Nothing is hashed: an existing working file must simply match byte for byte.
     """
     work = external(work)
     marker = work / '.ambig-ds-code-release-working-copy.json'
@@ -67,10 +102,9 @@ def restore_sources(work):
     if work.exists() and any(work.iterdir()):
         if not marker.is_file() or json.loads(marker.read_text()) != identity:
             raise ValueError('Use a fresh empty working directory or a working copy created by this helper; existing research trees are never changed')
-    layout = [json.loads(line) for line in (ROOT / 'layout.jsonl').open()]
-    for item in layout:
-        source = ROOT / item['public']
-        target = work / item['restoration']
+    files = [p for p in sorted((ROOT / 'benchmark').rglob('*')) if p.is_file() and not SKIP & set(p.parts)]
+    for source in files:
+        target = work / restored_path(source.relative_to(ROOT).as_posix())
         if not target.resolve().is_relative_to(work):
             raise ValueError('Restoration target escapes the working directory')
         if target.exists():
@@ -80,7 +114,7 @@ def restore_sources(work):
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(source, target)
     marker.write_text(json.dumps(identity, indent=2) + '\n')
-    return layout
+    return files
 
 
 def source_downloads(source, data_root):
@@ -128,7 +162,11 @@ def parse_cases(text):
 
 
 def data_access():
-    return json.loads((ROOT / 'data_access.json').read_text())
+    """Where each source is downloaded from, keyed by source id."""
+    sources, cases = _metadata()['sources'], read_cases()
+    for source_id, source in sources.items():
+        source['cases'] = [c['case_number'] for c in cases if c['source'] == source_id]
+    return sources
 
 
 def kaggle_status():
@@ -364,10 +402,10 @@ def prepare(args):
         raise ValueError('Keep the output below the restored case directory so the original adapter can locate its construction lock and runner')
     command = [sys.executable, '-B', str(script), '--output', str(output)]
     if args.raw_data:
-        if '--raw-data' not in case['preparation_options']:
+        if '--raw-data' not in case.get('builder_options', []):
             raise ValueError('This historical builder uses a fixed raw-input path; use the documented data layout in the working copy')
         command += ['--raw-data', str(args.raw_data.expanduser().resolve())]
-    if '--seed' in case['preparation_options']:
+    if '--seed' in case.get('builder_options', []):
         command += ['--seed', '2026']
     if args.extra:
         command += args.extra
@@ -403,8 +441,7 @@ def prepare(args):
         subprocess.run(command, cwd=work, check=True, env={**os.environ, 'PYTHONDONTWRITEBYTECODE': '1'})
     except subprocess.CalledProcessError as error:
         raise SystemExit(f'The builder stopped with exit code {error.returncode}. Usual causes: the downloaded data is not in the layout '
-                         f'the builder expects ({data}), or a library is missing (python3 release.py doctor {case["case_number"]:03d}). '
-                         f'Case notes: cases/{case["case_number"]:03d}/README.md')
+                         f'the builder expects ({data}), or a library is missing (python3 release.py doctor {case["case_number"]:03d}).')
     print(f'\nPrepared. Next: python3 release.py verify {case["case_number"]:03d} --work-dir {work}')
 
 
@@ -495,8 +532,6 @@ def doctor(args):
             source = data_access()[case['source_id']]
             rules = source.get('rules_url') or source.get('source_url')
             add('ok', f'Case {n:03d}', f'{case["name"]}: source {case["source_id"]} ({source["kind"]}); terms/rules: {rules}')
-            if case['source_version_change']:
-                add('warn', f'Case {n:03d}', 'uses a public replacement for a closed source; see documents/CASES.md')
     marks = {'ok': '[ ok ]', 'warn': '[warn]', 'fail': '[FAIL]'}
     for status, name, detail in checks:
         print(f'{marks[status]} {name}: {detail}')

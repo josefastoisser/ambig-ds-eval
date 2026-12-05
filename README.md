@@ -12,37 +12,47 @@ Code and prompts for Ambig-DS, a benchmark of 50 data-science tasks built from p
 | `benchmark/construction/tasks/` | One folder per task: the script that builds the task from the downloaded data, the graders, and the simulated-user answer cards |
 | `benchmark/runner/` | The agent runner (OpenCode in Docker) and the simulated user |
 | `release.py` | One entry point: download, build, check and run |
-| `cases.jsonl`, `data_access.json` | The 50 cases and where each one's data comes from |
-| [documents/CASES.md](documents/CASES.md) | Every case with its data source and a link to where it is downloaded |
+| `cases.json` | The 50 cases and where each one's data is downloaded from (read by `release.py`) |
+| [documents/CASES.md](documents/CASES.md) | Every case with its data source and a link to its download page |
 | [documents/PROMPT_PROTOCOL.md](documents/PROMPT_PROTOCOL.md) | The exact message the agent receives and the paper's three instruction conditions |
 
-## Rebuild a task
+## Step by step
 
-Requirements: Python 3.11+, the pinned libraries, and for Kaggle sources a Kaggle account with an [API token](https://www.kaggle.com/settings) (set `KAGGLE_API_TOKEN`) and the [Kaggle CLI](https://github.com/Kaggle/kaggle-cli).
+### 1. Accept the data rules
+
+Most tasks come from Kaggle competitions. Kaggle only lets you download a competition's data after you accept its rules on its website, once per competition. Sign in to Kaggle, open each Kaggle link in [documents/CASES.md](documents/CASES.md) and click **I Understand and Accept**. The few non-Kaggle sources need no action. If you only want some tasks, accept only their competitions.
+
+### 2. Install the requirements
+
+You need Python 3.11+ and a Kaggle [API token](https://www.kaggle.com/settings) (set `KAGGLE_API_TOKEN`). To run agents you also need Node 24 and Docker.
 
 ```bash
 pip install -r requirements-prepare.txt kaggle   # use a virtual environment
-python3 release.py doctor 006                    # what is missing on this machine
-python3 release.py reconstruct 006               # download, build and verify task 006
+python3 release.py doctor all                    # says what is still missing
 ```
 
-`reconstruct` takes one case, a list (`006,036`) or `all`. It runs three steps, which also exist on their own:
+### 3. Build the dataset
 
-1. `fetch` downloads the source into `../ambig-ds-data` and unpacks it. It is safe to repeat: finished downloads are skipped, interrupted ones resume.
-2. `prepare` builds the task in `../ambig-ds-working`: training data for the agent, private test answers for the grader, the graders, the prompts and the answer cards.
-3. `verify` checks that the rebuilt prompts and row counts match the paper's, and runs the task's offline grading check.
+```bash
+python3 release.py reconstruct all     # or one task: reconstruct 006, or several: reconstruct 006,036
+```
 
-The one step no script can do for you: **accept each Kaggle competition's rules** on its Kaggle page (once per competition). If Kaggle refuses a download, `fetch` prints the link; all rules pages are also listed in [documents/CASES.md](documents/CASES.md).
+For each task this
+1. downloads its source into `../ambig-ds-data` (finished downloads are skipped, interrupted ones resume, so it is safe to run again),
+2. builds the task in `../ambig-ds-working`: the agent's data, the private test answers, the graders, the three prompts and the answer cards,
+3. checks that the prompts and row counts match the paper and that the grader works.
 
-## Run an agent on a task
+If Kaggle refuses a download, the rules of that competition were not accepted yet (step 1); the command prints the link.
 
-Model runs need Node 24 and Docker, and an OpenAI-compatible endpoint in `OPENAI_BASE_URL`.
+### 4. Run an agent
+
+Set an OpenAI-compatible endpoint in `OPENAI_BASE_URL` (with `OPENAI_API_KEY`), then:
 
 ```bash
 python3 release.py run 006 --package ambig --condition evaluation --mode run --model MODEL --execute
 ```
 
-`--package` is `ambig`, `A` or `B`. `--condition` is `none`, `generic` or `evaluation`, the paper's three instruction settings. The budget is the paper's 30 minutes. `python3 release.py prompt 006` prints the exact agent message.
+`--package` is `ambig`, `A` or `B` (the Ambiguous, Full A and Full B prompts). `--condition` is `none`, `generic` or `evaluation`, the paper's three instruction settings. The budget is the paper's 30 minutes. `python3 release.py prompt 006` prints the exact message the agent receives; [documents/PROMPT_PROTOCOL.md](documents/PROMPT_PROTOCOL.md) has the details.
 
 ## Licences
 

@@ -1,6 +1,6 @@
 # Prompt and execution protocol
 
-The 150 primary task prompts are copied verbatim into `cases/NNN/prompts/`, indexed with their text in `cases.jsonl`, and preserved at their original package paths. Each case also includes scenario A/B clarification answer cards. Those cards and reconstructed references are evaluator-only; expose only the selected task prompt and public inputs to the agent.
+The 150 primary task prompts are in `cases/NNN/prompts/`, exactly as the builders write them. Each case also includes scenario A/B clarification answer cards. Those cards and reconstructed references are evaluator-only; expose only the selected task prompt and public inputs to the agent.
 
 ## Agent message
 
