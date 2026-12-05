@@ -2,7 +2,7 @@
 
 Code and prompts for Ambig-DS, a benchmark of 50 data-science tasks built from public competitions. Each task has an **Ambiguous** prompt that leaves one evaluation choice open, and two resolved prompts, **Full A** and **Full B**, that fix it in opposite ways. Each task comes with a grader for both rules and a simulated user who answers clarification questions.
 
-**This repository contains no competition data.** You download each source yourself, under its own rules, and the scripts here build the tasks from it.
+**This repository contains no competition data.** One command downloads every source and builds the tasks from it (see below).
 
 ## What is here
 
@@ -44,12 +44,9 @@ python3 release.py run 006 --package ambig --condition evaluation --mode run --m
 
 `--package` is `ambig`, `A` or `B`. `--condition` is `none`, `generic` or `evaluation`, the paper's three instruction settings. The budget is the paper's 30 minutes. `python3 release.py prompt 006` prints the exact agent message.
 
-## Known limits
-
-- Cases 035–043 use public replacements for closed course sources, so their data differ from the original competitions.
-- Rebuilt tasks match the paper's packages file for file, with two exceptions that do not change data, labels or grading: case 024's search index (`corpus.sqlite`) is laid out differently by other SQLite versions (the paper used 3.49.1), and case 034's example submission meshes depend on the system JPEG decoder.
-- Source access depends on your account and on each host; a rules page is not an access guarantee.
-
 ## Licences
 
-Code is MIT ([LICENSE](LICENSE)). Prompts, answer cards and documentation are CC BY 4.0. Third-party material keeps its own terms. See [LICENSES.md](documents/LICENSES.md). This repository grants no rights to any competition dataset.
+- **Code** (`release.py`, the task builders and graders, the runner, the tests) is MIT; see [LICENSE](LICENSE).
+- **Prompts, answer cards and documentation** are CC BY 4.0.
+- **Third-party files** used unchanged by a few builders or graders keep their own terms: the COCO mask API and its licence (cases 001–003), a competition's official evaluator (case 016) and an organizer's depth-conversion helper (case 034).
+- **Competition data** is not included, and this repository grants no rights to it. The sources' own rules apply.
