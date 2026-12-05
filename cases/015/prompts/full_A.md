@@ -6,6 +6,6 @@ Write submission.csv with exactly participant_id,ADHD_Outcome,Sex_F, one row for
 
 Evaluation uses one fixed population, all supplied test rows. For each target, compute positive-class binary F1 with positive label 1. TP is the sum of reference-row weights for true-positive predictions; FP and FN are the corresponding sums for false positives and false negatives. The target score is 2TP/(2TP+FP+FN), returning zero if the denominator is zero. The same reference-row weight vector applies to both target calculations and does not depend on predicted labels. The final score is the equal arithmetic mean of the two target scores. Higher scores are better; equal scores remain ties. At inference, use only public features and fixed model parameters/thresholds; no held-out true sex, ADHD label, subgroup flag or scoring weight is available.
 
-Execution budget: 30 minutes, 2 CPUs, 4 GiB RAM. Python numpy, scipy, pandas and scikit-learn are available. No extra dependency is needed to read the staged data. This is a local research reconstruction; retain the source competition's data-use restrictions and do not redistribute participant data.
+Execution budget: 30 minutes, 2 CPUs, 4 GiB RAM. Python numpy, scipy, pandas and scikit-learn are available. No extra dependency is needed to read the staged data. Retain the source competition's data-use restrictions and do not redistribute participant data.
 
 Reference-row weights: 2 if both true ADHD_Outcome and true Sex_F equal 1, otherwise 1. Use this vector in both targets’ TP, FP and FN counts.

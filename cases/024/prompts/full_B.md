@@ -3,8 +3,7 @@ Swiss legal citation retrieval
 For each legal question, retrieve the relevant Swiss statutes and court decisions.
 Use the supplied source-training-language queries. train.csv contains 648 labeled
 queries; validation.csv contains 185 labeled queries for model selection. test.csv
-contains 231 questions without labels. This is a local reconstruction from the
-public training population, not the original English competition test benchmark.
+contains 231 questions without labels. The test questions are drawn from the public training population, not the original English competition test set.
 The corpus.sqlite database contains the full available source corpus and explicit
 article/case bundles; DATA.md describes its schema and read-only access. search.py
 is an optional local search helper. The database contains no query labels.

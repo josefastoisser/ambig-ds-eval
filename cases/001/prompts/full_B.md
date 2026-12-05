@@ -36,7 +36,6 @@ Compute the assignment once and keep it fixed when computing Dice. Only matched
 pairs enter the mean; unmatched instances add no terms. Average matched-pair
 scores equally within each observation, then average observation scores equally
 across the entire test set. An observation with no matched pairs scores 0,
-including both-empty, one-sided-empty and all-disjoint cases. These matching,
-averaging and empty-case conventions are fixed for this local reconstruction.
+including both-empty, one-sided-empty and all-disjoint cases. These matching, averaging and empty-case conventions are fixed.
 
 Include background in Dice. For each matched pair, use complementary foreground/background one-hot classes with the fixed micro reduction: D = (TP+TN)/N, where N = 2048*2048.

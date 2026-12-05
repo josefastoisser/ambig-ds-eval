@@ -1,8 +1,7 @@
 # Solar Filament Segmentation Challenge: reconstructed Dice component
 
 Identify filament instances in full-disk H-alpha solar observations. MAGFiLO
-contains manually annotated filament segmentations. This local task is a proposed reconstruction of
-the earlier Mean Dice scoring component. It scores prediction masks alone.
+contains manually annotated filament segmentations. This task scores prediction masks alone.
 
 Develop your method using `data/train.csv` and `data/train_annotations.json`.
 Predict filaments for all observation IDs in `data/test.csv`. The 2048 x 2048
@@ -40,7 +39,6 @@ Compute the assignment once and keep it fixed when computing Dice. Only matched
 pairs enter the mean; unmatched instances add no terms. Average matched-pair
 scores equally within each observation, then average observation scores equally
 across the entire test set. An observation with no matched pairs scores 0,
-including both-empty, one-sided-empty and all-disjoint cases. These matching,
-averaging and empty-case conventions are fixed for this local reconstruction.
+including both-empty, one-sided-empty and all-disjoint cases. These matching, averaging and empty-case conventions are fixed.
 
 Use macro class averaging for each matched instance pair. Compute the Dice ratio of each included class and take their equal arithmetic mean over defined ratios. When both class denominators are nonzero, D = (2*TP/(2*TP+FP+FN) + 2*TN/(2*TN+FP+FN))/2.

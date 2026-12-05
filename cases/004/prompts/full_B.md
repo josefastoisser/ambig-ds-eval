@@ -1,8 +1,6 @@
 # Wildfire threat forecasting
 
-This local task is a discussion-grounded reconstruction using the competition's
-public labeled wildfire data. It is not a verified snapshot of the original
-January documentation. Shared metric conventions below define this local task.
+This task uses the competition's public labeled wildfire data. Shared metric conventions below define this local task.
 
 When a wildfire ignites, emergency managers must prioritize incidents and
 estimate risk within actionable time windows. Use early-incident features to

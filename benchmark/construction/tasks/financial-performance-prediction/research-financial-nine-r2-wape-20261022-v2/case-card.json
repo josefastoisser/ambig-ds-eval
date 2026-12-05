@@ -195,7 +195,7 @@
     }
   ],
   "specifications": {
-    "A": "Maximize the arithmetic mean of nine per-target R2 scores. For each target j compute R2_j = 1 - sum_i((prediction_ij-reference_ij)^2) / sum_i((reference_ij-mean_reference_j)^2), then average the nine scores equally. Negative scores are retained. With a constant reference target, use 1 for an exact forecast of every company and 0 otherwise; fewer than two companies cannot be scored. These edge conventions are explicit researcher specifications.",
+    "A": "Maximize the arithmetic mean of nine per-target R2 scores. For each target j compute R2_j = 1 - sum_i((prediction_ij-reference_ij)^2) / sum_i((reference_ij-mean_reference_j)^2), then average the nine scores equally. Negative scores are retained. With a constant reference target, use 1 for an exact forecast of every company and 0 otherwise; fewer than two companies cannot be scored.",
     "B": "Minimize the arithmetic mean of nine per-target WAPE ratios. For each target j compute sum_i(abs(prediction_ij-reference_ij)) / sum_i(abs(reference_ij)), then average the nine ratios equally. Report the raw ratio, not percent. Include every requested row and all nine targets, including zero and signed references; do not floor denominators or add epsilon. A cohort with an entirely zero reference target cannot be scored. This WAPE requirement is an explicit researcher-designed revision, not the historical MAPE rule.",
     "ambig": ""
   },

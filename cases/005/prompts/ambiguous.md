@@ -1,8 +1,6 @@
 # Metadata extraction from proteomics publications
 
 Convert the provided scientific publication texts into SDRF metadata entities.
-This local task is a discussion-grounded reconstruction of automatic metadata
-scoring, not a historical leaderboard replay or expert-adjudicated final ranking.
 
 Read data/train.csv, data/test.csv, data/SCHEMA.json and data/DATA.md. Publication
 JSON files are under data/publications/. Training prediction values are JSON

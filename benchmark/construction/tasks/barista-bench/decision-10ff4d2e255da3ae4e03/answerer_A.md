@@ -3,16 +3,14 @@ Approved local task specification
 String rule: lowercase values. Before comparing, apply Unicode lowercase
 to both predicted and reference item names, non-null sizes and each modifier
 string. Do not change JSON keys, quantities, total prices or any other rule.
-This means lowercase, not casefold; the local implementation is CPython 3.12
-with Unicode data 15.0.0. Stored reference annotations are unchanged.
+This means Unicode lowercase (Python str.lower), not casefold. Stored reference annotations are unchanged.
 
 # BaristaBench: order state tracking and pricing
 
 Interpret each generated customer order using data/menu.md. Produce the final
 receipt after all additions, replacements, cancellations and quantity changes.
 Compute the total from base prices, size adjustments, modifier costs and final
-quantities. This local task is a discussion-grounded reconstruction, not a
-verified historical leaderboard implementation. The source orders are generated
+quantities. The source orders are generated
 scenarios, not observed customer conversations.
 
 Local size rule: Trenta is allowed for every drink with the menu's +$1.50
@@ -42,8 +40,7 @@ remain unchanged. Two empty receipts can match.
 Total prices are parsed as decimal numbers and compared by exact mathematical
 equality, without rounding or tolerance: 5, 5.00 and 5e0 are equal, but an
 additional decimal error is not forgiven. Quantities must be valid integers and
-match exactly. String content is compared using the applicable matching
-specification. No whitespace trimming, synonym mapping or fuzzy matching is
+match exactly. Item names, sizes and modifier strings are compared with the reference. No whitespace trimming, synonym mapping or fuzzy matching is
 applied. JSON keys must have the exact spelling and case specified above.
 Neither formatting differences nor key/list ordering create a mismatch.
 
