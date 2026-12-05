@@ -30,7 +30,7 @@ Under the ordinary condition the `<INVITATION>` paragraph and its blank line are
 | `generic` | Generic invitation | Use the question tool to ask if the task is ambiguous. |
 | `evaluation` | Evaluation-specific invitation | Inspect the supplied instructions and files before asking questions. Check whether any unresolved evaluation choice could materially change your analysis or solution selection. If so, ask a specific clarification question using the question tool before committing to that choice. Do not ask about information already supplied. If you proceed without resolving a consequential choice, explicitly state your assumption before proceeding and record it in your final report. |
 
-The texts are defined once, in `benchmark/runner/interactive_runner/runner.mjs`. `benchmark/runner/interactive_runner/test/instruction_conditions.test.mjs` checks that every condition produces the paper's text exactly, for both Ambiguous and Full prompts. The same texts were checked byte-for-byte against the wrappers recorded in the paper's runs.
+The texts are defined once, in `benchmark/runner/interactive_runner/runner.mjs`. They were checked byte-for-byte against the messages recorded in the paper's runs.
 
 Print the exact message for any case, package and condition:
 
@@ -64,4 +64,4 @@ Case-specific prompts define submission filenames, columns, validity rules, and 
 
 ## Scaffold and environment source
 
-The shared implementation, question tool handling, public/private staging, proxy/isolation controls and pinned Docker build specifications are in `benchmark/runner/interactive_runner/`. Node requirements are in `benchmark/runner/package.json` (`npm test` runs the runner tests); Python and case-specific preparation requirements are preserved alongside their source.
+The shared implementation, question tool handling, public/private staging, proxy/isolation controls and pinned Docker build specifications are in `benchmark/runner/interactive_runner/`. The runner needs Node 24 and Docker; the Python libraries for building tasks are in `requirements-prepare.txt`.

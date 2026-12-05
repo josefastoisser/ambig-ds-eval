@@ -56,7 +56,7 @@ python3 release.py run 006 --package ambig --condition evaluation --mode run --m
 
 ## Licences
 
-- **Code** (`release.py`, the task builders and graders, the runner, the tests) is MIT; see [LICENSE](LICENSE).
+- **Code** (`release.py`, the task builders and graders, the runner) is MIT; see [LICENSE](LICENSE).
 - **Prompts, answer cards and documentation** are CC BY 4.0.
 - **Third-party files** used unchanged by a few builders or graders keep their own terms: the COCO mask API and its licence (cases 001–003), a competition's official evaluator (case 016) and an organizer's depth-conversion helper (case 034).
 - **Competition data** is not included, and this repository grants no rights to it. The sources' own rules apply.
