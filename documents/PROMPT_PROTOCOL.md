@@ -65,12 +65,3 @@ Case-specific prompts define submission filenames, columns, validity rules, and 
 ## Scaffold and environment source
 
 The shared implementation, question tool handling, public/private staging, proxy/isolation controls and pinned Docker build specifications are in `benchmark/runner/interactive_runner/`. Node requirements are in `benchmark/runner/package.json` (`npm test` runs the runner tests); Python and case-specific preparation requirements are preserved alongside their source.
-
-This release preserves the scaffold source and image-build specifications, not an export of a running Docker image or every provider-expanded internal system message. No agent traces, trained models, provider credentials or paid executions are included here.
-
-## Changes from the frozen snapshot
-
-`runner.mjs` was changed for this release:
-
-- The generic invitation now uses the wording of the paper and of the recorded generic runs. The snapshot's runner contained an unused sentence ("If you need additional information to complete the task, ask me."); the paper's generic runs added the paper wording at launch time through a separate launcher that is not part of this release.
-- An unused fourth condition, "Explicit clarification", was removed. It was not part of the paper's experiments.

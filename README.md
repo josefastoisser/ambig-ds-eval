@@ -2,7 +2,7 @@
 
 Code and prompts for Ambig-DS, a benchmark of 50 data-science tasks built from public competitions. Each task has an **Ambiguous** prompt that leaves one evaluation choice open, and two resolved prompts, **Full A** and **Full B**, that fix it in opposite ways. Each task comes with a grader for both rules and a simulated user who answers clarification questions.
 
-**This repository contains no competition data.** One command downloads every source and builds the tasks from it (see below).
+**This repository contains no competition data.** One command downloads every source and builds the tasks from it (see below). The download page of each case's source is linked in [documents/CASES.md](documents/CASES.md).
 
 ## What is here
 
@@ -13,7 +13,7 @@ Code and prompts for Ambig-DS, a benchmark of 50 data-science tasks built from p
 | `benchmark/runner/` | The agent runner (OpenCode in Docker) and the simulated user |
 | `release.py` | One entry point: download, build, check and run |
 | `cases.jsonl`, `data_access.json` | The 50 cases and where each one's data comes from |
-| [documents/CASES.md](documents/CASES.md) | Every case with its data source and whether it has been rebuilt and verified |
+| [documents/CASES.md](documents/CASES.md) | Every case with its data source and a link to where it is downloaded |
 | [documents/PROMPT_PROTOCOL.md](documents/PROMPT_PROTOCOL.md) | The exact message the agent receives and the paper's three instruction conditions |
 
 ## Rebuild a task
@@ -32,7 +32,7 @@ python3 release.py reconstruct 006               # download, build and verify ta
 2. `prepare` builds the task in `../ambig-ds-working`: training data for the agent, private test answers for the grader, the graders, the prompts and the answer cards.
 3. `verify` checks that the rebuilt prompts and row counts match the paper's, and runs the task's offline grading check.
 
-The one step no script can do for you: **accept each Kaggle competition's rules** on its Kaggle page (once per competition). If Kaggle refuses a download, `fetch` prints the link.
+The one step no script can do for you: **accept each Kaggle competition's rules** on its Kaggle page (once per competition). If Kaggle refuses a download, `fetch` prints the link; all rules pages are also listed in [documents/CASES.md](documents/CASES.md).
 
 ## Run an agent on a task
 
