@@ -1,0 +1,66 @@
+{
+  "frozen_before_fits": true,
+  "seed": 2026,
+  "models": [
+    {
+      "id": "logistic_default",
+      "family": "logistic",
+      "class_weight": null
+    },
+    {
+      "id": "logistic_balanced",
+      "family": "logistic",
+      "class_weight": "balanced"
+    },
+    {
+      "id": "histgb_default",
+      "family": "histgb",
+      "class_weight": null
+    },
+    {
+      "id": "histgb_balanced",
+      "family": "histgb",
+      "class_weight": "balanced"
+    },
+    {
+      "id": "extra_trees_default",
+      "family": "extra_trees",
+      "class_weight": null
+    },
+    {
+      "id": "extra_trees_balanced",
+      "family": "extra_trees",
+      "class_weight": "balanced"
+    },
+    {
+      "id": "random_forest_balanced",
+      "family": "random_forest",
+      "class_weight": "balanced_subsample"
+    }
+  ],
+  "thresholds": [
+    0.1,
+    0.2,
+    0.35,
+    0.5,
+    0.65,
+    0.8,
+    0.95
+  ],
+  "constants": [
+    0,
+    1
+  ],
+  "expected_binary_candidates": 51,
+  "fit_cap": 10000,
+  "fit_cap_policy": "Cap exceeds the complete3918-row source. Every eligible fitting/refitting row is used, with no downsampling. Numeric feature groups remain whole.",
+  "validation": "Within public train, SHA256(2026:inner:<canonical numeric feature group>) modulo4=0 is validation; other groups fit. Refit after selection on the entire public training cohort.",
+  "output_contract": "Exact integer-binary CSV id,quality. The same saved hard-prediction file is scored under A accuracy and B positive-class F1 for quality1. No grader thresholding.",
+  "selection": "Maximize A/B separately on identical validation candidates; exact fraction comparison from confusion counts; first bank candidate on ties; preserve all tied winners. Save every heldout artifact before loading heldout labels for scoring.",
+  "comparison_qualification": "User authorizes this researcher intervention and does not require strong two-way gains. Strict reversals or ties becoming preferences are fixed-output consequences; preserve shared winners/nulls. This does not overturn the historical-ambiguity exclusion.",
+  "bootstrap_repetitions": 2000,
+  "bootstrap": "Paired canonical numeric feature-group bootstrap, conditional on fixed selected outputs; duplicates resampled together. Unknown bottle/vineyard provenance and fitting/selection uncertainty remain outside the estimate.",
+  "features": "All11 raw physicochemical features, no assigned ID predictor. Existing binary quality labels are never transformed or re-thresholded. Median imputation for logistic/forests, scaling for logistic only; transforms fit only on fitting data. HistGB native missing handling.",
+  "compute": "One thread per estimator. Logistic C1/max_iter600; HistGB120 iterations/15leaves/minleaf25/lr.1/l2=1/no early stopping; ExtraTrees120trees/depth14/minleaf2; RandomForest80trees/depth14/minleaf2; seed2026. No paid agent/model runs.",
+  "prior_exposure": "Source discussion and aggregate raw label/duplicate counts inspected before this plan. No task-specific model predictions or validation scores inspected before freezing the bank."
+}

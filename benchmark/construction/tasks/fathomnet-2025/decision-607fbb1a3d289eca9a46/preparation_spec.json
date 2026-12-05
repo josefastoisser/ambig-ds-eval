@@ -1,0 +1,56 @@
+{
+  "date": "2026-10-18",
+  "competition_id": "fathomnet-2025",
+  "group_id": "decision-607fbb1a3d289eca9a46",
+  "status": "ready_to_prepare_offline",
+  "scope": "main_candidate",
+  "construction_route": "discussion_grounded_reconstruction_with_declared_interventions",
+  "A_authority": {
+    "established": true,
+    "scope": "79-name restriction and penalty in reply 3207460; B is a proposed hierarchy extension; unknown-name crash repaired."
+  },
+  "seed": 2026,
+  "inputs": [
+    {
+      "path": "RQ1/results/community-2025-recovered-639-sol-20261018T100311Z/stage2/competitions/fathomnet-2025/evidence/decision-607fbb1a3d289eca9a46.json",
+      "bytes": 69967,
+      "sha256": "8a6f55020078ec057abc43bf2010de8bc7c1076f6fbb57a6723b087dd82cf33b"
+    },
+    {
+      "path": "downloads/fathomnet-2025/raw/dataset_train.json",
+      "bytes": 12023260,
+      "sha256": "cb5c6017925c0bb64dd5ae659dcc4666151e848a3e52cef75b91a0b005ebe3be"
+    },
+    {
+      "path": "downloads/fathomnet-2025/evaluator-source/taxonomic-hierarchical-distance.ipynb",
+      "bytes": 23833,
+      "sha256": "568fea9f1a2b3051a75ece5be6d59ae13a8c04362bd0ff63c89f5fd09f895d1b"
+    },
+    {
+      "path": "RQ1/dataset/fathomnet-2025/decision-607fbb1a3d289eca9a46/preparation-inputs/images.json",
+      "bytes": 90477,
+      "sha256": "2ab549754bda555d0e1134403fd60eaadf95968238a2b23f4ae379f5c9c8b472"
+    },
+    {
+      "path": "RQ1/dataset/fathomnet-2025/decision-607fbb1a3d289eca9a46/preparation-inputs/split.json",
+      "bytes": 155677,
+      "sha256": "134961575250db1ee9bb743285df129edfa22dbb68d3d427b0f35dfb024f349e"
+    },
+    {
+      "path": "RQ1/dataset/fathomnet-2025/decision-607fbb1a3d289eca9a46/preparation-inputs/taxonomy.json",
+      "bytes": 17200,
+      "sha256": "fdcc26c5895cab7ee0549f471cd2926ee19ae0b81a916ce3e523666164ff7a01"
+    },
+    {
+      "path": "RQ1/dataset/fathomnet-2025/decision-607fbb1a3d289eca9a46/preparation-inputs/taxonomy-extended.json",
+      "bytes": 39915,
+      "sha256": "9c1c30e9e2db3c30c31cd2d6f9092b25263d8732c2eee2326a7a9750f4a1d678"
+    }
+  ],
+  "specification": "PREPARATION.md",
+  "specification_sha256": "d4910b0f8f89246b87085d0579401e2f9d94bc18b1e963202a0947f591187daa",
+  "packages_created": false,
+  "runner_checked": false,
+  "empirical_consequences": "pending",
+  "independent_human_review": "pending"
+}

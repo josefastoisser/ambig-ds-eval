@@ -1,0 +1,11 @@
+{
+  "observed_rows": 5433,
+  "sector_universe": 96,
+  "source_months": 67,
+  "counts": {
+    "train": 4128,
+    "validation": 1152,
+    "test": 1152
+  },
+  "implicit_zero_rows": 999
+}

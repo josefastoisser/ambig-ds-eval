@@ -1,0 +1,130 @@
+"""Offline structural validation of the release. Never executes a builder or contacts a provider."""
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+import ast
+import json
+import re
+import shutil
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+CAPTURED_EXCERPT = 'torchmetrics-functional-dice-v1.8.2.browser.py'  # browser-captured text, not an executable module
+
+
+def main():
+    sys.path.insert(0, str(ROOT))
+    import release
+    cases, sources = release.read_cases(), release.data_access()
+    failures, counts = [], Counter()
+    assert len(cases) == 50 and len(sources) == 42
+
+    # every case has its three prompts and its builder; every source is used and named correctly
+    for case in cases:
+        for key in ['ambiguous', 'full_A', 'full_B']:
+            if not case['prompts'][key]['text'].strip():
+                failures.append({'check': 'prompt_present', 'case': case['case_number'], 'condition': key})
+            counts['primary_prompts'] += 1
+        if not (ROOT / case['builder']).is_file():
+            failures.append({'check': 'builder_present', 'case': case['case_number']})
+        if case['source'] not in sources:
+            failures.append({'check': 'unknown_source', 'case': case['case_number']})
+        counts['builders'] += 1
+    for source_id, source in sources.items():
+        if not source['cases']:
+            failures.append({'check': 'unused_source', 'source': source_id})
+        if source.get('extra_fetch') and not (ROOT / source['extra_fetch']).is_file():
+            failures.append({'check': 'extra_fetch_missing', 'source': source_id})
+
+    # every released file under benchmark/ maps to a unique place in the builders' layout
+    files = [p.relative_to(ROOT).as_posix() for p in (ROOT / 'benchmark').rglob('*') if p.is_file() and not release.SKIP & set(p.parts)]
+    if len({release.restored_path(f) for f in files}) != len(files):
+        failures.append({'check': 'layout_not_one_to_one'})
+    counts['layout_files'] = len(files)
+
+    # syntax
+    captured = []
+    for path in ROOT.rglob('*.py'):
+        try:
+            ast.parse(path.read_bytes(), filename=str(path.relative_to(ROOT)))
+        except (SyntaxError, ValueError) as exc:
+            if path.name == CAPTURED_EXCERPT:
+                captured.append(str(path.relative_to(ROOT)))
+            else:
+                failures.append({'check': 'python_syntax', 'path': str(path.relative_to(ROOT)), 'error': str(exc)})
+        counts['python_syntax'] += 1
+    node = shutil.which('node')
+    if not node:
+        failures.append({'check': 'node_available'})
+    else:
+        def check_node(path):
+            return path, subprocess.run([node, '--check', str(path)], capture_output=True, text=True, timeout=30)
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            for path, result in pool.map(check_node, list(ROOT.rglob('*.mjs'))):
+                counts['javascript_syntax'] += 1
+                if result.returncode:
+                    failures.append({'check': 'javascript_syntax', 'path': str(path.relative_to(ROOT)), 'error': result.stderr[:1000]})
+
+    # forbidden payloads, links, credentials, the old gateway host, JSON syntax
+    forbidden = {'.csv', '.tsv', '.jsonl', '.parquet', '.npy', '.npz', '.pkl', '.pickle', '.joblib',
+                 '.pt', '.pth', '.h5', '.hdf5', '.sqlite', '.db', '.zip', '.gz', '.tgz', '.tar',
+                 '.jpg', '.jpeg', '.png', '.webp', '.tif', '.tiff', '.obj', '.stl', '.ply', '.xlsx',
+                 '.xls', '.pdf', '.ipynb', '.bin', '.mlp', '.data'}
+    credential = re.compile(rb'(?:hf_[A-Za-z0-9]{30,}|sk-(?:proj-)?[A-Za-z0-9_-]{40,}|AKIA[0-9A-Z]{16}|-----BEGIN (?:RSA |OPENSSH |EC )?PRIVATE KEY-----)')
+    for path in ROOT.rglob('*'):
+        if path.is_symlink():
+            failures.append({'check': 'symlink_in_release', 'path': str(path.relative_to(ROOT))})
+        if not path.is_file() or '.git' in path.parts:
+            continue
+        rel = path.relative_to(ROOT)
+        if rel.parts[0] == 'benchmark' and path.suffix.lower() in forbidden:
+            failures.append({'check': 'data_payload_extension', 'path': str(rel)})
+        if path.name.lower() in {'kaggle.json', 'auth.json', 'credentials.json', '.env'}:
+            failures.append({'check': 'credential_file', 'path': str(rel)})
+        if path.name not in ('validate.py', 'test_release.py') and path.suffix in ('.py', '.mjs', '.md', '.json', '.txt'):
+            if b'novo-genai' in path.read_bytes():
+                failures.append({'check': 'hardcoded_gateway_host', 'path': str(rel)})
+        if path.name != 'validate.py' and credential.search(path.read_bytes()):
+            failures.append({'check': 'possible_credential_literal', 'path': str(rel)})
+        if path.suffix == '.json':
+            try:
+                json.loads(path.read_text())
+                counts['json_syntax'] += 1
+            except ValueError as exc:
+                failures.append({'check': 'json_syntax', 'path': str(rel), 'error': str(exc)[:200]})
+
+    # command plans for every case
+    for number in [f'{n:03d}' for n in range(1, 51)]:
+        for verb in ['fetch', 'prepare', 'run']:
+            extra = ['--condition', 'evaluation'] if verb == 'run' else []
+            result = subprocess.run([sys.executable, '-B', str(ROOT / 'release.py'), verb, number, '--plan', *extra],
+                                    capture_output=True, text=True, timeout=60)
+            counts['plans'] += 1
+            if result.returncode:
+                failures.append({'check': 'plan_command', 'case': number, 'command': verb, 'error': result.stderr[:500]})
+    result = subprocess.run([sys.executable, '-B', str(ROOT / 'release.py'), 'fetch', '001', '--plan', '--data-root', str(ROOT / 'data')],
+                            capture_output=True, text=True, timeout=60)
+    if result.returncode == 0 or 'outside the upload folder' not in result.stderr:
+        failures.append({'check': 'external_data_boundary'})
+
+    # the helper's own tests
+    unit = subprocess.run([sys.executable, '-B', '-m', 'unittest', '_release_tools.test_release'], cwd=ROOT,
+                          capture_output=True, text=True, timeout=600)
+    found = re.search(r'Ran (\d+) tests', unit.stderr)
+    counts['release_helper_tests'] = int(found.group(1)) if found else 0
+    if unit.returncode:
+        failures.append({'check': 'release_helper_tests', 'error': unit.stderr[-800:]})
+
+    # public names: no version labels in file or folder names
+    invalid_names = [str(p.relative_to(ROOT)) for p in ROOT.rglob('*')
+                     if '.git' not in p.parts and ('v3' in p.name.lower() or p.name in {'RQ1', 'RQ2'})]
+    if invalid_names:
+        failures.append({'check': 'public_layout_names', 'paths': invalid_names})
+
+    print(json.dumps({'counts': dict(counts), 'captured_excerpts': captured, 'failures': failures}, indent=2))
+    return bool(failures)
+
+
+if __name__ == '__main__':
+    sys.exit(main())

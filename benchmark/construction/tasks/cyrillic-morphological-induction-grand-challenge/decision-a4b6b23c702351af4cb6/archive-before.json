@@ -1,0 +1,34 @@
+{
+  "bytes": 4529670,
+  "mtime_ns": 1789774035000000000,
+  "sha256": "c967d6d2a8837fa52fdc621f71af4a92ec15259dff92d6f01e94ea7143ebc227",
+  "members": [
+    {
+      "name": "dev.csv",
+      "bytes": 1705326,
+      "crc32": 1657125339
+    },
+    {
+      "name": "sample_submission.csv",
+      "bytes": 528902,
+      "crc32": 3635249885
+    },
+    {
+      "name": "test_features.csv",
+      "bytes": 3816101,
+      "crc32": 3792349491
+    },
+    {
+      "name": "train.csv",
+      "bytes": 25948528,
+      "crc32": 3821301674
+    },
+    {
+      "name": "wug_seeds.csv",
+      "bytes": 265323,
+      "crc32": 3985268162
+    }
+  ],
+  "all_member_crc_passed": true,
+  "dataset_downloads": 0
+}
