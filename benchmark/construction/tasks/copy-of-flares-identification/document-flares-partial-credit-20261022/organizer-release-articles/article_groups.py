@@ -16,16 +16,6 @@ def fold(s):return re.sub(r'\s+',' ',s).strip()
 
 
 def partition_articles(rows):
-    receipt=read(ARTICLE_ROOT/'download-receipt.json')
-    total=0
-    for source in receipt['sources']:
-        for entry in source['files']:
-            file=ARTICLE_ROOT/entry['path']
-            if file.stat().st_size!=entry['bytes'] or sha(file)!=entry['sha256']:
-                raise ValueError('Changed article source')
-            total+=entry['bytes']
-    if total!=receipt['bytes'] or total+5486060>=10_000_000_000:
-        raise ValueError('Incomplete/oversized combined acquisition')
     articles={};source_bindings={}
     for name in ('original/data.json','organizer-train-test/training_set.json','organizer-train-test/test_set.json'):
         file=ARTICLE_ROOT/name

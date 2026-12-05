@@ -1,7 +1,0 @@
-# Private host graders: matches the scientific stack pinned in agent/Dockerfile.
-# No MLE-bench installation is needed by the V3 prepared task graders.
-# Transitive dependencies are not hash-locked; each case must record its environment.
-numpy==2.4.4
-pandas==3.0.2
-scipy==1.17.1
-scikit-learn==1.8.0

@@ -78,7 +78,6 @@ RESTORE = [
      'Ambig-DS-v3/RQ1/dataset/copy-of-flares-identification/document-flares-partial-credit-20261022/organizer-release-v3-articles/'),
     ('benchmark/construction/tasks/', 'Ambig-DS-v3/RQ1/dataset/'),
     ('benchmark/runner/', 'Ambig-DS-v3/RQ2/'),
-    ('benchmark/acquisition_receipts/', 'Ambig-DS-v3/downloads/'),
 ]
 SKIP = {'__pycache__', 'node_modules', '.DS_Store'}
 
